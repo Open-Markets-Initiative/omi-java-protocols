@@ -34,7 +34,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 [![Build](https://github.com/Open-Markets-Initiative/omi-java-protocols/actions/workflows/build.yml/badge.svg)](https://github.com/Open-Markets-Initiative/omi-java-protocols/actions/workflows/build.yml)
 
-Every build runs each Classes protocol's round trip, and capture tests on 126 protocols against [omi-data-packets](https://github.com/Open-Markets-Initiative/omi-data-packets); see [Classes](Classes/ReadMe.md#testing).
+Every build runs each Classes protocol's round trip, and capture tests on 125 protocols against [omi-data-packets](https://github.com/Open-Markets-Initiative/omi-data-packets); see [Classes](Classes/ReadMe.md#testing).
 
 Please report any parsing errors as an [issue](https://github.com/Open-Markets-Initiative/omi-java-protocols/issues "Omi Java Protocols Issues").  Include a small note on the protocol and version, and a minimal capture demonstrating the problem. Also consider including a link or pdf specification documenting the correct behavior.
 

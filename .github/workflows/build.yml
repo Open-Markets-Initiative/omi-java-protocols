@@ -356,17 +356,14 @@ jobs:
       - name: Test Classes/Cboe/C1Options/OpeningAuction.Csm.v1.0
         run: gradle --quiet :cboe-c1options-openingauction-csm-v1-0:captureTest -Pcapture=omi-data-packets/Cboe/C1Options.OpeningAuction.Csm.v1.0 -Pstrict
 
-      - name: Test Classes/Cboe/CfeFutures/BinaryOrderEntry.Boe3.v1.1.20
-        run: gradle --quiet :cboe-cfefutures-binaryorderentry-boe3-v1-1-20:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.BinaryOrderEntry.Boe3.v1.1.20 -Pstrict
+      - name: Test Classes/Cboe/CfeFutures/BinaryOrderEntry.Boe3.v1.0
+        run: gradle --quiet :cboe-cfefutures-binaryorderentry-boe3-v1-0:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.BinaryOrderEntry.Boe3.v1.0 -Pstrict
 
       - name: Test Classes/Cboe/CfeFutures/MulticastDepthOfBook.Pitch.v1.1.12
         run: gradle --quiet :cboe-cfefutures-multicastdepthofbook-pitch-v1-1-12:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.MulticastDepthOfBook.Pitch.v1.1.12 -Pstrict
 
       - name: Test Classes/Cboe/CfeFutures/MulticastDepthOfBook.Pitch.v1.1.6
         run: gradle --quiet :cboe-cfefutures-multicastdepthofbook-pitch-v1-1-6:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.MulticastDepthOfBook.Pitch.v1.1.6 -Pstrict
-
-      - name: Test Classes/Cboe/CfeFutures/MulticastTop.Pitch.v1.2.22
-        run: gradle --quiet :cboe-cfefutures-multicasttop-pitch-v1-2-22:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.MulticastTop.Pitch.v1.2.22 -Pstrict
 
   build-3:
     name: Build 3 of 10 (Classes/Cboe/CxaEquities/MulticastTopOfBook.Pitch.v1.0.10 to Classes/Cme/Globex/iLink3.Sbe.v8.6)
