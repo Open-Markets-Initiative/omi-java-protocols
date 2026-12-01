@@ -31,12 +31,12 @@ public final class LogonMessage implements Message {
     public static final String NAME = "Logon Message";
 
     /**
-     * username
+     * Logon username
      */
     private final UsernameField username = new UsernameField();
 
     /**
-     * password
+     * Logon password
      */
     private final PasswordField password = new PasswordField();
 
@@ -55,7 +55,7 @@ public final class LogonMessage implements Message {
     private boolean decoded;
 
     /**
-     * username
+     * Logon username
      *
      * @return the Username field
      */
@@ -64,7 +64,7 @@ public final class LogonMessage implements Message {
     }
 
     /**
-     * password
+     * Logon password
      *
      * @return the Password field
      */

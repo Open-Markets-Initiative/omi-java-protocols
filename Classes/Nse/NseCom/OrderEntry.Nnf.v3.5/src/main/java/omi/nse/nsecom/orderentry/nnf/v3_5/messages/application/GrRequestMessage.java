@@ -8,7 +8,6 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BoxIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BrokerIdField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.types.Field;
 import omi.nse.nsecom.orderentry.nnf.v3_5.types.Message;
 import omi.nse.nsecom.orderentry.nnf.v3_5.types.PrintOptions;
@@ -31,6 +30,13 @@ public final class GrRequestMessage implements Message {
     public static final String NAME = "Gr Request Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 7, 1 };
+
+    /**
      * Exchange provided Box ID to be used for this connection
      */
     private final BoxIdField boxId = new BoxIdField();
@@ -41,14 +47,9 @@ public final class GrRequestMessage implements Message {
     private final BrokerIdField brokerId = new BrokerIdField();
 
     /**
-     * Reserved
-     */
-    private final FillerField filler = new FillerField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(boxId, brokerId, filler);
+    private final List<Field> fields = List.of(boxId, brokerId);
 
     private byte[] buffer;
 
@@ -72,15 +73,6 @@ public final class GrRequestMessage implements Message {
         return brokerId;
     }
 
-    /**
-     * Reserved
-     *
-     * @return the Filler field
-     */
-    public FillerField filler() {
-        return filler;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -99,7 +91,7 @@ public final class GrRequestMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -136,7 +128,8 @@ public final class GrRequestMessage implements Message {
             return false;
         }
         cursor += BrokerIdField.BYTE_LENGTH;
-        return filler.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -145,7 +138,12 @@ public final class GrRequestMessage implements Message {
         int cursor = offset;
         cursor = boxId.encode(data, cursor);
         cursor = brokerId.encode(data, cursor);
-        cursor = filler.encode(data, cursor);
+        if (buffer != null && buffer.length >= 8) {
+            System.arraycopy(buffer, 7, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -228,7 +226,6 @@ public final class GrRequestMessage implements Message {
         return switch (name) {
             case "BoxId" -> Optional.of(boxId);
             case "BrokerId" -> Optional.of(brokerId);
-            case "Filler" -> Optional.of(filler);
             default -> Optional.empty();
         };
     }

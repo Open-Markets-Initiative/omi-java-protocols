@@ -17,32 +17,7 @@ public enum TradeQualifier {
     /**
      * Trade At Last
      */
-    TRADE_AT_LAST('T', "Trade At Last"),
-
-    /**
-     * Aesp
-     */
-    AESP('A', "Aesp"),
-
-    /**
-     * Edsp
-     */
-    EDSP('B', "Edsp"),
-
-    /**
-     * Resume Auction
-     */
-    RESUME_AUCTION('E', "Resume Auction"),
-
-    /**
-     * Periodic Auction
-     */
-    PERIODIC_AUCTION('F', "Periodic Auction"),
-
-    /**
-     * Scheduled Level 1 Only Auction
-     */
-    SCHEDULED_LEVEL_1_ONLY_AUCTION('G', "Scheduled Level 1 Only Auction");
+    TRADE_AT_LAST('T', "Trade At Last");
 
     private final char wire;
 
@@ -81,11 +56,6 @@ public enum TradeQualifier {
         return switch (wire) {
             case ' ' -> Optional.of(NOT_APPLICABLE);
             case 'T' -> Optional.of(TRADE_AT_LAST);
-            case 'A' -> Optional.of(AESP);
-            case 'B' -> Optional.of(EDSP);
-            case 'E' -> Optional.of(RESUME_AUCTION);
-            case 'F' -> Optional.of(PERIODIC_AUCTION);
-            case 'G' -> Optional.of(SCHEDULED_LEVEL_1_ONLY_AUCTION);
             default -> Optional.empty();
         };
     }

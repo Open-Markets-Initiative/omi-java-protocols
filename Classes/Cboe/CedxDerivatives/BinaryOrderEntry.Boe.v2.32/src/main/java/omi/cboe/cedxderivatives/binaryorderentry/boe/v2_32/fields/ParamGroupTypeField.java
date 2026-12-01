@@ -7,7 +7,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.FieldKind;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.PrintOptions;
 
 /**
- * 0x80
+ * 0x80 = Unit Sequences, 0x81 = Return Bitfields
  */
 public final class ParamGroupTypeField extends Field {
 

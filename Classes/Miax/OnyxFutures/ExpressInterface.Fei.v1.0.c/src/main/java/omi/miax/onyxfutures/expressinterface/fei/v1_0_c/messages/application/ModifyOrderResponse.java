@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LeavesQtyField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MatchingEngineTimeField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ModifyStatusField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MpIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OrderIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OriginalClientOrderIdField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.StatusField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.Field;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.Message;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
@@ -65,10 +65,10 @@ public final class ModifyOrderResponse implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      */
     private final OrderIdField orderId = new OrderIdField();
 
@@ -78,14 +78,14 @@ public final class ModifyOrderResponse implements Message {
     private final LeavesQtyField leavesQty = new LeavesQtyField();
 
     /**
-     * Note,RejectRe
+     * Status
      */
-    private final StatusField status = new StatusField();
+    private final ModifyStatusField modifyStatus = new ModifyStatusField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, mpId, clientOrderId, originalClientOrderId, instrumentIdBinaryU, orderId, leavesQty, status);
+    private final List<Field> fields = List.of(matchingEngineTime, mpId, clientOrderId, originalClientOrderId, instrumentId, orderId, leavesQty, modifyStatus);
 
     private byte[] buffer;
 
@@ -130,14 +130,14 @@ public final class ModifyOrderResponse implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      *
      * @return the OrderId field
      */
@@ -155,12 +155,12 @@ public final class ModifyOrderResponse implements Message {
     }
 
     /**
-     * Note,RejectRe
+     * Status
      *
-     * @return the Status field
+     * @return the ModifyStatus field
      */
-    public StatusField status() {
-        return status;
+    public ModifyStatusField modifyStatus() {
+        return modifyStatus;
     }
 
     @Override
@@ -226,10 +226,10 @@ public final class ModifyOrderResponse implements Message {
             return false;
         }
         cursor += OriginalClientOrderIdField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!orderId.parse(data, cursor)) {
             return false;
         }
@@ -238,10 +238,10 @@ public final class ModifyOrderResponse implements Message {
             return false;
         }
         cursor += LeavesQtyField.BYTE_LENGTH;
-        if (!status.parse(data, cursor)) {
+        if (!modifyStatus.parse(data, cursor)) {
             return false;
         }
-        cursor += StatusField.BYTE_LENGTH;
+        cursor += ModifyStatusField.BYTE_LENGTH;
 
         return true;
     }
@@ -254,10 +254,10 @@ public final class ModifyOrderResponse implements Message {
         cursor = mpId.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
         cursor = originalClientOrderId.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
-        cursor = status.encode(data, cursor);
+        cursor = modifyStatus.encode(data, cursor);
         if (buffer != null && buffer.length >= 80) {
             System.arraycopy(buffer, 70, data, cursor, 10); // padding
         } else {
@@ -348,10 +348,10 @@ public final class ModifyOrderResponse implements Message {
             case "MpId" -> Optional.of(mpId);
             case "ClientOrderId" -> Optional.of(clientOrderId);
             case "OriginalClientOrderId" -> Optional.of(originalClientOrderId);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "OrderId" -> Optional.of(orderId);
             case "LeavesQty" -> Optional.of(leavesQty);
-            case "Status" -> Optional.of(status);
+            case "ModifyStatus" -> Optional.of(modifyStatus);
             default -> Optional.empty();
         };
     }

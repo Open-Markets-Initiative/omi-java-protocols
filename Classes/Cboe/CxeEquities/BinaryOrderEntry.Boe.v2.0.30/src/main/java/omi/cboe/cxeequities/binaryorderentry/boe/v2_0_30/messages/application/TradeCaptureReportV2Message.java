@@ -14,7 +14,6 @@ import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.ExecutionMethodF
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.GrossTradeAmtField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.IdSourceField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LargeSizeField;
-import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastPxTradePriceField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastSharesField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.MatchTypeField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.NoSidesField;
@@ -28,6 +27,7 @@ import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.SettlementDateFi
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.SettlementPriceField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.SymbolField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.ToleranceField;
+import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.TradeCaptureLastPxField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.TradeCaptureReportV2Bitfield1Field;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.TradeCaptureReportV2Bitfield2Field;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.TradeCaptureReportV2Bitfield3Field;
@@ -83,7 +83,7 @@ public final class TradeCaptureReportV2Message implements Message {
     /**
      * Corresponds to LastPx (31) in Bats FIX. Price of this fill.
      */
-    private final LastPxTradePriceField lastPxTradePrice = new LastPxTradePriceField();
+    private final TradeCaptureLastPxField tradeCaptureLastPx = new TradeCaptureLastPxField();
 
     /**
      * Number of bitfields that follow; the fields they gate are appended.
@@ -278,7 +278,7 @@ public final class TradeCaptureReportV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradeReportId, lastShares, lastPxTradePrice, numberOfTradeCaptureReportV2Bitfields, tradeCaptureReportV2Bitfield1, tradeCaptureReportV2Bitfield2, tradeCaptureReportV2Bitfield3, tradeCaptureReportV2Bitfield4, tradeCaptureReportV2Bitfield5, noSides, symbol, currency, idSource, securityId, securityExchange, execInst, transactionCategory, tradeTime, tradeReportTransType, tradeId, venueType, tradingSessionSubId, matchType, trdSubType, secondaryTrdType, tradePriceCondition, tradePublishIndicator, largeSize, executionMethod, tradeReportType, tradeHandlingInstruction, tradeLinkId, tradeReportRefId, grossTradeAmt, tolerance, orderCategory, settlementPrice, settlementDate, priceFormation, algorithmicIndicator);
+    private final List<Field> fields = List.of(tradeReportId, lastShares, tradeCaptureLastPx, numberOfTradeCaptureReportV2Bitfields, tradeCaptureReportV2Bitfield1, tradeCaptureReportV2Bitfield2, tradeCaptureReportV2Bitfield3, tradeCaptureReportV2Bitfield4, tradeCaptureReportV2Bitfield5, noSides, symbol, currency, idSource, securityId, securityExchange, execInst, transactionCategory, tradeTime, tradeReportTransType, tradeId, venueType, tradingSessionSubId, matchType, trdSubType, secondaryTrdType, tradePriceCondition, tradePublishIndicator, largeSize, executionMethod, tradeReportType, tradeHandlingInstruction, tradeLinkId, tradeReportRefId, grossTradeAmt, tolerance, orderCategory, settlementPrice, settlementDate, priceFormation, algorithmicIndicator);
 
     private byte[] buffer;
 
@@ -305,10 +305,10 @@ public final class TradeCaptureReportV2Message implements Message {
     /**
      * Corresponds to LastPx (31) in Bats FIX. Price of this fill.
      *
-     * @return the LastPxTradePrice field
+     * @return the TradeCaptureLastPx field
      */
-    public LastPxTradePriceField lastPxTradePrice() {
-        return lastPxTradePrice;
+    public TradeCaptureLastPxField tradeCaptureLastPx() {
+        return tradeCaptureLastPx;
     }
 
     /**
@@ -1107,10 +1107,10 @@ public final class TradeCaptureReportV2Message implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!lastPxTradePrice.parse(data, cursor)) {
+        if (!tradeCaptureLastPx.parse(data, cursor)) {
             return false;
         }
-        cursor += LastPxTradePriceField.BYTE_LENGTH;
+        cursor += TradeCaptureLastPxField.BYTE_LENGTH;
         if (!numberOfTradeCaptureReportV2Bitfields.parse(data, cursor)) {
             return false;
         }
@@ -1558,7 +1558,7 @@ public final class TradeCaptureReportV2Message implements Message {
         int cursor = offset;
         cursor = tradeReportId.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = lastPxTradePrice.encode(data, cursor);
+        cursor = tradeCaptureLastPx.encode(data, cursor);
         cursor = numberOfTradeCaptureReportV2Bitfields.encode(data, cursor);
         if (tradeCaptureReportV2Bitfield1Present()) {
             cursor = tradeCaptureReportV2Bitfield1.encode(data, cursor);
@@ -1747,8 +1747,8 @@ public final class TradeCaptureReportV2Message implements Message {
         if (!lastShares.isDecoded()) {
             return Optional.of(lastShares);
         }
-        if (!lastPxTradePrice.isDecoded()) {
-            return Optional.of(lastPxTradePrice);
+        if (!tradeCaptureLastPx.isDecoded()) {
+            return Optional.of(tradeCaptureLastPx);
         }
         if (!numberOfTradeCaptureReportV2Bitfields.isDecoded()) {
             return Optional.of(numberOfTradeCaptureReportV2Bitfields);
@@ -1877,7 +1877,7 @@ public final class TradeCaptureReportV2Message implements Message {
         return switch (name) {
             case "TradeReportId" -> Optional.of(tradeReportId);
             case "LastShares" -> Optional.of(lastShares);
-            case "LastPxTradePrice" -> Optional.of(lastPxTradePrice);
+            case "TradeCaptureLastPx" -> Optional.of(tradeCaptureLastPx);
             case "NumberOfTradeCaptureReportV2Bitfields" -> Optional.of(numberOfTradeCaptureReportV2Bitfields);
             case "TradeCaptureReportV2Bitfield1" -> Optional.of(tradeCaptureReportV2Bitfield1);
             case "TradeCaptureReportV2Bitfield2" -> Optional.of(tradeCaptureReportV2Bitfield2);

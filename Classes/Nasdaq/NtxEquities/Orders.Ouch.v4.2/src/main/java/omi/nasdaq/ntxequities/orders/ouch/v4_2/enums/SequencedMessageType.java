@@ -30,9 +30,9 @@ public enum SequencedMessageType {
     CANCELED_MESSAGE('C', "A Canceled Message informs you that an order has been reduced or canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the order timing out or being canceled automatically."),
 
     /**
-     * Aiq Canceled Message
+     * Aiq Cancelled Message
      */
-    AIQ_CANCELED_MESSAGE('D', "Aiq Canceled Message"),
+    AIQ_CANCELLED_MESSAGE('D', "Aiq Cancelled Message"),
 
     /**
      * An Executed Order Message informs you that all or part of an order has been executed
@@ -108,7 +108,7 @@ public enum SequencedMessageType {
             case 'A' -> Optional.of(ACCEPTED_MESSAGE);
             case 'U' -> Optional.of(REPLACED_MESSAGE);
             case 'C' -> Optional.of(CANCELED_MESSAGE);
-            case 'D' -> Optional.of(AIQ_CANCELED_MESSAGE);
+            case 'D' -> Optional.of(AIQ_CANCELLED_MESSAGE);
             case 'E' -> Optional.of(EXECUTED_MESSAGE);
             case 'B' -> Optional.of(BROKEN_TRADE_MESSAGE);
             case 'J' -> Optional.of(REJECTED_MESSAGE);

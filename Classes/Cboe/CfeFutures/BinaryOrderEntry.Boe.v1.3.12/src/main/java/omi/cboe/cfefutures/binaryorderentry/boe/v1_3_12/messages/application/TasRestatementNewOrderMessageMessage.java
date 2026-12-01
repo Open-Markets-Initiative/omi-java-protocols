@@ -36,7 +36,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PriceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SecondaryExecIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.StopPxField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField2;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolLongField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TasRestatementBitfield10Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TasRestatementBitfield11Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TasRestatementBitfield12Field;
@@ -215,9 +215,9 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -337,7 +337,7 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, execId, numberOfTasRestatementBitfields, tasRestatementBitfield1, tasRestatementBitfield2, tasRestatementBitfield3, tasRestatementBitfield4, tasRestatementBitfield5, tasRestatementBitfield6, tasRestatementBitfield7, tasRestatementBitfield8, tasRestatementBitfield9, tasRestatementBitfield10, tasRestatementBitfield11, tasRestatementBitfield12, tasRestatementBitfield13, tasRestatementBitfield14, tasRestatementBitfield15, tasRestatementBitfield16, tasRestatementBitfield17, tasRestatementBitfield18, side, price, ordType, timeInForce, minQty, symbolAlphanumeric, capacity, account, clearingFirm, clearingAccount, preventMatch, maturityDate, openClose, origClOrdId, lastShares, lastPx, feeCode, stopPx, cmtaNumber, ctiCode, manualOrderIndicator, oeoid, tradeDate, clearingPrice, clearingSymbol, multilegReportingType, secondaryExecId, frequentTraderId, custOrderHandlingInst);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, execId, numberOfTasRestatementBitfields, tasRestatementBitfield1, tasRestatementBitfield2, tasRestatementBitfield3, tasRestatementBitfield4, tasRestatementBitfield5, tasRestatementBitfield6, tasRestatementBitfield7, tasRestatementBitfield8, tasRestatementBitfield9, tasRestatementBitfield10, tasRestatementBitfield11, tasRestatementBitfield12, tasRestatementBitfield13, tasRestatementBitfield14, tasRestatementBitfield15, tasRestatementBitfield16, tasRestatementBitfield17, tasRestatementBitfield18, side, price, ordType, timeInForce, minQty, symbolLong, capacity, account, clearingFirm, clearingAccount, preventMatch, maturityDate, openClose, origClOrdId, lastShares, lastPx, feeCode, stopPx, cmtaNumber, ctiCode, manualOrderIndicator, oeoid, tradeDate, clearingPrice, clearingSymbol, multilegReportingType, secondaryExecId, frequentTraderId, custOrderHandlingInst);
 
     private byte[] buffer;
 
@@ -587,12 +587,12 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -1056,13 +1056,13 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfTasRestatementBitfields.value() >= 2L) && (tasRestatementBitfield2Present() && tasRestatementBitfield2.tasRestatementBitfield2Symbol());
     }
 
@@ -1320,7 +1320,7 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != tasRestatementBitfield1 || tasRestatementBitfield1Present()) && (field != tasRestatementBitfield2 || tasRestatementBitfield2Present()) && (field != tasRestatementBitfield3 || tasRestatementBitfield3Present()) && (field != tasRestatementBitfield4 || tasRestatementBitfield4Present()) && (field != tasRestatementBitfield5 || tasRestatementBitfield5Present()) && (field != tasRestatementBitfield6 || tasRestatementBitfield6Present()) && (field != tasRestatementBitfield7 || tasRestatementBitfield7Present()) && (field != tasRestatementBitfield8 || tasRestatementBitfield8Present()) && (field != tasRestatementBitfield9 || tasRestatementBitfield9Present()) && (field != tasRestatementBitfield10 || tasRestatementBitfield10Present()) && (field != tasRestatementBitfield11 || tasRestatementBitfield11Present()) && (field != tasRestatementBitfield12 || tasRestatementBitfield12Present()) && (field != tasRestatementBitfield13 || tasRestatementBitfield13Present()) && (field != tasRestatementBitfield14 || tasRestatementBitfield14Present()) && (field != tasRestatementBitfield15 || tasRestatementBitfield15Present()) && (field != tasRestatementBitfield16 || tasRestatementBitfield16Present()) && (field != tasRestatementBitfield17 || tasRestatementBitfield17Present()) && (field != tasRestatementBitfield18 || tasRestatementBitfield18Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != origClOrdId || origClOrdIdPresent()) && (field != lastShares || lastSharesPresent()) && (field != lastPx || lastPxPresent()) && (field != feeCode || feeCodePresent()) && (field != stopPx || stopPxPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != tradeDate || tradeDatePresent()) && (field != clearingPrice || clearingPricePresent()) && (field != clearingSymbol || clearingSymbolPresent()) && (field != multilegReportingType || multilegReportingTypePresent()) && (field != secondaryExecId || secondaryExecIdPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
+        return (field != tasRestatementBitfield1 || tasRestatementBitfield1Present()) && (field != tasRestatementBitfield2 || tasRestatementBitfield2Present()) && (field != tasRestatementBitfield3 || tasRestatementBitfield3Present()) && (field != tasRestatementBitfield4 || tasRestatementBitfield4Present()) && (field != tasRestatementBitfield5 || tasRestatementBitfield5Present()) && (field != tasRestatementBitfield6 || tasRestatementBitfield6Present()) && (field != tasRestatementBitfield7 || tasRestatementBitfield7Present()) && (field != tasRestatementBitfield8 || tasRestatementBitfield8Present()) && (field != tasRestatementBitfield9 || tasRestatementBitfield9Present()) && (field != tasRestatementBitfield10 || tasRestatementBitfield10Present()) && (field != tasRestatementBitfield11 || tasRestatementBitfield11Present()) && (field != tasRestatementBitfield12 || tasRestatementBitfield12Present()) && (field != tasRestatementBitfield13 || tasRestatementBitfield13Present()) && (field != tasRestatementBitfield14 || tasRestatementBitfield14Present()) && (field != tasRestatementBitfield15 || tasRestatementBitfield15Present()) && (field != tasRestatementBitfield16 || tasRestatementBitfield16Present()) && (field != tasRestatementBitfield17 || tasRestatementBitfield17Present()) && (field != tasRestatementBitfield18 || tasRestatementBitfield18Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != origClOrdId || origClOrdIdPresent()) && (field != lastShares || lastSharesPresent()) && (field != lastPx || lastPxPresent()) && (field != feeCode || feeCodePresent()) && (field != stopPx || stopPxPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != tradeDate || tradeDatePresent()) && (field != clearingPrice || clearingPricePresent()) && (field != clearingSymbol || clearingSymbolPresent()) && (field != multilegReportingType || multilegReportingTypePresent()) && (field != secondaryExecId || secondaryExecIdPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
     }
 
     @Override
@@ -1330,7 +1330,7 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (tasRestatementBitfield1Present() ? TasRestatementBitfield1Field.BYTE_LENGTH : 0) + (tasRestatementBitfield2Present() ? TasRestatementBitfield2Field.BYTE_LENGTH : 0) + (tasRestatementBitfield3Present() ? TasRestatementBitfield3Field.BYTE_LENGTH : 0) + (tasRestatementBitfield4Present() ? TasRestatementBitfield4Field.BYTE_LENGTH : 0) + (tasRestatementBitfield5Present() ? TasRestatementBitfield5Field.BYTE_LENGTH : 0) + (tasRestatementBitfield6Present() ? TasRestatementBitfield6Field.BYTE_LENGTH : 0) + (tasRestatementBitfield7Present() ? TasRestatementBitfield7Field.BYTE_LENGTH : 0) + (tasRestatementBitfield8Present() ? TasRestatementBitfield8Field.BYTE_LENGTH : 0) + (tasRestatementBitfield9Present() ? TasRestatementBitfield9Field.BYTE_LENGTH : 0) + (tasRestatementBitfield10Present() ? TasRestatementBitfield10Field.BYTE_LENGTH : 0) + (tasRestatementBitfield11Present() ? TasRestatementBitfield11Field.BYTE_LENGTH : 0) + (tasRestatementBitfield12Present() ? TasRestatementBitfield12Field.BYTE_LENGTH : 0) + (tasRestatementBitfield13Present() ? TasRestatementBitfield13Field.BYTE_LENGTH : 0) + (tasRestatementBitfield14Present() ? TasRestatementBitfield14Field.BYTE_LENGTH : 0) + (tasRestatementBitfield15Present() ? TasRestatementBitfield15Field.BYTE_LENGTH : 0) + (tasRestatementBitfield16Present() ? TasRestatementBitfield16Field.BYTE_LENGTH : 0) + (tasRestatementBitfield17Present() ? TasRestatementBitfield17Field.BYTE_LENGTH : 0) + (tasRestatementBitfield18Present() ? TasRestatementBitfield18Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (origClOrdIdPresent() ? OrigClOrdIdField.BYTE_LENGTH : 0) + (lastSharesPresent() ? LastSharesField.BYTE_LENGTH : 0) + (lastPxPresent() ? LastPxField.BYTE_LENGTH : 0) + (feeCodePresent() ? FeeCodeField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (tradeDatePresent() ? TradeDateField.BYTE_LENGTH : 0) + (clearingPricePresent() ? ClearingPriceField.BYTE_LENGTH : 0) + (clearingSymbolPresent() ? ClearingSymbolField.BYTE_LENGTH : 0) + (multilegReportingTypePresent() ? MultilegReportingTypeField.BYTE_LENGTH : 0) + (secondaryExecIdPresent() ? SecondaryExecIdField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (tasRestatementBitfield1Present() ? TasRestatementBitfield1Field.BYTE_LENGTH : 0) + (tasRestatementBitfield2Present() ? TasRestatementBitfield2Field.BYTE_LENGTH : 0) + (tasRestatementBitfield3Present() ? TasRestatementBitfield3Field.BYTE_LENGTH : 0) + (tasRestatementBitfield4Present() ? TasRestatementBitfield4Field.BYTE_LENGTH : 0) + (tasRestatementBitfield5Present() ? TasRestatementBitfield5Field.BYTE_LENGTH : 0) + (tasRestatementBitfield6Present() ? TasRestatementBitfield6Field.BYTE_LENGTH : 0) + (tasRestatementBitfield7Present() ? TasRestatementBitfield7Field.BYTE_LENGTH : 0) + (tasRestatementBitfield8Present() ? TasRestatementBitfield8Field.BYTE_LENGTH : 0) + (tasRestatementBitfield9Present() ? TasRestatementBitfield9Field.BYTE_LENGTH : 0) + (tasRestatementBitfield10Present() ? TasRestatementBitfield10Field.BYTE_LENGTH : 0) + (tasRestatementBitfield11Present() ? TasRestatementBitfield11Field.BYTE_LENGTH : 0) + (tasRestatementBitfield12Present() ? TasRestatementBitfield12Field.BYTE_LENGTH : 0) + (tasRestatementBitfield13Present() ? TasRestatementBitfield13Field.BYTE_LENGTH : 0) + (tasRestatementBitfield14Present() ? TasRestatementBitfield14Field.BYTE_LENGTH : 0) + (tasRestatementBitfield15Present() ? TasRestatementBitfield15Field.BYTE_LENGTH : 0) + (tasRestatementBitfield16Present() ? TasRestatementBitfield16Field.BYTE_LENGTH : 0) + (tasRestatementBitfield17Present() ? TasRestatementBitfield17Field.BYTE_LENGTH : 0) + (tasRestatementBitfield18Present() ? TasRestatementBitfield18Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (origClOrdIdPresent() ? OrigClOrdIdField.BYTE_LENGTH : 0) + (lastSharesPresent() ? LastSharesField.BYTE_LENGTH : 0) + (lastPxPresent() ? LastPxField.BYTE_LENGTH : 0) + (feeCodePresent() ? FeeCodeField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (tradeDatePresent() ? TradeDateField.BYTE_LENGTH : 0) + (clearingPricePresent() ? ClearingPriceField.BYTE_LENGTH : 0) + (clearingSymbolPresent() ? ClearingSymbolField.BYTE_LENGTH : 0) + (multilegReportingTypePresent() ? MultilegReportingTypeField.BYTE_LENGTH : 0) + (secondaryExecIdPresent() ? SecondaryExecIdField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1430,7 +1430,7 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
         if (minQtyPresent()) {
             cursor += 4;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (capacityPresent()) {
@@ -1755,11 +1755,11 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -2044,8 +2044,8 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
         if (minQtyPresent() != minQty.hasValue()) {
             throw new IllegalStateException(minQty.hasValue() ? "minQty holds a value the fields before it leave off the wire" : "minQty holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -2196,8 +2196,8 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
         if (minQtyPresent()) {
             cursor = minQty.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -2375,7 +2375,7 @@ public final class TasRestatementNewOrderMessageMessage implements Message {
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "Account" -> Optional.of(account);
             case "ClearingFirm" -> Optional.of(clearingFirm);

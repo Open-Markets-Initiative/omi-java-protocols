@@ -82,8 +82,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `TechnicalRejectMessage` | `messages.application` |  | 17 |
 | `TradeBustNotificationMessage` | `messages.application` |  | 69 |
 | `UserNotificationMessage` | `messages.application` |  | 33 |
-| `HeartbeatMessage` | `messages.application` |  | 0 |
-| `TestRequestMessage` | `messages.application` |  | 0 |
+| `HeartbeatMessage` | `messages.session` |  | 0 |
+| `TestRequestMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

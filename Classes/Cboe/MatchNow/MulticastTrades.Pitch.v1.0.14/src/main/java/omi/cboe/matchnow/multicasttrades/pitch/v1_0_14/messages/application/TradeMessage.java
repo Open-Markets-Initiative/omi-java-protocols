@@ -10,7 +10,6 @@ import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.BuyBrokerNumberFie
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.ExecutionIdField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.PriceField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.QuantityField;
-import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.ReservedField2;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.SellBrokerNumberField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.SymbolField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.TimestampField;
@@ -37,6 +36,13 @@ public final class TradeMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Trade Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 52, 2 };
 
     /**
      * Time the message was generated.
@@ -89,14 +95,9 @@ public final class TradeMessage implements Message {
     private final TradeFlagsField tradeFlags = new TradeFlagsField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField2 reserved = new ReservedField2();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, symbol, quantity, price, executionId, buyBrokerNumber, sellBrokerNumber, totalVolume, tradeCondition, tradeFlags, reserved);
+    private final List<Field> fields = List.of(timestampField, symbol, quantity, price, executionId, buyBrokerNumber, sellBrokerNumber, totalVolume, tradeCondition, tradeFlags);
 
     private byte[] buffer;
 
@@ -192,15 +193,6 @@ public final class TradeMessage implements Message {
         return tradeFlags;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField2 reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -219,7 +211,7 @@ public final class TradeMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -288,7 +280,8 @@ public final class TradeMessage implements Message {
             return false;
         }
         cursor += TradeFlagsField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -305,7 +298,12 @@ public final class TradeMessage implements Message {
         cursor = totalVolume.encode(data, cursor);
         cursor = tradeCondition.encode(data, cursor);
         cursor = tradeFlags.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 54) {
+            System.arraycopy(buffer, 52, data, cursor, 2); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
+        }
+        cursor += 2;
         return cursor;
     }
 
@@ -396,7 +394,6 @@ public final class TradeMessage implements Message {
             case "TotalVolume" -> Optional.of(totalVolume);
             case "TradeCondition" -> Optional.of(tradeCondition);
             case "TradeFlags" -> Optional.of(tradeFlags);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

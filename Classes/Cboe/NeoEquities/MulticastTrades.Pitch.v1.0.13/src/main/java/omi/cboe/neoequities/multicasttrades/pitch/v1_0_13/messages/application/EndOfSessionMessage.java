@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.neoequities.multicasttrades.pitch.v1_0_13.fields.ReservedField;
 import omi.cboe.neoequities.multicasttrades.pitch.v1_0_13.types.Field;
 import omi.cboe.neoequities.multicasttrades.pitch.v1_0_13.types.Message;
 import omi.cboe.neoequities.multicasttrades.pitch.v1_0_13.types.PrintOptions;
@@ -29,27 +28,20 @@ public final class EndOfSessionMessage implements Message {
     public static final String NAME = "End Of Session Message";
 
     /**
-     * Reserved (undefined).
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private final ReservedField reserved = new ReservedField();
+    private static final int[] PADDING = { 0, 4 };
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved);
+    private final List<Field> fields = List.of();
 
     private byte[] buffer;
 
     private boolean decoded;
-
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
 
     @Override
     public Optional<Character> type() {
@@ -69,7 +61,7 @@ public final class EndOfSessionMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -93,19 +85,19 @@ public final class EndOfSessionMessage implements Message {
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
-            return false;
-        }
-
-        int cursor = offset;
-        return reserved.parse(data, cursor);
+        return offset >= 0 && end <= data.length && end - offset >= BYTE_LENGTH;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 4) {
+            System.arraycopy(buffer, 0, data, cursor, 4); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 4, (byte) 0); // padding
+        }
+        cursor += 4;
         return cursor;
     }
 
@@ -185,7 +177,7 @@ public final class EndOfSessionMessage implements Message {
 
     @Override
     public Optional<Field> field(String name) {
-        return "Reserved".equals(name) ? Optional.of(reserved) : Optional.empty();
+        return Optional.empty();
     }
 
     @Override

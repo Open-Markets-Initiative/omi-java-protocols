@@ -12,32 +12,32 @@ public enum LiquidityFlag {
     /**
      * Added
      */
-    ADDED_A('A', "Added"),
+    ADDED('A', "Added"),
 
     /**
      * Removed
      */
-    REMOVED_R('R', "Removed"),
+    REMOVED('R', "Removed"),
 
     /**
      * Non-displayed adding liquidity
      */
-    NON_DISPLAYED('J', "Non-displayed adding liquidity"),
+    NON_DISPLAYED_AND_ADDED_LIQUIDITY('J', "Non-displayed adding liquidity"),
 
     /**
      * Removed liquidity at a midpoint
      */
-    REMOVED_M('m', "Removed liquidity at a midpoint"),
+    REMOVED_LIQUIDITY_AT_A_MIDPOINT('m', "Removed liquidity at a midpoint"),
 
     /**
      * Added liquidity via a midpoint order
      */
-    ADDED_K('k', "Added liquidity via a midpoint order"),
+    ADDED_LIQUIDITY_VIA_A_MIDPOINT_ORDER('k', "Added liquidity via a midpoint order"),
 
     /**
      * RPI (Retail Price Improving) order provides liquidity
      */
-    RPI('j', "RPI (Retail Price Improving) order provides liquidity"),
+    RPI_ORDER_PROVIDES_LIQUIDITY('j', "RPI (Retail Price Improving) order provides liquidity"),
 
     /**
      * RMO Retail Order removes RPI liquidity
@@ -109,12 +109,12 @@ public enum LiquidityFlag {
      */
     public static Optional<LiquidityFlag> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(ADDED_A);
-            case 'R' -> Optional.of(REMOVED_R);
-            case 'J' -> Optional.of(NON_DISPLAYED);
-            case 'm' -> Optional.of(REMOVED_M);
-            case 'k' -> Optional.of(ADDED_K);
-            case 'j' -> Optional.of(RPI);
+            case 'A' -> Optional.of(ADDED);
+            case 'R' -> Optional.of(REMOVED);
+            case 'J' -> Optional.of(NON_DISPLAYED_AND_ADDED_LIQUIDITY);
+            case 'm' -> Optional.of(REMOVED_LIQUIDITY_AT_A_MIDPOINT);
+            case 'k' -> Optional.of(ADDED_LIQUIDITY_VIA_A_MIDPOINT_ORDER);
+            case 'j' -> Optional.of(RPI_ORDER_PROVIDES_LIQUIDITY);
             case 'r' -> Optional.of(RMO_RETAIL_ORDER_REMOVES_RPI_LIQUIDITY);
             case 't' -> Optional.of(RMO_RETAIL_ORDER_REMOVES_PRICE_IMPROVING_NON_DISPLAYED_LIQUIDITY_OTHER_THAN_RPI_LIQUIDITY);
             case 'q' -> Optional.of(RMO_RETAIL_ORDER_REMOVES_NON_RPI_MIDPOINT_LIQUIDITY);

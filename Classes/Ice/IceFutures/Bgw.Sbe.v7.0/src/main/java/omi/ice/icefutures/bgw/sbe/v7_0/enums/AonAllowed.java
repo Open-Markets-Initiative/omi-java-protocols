@@ -17,7 +17,12 @@ public enum AonAllowed {
     /**
      * True
      */
-    TRUE((short) 1, "True");
+    TRUE((short) 1, "True"),
+
+    /**
+     * aonAllowed
+     */
+    NO_VALUE((short) 255, "aonAllowed");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum AonAllowed {
         return switch (wire) {
             case 0 -> Optional.of(FALSE);
             case 1 -> Optional.of(TRUE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

@@ -163,7 +163,7 @@ public final class RoundTrip {
         random(wire, random, 4);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, count == entries ? Math.min(entries, 5) : count, 1, true);
+        count(wire, count == entries ? Math.min(entries, 5) : count, 1, false);
         random(wire, random, 1);
         for (int entry0 = 0; entry0 < Math.min(entries, 5); entry0++) {
             random(wire, random, 8);
@@ -186,7 +186,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, count == entries ? Math.min(entries, 15) : count, 1, true);
+        count(wire, count == entries ? Math.min(entries, 15) : count, 1, false);
         random(wire, random, 8);
         random(wire, random, 4);
         random(wire, random, 4);
@@ -211,7 +211,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 8);
         random(wire, random, 8);
-        count(wire, count == entries ? Math.min(entries, 15) : count, 1, true);
+        count(wire, count == entries ? Math.min(entries, 15) : count, 1, false);
         random(wire, random, 7);
         for (int entry0 = 0; entry0 < Math.min(entries, 15); entry0++) {
             random(wire, random, 8);

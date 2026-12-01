@@ -2,7 +2,7 @@ package omi.nasdaq.ntxequities.orders.ouch.v4_2.dispatch;
 
 import java.util.Optional;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AcceptedMessage;
-import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCanceledMessage;
+import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCancelledMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.BrokenTradeMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelPendingMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelRejectMessage;
@@ -43,7 +43,7 @@ public final class SequencedMessageDispatch {
         } else if (sequencedMessageType == 'C') {
             message = new CanceledMessage();
         } else if (sequencedMessageType == 'D') {
-            message = new AiqCanceledMessage();
+            message = new AiqCancelledMessage();
         } else if (sequencedMessageType == 'E') {
             message = new ExecutedMessage();
         } else if (sequencedMessageType == 'B') {

@@ -10,19 +10,19 @@ import java.util.Optional;
 public enum OptionType {
 
     /**
-     * Call
+     * Call Options
      */
-    CALL('C', "Call"),
+    CALL_OPTIONS('C', "Call Options"),
 
     /**
-     * Put
+     * Put Options
      */
-    PUT('P', "Put"),
+    PUT_OPTIONS('P', "Put Options"),
 
     /**
-     * Na When
+     * Na When Instrument Type Not Equal To O
      */
-    NA_WHEN('N', "Na When");
+    NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O('N', "Na When Instrument Type Not Equal To O");
 
     private final char wire;
 
@@ -59,9 +59,9 @@ public enum OptionType {
      */
     public static Optional<OptionType> fromWire(char wire) {
         return switch (wire) {
-            case 'C' -> Optional.of(CALL);
-            case 'P' -> Optional.of(PUT);
-            case 'N' -> Optional.of(NA_WHEN);
+            case 'C' -> Optional.of(CALL_OPTIONS);
+            case 'P' -> Optional.of(PUT_OPTIONS);
+            case 'N' -> Optional.of(NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O);
             default -> Optional.empty();
         };
     }

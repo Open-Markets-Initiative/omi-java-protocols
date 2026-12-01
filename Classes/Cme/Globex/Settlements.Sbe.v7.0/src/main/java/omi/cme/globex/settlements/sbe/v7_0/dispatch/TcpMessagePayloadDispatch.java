@@ -1,10 +1,10 @@
 package omi.cme.globex.settlements.sbe.v7_0.dispatch;
 
 import java.util.Optional;
-import omi.cme.globex.settlements.sbe.v7_0.messages.application.AdminHeartbeat;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshHighLow;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshSettle;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshVoi;
+import omi.cme.globex.settlements.sbe.v7_0.messages.session.AdminHeartbeat;
 import omi.cme.globex.settlements.sbe.v7_0.types.Message;
 
 /**

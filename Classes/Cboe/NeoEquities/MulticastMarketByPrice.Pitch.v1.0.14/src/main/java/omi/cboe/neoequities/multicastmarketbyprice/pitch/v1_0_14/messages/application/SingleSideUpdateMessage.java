@@ -9,7 +9,6 @@ import java.util.Optional;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.OrderBookTypeField;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.PriceField;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.QuantityField;
-import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.ReservedField2;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.SideIndicatorField;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.SymbolField;
 import omi.cboe.neoequities.multicastmarketbyprice.pitch.v1_0_14.fields.TimestampField;
@@ -33,6 +32,13 @@ public final class SingleSideUpdateMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Single Side Update Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 36, 1 };
 
     /**
      * Time the message was generated.
@@ -65,14 +71,9 @@ public final class SingleSideUpdateMessage implements Message {
     private final PriceField price = new PriceField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField2 reserved = new ReservedField2();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, orderBookType, symbol, sideIndicator, quantity, price, reserved);
+    private final List<Field> fields = List.of(timestampField, orderBookType, symbol, sideIndicator, quantity, price);
 
     private byte[] buffer;
 
@@ -132,15 +133,6 @@ public final class SingleSideUpdateMessage implements Message {
         return price;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField2 reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -159,7 +151,7 @@ public final class SingleSideUpdateMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -212,7 +204,8 @@ public final class SingleSideUpdateMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -225,7 +218,12 @@ public final class SingleSideUpdateMessage implements Message {
         cursor = sideIndicator.encode(data, cursor);
         cursor = quantity.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 37) {
+            System.arraycopy(buffer, 36, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -312,7 +310,6 @@ public final class SingleSideUpdateMessage implements Message {
             case "SideIndicator" -> Optional.of(sideIndicator);
             case "Quantity" -> Optional.of(quantity);
             case "Price" -> Optional.of(price);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

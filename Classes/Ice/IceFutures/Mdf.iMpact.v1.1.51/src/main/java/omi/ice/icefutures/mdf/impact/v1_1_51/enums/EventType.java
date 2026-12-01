@@ -12,7 +12,17 @@ public enum EventType {
     /**
      * Implication Disabled For The Market
      */
-    IMPLICATION_DISABLED_FOR_THE_MARKET('A', "Implication Disabled For The Market");
+    IMPLICATION_DISABLED_FOR_THE_MARKET('A', "Implication Disabled For The Market"),
+
+    /**
+     * TRF Market Update
+     */
+    TRF_MARKET_UPDATE('B', "TRF Market Update"),
+
+    /**
+     * TPL Hold Exit
+     */
+    TPL_HOLD_EXIT('C', "TPL Hold Exit");
 
     private final char wire;
 
@@ -48,6 +58,11 @@ public enum EventType {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<EventType> fromWire(char wire) {
-        return wire == 'A' ? Optional.of(IMPLICATION_DISABLED_FOR_THE_MARKET) : Optional.empty();
+        return switch (wire) {
+            case 'A' -> Optional.of(IMPLICATION_DISABLED_FOR_THE_MARKET);
+            case 'B' -> Optional.of(TRF_MARKET_UPDATE);
+            case 'C' -> Optional.of(TPL_HOLD_EXIT);
+            default -> Optional.empty();
+        };
     }
 }

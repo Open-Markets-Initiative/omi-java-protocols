@@ -167,7 +167,17 @@ public enum BidRejectReason {
     /**
      * only cancel-only orders can be submitted
      */
-    CANCEL_ONLY((byte) 31, "only cancel-only orders can be submitted");
+    CANCEL_ONLY((byte) 31, "only cancel-only orders can be submitted"),
+
+    /**
+     * instrument not in portfolio whitelist
+     */
+    PORTFOLIO_INSTRUMENT_NOT_ALLOWED((byte) 32, "instrument not in portfolio whitelist"),
+
+    /**
+     * portfolio is MMP-only; only MMP orders and mass quotes are accepted
+     */
+    MMP_REQUIRED((byte) 33, "portfolio is MMP-only; only MMP orders and mass quotes are accepted");
 
     private final byte wire;
 
@@ -236,6 +246,8 @@ public enum BidRejectReason {
             case 29 -> Optional.of(MEMBER_SPEED_BUMP_LIMIT_EXCEEDED);
             case 30 -> Optional.of(MMP_MIN_FREEZE_TIME_NOT_ELAPSED);
             case 31 -> Optional.of(CANCEL_ONLY);
+            case 32 -> Optional.of(PORTFOLIO_INSTRUMENT_NOT_ALLOWED);
+            case 33 -> Optional.of(MMP_REQUIRED);
             default -> Optional.empty();
         };
     }

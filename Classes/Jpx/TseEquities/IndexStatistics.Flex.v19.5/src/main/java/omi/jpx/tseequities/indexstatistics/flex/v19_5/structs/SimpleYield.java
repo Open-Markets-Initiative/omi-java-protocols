@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleYieldCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleYieldValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -31,7 +31,7 @@ public final class SimpleYield implements GroupEntry {
     /**
      * Indicates the simple yield. Unit: 1/100%
      */
-    private final SimpleYieldCField simpleYieldC = new SimpleYieldCField();
+    private final SimpleYieldValueField simpleYieldValue = new SimpleYieldValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -41,7 +41,7 @@ public final class SimpleYield implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(simpleYieldC, sign);
+    private final List<Field> fields = List.of(simpleYieldValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class SimpleYield implements GroupEntry {
     /**
      * Indicates the simple yield. Unit: 1/100%
      *
-     * @return the SimpleYieldC field
+     * @return the SimpleYieldValue field
      */
-    public SimpleYieldCField simpleYieldC() {
-        return simpleYieldC;
+    public SimpleYieldValueField simpleYieldValue() {
+        return simpleYieldValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class SimpleYield implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!simpleYieldC.parse(data, cursor)) {
+        if (!simpleYieldValue.parse(data, cursor)) {
             return false;
         }
-        cursor += SimpleYieldCField.BYTE_LENGTH;
+        cursor += SimpleYieldValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class SimpleYield implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = simpleYieldC.encode(data, cursor);
+        cursor = simpleYieldValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class SimpleYield implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SimpleYieldC" -> Optional.of(simpleYieldC);
+            case "SimpleYieldValue" -> Optional.of(simpleYieldValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

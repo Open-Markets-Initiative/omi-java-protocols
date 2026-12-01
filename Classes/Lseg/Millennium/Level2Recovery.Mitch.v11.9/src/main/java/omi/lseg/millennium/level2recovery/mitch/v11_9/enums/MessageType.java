@@ -40,6 +40,11 @@ public enum MessageType {
     LOGOUT_REQUEST_MESSAGE((short) 5, "Used by the client to log out of the recovery channel."),
 
     /**
+     * Sent by the server for every second for which at least one application message is generated.
+     */
+    TIME_MESSAGE((short) 84, "Sent by the server for every second for which at least one application message is generated."),
+
+    /**
      * Indicates the trading session (pre-opening, regular trading, etc.) that currently applies to an instrument.
      */
     SYMBOL_STATUS_MESSAGE((short) 72, "Indicates the trading session (pre-opening, regular trading, etc.) that currently applies to an instrument."),
@@ -95,6 +100,7 @@ public enum MessageType {
             case 130 -> Optional.of(SNAPSHOT_RESPONSE_MESSAGE);
             case 131 -> Optional.of(SNAPSHOT_COMPLETE_MESSAGE);
             case 5 -> Optional.of(LOGOUT_REQUEST_MESSAGE);
+            case 84 -> Optional.of(TIME_MESSAGE);
             case 72 -> Optional.of(SYMBOL_STATUS_MESSAGE);
             case 65 -> Optional.of(ADD_ORDER_MESSAGE);
             case 70 -> Optional.of(ADD_ATTRIBUTED_ORDER_MESSAGE);

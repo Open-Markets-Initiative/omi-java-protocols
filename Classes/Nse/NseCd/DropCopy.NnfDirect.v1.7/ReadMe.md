@@ -22,22 +22,6 @@ if (message.parseFrom(data, offset)) {
 }
 ```
 
-Read one side of a TCP connection. Append its bytes in order, as they arrive; `ClientPacketStream` holds a record split across appends until the rest arrives, and gives each whole one decoded:
-
-```java
-import omi.nse.nsecd.dropcopy.nnfdirect.v1_7.dispatch.ClientPacketStream;
-import omi.nse.nsecd.dropcopy.nnfdirect.v1_7.types.Message;
-
-ClientPacketStream stream = new ClientPacketStream();
-for (ClientPacketStream.Record record : stream.append(bytes, 0, bytes.length)) {
-    for (Message message : record.decoded().messages()) {
-        System.out.println(message);
-    }
-}
-```
-
-Each side of the connection has its own stream: `ClientPacketStream`, `ServerPacketStream`. A record stating a length that is not valid fails the stream, which then reads nothing more.
-
 ## Messages
 
 Each message class carries its wire length as `BYTE_LENGTH`, and its type as `MESSAGE_TYPE` where the protocol selects messages by a type code.
@@ -61,7 +45,6 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Task | Reads | Description |
 | --- | --- | --- |
 | `roundTrip` |  | Program that decodes deterministic bytes into each message at a non-zero offset and requires it to encode back to the same bytes, decode again to an equal message, clear, and refuse a buffer too short to hold it. Runs as part of `check`. |
-| `captureTest` | pcap or pcap-ng | Program that walks every UDP datagram of a capture through the `PacketDecoder`, and the records of every TCP connection through the stream of the side sending them, and requires every message to encode back to its own bytes. Not part of `check`, since it needs a capture: `-Pcapture` names it, and `-Pstrict` makes a datagram or record the decoder cannot walk, or a message of a type it does not decode, an error. A TCP connection missing bytes, or ending in bytes that make no whole record, is always an error. |
 
 ## Build
 

@@ -7,7 +7,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * Indicates the number of shares that represent a round lot for the issue
+ * Denotes the number of shares that represent a round lot for the issue
  *
  * <p>An unsigned 32-bit big-endian integer, widened to long.</p>
  */

@@ -19,7 +19,7 @@ import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.MarketCategoryField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.RoundLotSizeField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.RoundLotsOnlyField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.ShortSaleThresholdIndicatorField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.StockAlphaField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.types.Field;
@@ -61,7 +61,7 @@ public final class StockDirectoryMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphaField stockAlpha = new StockAlphaField();
+    private final StockField stock = new StockField();
 
     /**
      * Indicates Listing market or listing market tier for the issue
@@ -131,7 +131,7 @@ public final class StockDirectoryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, stockAlpha, marketCategory, financialStatusIndicator, roundLotSize, roundLotsOnly, issueClassification, issueSubType, authenticity, shortSaleThresholdIndicator, ipoFlag, luldReferencePriceTier, etpFlag, etpLeverageFactor, inverseIndicator);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, stock, marketCategory, financialStatusIndicator, roundLotSize, roundLotsOnly, issueClassification, issueSubType, authenticity, shortSaleThresholdIndicator, ipoFlag, luldReferencePriceTier, etpFlag, etpLeverageFactor, inverseIndicator);
 
     private byte[] buffer;
 
@@ -158,10 +158,10 @@ public final class StockDirectoryMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlpha field
+     * @return the Stock field
      */
-    public StockAlphaField stockAlpha() {
-        return stockAlpha;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -336,10 +336,10 @@ public final class StockDirectoryMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!stockAlpha.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphaField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!marketCategory.parse(data, cursor)) {
             return false;
         }
@@ -397,7 +397,7 @@ public final class StockDirectoryMessage implements Message {
         int cursor = offset;
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
-        cursor = stockAlpha.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = marketCategory.encode(data, cursor);
         cursor = financialStatusIndicator.encode(data, cursor);
         cursor = roundLotSize.encode(data, cursor);
@@ -493,7 +493,7 @@ public final class StockDirectoryMessage implements Message {
         return switch (name) {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
-            case "StockAlpha" -> Optional.of(stockAlpha);
+            case "Stock" -> Optional.of(stock);
             case "MarketCategory" -> Optional.of(marketCategory);
             case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);
             case "RoundLotSize" -> Optional.of(roundLotSize);

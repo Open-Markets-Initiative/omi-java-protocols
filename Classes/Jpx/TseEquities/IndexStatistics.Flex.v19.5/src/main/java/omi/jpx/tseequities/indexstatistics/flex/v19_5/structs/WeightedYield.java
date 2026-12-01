@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.WeightedYieldCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.WeightedYieldValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -31,7 +31,7 @@ public final class WeightedYield implements GroupEntry {
     /**
      * Indicates the weighted yield. Unit: 1/100%
      */
-    private final WeightedYieldCField weightedYieldC = new WeightedYieldCField();
+    private final WeightedYieldValueField weightedYieldValue = new WeightedYieldValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -41,7 +41,7 @@ public final class WeightedYield implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(weightedYieldC, sign);
+    private final List<Field> fields = List.of(weightedYieldValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class WeightedYield implements GroupEntry {
     /**
      * Indicates the weighted yield. Unit: 1/100%
      *
-     * @return the WeightedYieldC field
+     * @return the WeightedYieldValue field
      */
-    public WeightedYieldCField weightedYieldC() {
-        return weightedYieldC;
+    public WeightedYieldValueField weightedYieldValue() {
+        return weightedYieldValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class WeightedYield implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!weightedYieldC.parse(data, cursor)) {
+        if (!weightedYieldValue.parse(data, cursor)) {
             return false;
         }
-        cursor += WeightedYieldCField.BYTE_LENGTH;
+        cursor += WeightedYieldValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class WeightedYield implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = weightedYieldC.encode(data, cursor);
+        cursor = weightedYieldValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class WeightedYield implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "WeightedYieldC" -> Optional.of(weightedYieldC);
+            case "WeightedYieldValue" -> Optional.of(weightedYieldValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

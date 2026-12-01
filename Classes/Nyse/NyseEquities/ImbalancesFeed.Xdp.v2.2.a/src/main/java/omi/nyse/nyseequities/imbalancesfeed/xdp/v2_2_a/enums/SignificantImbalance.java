@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum SignificantImbalance {
 
     /**
-     * Not Applicable
+     * Not significant, or not applicable (default till a future implementation date)
      */
-    NOT_APPLICABLE(' ', "Not Applicable"),
+    NOT_SIGNIFICANT(' ', "Not significant, or not applicable (default till a future implementation date)"),
 
     /**
-     * Yes
+     * The current Imbalance is significant
      */
-    YES('Y', "Yes");
+    SIGNIFICANT('Y', "The current Imbalance is significant");
 
     private final char wire;
 
@@ -54,8 +54,8 @@ public enum SignificantImbalance {
      */
     public static Optional<SignificantImbalance> fromWire(char wire) {
         return switch (wire) {
-            case ' ' -> Optional.of(NOT_APPLICABLE);
-            case 'Y' -> Optional.of(YES);
+            case ' ' -> Optional.of(NOT_SIGNIFICANT);
+            case 'Y' -> Optional.of(SIGNIFICANT);
             default -> Optional.empty();
         };
     }

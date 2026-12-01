@@ -22,37 +22,42 @@ public enum RiskResetResult {
     /**
      * Rejected; exceeds firm reset limit
      */
-    REJECTED_70('F', "Rejected; exceeds firm reset limit"),
+    REJECTED_EXCEEDS_FIRM_RESET_LIMIT('F', "Rejected; exceeds firm reset limit"),
 
     /**
      * Rejected; exceeds Custom Group ID limit
      */
-    REJECTED_67('C', "Rejected; exceeds Custom Group ID limit"),
+    REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT('C', "Rejected; exceeds Custom Group ID limit"),
 
     /**
      * Rejected; empty ResetRisk field
      */
-    REJECTED_69('E', "Rejected; empty ResetRisk field"),
+    REJECTED_EMPTY_RESETRISK_FIELD('E', "Rejected; empty ResetRisk field"),
 
     /**
      * Rejected; Incorrect data center
      */
-    REJECTED_73('I', "Rejected; Incorrect data center"),
+    REJECTED_INCORRECT_DATA_CENTER('I', "Rejected; Incorrect data center"),
 
     /**
      * Rejected; exceeds product level reset limit
      */
-    REJECTED_83('S', "Rejected; exceeds product level reset limit"),
+    REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT('S', "Rejected; exceeds product level reset limit"),
 
     /**
      * Rejected; invalid RiskRoot
      */
-    REJECTED_85('U', "Rejected; invalid RiskRoot"),
+    REJECTED_INVALID_RISKROOT('U', "Rejected; invalid RiskRoot"),
 
     /**
      * Rejected; invalid EFID/ClearingFirm
      */
-    REJECTED_99('c', "Rejected; invalid EFID/ClearingFirm");
+    REJECTED_INVALID_EFID_OR_CLEARINGFIRM('c', "Rejected; invalid EFID/ClearingFirm"),
+
+    /**
+     * Rejected; in replay
+     */
+    REJECTED_IN_REPLAY('y', "Rejected; in replay");
 
     private final char wire;
 
@@ -91,13 +96,14 @@ public enum RiskResetResult {
         return switch (wire) {
             case ' ' -> Optional.of(IGNORED);
             case 'Y' -> Optional.of(SUCCESS);
-            case 'F' -> Optional.of(REJECTED_70);
-            case 'C' -> Optional.of(REJECTED_67);
-            case 'E' -> Optional.of(REJECTED_69);
-            case 'I' -> Optional.of(REJECTED_73);
-            case 'S' -> Optional.of(REJECTED_83);
-            case 'U' -> Optional.of(REJECTED_85);
-            case 'c' -> Optional.of(REJECTED_99);
+            case 'F' -> Optional.of(REJECTED_EXCEEDS_FIRM_RESET_LIMIT);
+            case 'C' -> Optional.of(REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT);
+            case 'E' -> Optional.of(REJECTED_EMPTY_RESETRISK_FIELD);
+            case 'I' -> Optional.of(REJECTED_INCORRECT_DATA_CENTER);
+            case 'S' -> Optional.of(REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT);
+            case 'U' -> Optional.of(REJECTED_INVALID_RISKROOT);
+            case 'c' -> Optional.of(REJECTED_INVALID_EFID_OR_CLEARINGFIRM);
+            case 'y' -> Optional.of(REJECTED_IN_REPLAY);
             default -> Optional.empty();
         };
     }

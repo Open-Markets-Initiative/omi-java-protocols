@@ -45,8 +45,8 @@ public final class RoundTrip {
     public static void main(String[] args) {
         checkGrouped(CancelOrderV2Message::new, RoundTrip::wire0, true, true, false, 1, 0);
         checkGrouped(CancelRejectedV2Message::new, RoundTrip::wire1, true, true, false, 1, 0);
-        checkGrouped(LoginRequestV2Message::new, RoundTrip::wire2, true, true, true, 1, 0);
-        checkGrouped(LoginResponseV2Message::new, RoundTrip::wire3, true, true, true, 1, 0);
+        checkGrouped(LoginRequestV2Message::new, RoundTrip::wire2, true, true, true, 8, 0);
+        checkGrouped(LoginResponseV2Message::new, RoundTrip::wire3, true, true, true, 8, 0);
         checkGrouped(LogoutMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
         check(MassCancelAcknowledgmentV2Message::new);
         checkGrouped(ModifyOrderV2Message::new, RoundTrip::wire5, true, true, false, 1, 0);
@@ -171,7 +171,7 @@ public final class RoundTrip {
     private static byte[] wire0(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 20);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -191,7 +191,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -329,10 +329,25 @@ public final class RoundTrip {
         random(wire, random, 4);
         random(wire, random, 4);
         random(wire, random, 10);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
+            int pick0 = random.nextInt(2);
             random(wire, random, 2);
-            random(wire, random, 1);
+            count(wire, new long[] { 128L, 129L }[pick0], 1, false);
+            if (pick0 == 0) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                    random(wire, random, 4);
+                }
+            } else if (pick0 == 1) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                }
+            }
         }
         return wire.toByteArray();
     }
@@ -343,15 +358,30 @@ public final class RoundTrip {
         random(wire, random, 60);
         random(wire, random, 1);
         random(wire, random, 4);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 4);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
+            int pick1 = random.nextInt(2);
             random(wire, random, 2);
-            random(wire, random, 1);
+            count(wire, new long[] { 128L, 129L }[pick1], 1, false);
+            if (pick1 == 0) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                    random(wire, random, 4);
+                }
+            } else if (pick1 == 1) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                }
+            }
         }
         return wire.toByteArray();
     }
@@ -361,7 +391,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 4);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 4);
@@ -373,7 +403,7 @@ public final class RoundTrip {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 20);
         random(wire, random, 20);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 115L : 0L, 1, true);
         }
@@ -403,7 +433,7 @@ public final class RoundTrip {
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 4);
-        count(wire, entries > 0 ? 9L : 0L, 1, true);
+        count(wire, entries > 0 ? 9L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 255L : 0L, 1, true);
         }
@@ -536,7 +566,7 @@ public final class RoundTrip {
         random(wire, random, 20);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -726,7 +756,7 @@ public final class RoundTrip {
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -919,7 +949,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 4);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1094,7 +1124,7 @@ public final class RoundTrip {
         random(wire, random, 20);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1264,7 +1294,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1425,7 +1455,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1609,14 +1639,14 @@ public final class RoundTrip {
     private static byte[] wire13(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 1);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 21L : 0L, 1, true);
         }
         if (entries > 0) {
             count(wire, entries > 0 ? 61L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 2);
         }
@@ -1662,7 +1692,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             random(wire, random, 1);
         }
@@ -1757,7 +1787,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 4);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -1815,7 +1845,7 @@ public final class RoundTrip {
         if (entries > 0) {
             count(wire, entries > 0 ? 16L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             if (entries > 0) {
                 random(wire, random, 1);
@@ -1904,7 +1934,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -1962,7 +1992,7 @@ public final class RoundTrip {
         if (entries > 0) {
             count(wire, entries > 0 ? 16L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             if (entries > 0) {
                 random(wire, random, 1);
@@ -2037,7 +2067,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -2095,7 +2125,7 @@ public final class RoundTrip {
         if (entries > 0) {
             count(wire, entries > 0 ? 16L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             if (entries > 0) {
                 random(wire, random, 1);
@@ -2162,7 +2192,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -2220,7 +2250,7 @@ public final class RoundTrip {
         if (entries > 0) {
             count(wire, entries > 0 ? 16L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             if (entries > 0) {
                 random(wire, random, 1);
@@ -2285,7 +2315,7 @@ public final class RoundTrip {
         random(wire, random, 20);
         random(wire, random, 4);
         random(wire, random, 8);
-        count(wire, entries > 0 ? 6L : 0L, 1, true);
+        count(wire, entries > 0 ? 6L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 61L : 0L, 1, true);
         }
@@ -2304,7 +2334,7 @@ public final class RoundTrip {
         if (entries > 0) {
             count(wire, entries > 0 ? 48L : 0L, 1, true);
         }
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             if (entries > 0) {
@@ -2427,7 +2457,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             random(wire, random, 1);
         }

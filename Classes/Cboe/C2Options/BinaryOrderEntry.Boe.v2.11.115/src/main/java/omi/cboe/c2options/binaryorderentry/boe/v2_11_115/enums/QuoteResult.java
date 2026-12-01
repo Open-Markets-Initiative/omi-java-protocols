@@ -22,12 +22,12 @@ public enum QuoteResult {
     /**
      * Modified; loss of priority
      */
-    MODIFIED_L('L', "Modified; loss of priority"),
+    MODIFIED_LOSS_OF_PRIORITY('L', "Modified; loss of priority"),
 
     /**
      * Modified; retains priority (size reduction)
      */
-    MODIFIED_R('R', "Modified; retains priority (size reduction)"),
+    MODIFIED_RETAINS_PRIORITY('R', "Modified; retains priority (size reduction)"),
 
     /**
      * No change, matches existing quote
@@ -47,7 +47,7 @@ public enum QuoteResult {
     /**
      * No change, existing constituent series quote modify attempt after cutoff time (C1 only) Cancellation:
      */
-    NO_CHANGE_EXISTING_CONSTITUENT_SERIES_QUOTE('V', "No change, existing constituent series quote modify attempt after cutoff time (C1 only) Cancellation:"),
+    NO_CHANGE_EXISTING_CONSTITUENT_SERIES_QUOTE_MODIFY_ATTEMPT_AFTER_CUTOFF_TIME('V', "No change, existing constituent series quote modify attempt after cutoff time (C1 only) Cancellation:"),
 
     /**
      * User cancelled (zero size/price requested) Rejection:
@@ -72,7 +72,7 @@ public enum QuoteResult {
     /**
      * Risk management firm or Custom Group ID level
      */
-    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID('f', "Risk management firm or Custom Group ID level"),
+    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk management firm or Custom Group ID level"),
 
     /**
      * Rejected, symbol not found
@@ -112,7 +112,7 @@ public enum QuoteResult {
     /**
      * Rejected, attempt to add constituent series quote after cutoff time (C1 only) Additional reasons indicating a reject may be added in the future with no notice.
      */
-    REJECTED_ATTEMPT_TO_ADD_CONSTITUENT_SERIES('v', "Rejected, attempt to add constituent series quote after cutoff time (C1 only) Additional reasons indicating a reject may be added in the future with no notice.");
+    REJECTED_ATTEMPT_TO_ADD_CONSTITUENT_SERIES_QUOTE_AFTER_CUTOFF_TIME('v', "Rejected, attempt to add constituent series quote after cutoff time (C1 only) Additional reasons indicating a reject may be added in the future with no notice.");
 
     private final char wire;
 
@@ -151,17 +151,17 @@ public enum QuoteResult {
         return switch (wire) {
             case 'A' -> Optional.of(NEW_QUOTE);
             case 'I' -> Optional.of(IOC_QUOTE_ACCEPTED);
-            case 'L' -> Optional.of(MODIFIED_L);
-            case 'R' -> Optional.of(MODIFIED_R);
+            case 'L' -> Optional.of(MODIFIED_LOSS_OF_PRIORITY);
+            case 'R' -> Optional.of(MODIFIED_RETAINS_PRIORITY);
             case 'N' -> Optional.of(NO_CHANGE_MATCHES_EXISTING_QUOTE);
             case 'D' -> Optional.of(NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY);
             case 'd' -> Optional.of(MODIFIED_BUT_MAY_REMOVE_LIQUIDITY);
-            case 'V' -> Optional.of(NO_CHANGE_EXISTING_CONSTITUENT_SERIES_QUOTE);
+            case 'V' -> Optional.of(NO_CHANGE_EXISTING_CONSTITUENT_SERIES_QUOTE_MODIFY_ATTEMPT_AFTER_CUTOFF_TIME);
             case 'U' -> Optional.of(USER_CANCELLED);
             case 'a' -> Optional.of(ADMIN);
             case 'O' -> Optional.of(REJECTED_DOESNT_MATCH_A_KNOWN_QUOTE);
             case 'P' -> Optional.of(REJECTED_CANT_POST);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'S' -> Optional.of(REJECTED_SYMBOL_NOT_FOUND);
             case 'p' -> Optional.of(REJECTED_INVALID_PRICE);
             case 'r' -> Optional.of(INVALID_REMOVE);
@@ -169,7 +169,7 @@ public enum QuoteResult {
             case 'u' -> Optional.of(REJECTED_OTHER_REASON);
             case '+' -> Optional.of(RISK_MANAGEMENT_EFID_GROUP_LEVEL);
             case 'c' -> Optional.of(REJECTED_CLOSING_ONLY_SERIES);
-            case 'v' -> Optional.of(REJECTED_ATTEMPT_TO_ADD_CONSTITUENT_SERIES);
+            case 'v' -> Optional.of(REJECTED_ATTEMPT_TO_ADD_CONSTITUENT_SERIES_QUOTE_AFTER_CUTOFF_TIME);
             default -> Optional.empty();
         };
     }

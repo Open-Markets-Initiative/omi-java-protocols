@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Sesm Version
+ * SesM protocol version: 1.0 (right padded with spaces)
  *
  * <p>A 5-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */

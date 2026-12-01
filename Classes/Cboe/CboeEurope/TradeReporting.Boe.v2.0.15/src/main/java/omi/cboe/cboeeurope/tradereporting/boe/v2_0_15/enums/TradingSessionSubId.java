@@ -42,7 +42,12 @@ public enum TradingSessionSubId {
     /**
      * Post Trading 10 = Out of Main Session Trading
      */
-    POST_TRADING((short) 5, "Post Trading 10 = Out of Main Session Trading");
+    POST_TRADING((short) 5, "Post Trading 10 = Out of Main Session Trading"),
+
+    /**
+     * Out of Main Session Trading
+     */
+    OUT_OF_MAIN_SESSION_TRADING((short) 10, "Out of Main Session Trading");
 
     private final short wire;
 
@@ -86,6 +91,7 @@ public enum TradingSessionSubId {
             case 9 -> Optional.of(UNSCHEDULED_AUCTION);
             case 3 -> Optional.of(CONTINUOUS_TRADING);
             case 5 -> Optional.of(POST_TRADING);
+            case 10 -> Optional.of(OUT_OF_MAIN_SESSION_TRADING);
             default -> Optional.empty();
         };
     }

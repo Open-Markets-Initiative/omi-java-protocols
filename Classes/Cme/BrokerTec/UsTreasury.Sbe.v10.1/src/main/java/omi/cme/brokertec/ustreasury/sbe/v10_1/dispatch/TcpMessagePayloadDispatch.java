@@ -1,8 +1,8 @@
 package omi.cme.brokertec.ustreasury.sbe.v10_1.dispatch;
 
 import java.util.Optional;
-import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.application.AdminHeartbeat;
 import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.application.MdIncrementalRefreshBtec;
+import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.session.AdminHeartbeat;
 import omi.cme.brokertec.ustreasury.sbe.v10_1.types.Message;
 
 /**

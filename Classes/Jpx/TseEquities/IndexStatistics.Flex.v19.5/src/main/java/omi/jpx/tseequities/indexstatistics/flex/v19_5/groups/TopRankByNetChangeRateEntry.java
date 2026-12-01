@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ComparisonTypeField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.CurrentPriceCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.CurrentPriceValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.NetChangeRateField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.RankField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.RankedIssueCodeField;
@@ -58,7 +58,7 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
     /**
      * Indicates the current price.
      */
-    private final CurrentPriceCField currentPriceC = new CurrentPriceCField();
+    private final CurrentPriceValueField currentPriceValue = new CurrentPriceValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -83,7 +83,7 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(rank, rankedIssueCode, stateSign, unitFlag, currentPriceC, sign, comparisonType, netChangeRate, secondSign);
+    private final List<Field> fields = List.of(rank, rankedIssueCode, stateSign, unitFlag, currentPriceValue, sign, comparisonType, netChangeRate, secondSign);
 
     private byte[] buffer;
 
@@ -128,10 +128,10 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
     /**
      * Indicates the current price.
      *
-     * @return the CurrentPriceC field
+     * @return the CurrentPriceValue field
      */
-    public CurrentPriceCField currentPriceC() {
-        return currentPriceC;
+    public CurrentPriceValueField currentPriceValue() {
+        return currentPriceValue;
     }
 
     /**
@@ -223,10 +223,10 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!currentPriceC.parse(data, cursor)) {
+        if (!currentPriceValue.parse(data, cursor)) {
             return false;
         }
-        cursor += CurrentPriceCField.BYTE_LENGTH;
+        cursor += CurrentPriceValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
@@ -250,7 +250,7 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
         cursor = rankedIssueCode.encode(data, cursor);
         cursor = stateSign.encode(data, cursor);
         cursor = unitFlag.encode(data, cursor);
-        cursor = currentPriceC.encode(data, cursor);
+        cursor = currentPriceValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         cursor = comparisonType.encode(data, cursor);
         cursor = netChangeRate.encode(data, cursor);
@@ -339,7 +339,7 @@ public final class TopRankByNetChangeRateEntry implements GroupEntry {
             case "RankedIssueCode" -> Optional.of(rankedIssueCode);
             case "StateSign" -> Optional.of(stateSign);
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "CurrentPriceC" -> Optional.of(currentPriceC);
+            case "CurrentPriceValue" -> Optional.of(currentPriceValue);
             case "Sign" -> Optional.of(sign);
             case "ComparisonType" -> Optional.of(comparisonType);
             case "NetChangeRate" -> Optional.of(netChangeRate);

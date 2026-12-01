@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.InstrumentIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyQuantityZeroOptionalField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyOptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.PricePrice4OptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.QuoteTypeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ReservedField;
@@ -55,7 +55,7 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
     /**
      * Order quantity
      */
-    private final OrderQtyQuantityZeroOptionalField orderQtyQuantityZeroOptional = new OrderQtyQuantityZeroOptionalField();
+    private final OrderQtyOptionalField orderQtyOptional = new OrderQtyOptionalField();
 
     /**
      * Type of quote
@@ -70,7 +70,7 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, side, pricePrice4Optional, orderQtyQuantityZeroOptional, quoteType, reserved);
+    private final List<Field> fields = List.of(instrumentId, side, pricePrice4Optional, orderQtyOptional, quoteType, reserved);
 
     private byte[] buffer;
 
@@ -106,10 +106,10 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
     /**
      * Order quantity
      *
-     * @return the OrderQtyQuantityZeroOptional field
+     * @return the OrderQtyOptional field
      */
-    public OrderQtyQuantityZeroOptionalField orderQtyQuantityZeroOptional() {
-        return orderQtyQuantityZeroOptional;
+    public OrderQtyOptionalField orderQtyOptional() {
+        return orderQtyOptional;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
             cursor += PricePrice4OptionalField.BYTE_LENGTH;
         }
         if (known >= 13) {
-            if (!orderQtyQuantityZeroOptional.parse(data, cursor)) {
+            if (!orderQtyOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += OrderQtyQuantityZeroOptionalField.BYTE_LENGTH;
+            cursor += OrderQtyOptionalField.BYTE_LENGTH;
         }
         if (known >= 14) {
             if (!quoteType.parse(data, cursor)) {
@@ -290,7 +290,7 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
             cursor = pricePrice4Optional.encode(data, cursor);
         }
         if (known >= 13) {
-            cursor = orderQtyQuantityZeroOptional.encode(data, cursor);
+            cursor = orderQtyOptional.encode(data, cursor);
         }
         if (known >= 14) {
             cursor = quoteType.encode(data, cursor);
@@ -386,7 +386,7 @@ public final class NewBulkQuoteMessageQuoteUpdatesGroupEntry implements GroupEnt
             case "InstrumentId" -> Optional.of(instrumentId);
             case "Side" -> Optional.of(side);
             case "PricePrice4Optional" -> Optional.of(pricePrice4Optional);
-            case "OrderQtyQuantityZeroOptional" -> Optional.of(orderQtyQuantityZeroOptional);
+            case "OrderQtyOptional" -> Optional.of(orderQtyOptional);
             case "QuoteType" -> Optional.of(quoteType);
             case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();

@@ -1,13 +1,13 @@
 package omi.moex.spectra.optinfoincremental.simba.v9_12_0.dispatch;
 
 import java.util.Optional;
-import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.HeartbeatMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.SecurityDefinitionUpdateReportMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.SecurityGroupStatusMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.SecurityMassStatusMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.SecurityStatusMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.SequenceResetMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.application.TradingSessionStatusMessage;
+import omi.moex.spectra.optinfoincremental.simba.v9_12_0.messages.session.HeartbeatMessage;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.types.Message;
 
 /**

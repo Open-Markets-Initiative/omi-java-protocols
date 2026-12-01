@@ -139,7 +139,7 @@ public final class BestBidMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(timestampField.value());
     }
 
     @Override

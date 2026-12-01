@@ -155,7 +155,7 @@ public final class PhaseQualifierField extends Field {
      *
      * @return bits 11 through 15 of the container
      */
-    public int reserved() {
+    public int reserved12To() {
         return (int) ((value >>> 11) & 0x1FL);
     }
 

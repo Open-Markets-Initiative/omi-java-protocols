@@ -42,7 +42,7 @@ public enum Display {
     /**
      * Mid-Point Peg
      */
-    MID_POINT('M', "Mid-Point Peg"),
+    MID_POINT_PEG('M', "Mid-Point Peg"),
 
     /**
      * Retail Order Type 1
@@ -100,7 +100,7 @@ public enum Display {
             case 'P' -> Optional.of(POST_ONLY);
             case 'I' -> Optional.of(IMBALANCE_ONLY);
             case 'Z' -> Optional.of(CHANGED_TO_NON_DISPLAYED);
-            case 'M' -> Optional.of(MID_POINT);
+            case 'M' -> Optional.of(MID_POINT_PEG);
             case 'O' -> Optional.of(RETAIL_ORDER_TYPE_1);
             case 'T' -> Optional.of(RETAIL_ORDER_TYPE_2);
             case 'Q' -> Optional.of(RETAIL_PRICE_IMPROVEMENT_ORDER);

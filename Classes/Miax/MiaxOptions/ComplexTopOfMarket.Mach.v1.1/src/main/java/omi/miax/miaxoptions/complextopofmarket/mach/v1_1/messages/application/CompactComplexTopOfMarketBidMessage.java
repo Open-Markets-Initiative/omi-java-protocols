@@ -30,12 +30,19 @@ public final class CompactComplexTopOfMarketBidMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 13;
+    public static final int BYTE_LENGTH = 15;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Compact Complex Top Of Market Bid Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 12, 2 };
 
     /**
      * Time at which this product is added/updated on MIAX system today.
@@ -134,7 +141,7 @@ public final class CompactComplexTopOfMarketBidMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -179,6 +186,7 @@ public final class CompactComplexTopOfMarketBidMessage implements Message {
             return false;
         }
         cursor += CompactSizeField.BYTE_LENGTH;
+        cursor += 2; // padding
         return topOfMarketQuoteCondition.parse(data, cursor);
     }
 
@@ -190,6 +198,12 @@ public final class CompactComplexTopOfMarketBidMessage implements Message {
         cursor = strategyId.encode(data, cursor);
         cursor = compactPrice.encode(data, cursor);
         cursor = compactSize.encode(data, cursor);
+        if (buffer != null && buffer.length >= 14) {
+            System.arraycopy(buffer, 12, data, cursor, 2); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
+        }
+        cursor += 2;
         cursor = topOfMarketQuoteCondition.encode(data, cursor);
         return cursor;
     }

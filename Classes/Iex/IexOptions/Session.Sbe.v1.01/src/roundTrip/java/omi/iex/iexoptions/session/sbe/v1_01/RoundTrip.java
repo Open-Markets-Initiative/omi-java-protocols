@@ -4,17 +4,17 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.iex.iexoptions.session.sbe.v1_01.messages.application.ClientHeartbeatMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.GatewayHeartbeatMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.LoginRequestMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.LoginResponseMessage;
-import omi.iex.iexoptions.session.sbe.v1_01.messages.application.LogoutRequestMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.SequencedMessageHeaderMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.SubsessionJoinMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.SubsessionJoinResponseMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.SubsessionLeaveMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.SubsessionLeaveResponseMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.messages.application.TerminateMessage;
+import omi.iex.iexoptions.session.sbe.v1_01.messages.session.ClientHeartbeatMessage;
+import omi.iex.iexoptions.session.sbe.v1_01.messages.session.LogoutRequestMessage;
 import omi.iex.iexoptions.session.sbe.v1_01.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

@@ -17,22 +17,7 @@ public enum TradingCollarVariationType {
     /**
      * Product Collar Percentage Value
      */
-    PRODUCT_COLLAR_PERCENTAGE_VALUE('P', "Product Collar Percentage Value"),
-
-    /**
-     * Standard Calendar Spread
-     */
-    STANDARD_CALENDAR_SPREAD('S', "Standard Calendar Spread"),
-
-    /**
-     * Equity Calendar Spread
-     */
-    EQUITY_CALENDAR_SPREAD('E', "Equity Calendar Spread"),
-
-    /**
-     * Butterfly Spread
-     */
-    BUTTERFLY_SPREAD('B', "Butterfly Spread");
+    PRODUCT_COLLAR_PERCENTAGE_VALUE('P', "Product Collar Percentage Value");
 
     private final char wire;
 
@@ -71,9 +56,6 @@ public enum TradingCollarVariationType {
         return switch (wire) {
             case 'D' -> Optional.of(PRODUCT_DOLLAR_COLLAR_VALUE);
             case 'P' -> Optional.of(PRODUCT_COLLAR_PERCENTAGE_VALUE);
-            case 'S' -> Optional.of(STANDARD_CALENDAR_SPREAD);
-            case 'E' -> Optional.of(EQUITY_CALENDAR_SPREAD);
-            case 'B' -> Optional.of(BUTTERFLY_SPREAD);
             default -> Optional.empty();
         };
     }

@@ -10,39 +10,39 @@ import java.util.Optional;
 public enum MarketId {
 
     /**
-     * Nyse Equities
+     * NYSE Equities
      */
-    NYSE_EQUITIES(1, "Nyse Equities"),
+    NYSE_EQUITIES(1, "NYSE Equities"),
 
     /**
-     * Nyse Arca Equities
+     * NYSE Arca Equities
      */
-    NYSE_ARCA_EQUITIES(3, "Nyse Arca Equities"),
+    NYSE_ARCA_EQUITIES(3, "NYSE Arca Equities"),
 
     /**
-     * Nyse Arca Options
+     * NYSE Arca Options
      */
-    NYSE_ARCA_OPTIONS(4, "Nyse Arca Options"),
+    NYSE_ARCA_OPTIONS(4, "NYSE Arca Options"),
 
     /**
-     * Nyse American Options
+     * NYSE American Options
      */
-    NYSE_AMERICAN_OPTIONS(8, "Nyse American Options"),
+    NYSE_AMERICAN_OPTIONS(8, "NYSE American Options"),
 
     /**
-     * Nyse American Equities
+     * NYSE American Equities
      */
-    NYSE_AMERICAN_EQUITIES(9, "Nyse American Equities"),
+    NYSE_AMERICAN_EQUITIES(9, "NYSE American Equities"),
 
     /**
-     * Nyse National Equities
+     * NYSE National Equities
      */
-    NYSE_NATIONAL_EQUITIES(10, "Nyse National Equities"),
+    NYSE_NATIONAL_EQUITIES(10, "NYSE National Equities"),
 
     /**
-     * Nyse Texas Equities
+     * NYSE Texas Equities
      */
-    NYSE_TEXAS_EQUITIES(11, "Nyse Texas Equities");
+    NYSE_TEXAS_EQUITIES(11, "NYSE Texas Equities");
 
     private final int wire;
 

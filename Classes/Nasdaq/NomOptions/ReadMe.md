@@ -7,11 +7,11 @@ A division of [National Association of Securities Dealers Automated Quotations (
 
 | [Protocol][Omi.Nasdaq.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Nasdaq.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [Bono][Nasdaq.NomOptions.Bono] | [Itch][Omi.Encoding.Itch] | [3.2][Nasdaq.NomOptions.Bono.Itch.v3.2.Parser] | 11/2/2017 | 11,752 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Bono.Itch.v3.2.Url] - [pdf][Nasdaq.NomOptions.Bono.Itch.v3.2.Pdf] |
+| [Bono][Nasdaq.NomOptions.Bono] | [Itch][Omi.Encoding.Itch] | [3.3][Nasdaq.NomOptions.Bono.Itch.v3.3.Parser] | 4/22/2025 | 18,296 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Bono.Itch.v3.3.Url] - [pdf][Nasdaq.NomOptions.Bono.Itch.v3.3.Pdf] |
 | [Cti][Nasdaq.NomOptions.Cti] | [Itch][Omi.Encoding.Itch] | [3.0][Nasdaq.NomOptions.Cti.Itch.v3.0.Parser] | 8/3/2026 | 23,065 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Cti.Itch.v3.0.Url] - [pdf][Nasdaq.NomOptions.Cti.Itch.v3.0.Pdf] |
 | [Itto][Nasdaq.NomOptions.Itto] | [Itch][Omi.Encoding.Itch] | [4.0][Nasdaq.NomOptions.Itto.Itch.v4.0.Parser] | 1/9/2023 | 24,866 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Itto.Itch.v4.0.Url] - [pdf][Nasdaq.NomOptions.Itto.Itch.v4.0.Pdf] |
 | [Itto][Nasdaq.NomOptions.Itto] | [Itch][Omi.Encoding.Itch] | [4.0.2025][Nasdaq.NomOptions.Itto.Itch.v4.0.2025.Parser] | 4/22/2025 | 25,272 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Itto.Itch.v4.0.2025.Url] - [pdf][Nasdaq.NomOptions.Itto.Itch.v4.0.2025.Pdf] |
-| [Bono][Nasdaq.NomOptions.Bono] | [Itch][Omi.Encoding.Itch] | [3.2][Nasdaq.NomOptions.Bono.Itch.v3.2.Parser] | 11/2/2017 | 11,752 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Bono.Itch.v3.2.Url] - [pdf][Nasdaq.NomOptions.Bono.Itch.v3.2.Pdf] |
-| [Bono][Nasdaq.NomOptions.Bono] | [Itch][Omi.Encoding.Itch] | [3.3][Nasdaq.NomOptions.Bono.Itch.v3.3.Parser] | 4/22/2025 | 18,296 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Bono.Itch.v3.3.Url] - [pdf][Nasdaq.NomOptions.Bono.Itch.v3.3.Pdf] |
 | [Otto][Nasdaq.NomOptions.Otto] | [Ouch][Omi.Encoding.Ouch] | [3.0.0][Nasdaq.NomOptions.Otto.Ouch.v3.0.0.Parser] | 8/17/2026 | 43,261 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NomOptions.Otto.Ouch.v3.0.0.Url] - [pdf][Nasdaq.NomOptions.Otto.Ouch.v3.0.0.Pdf] |
 
 
@@ -37,7 +37,7 @@ A division of [National Association of Securities Dealers Automated Quotations (
 [Omi.Encoding.Itch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Itch.md "Itch Encoding"
 [Omi.Encoding.Ouch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ouch.md "Ouch Encoding"
 [NomOptions.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/NomOptions "Nasdaq Options Market"
-[Nasdaq.NomOptions.Bono]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NomOptions/Bono.md "Nom Binary Order Entry"
+[Nasdaq.NomOptions.Bono]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NomOptions/Bono.md "Best Of Nasdaq Options"
 [Nasdaq.NomOptions.Cti]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NomOptions/Cti.md "Clearing Trade Interface"
 [Nasdaq.NomOptions.Itto]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NomOptions/Itto.md "Itch To Trade Options"
 [Nasdaq.NomOptions.Otto]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NomOptions/Otto.md "Ouch to Trade Options"

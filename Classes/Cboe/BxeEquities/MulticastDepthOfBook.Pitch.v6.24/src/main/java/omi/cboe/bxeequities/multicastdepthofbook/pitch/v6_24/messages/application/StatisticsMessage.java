@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.PriceDeterminationField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.PriceLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.StatisticTypeField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.SymbolShortField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.SymbolLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.types.Field;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.types.Message;
@@ -40,7 +40,7 @@ public final class StatisticsMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * The limit order price
@@ -60,7 +60,7 @@ public final class StatisticsMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolShort, priceLong, statisticType, priceDetermination);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, priceLong, statisticType, priceDetermination);
 
     private byte[] buffer;
 
@@ -78,10 +78,10 @@ public final class StatisticsMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -162,10 +162,10 @@ public final class StatisticsMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!priceLong.parse(data, cursor)) {
             return false;
         }
@@ -182,7 +182,7 @@ public final class StatisticsMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = priceLong.encode(data, cursor);
         cursor = statisticType.encode(data, cursor);
         cursor = priceDetermination.encode(data, cursor);
@@ -267,7 +267,7 @@ public final class StatisticsMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PriceLong" -> Optional.of(priceLong);
             case "StatisticType" -> Optional.of(statisticType);
             case "PriceDetermination" -> Optional.of(priceDetermination);

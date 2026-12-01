@@ -37,7 +37,12 @@ public enum CustOrderHandlingInst {
     /**
      * Electronic
      */
-    Y('Y', "Electronic");
+    Y('Y', "Electronic"),
+
+    /**
+     * custOrderHandlingInst
+     */
+    NO_VALUE('0', "custOrderHandlingInst");
 
     private final char wire;
 
@@ -80,6 +85,7 @@ public enum CustOrderHandlingInst {
             case 'H' -> Optional.of(H);
             case 'W' -> Optional.of(W);
             case 'Y' -> Optional.of(Y);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

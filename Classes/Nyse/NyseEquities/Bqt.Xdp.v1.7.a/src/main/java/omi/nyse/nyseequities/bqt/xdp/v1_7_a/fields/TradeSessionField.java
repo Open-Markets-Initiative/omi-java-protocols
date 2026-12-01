@@ -8,6 +8,8 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
  * A trading session value
+ *
+ * <p>A 1-byte packed bitfield; each accessor masks its own bit range out of the container.</p>
  */
 public final class TradeSessionField extends Field {
 
@@ -21,14 +23,14 @@ public final class TradeSessionField extends Field {
      */
     public static final String NAME = "TradeSession";
 
-    private short value;
+    private byte value;
 
     /**
-     * Returns the decoded value.
+     * Returns the whole bitfield container. Prefer the named accessors below.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public short value() {
+    public byte value() {
         return value;
     }
 
@@ -37,9 +39,45 @@ public final class TradeSessionField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(short value) {
+    public void value(byte value) {
         this.value = value;
         markSet(true);
+    }
+
+    /**
+     * Ok for morning hours
+     *
+     * @return bit 0 of the container
+     */
+    public boolean okForMorningHours() {
+        return (value & 1L) != 0L;
+    }
+
+    /**
+     * Ok for national hours (core)
+     *
+     * @return bit 1 of the container
+     */
+    public boolean okForNationalHoursCore() {
+        return ((value >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Ok for late hours
+     *
+     * @return bit 2 of the container
+     */
+    public boolean okForLateHours() {
+        return ((value >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved
+     *
+     * @return bits 3 through 7 of the container
+     */
+    public int reserved() {
+        return (int) ((value >>> 3) & 0x1FL);
     }
 
     @Override
@@ -49,7 +87,7 @@ public final class TradeSessionField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.BITFIELD;
     }
 
     @Override
@@ -63,7 +101,7 @@ public final class TradeSessionField extends Field {
             return false;
         }
 
-        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
+        this.value = (byte) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -78,7 +116,7 @@ public final class TradeSessionField extends Field {
     @Override
     public void reset() {
         super.reset();
-        this.value = (short) 0;
+        this.value = (byte) 0;
     }
 
     @Override
@@ -89,7 +127,7 @@ public final class TradeSessionField extends Field {
             return;
         }
 
-        builder.append(value);
+        builder.append("0x").append(Integer.toHexString(value & 0xFF));
     }
 
     @Override

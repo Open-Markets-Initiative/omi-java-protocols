@@ -11,14 +11,14 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.ClearingFirmFi
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.ExecIdField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.FeeCodeField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.LastMktField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.LastPxBinaryPriceField;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.LastPxField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.LastSharesField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.LeavesQtyField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.OrderIdField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.QuoteUpdateIdField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SideField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SubLiquidityIndicatorField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolAlphanumericField;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolShortField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.TransactionTimeField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.Field;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.Message;
@@ -64,7 +64,7 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Clearing Firm
@@ -77,9 +77,9 @@ public final class QuoteExecutionMessage implements Message {
     private final LastSharesField lastShares = new LastSharesField();
 
     /**
-     * Last Px Binary Price
+     * Last Px
      */
-    private final LastPxBinaryPriceField lastPxBinaryPrice = new LastPxBinaryPriceField();
+    private final LastPxField lastPx = new LastPxField();
 
     /**
      * Leaves Qty
@@ -114,7 +114,7 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, execId, symbolAlphanumeric, clearingFirm, lastShares, lastPxBinaryPrice, leavesQty, lastMkt, side, baseLiquidityIndicator, subLiquidityIndicator, feeCode);
+    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, execId, symbolShort, clearingFirm, lastShares, lastPx, leavesQty, lastMkt, side, baseLiquidityIndicator, subLiquidityIndicator, feeCode);
 
     private byte[] buffer;
 
@@ -159,10 +159,10 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -184,12 +184,12 @@ public final class QuoteExecutionMessage implements Message {
     }
 
     /**
-     * Last Px Binary Price
+     * Last Px
      *
-     * @return the LastPxBinaryPrice field
+     * @return the LastPx field
      */
-    public LastPxBinaryPriceField lastPxBinaryPrice() {
-        return lastPxBinaryPrice;
+    public LastPxField lastPx() {
+        return lastPx;
     }
 
     /**
@@ -309,10 +309,10 @@ public final class QuoteExecutionMessage implements Message {
             return false;
         }
         cursor += ExecIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
@@ -321,10 +321,10 @@ public final class QuoteExecutionMessage implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!lastPxBinaryPrice.parse(data, cursor)) {
+        if (!lastPx.parse(data, cursor)) {
             return false;
         }
-        cursor += LastPxBinaryPriceField.BYTE_LENGTH;
+        cursor += LastPxField.BYTE_LENGTH;
         if (!leavesQty.parse(data, cursor)) {
             return false;
         }
@@ -356,10 +356,10 @@ public final class QuoteExecutionMessage implements Message {
         cursor = quoteUpdateId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = execId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = clearingFirm.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = lastPxBinaryPrice.encode(data, cursor);
+        cursor = lastPx.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
         cursor = lastMkt.encode(data, cursor);
         cursor = side.encode(data, cursor);
@@ -450,10 +450,10 @@ public final class QuoteExecutionMessage implements Message {
             case "QuoteUpdateId" -> Optional.of(quoteUpdateId);
             case "OrderId" -> Optional.of(orderId);
             case "ExecId" -> Optional.of(execId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "LastShares" -> Optional.of(lastShares);
-            case "LastPxBinaryPrice" -> Optional.of(lastPxBinaryPrice);
+            case "LastPx" -> Optional.of(lastPx);
             case "LeavesQty" -> Optional.of(leavesQty);
             case "LastMkt" -> Optional.of(lastMkt);
             case "Side" -> Optional.of(side);

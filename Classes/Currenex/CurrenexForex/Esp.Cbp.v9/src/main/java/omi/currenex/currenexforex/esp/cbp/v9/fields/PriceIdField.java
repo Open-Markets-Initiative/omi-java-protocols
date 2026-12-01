@@ -14,21 +14,26 @@ public final class PriceIdField extends Field {
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 1;
+    public static final int BYTE_LENGTH = 4;
 
     /**
      * This field's declared name.
      */
     public static final String NAME = "PriceId";
 
-    private byte value;
+    /**
+     * Whether the wire value is stored least significant byte first.
+     */
+    public static final boolean LITTLE_ENDIAN = false;
+
+    private int value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public byte value() {
+    public int value() {
         return value;
     }
 
@@ -37,7 +42,7 @@ public final class PriceIdField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(byte value) {
+    public void value(int value) {
         this.value = value;
         markSet(true);
     }
@@ -63,7 +68,7 @@ public final class PriceIdField extends Field {
             return false;
         }
 
-        this.value = (byte) ByteOps.signed(data, offset, BYTE_LENGTH, false);
+        this.value = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         markDecoded(data, offset);
         return true;
     }
@@ -71,14 +76,14 @@ public final class PriceIdField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
+        ByteOps.put(data, offset, BYTE_LENGTH, value, LITTLE_ENDIAN);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = (byte) 0;
+        this.value = 0;
     }
 
     @Override

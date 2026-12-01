@@ -9,7 +9,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Stop Order Trigger Price, Ignored if not a stop order
+ * Stop Order Trigger Price. Ignored if not a stop order.
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-9.</p>
  */

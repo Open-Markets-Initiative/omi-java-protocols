@@ -47,8 +47,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `InstrumentInfoAck` | `messages.application` | `'E'` | 6 |
 | `Logon` | `messages.application` | `'A'` | 44 |
 | `Logout` | `messages.application` | `'B'` | 27 |
-| `PriceCancelMessage` | `messages.application` | `'I'` | 3 |
-| `PriceMessage` | `messages.application` | `'H'` | 29 |
+| `PriceCancelMessage` | `messages.application` | `'I'` | 6 |
+| `PriceMessage` | `messages.application` | `'H'` | 32 |
 | `RejectMessage` | `messages.application` | `'K'` | 55 |
 | `SubscriptionReply` | `messages.application` | `'G'` | 57 |
 | `SubscriptionRequest` | `messages.application` | `'F'` | 8 |

@@ -8,8 +8,6 @@ import omi.iex.iexequities.deep.snap.v1_6.types.PrintOptions;
 
 /**
  * Sequence at which the snapshot was created
- *
- * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
  */
 public final class SnapshotSequenceNumberField extends Field {
 
@@ -32,8 +30,6 @@ public final class SnapshotSequenceNumberField extends Field {
 
     /**
      * Returns the decoded value.
-     *
-     * <p>This field is 64 bits wide and unsigned, and Java has no wider type to widen into, so the returned {@code long} carries the raw bit pattern: a value above {@link Long#MAX_VALUE} reads as negative. Compare it with {@link Long#compareUnsigned} and format it with {@link Long#toUnsignedString}. Widths of one to seven bytes return the mathematical value and need none of this.</p>
      *
      * @return the decoded value, zero when the field has not decoded
      */
@@ -58,7 +54,7 @@ public final class SnapshotSequenceNumberField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.SIGNED_INTEGER;
     }
 
     @Override
@@ -72,7 +68,7 @@ public final class SnapshotSequenceNumberField extends Field {
             return false;
         }
 
-        this.value = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         markDecoded(data, offset);
         return true;
     }
@@ -98,7 +94,7 @@ public final class SnapshotSequenceNumberField extends Field {
             return;
         }
 
-        builder.append(Long.toUnsignedString(value));
+        builder.append(value);
     }
 
     @Override

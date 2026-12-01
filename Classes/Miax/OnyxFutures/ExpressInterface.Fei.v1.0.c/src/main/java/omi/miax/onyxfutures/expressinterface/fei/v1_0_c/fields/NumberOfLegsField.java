@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Number of strategy legs. The fields below
+ * Number of strategy legs. The fields below (marked with →) are repeated for each specified leg
  */
 public final class NumberOfLegsField extends Field {
 

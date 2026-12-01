@@ -45,11 +45,11 @@ public final class TradingSessionField extends Field {
     }
 
     /**
-     * Unused TradingSessionValidity_set 0
+     * 1 unused bit
      *
      * @return bit 0 of the container
      */
-    public boolean unusedTradingSessionValidityset() {
+    public boolean unusedBit() {
         return (value & 1L) != 0L;
     }
 
@@ -94,7 +94,7 @@ public final class TradingSessionField extends Field {
      *
      * @return bits 5 through 7 of the container
      */
-    public int reserved() {
+    public int reserved6To() {
         return (int) ((value >>> 5) & 0x7L);
     }
 

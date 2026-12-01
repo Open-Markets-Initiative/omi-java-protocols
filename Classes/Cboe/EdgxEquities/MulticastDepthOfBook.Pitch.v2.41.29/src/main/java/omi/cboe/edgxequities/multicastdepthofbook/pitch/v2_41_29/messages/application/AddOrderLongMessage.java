@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_29.fields.AddOrderFlagsField;
+import omi.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_29.fields.AddFlagsField;
 import omi.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_29.fields.OrderIdField;
 import omi.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_29.fields.PriceField;
 import omi.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_29.fields.QuantityField;
@@ -65,14 +65,14 @@ public final class AddOrderLongMessage implements Message {
     private final PriceField price = new PriceField();
 
     /**
-     * Add Order Flags
+     * Add Flags
      */
-    private final AddOrderFlagsField addOrderFlags = new AddOrderFlagsField();
+    private final AddFlagsField addFlags = new AddFlagsField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantity, symbolShort, price, addOrderFlags);
+    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantity, symbolShort, price, addFlags);
 
     private byte[] buffer;
 
@@ -133,12 +133,12 @@ public final class AddOrderLongMessage implements Message {
     }
 
     /**
-     * Add Order Flags
+     * Add Flags
      *
-     * @return the AddOrderFlags field
+     * @return the AddFlags field
      */
-    public AddOrderFlagsField addOrderFlags() {
-        return addOrderFlags;
+    public AddFlagsField addFlags() {
+        return addFlags;
     }
 
     @Override
@@ -212,7 +212,7 @@ public final class AddOrderLongMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        return addOrderFlags.parse(data, cursor);
+        return addFlags.parse(data, cursor);
     }
 
     @Override
@@ -225,7 +225,7 @@ public final class AddOrderLongMessage implements Message {
         cursor = quantity.encode(data, cursor);
         cursor = symbolShort.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = addOrderFlags.encode(data, cursor);
+        cursor = addFlags.encode(data, cursor);
         return cursor;
     }
 
@@ -312,7 +312,7 @@ public final class AddOrderLongMessage implements Message {
             case "Quantity" -> Optional.of(quantity);
             case "SymbolShort" -> Optional.of(symbolShort);
             case "Price" -> Optional.of(price);
-            case "AddOrderFlags" -> Optional.of(addOrderFlags);
+            case "AddFlags" -> Optional.of(addFlags);
             default -> Optional.empty();
         };
     }

@@ -14,7 +14,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 /**
  * The RetransmissionRequest record a message holds.
  *
- * <p>The SesM server sends a Login response packet in response a Login request packet from the client</p>
+ * <p>The SesM client uses this packet to request the server to retransmit a range of packets</p>
  */
 public final class RetransmissionRequest implements GroupEntry {
 

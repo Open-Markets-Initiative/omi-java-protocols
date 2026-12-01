@@ -10,7 +10,6 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.AmendOrderRe
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderByIdRequestMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderRequestMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GapFillMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetMassQuoteMmpStatusRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetMassQuoteMmpStatusRequestMessage;
@@ -21,7 +20,6 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetOrdersMmp
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.HeartbeatMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LoggedOutMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogonConfMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogonMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogoutMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassCancelRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassCancelRequestMessage;
@@ -35,12 +33,12 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteReq
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderRequestMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrderFilledMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrderPlacedMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersCanceledMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersMmpTriggeredMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersMmpUnfrozenMessage;
+import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.PositionMovedMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.RejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.ResendRequestMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.TestRequestMessage;
@@ -62,7 +60,6 @@ public final class RoundTrip {
         check(CancelOrderByIdRequestMessage::new);
         checkGrouped(CancelOrderRejectMessage::new, RoundTrip::wire2, true, true, true, 1, 0);
         check(CancelOrderRequestMessage::new);
-        check(CancelOrderResponseMessage::new);
         check(GapFillMessage::new);
         check(GetMassQuoteMmpStatusRejectMessage::new);
         check(GetMassQuoteMmpStatusRequestMessage::new);
@@ -73,7 +70,6 @@ public final class RoundTrip {
         check(HeartbeatMessage::new);
         checkGrouped(LoggedOutMessage::new, RoundTrip::wire3, true, true, true, 1, 0);
         check(LogonConfMessage::new);
-        check(LogonMessage::new);
         checkGrouped(LogoutMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
         checkGrouped(MassCancelRejectMessage::new, RoundTrip::wire5, true, true, true, 1, 0);
         check(MassCancelRequestMessage::new);
@@ -87,13 +83,13 @@ public final class RoundTrip {
         checkGrouped(MassQuoteResponseMessage::new, RoundTrip::wire9, true, true, true, 1, 0);
         checkGrouped(NewOrderRejectMessage::new, RoundTrip::wire10, true, true, true, 1, 0);
         check(NewOrderRequestMessage::new);
-        checkGrouped(NewOrderResponseMessage::new, RoundTrip::wire11, true, true, true, 1, 0);
-        checkGrouped(OrderFilledMessage::new, RoundTrip::wire12, true, true, true, 1, 0);
-        checkGrouped(OrderPlacedMessage::new, RoundTrip::wire13, true, true, true, 1, 0);
-        checkGrouped(OrdersCanceledMessage::new, RoundTrip::wire14, true, true, true, 1, 0);
+        checkGrouped(OrderFilledMessage::new, RoundTrip::wire11, true, true, true, 1, 0);
+        checkGrouped(OrderPlacedMessage::new, RoundTrip::wire12, true, true, true, 1, 0);
+        checkGrouped(OrdersCanceledMessage::new, RoundTrip::wire13, true, true, true, 1, 0);
         check(OrdersMmpTriggeredMessage::new);
         check(OrdersMmpUnfrozenMessage::new);
-        checkGrouped(RejectMessage::new, RoundTrip::wire15, true, true, true, 1, 0);
+        check(PositionMovedMessage::new);
+        checkGrouped(RejectMessage::new, RoundTrip::wire14, true, true, true, 1, 0);
         check(ResendRequestMessage::new);
         check(TestRequestMessage::new);
 
@@ -378,39 +374,6 @@ public final class RoundTrip {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 1);
-        random(wire, random, 8);
-        random(wire, random, 1);
-        random(wire, random, 8);
-        random(wire, random, 1);
-        random(wire, random, 8);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 2);
-        count(wire, 25L + delta(25), 2, true);
-        count(wire, count, 2, true);
-        for (int entry0 = 0; entry0 < entries; entry0++) {
-            random(wire, random, 25 + delta(25));
-        }
-        count(wire, 34L + delta(34), 2, true);
-        count(wire, count, 2, true);
-        for (int entry0 = 0; entry0 < entries; entry0++) {
-            random(wire, random, 34 + delta(34));
-        }
-        return wire.toByteArray();
-    }
-
-    private static byte[] wire12(Random random, int entries, long count) {
-        ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        random(wire, random, 8);
-        random(wire, random, 8);
         count(wire, 60L + delta(60), 2, true);
         count(wire, count, 2, true);
         for (int entry0 = 0; entry0 < entries; entry0++) {
@@ -424,7 +387,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire13(Random random, int entries, long count) {
+    private static byte[] wire12(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 8);
@@ -455,7 +418,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire14(Random random, int entries, long count) {
+    private static byte[] wire13(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 8);
@@ -468,7 +431,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire15(Random random, int entries, long count) {
+    private static byte[] wire14(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 1);

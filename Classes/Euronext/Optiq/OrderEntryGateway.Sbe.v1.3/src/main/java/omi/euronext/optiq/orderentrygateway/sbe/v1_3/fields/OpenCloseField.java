@@ -146,7 +146,7 @@ public final class OpenCloseField extends Field {
      *
      * @return bits 10 through 15 of the container
      */
-    public int reserved() {
+    public int reserved11To() {
         return (int) ((value >>> 10) & 0x3FL);
     }
 

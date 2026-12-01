@@ -52,21 +52,12 @@ public final class SnapshotMessageInstructionsField extends Field {
     }
 
     /**
-     * Unused SnapshotMessageInstructions 0
+     * 2 unused bits
      *
-     * @return bit 0 of the container
+     * @return bits 0 through 1 of the container
      */
-    public boolean unusedSnapshotMessageInstructions0() {
-        return (value & 1L) != 0L;
-    }
-
-    /**
-     * Unused SnapshotMessageInstructions 1
-     *
-     * @return bit 1 of the container
-     */
-    public boolean unusedSnapshotMessageInstructions1() {
-        return ((value >>> 1) & 1L) != 0L;
+    public int unusedBits1To() {
+        return (int) (value & 0x3L);
     }
 
     /**
@@ -106,11 +97,11 @@ public final class SnapshotMessageInstructionsField extends Field {
     }
 
     /**
-     * Unused SnapshotMessageInstructions 6
+     * 1 unused bit
      *
      * @return bit 6 of the container
      */
-    public boolean unusedSnapshotMessageInstructions6() {
+    public boolean unusedBit() {
         return ((value >>> 6) & 1L) != 0L;
     }
 
@@ -137,7 +128,7 @@ public final class SnapshotMessageInstructionsField extends Field {
      *
      * @return bits 9 through 15 of the container
      */
-    public int reserved() {
+    public int reserved10To() {
         return (int) ((value >>> 9) & 0x7FL);
     }
 

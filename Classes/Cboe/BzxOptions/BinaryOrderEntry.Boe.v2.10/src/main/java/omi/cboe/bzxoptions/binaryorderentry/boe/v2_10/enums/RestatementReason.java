@@ -17,7 +17,7 @@ public enum RestatementReason {
     /**
      * Price Sliding Reprice
      */
-    PRICE_SLIDING_REPRICE_P('P', "Price Sliding Reprice"),
+    PRICE_SLIDING_REPRICE('P', "Price Sliding Reprice"),
 
     /**
      * Liquidity Updated
@@ -47,7 +47,7 @@ public enum RestatementReason {
     /**
      * Price Sliding Reprice
      */
-    PRICE_SLIDING_REPRICE_K('K', "Price Sliding Reprice");
+    QUOTE_PRICE_SLIDING_REPRICE('K', "Price Sliding Reprice");
 
     private final char wire;
 
@@ -85,13 +85,13 @@ public enum RestatementReason {
     public static Optional<RestatementReason> fromWire(char wire) {
         return switch (wire) {
             case 'L' -> Optional.of(RELOAD);
-            case 'P' -> Optional.of(PRICE_SLIDING_REPRICE_P);
+            case 'P' -> Optional.of(PRICE_SLIDING_REPRICE);
             case 'Q' -> Optional.of(LIQUIDITY_UPDATED);
             case 'R' -> Optional.of(REROUTE);
             case 'S' -> Optional.of(SHIP_AND_POST);
             case 'W' -> Optional.of(WASH);
             case 'f' -> Optional.of(UNSOLICITED_FLOOR_ACTION);
-            case 'K' -> Optional.of(PRICE_SLIDING_REPRICE_K);
+            case 'K' -> Optional.of(QUOTE_PRICE_SLIDING_REPRICE);
             default -> Optional.empty();
         };
     }

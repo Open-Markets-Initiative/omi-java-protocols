@@ -92,7 +92,7 @@ public final class TradePeriodAccessField extends Field {
      *
      * @return bits 4 through 63 of the container
      */
-    public long reserved() {
+    public long reserved5To() {
         return ((value >>> 4) & 0xFFFFFFFFFFFFFFFL);
     }
 

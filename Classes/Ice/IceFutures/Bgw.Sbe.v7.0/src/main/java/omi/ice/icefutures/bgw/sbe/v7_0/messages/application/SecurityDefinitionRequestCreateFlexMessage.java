@@ -6,14 +6,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaturityDateField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeSecurityTypeEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StrikePriceField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -48,12 +48,12 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * securityType
      */
-    private final SecurityTypeSecurityTypeEnumField securityTypeSecurityTypeEnum = new SecurityTypeSecurityTypeEnumField();
+    private final SecurityTypeField securityType = new SecurityTypeField();
 
     /**
      * maturityDate
@@ -63,12 +63,12 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * productID
      */
-    private final ProductIDInt32NullField productIDInt32Null = new ProductIDInt32NullField();
+    private final ProductIDOptionalField productIDOptional = new ProductIDOptionalField();
 
     /**
      * symbol
      */
-    private final SymbolInt32NullField symbolInt32Null = new SymbolInt32NullField();
+    private final SymbolOptionalField symbolOptional = new SymbolOptionalField();
 
     /**
      * strikePrice
@@ -78,7 +78,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeIDInt, securityTypeSecurityTypeEnum, maturityDate, productIDInt32Null, symbolInt32Null, strikePrice);
+    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securityType, maturityDate, productIDOptional, symbolOptional, strikePrice);
 
     private byte[] buffer;
 
@@ -105,19 +105,19 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     /**
      * securityType
      *
-     * @return the SecurityTypeSecurityTypeEnum field
+     * @return the SecurityType field
      */
-    public SecurityTypeSecurityTypeEnumField securityTypeSecurityTypeEnum() {
-        return securityTypeSecurityTypeEnum;
+    public SecurityTypeField securityType() {
+        return securityType;
     }
 
     /**
@@ -132,19 +132,19 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * productID
      *
-     * @return the ProductIDInt32Null field
+     * @return the ProductIDOptional field
      */
-    public ProductIDInt32NullField productIDInt32Null() {
-        return productIDInt32Null;
+    public ProductIDOptionalField productIDOptional() {
+        return productIDOptional;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt32Null field
+     * @return the SymbolOptional field
      */
-    public SymbolInt32NullField symbolInt32Null() {
-        return symbolInt32Null;
+    public SymbolOptionalField symbolOptional() {
+        return symbolOptional;
     }
 
     /**
@@ -211,26 +211,26 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
             return false;
         }
         cursor += SecurityRequestTypeField.BYTE_LENGTH;
-        if (!marketTypeIDInt.parse(data, cursor)) {
+        if (!marketTypeId.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDIntField.BYTE_LENGTH;
-        if (!securityTypeSecurityTypeEnum.parse(data, cursor)) {
+        cursor += MarketTypeIdField.BYTE_LENGTH;
+        if (!securityType.parse(data, cursor)) {
             return false;
         }
-        cursor += SecurityTypeSecurityTypeEnumField.BYTE_LENGTH;
+        cursor += SecurityTypeField.BYTE_LENGTH;
         if (!maturityDate.parse(data, cursor)) {
             return false;
         }
         cursor += MaturityDateField.BYTE_LENGTH;
-        if (!productIDInt32Null.parse(data, cursor)) {
+        if (!productIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDInt32NullField.BYTE_LENGTH;
-        if (!symbolInt32Null.parse(data, cursor)) {
+        cursor += ProductIDOptionalField.BYTE_LENGTH;
+        if (!symbolOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolInt32NullField.BYTE_LENGTH;
+        cursor += SymbolOptionalField.BYTE_LENGTH;
         return strikePrice.parse(data, cursor);
     }
 
@@ -240,11 +240,11 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
         int cursor = offset;
         cursor = securityReqId.encode(data, cursor);
         cursor = securityRequestType.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
-        cursor = securityTypeSecurityTypeEnum.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
+        cursor = securityType.encode(data, cursor);
         cursor = maturityDate.encode(data, cursor);
-        cursor = productIDInt32Null.encode(data, cursor);
-        cursor = symbolInt32Null.encode(data, cursor);
+        cursor = productIDOptional.encode(data, cursor);
+        cursor = symbolOptional.encode(data, cursor);
         cursor = strikePrice.encode(data, cursor);
         return cursor;
     }
@@ -328,11 +328,11 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
         return switch (name) {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityRequestType" -> Optional.of(securityRequestType);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
-            case "SecurityTypeSecurityTypeEnum" -> Optional.of(securityTypeSecurityTypeEnum);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
+            case "SecurityType" -> Optional.of(securityType);
             case "MaturityDate" -> Optional.of(maturityDate);
-            case "ProductIDInt32Null" -> Optional.of(productIDInt32Null);
-            case "SymbolInt32Null" -> Optional.of(symbolInt32Null);
+            case "ProductIDOptional" -> Optional.of(productIDOptional);
+            case "SymbolOptional" -> Optional.of(symbolOptional);
             case "StrikePrice" -> Optional.of(strikePrice);
             default -> Optional.empty();
         };

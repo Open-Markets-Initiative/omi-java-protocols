@@ -6,9 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.DeleteReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdgtcIndicatorField;
-import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.ReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SideField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SourceTimeNsField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SymbolIndexField;
@@ -65,14 +65,14 @@ public final class DeleteOrderMessage implements Message {
     private final OrderIdgtcIndicatorField orderIdgtcIndicator = new OrderIdgtcIndicatorField();
 
     /**
-     * Modify Reason
+     * Delete Reason
      */
-    private final ReasonCodeField reasonCode = new ReasonCodeField();
+    private final DeleteReasonCodeField deleteReasonCode = new DeleteReasonCodeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, side, orderIdgtcIndicator, reasonCode);
+    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, side, orderIdgtcIndicator, deleteReasonCode);
 
     private byte[] buffer;
 
@@ -133,12 +133,12 @@ public final class DeleteOrderMessage implements Message {
     }
 
     /**
-     * Modify Reason
+     * Delete Reason
      *
-     * @return the ReasonCode field
+     * @return the DeleteReasonCode field
      */
-    public ReasonCodeField reasonCode() {
-        return reasonCode;
+    public DeleteReasonCodeField deleteReasonCode() {
+        return deleteReasonCode;
     }
 
     @Override
@@ -212,7 +212,7 @@ public final class DeleteOrderMessage implements Message {
             return false;
         }
         cursor += OrderIdgtcIndicatorField.BYTE_LENGTH;
-        return reasonCode.parse(data, cursor);
+        return deleteReasonCode.parse(data, cursor);
     }
 
     @Override
@@ -225,7 +225,7 @@ public final class DeleteOrderMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = orderIdgtcIndicator.encode(data, cursor);
-        cursor = reasonCode.encode(data, cursor);
+        cursor = deleteReasonCode.encode(data, cursor);
         return cursor;
     }
 
@@ -312,7 +312,7 @@ public final class DeleteOrderMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "Side" -> Optional.of(side);
             case "OrderIdgtcIndicator" -> Optional.of(orderIdgtcIndicator);
-            case "ReasonCode" -> Optional.of(reasonCode);
+            case "DeleteReasonCode" -> Optional.of(deleteReasonCode);
             default -> Optional.empty();
         };
     }

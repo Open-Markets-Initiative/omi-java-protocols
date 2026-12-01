@@ -67,7 +67,12 @@ public enum RejectReason {
     /**
      * RiskProtectionActive
      */
-    RISK_PROTECTION_ACTIVE((short) 12, "RiskProtectionActive");
+    RISK_PROTECTION_ACTIVE((short) 12, "RiskProtectionActive"),
+
+    /**
+     * rejectReason
+     */
+    NO_VALUE((short) 255, "rejectReason");
 
     private final short wire;
 
@@ -116,6 +121,7 @@ public enum RejectReason {
             case 10 -> Optional.of(CANCEL_OR_REPLACE_PENDING);
             case 11 -> Optional.of(UNSUPPORTED);
             case 12 -> Optional.of(RISK_PROTECTION_ACTIVE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

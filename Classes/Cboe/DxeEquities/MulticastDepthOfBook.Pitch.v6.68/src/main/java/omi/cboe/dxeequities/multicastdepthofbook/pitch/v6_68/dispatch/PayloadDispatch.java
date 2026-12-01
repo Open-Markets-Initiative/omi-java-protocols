@@ -18,6 +18,7 @@ import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.applicatio
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ReduceSizeShortMessage;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.StatisticsMessage;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TimeMessage;
+import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeBreakMessage;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeExtendedMessage;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeLongMessage;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeShortMessage;
@@ -79,6 +80,8 @@ public final class PayloadDispatch {
             message = new TradeExtendedMessage();
         } else if (messageType == 53L) {
             message = new TradeUnknownSymbolMessage();
+        } else if (messageType == 44L) {
+            message = new TradeBreakMessage();
         } else if (messageType == 45L) {
             message = new EndOfSession();
         } else if (messageType == 188L) {

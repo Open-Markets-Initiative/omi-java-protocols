@@ -17,17 +17,7 @@ public enum IsUp {
     /**
      * Ipl Lower Bound Violation Asking Too Low
      */
-    IPL_LOWER_BOUND_VIOLATION('N', "Ipl Lower Bound Violation Asking Too Low"),
-
-    /**
-     * Final
-     */
-    FINAL('F', "Final"),
-
-    /**
-     * Non Endex Spot Market
-     */
-    NON_ENDEX_SPOT_MARKET(' ', "Non Endex Spot Market");
+    IPL_LOWER_BOUND_VIOLATION('N', "Ipl Lower Bound Violation Asking Too Low");
 
     private final char wire;
 
@@ -66,8 +56,6 @@ public enum IsUp {
         return switch (wire) {
             case 'Y' -> Optional.of(IPL_UPPER_BOUND_VIOLATION);
             case 'N' -> Optional.of(IPL_LOWER_BOUND_VIOLATION);
-            case 'F' -> Optional.of(FINAL);
-            case ' ' -> Optional.of(NON_ENDEX_SPOT_MARKET);
             default -> Optional.empty();
         };
     }

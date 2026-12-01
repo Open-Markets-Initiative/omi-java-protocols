@@ -8,7 +8,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * The system time when the outbound message was generated
+ * Time stamp
  *
  * <p>Nanoseconds since the Unix epoch, decoded to an Instant with nanosecond precision.</p>
  */

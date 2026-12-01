@@ -8,10 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountString14NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmInt32NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDInt64NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossTypeCrossTypeEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CumQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.DeliveryEndDateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.DeliveryStartDateField;
@@ -26,15 +26,15 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.LinkExecIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NoLegExecutionsField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfLotsField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecondaryExecIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradeFlagsField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradeTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.WaiverIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
@@ -76,17 +76,17 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum = new OrdTypeOrderTypeEnumField();
+    private final OrdTypeField ordType = new OrdTypeField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * orderID
@@ -116,7 +116,7 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampField transactTimeUtcTimestamp = new TransactTimeUtcTimestampField();
+    private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
      * numOfLots
@@ -136,12 +136,12 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * clearingFirm
      */
-    private final ClearingFirmInt32NullField clearingFirmInt32Null = new ClearingFirmInt32NullField();
+    private final ClearingFirmOptionalField clearingFirmOptional = new ClearingFirmOptionalField();
 
     /**
      * clearingAccount
      */
-    private final ClearingAccountString14NullField clearingAccountString14Null = new ClearingAccountString14NullField();
+    private final ClearingAccountOptionalField clearingAccountOptional = new ClearingAccountOptionalField();
 
     /**
      * memo
@@ -186,12 +186,12 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * crossID
      */
-    private final CrossIDInt64NullField crossIDInt64Null = new CrossIDInt64NullField();
+    private final CrossIDOptionalField crossIDOptional = new CrossIDOptionalField();
 
     /**
      * crossType
      */
-    private final CrossTypeCrossTypeEnumNullField crossTypeCrossTypeEnumNull = new CrossTypeCrossTypeEnumNullField();
+    private final CrossTypeOptionalField crossTypeOptional = new CrossTypeOptionalField();
 
     /**
      * waiverIndicator
@@ -211,7 +211,7 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), List.<Field>of(execIDInt), List.<Field>of(clOrdId), List.<Field>of(symbolInt), List.<Field>of(ordTypeOrderTypeEnum), List.<Field>of(sideSideEnum), List.<Field>of(orderId), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(lastPx), List.<Field>of(lastShares), List.<Field>of(transactTimeUtcTimestamp), List.<Field>of(numOfLots), List.<Field>of(execType), List.<Field>of(tradeFlags), List.<Field>of(clearingFirmInt32Null), List.<Field>of(clearingAccountString14Null), List.<Field>of(memo), List.<Field>of(execRefId), List.<Field>of(noLegExecutions), List.<Field>of(secondaryExecId), List.<Field>of(linkExecId), List.<Field>of(lastParPx), List.<Field>of(deliveryStartDate), List.<Field>of(deliveryEndDate), List.<Field>of(crossIDInt64Null), List.<Field>of(crossTypeCrossTypeEnumNull), List.<Field>of(waiverIndicator), List.<Field>of(tradeType)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), List.<Field>of(execIDInt), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), List.<Field>of(orderId), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(lastPx), List.<Field>of(lastShares), List.<Field>of(transactTime), List.<Field>of(numOfLots), List.<Field>of(execType), List.<Field>of(tradeFlags), List.<Field>of(clearingFirmOptional), List.<Field>of(clearingAccountOptional), List.<Field>of(memo), List.<Field>of(execRefId), List.<Field>of(noLegExecutions), List.<Field>of(secondaryExecId), List.<Field>of(linkExecId), List.<Field>of(lastParPx), List.<Field>of(deliveryStartDate), List.<Field>of(deliveryEndDate), List.<Field>of(crossIDOptional), List.<Field>of(crossTypeOptional), List.<Field>of(waiverIndicator), List.<Field>of(tradeType)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -247,28 +247,28 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnum field
+     * @return the OrdType field
      */
-    public OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum() {
-        return ordTypeOrderTypeEnum;
+    public OrdTypeField ordType() {
+        return ordType;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
@@ -319,10 +319,10 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestamp field
+     * @return the TransactTime field
      */
-    public TransactTimeUtcTimestampField transactTimeUtcTimestamp() {
-        return transactTimeUtcTimestamp;
+    public TransactTimeField transactTime() {
+        return transactTime;
     }
 
     /**
@@ -355,19 +355,19 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * clearingFirm
      *
-     * @return the ClearingFirmInt32Null field
+     * @return the ClearingFirmOptional field
      */
-    public ClearingFirmInt32NullField clearingFirmInt32Null() {
-        return clearingFirmInt32Null;
+    public ClearingFirmOptionalField clearingFirmOptional() {
+        return clearingFirmOptional;
     }
 
     /**
      * clearingAccount
      *
-     * @return the ClearingAccountString14Null field
+     * @return the ClearingAccountOptional field
      */
-    public ClearingAccountString14NullField clearingAccountString14Null() {
-        return clearingAccountString14Null;
+    public ClearingAccountOptionalField clearingAccountOptional() {
+        return clearingAccountOptional;
     }
 
     /**
@@ -445,19 +445,19 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * crossID
      *
-     * @return the CrossIDInt64Null field
+     * @return the CrossIDOptional field
      */
-    public CrossIDInt64NullField crossIDInt64Null() {
-        return crossIDInt64Null;
+    public CrossIDOptionalField crossIDOptional() {
+        return crossIDOptional;
     }
 
     /**
      * crossType
      *
-     * @return the CrossTypeCrossTypeEnumNull field
+     * @return the CrossTypeOptional field
      */
-    public CrossTypeCrossTypeEnumNullField crossTypeCrossTypeEnumNull() {
-        return crossTypeCrossTypeEnumNull;
+    public CrossTypeOptionalField crossTypeOptional() {
+        return crossTypeOptional;
     }
 
     /**
@@ -510,7 +510,7 @@ public final class ExecutionReportTradeMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -546,18 +546,18 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnum.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!ordType.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumField.BYTE_LENGTH;
-        if (!sideSideEnum.parse(data, cursor)) {
+        cursor += OrdTypeField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumField.BYTE_LENGTH;
+        cursor += SideField.BYTE_LENGTH;
         if (!orderId.parse(data, cursor)) {
             return false;
         }
@@ -582,10 +582,10 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestamp.parse(data, cursor)) {
+        if (!transactTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampField.BYTE_LENGTH;
+        cursor += TransactTimeField.BYTE_LENGTH;
         if (!numOfLots.parse(data, cursor)) {
             return false;
         }
@@ -598,14 +598,14 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += TradeFlagsField.BYTE_LENGTH;
-        if (!clearingFirmInt32Null.parse(data, cursor)) {
+        if (!clearingFirmOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingFirmInt32NullField.BYTE_LENGTH;
-        if (!clearingAccountString14Null.parse(data, cursor)) {
+        cursor += ClearingFirmOptionalField.BYTE_LENGTH;
+        if (!clearingAccountOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingAccountString14NullField.BYTE_LENGTH;
+        cursor += ClearingAccountOptionalField.BYTE_LENGTH;
         if (!memo.parse(data, cursor)) {
             return false;
         }
@@ -638,14 +638,14 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += DeliveryEndDateField.BYTE_LENGTH;
-        if (!crossIDInt64Null.parse(data, cursor)) {
+        if (!crossIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDInt64NullField.BYTE_LENGTH;
-        if (!crossTypeCrossTypeEnumNull.parse(data, cursor)) {
+        cursor += CrossIDOptionalField.BYTE_LENGTH;
+        if (!crossTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossTypeCrossTypeEnumNullField.BYTE_LENGTH;
+        cursor += CrossTypeOptionalField.BYTE_LENGTH;
         if (!waiverIndicator.parse(data, cursor)) {
             return false;
         }
@@ -660,21 +660,21 @@ public final class ExecutionReportTradeMessage implements Message {
         cursor = originatorUserId.encode(data, cursor);
         cursor = execIDInt.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnum.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = ordType.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
         cursor = cumQty.encode(data, cursor);
         cursor = lastPx.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = transactTimeUtcTimestamp.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
         cursor = numOfLots.encode(data, cursor);
         cursor = execType.encode(data, cursor);
         cursor = tradeFlags.encode(data, cursor);
-        cursor = clearingFirmInt32Null.encode(data, cursor);
-        cursor = clearingAccountString14Null.encode(data, cursor);
+        cursor = clearingFirmOptional.encode(data, cursor);
+        cursor = clearingAccountOptional.encode(data, cursor);
         cursor = memo.encode(data, cursor);
         cursor = execRefId.encode(data, cursor);
         cursor = noLegExecutions.encode(data, cursor);
@@ -683,8 +683,8 @@ public final class ExecutionReportTradeMessage implements Message {
         cursor = lastParPx.encode(data, cursor);
         cursor = deliveryStartDate.encode(data, cursor);
         cursor = deliveryEndDate.encode(data, cursor);
-        cursor = crossIDInt64Null.encode(data, cursor);
-        cursor = crossTypeCrossTypeEnumNull.encode(data, cursor);
+        cursor = crossIDOptional.encode(data, cursor);
+        cursor = crossTypeOptional.encode(data, cursor);
         cursor = waiverIndicator.encode(data, cursor);
         cursor = tradeType.encode(data, cursor);
         return cursor;
@@ -771,20 +771,20 @@ public final class ExecutionReportTradeMessage implements Message {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
             case "ExecIDInt" -> Optional.of(execIDInt);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "OrdTypeOrderTypeEnum" -> Optional.of(ordTypeOrderTypeEnum);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
+            case "Symbol" -> Optional.of(symbol);
+            case "OrdType" -> Optional.of(ordType);
+            case "Side" -> Optional.of(side);
             case "OrderId" -> Optional.of(orderId);
             case "LeavesQty" -> Optional.of(leavesQty);
             case "CumQty" -> Optional.of(cumQty);
             case "LastPx" -> Optional.of(lastPx);
             case "LastShares" -> Optional.of(lastShares);
-            case "TransactTimeUtcTimestamp" -> Optional.of(transactTimeUtcTimestamp);
+            case "TransactTime" -> Optional.of(transactTime);
             case "NumOfLots" -> Optional.of(numOfLots);
             case "ExecType" -> Optional.of(execType);
             case "TradeFlags" -> Optional.of(tradeFlags);
-            case "ClearingFirmInt32Null" -> Optional.of(clearingFirmInt32Null);
-            case "ClearingAccountString14Null" -> Optional.of(clearingAccountString14Null);
+            case "ClearingFirmOptional" -> Optional.of(clearingFirmOptional);
+            case "ClearingAccountOptional" -> Optional.of(clearingAccountOptional);
             case "Memo" -> Optional.of(memo);
             case "ExecRefId" -> Optional.of(execRefId);
             case "NoLegExecutions" -> Optional.of(noLegExecutions);
@@ -793,8 +793,8 @@ public final class ExecutionReportTradeMessage implements Message {
             case "LastParPx" -> Optional.of(lastParPx);
             case "DeliveryStartDate" -> Optional.of(deliveryStartDate);
             case "DeliveryEndDate" -> Optional.of(deliveryEndDate);
-            case "CrossIDInt64Null" -> Optional.of(crossIDInt64Null);
-            case "CrossTypeCrossTypeEnumNull" -> Optional.of(crossTypeCrossTypeEnumNull);
+            case "CrossIDOptional" -> Optional.of(crossIDOptional);
+            case "CrossTypeOptional" -> Optional.of(crossTypeOptional);
             case "WaiverIndicator" -> Optional.of(waiverIndicator);
             case "TradeType" -> Optional.of(tradeType);
             default -> Optional.empty();

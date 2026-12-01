@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Exchange assigned unique order ID when order is
+ * Exchange assigned unique order ID when order is accepted.
  *
  * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
  */

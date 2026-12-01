@@ -462,7 +462,7 @@ public enum ReasonCode {
     /**
      * Invalid Leg Symbol
      */
-    INVALID_LEG_SYMBOL_90(90, "Invalid Leg Symbol"),
+    INVALID_LEG_SYMBOL_FIELD(90, "Invalid Leg Symbol"),
 
     /**
      * Invalid Leg Cfi Code
@@ -1172,7 +1172,7 @@ public enum ReasonCode {
     /**
      * Invalid Leg Symbol
      */
-    INVALID_LEG_SYMBOL_232(232, "Invalid Leg Symbol"),
+    INVALID_LEG_SYMBOL(232, "Invalid Leg Symbol"),
 
     /**
      * Duplicate Leg Symbol
@@ -1542,7 +1542,262 @@ public enum ReasonCode {
     /**
      * Unknown Issue Encountered
      */
-    UNKNOWN_ISSUE_ENCOUNTERED(999, "Unknown Issue Encountered");
+    UNKNOWN_ISSUE_ENCOUNTERED(999, "Unknown Issue Encountered"),
+
+    /**
+     * Invalid Percentage Strike
+     */
+    INVALID_PERCENTAGE_STRIKE(306, "Invalid Percentage Strike"),
+
+    /**
+     * Cancel Remaining Gtx
+     */
+    CANCEL_REMAINING_GTX(307, "Cancel Remaining Gtx"),
+
+    /**
+     * Auction Not Running
+     */
+    AUCTION_NOT_RUNNING(308, "Auction Not Running"),
+
+    /**
+     * Invalid Ord Status
+     */
+    INVALID_ORD_STATUS(309, "Invalid Ord Status"),
+
+    /**
+     * Mmid Blocked
+     */
+    MMID_BLOCKED(310, "Mmid Blocked"),
+
+    /**
+     * Invalid Catimid
+     */
+    INVALID_CATIMID(311, "Invalid Catimid"),
+
+    /**
+     * Risk Rej Iso
+     */
+    RISK_REJ_ISO(312, "Risk Rej Iso"),
+
+    /**
+     * Risk Rej Mkt Orders
+     */
+    RISK_REJ_MKT_ORDERS(313, "Risk Rej Mkt Orders"),
+
+    /**
+     * Risk Rej Moo Moc
+     */
+    RISK_REJ_MOO_MOC(314, "Risk Rej Moo Moc"),
+
+    /**
+     * Risk Rej Early Trading
+     */
+    RISK_REJ_EARLY_TRADING(315, "Risk Rej Early Trading"),
+
+    /**
+     * Risk Rej Late Trading
+     */
+    RISK_REJ_LATE_TRADING(316, "Risk Rej Late Trading"),
+
+    /**
+     * Risk Rej Restricted Symbol
+     */
+    RISK_REJ_RESTRICTED_SYMBOL(317, "Risk Rej Restricted Symbol"),
+
+    /**
+     * Risk Rej Sell Short For Symbol
+     */
+    RISK_REJ_SELL_SHORT_FOR_SYMBOL(318, "Risk Rej Sell Short For Symbol"),
+
+    /**
+     * Risk Rej Sell Short Exempt For Symbol
+     */
+    RISK_REJ_SELL_SHORT_EXEMPT_FOR_SYMBOL(319, "Risk Rej Sell Short Exempt For Symbol"),
+
+    /**
+     * Risk Rej Ord Max Qty Symbol Adv
+     */
+    RISK_REJ_ORD_MAX_QTY_SYMBOL_ADV(320, "Risk Rej Ord Max Qty Symbol Adv"),
+
+    /**
+     * Risk Max Duplicative Ord
+     */
+    RISK_MAX_DUPLICATIVE_ORD(321, "Risk Max Duplicative Ord"),
+
+    /**
+     * Risk Require Locate Broker
+     */
+    RISK_REQUIRE_LOCATE_BROKER(322, "Risk Require Locate Broker"),
+
+    /**
+     * Invalid Risk Range Id
+     */
+    INVALID_RISK_RANGE_ID(323, "Invalid Risk Range Id"),
+
+    /**
+     * Invalid Risk Minimum Value
+     */
+    INVALID_RISK_MINIMUM_VALUE(324, "Invalid Risk Minimum Value"),
+
+    /**
+     * Invalid Price Scale
+     */
+    INVALID_PRICE_SCALE(325, "Invalid Price Scale"),
+
+    /**
+     * Invalid Max Risk Symbols Exceeded
+     */
+    INVALID_MAX_RISK_SYMBOLS_EXCEEDED(326, "Invalid Max Risk Symbols Exceeded"),
+
+    /**
+     * Invalid Risk Settings Incomplete
+     */
+    INVALID_RISK_SETTINGS_INCOMPLETE(327, "Invalid Risk Settings Incomplete"),
+
+    /**
+     * Invalid Auction Id
+     */
+    INVALID_AUCTION_ID(328, "Invalid Auction Id"),
+
+    /**
+     * Group Id Blocked
+     */
+    GROUP_ID_BLOCKED(329, "Group Id Blocked"),
+
+    /**
+     * Pending Flex Price Msg
+     */
+    PENDING_FLEX_PRICE_MSG(330, "Pending Flex Price Msg"),
+
+    /**
+     * Risk Ord Rate Threshold
+     */
+    RISK_ORD_RATE_THRESHOLD(331, "Risk Ord Rate Threshold"),
+
+    /**
+     * Inconsistent Percentage Flex Legs
+     */
+    INCONSISTENT_PERCENTAGE_FLEX_LEGS(332, "Inconsistent Percentage Flex Legs"),
+
+    /**
+     * Cancelled By Routing Venue
+     */
+    CANCELLED_BY_ROUTING_VENUE(333, "Cancelled By Routing Venue"),
+
+    /**
+     * Invalid Target Strategy
+     */
+    INVALID_TARGET_STRATEGY(334, "Invalid Target Strategy"),
+
+    /**
+     * Cancel Ioc Crossing Away Quote
+     */
+    CANCEL_IOC_CROSSING_AWAY_QUOTE(335, "Cancel Ioc Crossing Away Quote"),
+
+    /**
+     * Routing Venue Not Available
+     */
+    ROUTING_VENUE_NOT_AVAILABLE(336, "Routing Venue Not Available"),
+
+    /**
+     * Invalid Leg Price
+     */
+    INVALID_LEG_PRICE(337, "Invalid Leg Price"),
+
+    /**
+     * Invalid Routing Strategy
+     */
+    INVALID_ROUTING_STRATEGY(338, "Invalid Routing Strategy"),
+
+    /**
+     * Routing Is Not Available
+     */
+    ROUTING_IS_NOT_AVAILABLE(341, "Routing Is Not Available"),
+
+    /**
+     * Repriced
+     */
+    REPRICED(400, "Repriced"),
+
+    /**
+     * Cancelled By Ats
+     */
+    CANCELLED_BY_ATS(500, "Cancelled By Ats"),
+
+    /**
+     * Invalid Currency
+     */
+    INVALID_CURRENCY(501, "Invalid Currency"),
+
+    /**
+     * Invalid Trf Tag
+     */
+    INVALID_TRF_TAG(700, "Invalid Trf Tag"),
+
+    /**
+     * Invalid Reporting Firm
+     */
+    INVALID_REPORTING_FIRM(701, "Invalid Reporting Firm"),
+
+    /**
+     * Invalid Contra Firm
+     */
+    INVALID_CONTRA_FIRM(702, "Invalid Contra Firm"),
+
+    /**
+     * Invalid Reporting Clearing
+     */
+    INVALID_REPORTING_CLEARING(703, "Invalid Reporting Clearing"),
+
+    /**
+     * Invalid Contra Clearing
+     */
+    INVALID_CONTRA_CLEARING(704, "Invalid Contra Clearing"),
+
+    /**
+     * Invalid Firm Relationship
+     */
+    INVALID_FIRM_RELATIONSHIP(705, "Invalid Firm Relationship"),
+
+    /**
+     * Unsupported Report Type
+     */
+    UNSUPPORTED_REPORT_TYPE(706, "Unsupported Report Type"),
+
+    /**
+     * Original Trade Not Found
+     */
+    ORIGINAL_TRADE_NOT_FOUND(707, "Original Trade Not Found"),
+
+    /**
+     * Invalid Price Luld
+     */
+    INVALID_PRICE_LULD(708, "Invalid Price Luld"),
+
+    /**
+     * Reject Trade Action Pending
+     */
+    REJECT_TRADE_ACTION_PENDING(709, "Reject Trade Action Pending"),
+
+    /**
+     * Finra Obr Down
+     */
+    FINRA_OBR_DOWN(710, "Finra Obr Down"),
+
+    /**
+     * Misc Prism Reject
+     */
+    MISC_PRISM_REJECT(799, "Misc Prism Reject"),
+
+    /**
+     * Broker Reject
+     */
+    BROKER_REJECT(800, "Broker Reject"),
+
+    /**
+     * System Full Cga Rate Exceeded
+     */
+    SYSTEM_FULL_CGA_RATE_EXCEEDED(906, "System Full Cga Rate Exceeded");
 
     private final int wire;
 
@@ -1669,7 +1924,7 @@ public enum ReasonCode {
             case 87 -> Optional.of(INVALID_STOCK_LEG_GIVE_UP);
             case 88 -> Optional.of(INVALID_NO_LEGS);
             case 89 -> Optional.of(INVALID_LEG_POSITION_EFFECT);
-            case 90 -> Optional.of(INVALID_LEG_SYMBOL_90);
+            case 90 -> Optional.of(INVALID_LEG_SYMBOL_FIELD);
             case 91 -> Optional.of(INVALID_LEG_CFI_CODE);
             case 92 -> Optional.of(INVALID_LEG_MATURITY_DATE);
             case 93 -> Optional.of(INVALID_LEG_STRIKE_PRICE);
@@ -1811,7 +2066,7 @@ public enum ReasonCode {
             case 229 -> Optional.of(EXPIRE_FOK);
             case 230 -> Optional.of(LOCKS_DISPLAYED_INTEREST);
             case 231 -> Optional.of(MM_QUOTE_PRICE_LOCKCROSS_CONTRA_SIDE_NBBO);
-            case 232 -> Optional.of(INVALID_LEG_SYMBOL_232);
+            case 232 -> Optional.of(INVALID_LEG_SYMBOL);
             case 233 -> Optional.of(DUPLICATE_LEG_SYMBOL);
             case 234 -> Optional.of(SYMBOL_NOT_IN_UNDERLYING);
             case 235 -> Optional.of(LEG_RATIOS_NOT_IN_THE_MOST_REDUCED_FORM);
@@ -1886,6 +2141,57 @@ public enum ReasonCode {
             case 304 -> Optional.of(INVALID_FLEX_EOD_TAG);
             case 305 -> Optional.of(INVALID_PERCENTAGE_PRICE);
             case 999 -> Optional.of(UNKNOWN_ISSUE_ENCOUNTERED);
+            case 306 -> Optional.of(INVALID_PERCENTAGE_STRIKE);
+            case 307 -> Optional.of(CANCEL_REMAINING_GTX);
+            case 308 -> Optional.of(AUCTION_NOT_RUNNING);
+            case 309 -> Optional.of(INVALID_ORD_STATUS);
+            case 310 -> Optional.of(MMID_BLOCKED);
+            case 311 -> Optional.of(INVALID_CATIMID);
+            case 312 -> Optional.of(RISK_REJ_ISO);
+            case 313 -> Optional.of(RISK_REJ_MKT_ORDERS);
+            case 314 -> Optional.of(RISK_REJ_MOO_MOC);
+            case 315 -> Optional.of(RISK_REJ_EARLY_TRADING);
+            case 316 -> Optional.of(RISK_REJ_LATE_TRADING);
+            case 317 -> Optional.of(RISK_REJ_RESTRICTED_SYMBOL);
+            case 318 -> Optional.of(RISK_REJ_SELL_SHORT_FOR_SYMBOL);
+            case 319 -> Optional.of(RISK_REJ_SELL_SHORT_EXEMPT_FOR_SYMBOL);
+            case 320 -> Optional.of(RISK_REJ_ORD_MAX_QTY_SYMBOL_ADV);
+            case 321 -> Optional.of(RISK_MAX_DUPLICATIVE_ORD);
+            case 322 -> Optional.of(RISK_REQUIRE_LOCATE_BROKER);
+            case 323 -> Optional.of(INVALID_RISK_RANGE_ID);
+            case 324 -> Optional.of(INVALID_RISK_MINIMUM_VALUE);
+            case 325 -> Optional.of(INVALID_PRICE_SCALE);
+            case 326 -> Optional.of(INVALID_MAX_RISK_SYMBOLS_EXCEEDED);
+            case 327 -> Optional.of(INVALID_RISK_SETTINGS_INCOMPLETE);
+            case 328 -> Optional.of(INVALID_AUCTION_ID);
+            case 329 -> Optional.of(GROUP_ID_BLOCKED);
+            case 330 -> Optional.of(PENDING_FLEX_PRICE_MSG);
+            case 331 -> Optional.of(RISK_ORD_RATE_THRESHOLD);
+            case 332 -> Optional.of(INCONSISTENT_PERCENTAGE_FLEX_LEGS);
+            case 333 -> Optional.of(CANCELLED_BY_ROUTING_VENUE);
+            case 334 -> Optional.of(INVALID_TARGET_STRATEGY);
+            case 335 -> Optional.of(CANCEL_IOC_CROSSING_AWAY_QUOTE);
+            case 336 -> Optional.of(ROUTING_VENUE_NOT_AVAILABLE);
+            case 337 -> Optional.of(INVALID_LEG_PRICE);
+            case 338 -> Optional.of(INVALID_ROUTING_STRATEGY);
+            case 341 -> Optional.of(ROUTING_IS_NOT_AVAILABLE);
+            case 400 -> Optional.of(REPRICED);
+            case 500 -> Optional.of(CANCELLED_BY_ATS);
+            case 501 -> Optional.of(INVALID_CURRENCY);
+            case 700 -> Optional.of(INVALID_TRF_TAG);
+            case 701 -> Optional.of(INVALID_REPORTING_FIRM);
+            case 702 -> Optional.of(INVALID_CONTRA_FIRM);
+            case 703 -> Optional.of(INVALID_REPORTING_CLEARING);
+            case 704 -> Optional.of(INVALID_CONTRA_CLEARING);
+            case 705 -> Optional.of(INVALID_FIRM_RELATIONSHIP);
+            case 706 -> Optional.of(UNSUPPORTED_REPORT_TYPE);
+            case 707 -> Optional.of(ORIGINAL_TRADE_NOT_FOUND);
+            case 708 -> Optional.of(INVALID_PRICE_LULD);
+            case 709 -> Optional.of(REJECT_TRADE_ACTION_PENDING);
+            case 710 -> Optional.of(FINRA_OBR_DOWN);
+            case 799 -> Optional.of(MISC_PRISM_REJECT);
+            case 800 -> Optional.of(BROKER_REJECT);
+            case 906 -> Optional.of(SYSTEM_FULL_CGA_RATE_EXCEEDED);
             default -> Optional.empty();
         };
     }

@@ -80,9 +80,19 @@ public enum BestBidParticipantId {
     NASDAQ_OPTIONS_MARKET('Q', "NASDAQ Options Market"),
 
     /**
+     * MIAX Sapphire
+     */
+    SPHR('S', "MIAX Sapphire"),
+
+    /**
      * NASDAQ BX Options
      */
     NASDAQ_BX_OPTIONS('T', "NASDAQ BX Options"),
+
+    /**
+     * Members Options Exchange
+     */
+    MEMX('U', "Members Options Exchange"),
 
     /**
      * IEX Options LLC
@@ -153,7 +163,9 @@ public enum BestBidParticipantId {
             case 'O' -> Optional.of(OPTIONS_PRICE_REPORTING_AUTHORITY);
             case 'P' -> Optional.of(MIAX_PEARL);
             case 'Q' -> Optional.of(NASDAQ_OPTIONS_MARKET);
+            case 'S' -> Optional.of(SPHR);
             case 'T' -> Optional.of(NASDAQ_BX_OPTIONS);
+            case 'U' -> Optional.of(MEMX);
             case 'V' -> Optional.of(IEX_OPTIONS_LLC);
             case 'W' -> Optional.of(CBOE_C2_OPTIONS);
             case 'X' -> Optional.of(NASDAQ_PHLX);

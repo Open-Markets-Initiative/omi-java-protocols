@@ -12,7 +12,12 @@ public enum BenchMarkPriceType {
     /**
      * FixedAmount
      */
-    FIXED_AMOUNT((short) 3, "FixedAmount");
+    FIXED_AMOUNT((short) 3, "FixedAmount"),
+
+    /**
+     * benchMarkPriceType
+     */
+    NO_VALUE((short) 255, "benchMarkPriceType");
 
     private final short wire;
 
@@ -48,6 +53,10 @@ public enum BenchMarkPriceType {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<BenchMarkPriceType> fromWire(short wire) {
-        return wire == 3 ? Optional.of(FIXED_AMOUNT) : Optional.empty();
+        return switch (wire) {
+            case 3 -> Optional.of(FIXED_AMOUNT);
+            case 255 -> Optional.of(NO_VALUE);
+            default -> Optional.empty();
+        };
     }
 }

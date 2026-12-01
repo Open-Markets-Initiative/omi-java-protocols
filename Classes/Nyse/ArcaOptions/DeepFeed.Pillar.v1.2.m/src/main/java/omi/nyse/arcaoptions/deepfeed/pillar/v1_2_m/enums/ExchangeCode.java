@@ -55,9 +55,9 @@ public enum ExchangeCode {
     CBOE('Z', "Cboe"),
 
     /**
-     * Otc Or Index Based Product Space Or 0 X 20
+     * (space or 0x20) for OTC or Index based product. (Note: security Type = C to identify OTC or Security Type = M to identify Index)
      */
-    OTC_OR_INDEX_BASED_PRODUCT_SPACE_OR_0X20(' ', "Otc Or Index Based Product Space Or 0 X 20");
+    OTC_OR_INDEX_BASED_PRODUCT_SPACE_OR_0X20(' ', "(space or 0x20) for OTC or Index based product. (Note: security Type = C to identify OTC or Security Type = M to identify Index)");
 
     private final char wire;
 

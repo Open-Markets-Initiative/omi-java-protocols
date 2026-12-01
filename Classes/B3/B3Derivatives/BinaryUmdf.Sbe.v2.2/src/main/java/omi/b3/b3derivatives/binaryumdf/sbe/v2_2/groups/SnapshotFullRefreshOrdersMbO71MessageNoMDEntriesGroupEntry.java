@@ -8,7 +8,7 @@ import java.util.Optional;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.EnteringFirmField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MatchEventIndicatorField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MdCorporateOffsetPriceOptionalField;
-import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MdEntrySizeQuantityField;
+import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MdEntrySizeField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MdEntryTypeField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.MdInsertTimestampField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_2.fields.SecondaryOrderIdField;
@@ -53,7 +53,7 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
     /**
      * mDEntrySize
      */
-    private final MdEntrySizeQuantityField mdEntrySizeQuantity = new MdEntrySizeQuantityField();
+    private final MdEntrySizeField mdEntrySize = new MdEntrySizeField();
 
     /**
      * enteringFirm
@@ -83,7 +83,7 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdCorporateOffsetPriceOptional, mdEntrySizeQuantity, enteringFirm, mdInsertTimestamp, secondaryOrderId, mdEntryType, matchEventIndicator);
+    private final List<Field> fields = List.of(mdCorporateOffsetPriceOptional, mdEntrySize, enteringFirm, mdInsertTimestamp, secondaryOrderId, mdEntryType, matchEventIndicator);
 
     private byte[] buffer;
 
@@ -101,10 +101,10 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
     /**
      * mDEntrySize
      *
-     * @return the MdEntrySizeQuantity field
+     * @return the MdEntrySize field
      */
-    public MdEntrySizeQuantityField mdEntrySizeQuantity() {
-        return mdEntrySizeQuantity;
+    public MdEntrySizeField mdEntrySize() {
+        return mdEntrySize;
     }
 
     /**
@@ -266,10 +266,10 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
             cursor += MdCorporateOffsetPriceOptionalField.BYTE_LENGTH;
         }
         if (known >= 16) {
-            if (!mdEntrySizeQuantity.parse(data, cursor)) {
+            if (!mdEntrySize.parse(data, cursor)) {
                 return false;
             }
-            cursor += MdEntrySizeQuantityField.BYTE_LENGTH;
+            cursor += MdEntrySizeField.BYTE_LENGTH;
         }
         if (known >= 20) {
             cursor += 4; // padding
@@ -321,7 +321,7 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
             cursor = mdCorporateOffsetPriceOptional.encode(data, cursor);
         }
         if (known >= 16) {
-            cursor = mdEntrySizeQuantity.encode(data, cursor);
+            cursor = mdEntrySize.encode(data, cursor);
         }
         if (known >= 20) {
             if (buffer != null && buffer.length >= 20) {
@@ -432,7 +432,7 @@ public final class SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroupEntry im
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MdCorporateOffsetPriceOptional" -> Optional.of(mdCorporateOffsetPriceOptional);
-            case "MdEntrySizeQuantity" -> Optional.of(mdEntrySizeQuantity);
+            case "MdEntrySize" -> Optional.of(mdEntrySize);
             case "EnteringFirm" -> Optional.of(enteringFirm);
             case "MdInsertTimestamp" -> Optional.of(mdInsertTimestamp);
             case "SecondaryOrderId" -> Optional.of(secondaryOrderId);

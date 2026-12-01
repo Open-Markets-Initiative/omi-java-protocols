@@ -15,11 +15,6 @@ public enum ModificationIndicator {
     TRADE_CANCELLATION('C', "Trade Cancellation"),
 
     /**
-     * Trade Amendment
-     */
-    TRADE_AMENDMENT('A', "Trade Amendment"),
-
-    /**
      * New Trade
      */
     NEW_TRADE('-', "New Trade");
@@ -60,7 +55,6 @@ public enum ModificationIndicator {
     public static Optional<ModificationIndicator> fromWire(char wire) {
         return switch (wire) {
             case 'C' -> Optional.of(TRADE_CANCELLATION);
-            case 'A' -> Optional.of(TRADE_AMENDMENT);
             case '-' -> Optional.of(NEW_TRADE);
             default -> Optional.empty();
         };

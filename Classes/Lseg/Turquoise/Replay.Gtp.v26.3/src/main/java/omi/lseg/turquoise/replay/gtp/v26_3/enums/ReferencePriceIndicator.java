@@ -22,7 +22,12 @@ public enum ReferencePriceIndicator {
     /**
      * Not A Reference Price Trade
      */
-    NOT_A_REFERENCE_PRICE_TRADE('-', "Not A Reference Price Trade");
+    NOT_A_REFERENCE_PRICE_TRADE('-', "Not A Reference Price Trade"),
+
+    /**
+     * Reference Price Trade (RFPT) and Market Closing Price Trade (CLSE)
+     */
+    REFERENCE_PRICE_TRADE_AND_MARKET_CLOSING_PRICE_TRADE('6', "Reference Price Trade (RFPT) and Market Closing Price Trade (CLSE)");
 
     private final char wire;
 
@@ -62,6 +67,7 @@ public enum ReferencePriceIndicator {
             case 'S' -> Optional.of(REFERENCE_PRICE_TRADE);
             case '1' -> Optional.of(MARKET_CLOSING_PRICE_TRADE);
             case '-' -> Optional.of(NOT_A_REFERENCE_PRICE_TRADE);
+            case '6' -> Optional.of(REFERENCE_PRICE_TRADE_AND_MARKET_CLOSING_PRICE_TRADE);
             default -> Optional.empty();
         };
     }

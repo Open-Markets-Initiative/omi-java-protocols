@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DivergenceAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DivergenceAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class DivergenceAverage implements GroupEntry {
     /**
      * Indicates the divergence average. The unit is 1/100%.
      */
-    private final DivergenceAverageCField divergenceAverageC = new DivergenceAverageCField();
+    private final DivergenceAverageValueField divergenceAverageValue = new DivergenceAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -41,7 +41,7 @@ public final class DivergenceAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(divergenceAverageC, sign);
+    private final List<Field> fields = List.of(divergenceAverageValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class DivergenceAverage implements GroupEntry {
     /**
      * Indicates the divergence average. The unit is 1/100%.
      *
-     * @return the DivergenceAverageC field
+     * @return the DivergenceAverageValue field
      */
-    public DivergenceAverageCField divergenceAverageC() {
-        return divergenceAverageC;
+    public DivergenceAverageValueField divergenceAverageValue() {
+        return divergenceAverageValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class DivergenceAverage implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!divergenceAverageC.parse(data, cursor)) {
+        if (!divergenceAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += DivergenceAverageCField.BYTE_LENGTH;
+        cursor += DivergenceAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class DivergenceAverage implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = divergenceAverageC.encode(data, cursor);
+        cursor = divergenceAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class DivergenceAverage implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "DivergenceAverageC" -> Optional.of(divergenceAverageC);
+            case "DivergenceAverageValue" -> Optional.of(divergenceAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

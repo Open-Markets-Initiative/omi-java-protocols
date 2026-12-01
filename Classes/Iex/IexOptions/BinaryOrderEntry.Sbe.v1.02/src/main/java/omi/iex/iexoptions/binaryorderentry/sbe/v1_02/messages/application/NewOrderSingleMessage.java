@@ -22,7 +22,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.MarketParticipantIdF
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OpenCloseField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OptionalDataField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrdTypeField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyQuantityNonZeroField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.PricePriceField2;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.RoutingFirmIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.SideField;
@@ -157,12 +157,12 @@ public final class NewOrderSingleMessage implements Message {
     /**
      * orderQty
      */
-    private final OrderQtyQuantityNonZeroField orderQtyQuantityNonZero = new OrderQtyQuantityNonZeroField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(accountAccount, instrumentId, marketParticipantId, clOrdId, clearingAccount, customerOrFirm, openClose, attributedQuote, timeInForce, cancelInsteadOfSlide, displayInst, execInst, ordType, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, side, pricePrice, orderQtyQuantityNonZero);
+    private final List<Field> fields = List.of(accountAccount, instrumentId, marketParticipantId, clOrdId, clearingAccount, customerOrFirm, openClose, attributedQuote, timeInForce, cancelInsteadOfSlide, displayInst, execInst, ordType, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, side, pricePrice, orderQty);
 
     private byte[] buffer;
 
@@ -360,10 +360,10 @@ public final class NewOrderSingleMessage implements Message {
     /**
      * orderQty
      *
-     * @return the OrderQtyQuantityNonZero field
+     * @return the OrderQty field
      */
-    public OrderQtyQuantityNonZeroField orderQtyQuantityNonZero() {
-        return orderQtyQuantityNonZero;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     @Override
@@ -497,7 +497,7 @@ public final class NewOrderSingleMessage implements Message {
             return false;
         }
         cursor += PricePriceField2.BYTE_LENGTH;
-        return orderQtyQuantityNonZero.parse(data, cursor);
+        return orderQty.parse(data, cursor);
     }
 
     @Override
@@ -525,7 +525,7 @@ public final class NewOrderSingleMessage implements Message {
         cursor = aiq.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = pricePrice.encode(data, cursor);
-        cursor = orderQtyQuantityNonZero.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
         return cursor;
     }
 
@@ -627,7 +627,7 @@ public final class NewOrderSingleMessage implements Message {
             case "Aiq" -> Optional.of(aiq);
             case "Side" -> Optional.of(side);
             case "PricePrice" -> Optional.of(pricePrice);
-            case "OrderQtyQuantityNonZero" -> Optional.of(orderQtyQuantityNonZero);
+            case "OrderQty" -> Optional.of(orderQty);
             default -> Optional.empty();
         };
     }

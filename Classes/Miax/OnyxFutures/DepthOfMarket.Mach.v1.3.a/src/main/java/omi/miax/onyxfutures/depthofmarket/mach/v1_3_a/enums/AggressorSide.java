@@ -10,19 +10,19 @@ import java.util.Optional;
 public enum AggressorSide {
 
     /**
-     * Buy
+     * Buy Side
      */
-    BUY('B', "Buy"),
+    BUY_SIDE('B', "Buy Side"),
 
     /**
-     * Sell
+     * Sell Side
      */
-    SELL('S', "Sell"),
+    SELL_SIDE('S', "Sell Side"),
 
     /**
-     * Not
+     * Not Applicable
      */
-    NOT('N', "Not");
+    NOT_APPLICABLE('N', "Not Applicable");
 
     private final char wire;
 
@@ -59,9 +59,9 @@ public enum AggressorSide {
      */
     public static Optional<AggressorSide> fromWire(char wire) {
         return switch (wire) {
-            case 'B' -> Optional.of(BUY);
-            case 'S' -> Optional.of(SELL);
-            case 'N' -> Optional.of(NOT);
+            case 'B' -> Optional.of(BUY_SIDE);
+            case 'S' -> Optional.of(SELL_SIDE);
+            case 'N' -> Optional.of(NOT_APPLICABLE);
             default -> Optional.empty();
         };
     }

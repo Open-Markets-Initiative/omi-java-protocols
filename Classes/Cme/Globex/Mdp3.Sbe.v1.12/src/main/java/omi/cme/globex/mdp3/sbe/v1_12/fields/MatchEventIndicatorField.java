@@ -99,7 +99,7 @@ public final class MatchEventIndicatorField extends Field {
     }
 
     /**
-     * Reserved
+     * 1 reserved bit
      *
      * @return bit 6 of the container
      */

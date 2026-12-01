@@ -8,8 +8,6 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.CboeCumulativeExecutedVolumeField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.ExecutionIdField;
-import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.Reserved1Field;
-import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.Reserved8Field;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.TradeBreakFlagsField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.TransactionTimeField;
@@ -35,6 +33,13 @@ public final class TradeBreakMessage implements Message {
     public static final String NAME = "Trade Break Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 16, 1, 33, 8 };
+
+    /**
      * The time the trade occurred, encoded as the number of nanoseconds since midnight.
      */
     private final TransactionTimeField transactionTime = new TransactionTimeField();
@@ -43,11 +48,6 @@ public final class TradeBreakMessage implements Message {
      * Symbol right padded with spaces.
      */
     private final SymbolField symbol = new SymbolField();
-
-    /**
-     * Reserved
-     */
-    private final Reserved1Field reserved1 = new Reserved1Field();
 
     /**
      * Execution identifier of this trade.
@@ -62,17 +62,12 @@ public final class TradeBreakMessage implements Message {
     /**
      * Reserved
      */
-    private final Reserved8Field reserved8 = new Reserved8Field();
-
-    /**
-     * Reserved
-     */
     private final TradeBreakFlagsField tradeBreakFlags = new TradeBreakFlagsField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, symbol, reserved1, executionId, cboeCumulativeExecutedVolume, reserved8, tradeBreakFlags);
+    private final List<Field> fields = List.of(transactionTime, symbol, executionId, cboeCumulativeExecutedVolume, tradeBreakFlags);
 
     private byte[] buffer;
 
@@ -97,15 +92,6 @@ public final class TradeBreakMessage implements Message {
     }
 
     /**
-     * Reserved
-     *
-     * @return the Reserved1 field
-     */
-    public Reserved1Field reserved1() {
-        return reserved1;
-    }
-
-    /**
      * Execution identifier of this trade.
      *
      * @return the ExecutionId field
@@ -121,15 +107,6 @@ public final class TradeBreakMessage implements Message {
      */
     public CboeCumulativeExecutedVolumeField cboeCumulativeExecutedVolume() {
         return cboeCumulativeExecutedVolume;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved8 field
-     */
-    public Reserved8Field reserved8() {
-        return reserved8;
     }
 
     /**
@@ -159,7 +136,7 @@ public final class TradeBreakMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -196,10 +173,7 @@ public final class TradeBreakMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        if (!reserved1.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Reserved1Field.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!executionId.parse(data, cursor)) {
             return false;
         }
@@ -208,10 +182,7 @@ public final class TradeBreakMessage implements Message {
             return false;
         }
         cursor += CboeCumulativeExecutedVolumeField.BYTE_LENGTH;
-        if (!reserved8.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Reserved8Field.BYTE_LENGTH;
+        cursor += 8; // padding
         return tradeBreakFlags.parse(data, cursor);
     }
 
@@ -221,10 +192,20 @@ public final class TradeBreakMessage implements Message {
         int cursor = offset;
         cursor = transactionTime.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = reserved1.encode(data, cursor);
+        if (buffer != null && buffer.length >= 17) {
+            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = executionId.encode(data, cursor);
         cursor = cboeCumulativeExecutedVolume.encode(data, cursor);
-        cursor = reserved8.encode(data, cursor);
+        if (buffer != null && buffer.length >= 41) {
+            System.arraycopy(buffer, 33, data, cursor, 8); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 8, (byte) 0); // padding
+        }
+        cursor += 8;
         cursor = tradeBreakFlags.encode(data, cursor);
         return cursor;
     }
@@ -308,10 +289,8 @@ public final class TradeBreakMessage implements Message {
         return switch (name) {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "Symbol" -> Optional.of(symbol);
-            case "Reserved1" -> Optional.of(reserved1);
             case "ExecutionId" -> Optional.of(executionId);
             case "CboeCumulativeExecutedVolume" -> Optional.of(cboeCumulativeExecutedVolume);
-            case "Reserved8" -> Optional.of(reserved8);
             case "TradeBreakFlags" -> Optional.of(tradeBreakFlags);
             default -> Optional.empty();
         };

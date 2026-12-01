@@ -12,6 +12,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_51.fields.TotalLengthField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.Field;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.Message;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.PrintOptions;
+import omi.ice.icefutures.mdf.impact.v1_1_51.types.SizedField;
 
 /**
  * Represents the FragmentWrapperMessage message from the Mdf protocol.
@@ -26,9 +27,9 @@ public final class FragmentWrapperMessage implements Message {
     public static final char MESSAGE_TYPE = 'Z';
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 6;
+    public static final int MINIMUM_BYTE_LENGTH = 6;
 
     /**
      * This message's declared name.
@@ -51,9 +52,14 @@ public final class FragmentWrapperMessage implements Message {
     private final FragmentLengthField fragmentLength = new FragmentLengthField();
 
     /**
+     * The serialized bytes of the fragmented message
+     */
+    private final SizedField fragmentBytes = new SizedField("FragmentBytes", false);
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(totalLength, fragmentOffset, fragmentLength);
+    private final List<Field> fields = List.of(totalLength, fragmentOffset, fragmentLength, fragmentBytes);
 
     private byte[] buffer;
 
@@ -86,6 +92,15 @@ public final class FragmentWrapperMessage implements Message {
         return fragmentLength;
     }
 
+    /**
+     * The serialized bytes of the fragmented message
+     *
+     * @return the FragmentBytes field
+     */
+    public SizedField fragmentBytes() {
+        return fragmentBytes;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.of(MESSAGE_TYPE);
@@ -93,17 +108,17 @@ public final class FragmentWrapperMessage implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + fragmentBytes.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -122,13 +137,13 @@ public final class FragmentWrapperMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -141,22 +156,36 @@ public final class FragmentWrapperMessage implements Message {
             return false;
         }
         cursor += FragmentOffsetField.BYTE_LENGTH;
-        return fragmentLength.parse(data, cursor);
+        if (!fragmentLength.parse(data, cursor)) {
+            return false;
+        }
+        cursor += FragmentLengthField.BYTE_LENGTH;
+        if (!fragmentBytes.parse(data, cursor, fragmentLength.value(), end)) {
+            return false;
+        }
+        cursor += fragmentBytes.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (fragmentBytes.byteLength() > 32767) {
+            throw new IllegalStateException("fragmentBytes holds " + fragmentBytes.byteLength() + " bytes, more than its length field can state");
+        }
+        fragmentLength.value((short) (fragmentBytes.byteLength()));
         int cursor = offset;
         cursor = totalLength.encode(data, cursor);
         cursor = fragmentOffset.encode(data, cursor);
         cursor = fragmentLength.encode(data, cursor);
+        cursor = fragmentBytes.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -178,7 +207,7 @@ public final class FragmentWrapperMessage implements Message {
     @Override
     public boolean isRecognized() {
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != fragmentLength && !field.isRecognized()) {
                 return false;
             }
         }
@@ -188,7 +217,7 @@ public final class FragmentWrapperMessage implements Message {
     @Override
     public boolean isValid() {
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != fragmentLength && !field.isValid()) {
                 return false;
             }
         }
@@ -234,6 +263,7 @@ public final class FragmentWrapperMessage implements Message {
             case "TotalLength" -> Optional.of(totalLength);
             case "FragmentOffset" -> Optional.of(fragmentOffset);
             case "FragmentLength" -> Optional.of(fragmentLength);
+            case "FragmentBytes" -> Optional.of(fragmentBytes);
             default -> Optional.empty();
         };
     }

@@ -6,8 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.MarketStateField;
 import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.OptionsStatusHaltConditionField;
+import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.OptionsStatusMarketStateField;
 import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.SeriesIndexField;
 import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.SeriesSeqNumField;
 import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.fields.SeriesStatusField;
@@ -62,7 +62,7 @@ public final class OptionsStatusMessage implements Message {
     /**
      * The current Market State.
      */
-    private final MarketStateField marketState = new MarketStateField();
+    private final OptionsStatusMarketStateField optionsStatusMarketState = new OptionsStatusMarketStateField();
 
     /**
      * Halt condition for option series.
@@ -72,7 +72,7 @@ public final class OptionsStatusMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, seriesIndex, seriesSeqNum, seriesStatus, marketState, optionsStatusHaltCondition);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, seriesIndex, seriesSeqNum, seriesStatus, optionsStatusMarketState, optionsStatusHaltCondition);
 
     private byte[] buffer;
 
@@ -126,10 +126,10 @@ public final class OptionsStatusMessage implements Message {
     /**
      * The current Market State.
      *
-     * @return the MarketState field
+     * @return the OptionsStatusMarketState field
      */
-    public MarketStateField marketState() {
-        return marketState;
+    public OptionsStatusMarketStateField optionsStatusMarketState() {
+        return optionsStatusMarketState;
     }
 
     /**
@@ -208,10 +208,10 @@ public final class OptionsStatusMessage implements Message {
             return false;
         }
         cursor += SeriesStatusField.BYTE_LENGTH;
-        if (!marketState.parse(data, cursor)) {
+        if (!optionsStatusMarketState.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketStateField.BYTE_LENGTH;
+        cursor += OptionsStatusMarketStateField.BYTE_LENGTH;
         return optionsStatusHaltCondition.parse(data, cursor);
     }
 
@@ -224,7 +224,7 @@ public final class OptionsStatusMessage implements Message {
         cursor = seriesIndex.encode(data, cursor);
         cursor = seriesSeqNum.encode(data, cursor);
         cursor = seriesStatus.encode(data, cursor);
-        cursor = marketState.encode(data, cursor);
+        cursor = optionsStatusMarketState.encode(data, cursor);
         cursor = optionsStatusHaltCondition.encode(data, cursor);
         return cursor;
     }
@@ -311,7 +311,7 @@ public final class OptionsStatusMessage implements Message {
             case "SeriesIndex" -> Optional.of(seriesIndex);
             case "SeriesSeqNum" -> Optional.of(seriesSeqNum);
             case "SeriesStatus" -> Optional.of(seriesStatus);
-            case "MarketState" -> Optional.of(marketState);
+            case "OptionsStatusMarketState" -> Optional.of(optionsStatusMarketState);
             case "OptionsStatusHaltCondition" -> Optional.of(optionsStatusHaltCondition);
             default -> Optional.empty();
         };

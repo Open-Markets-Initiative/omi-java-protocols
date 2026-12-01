@@ -12,7 +12,7 @@ public enum TimeInForce {
     /**
      * Regular Hours Only
      */
-    REGULAR_HOURS_ONLY_R('R', "Regular Hours Only"),
+    REGULAR_HOURS_ONLY('R', "Regular Hours Only"),
 
     /**
      * Immediate Or Cancel
@@ -20,9 +20,9 @@ public enum TimeInForce {
     IMMEDIATE_OR_CANCEL('I', "Immediate Or Cancel"),
 
     /**
-     * Regular Hours Only
+     * Day
      */
-    REGULAR_HOURS_ONLY_D('D', "Regular Hours Only"),
+    DAY('D', "Day"),
 
     /**
      * Fill Or Kill
@@ -74,9 +74,9 @@ public enum TimeInForce {
      */
     public static Optional<TimeInForce> fromWire(char wire) {
         return switch (wire) {
-            case 'R' -> Optional.of(REGULAR_HOURS_ONLY_R);
+            case 'R' -> Optional.of(REGULAR_HOURS_ONLY);
             case 'I' -> Optional.of(IMMEDIATE_OR_CANCEL);
-            case 'D' -> Optional.of(REGULAR_HOURS_ONLY_D);
+            case 'D' -> Optional.of(DAY);
             case 'F' -> Optional.of(FILL_OR_KILL);
             case 'T' -> Optional.of(GOOD_UNTIL_TIME);
             case 'E' -> Optional.of(GOOD_UNTIL_EXTENDED_DAY);

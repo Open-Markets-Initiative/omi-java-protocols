@@ -10,7 +10,7 @@ import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.CrossPriceField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.CrossTypeField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.MatchNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.SharesField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2022.types.Field;
@@ -55,9 +55,9 @@ public final class CrossTradeMessage implements Message {
     private final SharesField shares = new SharesField();
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * The price at which the cross occurred. Refer to Data Types for field processing notes.
@@ -77,7 +77,7 @@ public final class CrossTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, shares, stockAlphanumeric, crossPrice, matchNumber, crossType);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, shares, stock, crossPrice, matchNumber, crossType);
 
     private byte[] buffer;
 
@@ -111,12 +111,12 @@ public final class CrossTradeMessage implements Message {
     }
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -205,10 +205,10 @@ public final class CrossTradeMessage implements Message {
             return false;
         }
         cursor += SharesField.BYTE_LENGTH;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!crossPrice.parse(data, cursor)) {
             return false;
         }
@@ -227,7 +227,7 @@ public final class CrossTradeMessage implements Message {
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
         cursor = shares.encode(data, cursor);
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = crossPrice.encode(data, cursor);
         cursor = matchNumber.encode(data, cursor);
         cursor = crossType.encode(data, cursor);
@@ -314,7 +314,7 @@ public final class CrossTradeMessage implements Message {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
             case "Shares" -> Optional.of(shares);
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "CrossPrice" -> Optional.of(crossPrice);
             case "MatchNumber" -> Optional.of(matchNumber);
             case "CrossType" -> Optional.of(crossType);

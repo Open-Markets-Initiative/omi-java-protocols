@@ -11,7 +11,6 @@ import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.OrderBookTyp
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.OrderIdField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.PriceField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.QuantityField;
-import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.ReservedField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.SettlementDateField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.SettlementTypeField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_14.fields.SideIndicatorField;
@@ -37,6 +36,13 @@ public final class AddOrderMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Add Order Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 51, 1 };
 
     /**
      * Time the message was generated.
@@ -89,14 +95,9 @@ public final class AddOrderMessage implements Message {
     private final SettlementDateField settlementDate = new SettlementDateField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, orderBookType, orderId, sideIndicator, quantity, symbol, price, brokerId, settlementType, settlementDate, reserved);
+    private final List<Field> fields = List.of(timestampField, orderBookType, orderId, sideIndicator, quantity, symbol, price, brokerId, settlementType, settlementDate);
 
     private byte[] buffer;
 
@@ -192,15 +193,6 @@ public final class AddOrderMessage implements Message {
         return settlementDate;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -219,7 +211,7 @@ public final class AddOrderMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -288,7 +280,8 @@ public final class AddOrderMessage implements Message {
             return false;
         }
         cursor += SettlementDateField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -305,7 +298,12 @@ public final class AddOrderMessage implements Message {
         cursor = brokerId.encode(data, cursor);
         cursor = settlementType.encode(data, cursor);
         cursor = settlementDate.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 52) {
+            System.arraycopy(buffer, 51, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -396,7 +394,6 @@ public final class AddOrderMessage implements Message {
             case "BrokerId" -> Optional.of(brokerId);
             case "SettlementType" -> Optional.of(settlementType);
             case "SettlementDate" -> Optional.of(settlementDate);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

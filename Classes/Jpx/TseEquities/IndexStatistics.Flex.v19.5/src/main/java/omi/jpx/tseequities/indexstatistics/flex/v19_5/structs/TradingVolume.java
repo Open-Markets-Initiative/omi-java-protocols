@@ -6,11 +6,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.AggregateTradingVolumeField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.BasketTransactionCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.BasketTransactionField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ClosingPriceTransactionField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.FourthTradingVolumeturnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondTradingVolumeturnoverUnitFlagField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SingleIssueTransactionCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SingleIssueTransactionField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ThirdTradingVolumeturnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
@@ -42,7 +42,7 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicates the total of trading volumes for single-issue transactions.
      */
-    private final SingleIssueTransactionCField singleIssueTransactionC = new SingleIssueTransactionCField();
+    private final SingleIssueTransactionField singleIssueTransaction = new SingleIssueTransactionField();
 
     /**
      * Indicates the unit of the turnover.
@@ -62,7 +62,7 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicates the total of trading volumes for basket transactions.
      */
-    private final BasketTransactionCField basketTransactionC = new BasketTransactionCField();
+    private final BasketTransactionField basketTransaction = new BasketTransactionField();
 
     /**
      * Indicates the unit of the turnover.
@@ -77,7 +77,7 @@ public final class TradingVolume implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, singleIssueTransactionC, secondTradingVolumeturnoverUnitFlag, closingPriceTransaction, thirdTradingVolumeturnoverUnitFlag, basketTransactionC, fourthTradingVolumeturnoverUnitFlag, aggregateTradingVolume);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, singleIssueTransaction, secondTradingVolumeturnoverUnitFlag, closingPriceTransaction, thirdTradingVolumeturnoverUnitFlag, basketTransaction, fourthTradingVolumeturnoverUnitFlag, aggregateTradingVolume);
 
     private byte[] buffer;
 
@@ -95,10 +95,10 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicates the total of trading volumes for single-issue transactions.
      *
-     * @return the SingleIssueTransactionC field
+     * @return the SingleIssueTransaction field
      */
-    public SingleIssueTransactionCField singleIssueTransactionC() {
-        return singleIssueTransactionC;
+    public SingleIssueTransactionField singleIssueTransaction() {
+        return singleIssueTransaction;
     }
 
     /**
@@ -131,10 +131,10 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicates the total of trading volumes for basket transactions.
      *
-     * @return the BasketTransactionC field
+     * @return the BasketTransaction field
      */
-    public BasketTransactionCField basketTransactionC() {
-        return basketTransactionC;
+    public BasketTransactionField basketTransaction() {
+        return basketTransaction;
     }
 
     /**
@@ -196,10 +196,10 @@ public final class TradingVolume implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        if (!singleIssueTransactionC.parse(data, cursor)) {
+        if (!singleIssueTransaction.parse(data, cursor)) {
             return false;
         }
-        cursor += SingleIssueTransactionCField.BYTE_LENGTH;
+        cursor += SingleIssueTransactionField.BYTE_LENGTH;
         if (!secondTradingVolumeturnoverUnitFlag.parse(data, cursor)) {
             return false;
         }
@@ -212,10 +212,10 @@ public final class TradingVolume implements GroupEntry {
             return false;
         }
         cursor += ThirdTradingVolumeturnoverUnitFlagField.BYTE_LENGTH;
-        if (!basketTransactionC.parse(data, cursor)) {
+        if (!basketTransaction.parse(data, cursor)) {
             return false;
         }
-        cursor += BasketTransactionCField.BYTE_LENGTH;
+        cursor += BasketTransactionField.BYTE_LENGTH;
         if (!fourthTradingVolumeturnoverUnitFlag.parse(data, cursor)) {
             return false;
         }
@@ -228,11 +228,11 @@ public final class TradingVolume implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = singleIssueTransactionC.encode(data, cursor);
+        cursor = singleIssueTransaction.encode(data, cursor);
         cursor = secondTradingVolumeturnoverUnitFlag.encode(data, cursor);
         cursor = closingPriceTransaction.encode(data, cursor);
         cursor = thirdTradingVolumeturnoverUnitFlag.encode(data, cursor);
-        cursor = basketTransactionC.encode(data, cursor);
+        cursor = basketTransaction.encode(data, cursor);
         cursor = fourthTradingVolumeturnoverUnitFlag.encode(data, cursor);
         cursor = aggregateTradingVolume.encode(data, cursor);
         return cursor;
@@ -316,11 +316,11 @@ public final class TradingVolume implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "SingleIssueTransactionC" -> Optional.of(singleIssueTransactionC);
+            case "SingleIssueTransaction" -> Optional.of(singleIssueTransaction);
             case "SecondTradingVolumeturnoverUnitFlag" -> Optional.of(secondTradingVolumeturnoverUnitFlag);
             case "ClosingPriceTransaction" -> Optional.of(closingPriceTransaction);
             case "ThirdTradingVolumeturnoverUnitFlag" -> Optional.of(thirdTradingVolumeturnoverUnitFlag);
-            case "BasketTransactionC" -> Optional.of(basketTransactionC);
+            case "BasketTransaction" -> Optional.of(basketTransaction);
             case "FourthTradingVolumeturnoverUnitFlag" -> Optional.of(fourthTradingVolumeturnoverUnitFlag);
             case "AggregateTradingVolume" -> Optional.of(aggregateTradingVolume);
             default -> Optional.empty();

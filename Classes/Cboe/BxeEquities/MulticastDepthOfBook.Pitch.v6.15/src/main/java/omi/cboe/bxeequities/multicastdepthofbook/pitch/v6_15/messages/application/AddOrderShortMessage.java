@@ -10,7 +10,7 @@ import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.OrderIdField
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.PriceShortField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.QuantityShortField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.SideIndicatorField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.SymbolAlphanumericField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.SymbolShortField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.types.Field;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_15.types.Message;
@@ -56,7 +56,7 @@ public final class AddOrderShortMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * The limit order price
@@ -66,7 +66,7 @@ public final class AddOrderShortMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantityShort, symbolAlphanumeric, priceShort);
+    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantityShort, symbolShort, priceShort);
 
     private byte[] buffer;
 
@@ -111,10 +111,10 @@ public final class AddOrderShortMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -189,10 +189,10 @@ public final class AddOrderShortMessage implements Message {
             return false;
         }
         cursor += QuantityShortField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         return priceShort.parse(data, cursor);
     }
 
@@ -204,7 +204,7 @@ public final class AddOrderShortMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = sideIndicator.encode(data, cursor);
         cursor = quantityShort.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = priceShort.encode(data, cursor);
         return cursor;
     }
@@ -290,7 +290,7 @@ public final class AddOrderShortMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "SideIndicator" -> Optional.of(sideIndicator);
             case "QuantityShort" -> Optional.of(quantityShort);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "PriceShort" -> Optional.of(priceShort);
             default -> Optional.empty();
         };

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.RegShoActionField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.types.Field;
@@ -47,9 +47,9 @@ public final class RegShoRestrictionMessage implements Message {
     private final TimestampField timestampField = new TimestampField();
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the time of the message dissemination
@@ -59,7 +59,7 @@ public final class RegShoRestrictionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, stockAlphanumeric, regShoAction);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, stock, regShoAction);
 
     private byte[] buffer;
 
@@ -84,12 +84,12 @@ public final class RegShoRestrictionMessage implements Message {
     }
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class RegShoRestrictionMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         return regShoAction.parse(data, cursor);
     }
 
@@ -169,7 +169,7 @@ public final class RegShoRestrictionMessage implements Message {
         int cursor = offset;
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = regShoAction.encode(data, cursor);
         return cursor;
     }
@@ -253,7 +253,7 @@ public final class RegShoRestrictionMessage implements Message {
         return switch (name) {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "RegShoAction" -> Optional.of(regShoAction);
             default -> Optional.empty();
         };

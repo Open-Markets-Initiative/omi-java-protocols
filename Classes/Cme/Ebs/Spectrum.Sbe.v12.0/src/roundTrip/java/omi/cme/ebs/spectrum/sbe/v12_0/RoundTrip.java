@@ -4,12 +4,12 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.AdminHeartbeat;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.GlobalDayRoll;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdIncrementalRefreshSpectrum;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdIncrementalRefreshTicker;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdSnapshotRefreshSpectrum;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdSnapshotRefreshTicker;
+import omi.cme.ebs.spectrum.sbe.v12_0.messages.session.AdminHeartbeat;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

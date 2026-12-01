@@ -13,6 +13,7 @@ import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.fields.Indicati
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.fields.ReferencePriceField;
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.fields.SellSharesField;
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.fields.StockSymbolField;
+import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.fields.TimeOffsetField;
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.types.Field;
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.types.Message;
 import omi.cboe.edgaequities.multicastdepthofbook.pitch.v2_41_66.types.PrintOptions;
@@ -27,12 +28,17 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 41;
+    public static final int BYTE_LENGTH = 45;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Auction Update Message";
+
+    /**
+     * Nanosecond offset from last unit timestamp.
+     */
+    private final TimeOffsetField timeOffset = new TimeOffsetField();
 
     /**
      * Stock Symbol right padded with spaces.
@@ -72,11 +78,20 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(stockSymbol, auctionType, referencePrice, buyShares, sellShares, indicativePrice, auctionOnlyPrice);
+    private final List<Field> fields = List.of(timeOffset, stockSymbol, auctionType, referencePrice, buyShares, sellShares, indicativePrice, auctionOnlyPrice);
 
     private byte[] buffer;
 
     private boolean decoded;
+
+    /**
+     * Nanosecond offset from last unit timestamp.
+     *
+     * @return the TimeOffset field
+     */
+    public TimeOffsetField timeOffset() {
+        return timeOffset;
+    }
 
     /**
      * Stock Symbol right padded with spaces.
@@ -188,6 +203,10 @@ public final class AuctionUpdateMessage implements Message {
         }
 
         int cursor = offset;
+        if (!timeOffset.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TimeOffsetField.BYTE_LENGTH;
         if (!stockSymbol.parse(data, cursor)) {
             return false;
         }
@@ -219,6 +238,7 @@ public final class AuctionUpdateMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
+        cursor = timeOffset.encode(data, cursor);
         cursor = stockSymbol.encode(data, cursor);
         cursor = auctionType.encode(data, cursor);
         cursor = referencePrice.encode(data, cursor);
@@ -306,6 +326,7 @@ public final class AuctionUpdateMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
+            case "TimeOffset" -> Optional.of(timeOffset);
             case "StockSymbol" -> Optional.of(stockSymbol);
             case "AuctionType" -> Optional.of(auctionType);
             case "ReferencePrice" -> Optional.of(referencePrice);

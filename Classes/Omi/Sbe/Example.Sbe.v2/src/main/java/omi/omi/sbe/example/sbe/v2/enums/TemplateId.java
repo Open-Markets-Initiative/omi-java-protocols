@@ -70,9 +70,39 @@ public enum TemplateId {
     EQUITY_NBBO_QUOTE_MESSAGE(29, "EquityNbboQuoteMessage"),
 
     /**
+     * BookTopMessage
+     */
+    BOOK_TOP_MESSAGE(31, "BookTopMessage"),
+
+    /**
      * SecurityGroupStatusMessage
      */
-    SECURITY_GROUP_STATUS_MESSAGE(30, "SecurityGroupStatusMessage");
+    SECURITY_GROUP_STATUS_MESSAGE(30, "SecurityGroupStatusMessage"),
+
+    /**
+     * BookOrderMessage
+     */
+    BOOK_ORDER_MESSAGE(32, "BookOrderMessage"),
+
+    /**
+     * BookTradeMessage
+     */
+    BOOK_TRADE_MESSAGE(33, "BookTradeMessage"),
+
+    /**
+     * IndexValueMessage
+     */
+    INDEX_VALUE_MESSAGE(34, "IndexValueMessage"),
+
+    /**
+     * SymbolUniverseMessage
+     */
+    SYMBOL_UNIVERSE_MESSAGE(35, "SymbolUniverseMessage"),
+
+    /**
+     * TradingDayMessage
+     */
+    TRADING_DAY_MESSAGE(36, "TradingDayMessage");
 
     private final int wire;
 
@@ -121,7 +151,13 @@ public enum TemplateId {
             case 27 -> Optional.of(OPRA_UNDERLYING_VALUE_MESSAGE);
             case 28 -> Optional.of(EQUITY_TRADE_MESSAGE);
             case 29 -> Optional.of(EQUITY_NBBO_QUOTE_MESSAGE);
+            case 31 -> Optional.of(BOOK_TOP_MESSAGE);
             case 30 -> Optional.of(SECURITY_GROUP_STATUS_MESSAGE);
+            case 32 -> Optional.of(BOOK_ORDER_MESSAGE);
+            case 33 -> Optional.of(BOOK_TRADE_MESSAGE);
+            case 34 -> Optional.of(INDEX_VALUE_MESSAGE);
+            case 35 -> Optional.of(SYMBOL_UNIVERSE_MESSAGE);
+            case 36 -> Optional.of(TRADING_DAY_MESSAGE);
             default -> Optional.empty();
         };
     }

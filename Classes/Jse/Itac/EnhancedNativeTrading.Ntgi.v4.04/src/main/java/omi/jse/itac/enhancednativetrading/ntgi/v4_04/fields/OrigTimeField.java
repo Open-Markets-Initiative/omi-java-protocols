@@ -1,15 +1,18 @@
 package omi.jse.itac.enhancednativetrading.ntgi.v4_04.fields;
 
+import java.nio.charset.StandardCharsets;
+import java.time.DateTimeException;
+import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Objects;
-import omi.jse.itac.enhancednativetrading.ntgi.v4_04.types.ByteOps;
 import omi.jse.itac.enhancednativetrading.ntgi.v4_04.types.Field;
 import omi.jse.itac.enhancednativetrading.ntgi.v4_04.types.FieldKind;
 import omi.jse.itac.enhancednativetrading.ntgi.v4_04.types.PrintOptions;
 
 /**
- * Time the announcement was published
+ * Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.
  *
- * <p>A 24-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
+ * <p>A date and time spelled in 24 ASCII characters as YYYYMMDD-HH:MM:SS.uuuuuu. The bytes re-encode as they arrived.</p>
  */
 public final class OrigTimeField extends Field {
 
@@ -24,29 +27,95 @@ public final class OrigTimeField extends Field {
     public static final String NAME = "OrigTime";
 
     /**
-     * The byte this field is right-padded with (null characters).
+     * The format the date and time is spelled in.
      */
-    public static final byte PADDING = 0;
-
-    private String value = "";
+    public static final String TOKEN = "YYYYMMDD-HH:MM:SS.uuuuuu";
 
     /**
-     * Returns the decoded value.
-     *
-     * @return the decoded value, empty when the field has not decoded
+     * The character written around the spelled value where the field is wider than its format.
      */
-    public String value() {
+    public static final byte FILL = (byte) '\u0000';
+
+    private LocalDateTime value;
+
+    /**
+     * The characters on the wire, retained so the field re-encodes exactly as it arrived.
+     */
+    private final byte[] text = " ".repeat(BYTE_LENGTH).getBytes(StandardCharsets.US_ASCII);
+
+    /**
+     * Returns the date and time the characters spell.
+     *
+     * @return the decoded value, or null when the field has not decoded or its characters are not a valid date and time
+     */
+    public LocalDateTime value() {
         return value;
     }
 
     /**
-     * Sets the value to encode.
+     * Sets the date and time, spelling it in the field's format. A finer fraction of a second than the format holds is cut off.
      *
      * @param value the value to encode, or null to clear the field
+     * @throws ArithmeticException when a part of the value has more digits than the format holds
      */
-    public void value(String value) {
-        this.value = value == null ? "" : value;
-        markSet(value != null);
+    public void value(LocalDateTime value) {
+        if (value == null) {
+            Arrays.fill(text, (byte) ' ');
+            this.value = null;
+            markSet(false);
+            return;
+        }
+        byte[] spelled = (digits(value.getYear(), 4) + digits(value.getMonthValue(), 2) + digits(value.getDayOfMonth(), 2) + "-" + digits(value.getHour(), 2) + ":" + digits(value.getMinute(), 2) + ":" + digits(value.getSecond(), 2) + "." + digits(value.getNano() / 1000, 6)).getBytes(StandardCharsets.US_ASCII);
+        Arrays.fill(text, FILL);
+        System.arraycopy(spelled, 0, text, 0, spelled.length);
+        this.value = read(text);
+        markSet(true);
+    }
+
+    /**
+     * Reads the date and time the characters spell.
+     *
+     * @param text the characters on the wire
+     * @return the date and time, or null when the characters are not a valid one
+     */
+    private static LocalDateTime read(byte[] text) {
+        String spelled = new String(text, StandardCharsets.US_ASCII);
+        if (!spelled.matches("[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][-][0-9][0-9][:][0-9][0-9][:][0-9][0-9][.][0-9][0-9][0-9][0-9][0-9][0-9]")) {
+            return null;
+        }
+        try {
+            return LocalDateTime.of(part(spelled, 0, 4), part(spelled, 4, 2), part(spelled, 6, 2), part(spelled, 9, 2), part(spelled, 12, 2), part(spelled, 15, 2), part(spelled, 18, 6) * 1000);
+        } catch (DateTimeException invalid) {
+            return null;
+        }
+    }
+
+    /**
+     * Reads the number a part of the spelled value states.
+     *
+     * @param spelled the spelled value, its digits checked
+     * @param start where the part starts
+     * @param digits the digits of the part
+     * @return the number
+     */
+    private static int part(String spelled, int start, int digits) {
+        return Integer.parseInt(spelled, start, start + digits, 10);
+    }
+
+    /**
+     * Spells a part of the value in its digits, zeros before it.
+     *
+     * @param number the number the part states
+     * @param digits the digits of the part
+     * @return the digits
+     * @throws ArithmeticException when the number is negative or has more digits than the part
+     */
+    private static String digits(int number, int digits) {
+        String spelled = Integer.toString(number);
+        if (number < 0 || spelled.length() > digits) {
+            throw new ArithmeticException(NAME + " cannot spell " + number + " in " + digits + " digits of " + TOKEN);
+        }
+        return "0".repeat(digits - spelled.length()) + spelled;
     }
 
     @Override
@@ -56,7 +125,7 @@ public final class OrigTimeField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.STRING;
+        return FieldKind.CLOCK;
     }
 
     @Override
@@ -70,7 +139,8 @@ public final class OrigTimeField extends Field {
             return false;
         }
 
-        this.value = ByteOps.ascii(data, offset, BYTE_LENGTH, PADDING);
+        System.arraycopy(data, offset, text, 0, BYTE_LENGTH);
+        this.value = read(text);
         markDecoded(data, offset);
         return true;
     }
@@ -78,14 +148,15 @@ public final class OrigTimeField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.putAscii(data, offset, BYTE_LENGTH, value, PADDING);
+        System.arraycopy(text, 0, data, offset, BYTE_LENGTH);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = "";
+        this.value = null;
+        Arrays.fill(text, (byte) ' ');
     }
 
     @Override
@@ -96,7 +167,7 @@ public final class OrigTimeField extends Field {
             return;
         }
 
-        builder.append('\'').append(value).append('\'');
+        builder.append(value == null ? "'" + new String(text, StandardCharsets.US_ASCII) + "'" : value.toString());
     }
 
     @Override
@@ -107,11 +178,11 @@ public final class OrigTimeField extends Field {
         if (!(other instanceof OrigTimeField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && Objects.equals(value, field.value);
+        return hasValue() == field.hasValue() && Arrays.equals(text, field.text);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), value);
+        return Objects.hash(hasValue(), Arrays.hashCode(text));
     }
 }

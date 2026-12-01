@@ -30,9 +30,14 @@ public enum AuctionType {
     CLOSING('C', "Closing Auction"),
 
     /**
-     * Regulatory Imbalance (NYSE only)
+     * Extreme Closing Imbalance (NYSE only)
      */
-    REGULATORY_IMBALANCE('R', "Regulatory Imbalance (NYSE only)");
+    EXTREME_CLOSING_IMBALANCE('P', "Extreme Closing Imbalance (NYSE only)"),
+
+    /**
+     * Regulatory Closing Imbalance (NYSE only)
+     */
+    REGULATORY_CLOSING_IMBALANCE('R', "Regulatory Closing Imbalance (NYSE only)");
 
     private final char wire;
 
@@ -73,7 +78,8 @@ public enum AuctionType {
             case 'M' -> Optional.of(CORE_OPENING);
             case 'H' -> Optional.of(REOPENING);
             case 'C' -> Optional.of(CLOSING);
-            case 'R' -> Optional.of(REGULATORY_IMBALANCE);
+            case 'P' -> Optional.of(EXTREME_CLOSING_IMBALANCE);
+            case 'R' -> Optional.of(REGULATORY_CLOSING_IMBALANCE);
             default -> Optional.empty();
         };
     }

@@ -19,7 +19,7 @@ import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.MarketCategoryF
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.RoundLotSizeField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.RoundLotsOnlyField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.ShortSaleThresholdIndicatorField;
-import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.types.Field;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.types.Message;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.types.PrintOptions;
@@ -49,7 +49,7 @@ public final class StockDirectoryMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * Indicates Listing market or listing market tier for the issue.
@@ -119,7 +119,7 @@ public final class StockDirectoryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(stockAlphanumeric, marketCategory, financialStatusIndicator, roundLotSize, roundLotsOnly, issueClassification, issueSubType, authenticity, shortSaleThresholdIndicator, ipoFlag, luldReferencePriceTier, etpFlag, etpLeverageFactor, inverseIndicator);
+    private final List<Field> fields = List.of(stock, marketCategory, financialStatusIndicator, roundLotSize, roundLotsOnly, issueClassification, issueSubType, authenticity, shortSaleThresholdIndicator, ipoFlag, luldReferencePriceTier, etpFlag, etpLeverageFactor, inverseIndicator);
 
     private byte[] buffer;
 
@@ -128,10 +128,10 @@ public final class StockDirectoryMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -298,10 +298,10 @@ public final class StockDirectoryMessage implements Message {
         }
 
         int cursor = offset;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!marketCategory.parse(data, cursor)) {
             return false;
         }
@@ -357,7 +357,7 @@ public final class StockDirectoryMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = marketCategory.encode(data, cursor);
         cursor = financialStatusIndicator.encode(data, cursor);
         cursor = roundLotSize.encode(data, cursor);
@@ -451,7 +451,7 @@ public final class StockDirectoryMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "MarketCategory" -> Optional.of(marketCategory);
             case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);
             case "RoundLotSize" -> Optional.of(roundLotSize);

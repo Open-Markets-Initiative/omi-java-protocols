@@ -22,7 +22,7 @@ public enum SecurityClass {
     /**
      * New York Stock Exchange MKT
      */
-    NYSE_MKT('A', "New York Stock Exchange MKT"),
+    NYSE_AMERICAN('A', "New York Stock Exchange MKT"),
 
     /**
      * New York Stock Exchange Arca
@@ -37,12 +37,7 @@ public enum SecurityClass {
     /**
      * Investors Exchange
      */
-    IEXG('V', "Investors Exchange"),
-
-    /**
-     * Not Available
-     */
-    NA(' ', "Not Available");
+    IEXG('V', "Investors Exchange");
 
     private final char wire;
 
@@ -81,11 +76,10 @@ public enum SecurityClass {
         return switch (wire) {
             case 'Q' -> Optional.of(NASDAQ_LISTED_ISSUE);
             case 'N' -> Optional.of(NYSE);
-            case 'A' -> Optional.of(NYSE_MKT);
+            case 'A' -> Optional.of(NYSE_AMERICAN);
             case 'P' -> Optional.of(NYSE_ARCA);
             case 'Z' -> Optional.of(BATS);
             case 'V' -> Optional.of(IEXG);
-            case ' ' -> Optional.of(NA);
             default -> Optional.empty();
         };
     }

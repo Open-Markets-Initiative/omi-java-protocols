@@ -12,42 +12,42 @@ public enum TemplateId {
     /**
      * LogonMessage
      */
-    LOGON_MESSAGE(100, "LogonMessage"),
+    SESSION_LOGON_MESSAGE(100, "LogonMessage"),
 
     /**
      * LogonConfMessage
      */
-    LOGON_CONF_MESSAGE(200, "LogonConfMessage"),
+    SESSION_LOGON_CONF_MESSAGE(200, "LogonConfMessage"),
 
     /**
      * LogoutMessage
      */
-    LOGOUT_MESSAGE(101, "LogoutMessage"),
+    SESSION_LOGOUT_MESSAGE(101, "LogoutMessage"),
 
     /**
      * LoggedOutMessage
      */
-    LOGGED_OUT_MESSAGE(201, "LoggedOutMessage"),
+    SESSION_LOGGED_OUT_MESSAGE(201, "LoggedOutMessage"),
 
     /**
      * HeartbeatMessage
      */
-    HEARTBEAT_MESSAGE(10, "HeartbeatMessage"),
+    SESSION_HEARTBEAT_MESSAGE(10, "HeartbeatMessage"),
 
     /**
      * TestRequestMessage
      */
-    TEST_REQUEST_MESSAGE(11, "TestRequestMessage"),
+    SESSION_TEST_REQUEST_MESSAGE(11, "TestRequestMessage"),
 
     /**
      * ResendRequestMessage
      */
-    RESEND_REQUEST_MESSAGE(102, "ResendRequestMessage"),
+    SESSION_RESEND_REQUEST_MESSAGE(102, "ResendRequestMessage"),
 
     /**
      * GapFillMessage
      */
-    GAP_FILL_MESSAGE(202, "GapFillMessage"),
+    SESSION_GAP_FILL_MESSAGE(202, "GapFillMessage"),
 
     /**
      * RejectMessage
@@ -89,14 +89,14 @@ public enum TemplateId {
      */
     public static Optional<TemplateId> fromWire(int wire) {
         return switch (wire) {
-            case 100 -> Optional.of(LOGON_MESSAGE);
-            case 200 -> Optional.of(LOGON_CONF_MESSAGE);
-            case 101 -> Optional.of(LOGOUT_MESSAGE);
-            case 201 -> Optional.of(LOGGED_OUT_MESSAGE);
-            case 10 -> Optional.of(HEARTBEAT_MESSAGE);
-            case 11 -> Optional.of(TEST_REQUEST_MESSAGE);
-            case 102 -> Optional.of(RESEND_REQUEST_MESSAGE);
-            case 202 -> Optional.of(GAP_FILL_MESSAGE);
+            case 100 -> Optional.of(SESSION_LOGON_MESSAGE);
+            case 200 -> Optional.of(SESSION_LOGON_CONF_MESSAGE);
+            case 101 -> Optional.of(SESSION_LOGOUT_MESSAGE);
+            case 201 -> Optional.of(SESSION_LOGGED_OUT_MESSAGE);
+            case 10 -> Optional.of(SESSION_HEARTBEAT_MESSAGE);
+            case 11 -> Optional.of(SESSION_TEST_REQUEST_MESSAGE);
+            case 102 -> Optional.of(SESSION_RESEND_REQUEST_MESSAGE);
+            case 202 -> Optional.of(SESSION_GAP_FILL_MESSAGE);
             case 210 -> Optional.of(REJECT_MESSAGE);
             default -> Optional.empty();
         };

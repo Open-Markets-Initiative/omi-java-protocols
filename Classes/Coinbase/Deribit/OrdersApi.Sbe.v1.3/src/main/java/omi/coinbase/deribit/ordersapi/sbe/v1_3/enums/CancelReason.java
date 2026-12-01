@@ -97,7 +97,12 @@ public enum CancelReason {
     /**
      * instrument qtyTickSize changed and this order's quantity is not exactly representable under the new tick
      */
-    QTY_TICK_SIZE_RESCALE((byte) 17, "instrument qtyTickSize changed and this order's quantity is not exactly representable under the new tick");
+    QTY_TICK_SIZE_RESCALE((byte) 17, "instrument qtyTickSize changed and this order's quantity is not exactly representable under the new tick"),
+
+    /**
+     * Cancel reason null sentinel (SBE int8 INT8_MIN)
+     */
+    NO_VALUE((byte) -128, "Cancel reason null sentinel (SBE int8 INT8_MIN)");
 
     private final byte wire;
 
@@ -152,6 +157,7 @@ public enum CancelReason {
             case 15 -> Optional.of(PORTFOLIO_LOCKED);
             case 16 -> Optional.of(POST_ONLY);
             case 17 -> Optional.of(QTY_TICK_SIZE_RESCALE);
+            case -128 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

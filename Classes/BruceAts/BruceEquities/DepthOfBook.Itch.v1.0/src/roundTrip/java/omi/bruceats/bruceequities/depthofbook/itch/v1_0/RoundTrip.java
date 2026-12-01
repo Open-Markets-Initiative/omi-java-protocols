@@ -3,11 +3,17 @@ package omi.bruceats.bruceequities.depthofbook.itch.v1_0;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.QuotationMessage;
-import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.RegShoShortSalePriceTestRestrictedIndicator;
-import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.StockDirectory;
-import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.StockTradingAction;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.AddOrderMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.OrderCancelMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.OrderDeleteMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.OrderExecutedMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.OrderReplaceMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.StockDirectoryMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.StockTradingActionMessage;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.SystemEventMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.TradeBreakMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.TradeCorrectionMessage;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -20,11 +26,17 @@ public final class RoundTrip {
     }
 
     public static void main(String[] args) {
-        check(QuotationMessage::new);
-        check(RegShoShortSalePriceTestRestrictedIndicator::new);
-        check(StockDirectory::new);
-        check(StockTradingAction::new);
+        check(AddOrderMessage::new);
+        check(OrderCancelMessage::new);
+        check(OrderDeleteMessage::new);
+        check(OrderExecutedMessage::new);
+        check(OrderReplaceMessage::new);
+        check(RegShoShortSalePriceTestRestrictedIndicatorMessage::new);
+        check(StockDirectoryMessage::new);
+        check(StockTradingActionMessage::new);
         check(SystemEventMessage::new);
+        check(TradeBreakMessage::new);
+        check(TradeCorrectionMessage::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");

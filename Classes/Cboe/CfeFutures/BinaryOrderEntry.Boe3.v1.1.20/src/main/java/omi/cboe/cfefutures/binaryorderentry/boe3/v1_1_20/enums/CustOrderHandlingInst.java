@@ -22,17 +22,17 @@ public enum CustOrderHandlingInst {
     /**
      * Vendor Provided Platform Billed By
      */
-    VENDOR_PROVIDED_PLATFORM_BILLED_BY('C', "Vendor Provided Platform Billed By"),
+    VENDORPROVIDED_PLATFORM_BILLED_BY_EXECUTING_BROKER('C', "Vendor Provided Platform Billed By"),
 
     /**
      * Sponsored Access Via Exchange Api
      */
-    SPONSORED_ACCESS_VIA_EXCHANGE_API('G', "Sponsored Access Via Exchange Api"),
+    SPONSORED_ACCESS_VIA_EXCHANGE_API_OR_FIX_PROVIDED_BY_EXECUTING_BROKER('G', "Sponsored Access Via Exchange Api"),
 
     /**
      * Premium Algorithmic Trading
      */
-    PREMIUM_ALGORITHMIC_TRADING('H', "Premium Algorithmic Trading"),
+    PREMIUM_ALGORITHMIC_TRADING_PROVIDER_BILLED_BY_EXECUTING_BROKER('H', "Premium Algorithmic Trading"),
 
     /**
      * Other
@@ -81,9 +81,9 @@ public enum CustOrderHandlingInst {
         return switch (wire) {
             case 'W' -> Optional.of(DESK);
             case 'Y' -> Optional.of(ELECTRONIC);
-            case 'C' -> Optional.of(VENDOR_PROVIDED_PLATFORM_BILLED_BY);
-            case 'G' -> Optional.of(SPONSORED_ACCESS_VIA_EXCHANGE_API);
-            case 'H' -> Optional.of(PREMIUM_ALGORITHMIC_TRADING);
+            case 'C' -> Optional.of(VENDORPROVIDED_PLATFORM_BILLED_BY_EXECUTING_BROKER);
+            case 'G' -> Optional.of(SPONSORED_ACCESS_VIA_EXCHANGE_API_OR_FIX_PROVIDED_BY_EXECUTING_BROKER);
+            case 'H' -> Optional.of(PREMIUM_ALGORITHMIC_TRADING_PROVIDER_BILLED_BY_EXECUTING_BROKER);
             case 'D' -> Optional.of(OTHER);
             case '0' -> Optional.of(APPLY_DEFAULT);
             default -> Optional.empty();

@@ -12,12 +12,12 @@ public enum CtiCode {
     /**
      * Cti 2
      */
-    CTI_21('1', "Cti 2"),
+    CTI_1('1', "Cti 2"),
 
     /**
      * Cti 2
      */
-    CTI_22('2', "Cti 2"),
+    CTI_2('2', "Cti 2"),
 
     /**
      * Cti 3
@@ -64,8 +64,8 @@ public enum CtiCode {
      */
     public static Optional<CtiCode> fromWire(char wire) {
         return switch (wire) {
-            case '1' -> Optional.of(CTI_21);
-            case '2' -> Optional.of(CTI_22);
+            case '1' -> Optional.of(CTI_1);
+            case '2' -> Optional.of(CTI_2);
             case '3' -> Optional.of(CTI_3);
             case '4' -> Optional.of(CTI_4);
             default -> Optional.empty();

@@ -10,7 +10,7 @@ import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ExternalUnderlyingIdFie
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.MicField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.NominalCurrencyField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ProductCodeField;
-import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ProductIdentificationProductIdentificationField;
+import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ProductIdentificationField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ProductIdentificationTypeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ProductNameField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradingCurrencyField;
@@ -43,7 +43,7 @@ public final class ExternalUnderlying implements Message {
     /**
      * Product identification
      */
-    private final ProductIdentificationProductIdentificationField productIdentificationProductIdentification = new ProductIdentificationProductIdentificationField();
+    private final ProductIdentificationField productIdentification = new ProductIdentificationField();
 
     /**
      * Product identification type
@@ -78,7 +78,7 @@ public final class ExternalUnderlying implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(externalUnderlyingId, productIdentificationProductIdentification, productIdentificationType, productCode, productName, mic, nominalCurrency, tradingCurrency);
+    private final List<Field> fields = List.of(externalUnderlyingId, productIdentification, productIdentificationType, productCode, productName, mic, nominalCurrency, tradingCurrency);
 
     private byte[] buffer;
 
@@ -96,10 +96,10 @@ public final class ExternalUnderlying implements Message {
     /**
      * Product identification
      *
-     * @return the ProductIdentificationProductIdentification field
+     * @return the ProductIdentification field
      */
-    public ProductIdentificationProductIdentificationField productIdentificationProductIdentification() {
-        return productIdentificationProductIdentification;
+    public ProductIdentificationField productIdentification() {
+        return productIdentification;
     }
 
     /**
@@ -207,10 +207,10 @@ public final class ExternalUnderlying implements Message {
             return false;
         }
         cursor += ExternalUnderlyingIdField.BYTE_LENGTH;
-        if (!productIdentificationProductIdentification.parse(data, cursor)) {
+        if (!productIdentification.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIdentificationProductIdentificationField.BYTE_LENGTH;
+        cursor += ProductIdentificationField.BYTE_LENGTH;
         if (!productIdentificationType.parse(data, cursor)) {
             return false;
         }
@@ -239,7 +239,7 @@ public final class ExternalUnderlying implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = externalUnderlyingId.encode(data, cursor);
-        cursor = productIdentificationProductIdentification.encode(data, cursor);
+        cursor = productIdentification.encode(data, cursor);
         cursor = productIdentificationType.encode(data, cursor);
         cursor = productCode.encode(data, cursor);
         cursor = productName.encode(data, cursor);
@@ -327,7 +327,7 @@ public final class ExternalUnderlying implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ExternalUnderlyingId" -> Optional.of(externalUnderlyingId);
-            case "ProductIdentificationProductIdentification" -> Optional.of(productIdentificationProductIdentification);
+            case "ProductIdentification" -> Optional.of(productIdentification);
             case "ProductIdentificationType" -> Optional.of(productIdentificationType);
             case "ProductCode" -> Optional.of(productCode);
             case "ProductName" -> Optional.of(productName);

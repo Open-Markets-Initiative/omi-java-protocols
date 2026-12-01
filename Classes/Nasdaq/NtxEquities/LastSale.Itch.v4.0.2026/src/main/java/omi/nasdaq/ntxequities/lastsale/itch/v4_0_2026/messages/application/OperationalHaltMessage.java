@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.MarketCodeField;
 import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.OperationalHaltActionField;
-import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.StockAlphaField;
+import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.StockField;
 import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.TimestampField;
 import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.fields.TrackingNumberField;
 import omi.nasdaq.ntxequities.lastsale.itch.v4_0_2026.types.Field;
@@ -50,7 +50,7 @@ public final class OperationalHaltMessage implements Message {
     /**
      * Denotes the security symbol for the issue in Nasdaq execution system.
      */
-    private final StockAlphaField stockAlpha = new StockAlphaField();
+    private final StockField stock = new StockField();
 
     /**
      * Market Code.
@@ -65,7 +65,7 @@ public final class OperationalHaltMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, stockAlpha, marketCode, operationalHaltAction);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, stock, marketCode, operationalHaltAction);
 
     private byte[] buffer;
 
@@ -92,10 +92,10 @@ public final class OperationalHaltMessage implements Message {
     /**
      * Denotes the security symbol for the issue in Nasdaq execution system.
      *
-     * @return the StockAlpha field
+     * @return the Stock field
      */
-    public StockAlphaField stockAlpha() {
-        return stockAlpha;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class OperationalHaltMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!stockAlpha.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphaField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!marketCode.parse(data, cursor)) {
             return false;
         }
@@ -188,7 +188,7 @@ public final class OperationalHaltMessage implements Message {
         int cursor = offset;
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
-        cursor = stockAlpha.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = marketCode.encode(data, cursor);
         cursor = operationalHaltAction.encode(data, cursor);
         return cursor;
@@ -273,7 +273,7 @@ public final class OperationalHaltMessage implements Message {
         return switch (name) {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
-            case "StockAlpha" -> Optional.of(stockAlpha);
+            case "Stock" -> Optional.of(stock);
             case "MarketCode" -> Optional.of(marketCode);
             case "OperationalHaltAction" -> Optional.of(operationalHaltAction);
             default -> Optional.empty();

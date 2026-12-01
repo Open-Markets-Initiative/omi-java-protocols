@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.EventTypeEventTypeField;
+import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.EventTypeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.ScenarioNameField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.types.Field;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.types.Message;
@@ -37,12 +37,12 @@ public final class TestEvent implements Message {
     /**
      * Test event type
      */
-    private final EventTypeEventTypeField eventTypeEventType = new EventTypeEventTypeField();
+    private final EventTypeField eventType = new EventTypeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(scenarioName, eventTypeEventType);
+    private final List<Field> fields = List.of(scenarioName, eventType);
 
     private byte[] buffer;
 
@@ -60,10 +60,10 @@ public final class TestEvent implements Message {
     /**
      * Test event type
      *
-     * @return the EventTypeEventType field
+     * @return the EventType field
      */
-    public EventTypeEventTypeField eventTypeEventType() {
-        return eventTypeEventType;
+    public EventTypeField eventType() {
+        return eventType;
     }
 
     @Override
@@ -117,7 +117,7 @@ public final class TestEvent implements Message {
             return false;
         }
         cursor += ScenarioNameField.BYTE_LENGTH;
-        return eventTypeEventType.parse(data, cursor);
+        return eventType.parse(data, cursor);
     }
 
     @Override
@@ -125,7 +125,7 @@ public final class TestEvent implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = scenarioName.encode(data, cursor);
-        cursor = eventTypeEventType.encode(data, cursor);
+        cursor = eventType.encode(data, cursor);
         return cursor;
     }
 
@@ -207,7 +207,7 @@ public final class TestEvent implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ScenarioName" -> Optional.of(scenarioName);
-            case "EventTypeEventType" -> Optional.of(eventTypeEventType);
+            case "EventType" -> Optional.of(eventType);
             default -> Optional.empty();
         };
     }

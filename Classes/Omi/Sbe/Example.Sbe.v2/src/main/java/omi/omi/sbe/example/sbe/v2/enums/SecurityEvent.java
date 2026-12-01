@@ -17,7 +17,12 @@ public enum SecurityEvent {
     /**
      * ClosingProcessComplete
      */
-    CLOSING_PROCESS_COMPLETE('C', "ClosingProcessComplete");
+    CLOSING_PROCESS_COMPLETE('C', "ClosingProcessComplete"),
+
+    /**
+     * Not set: no source has given a value.
+     */
+    UNSET('U', "Not set: no source has given a value.");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum SecurityEvent {
         return switch (wire) {
             case 'O' -> Optional.of(OPENING_PROCESS_COMPLETE);
             case 'C' -> Optional.of(CLOSING_PROCESS_COMPLETE);
+            case 'U' -> Optional.of(UNSET);
             default -> Optional.empty();
         };
     }

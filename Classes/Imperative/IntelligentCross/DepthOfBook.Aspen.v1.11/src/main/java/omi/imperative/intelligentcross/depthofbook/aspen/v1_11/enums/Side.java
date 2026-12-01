@@ -17,12 +17,7 @@ public enum Side {
     /**
      * Sell
      */
-    SELL('S', "Sell"),
-
-    /**
-     * End Of Session
-     */
-    END_OF_SESSION('C', "End Of Session");
+    SELL('S', "Sell");
 
     private final char wire;
 
@@ -61,7 +56,6 @@ public enum Side {
         return switch (wire) {
             case 'B' -> Optional.of(BUY);
             case 'S' -> Optional.of(SELL);
-            case 'C' -> Optional.of(END_OF_SESSION);
             default -> Optional.empty();
         };
     }

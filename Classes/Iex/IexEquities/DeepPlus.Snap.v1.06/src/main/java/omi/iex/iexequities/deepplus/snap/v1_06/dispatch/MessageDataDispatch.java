@@ -2,7 +2,6 @@ package omi.iex.iexequities.deepplus.snap.v1_06.dispatch;
 
 import java.util.Optional;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.ErrorResponseMessage;
-import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotDataMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotEndMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotRequestMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotStartMessage;
@@ -10,6 +9,8 @@ import omi.iex.iexequities.deepplus.snap.v1_06.types.Message;
 
 /**
  * Selects the message a Message Data branch holds by its Message Type.
+ *
+ * <p>Messages it may select that this library does not decode: SnapshotDataMessage.</p>
  */
 public final class MessageDataDispatch {
 
@@ -33,8 +34,6 @@ public final class MessageDataDispatch {
             message = new ErrorResponseMessage();
         } else if (messageType == 's') {
             message = new SnapshotStartMessage();
-        } else if (messageType == 'd') {
-            message = new SnapshotDataMessage();
         } else if (messageType == 'x') {
             message = new SnapshotEndMessage();
         } else {

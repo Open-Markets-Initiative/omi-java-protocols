@@ -17,12 +17,7 @@ public enum QuoteLiquidityIndicator {
     /**
      * Market Turner
      */
-    MARKET_TURNER('U', "Market Turner"),
-
-    /**
-     * Normal
-     */
-    NORMAL('N', "Normal");
+    MARKET_TURNER('U', "Market Turner");
 
     private final char wire;
 
@@ -61,7 +56,6 @@ public enum QuoteLiquidityIndicator {
         return switch (wire) {
             case 'C' -> Optional.of(CARRIED_ORDER_INDICATOR);
             case 'U' -> Optional.of(MARKET_TURNER);
-            case 'N' -> Optional.of(NORMAL);
             default -> Optional.empty();
         };
     }

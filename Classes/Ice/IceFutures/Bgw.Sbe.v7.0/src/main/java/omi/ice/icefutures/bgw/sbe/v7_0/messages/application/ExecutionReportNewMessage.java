@@ -9,14 +9,14 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LeavesQtyField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderStatusField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceDecimal9NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimePriorityField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
@@ -54,17 +54,17 @@ public final class ExecutionReportNewMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum = new OrdTypeOrderTypeEnumField();
+    private final OrdTypeField ordType = new OrdTypeField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * leavesQty
@@ -74,12 +74,12 @@ public final class ExecutionReportNewMessage implements Message {
     /**
      * price
      */
-    private final PriceDecimal9NullField priceDecimal9Null = new PriceDecimal9NullField();
+    private final PriceOptionalField priceOptional = new PriceOptionalField();
 
     /**
      * meAcceptanceTime
      */
-    private final MeAcceptanceTimeUtcTimestampField meAcceptanceTimeUtcTimestamp = new MeAcceptanceTimeUtcTimestampField();
+    private final MeAcceptanceTimeField meAcceptanceTime = new MeAcceptanceTimeField();
 
     /**
      * timePriority
@@ -109,7 +109,7 @@ public final class ExecutionReportNewMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbolInt), List.<Field>of(ordTypeOrderTypeEnum), List.<Field>of(sideSideEnum), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(priceDecimal9Null), List.<Field>of(meAcceptanceTimeUtcTimestamp), List.<Field>of(timePriority), List.<Field>of(orderStatus), List.<Field>of(memo)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(priceOptional), List.<Field>of(meAcceptanceTime), List.<Field>of(timePriority), List.<Field>of(orderStatus), List.<Field>of(memo)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -136,28 +136,28 @@ public final class ExecutionReportNewMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnum field
+     * @return the OrdType field
      */
-    public OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum() {
-        return ordTypeOrderTypeEnum;
+    public OrdTypeField ordType() {
+        return ordType;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
@@ -172,19 +172,19 @@ public final class ExecutionReportNewMessage implements Message {
     /**
      * price
      *
-     * @return the PriceDecimal9Null field
+     * @return the PriceOptional field
      */
-    public PriceDecimal9NullField priceDecimal9Null() {
-        return priceDecimal9Null;
+    public PriceOptionalField priceOptional() {
+        return priceOptional;
     }
 
     /**
      * meAcceptanceTime
      *
-     * @return the MeAcceptanceTimeUtcTimestamp field
+     * @return the MeAcceptanceTime field
      */
-    public MeAcceptanceTimeUtcTimestampField meAcceptanceTimeUtcTimestamp() {
-        return meAcceptanceTimeUtcTimestamp;
+    public MeAcceptanceTimeField meAcceptanceTime() {
+        return meAcceptanceTime;
     }
 
     /**
@@ -255,7 +255,7 @@ public final class ExecutionReportNewMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -291,18 +291,18 @@ public final class ExecutionReportNewMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnum.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!ordType.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumField.BYTE_LENGTH;
-        if (!sideSideEnum.parse(data, cursor)) {
+        cursor += OrdTypeField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumField.BYTE_LENGTH;
+        cursor += SideField.BYTE_LENGTH;
         if (!origOrderId.parseFrom(data, cursor, end - 63)) {
             return false;
         }
@@ -311,14 +311,14 @@ public final class ExecutionReportNewMessage implements Message {
             return false;
         }
         cursor += LeavesQtyField.BYTE_LENGTH;
-        if (!priceDecimal9Null.parse(data, cursor)) {
+        if (!priceOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceDecimal9NullField.BYTE_LENGTH;
-        if (!meAcceptanceTimeUtcTimestamp.parse(data, cursor)) {
+        cursor += PriceOptionalField.BYTE_LENGTH;
+        if (!meAcceptanceTime.parse(data, cursor)) {
             return false;
         }
-        cursor += MeAcceptanceTimeUtcTimestampField.BYTE_LENGTH;
+        cursor += MeAcceptanceTimeField.BYTE_LENGTH;
         if (!timePriority.parse(data, cursor)) {
             return false;
         }
@@ -337,13 +337,13 @@ public final class ExecutionReportNewMessage implements Message {
         cursor = originatorUserId.encode(data, cursor);
         cursor = execIDOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnum.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = ordType.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
-        cursor = priceDecimal9Null.encode(data, cursor);
-        cursor = meAcceptanceTimeUtcTimestamp.encode(data, cursor);
+        cursor = priceOptional.encode(data, cursor);
+        cursor = meAcceptanceTime.encode(data, cursor);
         cursor = timePriority.encode(data, cursor);
         cursor = orderStatus.encode(data, cursor);
         cursor = memo.encode(data, cursor);
@@ -431,12 +431,12 @@ public final class ExecutionReportNewMessage implements Message {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "OrdTypeOrderTypeEnum" -> Optional.of(ordTypeOrderTypeEnum);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
+            case "Symbol" -> Optional.of(symbol);
+            case "OrdType" -> Optional.of(ordType);
+            case "Side" -> Optional.of(side);
             case "LeavesQty" -> Optional.of(leavesQty);
-            case "PriceDecimal9Null" -> Optional.of(priceDecimal9Null);
-            case "MeAcceptanceTimeUtcTimestamp" -> Optional.of(meAcceptanceTimeUtcTimestamp);
+            case "PriceOptional" -> Optional.of(priceOptional);
+            case "MeAcceptanceTime" -> Optional.of(meAcceptanceTime);
             case "TimePriority" -> Optional.of(timePriority);
             case "OrderStatus" -> Optional.of(orderStatus);
             case "Memo" -> Optional.of(memo);

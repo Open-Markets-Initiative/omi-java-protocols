@@ -20,11 +20,11 @@ import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.LowerLiquidityField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MarkerPriceChangeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MarketField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MicField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MultiplierNumberField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.OptionsStrikePriceField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationProductIdentificationField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationTypeField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductSummaryMultiplierField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.QuotationSystemField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.RhoField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.SectorField;
@@ -69,7 +69,7 @@ public final class ProductSummary implements Message {
     /**
      * Product identification
      */
-    private final ProductIdentificationProductIdentificationField productIdentificationProductIdentification = new ProductIdentificationProductIdentificationField();
+    private final ProductIdentificationField productIdentification = new ProductIdentificationField();
 
     /**
      * Reference to financial product definition
@@ -134,7 +134,7 @@ public final class ProductSummary implements Message {
     /**
      * Instrument multiplier
      */
-    private final MultiplierNumberField multiplierNumber = new MultiplierNumberField();
+    private final ProductSummaryMultiplierField productSummaryMultiplier = new ProductSummaryMultiplierField();
 
     /**
      * Dividend rate for the company is given on the basis of dividends paid by companies being the base instrument for futures and options
@@ -229,7 +229,7 @@ public final class ProductSummary implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(clobInstrument.fields(), crossInstrument.fields(), blockInstrument.fields(), hybridInstrument.fields(), List.<Field>of(productIdentificationType), List.<Field>of(productIdentificationProductIdentification), List.<Field>of(productId), List.<Field>of(mic), List.<Field>of(accumulatedInterest), List.<Field>of(interestRate), List.<Field>of(currency), List.<Field>of(sessionDate), List.<Field>of(tradingValueCurrency), List.<Field>of(status), List.<Field>of(sector), List.<Field>of(market), List.<Field>of(markerPriceChange), List.<Field>of(lowerLiquidity), List.<Field>of(multiplierNumber), List.<Field>of(dividendRate), List.<Field>of(delta), List.<Field>of(gamma), List.<Field>of(rho), List.<Field>of(theta), List.<Field>of(vega), List.<Field>of(volatility), List.<Field>of(optionsStrikePrice), List.<Field>of(dividend), List.<Field>of(subscriptionRight), List.<Field>of(interimDividendRight), List.<Field>of(split), List.<Field>of(quotationSystem), List.<Field>of(liquiditySupportPge)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(clobInstrument.fields(), crossInstrument.fields(), blockInstrument.fields(), hybridInstrument.fields(), List.<Field>of(productIdentificationType), List.<Field>of(productIdentification), List.<Field>of(productId), List.<Field>of(mic), List.<Field>of(accumulatedInterest), List.<Field>of(interestRate), List.<Field>of(currency), List.<Field>of(sessionDate), List.<Field>of(tradingValueCurrency), List.<Field>of(status), List.<Field>of(sector), List.<Field>of(market), List.<Field>of(markerPriceChange), List.<Field>of(lowerLiquidity), List.<Field>of(productSummaryMultiplier), List.<Field>of(dividendRate), List.<Field>of(delta), List.<Field>of(gamma), List.<Field>of(rho), List.<Field>of(theta), List.<Field>of(vega), List.<Field>of(volatility), List.<Field>of(optionsStrikePrice), List.<Field>of(dividend), List.<Field>of(subscriptionRight), List.<Field>of(interimDividendRight), List.<Field>of(split), List.<Field>of(quotationSystem), List.<Field>of(liquiditySupportPge)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -247,10 +247,10 @@ public final class ProductSummary implements Message {
     /**
      * Product identification
      *
-     * @return the ProductIdentificationProductIdentification field
+     * @return the ProductIdentification field
      */
-    public ProductIdentificationProductIdentificationField productIdentificationProductIdentification() {
-        return productIdentificationProductIdentification;
+    public ProductIdentificationField productIdentification() {
+        return productIdentification;
     }
 
     /**
@@ -364,10 +364,10 @@ public final class ProductSummary implements Message {
     /**
      * Instrument multiplier
      *
-     * @return the MultiplierNumber field
+     * @return the ProductSummaryMultiplier field
      */
-    public MultiplierNumberField multiplierNumber() {
-        return multiplierNumber;
+    public ProductSummaryMultiplierField productSummaryMultiplier() {
+        return productSummaryMultiplier;
     }
 
     /**
@@ -599,10 +599,10 @@ public final class ProductSummary implements Message {
             return false;
         }
         cursor += ProductIdentificationTypeField.BYTE_LENGTH;
-        if (!productIdentificationProductIdentification.parse(data, cursor)) {
+        if (!productIdentification.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIdentificationProductIdentificationField.BYTE_LENGTH;
+        cursor += ProductIdentificationField.BYTE_LENGTH;
         if (!productId.parse(data, cursor)) {
             return false;
         }
@@ -651,10 +651,10 @@ public final class ProductSummary implements Message {
             return false;
         }
         cursor += LowerLiquidityField.BYTE_LENGTH;
-        if (!multiplierNumber.parse(data, cursor)) {
+        if (!productSummaryMultiplier.parse(data, cursor)) {
             return false;
         }
-        cursor += MultiplierNumberField.BYTE_LENGTH;
+        cursor += ProductSummaryMultiplierField.BYTE_LENGTH;
         if (!dividendRate.parse(data, cursor)) {
             return false;
         }
@@ -719,7 +719,7 @@ public final class ProductSummary implements Message {
         cursor = blockInstrument.encode(data, cursor);
         cursor = hybridInstrument.encode(data, cursor);
         cursor = productIdentificationType.encode(data, cursor);
-        cursor = productIdentificationProductIdentification.encode(data, cursor);
+        cursor = productIdentification.encode(data, cursor);
         cursor = productId.encode(data, cursor);
         cursor = mic.encode(data, cursor);
         cursor = accumulatedInterest.encode(data, cursor);
@@ -732,7 +732,7 @@ public final class ProductSummary implements Message {
         cursor = market.encode(data, cursor);
         cursor = markerPriceChange.encode(data, cursor);
         cursor = lowerLiquidity.encode(data, cursor);
-        cursor = multiplierNumber.encode(data, cursor);
+        cursor = productSummaryMultiplier.encode(data, cursor);
         cursor = dividendRate.encode(data, cursor);
         cursor = delta.encode(data, cursor);
         cursor = gamma.encode(data, cursor);
@@ -832,7 +832,7 @@ public final class ProductSummary implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ProductIdentificationType" -> Optional.of(productIdentificationType);
-            case "ProductIdentificationProductIdentification" -> Optional.of(productIdentificationProductIdentification);
+            case "ProductIdentification" -> Optional.of(productIdentification);
             case "ProductId" -> Optional.of(productId);
             case "Mic" -> Optional.of(mic);
             case "AccumulatedInterest" -> Optional.of(accumulatedInterest);
@@ -845,7 +845,7 @@ public final class ProductSummary implements Message {
             case "Market" -> Optional.of(market);
             case "MarkerPriceChange" -> Optional.of(markerPriceChange);
             case "LowerLiquidity" -> Optional.of(lowerLiquidity);
-            case "MultiplierNumber" -> Optional.of(multiplierNumber);
+            case "ProductSummaryMultiplier" -> Optional.of(productSummaryMultiplier);
             case "DividendRate" -> Optional.of(dividendRate);
             case "Delta" -> Optional.of(delta);
             case "Gamma" -> Optional.of(gamma);

@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TradingVolumeCField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
+import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TradingVolumeValueField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.Field;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.PrintOptions;
@@ -36,12 +36,12 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicatds the trading volume.
      */
-    private final TradingVolumeCField tradingVolumeC = new TradingVolumeCField();
+    private final TradingVolumeValueField tradingVolumeValue = new TradingVolumeValueField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, tradingVolumeC);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, tradingVolumeValue);
 
     private byte[] buffer;
 
@@ -59,10 +59,10 @@ public final class TradingVolume implements GroupEntry {
     /**
      * Indicatds the trading volume.
      *
-     * @return the TradingVolumeC field
+     * @return the TradingVolumeValue field
      */
-    public TradingVolumeCField tradingVolumeC() {
-        return tradingVolumeC;
+    public TradingVolumeValueField tradingVolumeValue() {
+        return tradingVolumeValue;
     }
 
     @Override
@@ -106,7 +106,7 @@ public final class TradingVolume implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        return tradingVolumeC.parse(data, cursor);
+        return tradingVolumeValue.parse(data, cursor);
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class TradingVolume implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = tradingVolumeC.encode(data, cursor);
+        cursor = tradingVolumeValue.encode(data, cursor);
         return cursor;
     }
 
@@ -196,7 +196,7 @@ public final class TradingVolume implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "TradingVolumeC" -> Optional.of(tradingVolumeC);
+            case "TradingVolumeValue" -> Optional.of(tradingVolumeValue);
             default -> Optional.empty();
         };
     }

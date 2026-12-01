@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.PriceCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.PriceValueField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SignField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.UnitFlagField;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
@@ -37,7 +37,7 @@ public final class Price implements GroupEntry {
     /**
      * Numerical part: a 10 digit integral part and a 4 digit decimal part.
      */
-    private final PriceCField priceC = new PriceCField();
+    private final PriceValueField priceValue = new PriceValueField();
 
     /**
      * Indicates sign.
@@ -47,7 +47,7 @@ public final class Price implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, priceC, sign);
+    private final List<Field> fields = List.of(unitFlag, priceValue, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class Price implements GroupEntry {
     /**
      * Numerical part: a 10 digit integral part and a 4 digit decimal part.
      *
-     * @return the PriceC field
+     * @return the PriceValue field
      */
-    public PriceCField priceC() {
-        return priceC;
+    public PriceValueField priceValue() {
+        return priceValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class Price implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!priceC.parse(data, cursor)) {
+        if (!priceValue.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceCField.BYTE_LENGTH;
+        cursor += PriceValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class Price implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = priceC.encode(data, cursor);
+        cursor = priceValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class Price implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "PriceC" -> Optional.of(priceC);
+            case "PriceValue" -> Optional.of(priceValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

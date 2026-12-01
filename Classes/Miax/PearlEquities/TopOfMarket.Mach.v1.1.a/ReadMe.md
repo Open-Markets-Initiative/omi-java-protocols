@@ -43,7 +43,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `CompactTopOfMarketBestBidAndOfferMessage` | `messages.application` | `'\u0002'` | 16 |
-| `LastSaleMessage` | `messages.application` | `'\n'` | 29 |
+| `LastSaleMessage` | `messages.application` | `'\n'` | 30 |
 | `SecurityTradingStatusNotificationMessage` | `messages.application` | `'\u0004'` | 11 |
 | `SymbolUpdateMessage` | `messages.application` | `'\u0001'` | 41 |
 | `SystemStateMessage` | `messages.application` | `'S'` | 14 |

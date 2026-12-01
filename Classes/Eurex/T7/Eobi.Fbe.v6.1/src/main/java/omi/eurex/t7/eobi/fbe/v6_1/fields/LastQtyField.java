@@ -7,7 +7,7 @@ import omi.eurex.t7.eobi.fbe.v6_1.types.FieldKind;
 import omi.eurex.t7.eobi.fbe.v6_1.types.PrintOptions;
 
 /**
- * Last Qty
+ * Total executed matched quantity of this match event
  */
 public final class LastQtyField extends Field {
 

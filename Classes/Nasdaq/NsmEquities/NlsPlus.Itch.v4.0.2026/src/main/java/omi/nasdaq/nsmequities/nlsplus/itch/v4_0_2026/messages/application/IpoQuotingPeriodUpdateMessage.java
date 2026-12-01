@@ -49,7 +49,7 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
     private final TimestampField timestampField = new TimestampField();
 
     /**
-     * Denotes the security symbol for the issue in the Nasdaq execution system.
+     * Denotes the security symbol for the issue in Nasdaq execution system.
      */
     private final StockField stock = new StockField();
 
@@ -96,7 +96,7 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
     }
 
     /**
-     * Denotes the security symbol for the issue in the Nasdaq execution system.
+     * Denotes the security symbol for the issue in Nasdaq execution system.
      *
      * @return the Stock field
      */

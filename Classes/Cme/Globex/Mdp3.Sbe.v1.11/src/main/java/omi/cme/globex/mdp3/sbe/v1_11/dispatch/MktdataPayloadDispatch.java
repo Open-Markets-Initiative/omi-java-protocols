@@ -1,7 +1,6 @@
 package omi.cme.globex.mdp3.sbe.v1_11.dispatch;
 
 import java.util.Optional;
-import omi.cme.globex.mdp3.sbe.v1_11.messages.application.AdminHeartbeat;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.AdminLogin;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.AdminLogout;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.ChannelReset;
@@ -25,6 +24,7 @@ import omi.cme.globex.mdp3.sbe.v1_11.messages.application.SnapshotFullRefresh;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.SnapshotFullRefreshOrderBook;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.SnapshotFullRefreshTcp;
 import omi.cme.globex.mdp3.sbe.v1_11.messages.application.SnapshotRefreshTopOrders;
+import omi.cme.globex.mdp3.sbe.v1_11.messages.session.AdminHeartbeat;
 import omi.cme.globex.mdp3.sbe.v1_11.types.Message;
 
 /**

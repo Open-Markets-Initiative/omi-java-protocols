@@ -27,12 +27,7 @@ public enum QuoteCondition {
     /**
      * Pre-open
      */
-    PRE_OPEN('4', "Pre-open"),
-
-    /**
-     * Rotation, legal width quote pending
-     */
-    ROTATION_LEGAL_WIDTH_QUOTE_PENDING('5', "Rotation, legal width quote pending");
+    PRE_OPEN('4', "Pre-open");
 
     private final char wire;
 
@@ -73,7 +68,6 @@ public enum QuoteCondition {
             case '2' -> Optional.of(ROTATION);
             case '3' -> Optional.of(TRADING_HALTED);
             case '4' -> Optional.of(PRE_OPEN);
-            case '5' -> Optional.of(ROTATION_LEGAL_WIDTH_QUOTE_PENDING);
             default -> Optional.empty();
         };
     }

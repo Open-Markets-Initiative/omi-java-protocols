@@ -32,7 +32,7 @@ import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.IdSourceField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.InvestorIdField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.InvestorQualifiedRoleField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LastMktField;
-import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LastPxBinaryPriceField;
+import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LastPxField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LastSharesField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LeavesQtyField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_30.fields.LiquidityProvisionField;
@@ -115,9 +115,9 @@ public final class OrderExecutionV2Message implements Message {
     private final LastSharesField lastShares = new LastSharesField();
 
     /**
-     * Last Px Binary Price
+     * Last Px
      */
-    private final LastPxBinaryPriceField lastPxBinaryPrice = new LastPxBinaryPriceField();
+    private final LastPxField lastPx = new LastPxField();
 
     /**
      * Leaves Qty
@@ -427,7 +427,7 @@ public final class OrderExecutionV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, execId, lastShares, lastPxBinaryPrice, leavesQty, baseLiquidityIndicator, subLiquidityIndicator, contraBroker, numberOfReturnBitfields, orderExecutionV2ReturnBitfield1, orderExecutionV2ReturnBitfield2, orderExecutionV2ReturnBitfield3, orderExecutionV2ReturnBitfield4, orderExecutionV2ReturnBitfield5, orderExecutionV2ReturnBitfield6, orderExecutionV2ReturnBitfield7, orderExecutionV2ReturnBitfield8, orderExecutionV2ReturnBitfield9, orderExecutionV2ReturnBitfield10, orderExecutionV2ReturnBitfield11, orderExecutionV2ReturnBitfield12, orderExecutionV2ReturnBitfield13, orderExecutionV2ReturnBitfield14, side, pegDifference, price, execInst, ordType, timeInForce, minQty, symbol, currency, idSource, securityId, securityExchange, capacity, account, clearingFirm, clearingAccount, displayIndicator, maxFloor, orderQty, preventParticipantMatch, secondaryOrderId, centralCounterparty, lastMkt, feeCode, echoText, routingInst, routStrategy, routeDeliveryMethod, exDestination, tradeReportRefId, liquidityProvision, waiverType, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, deferralReason, investorQualifiedRole, executorQualifiedRole);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, execId, lastShares, lastPx, leavesQty, baseLiquidityIndicator, subLiquidityIndicator, contraBroker, numberOfReturnBitfields, orderExecutionV2ReturnBitfield1, orderExecutionV2ReturnBitfield2, orderExecutionV2ReturnBitfield3, orderExecutionV2ReturnBitfield4, orderExecutionV2ReturnBitfield5, orderExecutionV2ReturnBitfield6, orderExecutionV2ReturnBitfield7, orderExecutionV2ReturnBitfield8, orderExecutionV2ReturnBitfield9, orderExecutionV2ReturnBitfield10, orderExecutionV2ReturnBitfield11, orderExecutionV2ReturnBitfield12, orderExecutionV2ReturnBitfield13, orderExecutionV2ReturnBitfield14, side, pegDifference, price, execInst, ordType, timeInForce, minQty, symbol, currency, idSource, securityId, securityExchange, capacity, account, clearingFirm, clearingAccount, displayIndicator, maxFloor, orderQty, preventParticipantMatch, secondaryOrderId, centralCounterparty, lastMkt, feeCode, echoText, routingInst, routStrategy, routeDeliveryMethod, exDestination, tradeReportRefId, liquidityProvision, waiverType, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, deferralReason, investorQualifiedRole, executorQualifiedRole);
 
     private byte[] buffer;
 
@@ -470,12 +470,12 @@ public final class OrderExecutionV2Message implements Message {
     }
 
     /**
-     * Last Px Binary Price
+     * Last Px
      *
-     * @return the LastPxBinaryPrice field
+     * @return the LastPx field
      */
-    public LastPxBinaryPriceField lastPxBinaryPrice() {
-        return lastPxBinaryPrice;
+    public LastPxField lastPx() {
+        return lastPx;
     }
 
     /**
@@ -1904,10 +1904,10 @@ public final class OrderExecutionV2Message implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!lastPxBinaryPrice.parse(data, cursor)) {
+        if (!lastPx.parse(data, cursor)) {
             return false;
         }
-        cursor += LastPxBinaryPriceField.BYTE_LENGTH;
+        cursor += LastPxField.BYTE_LENGTH;
         if (!leavesQty.parse(data, cursor)) {
             return false;
         }
@@ -2610,7 +2610,7 @@ public final class OrderExecutionV2Message implements Message {
         cursor = clOrdId.encode(data, cursor);
         cursor = execId.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = lastPxBinaryPrice.encode(data, cursor);
+        cursor = lastPx.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
         cursor = baseLiquidityIndicator.encode(data, cursor);
         cursor = subLiquidityIndicator.encode(data, cursor);
@@ -2874,7 +2874,7 @@ public final class OrderExecutionV2Message implements Message {
             case "ClOrdId" -> Optional.of(clOrdId);
             case "ExecId" -> Optional.of(execId);
             case "LastShares" -> Optional.of(lastShares);
-            case "LastPxBinaryPrice" -> Optional.of(lastPxBinaryPrice);
+            case "LastPx" -> Optional.of(lastPx);
             case "LeavesQty" -> Optional.of(leavesQty);
             case "BaseLiquidityIndicator" -> Optional.of(baseLiquidityIndicator);
             case "SubLiquidityIndicator" -> Optional.of(subLiquidityIndicator);

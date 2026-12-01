@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.moex.spectra.orderslogreplay.simba.v9_12_0.fields.LastMsgSeqNumProcessedUInt32NullOptionalField;
+import omi.moex.spectra.orderslogreplay.simba.v9_12_0.fields.LastMsgSeqNumProcessedOptionalField;
 import omi.moex.spectra.orderslogreplay.simba.v9_12_0.types.Field;
 import omi.moex.spectra.orderslogreplay.simba.v9_12_0.types.Message;
 import omi.moex.spectra.orderslogreplay.simba.v9_12_0.types.PrintOptions;
@@ -31,12 +31,12 @@ public final class EmptyBookMessage implements Message {
     /**
      * LastMsgSeqNumProcessed
      */
-    private final LastMsgSeqNumProcessedUInt32NullOptionalField lastMsgSeqNumProcessedUInt32NullOptional = new LastMsgSeqNumProcessedUInt32NullOptionalField();
+    private final LastMsgSeqNumProcessedOptionalField lastMsgSeqNumProcessedOptional = new LastMsgSeqNumProcessedOptionalField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(lastMsgSeqNumProcessedUInt32NullOptional);
+    private final List<Field> fields = List.of(lastMsgSeqNumProcessedOptional);
 
     private byte[] buffer;
 
@@ -45,10 +45,10 @@ public final class EmptyBookMessage implements Message {
     /**
      * LastMsgSeqNumProcessed
      *
-     * @return the LastMsgSeqNumProcessedUInt32NullOptional field
+     * @return the LastMsgSeqNumProcessedOptional field
      */
-    public LastMsgSeqNumProcessedUInt32NullOptionalField lastMsgSeqNumProcessedUInt32NullOptional() {
-        return lastMsgSeqNumProcessedUInt32NullOptional;
+    public LastMsgSeqNumProcessedOptionalField lastMsgSeqNumProcessedOptional() {
+        return lastMsgSeqNumProcessedOptional;
     }
 
     @Override
@@ -98,14 +98,14 @@ public final class EmptyBookMessage implements Message {
         }
 
         int cursor = offset;
-        return lastMsgSeqNumProcessedUInt32NullOptional.parse(data, cursor);
+        return lastMsgSeqNumProcessedOptional.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = lastMsgSeqNumProcessedUInt32NullOptional.encode(data, cursor);
+        cursor = lastMsgSeqNumProcessedOptional.encode(data, cursor);
         return cursor;
     }
 
@@ -185,7 +185,7 @@ public final class EmptyBookMessage implements Message {
 
     @Override
     public Optional<Field> field(String name) {
-        return "LastMsgSeqNumProcessedUInt32NullOptional".equals(name) ? Optional.of(lastMsgSeqNumProcessedUInt32NullOptional) : Optional.empty();
+        return "LastMsgSeqNumProcessedOptional".equals(name) ? Optional.of(lastMsgSeqNumProcessedOptional) : Optional.empty();
     }
 
     @Override

@@ -75,9 +75,19 @@ public enum BestOfferParticipantId {
     NASDAQ_OPTIONS_MARKET('Q', "NASDAQ Options Market"),
 
     /**
+     * MIAX Sapphire
+     */
+    SPHR('S', "MIAX Sapphire"),
+
+    /**
      * NASDAQ BX Options
      */
     NASDAQ_BX_OPTIONS('T', "NASDAQ BX Options"),
+
+    /**
+     * Members Options Exchange
+     */
+    MEMX('U', "Members Options Exchange"),
 
     /**
      * Cboe C2 Options
@@ -142,7 +152,9 @@ public enum BestOfferParticipantId {
             case 'O' -> Optional.of(OPTIONS_PRICE_REPORTING_AUTHORITY);
             case 'P' -> Optional.of(MIAX_PEARL);
             case 'Q' -> Optional.of(NASDAQ_OPTIONS_MARKET);
+            case 'S' -> Optional.of(SPHR);
             case 'T' -> Optional.of(NASDAQ_BX_OPTIONS);
+            case 'U' -> Optional.of(MEMX);
             case 'W' -> Optional.of(CBOE_C2_OPTIONS);
             case 'X' -> Optional.of(NASDAQ_PHLX);
             case 'Z' -> Optional.of(CBOE_BZX_OPTIONS_EXCHANGE);

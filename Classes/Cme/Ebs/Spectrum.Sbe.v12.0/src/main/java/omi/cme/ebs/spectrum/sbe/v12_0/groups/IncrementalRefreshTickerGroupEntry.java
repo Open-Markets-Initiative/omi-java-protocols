@@ -11,10 +11,10 @@ import omi.cme.ebs.spectrum.sbe.v12_0.fields.InstrumentGuidField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryPxField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntrySizeField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryTimeField;
-import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryTypeTickerEntryTypeField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.OpenCloseSettlFlagField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.SecurityIdField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.SymbolField;
+import omi.cme.ebs.spectrum.sbe.v12_0.fields.TickerMdEntryTypeField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.TradingSessionIdField;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.Field;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.GroupEntry;
@@ -45,7 +45,7 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      */
-    private final MdEntryTypeTickerEntryTypeField mdEntryTypeTickerEntryType = new MdEntryTypeTickerEntryTypeField();
+    private final TickerMdEntryTypeField tickerMdEntryType = new TickerMdEntryTypeField();
 
     /**
      * SecurityID as referenced in MDP3 and Ilink3 protocols
@@ -100,7 +100,7 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryTypeTickerEntryType, securityId, symbol, instrumentGuid, financialInstrumentFullName, mdEntryPx, mdEntrySize, mdEntryTime, openCloseSettlFlag, tradingSessionId, aggressorSide);
+    private final List<Field> fields = List.of(tickerMdEntryType, securityId, symbol, instrumentGuid, financialInstrumentFullName, mdEntryPx, mdEntrySize, mdEntryTime, openCloseSettlFlag, tradingSessionId, aggressorSide);
 
     private byte[] buffer;
 
@@ -109,10 +109,10 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      *
-     * @return the MdEntryTypeTickerEntryType field
+     * @return the TickerMdEntryType field
      */
-    public MdEntryTypeTickerEntryTypeField mdEntryTypeTickerEntryType() {
-        return mdEntryTypeTickerEntryType;
+    public TickerMdEntryTypeField tickerMdEntryType() {
+        return tickerMdEntryType;
     }
 
     /**
@@ -322,10 +322,10 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            if (!mdEntryTypeTickerEntryType.parse(data, cursor)) {
+            if (!tickerMdEntryType.parse(data, cursor)) {
                 return false;
             }
-            cursor += MdEntryTypeTickerEntryTypeField.BYTE_LENGTH;
+            cursor += TickerMdEntryTypeField.BYTE_LENGTH;
         }
         if (known >= 5) {
             if (!securityId.parse(data, cursor)) {
@@ -401,7 +401,7 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            cursor = mdEntryTypeTickerEntryType.encode(data, cursor);
+            cursor = tickerMdEntryType.encode(data, cursor);
         }
         if (known >= 5) {
             cursor = securityId.encode(data, cursor);
@@ -518,7 +518,7 @@ public final class IncrementalRefreshTickerGroupEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryTypeTickerEntryType" -> Optional.of(mdEntryTypeTickerEntryType);
+            case "TickerMdEntryType" -> Optional.of(tickerMdEntryType);
             case "SecurityId" -> Optional.of(securityId);
             case "Symbol" -> Optional.of(symbol);
             case "InstrumentGuid" -> Optional.of(instrumentGuid);

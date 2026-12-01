@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.SecondReservedField;
-import omi.jpx.fseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.fseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.TurnoverValueField;
 import omi.jpx.fseequities.standard.flex.v19_5.types.Field;
@@ -49,7 +49,7 @@ public final class TurnoverInYenValue implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -59,7 +59,7 @@ public final class TurnoverInYenValue implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved, tradingVolumeTurnoverUnitFlag, turnoverValue, timeC, secondReserved);
+    private final List<Field> fields = List.of(reserved, tradingVolumeTurnoverUnitFlag, turnoverValue, time, secondReserved);
 
     private byte[] buffer;
 
@@ -95,10 +95,10 @@ public final class TurnoverInYenValue implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -159,10 +159,10 @@ public final class TurnoverInYenValue implements GroupEntry {
             return false;
         }
         cursor += TurnoverValueField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return secondReserved.parse(data, cursor);
     }
 
@@ -173,7 +173,7 @@ public final class TurnoverInYenValue implements GroupEntry {
         cursor = reserved.encode(data, cursor);
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
         cursor = turnoverValue.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = secondReserved.encode(data, cursor);
         return cursor;
     }
@@ -258,7 +258,7 @@ public final class TurnoverInYenValue implements GroupEntry {
             case "Reserved" -> Optional.of(reserved);
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
             case "TurnoverValue" -> Optional.of(turnoverValue);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "SecondReserved" -> Optional.of(secondReserved);
             default -> Optional.empty();
         };

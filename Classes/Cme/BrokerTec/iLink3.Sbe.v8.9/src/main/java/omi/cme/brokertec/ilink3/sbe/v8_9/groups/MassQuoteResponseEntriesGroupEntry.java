@@ -9,8 +9,8 @@ import omi.cme.brokertec.ilink3.sbe.v8_9.fields.OrderIdOptionalField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteEntryIdField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteEntryRejectReasonOptionalField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteSetIdField;
+import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteSideField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.SecurityIdField;
-import omi.cme.brokertec.ilink3.sbe.v8_9.fields.SideSideField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.Field;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.GroupEntry;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.PrintOptions;
@@ -60,7 +60,7 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
     /**
      * Quote side
      */
-    private final SideSideField sideSide = new SideSideField();
+    private final QuoteSideField quoteSide = new QuoteSideField();
 
     /**
      * Reason provided for requested quote entries that are rejected
@@ -70,7 +70,7 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(orderIdOptional, quoteEntryId, quoteSetId, securityId, sideSide, quoteEntryRejectReasonOptional);
+    private final List<Field> fields = List.of(orderIdOptional, quoteEntryId, quoteSetId, securityId, quoteSide, quoteEntryRejectReasonOptional);
 
     private byte[] buffer;
 
@@ -115,10 +115,10 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
     /**
      * Quote side
      *
-     * @return the SideSide field
+     * @return the QuoteSide field
      */
-    public SideSideField sideSide() {
-        return sideSide;
+    public QuoteSideField quoteSide() {
+        return quoteSide;
     }
 
     /**
@@ -256,10 +256,10 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
             cursor += SecurityIdField.BYTE_LENGTH;
         }
         if (known >= 19) {
-            if (!sideSide.parse(data, cursor)) {
+            if (!quoteSide.parse(data, cursor)) {
                 return false;
             }
-            cursor += SideSideField.BYTE_LENGTH;
+            cursor += QuoteSideField.BYTE_LENGTH;
         }
         if (known >= 20) {
             if (!quoteEntryRejectReasonOptional.parse(data, cursor)) {
@@ -293,7 +293,7 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
             cursor = securityId.encode(data, cursor);
         }
         if (known >= 19) {
-            cursor = sideSide.encode(data, cursor);
+            cursor = quoteSide.encode(data, cursor);
         }
         if (known >= 20) {
             cursor = quoteEntryRejectReasonOptional.encode(data, cursor);
@@ -387,7 +387,7 @@ public final class MassQuoteResponseEntriesGroupEntry implements GroupEntry {
             case "QuoteEntryId" -> Optional.of(quoteEntryId);
             case "QuoteSetId" -> Optional.of(quoteSetId);
             case "SecurityId" -> Optional.of(securityId);
-            case "SideSide" -> Optional.of(sideSide);
+            case "QuoteSide" -> Optional.of(quoteSide);
             case "QuoteEntryRejectReasonOptional" -> Optional.of(quoteEntryRejectReasonOptional);
             default -> Optional.empty();
         };

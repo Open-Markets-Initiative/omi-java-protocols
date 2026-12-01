@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum FlexAllowed {
 
     /**
-     * Final
+     * Flexible strikes can be created for the option market
      */
-    YES('Y', "Final"),
+    YES('Y', "Flexible strikes can be created for the option market"),
 
     /**
-     * Not Final
+     * Flexible strikes cannot be created for the option market
      */
-    NO('N', "Not Final");
+    NO('N', "Flexible strikes cannot be created for the option market");
 
     private final char wire;
 

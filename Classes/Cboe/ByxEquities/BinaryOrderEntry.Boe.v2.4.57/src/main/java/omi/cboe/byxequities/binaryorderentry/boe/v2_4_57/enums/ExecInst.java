@@ -37,12 +37,12 @@ public enum ExecInst {
     /**
      * Midpoint (peg to NBBO Midpoint)
      */
-    MIDPOINT_77('M', "Midpoint (peg to NBBO Midpoint)"),
+    MIDPOINT('M', "Midpoint (peg to NBBO Midpoint)"),
 
     /**
      * Midpoint (peg to NBBO Midpoint, but do not match when NBBO is locked)
      */
-    MIDPOINT_109('m', "Midpoint (peg to NBBO Midpoint, but do not match when NBBO is locked)"),
+    MIDPOINT_PEG_BUT_NO_MATCH_ON_NBBO_LOCK('m', "Midpoint (peg to NBBO Midpoint, but do not match when NBBO is locked)"),
 
     /**
      * Alternate Midpoint (less aggressive of midpoint and 1 tick inside NBBO) EDGA and EDGX:
@@ -119,8 +119,8 @@ public enum ExecInst {
             case 'Q' -> Optional.of(MARKET_MAKER_PEG);
             case 'R' -> Optional.of(PRIMARY_PEG);
             case 'U' -> Optional.of(SUPPLEMENTAL_PEG_ORDER);
-            case 'M' -> Optional.of(MIDPOINT_77);
-            case 'm' -> Optional.of(MIDPOINT_109);
+            case 'M' -> Optional.of(MIDPOINT);
+            case 'm' -> Optional.of(MIDPOINT_PEG_BUT_NO_MATCH_ON_NBBO_LOCK);
             case 'L' -> Optional.of(ALTERNATE_MIDPOINT);
             case 'd' -> Optional.of(MIDPOINT_DISCRETIONARY_ORDER);
             case 'e' -> Optional.of(MIDPOINT_DISCRETIONARY_ORDER_WITH_QUOTE_DEPLETION_PROTECTION);

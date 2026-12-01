@@ -10,7 +10,6 @@ import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.OrderBookTyp
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.OrderIdField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.PriceField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.QuantityField;
-import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.ReservedField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.TimestampField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.types.Field;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.types.Message;
@@ -32,6 +31,13 @@ public final class ModifyOrderMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Modify Order Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 29, 1 };
 
     /**
      * Time the message was generated.
@@ -59,14 +65,9 @@ public final class ModifyOrderMessage implements Message {
     private final PriceField price = new PriceField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, orderBookType, orderId, quantity, price, reserved);
+    private final List<Field> fields = List.of(timestampField, orderBookType, orderId, quantity, price);
 
     private byte[] buffer;
 
@@ -117,15 +118,6 @@ public final class ModifyOrderMessage implements Message {
         return price;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -144,7 +136,7 @@ public final class ModifyOrderMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -193,7 +185,8 @@ public final class ModifyOrderMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -205,7 +198,12 @@ public final class ModifyOrderMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = quantity.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 30) {
+            System.arraycopy(buffer, 29, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -291,7 +289,6 @@ public final class ModifyOrderMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "Quantity" -> Optional.of(quantity);
             case "Price" -> Optional.of(price);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

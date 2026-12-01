@@ -46,7 +46,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | --- | --- | --- | ---: |
 | `CancelReplaceRequestMessage` | `messages.application` |  | 333 |
 | `CancelRequestMessage` | `messages.application` |  | 41 |
-| `ErrorMessage` | `messages.application` |  | 129 |
+| `ErrorMessage` | `messages.session` |  | 129 |
 | `ExecutionReportCancelMessage` | `messages.application` |  | 199 |
 | `ExecutionReportModifyMessage` | `messages.application` |  | 153 |
 | `ExecutionReportNewMessage` | `messages.application` |  | 133 |
@@ -55,10 +55,10 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `ExecutionReportTradeMessage` | `messages.application` |  | 227 |
 | `IpReportMessage` | `messages.application` |  | 108 |
 | `IpRequestMessage` | `messages.application` |  | 8 |
-| `LogonReportMessage` | `messages.application` |  | 127 |
-| `LogonRequestMessage` | `messages.application` |  | 236 |
-| `LogoutReportMessage` | `messages.application` |  | 124 |
-| `LogoutRequestMessage` | `messages.application` |  | 20 |
+| `LogonReportMessage` | `messages.session` |  | 127 |
+| `LogonRequestMessage` | `messages.session` |  | 236 |
+| `LogoutReportMessage` | `messages.session` |  | 124 |
+| `LogoutRequestMessage` | `messages.session` |  | 20 |
 | `MassQuoteReportMessage` | `messages.application` |  | 156 |
 | `MassQuoteRequestMessage` | `messages.application` |  | 78 |
 | `NewOrderCrossReportMessage` | `messages.application` |  | 145 |
@@ -70,8 +70,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `QuoteCancelRequestMessage` | `messages.application` |  | 33 |
 | `QuoteReportMessage` | `messages.application` |  | 60 |
 | `QuoteRequestMessage` | `messages.application` |  | 182 |
-| `ResendReportMessage` | `messages.application` |  | 113 |
-| `ResendRequestMessage` | `messages.application` |  | 8 |
+| `ResendReportMessage` | `messages.session` |  | 113 |
+| `ResendRequestMessage` | `messages.session` |  | 8 |
 | `SecurityDefinitionRejectMessage` | `messages.application` |  | 115 |
 | `SecurityDefinitionReportMessage` | `messages.application` |  | 269 |
 | `SecurityDefinitionReportProductMessage` | `messages.application` |  | 55 |
@@ -79,13 +79,13 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `SecurityDefinitionRequestCreateFlexMessage` | `messages.application` |  | 28 |
 | `SecurityDefinitionRequestCreateStrategyMessage` | `messages.application` |  | 24 |
 | `SecurityDefinitionRequestMessage` | `messages.application` |  | 9 |
-| `SequenceResetMessage` | `messages.application` |  | 5 |
+| `SequenceResetMessage` | `messages.session` |  | 5 |
 | `SimpleOpenFramingHeaderMessage` | `messages.application` |  | 4 |
-| `TraderLogonReportMessage` | `messages.application` |  | 128 |
-| `TraderLogonRequestMessage` | `messages.application` |  | 106 |
-| `TraderLogoutReportMessage` | `messages.application` |  | 124 |
-| `TraderLogoutRequestMessage` | `messages.application` |  | 20 |
-| `HeartBeatMessage` | `messages.application` |  | 0 |
+| `TraderLogonReportMessage` | `messages.session` |  | 128 |
+| `TraderLogonRequestMessage` | `messages.session` |  | 106 |
+| `TraderLogoutReportMessage` | `messages.session` |  | 124 |
+| `TraderLogoutRequestMessage` | `messages.session` |  | 20 |
+| `HeartBeatMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

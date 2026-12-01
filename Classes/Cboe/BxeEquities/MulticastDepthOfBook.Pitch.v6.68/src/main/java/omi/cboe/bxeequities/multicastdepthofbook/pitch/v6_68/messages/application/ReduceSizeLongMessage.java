@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.fields.CanceledSharesLongField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.fields.CancelledSharesLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.fields.OrderIdField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.types.Field;
@@ -41,14 +41,14 @@ public final class ReduceSizeLongMessage implements Message {
     private final OrderIdField orderId = new OrderIdField();
 
     /**
-     * Number of shares canceled
+     * Number of shares cancelled
      */
-    private final CanceledSharesLongField canceledSharesLong = new CanceledSharesLongField();
+    private final CancelledSharesLongField cancelledSharesLong = new CancelledSharesLongField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, canceledSharesLong);
+    private final List<Field> fields = List.of(timeOffset, orderId, cancelledSharesLong);
 
     private byte[] buffer;
 
@@ -73,12 +73,12 @@ public final class ReduceSizeLongMessage implements Message {
     }
 
     /**
-     * Number of shares canceled
+     * Number of shares cancelled
      *
-     * @return the CanceledSharesLong field
+     * @return the CancelledSharesLong field
      */
-    public CanceledSharesLongField canceledSharesLong() {
-        return canceledSharesLong;
+    public CancelledSharesLongField cancelledSharesLong() {
+        return cancelledSharesLong;
     }
 
     @Override
@@ -136,7 +136,7 @@ public final class ReduceSizeLongMessage implements Message {
             return false;
         }
         cursor += OrderIdField.BYTE_LENGTH;
-        return canceledSharesLong.parse(data, cursor);
+        return cancelledSharesLong.parse(data, cursor);
     }
 
     @Override
@@ -145,7 +145,7 @@ public final class ReduceSizeLongMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
-        cursor = canceledSharesLong.encode(data, cursor);
+        cursor = cancelledSharesLong.encode(data, cursor);
         return cursor;
     }
 
@@ -228,7 +228,7 @@ public final class ReduceSizeLongMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "OrderId" -> Optional.of(orderId);
-            case "CanceledSharesLong" -> Optional.of(canceledSharesLong);
+            case "CancelledSharesLong" -> Optional.of(cancelledSharesLong);
             default -> Optional.empty();
         };
     }

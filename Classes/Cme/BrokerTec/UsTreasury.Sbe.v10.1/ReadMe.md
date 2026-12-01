@@ -59,7 +59,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `MdIncrementalRefreshBtec` | `messages.application` |  | 13 |
-| `AdminHeartbeat` | `messages.application` |  | 0 |
+| `AdminHeartbeat` | `messages.session` |  | 0 |
 
 ## Verification
 

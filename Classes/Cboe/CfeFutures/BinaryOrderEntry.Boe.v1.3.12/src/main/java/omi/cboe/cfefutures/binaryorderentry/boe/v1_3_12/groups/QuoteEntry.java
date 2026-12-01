@@ -9,7 +9,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OpenCloseField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OrderQtyField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PriceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolShortField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.GroupEntry;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.PrintOptions;
@@ -41,7 +41,7 @@ public final class QuoteEntry implements GroupEntry {
     /**
      * CFE native identifier
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Corresponds to Side (54) in CFE FIX. 1 = Buy 2 = Sell
@@ -66,7 +66,7 @@ public final class QuoteEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolAlphanumeric, side, openClose, price, orderQty);
+    private final List<Field> fields = List.of(symbolShort, side, openClose, price, orderQty);
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class QuoteEntry implements GroupEntry {
     /**
      * CFE native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -154,10 +154,10 @@ public final class QuoteEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -182,7 +182,7 @@ public final class QuoteEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
         cursor = price.encode(data, cursor);
@@ -273,7 +273,7 @@ public final class QuoteEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "Side" -> Optional.of(side);
             case "OpenClose" -> Optional.of(openClose);
             case "Price" -> Optional.of(price);

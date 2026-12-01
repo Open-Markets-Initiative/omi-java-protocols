@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MatchingEngineTimeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OrderIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.UpdateStatusField;
@@ -46,10 +46,10 @@ public final class OrderStatusUpdateNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      */
     private final OrderIdField orderId = new OrderIdField();
 
@@ -61,7 +61,7 @@ public final class OrderStatusUpdateNotification implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, instrumentIdBinaryU, orderId, updateStatus);
+    private final List<Field> fields = List.of(matchingEngineTime, instrumentId, orderId, updateStatus);
 
     private byte[] buffer;
 
@@ -79,14 +79,14 @@ public final class OrderStatusUpdateNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      *
      * @return the OrderId field
      */
@@ -154,10 +154,10 @@ public final class OrderStatusUpdateNotification implements Message {
             return false;
         }
         cursor += MatchingEngineTimeField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!orderId.parse(data, cursor)) {
             return false;
         }
@@ -175,7 +175,7 @@ public final class OrderStatusUpdateNotification implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = matchingEngineTime.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = updateStatus.encode(data, cursor);
         if (buffer != null && buffer.length >= 53) {
@@ -265,7 +265,7 @@ public final class OrderStatusUpdateNotification implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MatchingEngineTime" -> Optional.of(matchingEngineTime);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "OrderId" -> Optional.of(orderId);
             case "UpdateStatus" -> Optional.of(updateStatus);
             default -> Optional.empty();

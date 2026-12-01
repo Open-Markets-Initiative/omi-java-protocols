@@ -4,8 +4,12 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookOrderMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookTopMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookTradeMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.EquityNbboQuoteMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.EquityTradeMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.IndexValueMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.InstrumentDefinitionMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.MarketStateMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OpraAdministrativeMessage;
@@ -17,6 +21,8 @@ import omi.omi.sbe.example.sbe.v2.messages.application.OpraOpenInterestMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OpraUnderlyingValueMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OrderMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.SecurityGroupStatusMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.SymbolUniverseMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.TradingDayMessage;
 import omi.omi.sbe.example.sbe.v2.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -29,8 +35,12 @@ public final class RoundTrip {
     }
 
     public static void main(String[] args) {
+        check(BookOrderMessage::new);
+        check(BookTopMessage::new);
+        check(BookTradeMessage::new);
         check(EquityNbboQuoteMessage::new);
         check(EquityTradeMessage::new);
+        check(IndexValueMessage::new);
         checkGrouped(InstrumentDefinitionMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(MarketStateMessage::new);
         check(OpraAdministrativeMessage::new);
@@ -42,6 +52,8 @@ public final class RoundTrip {
         check(OpraUnderlyingValueMessage::new);
         check(OrderMessage::new);
         check(SecurityGroupStatusMessage::new);
+        check(SymbolUniverseMessage::new);
+        check(TradingDayMessage::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -144,7 +156,7 @@ public final class RoundTrip {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 4);
-        random(wire, random, 12);
+        random(wire, random, 16);
         random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 1);
@@ -155,7 +167,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 8);
         random(wire, random, 1);
-        random(wire, random, 4);
+        random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 1);
         random(wire, random, 1);
@@ -177,6 +189,11 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 1);
         random(wire, random, 1);
+        random(wire, random, 8);
+        random(wire, random, 20);
+        random(wire, random, 1);
+        random(wire, random, 8);
+        random(wire, random, 8);
         count(wire, 22L + delta(22), 2, true);
         count(wire, count, 2, true);
         for (int entry0 = 0; entry0 < entries; entry0++) {

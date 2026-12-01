@@ -7,9 +7,9 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SecondReservedField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TradingVolumeCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.TradingVolumeValueField;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
 import omi.jpx.sseequities.standard.flex.v19_5.types.PrintOptions;
@@ -44,12 +44,12 @@ public final class TradingVolume implements GroupEntry {
     /**
      * This item shows the cumulative Trading Volume for the morning and afternoon sessions.
      */
-    private final TradingVolumeCField tradingVolumeC = new TradingVolumeCField();
+    private final TradingVolumeValueField tradingVolumeValue = new TradingVolumeValueField();
 
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -59,7 +59,7 @@ public final class TradingVolume implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved, tradingVolumeTurnoverUnitFlag, tradingVolumeC, timeC, secondReserved);
+    private final List<Field> fields = List.of(reserved, tradingVolumeTurnoverUnitFlag, tradingVolumeValue, time, secondReserved);
 
     private byte[] buffer;
 
@@ -86,19 +86,19 @@ public final class TradingVolume implements GroupEntry {
     /**
      * This item shows the cumulative Trading Volume for the morning and afternoon sessions.
      *
-     * @return the TradingVolumeC field
+     * @return the TradingVolumeValue field
      */
-    public TradingVolumeCField tradingVolumeC() {
-        return tradingVolumeC;
+    public TradingVolumeValueField tradingVolumeValue() {
+        return tradingVolumeValue;
     }
 
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -155,14 +155,14 @@ public final class TradingVolume implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        if (!tradingVolumeC.parse(data, cursor)) {
+        if (!tradingVolumeValue.parse(data, cursor)) {
             return false;
         }
-        cursor += TradingVolumeCField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        cursor += TradingVolumeValueField.BYTE_LENGTH;
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return secondReserved.parse(data, cursor);
     }
 
@@ -172,8 +172,8 @@ public final class TradingVolume implements GroupEntry {
         int cursor = offset;
         cursor = reserved.encode(data, cursor);
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = tradingVolumeC.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = tradingVolumeValue.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = secondReserved.encode(data, cursor);
         return cursor;
     }
@@ -257,8 +257,8 @@ public final class TradingVolume implements GroupEntry {
         return switch (name) {
             case "Reserved" -> Optional.of(reserved);
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "TradingVolumeC" -> Optional.of(tradingVolumeC);
-            case "TimeC" -> Optional.of(timeC);
+            case "TradingVolumeValue" -> Optional.of(tradingVolumeValue);
+            case "Time" -> Optional.of(time);
             case "SecondReserved" -> Optional.of(secondReserved);
             default -> Optional.empty();
         };

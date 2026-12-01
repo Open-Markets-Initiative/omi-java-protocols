@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ChangeFlagField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField2;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.PreciseTimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.structs.QuoteQuantity;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
@@ -38,7 +38,7 @@ public final class OverQuote implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      */
-    private final TimeCField2 timeC = new TimeCField2();
+    private final PreciseTimeField preciseTime = new PreciseTimeField();
 
     /**
      * Quote Quantity
@@ -48,7 +48,7 @@ public final class OverQuote implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(changeFlag), List.<Field>of(timeC), quoteQuantity.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(changeFlag), List.<Field>of(preciseTime), quoteQuantity.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -66,10 +66,10 @@ public final class OverQuote implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      *
-     * @return the TimeC field
+     * @return the PreciseTime field
      */
-    public TimeCField2 timeC() {
-        return timeC;
+    public PreciseTimeField preciseTime() {
+        return preciseTime;
     }
 
     /**
@@ -122,10 +122,10 @@ public final class OverQuote implements GroupEntry {
             return false;
         }
         cursor += ChangeFlagField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        if (!preciseTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField2.BYTE_LENGTH;
+        cursor += PreciseTimeField.BYTE_LENGTH;
         return quoteQuantity.parseFrom(data, cursor, end);
     }
 
@@ -134,7 +134,7 @@ public final class OverQuote implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = changeFlag.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = preciseTime.encode(data, cursor);
         cursor = quoteQuantity.encode(data, cursor);
         return cursor;
     }
@@ -218,7 +218,7 @@ public final class OverQuote implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ChangeFlag" -> Optional.of(changeFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "PreciseTime" -> Optional.of(preciseTime);
             default -> Optional.empty();
         };
     }

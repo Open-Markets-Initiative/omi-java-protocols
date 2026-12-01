@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingProductField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSecurityIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.GroupEntry;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -37,7 +37,7 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
     /**
      * underlyingSymbol
      */
-    private final UnderlyingSymbolInt32NullField underlyingSymbolInt32Null = new UnderlyingSymbolInt32NullField();
+    private final UnderlyingSymbolOptionalField underlyingSymbolOptional = new UnderlyingSymbolOptionalField();
 
     /**
      * underlyingSecurityID
@@ -52,7 +52,7 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(underlyingSymbolInt32Null, underlyingSecurityId, underlyingProduct);
+    private final List<Field> fields = List.of(underlyingSymbolOptional, underlyingSecurityId, underlyingProduct);
 
     private byte[] buffer;
 
@@ -61,10 +61,10 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
     /**
      * underlyingSymbol
      *
-     * @return the UnderlyingSymbolInt32Null field
+     * @return the UnderlyingSymbolOptional field
      */
-    public UnderlyingSymbolInt32NullField underlyingSymbolInt32Null() {
-        return underlyingSymbolInt32Null;
+    public UnderlyingSymbolOptionalField underlyingSymbolOptional() {
+        return underlyingSymbolOptional;
     }
 
     /**
@@ -178,10 +178,10 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            if (!underlyingSymbolInt32Null.parse(data, cursor)) {
+            if (!underlyingSymbolOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += UnderlyingSymbolInt32NullField.BYTE_LENGTH;
+            cursor += UnderlyingSymbolOptionalField.BYTE_LENGTH;
         }
         if (known >= 8) {
             if (!underlyingSecurityId.parse(data, cursor)) {
@@ -209,7 +209,7 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            cursor = underlyingSymbolInt32Null.encode(data, cursor);
+            cursor = underlyingSymbolOptional.encode(data, cursor);
         }
         if (known >= 8) {
             cursor = underlyingSecurityId.encode(data, cursor);
@@ -302,7 +302,7 @@ public final class QuoteCancelRequestMessageNoQuoteEntriesGroupEntry implements 
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "UnderlyingSymbolInt32Null" -> Optional.of(underlyingSymbolInt32Null);
+            case "UnderlyingSymbolOptional" -> Optional.of(underlyingSymbolOptional);
             case "UnderlyingSecurityId" -> Optional.of(underlyingSecurityId);
             case "UnderlyingProduct" -> Optional.of(underlyingProduct);
             default -> Optional.empty();

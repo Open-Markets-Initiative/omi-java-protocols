@@ -31,7 +31,7 @@ public final class OrderMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 67;
+    public static final int BYTE_LENGTH = 75;
 
     /**
      * This message's declared name.
@@ -224,7 +224,7 @@ public final class OrderMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(timestampField.value());
     }
 
     @Override

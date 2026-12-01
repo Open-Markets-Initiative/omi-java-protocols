@@ -13,11 +13,11 @@ import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.BestOfferSizeField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.DeletedOrderQuantityField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.FarPriceField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.InstrumentField;
-import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.SideField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.SourceVenueField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.TimestampField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.TotalExecutedQuantityField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.TotalHiddenExecutedQuantityField;
+import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.TradeSummarySideField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.fields.TransactionTimeField;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.types.Field;
 import omi.lseg.turquoise.level2incremental.gtp.v24_4.types.Message;
@@ -81,9 +81,9 @@ public final class TradeSummaryMessage implements Message {
     private final DeletedOrderQuantityField deletedOrderQuantity = new DeletedOrderQuantityField();
 
     /**
-     * Side
+     * The side of the visible passive order(s) that triggered the trade summary.
      */
-    private final SideField side = new SideField();
+    private final TradeSummarySideField tradeSummarySide = new TradeSummarySideField();
 
     /**
      * Aggregated size of all orders at the best buy price available on the book at execution completion
@@ -108,7 +108,7 @@ public final class TradeSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, instrument, sourceVenue, transactionTime, farPrice, totalExecutedQuantity, totalHiddenExecutedQuantity, deletedOrderQuantity, side, bestBidSize, bestBidPrice, bestOfferSize, bestOfferPrice);
+    private final List<Field> fields = List.of(timestampField, instrument, sourceVenue, transactionTime, farPrice, totalExecutedQuantity, totalHiddenExecutedQuantity, deletedOrderQuantity, tradeSummarySide, bestBidSize, bestBidPrice, bestOfferSize, bestOfferPrice);
 
     private byte[] buffer;
 
@@ -187,12 +187,12 @@ public final class TradeSummaryMessage implements Message {
     }
 
     /**
-     * Side
+     * The side of the visible passive order(s) that triggered the trade summary.
      *
-     * @return the Side field
+     * @return the TradeSummarySide field
      */
-    public SideField side() {
-        return side;
+    public TradeSummarySideField tradeSummarySide() {
+        return tradeSummarySide;
     }
 
     /**
@@ -310,10 +310,10 @@ public final class TradeSummaryMessage implements Message {
             return false;
         }
         cursor += DeletedOrderQuantityField.BYTE_LENGTH;
-        if (!side.parse(data, cursor)) {
+        if (!tradeSummarySide.parse(data, cursor)) {
             return false;
         }
-        cursor += SideField.BYTE_LENGTH;
+        cursor += TradeSummarySideField.BYTE_LENGTH;
         if (!bestBidSize.parse(data, cursor)) {
             return false;
         }
@@ -341,7 +341,7 @@ public final class TradeSummaryMessage implements Message {
         cursor = totalExecutedQuantity.encode(data, cursor);
         cursor = totalHiddenExecutedQuantity.encode(data, cursor);
         cursor = deletedOrderQuantity.encode(data, cursor);
-        cursor = side.encode(data, cursor);
+        cursor = tradeSummarySide.encode(data, cursor);
         cursor = bestBidSize.encode(data, cursor);
         cursor = bestBidPrice.encode(data, cursor);
         cursor = bestOfferSize.encode(data, cursor);
@@ -434,7 +434,7 @@ public final class TradeSummaryMessage implements Message {
             case "TotalExecutedQuantity" -> Optional.of(totalExecutedQuantity);
             case "TotalHiddenExecutedQuantity" -> Optional.of(totalHiddenExecutedQuantity);
             case "DeletedOrderQuantity" -> Optional.of(deletedOrderQuantity);
-            case "Side" -> Optional.of(side);
+            case "TradeSummarySide" -> Optional.of(tradeSummarySide);
             case "BestBidSize" -> Optional.of(bestBidSize);
             case "BestBidPrice" -> Optional.of(bestBidPrice);
             case "BestOfferSize" -> Optional.of(bestOfferSize);

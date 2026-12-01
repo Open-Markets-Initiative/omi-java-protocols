@@ -17,7 +17,12 @@ public enum AllocHandlInst {
     /**
      * Give up
      */
-    G('G', "Give up");
+    G('G', "Give up"),
+
+    /**
+     * allocHandlInst
+     */
+    NO_VALUE('0', "allocHandlInst");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum AllocHandlInst {
         return switch (wire) {
             case 'A' -> Optional.of(APT);
             case 'G' -> Optional.of(G);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

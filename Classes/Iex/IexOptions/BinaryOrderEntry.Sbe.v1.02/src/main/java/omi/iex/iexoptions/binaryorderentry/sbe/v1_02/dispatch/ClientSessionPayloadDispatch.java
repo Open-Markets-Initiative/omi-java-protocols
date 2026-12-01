@@ -1,12 +1,12 @@
 package omi.iex.iexoptions.binaryorderentry.sbe.v1_02.dispatch;
 
 import java.util.Optional;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.ClientHeartbeatMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.LoginRequestMessage;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.LogoutRequestMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.SequencedMessageHeaderMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.SubsessionJoinMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.SubsessionLeaveMessage;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.session.ClientHeartbeatMessage;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.session.LogoutRequestMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Message;
 
 /**

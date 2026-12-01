@@ -12,32 +12,32 @@ public enum SourceVenue {
     /**
      * Turquoise Lit Order Book
      */
-    TURQUOISE_LIT_ORDER_BOOK_5(5, "Turquoise Lit Order Book"),
+    TURQUOISE_LIT_ORDER_BOOK_TGHL(5, "Turquoise Lit Order Book"),
 
     /**
      * Turquoise Plato Order Book
      */
-    TURQUOISE_PLATO_ORDER_BOOK_6(6, "Turquoise Plato Order Book"),
+    TURQUOISE_DARK_ORDER_BOOK_TGHL(6, "Turquoise Plato Order Book"),
 
     /**
      * Turquoise Plato Lit Auctions Order Book
      */
-    TURQUOISE_PLATO_LIT_AUCTIONS_ORDER_BOOK_12(12, "Turquoise Plato Lit Auctions Order Book"),
+    TURQUOISE_PERIODIC_AUCTIONS_ORDER_BOOK_TGHL(12, "Turquoise Plato Lit Auctions Order Book"),
 
     /**
      * Turquoise Lit Order Book
      */
-    TURQUOISE_LIT_ORDER_BOOK_14(14, "Turquoise Lit Order Book"),
+    TURQUOISE_LIT_ORDER_BOOK_TGHE(14, "Turquoise Lit Order Book"),
 
     /**
      * Turquoise Plato Order Book
      */
-    TURQUOISE_PLATO_ORDER_BOOK_15(15, "Turquoise Plato Order Book"),
+    TURQUOISE_DARK_ORDER_BOOK_TGHE(15, "Turquoise Plato Order Book"),
 
     /**
      * Turquoise Plato Lit Auctions Order Book
      */
-    TURQUOISE_PLATO_LIT_AUCTIONS_ORDER_BOOK_16(16, "Turquoise Plato Lit Auctions Order Book");
+    TURQUOISE_PERIODIC_AUCTIONS_ORDER_BOOK_TGHE(16, "Turquoise Plato Lit Auctions Order Book");
 
     private final int wire;
 
@@ -74,12 +74,12 @@ public enum SourceVenue {
      */
     public static Optional<SourceVenue> fromWire(int wire) {
         return switch (wire) {
-            case 5 -> Optional.of(TURQUOISE_LIT_ORDER_BOOK_5);
-            case 6 -> Optional.of(TURQUOISE_PLATO_ORDER_BOOK_6);
-            case 12 -> Optional.of(TURQUOISE_PLATO_LIT_AUCTIONS_ORDER_BOOK_12);
-            case 14 -> Optional.of(TURQUOISE_LIT_ORDER_BOOK_14);
-            case 15 -> Optional.of(TURQUOISE_PLATO_ORDER_BOOK_15);
-            case 16 -> Optional.of(TURQUOISE_PLATO_LIT_AUCTIONS_ORDER_BOOK_16);
+            case 5 -> Optional.of(TURQUOISE_LIT_ORDER_BOOK_TGHL);
+            case 6 -> Optional.of(TURQUOISE_DARK_ORDER_BOOK_TGHL);
+            case 12 -> Optional.of(TURQUOISE_PERIODIC_AUCTIONS_ORDER_BOOK_TGHL);
+            case 14 -> Optional.of(TURQUOISE_LIT_ORDER_BOOK_TGHE);
+            case 15 -> Optional.of(TURQUOISE_DARK_ORDER_BOOK_TGHE);
+            case 16 -> Optional.of(TURQUOISE_PERIODIC_AUCTIONS_ORDER_BOOK_TGHE);
             default -> Optional.empty();
         };
     }

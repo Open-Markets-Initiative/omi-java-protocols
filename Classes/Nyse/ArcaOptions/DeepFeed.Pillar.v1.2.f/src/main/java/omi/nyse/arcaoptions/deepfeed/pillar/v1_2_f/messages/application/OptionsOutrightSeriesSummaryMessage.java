@@ -11,6 +11,7 @@ import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.HighPriceField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.LowPriceField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.OpenField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SeriesIndexField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SourceTimeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SourceTimeNsField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.TotalVolumeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.Field;
@@ -27,12 +28,17 @@ public final class OptionsOutrightSeriesSummaryMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 28;
+    public static final int BYTE_LENGTH = 32;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Options Outright Series Summary Message";
+
+    /**
+     * The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.
+     */
+    private final SourceTimeField sourceTime = new SourceTimeField();
 
     /**
      * The nanosecond offset from the SourceTime
@@ -72,11 +78,20 @@ public final class OptionsOutrightSeriesSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTimeNs, seriesIndex, highPrice, lowPrice, open, close, totalVolume);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, seriesIndex, highPrice, lowPrice, open, close, totalVolume);
 
     private byte[] buffer;
 
     private boolean decoded;
+
+    /**
+     * The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.
+     *
+     * @return the SourceTime field
+     */
+    public SourceTimeField sourceTime() {
+        return sourceTime;
+    }
 
     /**
      * The nanosecond offset from the SourceTime
@@ -188,6 +203,10 @@ public final class OptionsOutrightSeriesSummaryMessage implements Message {
         }
 
         int cursor = offset;
+        if (!sourceTime.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SourceTimeField.BYTE_LENGTH;
         if (!sourceTimeNs.parse(data, cursor)) {
             return false;
         }
@@ -219,6 +238,7 @@ public final class OptionsOutrightSeriesSummaryMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
+        cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = seriesIndex.encode(data, cursor);
         cursor = highPrice.encode(data, cursor);
@@ -306,6 +326,7 @@ public final class OptionsOutrightSeriesSummaryMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
+            case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SeriesIndex" -> Optional.of(seriesIndex);
             case "HighPrice" -> Optional.of(highPrice);

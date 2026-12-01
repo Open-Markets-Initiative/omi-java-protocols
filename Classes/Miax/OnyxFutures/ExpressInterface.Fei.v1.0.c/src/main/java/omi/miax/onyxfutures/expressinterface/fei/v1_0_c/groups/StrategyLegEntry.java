@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LegRatioField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.Field;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.GroupEntry;
@@ -38,7 +38,7 @@ public final class StrategyLegEntry implements GroupEntry {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
      * Leg ratio for the specified instrument
@@ -48,7 +48,7 @@ public final class StrategyLegEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentIdBinaryU, legRatio);
+    private final List<Field> fields = List.of(instrumentId, legRatio);
 
     private byte[] buffer;
 
@@ -57,10 +57,10 @@ public final class StrategyLegEntry implements GroupEntry {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
@@ -109,10 +109,10 @@ public final class StrategyLegEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!legRatio.parse(data, cursor)) {
             return false;
         }
@@ -125,7 +125,7 @@ public final class StrategyLegEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = legRatio.encode(data, cursor);
         if (buffer != null && buffer.length >= 16) {
             System.arraycopy(buffer, 8, data, cursor, 8); // padding
@@ -213,7 +213,7 @@ public final class StrategyLegEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "LegRatio" -> Optional.of(legRatio);
             default -> Optional.empty();
         };

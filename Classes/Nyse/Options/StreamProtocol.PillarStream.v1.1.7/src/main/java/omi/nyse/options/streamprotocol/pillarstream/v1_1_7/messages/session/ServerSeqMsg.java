@@ -6,8 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import omi.nyse.options.streamprotocol.pillarstream.v1_1_7.fields.ReservedField;
 import omi.nyse.options.streamprotocol.pillarstream.v1_1_7.fields.TimestampField;
 import omi.nyse.options.streamprotocol.pillarstream.v1_1_7.structs.MsgHeader;
 import omi.nyse.options.streamprotocol.pillarstream.v1_1_7.structs.SeqMsgHeader;
@@ -33,11 +33,6 @@ public final class ServerSeqMsg implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Server Seq Msg";
-
-    /**
-     * 4 bytes reserved for future use
-     */
-    private final ReservedField reserved = new ReservedField();
 
     /**
      * Message timestamp
@@ -67,20 +62,11 @@ public final class ServerSeqMsg implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(msgHeader.fields(), seqMsgId.fields(), List.<Field>of(reserved), List.<Field>of(timestampField), seqMsgHeader.fields(), List.<Field>of(serverSequencedMessage)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(msgHeader.fields(), seqMsgId.fields(), List.<Field>of(timestampField), seqMsgHeader.fields(), List.<Field>of(serverSequencedMessage)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
     private boolean decoded;
-
-    /**
-     * 4 bytes reserved for future use
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
 
     /**
      * Message timestamp
@@ -145,7 +131,37 @@ public final class ServerSeqMsg implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public int[] padding() {
-        return new int[0];
+        IntStream.Builder runs = IntStream.builder();
+        padding(runs, 0);
+        return runs.build().toArray();
+    }
+
+    /**
+     * Adds the declared padding runs, as offset and length pairs.
+     *
+     * @param runs   the destination
+     * @param offset the offset of this class's first byte, relative to the start of the message
+     * @return the offset just past this class's last byte
+     */
+    public int padding(IntStream.Builder runs, int offset) {
+        int cursor = offset;
+        for (int[] run = MsgHeader.padding(), index = { 0 }; index[0] < run.length; index[0] += 2) {
+            runs.add(cursor + run[index[0]]).add(run[index[0] + 1]);
+        }
+        cursor += MsgHeader.BYTE_LENGTH;
+        for (int[] run = SeqMsgId.padding(), index = { 0 }; index[0] < run.length; index[0] += 2) {
+            runs.add(cursor + run[index[0]]).add(run[index[0] + 1]);
+        }
+        cursor += SeqMsgId.BYTE_LENGTH;
+        runs.add(cursor).add(4);
+        cursor += 4;
+        cursor += 8;
+        for (int[] run = SeqMsgHeader.padding(), index = { 0 }; index[0] < run.length; index[0] += 2) {
+            runs.add(cursor + run[index[0]]).add(run[index[0] + 1]);
+        }
+        cursor += SeqMsgHeader.BYTE_LENGTH;
+        cursor += serverSequencedMessage.byteLength();
+        return cursor;
     }
 
     @Override
@@ -182,10 +198,7 @@ public final class ServerSeqMsg implements Message {
             return false;
         }
         cursor += seqMsgId.byteLength();
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 4; // padding
         if (!timestampField.parse(data, cursor)) {
             return false;
         }
@@ -212,7 +225,12 @@ public final class ServerSeqMsg implements Message {
         int cursor = offset;
         cursor = msgHeader.encode(data, cursor);
         cursor = seqMsgId.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 24) {
+            System.arraycopy(buffer, 20, data, cursor, 4); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 4, (byte) 0); // padding
+        }
+        cursor += 4;
         cursor = timestampField.encode(data, cursor);
         cursor = seqMsgHeader.encode(data, cursor);
         cursor = serverSequencedMessage.encode(data, cursor);
@@ -299,7 +317,6 @@ public final class ServerSeqMsg implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "Reserved" -> Optional.of(reserved);
             case "Timestamp" -> Optional.of(timestampField);
             case "ServerSequencedMessage" -> Optional.of(serverSequencedMessage);
             default -> Optional.empty();

@@ -17,7 +17,7 @@ public enum ClosingOnlyIndicator {
     /**
      * Call
      */
-    CALL('1', "Call");
+    CLOSING_ONLY_SERIES('1', "Call");
 
     private final char wire;
 
@@ -55,7 +55,7 @@ public enum ClosingOnlyIndicator {
     public static Optional<ClosingOnlyIndicator> fromWire(char wire) {
         return switch (wire) {
             case '0' -> Optional.of(STANDARD_SERIES);
-            case '1' -> Optional.of(CALL);
+            case '1' -> Optional.of(CLOSING_ONLY_SERIES);
             default -> Optional.empty();
         };
     }

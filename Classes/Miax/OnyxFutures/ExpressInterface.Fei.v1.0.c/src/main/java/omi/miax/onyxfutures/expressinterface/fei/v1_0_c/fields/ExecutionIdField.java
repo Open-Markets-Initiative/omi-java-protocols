@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Exchange assigned unique Execution ID. See
+ * Exchange assigned unique Execution ID. See notes below for details.
  *
  * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
  */

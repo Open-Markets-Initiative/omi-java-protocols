@@ -17,7 +17,12 @@ public enum RiskUserType {
     /**
      * Clearing Firm
      */
-    CLEARING_FIRM('C', "Clearing Firm");
+    CLEARING_FIRM('C', "Clearing Firm"),
+
+    /**
+     * Options Market Maker Firm
+     */
+    OPTIONS_MARKET_MAKER_FIRM('O', "Options Market Maker Firm");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum RiskUserType {
         return switch (wire) {
             case 'E' -> Optional.of(ENTERING_FIRM);
             case 'C' -> Optional.of(CLEARING_FIRM);
+            case 'O' -> Optional.of(OPTIONS_MARKET_MAKER_FIRM);
             default -> Optional.empty();
         };
     }

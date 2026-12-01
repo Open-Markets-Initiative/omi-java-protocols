@@ -10,7 +10,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.ClearingFirmFie
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.CustomGroupIdField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.RiskResetField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.RiskStatusIdField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolAlphanumericField;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolShortField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.types.Field;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.types.Message;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.types.PrintOptions;
@@ -57,7 +57,7 @@ public final class ResetRiskMessage implements Message {
     /**
      * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Custom Group Id
@@ -67,7 +67,7 @@ public final class ResetRiskMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(riskStatusId, riskReset, clearingFirm, symbolAlphanumeric, customGroupId);
+    private final List<Field> fields = List.of(riskStatusId, riskReset, clearingFirm, symbolShort, customGroupId);
 
     private byte[] buffer;
 
@@ -103,10 +103,10 @@ public final class ResetRiskMessage implements Message {
     /**
      * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -178,10 +178,10 @@ public final class ResetRiskMessage implements Message {
             return false;
         }
         cursor += ClearingFirmField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         return customGroupId.parse(data, cursor);
     }
 
@@ -198,7 +198,7 @@ public final class ResetRiskMessage implements Message {
         }
         cursor += 4;
         cursor = clearingFirm.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = customGroupId.encode(data, cursor);
         return cursor;
     }
@@ -283,7 +283,7 @@ public final class ResetRiskMessage implements Message {
             case "RiskStatusId" -> Optional.of(riskStatusId);
             case "RiskReset" -> Optional.of(riskReset);
             case "ClearingFirm" -> Optional.of(clearingFirm);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "CustomGroupId" -> Optional.of(customGroupId);
             default -> Optional.empty();
         };

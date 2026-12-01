@@ -40,9 +40,9 @@ public enum HaltCondition {
     EQUIPMENT_CHANGEOVER('X', "Equipment Changeover"),
 
     /**
-     * Additional Information Requested
+     * Sip Outage Material Sip Latency Or Extraordinary Market Activity
      */
-    ADDITIONAL_INFORMATION_REQUESTED('A', "Additional Information Requested"),
+    SIP_OUTAGE_MATERIAL_SIP_LATENCY_OR_EXTRAORDINARY_MARKET_ACTIVITY('A', "Sip Outage Material Sip Latency Or Extraordinary Market Activity"),
 
     /**
      * Regulatory Concern
@@ -55,9 +55,9 @@ public enum HaltCondition {
     MERGER_EFFECTIVE('E', "Merger Effective"),
 
     /**
-     * Etf Component Prices Not Available
+     * ETF IIV / ETF Components Prices Not Available
      */
-    ETF_COMPONENT_PRICES_NOT_AVAILABLE('F', "Etf Component Prices Not Available"),
+    ETF_IIV_ETF_COMPONENTS_PRICES_NOT_AVAILABLE('F', "ETF IIV / ETF Components Prices Not Available"),
 
     /**
      * Corporate Action
@@ -70,14 +70,14 @@ public enum HaltCondition {
     NEW_SECURITY_OFFERING('O', "New Security Offering"),
 
     /**
-     * Intraday Indicative Value Not Available
+     * Primary Listing Exchange Discretionary Halt
      */
-    INTRADAY_INDICATIVE_VALUE_NOT_AVAILABLE('V', "Intraday Indicative Value Not Available"),
+    PRIMARY_LISTING_EXCHANGE_DISCRETIONARY_HALT('V', "Primary Listing Exchange Discretionary Halt"),
 
     /**
-     * Suspend
+     * Suspend Operational Halt
      */
-    SUSPEND('6', "Suspend"),
+    SUSPEND_OPERATIONAL_HALT('6', "Suspend Operational Halt"),
 
     /**
      * Market Wide Circuit Breaker Halt Level 1
@@ -135,14 +135,14 @@ public enum HaltCondition {
             case 'P' -> Optional.of(NEWS_PENDING);
             case 'M' -> Optional.of(LULD_PAUSE);
             case 'X' -> Optional.of(EQUIPMENT_CHANGEOVER);
-            case 'A' -> Optional.of(ADDITIONAL_INFORMATION_REQUESTED);
+            case 'A' -> Optional.of(SIP_OUTAGE_MATERIAL_SIP_LATENCY_OR_EXTRAORDINARY_MARKET_ACTIVITY);
             case 'C' -> Optional.of(REGULATORY_CONCERN);
             case 'E' -> Optional.of(MERGER_EFFECTIVE);
-            case 'F' -> Optional.of(ETF_COMPONENT_PRICES_NOT_AVAILABLE);
+            case 'F' -> Optional.of(ETF_IIV_ETF_COMPONENTS_PRICES_NOT_AVAILABLE);
             case 'N' -> Optional.of(CORPORATE_ACTION);
             case 'O' -> Optional.of(NEW_SECURITY_OFFERING);
-            case 'V' -> Optional.of(INTRADAY_INDICATIVE_VALUE_NOT_AVAILABLE);
-            case '6' -> Optional.of(SUSPEND);
+            case 'V' -> Optional.of(PRIMARY_LISTING_EXCHANGE_DISCRETIONARY_HALT);
+            case '6' -> Optional.of(SUSPEND_OPERATIONAL_HALT);
             case '1' -> Optional.of(MARKET_WIDE_CIRCUIT_BREAKER_HALT_LEVEL_1);
             case '2' -> Optional.of(MARKET_WIDE_CIRCUIT_BREAKER_HALT_LEVEL_2);
             case '3' -> Optional.of(MARKET_WIDE_CIRCUIT_BREAKER_HALT_LEVEL_3);

@@ -7,8 +7,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ChangeFlagField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.PreciseTimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.QuoteFlagField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField2;
 import omi.jpx.sseequities.standard.flex.v19_5.structs.Price;
 import omi.jpx.sseequities.standard.flex.v19_5.structs.QuoteQuantity;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
@@ -40,7 +40,7 @@ public final class BidQuote implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      */
-    private final TimeCField2 timeC = new TimeCField2();
+    private final PreciseTimeField preciseTime = new PreciseTimeField();
 
     /**
      * Indicates the type of the quote.
@@ -60,7 +60,7 @@ public final class BidQuote implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(changeFlag), price.fields(), List.<Field>of(timeC), List.<Field>of(quoteFlag), quoteQuantity.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(changeFlag), price.fields(), List.<Field>of(preciseTime), List.<Field>of(quoteFlag), quoteQuantity.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -78,10 +78,10 @@ public final class BidQuote implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      *
-     * @return the TimeC field
+     * @return the PreciseTime field
      */
-    public TimeCField2 timeC() {
-        return timeC;
+    public PreciseTimeField preciseTime() {
+        return preciseTime;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class BidQuote implements GroupEntry {
             return false;
         }
         cursor += price.byteLength();
-        if (!timeC.parse(data, cursor)) {
+        if (!preciseTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField2.BYTE_LENGTH;
+        cursor += PreciseTimeField.BYTE_LENGTH;
         if (!quoteFlag.parse(data, cursor)) {
             return false;
         }
@@ -173,7 +173,7 @@ public final class BidQuote implements GroupEntry {
         int cursor = offset;
         cursor = changeFlag.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = preciseTime.encode(data, cursor);
         cursor = quoteFlag.encode(data, cursor);
         cursor = quoteQuantity.encode(data, cursor);
         return cursor;
@@ -259,7 +259,7 @@ public final class BidQuote implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ChangeFlag" -> Optional.of(changeFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "PreciseTime" -> Optional.of(preciseTime);
             case "QuoteFlag" -> Optional.of(quoteFlag);
             default -> Optional.empty();
         };

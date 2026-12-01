@@ -5,10 +5,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.standard.flex.v19_5.fields.ParityEstimatedPriceCField;
+import omi.jpx.tseequities.standard.flex.v19_5.fields.ParityEstimatedPriceValueField;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.UnitFlagField;
 import omi.jpx.tseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.tseequities.standard.flex.v19_5.types.GroupEntry;
@@ -39,7 +39,7 @@ public final class ParityEstimatedPrice implements GroupEntry {
     /**
      * Indicates Parity.
      */
-    private final ParityEstimatedPriceCField parityEstimatedPriceC = new ParityEstimatedPriceCField();
+    private final ParityEstimatedPriceValueField parityEstimatedPriceValue = new ParityEstimatedPriceValueField();
 
     /**
      * Indicates sign.
@@ -49,7 +49,7 @@ public final class ParityEstimatedPrice implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -59,7 +59,7 @@ public final class ParityEstimatedPrice implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, parityEstimatedPriceC, sign, timeC, reserved);
+    private final List<Field> fields = List.of(unitFlag, parityEstimatedPriceValue, sign, time, reserved);
 
     private byte[] buffer;
 
@@ -77,10 +77,10 @@ public final class ParityEstimatedPrice implements GroupEntry {
     /**
      * Indicates Parity.
      *
-     * @return the ParityEstimatedPriceC field
+     * @return the ParityEstimatedPriceValue field
      */
-    public ParityEstimatedPriceCField parityEstimatedPriceC() {
-        return parityEstimatedPriceC;
+    public ParityEstimatedPriceValueField parityEstimatedPriceValue() {
+        return parityEstimatedPriceValue;
     }
 
     /**
@@ -95,10 +95,10 @@ public final class ParityEstimatedPrice implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -151,18 +151,18 @@ public final class ParityEstimatedPrice implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!parityEstimatedPriceC.parse(data, cursor)) {
+        if (!parityEstimatedPriceValue.parse(data, cursor)) {
             return false;
         }
-        cursor += ParityEstimatedPriceCField.BYTE_LENGTH;
+        cursor += ParityEstimatedPriceValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
         cursor += SignField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return reserved.parse(data, cursor);
     }
 
@@ -171,9 +171,9 @@ public final class ParityEstimatedPrice implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = parityEstimatedPriceC.encode(data, cursor);
+        cursor = parityEstimatedPriceValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = reserved.encode(data, cursor);
         return cursor;
     }
@@ -256,9 +256,9 @@ public final class ParityEstimatedPrice implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "ParityEstimatedPriceC" -> Optional.of(parityEstimatedPriceC);
+            case "ParityEstimatedPriceValue" -> Optional.of(parityEstimatedPriceValue);
             case "Sign" -> Optional.of(sign);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };

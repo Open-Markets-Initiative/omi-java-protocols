@@ -210,7 +210,7 @@ public final class TradeExtendedMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(tradeTimestamp.value());
     }
 
     @Override

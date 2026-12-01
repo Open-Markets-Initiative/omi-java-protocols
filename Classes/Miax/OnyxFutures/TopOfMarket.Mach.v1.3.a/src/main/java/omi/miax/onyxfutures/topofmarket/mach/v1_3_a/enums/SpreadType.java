@@ -10,24 +10,24 @@ import java.util.Optional;
 public enum SpreadType {
 
     /**
-     * Standard
+     * Standard Calendar Spread
      */
-    STANDARD('S', "Standard"),
+    STANDARD_CALENDAR_SPREAD('S', "Standard Calendar Spread"),
 
     /**
-     * Equity
+     * Equity Calendar Spread
      */
-    EQUITY('E', "Equity"),
+    EQUITY_CALENDAR_SPREAD('E', "Equity Calendar Spread"),
 
     /**
-     * Butterfly
+     * Butterfly Spread
      */
-    BUTTERFLY('B', "Butterfly"),
+    BUTTERFLY_SPREAD('B', "Butterfly Spread"),
 
     /**
-     * Cross
+     * Cross Product Spread
      */
-    CROSS('C', "Cross");
+    CROSS_PRODUCT_SPREAD('C', "Cross Product Spread");
 
     private final char wire;
 
@@ -64,10 +64,10 @@ public enum SpreadType {
      */
     public static Optional<SpreadType> fromWire(char wire) {
         return switch (wire) {
-            case 'S' -> Optional.of(STANDARD);
-            case 'E' -> Optional.of(EQUITY);
-            case 'B' -> Optional.of(BUTTERFLY);
-            case 'C' -> Optional.of(CROSS);
+            case 'S' -> Optional.of(STANDARD_CALENDAR_SPREAD);
+            case 'E' -> Optional.of(EQUITY_CALENDAR_SPREAD);
+            case 'B' -> Optional.of(BUTTERFLY_SPREAD);
+            case 'C' -> Optional.of(CROSS_PRODUCT_SPREAD);
             default -> Optional.empty();
         };
     }

@@ -15,7 +15,7 @@ public final class PacketDecoder {
     /**
      * The fixed length of the headers ahead of the first message.
      */
-    public static final int HEADER_LENGTH = 21;
+    public static final int HEADER_LENGTH = 24;
 
     /**
      * The fixed length of what follows the last message.

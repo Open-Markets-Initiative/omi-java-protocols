@@ -932,21 +932,6 @@ project(":cboe-edgxoptions-multicasttop-spin-v1-2-54").projectDir = file("Classe
 include("cboe-edgxoptions-multicasttop-spin-v1-2-64")
 project(":cboe-edgxoptions-multicasttop-spin-v1-2-64").projectDir = file("Classes/Cboe/EdgxOptions/MulticastTop.Spin.v1.2.64")
 
-include("cboe-gapdetection-pitch-v1")
-project(":cboe-gapdetection-pitch-v1").projectDir = file("Classes/Cboe/GapDetection.Pitch.v1")
-
-include("cboe-gapdetection-pitch-v2")
-project(":cboe-gapdetection-pitch-v2").projectDir = file("Classes/Cboe/GapDetection.Pitch.v2")
-
-include("cboe-gapdetection-pitch-v4")
-project(":cboe-gapdetection-pitch-v4").projectDir = file("Classes/Cboe/GapDetection.Pitch.v4")
-
-include("cboe-gapdetection-pitch-v5")
-project(":cboe-gapdetection-pitch-v5").projectDir = file("Classes/Cboe/GapDetection.Pitch.v5")
-
-include("cboe-gapdetection-pitch-v6")
-project(":cboe-gapdetection-pitch-v6").projectDir = file("Classes/Cboe/GapDetection.Pitch.v6")
-
 include("cboe-gaprequestproxy-pitch-v1")
 project(":cboe-gaprequestproxy-pitch-v1").projectDir = file("Classes/Cboe/GapRequestProxy.Pitch.v1")
 
@@ -1448,12 +1433,6 @@ project(":gpw-wse-streambbo-wats-v1-7-6-20").projectDir = file("Classes/Gpw/Wse/
 include("gpw-wse-streamfulldepth-wats-v1-7-6-20")
 project(":gpw-wse-streamfulldepth-wats-v1-7-6-20").projectDir = file("Classes/Gpw/Wse/StreamFullDepth.Wats.v1.7.6.20")
 
-include("hkex-gapdetection-omd-v1")
-project(":hkex-gapdetection-omd-v1").projectDir = file("Classes/Hkex/GapDetection.Omd.v1")
-
-include("hkex-gapdetection-omd-v2")
-project(":hkex-gapdetection-omd-v2").projectDir = file("Classes/Hkex/GapDetection.Omd.v2")
-
 include("hkex-hkexsecurities-fulltick-omd-v1-44")
 project(":hkex-hkexsecurities-fulltick-omd-v1-44").projectDir = file("Classes/Hkex/HkexSecurities/FullTick.Omd.v1.44")
 
@@ -1745,9 +1724,6 @@ project(":lme-lmeselect-warehousestock-lmesource-v4-18").projectDir = file("Clas
 include("lme-lmeselect-warehousestocksnapshot-lmesource-v4-18")
 project(":lme-lmeselect-warehousestocksnapshot-lmesource-v4-18").projectDir = file("Classes/Lme/LmeSelect/WarehouseStockSnapshot.LmeSource.v4.18")
 
-include("lseg-gapdetection-mitch-v1")
-project(":lseg-gapdetection-mitch-v1").projectDir = file("Classes/Lseg/GapDetection.Mitch.v1")
-
 include("lseg-lse-analytics-gtp-v26-2")
 project(":lseg-lse-analytics-gtp-v26-2").projectDir = file("Classes/Lseg/Lse/Analytics.Gtp.v26.2")
 
@@ -1946,6 +1922,15 @@ project(":miax-miaxoptions-complextopofmarket-mach-v1-1").projectDir = file("Cla
 include("miax-miaxoptions-complextopofmarket-mach-v1-3")
 project(":miax-miaxoptions-complextopofmarket-mach-v1-3").projectDir = file("Classes/Miax/MiaxOptions/ComplexTopOfMarket.Mach.v1.3")
 
+include("miax-miaxoptions-topofmarket-mach-v1-9")
+project(":miax-miaxoptions-topofmarket-mach-v1-9").projectDir = file("Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.9")
+
+include("miax-miaxoptions-topofmarket-mach-v2-2")
+project(":miax-miaxoptions-topofmarket-mach-v2-2").projectDir = file("Classes/Miax/MiaxOptions/TopOfMarket.Mach.v2.2")
+
+include("miax-miaxoptions-topofmarket-mach-v2-3")
+project(":miax-miaxoptions-topofmarket-mach-v2-3").projectDir = file("Classes/Miax/MiaxOptions/TopOfMarket.Mach.v2.3")
+
 include("miax-onyxfutures-depthofmarket-mach-v1-0-b")
 project(":miax-onyxfutures-depthofmarket-mach-v1-0-b").projectDir = file("Classes/Miax/OnyxFutures/DepthOfMarket.Mach.v1.0.b")
 
@@ -1988,17 +1973,8 @@ project(":miax-pearlequities-topofmarket-mach-v1-1-a").projectDir = file("Classe
 include("miax-pearlequities-topofmarket-mach-v1-1-c")
 project(":miax-pearlequities-topofmarket-mach-v1-1-c").projectDir = file("Classes/Miax/PearlEquities/TopOfMarket.Mach.v1.1.c")
 
-include("miax-pearloptions-topofmarket-mach-v1-0")
-project(":miax-pearloptions-topofmarket-mach-v1-0").projectDir = file("Classes/Miax/PearlOptions/TopOfMarket.Mach.v1.0")
-
-include("miax-pearloptions-topofmarket-mach-v1-9")
-project(":miax-pearloptions-topofmarket-mach-v1-9").projectDir = file("Classes/Miax/PearlOptions/TopOfMarket.Mach.v1.9")
-
-include("miax-pearloptions-topofmarket-mach-v2-2")
-project(":miax-pearloptions-topofmarket-mach-v2-2").projectDir = file("Classes/Miax/PearlOptions/TopOfMarket.Mach.v2.2")
-
-include("miax-pearloptions-topofmarket-mach-v2-3")
-project(":miax-pearloptions-topofmarket-mach-v2-3").projectDir = file("Classes/Miax/PearlOptions/TopOfMarket.Mach.v2.3")
+include("miax-pearloptions-topofmarket-mach-v1-0-b")
+project(":miax-pearloptions-topofmarket-mach-v1-0-b").projectDir = file("Classes/Miax/PearlOptions/TopOfMarket.Mach.v1.0.b")
 
 include("moex-spectra-optinfoincremental-simba-v9-12-0")
 project(":moex-spectra-optinfoincremental-simba-v9-12-0").projectDir = file("Classes/Moex/Spectra/OptInfoIncremental.Simba.v9.12.0")
@@ -2030,38 +2006,11 @@ project(":moex-spectra-orderslogsnapshot-simba-v9-12-0").projectDir = file("Clas
 include("moex-spectra-orderslogsnapshot-simba-v9-9-0")
 project(":moex-spectra-orderslogsnapshot-simba-v9-9-0").projectDir = file("Classes/Moex/Spectra/OrdersLogSnapshot.Simba.v9.9.0")
 
-include("nairobi-nairobiequities-realtime-mitch-v1-22")
-project(":nairobi-nairobiequities-realtime-mitch-v1-22").projectDir = file("Classes/Nairobi/NairobiEquities/RealTime.Mitch.v1.22")
-
-include("nairobi-nairobiequities-replay-mitch-v1-22")
-project(":nairobi-nairobiequities-replay-mitch-v1-22").projectDir = file("Classes/Nairobi/NairobiEquities/Replay.Mitch.v1.22")
-
-include("nairobi-nairobiequities-snapshot-mitch-v1-22")
-project(":nairobi-nairobiequities-snapshot-mitch-v1-22").projectDir = file("Classes/Nairobi/NairobiEquities/Snapshot.Mitch.v1.22")
-
-include("nasdaq-bxequities-drop-asciidrop-v2-2")
-project(":nasdaq-bxequities-drop-asciidrop-v2-2").projectDir = file("Classes/Nasdaq/BxEquities/Drop.AsciiDrop.v2.2")
-
 include("nasdaq-common-soupbin-tcp-v3-0")
 project(":nasdaq-common-soupbin-tcp-v3-0").projectDir = file("Classes/Nasdaq/Common/SoupBin.Tcp.v3.0")
 
 include("nasdaq-common-soupbin-tcp-v3-1")
 project(":nasdaq-common-soupbin-tcp-v3-1").projectDir = file("Classes/Nasdaq/Common/SoupBin.Tcp.v3.1")
-
-include("nasdaq-gapdetection-itch-v11")
-project(":nasdaq-gapdetection-itch-v11").projectDir = file("Classes/Nasdaq/GapDetection.Itch.v11")
-
-include("nasdaq-gapdetection-itch-v3")
-project(":nasdaq-gapdetection-itch-v3").projectDir = file("Classes/Nasdaq/GapDetection.Itch.v3")
-
-include("nasdaq-gapdetection-itch-v7")
-project(":nasdaq-gapdetection-itch-v7").projectDir = file("Classes/Nasdaq/GapDetection.Itch.v7")
-
-include("nasdaq-gapdetection-itch-v8")
-project(":nasdaq-gapdetection-itch-v8").projectDir = file("Classes/Nasdaq/GapDetection.Itch.v8")
-
-include("nasdaq-gapdetection-utp-v2")
-project(":nasdaq-gapdetection-utp-v2").projectDir = file("Classes/Nasdaq/GapDetection.Utp.v2")
 
 include("nasdaq-gemxoptions-cti-itch-v3-0")
 project(":nasdaq-gemxoptions-cti-itch-v3-0").projectDir = file("Classes/Nasdaq/GemxOptions/Cti.Itch.v3.0")
@@ -2326,9 +2275,6 @@ project(":nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v3-0-2024").projec
 
 include("nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v4-0-2026")
 project(":nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v4-0-2026").projectDir = file("Classes/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v4.0.2026")
-
-include("nasdaq-nsmequities-level2-itch-v2-0")
-project(":nasdaq-nsmequities-level2-itch-v2-0").projectDir = file("Classes/Nasdaq/NsmEquities/Level2.Itch.v2.0")
 
 include("nasdaq-nsmequities-level2-itch-v2-0-2026")
 project(":nasdaq-nsmequities-level2-itch-v2-0-2026").projectDir = file("Classes/Nasdaq/NsmEquities/Level2.Itch.v2.0.2026")
@@ -2803,6 +2749,15 @@ project(":nse-nsefo-snapshot-tbt-v7-0").projectDir = file("Classes/Nse/NseFo/Sna
 
 include("nse-nsefo-snapshot-tbt-v7-1")
 project(":nse-nsefo-snapshot-tbt-v7-1").projectDir = file("Classes/Nse/NseFo/Snapshot.Tbt.v7.1")
+
+include("nsekenya-nairobiequities-realtime-mitch-v1-22")
+project(":nsekenya-nairobiequities-realtime-mitch-v1-22").projectDir = file("Classes/NseKenya/NairobiEquities/RealTime.Mitch.v1.22")
+
+include("nsekenya-nairobiequities-replay-mitch-v1-22")
+project(":nsekenya-nairobiequities-replay-mitch-v1-22").projectDir = file("Classes/NseKenya/NairobiEquities/Replay.Mitch.v1.22")
+
+include("nsekenya-nairobiequities-snapshot-mitch-v1-22")
+project(":nsekenya-nairobiequities-snapshot-mitch-v1-22").projectDir = file("Classes/NseKenya/NairobiEquities/Snapshot.Mitch.v1.22")
 
 include("nsxaustralia-nets-marketdatafeed-itch-v4-2-55")
 project(":nsxaustralia-nets-marketdatafeed-itch-v4-2-55").projectDir = file("Classes/NsxAustralia/Nets/MarketDataFeed.Itch.v4.2.55")
@@ -3587,9 +3542,6 @@ project(":siac-cts-output-cta-v2-11-b").projectDir = file("Classes/Siac/Cts/Outp
 include("siac-cts-output-cta-v2-9")
 project(":siac-cts-output-cta-v2-9").projectDir = file("Classes/Siac/Cts/Output.Cta.v2.9")
 
-include("siac-gapdetection-obi-v1")
-project(":siac-gapdetection-obi-v1").projectDir = file("Classes/Siac/GapDetection.Obi.v1")
-
 include("siac-opra-input-obi-v5-0-i")
 project(":siac-opra-input-obi-v5-0-i").projectDir = file("Classes/Siac/Opra/Input.Obi.v5.0.i")
 
@@ -3610,9 +3562,6 @@ project(":smallx-smallfutures-orderbookfeed-sbe-v2-2").projectDir = file("Classe
 
 include("tadawul-saudiexchange-basic-itch-v1-9")
 project(":tadawul-saudiexchange-basic-itch-v1-9").projectDir = file("Classes/Tadawul/SaudiExchange/Basic.Itch.v1.9")
-
-include("tadawul-saudiexchange-lv3-mwz-v4-0")
-project(":tadawul-saudiexchange-lv3-mwz-v4-0").projectDir = file("Classes/Tadawul/SaudiExchange/Lv3.Mwz.v4.0")
 
 include("tadawul-saudiexchange-orderentry-ouch-v0-7")
 project(":tadawul-saudiexchange-orderentry-ouch-v0-7").projectDir = file("Classes/Tadawul/SaudiExchange/OrderEntry.Ouch.v0.7")
@@ -3683,74 +3632,26 @@ project(":txse-txseequities-feed-rake-v1-0").projectDir = file("Classes/Txse/Txs
 include("txse-txseequities-seed-rake-v1-0")
 project(":txse-txseequities-seed-rake-v1-0").projectDir = file("Classes/Txse/TxseEquities/Seed.Rake.v1.0")
 
-include("flyweight-iex-iexequities-deep-iextp-v1-06")
-project(":flyweight-iex-iexequities-deep-iextp-v1-06").projectDir = file("Flyweight/Iex/IexEquities/Deep.IexTp.v1.06")
+include("flyweights-iex-iexequities-deep-iextp-v1-06")
+project(":flyweights-iex-iexequities-deep-iextp-v1-06").projectDir = file("Flyweights/Iex/IexEquities/Deep.IexTp.v1.06")
 
-include("flyweight-iex-iexequities-deep-iextp-v1-08")
-project(":flyweight-iex-iexequities-deep-iextp-v1-08").projectDir = file("Flyweight/Iex/IexEquities/Deep.IexTp.v1.08")
+include("flyweights-iex-iexequities-deep-iextp-v1-08")
+project(":flyweights-iex-iexequities-deep-iextp-v1-08").projectDir = file("Flyweights/Iex/IexEquities/Deep.IexTp.v1.08")
 
-include("flyweight-iex-iexequities-deepplus-iextp-v1-01")
-project(":flyweight-iex-iexequities-deepplus-iextp-v1-01").projectDir = file("Flyweight/Iex/IexEquities/DeepPlus.IexTp.v1.01")
+include("flyweights-iex-iexequities-deepplus-iextp-v1-01")
+project(":flyweights-iex-iexequities-deepplus-iextp-v1-01").projectDir = file("Flyweights/Iex/IexEquities/DeepPlus.IexTp.v1.01")
 
-include("flyweight-iex-iexequities-deepplus-iextp-v1-05")
-project(":flyweight-iex-iexequities-deepplus-iextp-v1-05").projectDir = file("Flyweight/Iex/IexEquities/DeepPlus.IexTp.v1.05")
+include("flyweights-iex-iexequities-deepplus-iextp-v1-05")
+project(":flyweights-iex-iexequities-deepplus-iextp-v1-05").projectDir = file("Flyweights/Iex/IexEquities/DeepPlus.IexTp.v1.05")
 
-include("flyweight-iex-iexequities-tops-iextp-v1-56")
-project(":flyweight-iex-iexequities-tops-iextp-v1-56").projectDir = file("Flyweight/Iex/IexEquities/Tops.IexTp.v1.56")
+include("flyweights-iex-iexequities-tops-iextp-v1-56")
+project(":flyweights-iex-iexequities-tops-iextp-v1-56").projectDir = file("Flyweights/Iex/IexEquities/Tops.IexTp.v1.56")
 
-include("flyweight-iex-iexequities-tops-iextp-v1-64")
-project(":flyweight-iex-iexequities-tops-iextp-v1-64").projectDir = file("Flyweight/Iex/IexEquities/Tops.IexTp.v1.64")
+include("flyweights-iex-iexequities-tops-iextp-v1-64")
+project(":flyweights-iex-iexequities-tops-iextp-v1-64").projectDir = file("Flyweights/Iex/IexEquities/Tops.IexTp.v1.64")
 
-include("flyweight-iex-iexequities-tops-iextp-v1-66")
-project(":flyweight-iex-iexequities-tops-iextp-v1-66").projectDir = file("Flyweight/Iex/IexEquities/Tops.IexTp.v1.66")
+include("flyweights-iex-iexequities-tops-iextp-v1-66")
+project(":flyweights-iex-iexequities-tops-iextp-v1-66").projectDir = file("Flyweights/Iex/IexEquities/Tops.IexTp.v1.66")
 
-include("flyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1")
-project(":flyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1").projectDir = file("Flyweight/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1")
-
-include("zerocopy-iex-iexequities-deep-iextp-v1-06")
-project(":zerocopy-iex-iexequities-deep-iextp-v1-06").projectDir = file("ZeroCopy/Iex/IexEquities/Deep.IexTp.v1.06")
-
-include("zerocopy-iex-iexequities-deep-iextp-v1-08")
-project(":zerocopy-iex-iexequities-deep-iextp-v1-08").projectDir = file("ZeroCopy/Iex/IexEquities/Deep.IexTp.v1.08")
-
-include("zerocopy-iex-iexequities-deepplus-iextp-v1-01")
-project(":zerocopy-iex-iexequities-deepplus-iextp-v1-01").projectDir = file("ZeroCopy/Iex/IexEquities/DeepPlus.IexTp.v1.01")
-
-include("zerocopy-iex-iexequities-deepplus-iextp-v1-05")
-project(":zerocopy-iex-iexequities-deepplus-iextp-v1-05").projectDir = file("ZeroCopy/Iex/IexEquities/DeepPlus.IexTp.v1.05")
-
-include("zerocopy-iex-iexequities-tops-iextp-v1-56")
-project(":zerocopy-iex-iexequities-tops-iextp-v1-56").projectDir = file("ZeroCopy/Iex/IexEquities/Tops.IexTp.v1.56")
-
-include("zerocopy-iex-iexequities-tops-iextp-v1-64")
-project(":zerocopy-iex-iexequities-tops-iextp-v1-64").projectDir = file("ZeroCopy/Iex/IexEquities/Tops.IexTp.v1.64")
-
-include("zerocopy-iex-iexequities-tops-iextp-v1-66")
-project(":zerocopy-iex-iexequities-tops-iextp-v1-66").projectDir = file("ZeroCopy/Iex/IexEquities/Tops.IexTp.v1.66")
-
-include("zerocopy-nasdaq-iseoptions-ordercombofeed-itch-v1-1")
-project(":zerocopy-nasdaq-iseoptions-ordercombofeed-itch-v1-1").projectDir = file("ZeroCopy/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1")
-
-include("zerocopyflyweight-iex-iexequities-deep-iextp-v1-06")
-project(":zerocopyflyweight-iex-iexequities-deep-iextp-v1-06").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/Deep.IexTp.v1.06")
-
-include("zerocopyflyweight-iex-iexequities-deep-iextp-v1-08")
-project(":zerocopyflyweight-iex-iexequities-deep-iextp-v1-08").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/Deep.IexTp.v1.08")
-
-include("zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-01")
-project(":zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-01").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/DeepPlus.IexTp.v1.01")
-
-include("zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-05")
-project(":zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-05").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/DeepPlus.IexTp.v1.05")
-
-include("zerocopyflyweight-iex-iexequities-tops-iextp-v1-56")
-project(":zerocopyflyweight-iex-iexequities-tops-iextp-v1-56").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/Tops.IexTp.v1.56")
-
-include("zerocopyflyweight-iex-iexequities-tops-iextp-v1-64")
-project(":zerocopyflyweight-iex-iexequities-tops-iextp-v1-64").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/Tops.IexTp.v1.64")
-
-include("zerocopyflyweight-iex-iexequities-tops-iextp-v1-66")
-project(":zerocopyflyweight-iex-iexequities-tops-iextp-v1-66").projectDir = file("ZeroCopyFlyweight/Iex/IexEquities/Tops.IexTp.v1.66")
-
-include("zerocopyflyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1")
-project(":zerocopyflyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1").projectDir = file("ZeroCopyFlyweight/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1")
+include("flyweights-nasdaq-iseoptions-ordercombofeed-itch-v1-1")
+project(":flyweights-nasdaq-iseoptions-ordercombofeed-itch-v1-1").projectDir = file("Flyweights/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1")

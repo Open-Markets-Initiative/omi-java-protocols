@@ -27,7 +27,12 @@ public enum MarketIdOfTheClose {
     /**
      * NYSE American
      */
-    NYSE_AMERICAN(9, "NYSE American");
+    NYSE_AMERICAN(9, "NYSE American"),
+
+    /**
+     * NYSE National
+     */
+    NYSE_NATIONAL(10, "NYSE National");
 
     private final int wire;
 
@@ -68,6 +73,7 @@ public enum MarketIdOfTheClose {
             case 1 -> Optional.of(NYSE);
             case 3 -> Optional.of(NYSE_ARCA);
             case 9 -> Optional.of(NYSE_AMERICAN);
+            case 10 -> Optional.of(NYSE_NATIONAL);
             default -> Optional.empty();
         };
     }

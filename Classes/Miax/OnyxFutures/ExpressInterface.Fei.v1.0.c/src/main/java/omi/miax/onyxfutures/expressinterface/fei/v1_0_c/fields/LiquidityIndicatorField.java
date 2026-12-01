@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Please refer to MIAX Onyx Futures Liquidity
+ * Please refer to MIAX Onyx Futures Liquidity Indicator Codes document (available on the MIAX website) for the list of codes.
  *
  * <p>A 3-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

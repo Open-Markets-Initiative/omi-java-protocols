@@ -17,12 +17,12 @@ public enum QuoteResult {
     /**
      * Modified; loss of priority
      */
-    MODIFIED_L('L', "Modified; loss of priority"),
+    MODIFIED_LOSS_OF_PRIORITY('L', "Modified; loss of priority"),
 
     /**
      * Modified; retains priority (size reduction)
      */
-    MODIFIED_R('R', "Modified; retains priority (size reduction)"),
+    MODIFIED_RETAINS_PRIORITY('R', "Modified; retains priority (size reduction)"),
 
     /**
      * No change, matches existing quote
@@ -120,8 +120,8 @@ public enum QuoteResult {
     public static Optional<QuoteResult> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(NEW_QUOTE);
-            case 'L' -> Optional.of(MODIFIED_L);
-            case 'R' -> Optional.of(MODIFIED_R);
+            case 'L' -> Optional.of(MODIFIED_LOSS_OF_PRIORITY);
+            case 'R' -> Optional.of(MODIFIED_RETAINS_PRIORITY);
             case 'N' -> Optional.of(NO_CHANGE_MATCHES_EXISTING_QUOTE);
             case 'D' -> Optional.of(NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY);
             case 'd' -> Optional.of(MODIFIED_BUT_MAY_REMOVE_LIQUIDITY);

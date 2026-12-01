@@ -32,7 +32,7 @@ public enum OrdRejReason {
     /**
      * Fix Field Incorrect
      */
-    FIX_FIELD_INCORRECT_001011(0x3F3L, "Fix Field Incorrect"),
+    FIX_FIELD_INCORRECT(0x3F3L, "Fix Field Incorrect"),
 
     /**
      * Price Must Be Greater Than Zero
@@ -87,7 +87,7 @@ public enum OrdRejReason {
     /**
      * Order Contract Is Unknown
      */
-    ORDER_CONTRACT_IS_UNKNOWN_002047(0x7FFL, "Order Contract Is Unknown"),
+    ORDER_CONTRACT_IS_UNKNOWN(0x7FFL, "Order Contract Is Unknown"),
 
     /**
      * The Order Was Submitted With A Different Sender Comp Id Than The Requesting Cancel
@@ -547,7 +547,7 @@ public enum OrdRejReason {
     /**
      * Instrument Not Allowed To This Market
      */
-    INSTRUMENT_NOT_ALLOWED_TO_THIS_MARKET_006021(0x1785L, "Instrument Not Allowed To This Market"),
+    INSTRUMENT_NOT_ALLOWED_TO_THIS_MARKET(0x1785L, "Instrument Not Allowed To This Market"),
 
     /**
      * Instrument Not Allowed To This Market
@@ -567,7 +567,7 @@ public enum OrdRejReason {
     /**
      * Termo Messages Should Not Be Entered When Market Is Pre Open
      */
-    TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PRE_OPEN_006025(0x1789L, "Termo Messages Should Not Be Entered When Market Is Pre Open"),
+    TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PRE_OPEN(0x1789L, "Termo Messages Should Not Be Entered When Market Is Pre Open"),
 
     /**
      * Termo Messages Should Not Be Entered When Market Is Pcp
@@ -622,7 +622,7 @@ public enum OrdRejReason {
     /**
      * Invalid Cash Trade In Tvr
      */
-    INVALID_CASH_TRADE_IN_TVR_006036(0x1794L, "Invalid Cash Trade In Tvr"),
+    INVALID_CASH_TRADE_IN_TVR(0x1794L, "Invalid Cash Trade In Tvr"),
 
     /**
      * Only Buy Entry Request For Tvr Is Accepted
@@ -637,7 +637,7 @@ public enum OrdRejReason {
     /**
      * Invalid Price
      */
-    INVALID_PRICE_006039(0x1797L, "Invalid Price"),
+    INVALID_PRICE(0x1797L, "Invalid Price"),
 
     /**
      * Invalid Cash Trade In Tvr
@@ -777,7 +777,7 @@ public enum OrdRejReason {
     /**
      * Quote Rejected Exchange Security Is Forbidden
      */
-    QUOTE_REJECTED_EXCHANGE_SECURITY_IS_FORBIDDEN_007030(0x1B76L, "Quote Rejected Exchange Security Is Forbidden"),
+    QUOTE_REJECTED_EXCHANGE_SECURITY_IS_FORBIDDEN(0x1B76L, "Quote Rejected Exchange Security Is Forbidden"),
 
     /**
      * Orders May Not Be Entered While The Market Is Preclosed
@@ -1277,32 +1277,32 @@ public enum OrdRejReason {
     /**
      * Broker Negotiation Blocked
      */
-    BROKER_NEGOTIATION_BLOCKED_030011(0x753BL, "Broker Negotiation Blocked"),
+    BROKER_NEGOTIATION_BLOCKED(0x753BL, "Broker Negotiation Blocked"),
 
     /**
      * Broker Not Available
      */
-    BROKER_NOT_AVAILABLE_030012(0x753CL, "Broker Not Available"),
+    BROKER_NOT_AVAILABLE(0x753CL, "Broker Not Available"),
 
     /**
      * Brokers Capture Account Not Found
      */
-    BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_030013(0x753DL, "Brokers Capture Account Not Found"),
+    BROKERS_CAPTURE_ACCOUNT_NOT_FOUND(0x753DL, "Brokers Capture Account Not Found"),
 
     /**
      * Brokers Segment Negotiation Blocked
      */
-    BROKERS_SEGMENT_NEGOTIATION_BLOCKED_030014(0x753EL, "Brokers Segment Negotiation Blocked"),
+    BROKERS_SEGMENT_NEGOTIATION_BLOCKED(0x753EL, "Brokers Segment Negotiation Blocked"),
 
     /**
      * Broker Segment Not Available
      */
-    BROKER_SEGMENT_NOT_AVAILABLE_030015(0x753FL, "Broker Segment Not Available"),
+    BROKER_SEGMENT_NOT_AVAILABLE(0x753FL, "Broker Segment Not Available"),
 
     /**
      * Brokers Segment Protected Mode Under Activation
      */
-    BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_030016(0x7540L, "Brokers Segment Protected Mode Under Activation"),
+    BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION(0x7540L, "Brokers Segment Protected Mode Under Activation"),
 
     /**
      * Broker Pn Negotiation Blocked
@@ -1322,147 +1322,147 @@ public enum OrdRejReason {
     /**
      * Account Negotiation Blocked
      */
-    ACCOUNT_NEGOTIATION_BLOCKED_030021(0x7545L, "Account Negotiation Blocked"),
+    ACCOUNT_NEGOTIATION_BLOCKED(0x7545L, "Account Negotiation Blocked"),
 
     /**
      * Account Not Available
      */
-    ACCOUNT_NOT_AVAILABLE_030022(0x7546L, "Account Not Available"),
+    ACCOUNT_NOT_AVAILABLE(0x7546L, "Account Not Available"),
 
     /**
      * Accounts Protected Mode Under Activation
      */
-    ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_030023(0x7547L, "Accounts Protected Mode Under Activation"),
+    ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION(0x7547L, "Accounts Protected Mode Under Activation"),
 
     /**
      * Account Mandatory On Dma Orders
      */
-    ACCOUNT_MANDATORY_ON_DMA_ORDERS_030024(0x7548L, "Account Mandatory On Dma Orders"),
+    ACCOUNT_MANDATORY_ON_DMA_ORDERS(0x7548L, "Account Mandatory On Dma Orders"),
 
     /**
      * Transient Account Is Hierarchically Blocked On Protected Mode
      */
-    TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_030025(0x7549L, "Transient Account Is Hierarchically Blocked On Protected Mode"),
+    TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE(0x7549L, "Transient Account Is Hierarchically Blocked On Protected Mode"),
 
     /**
      * Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode
      */
-    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_030026(0x754AL, "Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode"),
+    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE(0x754AL, "Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode"),
 
     /**
      * Transient Account Not Allowed In Extended Hours
      */
-    TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_030027(0x754BL, "Transient Account Not Allowed In Extended Hours"),
+    TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS(0x754BL, "Transient Account Not Allowed In Extended Hours"),
 
     /**
      * Document Negotiation Blocked
      */
-    DOCUMENT_NEGOTIATION_BLOCKED_030031(0x754FL, "Document Negotiation Blocked"),
+    DOCUMENT_NEGOTIATION_BLOCKED(0x754FL, "Document Negotiation Blocked"),
 
     /**
      * Document Not Available
      */
-    DOCUMENT_NOT_AVAILABLE_030032(0x7550L, "Document Not Available"),
+    DOCUMENT_NOT_AVAILABLE(0x7550L, "Document Not Available"),
 
     /**
      * Documents Protected Mode Under Activation
      */
-    DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_030033(0x7551L, "Documents Protected Mode Under Activation"),
+    DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION(0x7551L, "Documents Protected Mode Under Activation"),
 
     /**
      * Executor Document Cannot Use Default Broker Profile
      */
-    EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_030034(0x7552L, "Executor Document Cannot Use Default Broker Profile"),
+    EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE(0x7552L, "Executor Document Cannot Use Default Broker Profile"),
 
     /**
      * Document In Blocked Profile
      */
-    DOCUMENT_IN_BLOCKED_PROFILE_030035(0x7553L, "Document In Blocked Profile"),
+    DOCUMENT_IN_BLOCKED_PROFILE(0x7553L, "Document In Blocked Profile"),
 
     /**
      * Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode
      */
-    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_030036(0x7554L, "Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode"),
+    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE(0x7554L, "Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode"),
 
     /**
      * Entering Trader Negotiation Blocked
      */
-    ENTERING_TRADER_NEGOTIATION_BLOCKED_030041(0x7559L, "Entering Trader Negotiation Blocked"),
+    ENTERING_TRADER_NEGOTIATION_BLOCKED(0x7559L, "Entering Trader Negotiation Blocked"),
 
     /**
      * Entering Trader Not Available
      */
-    ENTERING_TRADER_NOT_AVAILABLE_030042(0x755AL, "Entering Trader Not Available"),
+    ENTERING_TRADER_NOT_AVAILABLE(0x755AL, "Entering Trader Not Available"),
 
     /**
      * Entering Trader Blocked By Sfd Overflow
      */
-    ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_030043(0x755BL, "Entering Trader Blocked By Sfd Overflow"),
+    ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW(0x755BL, "Entering Trader Blocked By Sfd Overflow"),
 
     /**
      * Non Dma Orders Must Provide Account While In Brokers Protected Mode
      */
-    NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_030044(0x755CL, "Non Dma Orders Must Provide Account While In Brokers Protected Mode"),
+    NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE(0x755CL, "Non Dma Orders Must Provide Account While In Brokers Protected Mode"),
 
     /**
      * Entering Trader Not Authorized To Trade Accountless Orders
      */
-    ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_030045(0x755DL, "Entering Trader Not Authorized To Trade Accountless Orders"),
+    ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS(0x755DL, "Entering Trader Not Authorized To Trade Accountless Orders"),
 
     /**
      * Entering Trader Cannot Trade On Behalf Of Other Firms Account
      */
-    ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_030046(0x755EL, "Entering Trader Cannot Trade On Behalf Of Other Firms Account"),
+    ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT(0x755EL, "Entering Trader Cannot Trade On Behalf Of Other Firms Account"),
 
     /**
      * Symbol Not Available
      */
-    SYMBOL_NOT_AVAILABLE_030050(0x7562L, "Symbol Not Available"),
+    SYMBOL_NOT_AVAILABLE(0x7562L, "Symbol Not Available"),
 
     /**
      * Symbol Internal Data Corrupted
      */
-    SYMBOL_INTERNAL_DATA_CORRUPTED_030051(0x7563L, "Symbol Internal Data Corrupted"),
+    SYMBOL_INTERNAL_DATA_CORRUPTED(0x7563L, "Symbol Internal Data Corrupted"),
 
     /**
      * Fix Message Type Does Not Support Operations On Such Symbol
      */
-    FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_030052(0x7564L, "Fix Message Type Does Not Support Operations On Such Symbol"),
+    FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL(0x7564L, "Fix Message Type Does Not Support Operations On Such Symbol"),
 
     /**
      * Symbols Underlying Not Found For Risk Aggregation
      */
-    SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_030053(0x7565L, "Symbols Underlying Not Found For Risk Aggregation"),
+    SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION(0x7565L, "Symbols Underlying Not Found For Risk Aggregation"),
 
     /**
      * Symbols Risk Unit Matrix Not Available
      */
-    SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_030054(0x7566L, "Symbols Risk Unit Matrix Not Available"),
+    SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE(0x7566L, "Symbols Risk Unit Matrix Not Available"),
 
     /**
      * Symbols Reference Price Missing Market Orders Not Allowed
      */
-    SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_030055(0x7567L, "Symbols Reference Price Missing Market Orders Not Allowed"),
+    SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED(0x7567L, "Symbols Reference Price Missing Market Orders Not Allowed"),
 
     /**
      * Symbols Calculated Price Invalid
      */
-    SYMBOLS_CALCULATED_PRICE_INVALID_032056(0x7D38L, "Symbols Calculated Price Invalid"),
+    SYMBOLS_CALCULATED_PRICE_INVALID(0x7D38L, "Symbols Calculated Price Invalid"),
 
     /**
      * Spreads Leg Not Available
      */
-    SPREADS_LEG_NOT_AVAILABLE_030060(0x756CL, "Spreads Leg Not Available"),
+    SPREADS_LEG_NOT_AVAILABLE(0x756CL, "Spreads Leg Not Available"),
 
     /**
      * Spreads Leg Internal Data Corrupted
      */
-    SPREADS_LEG_INTERNAL_DATA_CORRUPTED_030061(0x756DL, "Spreads Leg Internal Data Corrupted"),
+    SPREADS_LEG_INTERNAL_DATA_CORRUPTED(0x756DL, "Spreads Leg Internal Data Corrupted"),
 
     /**
      * Unexpected Internal Error During Risk Evaluation
      */
-    UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_030070(0x7576L, "Unexpected Internal Error During Risk Evaluation"),
+    UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION(0x7576L, "Unexpected Internal Error During Risk Evaluation"),
 
     /**
      * Sfd Broker Pn Pn Document Aggregation Day Trade Cash Balance Stop Loss Not Configured
@@ -1507,12 +1507,12 @@ public enum OrdRejReason {
     /**
      * Mkta Account Buy Not Allowed For Symbols Market
      */
-    MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030201(0x75F9L, "Mkta Account Buy Not Allowed For Symbols Market"),
+    MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x75F9L, "Mkta Account Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Account Sell Not Allowed For Symbols Market
      */
-    MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030202(0x75FAL, "Mkta Account Sell Not Allowed For Symbols Market"),
+    MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x75FAL, "Mkta Account Sell Not Allowed For Symbols Market"),
 
     /**
      * Tmoc Account Maximum Order Size Exceeded For Single Order
@@ -1557,32 +1557,32 @@ public enum OrdRejReason {
     /**
      * Std Account Termo Not Allowed Protected Mode Enabled
      */
-    STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_030213(0x7605L, "Std Account Termo Not Allowed Protected Mode Enabled"),
+    STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED(0x7605L, "Std Account Termo Not Allowed Protected Mode Enabled"),
 
     /**
      * Spvd Account Order Exceeded Potential Short Uncovered Balance
      */
-    SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_030215(0x7607L, "Spvd Account Order Exceeded Potential Short Uncovered Balance"),
+    SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE(0x7607L, "Spvd Account Order Exceeded Potential Short Uncovered Balance"),
 
     /**
      * Mkta Document Buy Sell Symbols Market Not Configured
      */
-    MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_030300(0x765CL, "Mkta Document Buy Sell Symbols Market Not Configured"),
+    MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED(0x765CL, "Mkta Document Buy Sell Symbols Market Not Configured"),
 
     /**
      * Mkta Document Buy Not Allowed For Symbols Market
      */
-    MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030301(0x765DL, "Mkta Document Buy Not Allowed For Symbols Market"),
+    MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x765DL, "Mkta Document Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Document Sell Not Allowed For Symbols Market
      */
-    MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030302(0x765EL, "Mkta Document Sell Not Allowed For Symbols Market"),
+    MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x765EL, "Mkta Document Sell Not Allowed For Symbols Market"),
 
     /**
      * Tmox Document Max
      */
-    TMOX_DOCUMENT_MAX(0x765FL, "Tmox Document Max"),
+    TMOX_DOCUMENT_MAX_BIDOFFER_QUANTITY_NOT_CONFIGURED(0x765FL, "Tmox Document Max"),
 
     /**
      * Tmoc Document Max Bid Quantity Exceeded For Single Order
@@ -1617,7 +1617,7 @@ public enum OrdRejReason {
     /**
      * Rmkt
      */
-    RMKT(0x7666L, "Rmkt"),
+    RMKT_DOCUMENT_ORDER_QUANTITY_EXCEEDED_MAX_MARKET_RISK(0x7666L, "Rmkt"),
 
     /**
      * Irmkt Document Order Quantity Exceeded Max Incremental Market Risk
@@ -1632,12 +1632,12 @@ public enum OrdRejReason {
     /**
      * Std Document Termo Not Allowed
      */
-    STD_DOCUMENT_TERMO_NOT_ALLOWED(0x7669L, "Std Document Termo Not Allowed"),
+    STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED(0x7669L, "Std Document Termo Not Allowed"),
 
     /**
      * Sfd Document Day Trade Cash Balance Stop Loss Not Configured
      */
-    SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_030314(0x766AL, "Sfd Document Day Trade Cash Balance Stop Loss Not Configured"),
+    SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED(0x766AL, "Sfd Document Day Trade Cash Balance Stop Loss Not Configured"),
 
     /**
      * Spvd Document Order Exceeded Potential Short Uncovered Balance
@@ -1647,27 +1647,27 @@ public enum OrdRejReason {
     /**
      * Rmse Document Order Exceeded Risk Increase At Extended Session
      */
-    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_030316(0x766CL, "Rmse Document Order Exceeded Risk Increase At Extended Session"),
+    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION(0x766CL, "Rmse Document Order Exceeded Risk Increase At Extended Session"),
 
     /**
      * Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session
      */
-    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_030317(0x766DL, "Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session"),
+    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION(0x766DL, "Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session"),
 
     /**
      * Mkta Entering Trader Buy Sell Symbols Market Not Configured
      */
-    MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_030400(0x76C0L, "Mkta Entering Trader Buy Sell Symbols Market Not Configured"),
+    MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED(0x76C0L, "Mkta Entering Trader Buy Sell Symbols Market Not Configured"),
 
     /**
      * Mkta Entering Trader Buy Not Allowed For Symbols Market
      */
-    MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030401(0x76C1L, "Mkta Entering Trader Buy Not Allowed For Symbols Market"),
+    MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x76C1L, "Mkta Entering Trader Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Entering
      */
-    MKTA_ENTERING(0x76C2L, "Mkta Entering"),
+    MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x76C2L, "Mkta Entering"),
 
     /**
      * Tmox Entering Trader Max Bid Offer Quantity Not Configured
@@ -1682,7 +1682,7 @@ public enum OrdRejReason {
     /**
      * Tmov Entering Trader Max Offer Quantity Exceeded For Si
      */
-    TMOV_ENTERING_TRADER_MAX_OFFER_QUANTITY_EXCEEDED_FOR_SI(0x76C5L, "Tmov Entering Trader Max Offer Quantity Exceeded For Si"),
+    TMOV_ENTERING_TRADER_MAX_OFFER_QUANTITY_EXCEEDED_FOR_SINGLE_ORDER(0x76C5L, "Tmov Entering Trader Max Offer Quantity Exceeded For Si"),
 
     /**
      * Spci Entering Trader Order Quantity Exceeded Max Bid Potential Balance
@@ -1697,7 +1697,7 @@ public enum OrdRejReason {
     /**
      * Sdp Entering Trader Order Exceeded Max Financial Potential
      */
-    SDP_ENTERING_TRADER_ORDER_EXCEEDED_MAX_FINANCIAL_POTENTIAL(0x76C8L, "Sdp Entering Trader Order Exceeded Max Financial Potential"),
+    SDP_ENTERING_TRADER_ORDER_EXCEEDED_MAX_FINANCIAL_POTENTIAL_BALANCE_DUE(0x76C8L, "Sdp Entering Trader Order Exceeded Max Financial Potential"),
 
     /**
      * Spvd Trader Order Exceeded Potential Short Uncovered Balance
@@ -1707,297 +1707,297 @@ public enum OrdRejReason {
     /**
      * Oms Unexpected Internal Error
      */
-    OMS_UNEXPECTED_INTERNAL_ERROR_030500(0x7724L, "Oms Unexpected Internal Error"),
+    OMS_UNEXPECTED_INTERNAL_ERROR(0x7724L, "Oms Unexpected Internal Error"),
 
     /**
      * Oms Invalid Session Or Symbol
      */
-    OMS_INVALID_SESSION_OR_SYMBOL_030501(0x7725L, "Oms Invalid Session Or Symbol"),
+    OMS_INVALID_SESSION_OR_SYMBOL(0x7725L, "Oms Invalid Session Or Symbol"),
 
     /**
      * Oms Cl Ord Id Cannot Be Empty
      */
-    OMS_CLORDID_CANNOT_BE_EMPTY_030502(0x7726L, "Oms Cl Ord Id Cannot Be Empty"),
+    OMS_CLORDID_CANNOT_BE_EMPTY(0x7726L, "Oms Cl Ord Id Cannot Be Empty"),
 
     /**
      * Oms Cl Ord Id Is Duplicated
      */
-    OMS_CLORDID_IS_DUPLICATED_030503(0x7727L, "Oms Cl Ord Id Is Duplicated"),
+    OMS_CLORDID_IS_DUPLICATED(0x7727L, "Oms Cl Ord Id Is Duplicated"),
 
     /**
      * Oms Cl Ord Id Not Found
      */
-    OMS_CLORDID_NOT_FOUND_030504(0x7728L, "Oms Cl Ord Id Not Found"),
+    OMS_CLORDID_NOT_FOUND(0x7728L, "Oms Cl Ord Id Not Found"),
 
     /**
      * Oms Orig Cl Ord Id Cannot Be Empty
      */
-    OMS_ORIGCLORDID_CANNOT_BE_EMPTY_030505(0x7729L, "Oms Orig Cl Ord Id Cannot Be Empty"),
+    OMS_ORIGCLORDID_CANNOT_BE_EMPTY(0x7729L, "Oms Orig Cl Ord Id Cannot Be Empty"),
 
     /**
      * Oms Cross Id Cannot Be Empty
      */
-    OMS_CROSSID_CANNOT_BE_EMPTY_030506(0x772AL, "Oms Cross Id Cannot Be Empty"),
+    OMS_CROSSID_CANNOT_BE_EMPTY(0x772AL, "Oms Cross Id Cannot Be Empty"),
 
     /**
      * Oms Cl Ord Id Is Duplicated Within Cross Order
      */
-    OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_030507(0x772BL, "Oms Cl Ord Id Is Duplicated Within Cross Order"),
+    OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER(0x772BL, "Oms Cl Ord Id Is Duplicated Within Cross Order"),
 
     /**
      * Oms Cross Order Modification Is Not Allowed
      */
-    OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_030508(0x772CL, "Oms Cross Order Modification Is Not Allowed"),
+    OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED(0x772CL, "Oms Cross Order Modification Is Not Allowed"),
 
     /**
      * Oms Order Id Not Found
      */
-    OMS_ORDERID_NOT_FOUND_030509(0x772DL, "Oms Order Id Not Found"),
+    OMS_ORDERID_NOT_FOUND(0x772DL, "Oms Order Id Not Found"),
 
     /**
      * Oms Order Id Cannot Be Empty
      */
-    OMS_ORDERID_CANNOT_BE_EMPTY_030510(0x772EL, "Oms Order Id Cannot Be Empty"),
+    OMS_ORDERID_CANNOT_BE_EMPTY(0x772EL, "Oms Order Id Cannot Be Empty"),
 
     /**
      * Oms Quote Req Id Cannot Be Empty
      */
-    OMS_QUOTEREQID_CANNOT_BE_EMPTY_030511(0x772FL, "Oms Quote Req Id Cannot Be Empty"),
+    OMS_QUOTEREQID_CANNOT_BE_EMPTY(0x772FL, "Oms Quote Req Id Cannot Be Empty"),
 
     /**
      * Oms Quote Req Id Is Duplicated
      */
-    OMS_QUOTEREQID_IS_DUPLICATED_030512(0x7730L, "Oms Quote Req Id Is Duplicated"),
+    OMS_QUOTEREQID_IS_DUPLICATED(0x7730L, "Oms Quote Req Id Is Duplicated"),
 
     /**
      * Oms Quote Req Id Not Found
      */
-    OMS_QUOTEREQID_NOT_FOUND_030513(0x7731L, "Oms Quote Req Id Not Found"),
+    OMS_QUOTEREQID_NOT_FOUND(0x7731L, "Oms Quote Req Id Not Found"),
 
     /**
      * Oms Quote Id Cannot Be Empty
      */
-    OMS_QUOTEID_CANNOT_BE_EMPTY_030514(0x7732L, "Oms Quote Id Cannot Be Empty"),
+    OMS_QUOTEID_CANNOT_BE_EMPTY(0x7732L, "Oms Quote Id Cannot Be Empty"),
 
     /**
      * Oms In
      */
-    OMS_IN(0x7739L, "Oms In"),
+    OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED(0x7739L, "Oms In"),
 
     /**
      * Oms
      */
-    OMS(0x773AL, "Oms"),
+    OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED(0x773AL, "Oms"),
 
     /**
      * Oms Entering Firm Modification Is Not Allowed
      */
-    OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_030523(0x773BL, "Oms Entering Firm Modification Is Not Allowed"),
+    OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED(0x773BL, "Oms Entering Firm Modification Is Not Allowed"),
 
     /**
      * Oms Account Modification On Dma Order Is Not Allowed
      */
-    OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_030524(0x773CL, "Oms Account Modification On Dma Order Is Not Allowed"),
+    OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED(0x773CL, "Oms Account Modification On Dma Order Is Not Allowed"),
 
     /**
      * Oms Account Information Missing On Non
      */
-    OMS_ACCOUNT_INFORMATION_MISSING_ON_NON(0x773DL, "Oms Account Information Missing On Non"),
+    OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER(0x773DL, "Oms Account Information Missing On Non"),
 
     /**
      * Oms Entering Trader
      */
-    OMS_ENTERING_TRADER(0x773EL, "Oms Entering Trader"),
+    OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED(0x773EL, "Oms Entering Trader"),
 
     /**
      * Oms Received Execution Report Rejection For An Active Order
      */
-    OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_030527(0x773FL, "Oms Received Execution Report Rejection For An Active Order"),
+    OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER(0x773FL, "Oms Received Execution Report Rejection For An Active Order"),
 
     /**
      * Broker Negotiation Blocked
      */
-    BROKER_NEGOTIATION_BLOCKED_031011(0x7923L, "Broker Negotiation Blocked"),
+    BROKER_NEGOTIATION_BLOCKED_LINE_CARRYING(0x7923L, "Broker Negotiation Blocked"),
 
     /**
      * Broker Not Available
      */
-    BROKER_NOT_AVAILABLE_031012(0x7924L, "Broker Not Available"),
+    BROKER_NOT_AVAILABLE_LINE_CARRYING(0x7924L, "Broker Not Available"),
 
     /**
      * Brokers Capture Account Not Found
      */
-    BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_031013(0x7925L, "Brokers Capture Account Not Found"),
+    BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_LINE_CARRYING(0x7925L, "Brokers Capture Account Not Found"),
 
     /**
      * Brokers Segment Negotiation Blocked
      */
-    BROKERS_SEGMENT_NEGOTIATION_BLOCKED_031014(0x7926L, "Brokers Segment Negotiation Blocked"),
+    BROKERS_SEGMENT_NEGOTIATION_BLOCKED_LINE_CARRYING(0x7926L, "Brokers Segment Negotiation Blocked"),
 
     /**
      * Broker Segment Not Available
      */
-    BROKER_SEGMENT_NOT_AVAILABLE_031015(0x7927L, "Broker Segment Not Available"),
+    BROKER_SEGMENT_NOT_AVAILABLE_LINE_CARRYING(0x7927L, "Broker Segment Not Available"),
 
     /**
      * Brokers Segment Protected Mode Under Activation
      */
-    BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_031016(0x7928L, "Brokers Segment Protected Mode Under Activation"),
+    BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING(0x7928L, "Brokers Segment Protected Mode Under Activation"),
 
     /**
      * Account Negotiation Blocked
      */
-    ACCOUNT_NEGOTIATION_BLOCKED_031021(0x792DL, "Account Negotiation Blocked"),
+    ACCOUNT_NEGOTIATION_BLOCKED_LINE_CARRYING(0x792DL, "Account Negotiation Blocked"),
 
     /**
      * Account Not Available
      */
-    ACCOUNT_NOT_AVAILABLE_031022(0x792EL, "Account Not Available"),
+    ACCOUNT_NOT_AVAILABLE_LINE_CARRYING(0x792EL, "Account Not Available"),
 
     /**
      * Accounts Protected Mode Under Activation
      */
-    ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_031023(0x792FL, "Accounts Protected Mode Under Activation"),
+    ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING(0x792FL, "Accounts Protected Mode Under Activation"),
 
     /**
      * Account Mandatory On Dma Orders
      */
-    ACCOUNT_MANDATORY_ON_DMA_ORDERS_031024(0x7930L, "Account Mandatory On Dma Orders"),
+    ACCOUNT_MANDATORY_ON_DMA_ORDERS_LINE_CARRYING(0x7930L, "Account Mandatory On Dma Orders"),
 
     /**
      * Transient Account Is Hierarchically Blocked On Protected Mode
      */
-    TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_031025(0x7931L, "Transient Account Is Hierarchically Blocked On Protected Mode"),
+    TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_LINE_CARRYING(0x7931L, "Transient Account Is Hierarchically Blocked On Protected Mode"),
 
     /**
      * Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode
      */
-    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_031026(0x7932L, "Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode"),
+    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_LINE_CARRYING(0x7932L, "Cross Orders Or Cross Forward Not Allowed While Account In Protected Mode"),
 
     /**
      * Transient Account Not Allowed In Extended Hours
      */
-    TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_031027(0x7933L, "Transient Account Not Allowed In Extended Hours"),
+    TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_LINE_CARRYING(0x7933L, "Transient Account Not Allowed In Extended Hours"),
 
     /**
      * Document Negotiation Blocked
      */
-    DOCUMENT_NEGOTIATION_BLOCKED_031031(0x7937L, "Document Negotiation Blocked"),
+    DOCUMENT_NEGOTIATION_BLOCKED_LINE_CARRYING(0x7937L, "Document Negotiation Blocked"),
 
     /**
      * Document Not Available
      */
-    DOCUMENT_NOT_AVAILABLE_031032(0x7938L, "Document Not Available"),
+    DOCUMENT_NOT_AVAILABLE_LINE_CARRYING(0x7938L, "Document Not Available"),
 
     /**
      * Documents Protected Mode Under Activation
      */
-    DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_031033(0x7939L, "Documents Protected Mode Under Activation"),
+    DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING(0x7939L, "Documents Protected Mode Under Activation"),
 
     /**
      * Executor Document Cannot Use Default Broker Profile
      */
-    EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_031034(0x793AL, "Executor Document Cannot Use Default Broker Profile"),
+    EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_LINE_CARRYING(0x793AL, "Executor Document Cannot Use Default Broker Profile"),
 
     /**
      * Document In Blocked Profile
      */
-    DOCUMENT_IN_BLOCKED_PROFILE_031035(0x793BL, "Document In Blocked Profile"),
+    DOCUMENT_IN_BLOCKED_PROFILE_LINE_CARRYING(0x793BL, "Document In Blocked Profile"),
 
     /**
      * Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode
      */
-    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_031036(0x793CL, "Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode"),
+    CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_LINE_CARRYING(0x793CL, "Cross Orders Or Cross Forward Not Allowed While Document In Protected Mode"),
 
     /**
      * Entering Trader Negotiation Blocked
      */
-    ENTERING_TRADER_NEGOTIATION_BLOCKED_031041(0x7941L, "Entering Trader Negotiation Blocked"),
+    ENTERING_TRADER_NEGOTIATION_BLOCKED_LINE_CARRYING(0x7941L, "Entering Trader Negotiation Blocked"),
 
     /**
      * Entering Trader Not Available
      */
-    ENTERING_TRADER_NOT_AVAILABLE_031042(0x7942L, "Entering Trader Not Available"),
+    ENTERING_TRADER_NOT_AVAILABLE_LINE_CARRYING(0x7942L, "Entering Trader Not Available"),
 
     /**
      * Entering Trader Blocked By Sfd Overflow
      */
-    ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_031043(0x7943L, "Entering Trader Blocked By Sfd Overflow"),
+    ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_LINE_CARRYING(0x7943L, "Entering Trader Blocked By Sfd Overflow"),
 
     /**
      * Non Dma Orders Must Provide Account While In Brokers Protected Mode
      */
-    NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_031044(0x7944L, "Non Dma Orders Must Provide Account While In Brokers Protected Mode"),
+    NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_LINE_CARRYING(0x7944L, "Non Dma Orders Must Provide Account While In Brokers Protected Mode"),
 
     /**
      * Entering Trader Not Authorized To Trade Accountless Orders
      */
-    ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_031045(0x7945L, "Entering Trader Not Authorized To Trade Accountless Orders"),
+    ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_LINE_CARRYING(0x7945L, "Entering Trader Not Authorized To Trade Accountless Orders"),
 
     /**
      * Entering Trader Cannot Trade On Behalf Of Other Firms Account
      */
-    ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_031046(0x7946L, "Entering Trader Cannot Trade On Behalf Of Other Firms Account"),
+    ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_LINE_CARRYING(0x7946L, "Entering Trader Cannot Trade On Behalf Of Other Firms Account"),
 
     /**
      * Symbol Not Available
      */
-    SYMBOL_NOT_AVAILABLE_031050(0x794AL, "Symbol Not Available"),
+    SYMBOL_NOT_AVAILABLE_LINE_CARRYING(0x794AL, "Symbol Not Available"),
 
     /**
      * Symbol Internal Data Corrupted
      */
-    SYMBOL_INTERNAL_DATA_CORRUPTED_031051(0x794BL, "Symbol Internal Data Corrupted"),
+    SYMBOL_INTERNAL_DATA_CORRUPTED_LINE_CARRYING(0x794BL, "Symbol Internal Data Corrupted"),
 
     /**
      * Fix Message Type Does Not Support Operations On Such Symbol
      */
-    FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_031052(0x794CL, "Fix Message Type Does Not Support Operations On Such Symbol"),
+    FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_LINE_CARRYING(0x794CL, "Fix Message Type Does Not Support Operations On Such Symbol"),
 
     /**
      * Symbols Underlying Not Found For Risk Aggregation
      */
-    SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_031053(0x794DL, "Symbols Underlying Not Found For Risk Aggregation"),
+    SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_LINE_CARRYING(0x794DL, "Symbols Underlying Not Found For Risk Aggregation"),
 
     /**
      * Symbols Risk Unit Matrix Not Available
      */
-    SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_031054(0x794EL, "Symbols Risk Unit Matrix Not Available"),
+    SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_LINE_CARRYING(0x794EL, "Symbols Risk Unit Matrix Not Available"),
 
     /**
      * Symbols Reference Price Missing Market Orders Not Allowed
      */
-    SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_031055(0x794FL, "Symbols Reference Price Missing Market Orders Not Allowed"),
+    SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_LINE_CARRYING(0x794FL, "Symbols Reference Price Missing Market Orders Not Allowed"),
 
     /**
      * Symbols Calculated Price Invalid
      */
-    SYMBOLS_CALCULATED_PRICE_INVALID_031056(0x7950L, "Symbols Calculated Price Invalid"),
+    SYMBOLS_CALCULATED_PRICE_INVALID_LINE_CARRYING(0x7950L, "Symbols Calculated Price Invalid"),
 
     /**
      * Spreads Leg Not Available
      */
-    SPREADS_LEG_NOT_AVAILABLE_031060(0x7954L, "Spreads Leg Not Available"),
+    SPREADS_LEG_NOT_AVAILABLE_LINE_CARRYING(0x7954L, "Spreads Leg Not Available"),
 
     /**
      * Spreads Leg Internal Data Corrupted
      */
-    SPREADS_LEG_INTERNAL_DATA_CORRUPTED_031061(0x7955L, "Spreads Leg Internal Data Corrupted"),
+    SPREADS_LEG_INTERNAL_DATA_CORRUPTED_LINE_CARRYING(0x7955L, "Spreads Leg Internal Data Corrupted"),
 
     /**
      * Unexpected Internal Error During Risk Evaluation
      */
-    UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_031070(0x795EL, "Unexpected Internal Error During Risk Evaluation"),
+    UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_LINE_CARRYING(0x795EL, "Unexpected Internal Error During Risk Evaluation"),
 
     /**
      * Mkta Account Buy Not Allowed For Symbols Market
      */
-    MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031201(0x79E1L, "Mkta Account Buy Not Allowed For Symbols Market"),
+    MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x79E1L, "Mkta Account Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Account Sell Not Allowed For Symbols Market
      */
-    MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031202(0x79E2L, "Mkta Account Sell Not Allowed For Symbols Market"),
+    MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x79E2L, "Mkta Account Sell Not Allowed For Symbols Market"),
 
     /**
      * Tmoc Account Max Bid Quantity Exceeded For Single Order
@@ -2042,27 +2042,27 @@ public enum OrdRejReason {
     /**
      * Std Account Termo Not Allowed Protected Mode Enabled
      */
-    STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_031213(0x79EDL, "Std Account Termo Not Allowed Protected Mode Enabled"),
+    STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_LINE_CARRYING(0x79EDL, "Std Account Termo Not Allowed Protected Mode Enabled"),
 
     /**
      * Spvd Account Order Exceeded Potential Short Uncovered Balance
      */
-    SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_031215(0x79EFL, "Spvd Account Order Exceeded Potential Short Uncovered Balance"),
+    SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_LINE_CARRYING(0x79EFL, "Spvd Account Order Exceeded Potential Short Uncovered Balance"),
 
     /**
      * Mkta Document Buy Sell Symbols Market Not Configured
      */
-    MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_031300(0x7A44L, "Mkta Document Buy Sell Symbols Market Not Configured"),
+    MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_LINE_CARRYING(0x7A44L, "Mkta Document Buy Sell Symbols Market Not Configured"),
 
     /**
      * Mkta Document Buy Not Allowed For Symbols Market
      */
-    MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031301(0x7A45L, "Mkta Document Buy Not Allowed For Symbols Market"),
+    MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x7A45L, "Mkta Document Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Document Sell Not Allowed For Symbols Market
      */
-    MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031302(0x7A46L, "Mkta Document Sell Not Allowed For Symbols Market"),
+    MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x7A46L, "Mkta Document Sell Not Allowed For Symbols Market"),
 
     /**
      * Tmox Document Maximum Order Size Not Configured
@@ -2117,12 +2117,12 @@ public enum OrdRejReason {
     /**
      * Std Document Termo Not Allowed Protected Mode Enabled
      */
-    STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED(0x7A51L, "Std Document Termo Not Allowed Protected Mode Enabled"),
+    STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_LINE_CARRYING(0x7A51L, "Std Document Termo Not Allowed Protected Mode Enabled"),
 
     /**
      * Sfd Document Day Trade Cash Balance Stop Loss Not Configured
      */
-    SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_031314(0x7A52L, "Sfd Document Day Trade Cash Balance Stop Loss Not Configured"),
+    SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_LINE_CARRYING(0x7A52L, "Sfd Document Day Trade Cash Balance Stop Loss Not Configured"),
 
     /**
      * Spvd Document Order Exceeded Potential Short Uncovered Balance
@@ -2132,27 +2132,27 @@ public enum OrdRejReason {
     /**
      * Rmse Document Order Exceeded Risk Increase At Extended Session
      */
-    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_031316(0x7A54L, "Rmse Document Order Exceeded Risk Increase At Extended Session"),
+    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_LINE_CARRYING(0x7A54L, "Rmse Document Order Exceeded Risk Increase At Extended Session"),
 
     /**
      * Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session
      */
-    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_031317(0x7A55L, "Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session"),
+    RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_LINE_CARRYING(0x7A55L, "Rmse Document Order Exceeded Risk Increase Of Broker At Extended Session"),
 
     /**
      * Mkta Entering Trader Buy Sell Symbols Market Not Configured
      */
-    MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_031400(0x7AA8L, "Mkta Entering Trader Buy Sell Symbols Market Not Configured"),
+    MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_LINE_CARRYING(0x7AA8L, "Mkta Entering Trader Buy Sell Symbols Market Not Configured"),
 
     /**
      * Mkta Entering Trader Buy Not Allowed For Symbols Market
      */
-    MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031401(0x7AA9L, "Mkta Entering Trader Buy Not Allowed For Symbols Market"),
+    MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x7AA9L, "Mkta Entering Trader Buy Not Allowed For Symbols Market"),
 
     /**
      * Mkta Entering Trader Sell Not Allowed For Symbols Market
      */
-    MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET(0x7AAAL, "Mkta Entering Trader Sell Not Allowed For Symbols Market"),
+    MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING(0x7AAAL, "Mkta Entering Trader Sell Not Allowed For Symbols Market"),
 
     /**
      * Tmox Entering Trader Maximum Order Size Not Configured
@@ -2187,117 +2187,117 @@ public enum OrdRejReason {
     /**
      * Oms Unexpected Internal Error
      */
-    OMS_UNEXPECTED_INTERNAL_ERROR_031500(0x7B0CL, "Oms Unexpected Internal Error"),
+    OMS_UNEXPECTED_INTERNAL_ERROR_LINE_CARRYING(0x7B0CL, "Oms Unexpected Internal Error"),
 
     /**
      * Oms Invalid Session Or Symbol
      */
-    OMS_INVALID_SESSION_OR_SYMBOL_031501(0x7B0DL, "Oms Invalid Session Or Symbol"),
+    OMS_INVALID_SESSION_OR_SYMBOL_LINE_CARRYING(0x7B0DL, "Oms Invalid Session Or Symbol"),
 
     /**
      * Oms Cl Ord Id Cannot Be Empty
      */
-    OMS_CLORDID_CANNOT_BE_EMPTY_031502(0x7B0EL, "Oms Cl Ord Id Cannot Be Empty"),
+    OMS_CLORDID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B0EL, "Oms Cl Ord Id Cannot Be Empty"),
 
     /**
      * Oms Cl Ord Id Is Duplicated
      */
-    OMS_CLORDID_IS_DUPLICATED_031503(0x7B0FL, "Oms Cl Ord Id Is Duplicated"),
+    OMS_CLORDID_IS_DUPLICATED_LINE_CARRYING(0x7B0FL, "Oms Cl Ord Id Is Duplicated"),
 
     /**
      * Oms Cl Ord Id Not Found
      */
-    OMS_CLORDID_NOT_FOUND_031504(0x7B10L, "Oms Cl Ord Id Not Found"),
+    OMS_CLORDID_NOT_FOUND_LINE_CARRYING(0x7B10L, "Oms Cl Ord Id Not Found"),
 
     /**
      * Oms Orig Cl Ord Id Cannot Be Empty
      */
-    OMS_ORIGCLORDID_CANNOT_BE_EMPTY_031505(0x7B11L, "Oms Orig Cl Ord Id Cannot Be Empty"),
+    OMS_ORIGCLORDID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B11L, "Oms Orig Cl Ord Id Cannot Be Empty"),
 
     /**
      * Oms Cross Id Cannot Be Empty
      */
-    OMS_CROSSID_CANNOT_BE_EMPTY_031506(0x7B12L, "Oms Cross Id Cannot Be Empty"),
+    OMS_CROSSID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B12L, "Oms Cross Id Cannot Be Empty"),
 
     /**
      * Oms Cl Ord Id Is Duplicated Within Cross Order
      */
-    OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_031507(0x7B13L, "Oms Cl Ord Id Is Duplicated Within Cross Order"),
+    OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_LINE_CARRYING(0x7B13L, "Oms Cl Ord Id Is Duplicated Within Cross Order"),
 
     /**
      * Oms Cross Order Modification Is Not Allowed
      */
-    OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_031508(0x7B14L, "Oms Cross Order Modification Is Not Allowed"),
+    OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING(0x7B14L, "Oms Cross Order Modification Is Not Allowed"),
 
     /**
      * Oms Order Id Not Found
      */
-    OMS_ORDERID_NOT_FOUND_031509(0x7B15L, "Oms Order Id Not Found"),
+    OMS_ORDERID_NOT_FOUND_LINE_CARRYING(0x7B15L, "Oms Order Id Not Found"),
 
     /**
      * Oms Order Id Cannot Be Empty
      */
-    OMS_ORDERID_CANNOT_BE_EMPTY_031510(0x7B16L, "Oms Order Id Cannot Be Empty"),
+    OMS_ORDERID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B16L, "Oms Order Id Cannot Be Empty"),
 
     /**
      * Oms Quote Req Id Cannot Be Empty
      */
-    OMS_QUOTEREQID_CANNOT_BE_EMPTY_031511(0x7B17L, "Oms Quote Req Id Cannot Be Empty"),
+    OMS_QUOTEREQID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B17L, "Oms Quote Req Id Cannot Be Empty"),
 
     /**
      * Oms Quote Req Id Is Duplicated
      */
-    OMS_QUOTEREQID_IS_DUPLICATED_031512(0x7B18L, "Oms Quote Req Id Is Duplicated"),
+    OMS_QUOTEREQID_IS_DUPLICATED_LINE_CARRYING(0x7B18L, "Oms Quote Req Id Is Duplicated"),
 
     /**
      * Oms Quote Req Id Not Found
      */
-    OMS_QUOTEREQID_NOT_FOUND_031513(0x7B19L, "Oms Quote Req Id Not Found"),
+    OMS_QUOTEREQID_NOT_FOUND_LINE_CARRYING(0x7B19L, "Oms Quote Req Id Not Found"),
 
     /**
      * Oms Quote Id Cannot Be Empty
      */
-    OMS_QUOTEID_CANNOT_BE_EMPTY_031514(0x7B1AL, "Oms Quote Id Cannot Be Empty"),
+    OMS_QUOTEID_CANNOT_BE_EMPTY_LINE_CARRYING(0x7B1AL, "Oms Quote Id Cannot Be Empty"),
 
     /**
      * Oms In Flight Modification Is Not Allowed
      */
-    OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED(0x7B21L, "Oms In Flight Modification Is Not Allowed"),
+    OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING(0x7B21L, "Oms In Flight Modification Is Not Allowed"),
 
     /**
      * Oms Side Modification Is Not Allowed
      */
-    OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED(0x7B22L, "Oms Side Modification Is Not Allowed"),
+    OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING(0x7B22L, "Oms Side Modification Is Not Allowed"),
 
     /**
      * Oms Entering Firm Modification Is Not Allowed
      */
-    OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_031523(0x7B23L, "Oms Entering Firm Modification Is Not Allowed"),
+    OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING(0x7B23L, "Oms Entering Firm Modification Is Not Allowed"),
 
     /**
      * Oms Account Modification On Dma Order Is Not Allowed
      */
-    OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_031524(0x7B24L, "Oms Account Modification On Dma Order Is Not Allowed"),
+    OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_LINE_CARRYING(0x7B24L, "Oms Account Modification On Dma Order Is Not Allowed"),
 
     /**
      * Oms Account Information Missing On Non Dma Order
      */
-    OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER(0x7B25L, "Oms Account Information Missing On Non Dma Order"),
+    OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER_LINE_CARRYING(0x7B25L, "Oms Account Information Missing On Non Dma Order"),
 
     /**
      * Oms Entering Trader Modification On Non Dma Order Is Not Allowed
      */
-    OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED(0x7B26L, "Oms Entering Trader Modification On Non Dma Order Is Not Allowed"),
+    OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED_LINE_CARRYING(0x7B26L, "Oms Entering Trader Modification On Non Dma Order Is Not Allowed"),
 
     /**
      * Oms Received Execution Report Rejection For An Active Order
      */
-    OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_031527(0x7B27L, "Oms Received Execution Report Rejection For An Active Order"),
+    OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_LINE_CARRYING(0x7B27L, "Oms Received Execution Report Rejection For An Active Order"),
 
     /**
      * Field Missing Or Incorrect
      */
-    FIELD_MISSING_OR_INCORRECT_032000(0x7D00L, "Field Missing Or Incorrect"),
+    FIELD_MISSING_OR_INCORRECT(0x7D00L, "Field Missing Or Incorrect"),
 
     /**
      * Li Ne Not Available Or Busy
@@ -2412,7 +2412,7 @@ public enum OrdRejReason {
     /**
      * System Error
      */
-    SYSTEM_ERROR_032023(0x7D17L, "System Error"),
+    SYSTEM_ERROR(0x7D17L, "System Error"),
 
     /**
      * Throttle Limit Reached
@@ -2432,12 +2432,12 @@ public enum OrdRejReason {
     /**
      * Field Missing Or Incorrect
      */
-    FIELD_MISSING_OR_INCORRECT_033003(0x80EBL, "Field Missing Or Incorrect"),
+    FIELD_MISSING_OR_INCORRECT_BINARY_GATEWAY(0x80EBL, "Field Missing Or Incorrect"),
 
     /**
      * System Error
      */
-    SYSTEM_ERROR_033050(0x811AL, "System Error");
+    SYSTEM_ERROR_BINARY_GATEWAY(0x811AL, "System Error");
 
     private final long wire;
 
@@ -2486,7 +2486,7 @@ public enum OrdRejReason {
             return Optional.of(REQUIRED_FIELD_MISSING);
         }
         if (wire == 1011L) {
-            return Optional.of(FIX_FIELD_INCORRECT_001011);
+            return Optional.of(FIX_FIELD_INCORRECT);
         }
         if (wire == 1012L) {
             return Optional.of(PRICE_MUST_BE_GREATER_THAN_ZERO);
@@ -2519,7 +2519,7 @@ public enum OrdRejReason {
             return Optional.of(DISCLOSED_QUANTITY_CANNOT_BE_GREATER_THAN_TOTAL_OR_REMAINING_QUANTITY);
         }
         if (wire == 2047L) {
-            return Optional.of(ORDER_CONTRACT_IS_UNKNOWN_002047);
+            return Optional.of(ORDER_CONTRACT_IS_UNKNOWN);
         }
         if (wire == 2048L) {
             return Optional.of(THE_ORDER_WAS_SUBMITTED_WITH_A_DIFFERENT_SENDERCOMPID_THAN_THE_REQUESTING_CANCEL);
@@ -2795,7 +2795,7 @@ public enum OrdRejReason {
             return Optional.of(DAYS_TO_SETTLEMENT_MUST_BE_BETWEEN_16_AND_90);
         }
         if (wire == 6021L) {
-            return Optional.of(INSTRUMENT_NOT_ALLOWED_TO_THIS_MARKET_006021);
+            return Optional.of(INSTRUMENT_NOT_ALLOWED_TO_THIS_MARKET);
         }
         if (wire == 6022L) {
             return Optional.of(INSTRUMENT_NOT_ALLOWED_TO_THIS_MARKET_006022);
@@ -2807,7 +2807,7 @@ public enum OrdRejReason {
             return Optional.of(TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PAUSED);
         }
         if (wire == 6025L) {
-            return Optional.of(TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PRE_OPEN_006025);
+            return Optional.of(TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PRE_OPEN);
         }
         if (wire == 6026L) {
             return Optional.of(TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_PCP);
@@ -2840,7 +2840,7 @@ public enum OrdRejReason {
             return Optional.of(TERMO_MESSAGES_SHOULD_NOT_BE_ENTERED_WHEN_MARKET_IS_IN_FINAL_CLOSING_CALL);
         }
         if (wire == 6036L) {
-            return Optional.of(INVALID_CASH_TRADE_IN_TVR_006036);
+            return Optional.of(INVALID_CASH_TRADE_IN_TVR);
         }
         if (wire == 6037L) {
             return Optional.of(ONLY_BUY_ENTRY_REQUEST_FOR_TVR_IS_ACCEPTED);
@@ -2849,7 +2849,7 @@ public enum OrdRejReason {
             return Optional.of(THERE_IS_NO_BID_AND_ASK_FOR_UNDERLYING_CONTRACT);
         }
         if (wire == 6039L) {
-            return Optional.of(INVALID_PRICE_006039);
+            return Optional.of(INVALID_PRICE);
         }
         if (wire == 6040L) {
             return Optional.of(INVALID_CASH_TRADE_IN_TVR_006040);
@@ -2933,7 +2933,7 @@ public enum OrdRejReason {
             return Optional.of(ORDERS_MAY_NOT_BE_ENTERED_WHILE_THE_MARKET_IS_FORBIDDEN);
         }
         if (wire == 7030L) {
-            return Optional.of(QUOTE_REJECTED_EXCHANGE_SECURITY_IS_FORBIDDEN_007030);
+            return Optional.of(QUOTE_REJECTED_EXCHANGE_SECURITY_IS_FORBIDDEN);
         }
         if (wire == 7031L) {
             return Optional.of(ORDERS_MAY_NOT_BE_ENTERED_WHILE_THE_MARKET_IS_PRECLOSED);
@@ -3233,22 +3233,22 @@ public enum OrdRejReason {
             return Optional.of(TIMEOUT_WAITING_RISK_EVALUATION_LOW_PRIORITY);
         }
         if (wire == 30011L) {
-            return Optional.of(BROKER_NEGOTIATION_BLOCKED_030011);
+            return Optional.of(BROKER_NEGOTIATION_BLOCKED);
         }
         if (wire == 30012L) {
-            return Optional.of(BROKER_NOT_AVAILABLE_030012);
+            return Optional.of(BROKER_NOT_AVAILABLE);
         }
         if (wire == 30013L) {
-            return Optional.of(BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_030013);
+            return Optional.of(BROKERS_CAPTURE_ACCOUNT_NOT_FOUND);
         }
         if (wire == 30014L) {
-            return Optional.of(BROKERS_SEGMENT_NEGOTIATION_BLOCKED_030014);
+            return Optional.of(BROKERS_SEGMENT_NEGOTIATION_BLOCKED);
         }
         if (wire == 30015L) {
-            return Optional.of(BROKER_SEGMENT_NOT_AVAILABLE_030015);
+            return Optional.of(BROKER_SEGMENT_NOT_AVAILABLE);
         }
         if (wire == 30016L) {
-            return Optional.of(BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_030016);
+            return Optional.of(BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION);
         }
         if (wire == 30017L) {
             return Optional.of(BROKER_PN_NEGOTIATION_BLOCKED);
@@ -3260,91 +3260,91 @@ public enum OrdRejReason {
             return Optional.of(BROKER_PN_PROTECTED_MODE_UNDER_ACTIVATION);
         }
         if (wire == 30021L) {
-            return Optional.of(ACCOUNT_NEGOTIATION_BLOCKED_030021);
+            return Optional.of(ACCOUNT_NEGOTIATION_BLOCKED);
         }
         if (wire == 30022L) {
-            return Optional.of(ACCOUNT_NOT_AVAILABLE_030022);
+            return Optional.of(ACCOUNT_NOT_AVAILABLE);
         }
         if (wire == 30023L) {
-            return Optional.of(ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_030023);
+            return Optional.of(ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION);
         }
         if (wire == 30024L) {
-            return Optional.of(ACCOUNT_MANDATORY_ON_DMA_ORDERS_030024);
+            return Optional.of(ACCOUNT_MANDATORY_ON_DMA_ORDERS);
         }
         if (wire == 30025L) {
-            return Optional.of(TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_030025);
+            return Optional.of(TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE);
         }
         if (wire == 30026L) {
-            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_030026);
+            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE);
         }
         if (wire == 30027L) {
-            return Optional.of(TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_030027);
+            return Optional.of(TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS);
         }
         if (wire == 30031L) {
-            return Optional.of(DOCUMENT_NEGOTIATION_BLOCKED_030031);
+            return Optional.of(DOCUMENT_NEGOTIATION_BLOCKED);
         }
         if (wire == 30032L) {
-            return Optional.of(DOCUMENT_NOT_AVAILABLE_030032);
+            return Optional.of(DOCUMENT_NOT_AVAILABLE);
         }
         if (wire == 30033L) {
-            return Optional.of(DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_030033);
+            return Optional.of(DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION);
         }
         if (wire == 30034L) {
-            return Optional.of(EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_030034);
+            return Optional.of(EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE);
         }
         if (wire == 30035L) {
-            return Optional.of(DOCUMENT_IN_BLOCKED_PROFILE_030035);
+            return Optional.of(DOCUMENT_IN_BLOCKED_PROFILE);
         }
         if (wire == 30036L) {
-            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_030036);
+            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE);
         }
         if (wire == 30041L) {
-            return Optional.of(ENTERING_TRADER_NEGOTIATION_BLOCKED_030041);
+            return Optional.of(ENTERING_TRADER_NEGOTIATION_BLOCKED);
         }
         if (wire == 30042L) {
-            return Optional.of(ENTERING_TRADER_NOT_AVAILABLE_030042);
+            return Optional.of(ENTERING_TRADER_NOT_AVAILABLE);
         }
         if (wire == 30043L) {
-            return Optional.of(ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_030043);
+            return Optional.of(ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW);
         }
         if (wire == 30044L) {
-            return Optional.of(NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_030044);
+            return Optional.of(NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE);
         }
         if (wire == 30045L) {
-            return Optional.of(ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_030045);
+            return Optional.of(ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS);
         }
         if (wire == 30046L) {
-            return Optional.of(ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_030046);
+            return Optional.of(ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT);
         }
         if (wire == 30050L) {
-            return Optional.of(SYMBOL_NOT_AVAILABLE_030050);
+            return Optional.of(SYMBOL_NOT_AVAILABLE);
         }
         if (wire == 30051L) {
-            return Optional.of(SYMBOL_INTERNAL_DATA_CORRUPTED_030051);
+            return Optional.of(SYMBOL_INTERNAL_DATA_CORRUPTED);
         }
         if (wire == 30052L) {
-            return Optional.of(FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_030052);
+            return Optional.of(FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL);
         }
         if (wire == 30053L) {
-            return Optional.of(SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_030053);
+            return Optional.of(SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION);
         }
         if (wire == 30054L) {
-            return Optional.of(SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_030054);
+            return Optional.of(SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE);
         }
         if (wire == 30055L) {
-            return Optional.of(SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_030055);
+            return Optional.of(SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED);
         }
         if (wire == 32056L) {
-            return Optional.of(SYMBOLS_CALCULATED_PRICE_INVALID_032056);
+            return Optional.of(SYMBOLS_CALCULATED_PRICE_INVALID);
         }
         if (wire == 30060L) {
-            return Optional.of(SPREADS_LEG_NOT_AVAILABLE_030060);
+            return Optional.of(SPREADS_LEG_NOT_AVAILABLE);
         }
         if (wire == 30061L) {
-            return Optional.of(SPREADS_LEG_INTERNAL_DATA_CORRUPTED_030061);
+            return Optional.of(SPREADS_LEG_INTERNAL_DATA_CORRUPTED);
         }
         if (wire == 30070L) {
-            return Optional.of(UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_030070);
+            return Optional.of(UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION);
         }
         if (wire == 30113L) {
             return Optional.of(SFD_BROKER_PN_PN_DOCUMENT_AGGREGATION_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED);
@@ -3371,10 +3371,10 @@ public enum OrdRejReason {
             return Optional.of(RMSE_BROKER_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION);
         }
         if (wire == 30201L) {
-            return Optional.of(MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030201);
+            return Optional.of(MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30202L) {
-            return Optional.of(MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030202);
+            return Optional.of(MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30204L) {
             return Optional.of(TMOC_ACCOUNT_MAXIMUM_ORDER_SIZE_EXCEEDED_FOR_SINGLE_ORDER);
@@ -3401,22 +3401,22 @@ public enum OrdRejReason {
             return Optional.of(SPI_ACCOUNT_ORDER_QUANTITY_EXCEEDED_LONG_AND_SHORT_POSITION_REDUCING_MODE);
         }
         if (wire == 30213L) {
-            return Optional.of(STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_030213);
+            return Optional.of(STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED);
         }
         if (wire == 30215L) {
-            return Optional.of(SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_030215);
+            return Optional.of(SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE);
         }
         if (wire == 30300L) {
-            return Optional.of(MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_030300);
+            return Optional.of(MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED);
         }
         if (wire == 30301L) {
-            return Optional.of(MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030301);
+            return Optional.of(MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30302L) {
-            return Optional.of(MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030302);
+            return Optional.of(MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30303L) {
-            return Optional.of(TMOX_DOCUMENT_MAX);
+            return Optional.of(TMOX_DOCUMENT_MAX_BIDOFFER_QUANTITY_NOT_CONFIGURED);
         }
         if (wire == 30304L) {
             return Optional.of(TMOC_DOCUMENT_MAX_BID_QUANTITY_EXCEEDED_FOR_SINGLE_ORDER);
@@ -3437,7 +3437,7 @@ public enum OrdRejReason {
             return Optional.of(STD_DOCUMENT_ORDER_QUANTITY_EXCEEDED_MAX_OPERATIONS_FORWARD_BALANCE);
         }
         if (wire == 30310L) {
-            return Optional.of(RMKT);
+            return Optional.of(RMKT_DOCUMENT_ORDER_QUANTITY_EXCEEDED_MAX_MARKET_RISK);
         }
         if (wire == 30311L) {
             return Optional.of(IRMKT_DOCUMENT_ORDER_QUANTITY_EXCEEDED_MAX_INCREMENTAL_MARKET_RISK);
@@ -3446,28 +3446,28 @@ public enum OrdRejReason {
             return Optional.of(SPI_DOCUMENT_ORDER_QUANTITY_EXCEEDED_PREVIOUS_POTENCIAL_BALANCE);
         }
         if (wire == 30313L) {
-            return Optional.of(STD_DOCUMENT_TERMO_NOT_ALLOWED);
+            return Optional.of(STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED);
         }
         if (wire == 30314L) {
-            return Optional.of(SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_030314);
+            return Optional.of(SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED);
         }
         if (wire == 30315L) {
             return Optional.of(SPVD_DOCUMENT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_030315);
         }
         if (wire == 30316L) {
-            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_030316);
+            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION);
         }
         if (wire == 30317L) {
-            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_030317);
+            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION);
         }
         if (wire == 30400L) {
-            return Optional.of(MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_030400);
+            return Optional.of(MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED);
         }
         if (wire == 30401L) {
-            return Optional.of(MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_030401);
+            return Optional.of(MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30402L) {
-            return Optional.of(MKTA_ENTERING);
+            return Optional.of(MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
         }
         if (wire == 30403L) {
             return Optional.of(TMOX_ENTERING_TRADER_MAX_BIDOFFER_QUANTITY_NOT_CONFIGURED);
@@ -3476,7 +3476,7 @@ public enum OrdRejReason {
             return Optional.of(TMOC_ENTERING_TRADER_MAX_BID_QUANTITY_EXCEEDED_FOR_SINGLE_ORDER);
         }
         if (wire == 30405L) {
-            return Optional.of(TMOV_ENTERING_TRADER_MAX_OFFER_QUANTITY_EXCEEDED_FOR_SI);
+            return Optional.of(TMOV_ENTERING_TRADER_MAX_OFFER_QUANTITY_EXCEEDED_FOR_SINGLE_ORDER);
         }
         if (wire == 30406L) {
             return Optional.of(SPCI_ENTERING_TRADER_ORDER_QUANTITY_EXCEEDED_MAX_BID_POTENTIAL_BALANCE);
@@ -3485,187 +3485,187 @@ public enum OrdRejReason {
             return Optional.of(SPVI_ENTERING_TRADER_ORDER_QUANTITY_EXCEEDED_MAX_OFFER_POTENTIAL_BALANCE);
         }
         if (wire == 30408L) {
-            return Optional.of(SDP_ENTERING_TRADER_ORDER_EXCEEDED_MAX_FINANCIAL_POTENTIAL);
+            return Optional.of(SDP_ENTERING_TRADER_ORDER_EXCEEDED_MAX_FINANCIAL_POTENTIAL_BALANCE_DUE);
         }
         if (wire == 30415L) {
             return Optional.of(SPVD_TRADER_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE);
         }
         if (wire == 30500L) {
-            return Optional.of(OMS_UNEXPECTED_INTERNAL_ERROR_030500);
+            return Optional.of(OMS_UNEXPECTED_INTERNAL_ERROR);
         }
         if (wire == 30501L) {
-            return Optional.of(OMS_INVALID_SESSION_OR_SYMBOL_030501);
+            return Optional.of(OMS_INVALID_SESSION_OR_SYMBOL);
         }
         if (wire == 30502L) {
-            return Optional.of(OMS_CLORDID_CANNOT_BE_EMPTY_030502);
+            return Optional.of(OMS_CLORDID_CANNOT_BE_EMPTY);
         }
         if (wire == 30503L) {
-            return Optional.of(OMS_CLORDID_IS_DUPLICATED_030503);
+            return Optional.of(OMS_CLORDID_IS_DUPLICATED);
         }
         if (wire == 30504L) {
-            return Optional.of(OMS_CLORDID_NOT_FOUND_030504);
+            return Optional.of(OMS_CLORDID_NOT_FOUND);
         }
         if (wire == 30505L) {
-            return Optional.of(OMS_ORIGCLORDID_CANNOT_BE_EMPTY_030505);
+            return Optional.of(OMS_ORIGCLORDID_CANNOT_BE_EMPTY);
         }
         if (wire == 30506L) {
-            return Optional.of(OMS_CROSSID_CANNOT_BE_EMPTY_030506);
+            return Optional.of(OMS_CROSSID_CANNOT_BE_EMPTY);
         }
         if (wire == 30507L) {
-            return Optional.of(OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_030507);
+            return Optional.of(OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER);
         }
         if (wire == 30508L) {
-            return Optional.of(OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_030508);
+            return Optional.of(OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED);
         }
         if (wire == 30509L) {
-            return Optional.of(OMS_ORDERID_NOT_FOUND_030509);
+            return Optional.of(OMS_ORDERID_NOT_FOUND);
         }
         if (wire == 30510L) {
-            return Optional.of(OMS_ORDERID_CANNOT_BE_EMPTY_030510);
+            return Optional.of(OMS_ORDERID_CANNOT_BE_EMPTY);
         }
         if (wire == 30511L) {
-            return Optional.of(OMS_QUOTEREQID_CANNOT_BE_EMPTY_030511);
+            return Optional.of(OMS_QUOTEREQID_CANNOT_BE_EMPTY);
         }
         if (wire == 30512L) {
-            return Optional.of(OMS_QUOTEREQID_IS_DUPLICATED_030512);
+            return Optional.of(OMS_QUOTEREQID_IS_DUPLICATED);
         }
         if (wire == 30513L) {
-            return Optional.of(OMS_QUOTEREQID_NOT_FOUND_030513);
+            return Optional.of(OMS_QUOTEREQID_NOT_FOUND);
         }
         if (wire == 30514L) {
-            return Optional.of(OMS_QUOTEID_CANNOT_BE_EMPTY_030514);
+            return Optional.of(OMS_QUOTEID_CANNOT_BE_EMPTY);
         }
         if (wire == 30521L) {
-            return Optional.of(OMS_IN);
+            return Optional.of(OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED);
         }
         if (wire == 30522L) {
-            return Optional.of(OMS);
+            return Optional.of(OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED);
         }
         if (wire == 30523L) {
-            return Optional.of(OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_030523);
+            return Optional.of(OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED);
         }
         if (wire == 30524L) {
-            return Optional.of(OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_030524);
+            return Optional.of(OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED);
         }
         if (wire == 30525L) {
-            return Optional.of(OMS_ACCOUNT_INFORMATION_MISSING_ON_NON);
+            return Optional.of(OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER);
         }
         if (wire == 30526L) {
-            return Optional.of(OMS_ENTERING_TRADER);
+            return Optional.of(OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED);
         }
         if (wire == 30527L) {
-            return Optional.of(OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_030527);
+            return Optional.of(OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER);
         }
         if (wire == 31011L) {
-            return Optional.of(BROKER_NEGOTIATION_BLOCKED_031011);
+            return Optional.of(BROKER_NEGOTIATION_BLOCKED_LINE_CARRYING);
         }
         if (wire == 31012L) {
-            return Optional.of(BROKER_NOT_AVAILABLE_031012);
+            return Optional.of(BROKER_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31013L) {
-            return Optional.of(BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_031013);
+            return Optional.of(BROKERS_CAPTURE_ACCOUNT_NOT_FOUND_LINE_CARRYING);
         }
         if (wire == 31014L) {
-            return Optional.of(BROKERS_SEGMENT_NEGOTIATION_BLOCKED_031014);
+            return Optional.of(BROKERS_SEGMENT_NEGOTIATION_BLOCKED_LINE_CARRYING);
         }
         if (wire == 31015L) {
-            return Optional.of(BROKER_SEGMENT_NOT_AVAILABLE_031015);
+            return Optional.of(BROKER_SEGMENT_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31016L) {
-            return Optional.of(BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_031016);
+            return Optional.of(BROKERS_SEGMENT_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING);
         }
         if (wire == 31021L) {
-            return Optional.of(ACCOUNT_NEGOTIATION_BLOCKED_031021);
+            return Optional.of(ACCOUNT_NEGOTIATION_BLOCKED_LINE_CARRYING);
         }
         if (wire == 31022L) {
-            return Optional.of(ACCOUNT_NOT_AVAILABLE_031022);
+            return Optional.of(ACCOUNT_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31023L) {
-            return Optional.of(ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_031023);
+            return Optional.of(ACCOUNTS_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING);
         }
         if (wire == 31024L) {
-            return Optional.of(ACCOUNT_MANDATORY_ON_DMA_ORDERS_031024);
+            return Optional.of(ACCOUNT_MANDATORY_ON_DMA_ORDERS_LINE_CARRYING);
         }
         if (wire == 31025L) {
-            return Optional.of(TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_031025);
+            return Optional.of(TRANSIENT_ACCOUNT_IS_HIERARCHICALLY_BLOCKED_ON_PROTECTED_MODE_LINE_CARRYING);
         }
         if (wire == 31026L) {
-            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_031026);
+            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_ACCOUNT_IN_PROTECTED_MODE_LINE_CARRYING);
         }
         if (wire == 31027L) {
-            return Optional.of(TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_031027);
+            return Optional.of(TRANSIENT_ACCOUNT_NOT_ALLOWED_IN_EXTENDED_HOURS_LINE_CARRYING);
         }
         if (wire == 31031L) {
-            return Optional.of(DOCUMENT_NEGOTIATION_BLOCKED_031031);
+            return Optional.of(DOCUMENT_NEGOTIATION_BLOCKED_LINE_CARRYING);
         }
         if (wire == 31032L) {
-            return Optional.of(DOCUMENT_NOT_AVAILABLE_031032);
+            return Optional.of(DOCUMENT_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31033L) {
-            return Optional.of(DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_031033);
+            return Optional.of(DOCUMENTS_PROTECTED_MODE_UNDER_ACTIVATION_LINE_CARRYING);
         }
         if (wire == 31034L) {
-            return Optional.of(EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_031034);
+            return Optional.of(EXECUTOR_DOCUMENT_CANNOT_USE_DEFAULT_BROKER_PROFILE_LINE_CARRYING);
         }
         if (wire == 31035L) {
-            return Optional.of(DOCUMENT_IN_BLOCKED_PROFILE_031035);
+            return Optional.of(DOCUMENT_IN_BLOCKED_PROFILE_LINE_CARRYING);
         }
         if (wire == 31036L) {
-            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_031036);
+            return Optional.of(CROSSORDERS_OR_CROSSFORWARD_NOT_ALLOWED_WHILE_DOCUMENT_IN_PROTECTED_MODE_LINE_CARRYING);
         }
         if (wire == 31041L) {
-            return Optional.of(ENTERING_TRADER_NEGOTIATION_BLOCKED_031041);
+            return Optional.of(ENTERING_TRADER_NEGOTIATION_BLOCKED_LINE_CARRYING);
         }
         if (wire == 31042L) {
-            return Optional.of(ENTERING_TRADER_NOT_AVAILABLE_031042);
+            return Optional.of(ENTERING_TRADER_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31043L) {
-            return Optional.of(ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_031043);
+            return Optional.of(ENTERING_TRADER_BLOCKED_BY_SFD_OVERFLOW_LINE_CARRYING);
         }
         if (wire == 31044L) {
-            return Optional.of(NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_031044);
+            return Optional.of(NON_DMA_ORDERS_MUST_PROVIDE_ACCOUNT_WHILE_IN_BROKERS_PROTECTED_MODE_LINE_CARRYING);
         }
         if (wire == 31045L) {
-            return Optional.of(ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_031045);
+            return Optional.of(ENTERING_TRADER_NOT_AUTHORIZED_TO_TRADE_ACCOUNTLESS_ORDERS_LINE_CARRYING);
         }
         if (wire == 31046L) {
-            return Optional.of(ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_031046);
+            return Optional.of(ENTERING_TRADER_CANNOT_TRADE_ON_BEHALF_OF_OTHER_FIRMS_ACCOUNT_LINE_CARRYING);
         }
         if (wire == 31050L) {
-            return Optional.of(SYMBOL_NOT_AVAILABLE_031050);
+            return Optional.of(SYMBOL_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31051L) {
-            return Optional.of(SYMBOL_INTERNAL_DATA_CORRUPTED_031051);
+            return Optional.of(SYMBOL_INTERNAL_DATA_CORRUPTED_LINE_CARRYING);
         }
         if (wire == 31052L) {
-            return Optional.of(FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_031052);
+            return Optional.of(FIX_MESSAGE_TYPE_DOES_NOT_SUPPORT_OPERATIONS_ON_SUCH_SYMBOL_LINE_CARRYING);
         }
         if (wire == 31053L) {
-            return Optional.of(SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_031053);
+            return Optional.of(SYMBOLS_UNDERLYING_NOT_FOUND_FOR_RISK_AGGREGATION_LINE_CARRYING);
         }
         if (wire == 31054L) {
-            return Optional.of(SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_031054);
+            return Optional.of(SYMBOLS_RISK_UNIT_MATRIX_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31055L) {
-            return Optional.of(SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_031055);
+            return Optional.of(SYMBOLS_REFERENCE_PRICE_MISSING_MARKET_ORDERS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31056L) {
-            return Optional.of(SYMBOLS_CALCULATED_PRICE_INVALID_031056);
+            return Optional.of(SYMBOLS_CALCULATED_PRICE_INVALID_LINE_CARRYING);
         }
         if (wire == 31060L) {
-            return Optional.of(SPREADS_LEG_NOT_AVAILABLE_031060);
+            return Optional.of(SPREADS_LEG_NOT_AVAILABLE_LINE_CARRYING);
         }
         if (wire == 31061L) {
-            return Optional.of(SPREADS_LEG_INTERNAL_DATA_CORRUPTED_031061);
+            return Optional.of(SPREADS_LEG_INTERNAL_DATA_CORRUPTED_LINE_CARRYING);
         }
         if (wire == 31070L) {
-            return Optional.of(UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_031070);
+            return Optional.of(UNEXPECTED_INTERNAL_ERROR_DURING_RISK_EVALUATION_LINE_CARRYING);
         }
         if (wire == 31201L) {
-            return Optional.of(MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031201);
+            return Optional.of(MKTA_ACCOUNT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31202L) {
-            return Optional.of(MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031202);
+            return Optional.of(MKTA_ACCOUNT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31204L) {
             return Optional.of(TMOC_ACCOUNT_MAX_BID_QUANTITY_EXCEEDED_FOR_SINGLE_ORDER);
@@ -3692,19 +3692,19 @@ public enum OrdRejReason {
             return Optional.of(SPI_ACCOUNT_ORDER_QUANTITY_EXCEEDED_PREVIOUS_POTENCIAL_BALANCE);
         }
         if (wire == 31213L) {
-            return Optional.of(STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_031213);
+            return Optional.of(STD_ACCOUNT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_LINE_CARRYING);
         }
         if (wire == 31215L) {
-            return Optional.of(SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_031215);
+            return Optional.of(SPVD_ACCOUNT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_LINE_CARRYING);
         }
         if (wire == 31300L) {
-            return Optional.of(MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_031300);
+            return Optional.of(MKTA_DOCUMENT_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_LINE_CARRYING);
         }
         if (wire == 31301L) {
-            return Optional.of(MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031301);
+            return Optional.of(MKTA_DOCUMENT_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31302L) {
-            return Optional.of(MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031302);
+            return Optional.of(MKTA_DOCUMENT_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31303L) {
             return Optional.of(TMOX_DOCUMENT_MAXIMUM_ORDER_SIZE_NOT_CONFIGURED);
@@ -3737,28 +3737,28 @@ public enum OrdRejReason {
             return Optional.of(SPI_DOCUMENT_ORDER_QUANTITY_EXCEEDED_LONG_AND_SHORT_POSITION_REDUCING_MODE);
         }
         if (wire == 31313L) {
-            return Optional.of(STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED);
+            return Optional.of(STD_DOCUMENT_TERMO_NOT_ALLOWED_PROTECTED_MODE_ENABLED_LINE_CARRYING);
         }
         if (wire == 31314L) {
-            return Optional.of(SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_031314);
+            return Optional.of(SFD_DOCUMENT_DAY_TRADE_CASH_BALANCE_STOP_LOSS_NOT_CONFIGURED_LINE_CARRYING);
         }
         if (wire == 31315L) {
             return Optional.of(SPVD_DOCUMENT_ORDER_EXCEEDED_POTENTIAL_SHORT_UNCOVERED_BALANCE_031315);
         }
         if (wire == 31316L) {
-            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_031316);
+            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_AT_EXTENDED_SESSION_LINE_CARRYING);
         }
         if (wire == 31317L) {
-            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_031317);
+            return Optional.of(RMSE_DOCUMENT_ORDER_EXCEEDED_RISK_INCREASE_OF_BROKER_AT_EXTENDED_SESSION_LINE_CARRYING);
         }
         if (wire == 31400L) {
-            return Optional.of(MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_031400);
+            return Optional.of(MKTA_ENTERING_TRADER_BUYSELL_SYMBOLS_MARKET_NOT_CONFIGURED_LINE_CARRYING);
         }
         if (wire == 31401L) {
-            return Optional.of(MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_031401);
+            return Optional.of(MKTA_ENTERING_TRADER_BUY_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31402L) {
-            return Optional.of(MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET);
+            return Optional.of(MKTA_ENTERING_TRADER_SELL_NOT_ALLOWED_FOR_SYMBOLS_MARKET_LINE_CARRYING);
         }
         if (wire == 31403L) {
             return Optional.of(TMOX_ENTERING_TRADER_MAXIMUM_ORDER_SIZE_NOT_CONFIGURED);
@@ -3779,73 +3779,73 @@ public enum OrdRejReason {
             return Optional.of(SDP_ENTERING_TRADER_ORDER_EXCEEDED_CASH_SETTLEMENT_EXPOSURE);
         }
         if (wire == 31500L) {
-            return Optional.of(OMS_UNEXPECTED_INTERNAL_ERROR_031500);
+            return Optional.of(OMS_UNEXPECTED_INTERNAL_ERROR_LINE_CARRYING);
         }
         if (wire == 31501L) {
-            return Optional.of(OMS_INVALID_SESSION_OR_SYMBOL_031501);
+            return Optional.of(OMS_INVALID_SESSION_OR_SYMBOL_LINE_CARRYING);
         }
         if (wire == 31502L) {
-            return Optional.of(OMS_CLORDID_CANNOT_BE_EMPTY_031502);
+            return Optional.of(OMS_CLORDID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31503L) {
-            return Optional.of(OMS_CLORDID_IS_DUPLICATED_031503);
+            return Optional.of(OMS_CLORDID_IS_DUPLICATED_LINE_CARRYING);
         }
         if (wire == 31504L) {
-            return Optional.of(OMS_CLORDID_NOT_FOUND_031504);
+            return Optional.of(OMS_CLORDID_NOT_FOUND_LINE_CARRYING);
         }
         if (wire == 31505L) {
-            return Optional.of(OMS_ORIGCLORDID_CANNOT_BE_EMPTY_031505);
+            return Optional.of(OMS_ORIGCLORDID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31506L) {
-            return Optional.of(OMS_CROSSID_CANNOT_BE_EMPTY_031506);
+            return Optional.of(OMS_CROSSID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31507L) {
-            return Optional.of(OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_031507);
+            return Optional.of(OMS_CLORDID_IS_DUPLICATED_WITHIN_CROSS_ORDER_LINE_CARRYING);
         }
         if (wire == 31508L) {
-            return Optional.of(OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_031508);
+            return Optional.of(OMS_CROSS_ORDER_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31509L) {
-            return Optional.of(OMS_ORDERID_NOT_FOUND_031509);
+            return Optional.of(OMS_ORDERID_NOT_FOUND_LINE_CARRYING);
         }
         if (wire == 31510L) {
-            return Optional.of(OMS_ORDERID_CANNOT_BE_EMPTY_031510);
+            return Optional.of(OMS_ORDERID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31511L) {
-            return Optional.of(OMS_QUOTEREQID_CANNOT_BE_EMPTY_031511);
+            return Optional.of(OMS_QUOTEREQID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31512L) {
-            return Optional.of(OMS_QUOTEREQID_IS_DUPLICATED_031512);
+            return Optional.of(OMS_QUOTEREQID_IS_DUPLICATED_LINE_CARRYING);
         }
         if (wire == 31513L) {
-            return Optional.of(OMS_QUOTEREQID_NOT_FOUND_031513);
+            return Optional.of(OMS_QUOTEREQID_NOT_FOUND_LINE_CARRYING);
         }
         if (wire == 31514L) {
-            return Optional.of(OMS_QUOTEID_CANNOT_BE_EMPTY_031514);
+            return Optional.of(OMS_QUOTEID_CANNOT_BE_EMPTY_LINE_CARRYING);
         }
         if (wire == 31521L) {
-            return Optional.of(OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED);
+            return Optional.of(OMS_INFLIGHT_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31522L) {
-            return Optional.of(OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED);
+            return Optional.of(OMS_SIDE_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31523L) {
-            return Optional.of(OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_031523);
+            return Optional.of(OMS_ENTERING_FIRM_MODIFICATION_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31524L) {
-            return Optional.of(OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_031524);
+            return Optional.of(OMS_ACCOUNT_MODIFICATION_ON_DMA_ORDER_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31525L) {
-            return Optional.of(OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER);
+            return Optional.of(OMS_ACCOUNT_INFORMATION_MISSING_ON_NONDMA_ORDER_LINE_CARRYING);
         }
         if (wire == 31526L) {
-            return Optional.of(OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED);
+            return Optional.of(OMS_ENTERING_TRADER_MODIFICATION_ON_NONDMA_ORDER_IS_NOT_ALLOWED_LINE_CARRYING);
         }
         if (wire == 31527L) {
-            return Optional.of(OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_031527);
+            return Optional.of(OMS_RECEIVED_EXECUTION_REPORT_REJECTION_FOR_AN_ACTIVE_ORDER_LINE_CARRYING);
         }
         if (wire == 32000L) {
-            return Optional.of(FIELD_MISSING_OR_INCORRECT_032000);
+            return Optional.of(FIELD_MISSING_OR_INCORRECT);
         }
         if (wire == 32001L) {
             return Optional.of(LINE_NOT_AVAILABLE_OR_BUSY);
@@ -3914,7 +3914,7 @@ public enum OrdRejReason {
             return Optional.of(SYSTEM_OVERLOADED);
         }
         if (wire == 32023L) {
-            return Optional.of(SYSTEM_ERROR_032023);
+            return Optional.of(SYSTEM_ERROR);
         }
         if (wire == 33000L) {
             return Optional.of(THROTTLE_LIMIT_REACHED);
@@ -3926,10 +3926,10 @@ public enum OrdRejReason {
             return Optional.of(UNKNOWN_MARKET_SEGMENT_ID);
         }
         if (wire == 33003L) {
-            return Optional.of(FIELD_MISSING_OR_INCORRECT_033003);
+            return Optional.of(FIELD_MISSING_OR_INCORRECT_BINARY_GATEWAY);
         }
         if (wire == 33050L) {
-            return Optional.of(SYSTEM_ERROR_033050);
+            return Optional.of(SYSTEM_ERROR_BINARY_GATEWAY);
         }
         return Optional.empty();
     }

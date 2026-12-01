@@ -17,22 +17,22 @@ public enum AutoMatch {
     /**
      * Market
      */
-    MARKET_1('1', "Market"),
+    MARKET('1', "Market"),
 
     /**
      * Limit
      */
-    LIMIT_2('2', "Limit"),
+    LIMIT('2', "Limit"),
 
     /**
      * Market. No starting price adjustments.
      */
-    MARKET_3('3', "Market. No starting price adjustments."),
+    MARKET_NO_STARTING_PRICE_ADJUSTMENTS('3', "Market. No starting price adjustments."),
 
     /**
      * Limit. No starting price adjustments.
      */
-    LIMIT_4('4', "Limit. No starting price adjustments.");
+    LIMIT_NO_STARTING_PRICE_ADJUSTMENTS('4', "Limit. No starting price adjustments.");
 
     private final char wire;
 
@@ -70,10 +70,10 @@ public enum AutoMatch {
     public static Optional<AutoMatch> fromWire(char wire) {
         return switch (wire) {
             case '0' -> Optional.of(DISABLED);
-            case '1' -> Optional.of(MARKET_1);
-            case '2' -> Optional.of(LIMIT_2);
-            case '3' -> Optional.of(MARKET_3);
-            case '4' -> Optional.of(LIMIT_4);
+            case '1' -> Optional.of(MARKET);
+            case '2' -> Optional.of(LIMIT);
+            case '3' -> Optional.of(MARKET_NO_STARTING_PRICE_ADJUSTMENTS);
+            case '4' -> Optional.of(LIMIT_NO_STARTING_PRICE_ADJUSTMENTS);
             default -> Optional.empty();
         };
     }

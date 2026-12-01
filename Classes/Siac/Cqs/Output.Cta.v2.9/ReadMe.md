@@ -42,7 +42,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
-| `AuctionStatusMessage` | `messages.application` | `'A'` | 63 |
+| `AuctionStatusMessage` | `messages.application` | `'A'` | 124 |
 | `DisasterRecoveryDataCenterActivationMessage` | `messages.application` | `'P'` | 22 |
 | `EndOfDayMessage` | `messages.application` | `'Z'` | 22 |
 | `FinraCloseMessage` | `messages.application` | `'C'` | 22 |

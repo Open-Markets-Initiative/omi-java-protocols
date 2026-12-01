@@ -9,8 +9,8 @@ import java.util.Optional;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.BlockVolumeField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.ClosePriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.EcrpVolumeField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.HighPriceBinaryPriceField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.LowPriceBinaryPriceField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.HighPriceField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.LowPriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.OpenInterestField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.OpenPriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.fields.SummaryFlagsField;
@@ -62,12 +62,12 @@ public final class EndOfDayMessage implements Message {
     /**
      * Highest trade price for the day.
      */
-    private final HighPriceBinaryPriceField highPriceBinaryPrice = new HighPriceBinaryPriceField();
+    private final HighPriceField highPrice = new HighPriceField();
 
     /**
      * Lowest trade price for the day.
      */
-    private final LowPriceBinaryPriceField lowPriceBinaryPrice = new LowPriceBinaryPriceField();
+    private final LowPriceField lowPrice = new LowPriceField();
 
     /**
      * If Total Volume ¿ 0, represents the first trade of the day
@@ -102,7 +102,7 @@ public final class EndOfDayMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbol, tradeDate, openInterest, highPriceBinaryPrice, lowPriceBinaryPrice, openPrice, closePrice, totalVolume, blockVolume, ecrpVolume, summaryFlags);
+    private final List<Field> fields = List.of(timeOffset, symbol, tradeDate, openInterest, highPrice, lowPrice, openPrice, closePrice, totalVolume, blockVolume, ecrpVolume, summaryFlags);
 
     private byte[] buffer;
 
@@ -147,19 +147,19 @@ public final class EndOfDayMessage implements Message {
     /**
      * Highest trade price for the day.
      *
-     * @return the HighPriceBinaryPrice field
+     * @return the HighPrice field
      */
-    public HighPriceBinaryPriceField highPriceBinaryPrice() {
-        return highPriceBinaryPrice;
+    public HighPriceField highPrice() {
+        return highPrice;
     }
 
     /**
      * Lowest trade price for the day.
      *
-     * @return the LowPriceBinaryPrice field
+     * @return the LowPrice field
      */
-    public LowPriceBinaryPriceField lowPriceBinaryPrice() {
-        return lowPriceBinaryPrice;
+    public LowPriceField lowPrice() {
+        return lowPrice;
     }
 
     /**
@@ -279,14 +279,14 @@ public final class EndOfDayMessage implements Message {
             return false;
         }
         cursor += OpenInterestField.BYTE_LENGTH;
-        if (!highPriceBinaryPrice.parse(data, cursor)) {
+        if (!highPrice.parse(data, cursor)) {
             return false;
         }
-        cursor += HighPriceBinaryPriceField.BYTE_LENGTH;
-        if (!lowPriceBinaryPrice.parse(data, cursor)) {
+        cursor += HighPriceField.BYTE_LENGTH;
+        if (!lowPrice.parse(data, cursor)) {
             return false;
         }
-        cursor += LowPriceBinaryPriceField.BYTE_LENGTH;
+        cursor += LowPriceField.BYTE_LENGTH;
         if (!openPrice.parse(data, cursor)) {
             return false;
         }
@@ -318,8 +318,8 @@ public final class EndOfDayMessage implements Message {
         cursor = symbol.encode(data, cursor);
         cursor = tradeDate.encode(data, cursor);
         cursor = openInterest.encode(data, cursor);
-        cursor = highPriceBinaryPrice.encode(data, cursor);
-        cursor = lowPriceBinaryPrice.encode(data, cursor);
+        cursor = highPrice.encode(data, cursor);
+        cursor = lowPrice.encode(data, cursor);
         cursor = openPrice.encode(data, cursor);
         cursor = closePrice.encode(data, cursor);
         cursor = totalVolume.encode(data, cursor);
@@ -410,8 +410,8 @@ public final class EndOfDayMessage implements Message {
             case "Symbol" -> Optional.of(symbol);
             case "TradeDate" -> Optional.of(tradeDate);
             case "OpenInterest" -> Optional.of(openInterest);
-            case "HighPriceBinaryPrice" -> Optional.of(highPriceBinaryPrice);
-            case "LowPriceBinaryPrice" -> Optional.of(lowPriceBinaryPrice);
+            case "HighPrice" -> Optional.of(highPrice);
+            case "LowPrice" -> Optional.of(lowPrice);
             case "OpenPrice" -> Optional.of(openPrice);
             case "ClosePrice" -> Optional.of(closePrice);
             case "TotalVolume" -> Optional.of(totalVolume);

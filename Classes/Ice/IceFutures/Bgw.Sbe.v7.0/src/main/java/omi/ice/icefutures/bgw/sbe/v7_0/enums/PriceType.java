@@ -37,7 +37,12 @@ public enum PriceType {
     /**
      * NPVDifferential
      */
-    NPV_DIFFERENTIAL((short) 103, "NPVDifferential");
+    NPV_DIFFERENTIAL((short) 103, "NPVDifferential"),
+
+    /**
+     * priceType
+     */
+    NO_VALUE((short) 255, "priceType");
 
     private final short wire;
 
@@ -80,6 +85,7 @@ public enum PriceType {
             case 101 -> Optional.of(NPV);
             case 102 -> Optional.of(RATE_DIFFERENTIAL);
             case 103 -> Optional.of(NPV_DIFFERENTIAL);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

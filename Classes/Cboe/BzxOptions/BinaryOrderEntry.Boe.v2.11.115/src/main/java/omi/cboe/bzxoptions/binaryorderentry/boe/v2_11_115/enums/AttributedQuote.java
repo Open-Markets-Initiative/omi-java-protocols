@@ -27,7 +27,7 @@ public enum AttributedQuote {
     /**
      * Attribute both ClearingFirm (EFID) and ClientID
      */
-    ATTRIBUTE_BOTH_CLEARING_FIRM('Z', "Attribute both ClearingFirm (EFID) and ClientID");
+    ATTRIBUTE_BOTH_CLEARINGFIRM_AND_CLIENTID('Z', "Attribute both ClearingFirm (EFID) and ClientID");
 
     private final char wire;
 
@@ -67,7 +67,7 @@ public enum AttributedQuote {
             case 'N' -> Optional.of(DO_NOT_ATTRIBUTE_FIRM_EXECUTING_BROKER_ID_TO_THIS_ORDER);
             case 'Y' -> Optional.of(ATTRIBUTE_FIRM_EXECUTING_BROKER_ID_TO_THIS_ORDER);
             case 'C' -> Optional.of(ATTRIBUTE_CLIENT_ID_ONLY);
-            case 'Z' -> Optional.of(ATTRIBUTE_BOTH_CLEARING_FIRM);
+            case 'Z' -> Optional.of(ATTRIBUTE_BOTH_CLEARINGFIRM_AND_CLIENTID);
             default -> Optional.empty();
         };
     }

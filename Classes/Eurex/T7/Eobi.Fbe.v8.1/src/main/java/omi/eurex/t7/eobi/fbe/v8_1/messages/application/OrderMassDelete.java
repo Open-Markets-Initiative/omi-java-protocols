@@ -28,7 +28,7 @@ public final class OrderMassDelete implements Message {
     public static final String NAME = "Order Mass Delete";
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -47,7 +47,7 @@ public final class OrderMassDelete implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */

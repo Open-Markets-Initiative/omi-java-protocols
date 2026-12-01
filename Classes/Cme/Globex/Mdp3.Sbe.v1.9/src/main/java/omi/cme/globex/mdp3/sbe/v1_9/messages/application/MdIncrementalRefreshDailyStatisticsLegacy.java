@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.MatchEventIndicatorField;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.TransactTimeField;
-import omi.cme.globex.mdp3.sbe.v1_9.structs.IncrementalRefreshDailyStatisticsGroups;
+import omi.cme.globex.mdp3.sbe.v1_9.structs.IncrementalRefreshDailyStatisticsLegacyGroups;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Message;
 import omi.cme.globex.mdp3.sbe.v1_9.types.PrintOptions;
@@ -44,7 +44,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
     /**
      * NoMDEntries Block
      */
-    private final IncrementalRefreshDailyStatisticsGroups incrementalRefreshDailyStatisticsGroups = new IncrementalRefreshDailyStatisticsGroups();
+    private final IncrementalRefreshDailyStatisticsLegacyGroups incrementalRefreshDailyStatisticsLegacyGroups = new IncrementalRefreshDailyStatisticsLegacyGroups();
 
     /**
      * This message's fields, in wire order.
@@ -76,10 +76,10 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
     /**
      * NoMDEntries Block
      *
-     * @return the IncrementalRefreshDailyStatisticsGroups record
+     * @return the IncrementalRefreshDailyStatisticsLegacyGroups record
      */
-    public IncrementalRefreshDailyStatisticsGroups incrementalRefreshDailyStatisticsGroups() {
-        return incrementalRefreshDailyStatisticsGroups;
+    public IncrementalRefreshDailyStatisticsLegacyGroups incrementalRefreshDailyStatisticsLegacyGroups() {
+        return incrementalRefreshDailyStatisticsLegacyGroups;
     }
 
     @Override
@@ -89,7 +89,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + incrementalRefreshDailyStatisticsGroups.byteLength() - IncrementalRefreshDailyStatisticsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + incrementalRefreshDailyStatisticsLegacyGroups.byteLength() - IncrementalRefreshDailyStatisticsLegacyGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -118,7 +118,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
         cursor += 1;
         runs.add(cursor).add(2);
         cursor += 2;
-        cursor = incrementalRefreshDailyStatisticsGroups.padding(runs, cursor);
+        cursor = incrementalRefreshDailyStatisticsLegacyGroups.padding(runs, cursor);
         return cursor;
     }
 
@@ -157,10 +157,10 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
         }
         cursor += MatchEventIndicatorField.BYTE_LENGTH;
         cursor += 2; // padding
-        if (!incrementalRefreshDailyStatisticsGroups.parseFrom(data, cursor, end)) {
+        if (!incrementalRefreshDailyStatisticsLegacyGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += incrementalRefreshDailyStatisticsGroups.byteLength();
+        cursor += incrementalRefreshDailyStatisticsLegacyGroups.byteLength();
 
         return cursor <= end;
     }
@@ -177,7 +177,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
             Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
         }
         cursor += 2;
-        cursor = incrementalRefreshDailyStatisticsGroups.encode(data, cursor);
+        cursor = incrementalRefreshDailyStatisticsLegacyGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -193,7 +193,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
         for (Field field : fields) {
             field.reset();
         }
-        incrementalRefreshDailyStatisticsGroups.clear();
+        incrementalRefreshDailyStatisticsLegacyGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -213,7 +213,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
                 return false;
             }
         }
-        return incrementalRefreshDailyStatisticsGroups.isRecognized();
+        return incrementalRefreshDailyStatisticsLegacyGroups.isRecognized();
     }
 
     @Override
@@ -226,7 +226,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
                 return false;
             }
         }
-        if (!incrementalRefreshDailyStatisticsGroups.isValid()) {
+        if (!incrementalRefreshDailyStatisticsLegacyGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -258,8 +258,8 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
         if (!matchEventIndicator.isDecoded()) {
             return Optional.of(matchEventIndicator);
         }
-        if (!incrementalRefreshDailyStatisticsGroups.isDecoded()) {
-            return incrementalRefreshDailyStatisticsGroups.failedAt();
+        if (!incrementalRefreshDailyStatisticsLegacyGroups.isDecoded()) {
+            return incrementalRefreshDailyStatisticsLegacyGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -289,7 +289,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(incrementalRefreshDailyStatisticsGroups.diffFields(message.incrementalRefreshDailyStatisticsGroups));
+        changed.addAll(incrementalRefreshDailyStatisticsLegacyGroups.diffFields(message.incrementalRefreshDailyStatisticsLegacyGroups));
         return changed;
     }
 
@@ -324,7 +324,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            incrementalRefreshDailyStatisticsGroups.toFormattedString(builder, options);
+            incrementalRefreshDailyStatisticsLegacyGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -336,7 +336,7 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        incrementalRefreshDailyStatisticsGroups.toFormattedString(builder, nested);
+        incrementalRefreshDailyStatisticsLegacyGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -352,11 +352,11 @@ public final class MdIncrementalRefreshDailyStatisticsLegacy implements Message 
         if (!(other instanceof MdIncrementalRefreshDailyStatisticsLegacy message)) {
             return false;
         }
-        return fields.equals(message.fields) && incrementalRefreshDailyStatisticsGroups.equals(message.incrementalRefreshDailyStatisticsGroups);
+        return fields.equals(message.fields) && incrementalRefreshDailyStatisticsLegacyGroups.equals(message.incrementalRefreshDailyStatisticsLegacyGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, incrementalRefreshDailyStatisticsGroups);
+        return Objects.hash(fields, incrementalRefreshDailyStatisticsLegacyGroups);
     }
 }

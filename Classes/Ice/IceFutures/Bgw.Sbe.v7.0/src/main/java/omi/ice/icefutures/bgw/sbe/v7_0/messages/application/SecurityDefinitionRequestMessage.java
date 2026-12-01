@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
@@ -43,12 +43,12 @@ public final class SecurityDefinitionRequestMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeIDInt);
+    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId);
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class SecurityDefinitionRequestMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     @Override
@@ -136,7 +136,7 @@ public final class SecurityDefinitionRequestMessage implements Message {
             return false;
         }
         cursor += SecurityRequestTypeField.BYTE_LENGTH;
-        return marketTypeIDInt.parse(data, cursor);
+        return marketTypeId.parse(data, cursor);
     }
 
     @Override
@@ -145,7 +145,7 @@ public final class SecurityDefinitionRequestMessage implements Message {
         int cursor = offset;
         cursor = securityReqId.encode(data, cursor);
         cursor = securityRequestType.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
         return cursor;
     }
 
@@ -228,7 +228,7 @@ public final class SecurityDefinitionRequestMessage implements Message {
         return switch (name) {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityRequestType" -> Optional.of(securityRequestType);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
             default -> Optional.empty();
         };
     }

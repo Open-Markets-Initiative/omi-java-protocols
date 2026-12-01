@@ -47,7 +47,7 @@ public enum RiskControlType {
     /**
      * Reserved for future use
      */
-    RESERVED((short) 7, "Reserved for future use"),
+    RESERVED_FOR_FUTURE_USE_7((short) 7, "Reserved for future use"),
 
     /**
      * Activity-based – Rolling Transaction
@@ -72,7 +72,7 @@ public enum RiskControlType {
     /**
      * Reserved for future use
      */
-    RESERVED_2((short) 12, "Reserved for future use"),
+    RESERVED_FOR_FUTURE_USE_12((short) 12, "Reserved for future use"),
 
     /**
      * Reject Market Orders (except MOO &amp; MOC)
@@ -162,7 +162,7 @@ public enum RiskControlType {
     /**
      * Reject ISO IOC
      */
-    REJECT_ISOIOC((short) 30, "Reject ISO IOC"),
+    REJECT_ISO_IOC((short) 30, "Reject ISO IOC"),
 
     /**
      * Reject ISO Day
@@ -211,12 +211,12 @@ public enum RiskControlType {
             case 4 -> Optional.of(GROSS_CREDIT_OPEN);
             case 5 -> Optional.of(GROSS_CREDIT_OPEN_PLUS_EXECUTED);
             case 6 -> Optional.of(MAXIMUM_DUPLICATIVE_ORDERS);
-            case 7 -> Optional.of(RESERVED);
+            case 7 -> Optional.of(RESERVED_FOR_FUTURE_USE_7);
             case 8 -> Optional.of(ACTIVITY_ROLLING_TRANSACTION);
             case 9 -> Optional.of(ACTIVITY_ROLLING_VOLUME);
             case 10 -> Optional.of(ACTIVITY_ROLLING_PERCENTAGE);
             case 11 -> Optional.of(ACTIVITY_GLOBAL_RISK_MITIGATION);
-            case 12 -> Optional.of(RESERVED_2);
+            case 12 -> Optional.of(RESERVED_FOR_FUTURE_USE_12);
             case 13 -> Optional.of(REJECT_MARKET_ORDERS);
             case 14 -> Optional.of(REJECT_MOO_AND_MOC);
             case 15 -> Optional.of(NOT_AVAILABLE_15);
@@ -234,7 +234,7 @@ public enum RiskControlType {
             case 27 -> Optional.of(LOPP_OPTIONS_COMPLEX_CUSTOM_LIMITS);
             case 28 -> Optional.of(REQUIRE_LOCATE_BROKER);
             case 29 -> Optional.of(ORDER_RATE_THRESHOLD);
-            case 30 -> Optional.of(REJECT_ISOIOC);
+            case 30 -> Optional.of(REJECT_ISO_IOC);
             case 31 -> Optional.of(REJECT_ISO_DAY);
             default -> Optional.empty();
         };

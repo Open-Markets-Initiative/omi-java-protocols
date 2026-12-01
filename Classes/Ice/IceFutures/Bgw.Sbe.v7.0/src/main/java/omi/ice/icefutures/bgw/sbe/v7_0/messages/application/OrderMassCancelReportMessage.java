@@ -8,14 +8,14 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassCancelRejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassCancelRequestTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassCancelResponseField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -45,7 +45,7 @@ public final class OrderMassCancelReportMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolInt32NullField symbolInt32Null = new SymbolInt32NullField();
+    private final SymbolOptionalField symbolOptional = new SymbolOptionalField();
 
     /**
      * clOrdID
@@ -55,12 +55,12 @@ public final class OrderMassCancelReportMessage implements Message {
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampField transactTimeUtcTimestamp = new TransactTimeUtcTimestampField();
+    private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
      * marketTypeID
      */
-    private final MarketTypeIDInt32NullField marketTypeIDInt32Null = new MarketTypeIDInt32NullField();
+    private final MarketTypeIDOptionalField marketTypeIDOptional = new MarketTypeIDOptionalField();
 
     /**
      * massCancelRequestType
@@ -90,7 +90,7 @@ public final class OrderMassCancelReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, symbolInt32Null, clOrdId, transactTimeUtcTimestamp, marketTypeIDInt32Null, massCancelRequestType, massCancelResponse, massCancelRejectReason, exchangeCode, text);
+    private final List<Field> fields = List.of(originatorUserId, symbolOptional, clOrdId, transactTime, marketTypeIDOptional, massCancelRequestType, massCancelResponse, massCancelRejectReason, exchangeCode, text);
 
     private byte[] buffer;
 
@@ -108,10 +108,10 @@ public final class OrderMassCancelReportMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt32Null field
+     * @return the SymbolOptional field
      */
-    public SymbolInt32NullField symbolInt32Null() {
-        return symbolInt32Null;
+    public SymbolOptionalField symbolOptional() {
+        return symbolOptional;
     }
 
     /**
@@ -126,19 +126,19 @@ public final class OrderMassCancelReportMessage implements Message {
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestamp field
+     * @return the TransactTime field
      */
-    public TransactTimeUtcTimestampField transactTimeUtcTimestamp() {
-        return transactTimeUtcTimestamp;
+    public TransactTimeField transactTime() {
+        return transactTime;
     }
 
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt32Null field
+     * @return the MarketTypeIDOptional field
      */
-    public MarketTypeIDInt32NullField marketTypeIDInt32Null() {
-        return marketTypeIDInt32Null;
+    public MarketTypeIDOptionalField marketTypeIDOptional() {
+        return marketTypeIDOptional;
     }
 
     /**
@@ -209,7 +209,7 @@ public final class OrderMassCancelReportMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -237,22 +237,22 @@ public final class OrderMassCancelReportMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!symbolInt32Null.parse(data, cursor)) {
+        if (!symbolOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolInt32NullField.BYTE_LENGTH;
+        cursor += SymbolOptionalField.BYTE_LENGTH;
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestamp.parse(data, cursor)) {
+        if (!transactTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampField.BYTE_LENGTH;
-        if (!marketTypeIDInt32Null.parse(data, cursor)) {
+        cursor += TransactTimeField.BYTE_LENGTH;
+        if (!marketTypeIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDInt32NullField.BYTE_LENGTH;
+        cursor += MarketTypeIDOptionalField.BYTE_LENGTH;
         if (!massCancelRequestType.parse(data, cursor)) {
             return false;
         }
@@ -277,10 +277,10 @@ public final class OrderMassCancelReportMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = symbolInt32Null.encode(data, cursor);
+        cursor = symbolOptional.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = transactTimeUtcTimestamp.encode(data, cursor);
-        cursor = marketTypeIDInt32Null.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
+        cursor = marketTypeIDOptional.encode(data, cursor);
         cursor = massCancelRequestType.encode(data, cursor);
         cursor = massCancelResponse.encode(data, cursor);
         cursor = massCancelRejectReason.encode(data, cursor);
@@ -367,10 +367,10 @@ public final class OrderMassCancelReportMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "SymbolInt32Null" -> Optional.of(symbolInt32Null);
+            case "SymbolOptional" -> Optional.of(symbolOptional);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "TransactTimeUtcTimestamp" -> Optional.of(transactTimeUtcTimestamp);
-            case "MarketTypeIDInt32Null" -> Optional.of(marketTypeIDInt32Null);
+            case "TransactTime" -> Optional.of(transactTime);
+            case "MarketTypeIDOptional" -> Optional.of(marketTypeIDOptional);
             case "MassCancelRequestType" -> Optional.of(massCancelRequestType);
             case "MassCancelResponse" -> Optional.of(massCancelResponse);
             case "MassCancelRejectReason" -> Optional.of(massCancelRejectReason);

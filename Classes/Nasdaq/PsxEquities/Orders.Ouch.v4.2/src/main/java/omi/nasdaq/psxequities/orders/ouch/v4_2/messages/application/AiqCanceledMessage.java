@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.psxequities.orders.ouch.v4_2.fields.AiqCanceledReasonField;
+import omi.nasdaq.psxequities.orders.ouch.v4_2.fields.AiqStrategyField;
 import omi.nasdaq.psxequities.orders.ouch.v4_2.fields.DecrementSharesField;
 import omi.nasdaq.psxequities.orders.ouch.v4_2.fields.ExecutionPriceField;
 import omi.nasdaq.psxequities.orders.ouch.v4_2.fields.LiquidityFlagField;
@@ -30,7 +31,7 @@ public final class AiqCanceledMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 36;
+    public static final int BYTE_LENGTH = 37;
 
     /**
      * This message's declared name.
@@ -73,9 +74,14 @@ public final class AiqCanceledMessage implements Message {
     private final LiquidityFlagField liquidityFlag = new LiquidityFlagField();
 
     /**
+     * AIQ strategy used on the cancelled order
+     */
+    private final AiqStrategyField aiqStrategy = new AiqStrategyField();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, orderToken, decrementShares, aiqCanceledReason, quantityPreventedFromTrading, executionPrice, liquidityFlag);
+    private final List<Field> fields = List.of(timestampField, orderToken, decrementShares, aiqCanceledReason, quantityPreventedFromTrading, executionPrice, liquidityFlag, aiqStrategy);
 
     private byte[] buffer;
 
@@ -142,6 +148,15 @@ public final class AiqCanceledMessage implements Message {
      */
     public LiquidityFlagField liquidityFlag() {
         return liquidityFlag;
+    }
+
+    /**
+     * AIQ strategy used on the cancelled order
+     *
+     * @return the AiqStrategy field
+     */
+    public AiqStrategyField aiqStrategy() {
+        return aiqStrategy;
     }
 
     @Override
@@ -215,7 +230,11 @@ public final class AiqCanceledMessage implements Message {
             return false;
         }
         cursor += ExecutionPriceField.BYTE_LENGTH;
-        return liquidityFlag.parse(data, cursor);
+        if (!liquidityFlag.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LiquidityFlagField.BYTE_LENGTH;
+        return aiqStrategy.parse(data, cursor);
     }
 
     @Override
@@ -229,6 +248,7 @@ public final class AiqCanceledMessage implements Message {
         cursor = quantityPreventedFromTrading.encode(data, cursor);
         cursor = executionPrice.encode(data, cursor);
         cursor = liquidityFlag.encode(data, cursor);
+        cursor = aiqStrategy.encode(data, cursor);
         return cursor;
     }
 
@@ -316,6 +336,7 @@ public final class AiqCanceledMessage implements Message {
             case "QuantityPreventedFromTrading" -> Optional.of(quantityPreventedFromTrading);
             case "ExecutionPrice" -> Optional.of(executionPrice);
             case "LiquidityFlag" -> Optional.of(liquidityFlag);
+            case "AiqStrategy" -> Optional.of(aiqStrategy);
             default -> Optional.empty();
         };
     }

@@ -8,7 +8,7 @@ import omi.cme.globex.mdp3.sbe.v1_13.types.ByteOps;
 import omi.cme.globex.mdp3.sbe.v1_13.types.Message;
 
 /**
- * Walks a Udp Packet: its headers, then each Message until its bytes run out, selected through the envelope its Schema Id names: {@link MktdataPayloadDispatch}, {@link MdpsessionmgmtPayloadDispatch}.
+ * Walks a Udp Packet: its headers, then each Mdp3 Message until its bytes run out, selected through the envelope its Schema Id names: {@link MktdataPayloadDispatch}, {@link MdpsessionmgmtPayloadDispatch}.
  */
 public final class PacketDecoder {
 

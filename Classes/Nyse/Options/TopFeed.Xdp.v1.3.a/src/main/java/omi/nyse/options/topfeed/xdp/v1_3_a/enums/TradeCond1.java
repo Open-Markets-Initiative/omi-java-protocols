@@ -27,7 +27,7 @@ public enum TradeCond1 {
     /**
      * SO sweep trade
      */
-    SO_SWEEP_TRADE('S', "SO sweep trade");
+    ISO_SWEEP_TRADE('S', "SO sweep trade");
 
     private final char wire;
 
@@ -67,7 +67,7 @@ public enum TradeCond1 {
             case ' ' -> Optional.of(REGULAR_TRADE);
             case 'I' -> Optional.of(LATE_REPORT);
             case 'R' -> Optional.of(FLOOR_TRADE);
-            case 'S' -> Optional.of(SO_SWEEP_TRADE);
+            case 'S' -> Optional.of(ISO_SWEEP_TRADE);
             default -> Optional.empty();
         };
     }

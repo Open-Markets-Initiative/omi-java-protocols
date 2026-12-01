@@ -13,9 +13,9 @@ Gradle project `:cboe-cfefutures-binaryorderentry-boe3-v1-0` builds package `omi
 Decode one message. The offset is where the message starts, after any packet or message header:
 
 ```java
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrderMessage;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrder;
 
-CancelOrderMessage message = new CancelOrderMessage();
+CancelOrder message = new CancelOrder();
 if (message.parseFrom(data, offset)) {
     System.out.println(message);
     byte[] bytes = message.toBytes();
@@ -44,38 +44,38 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
-| `CancelOrderMessage` | `messages.application` |  | 43 |
-| `CancelRejectedMessage` | `messages.application` |  | 93 |
+| `CancelOrder` | `messages.application` |  | 43 |
+| `CancelRejected` | `messages.application` |  | 93 |
 | `LoginRequestMessage` | `messages.session` |  | 20 |
 | `LoginResponseMessage` | `messages.session` |  | 66 |
 | `LogoutResponseMessage` | `messages.session` |  | 61 |
-| `MassCancelAcknowledgementMessage` | `messages.application` |  | 40 |
-| `MassCancelOrderMessage` | `messages.application` |  | 65 |
-| `MassCancelRejectedMessage` | `messages.application` |  | 89 |
-| `ModifyOrderMessage` | `messages.application` |  | 92 |
-| `ModifyRejectedMessage` | `messages.application` |  | 113 |
-| `NewOrderMessage` | `messages.application` |  | 129 |
-| `OrderAcknowledgementMessage` | `messages.application` |  | 161 |
-| `OrderCancelledMessage` | `messages.application` |  | 41 |
-| `OrderExecutionMessage` | `messages.application` |  | 91 |
-| `OrderModifiedMessage` | `messages.application` |  | 101 |
-| `OrderRejectedMessage` | `messages.application` |  | 93 |
-| `PurgeAcknowledgementMessage` | `messages.application` |  | 40 |
-| `PurgeOrdersMessage` | `messages.application` |  | 66 |
-| `PurgeRejectedMessage` | `messages.application` |  | 89 |
-| `QuoteCancelledMessage` | `messages.application` |  | 40 |
-| `QuoteExecutionMessage` | `messages.application` |  | 71 |
-| `QuoteRestatedMessage` | `messages.application` |  | 52 |
-| `QuoteUpdateAcknowledgementMessage` | `messages.application` |  | 33 |
-| `QuoteUpdateMessage` | `messages.application` |  | 69 |
-| `QuoteUpdateRejectedMessage` | `messages.application` |  | 25 |
-| `ResetRiskAcknowledgementMessage` | `messages.application` |  | 25 |
-| `ResetRiskMessage` | `messages.application` |  | 36 |
-| `TasQuoteRestatementMessage` | `messages.application` |  | 54 |
-| `TasRestatementMessage` | `messages.application` |  | 104 |
-| `TradeCancelOrCorrectMessage` | `messages.application` |  | 92 |
-| `VarianceQuoteRestatementMessage` | `messages.application` |  | 58 |
-| `VarianceRestatementMessage` | `messages.application` |  | 108 |
+| `MassCancelAcknowledgement` | `messages.application` |  | 40 |
+| `MassCancelOrder` | `messages.application` |  | 65 |
+| `MassCancelRejected` | `messages.application` |  | 89 |
+| `ModifyOrder` | `messages.application` |  | 92 |
+| `ModifyRejected` | `messages.application` |  | 113 |
+| `NewOrder` | `messages.application` |  | 129 |
+| `OrderAcknowledgement` | `messages.application` |  | 161 |
+| `OrderCancelled` | `messages.application` |  | 41 |
+| `OrderExecution` | `messages.application` |  | 91 |
+| `OrderModified` | `messages.application` |  | 101 |
+| `OrderRejected` | `messages.application` |  | 93 |
+| `PurgeAcknowledgement` | `messages.application` |  | 40 |
+| `PurgeOrders` | `messages.application` |  | 68 |
+| `PurgeRejected` | `messages.application` |  | 89 |
+| `QuoteCancelled` | `messages.application` |  | 40 |
+| `QuoteExecution` | `messages.application` |  | 71 |
+| `QuoteRestated` | `messages.application` |  | 52 |
+| `QuoteUpdate` | `messages.application` |  | 69 |
+| `QuoteUpdateAcknowledgement` | `messages.application` |  | 33 |
+| `QuoteUpdateRejected` | `messages.application` |  | 25 |
+| `ResetRisk` | `messages.application` |  | 36 |
+| `ResetRiskAcknowledgement` | `messages.application` |  | 25 |
+| `TasQuoteRestatement` | `messages.application` |  | 54 |
+| `TasRestatement` | `messages.application` |  | 104 |
+| `TradeCancelOrCorrect` | `messages.application` |  | 92 |
+| `VarianceQuoteRestatement` | `messages.application` |  | 58 |
+| `VarianceRestatement` | `messages.application` |  | 108 |
 | `LogoutRequest` | `messages.session` |  | 0 |
 | `ClientHeartbeat` | `messages.session` |  | 0 |
 | `ReplayComplete` | `messages.session` |  | 0 |

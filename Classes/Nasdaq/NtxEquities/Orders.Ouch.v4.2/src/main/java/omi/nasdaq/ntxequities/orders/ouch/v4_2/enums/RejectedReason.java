@@ -62,7 +62,7 @@ public enum RejectedReason {
     /**
      * Invalid Minimum Quantity
      */
-    INVALID_MINIMUM('N', "Invalid Minimum Quantity"),
+    INVALID_MINIMUM_QUANTITY('N', "Invalid Minimum Quantity"),
 
     /**
      * Invalid Mid-point Post Only Price
@@ -77,72 +77,72 @@ public enum RejectedReason {
     /**
      * Reject All enabled
      */
-    REJECT('a', "Reject All enabled"),
+    REJECT_ALL_ENABLED('a', "Reject All enabled"),
 
     /**
      * Easy to Borrow (ETB) reject
      */
-    EASY_TO_BORROW_ETB('b', "Easy to Borrow (ETB) reject"),
+    EASY_TO_BORROW_REJECT('b', "Easy to Borrow (ETB) reject"),
 
     /**
      * Restricted symbol list reject
      */
-    RESTRICTED('c', "Restricted symbol list reject"),
+    RESTRICTED_SYMBOL_LIST_REJECT('c', "Restricted symbol list reject"),
 
     /**
      * ISO order restriction
      */
-    ISO('d', "ISO order restriction"),
+    ISO_ORDER_RESTRICTION('d', "ISO order restriction"),
 
     /**
      * Odd lot order restriction
      */
-    ODD('e', "Odd lot order restriction"),
+    ODD_LOT_ORDER_RESTRICTION('e', "Odd lot order restriction"),
 
     /**
      * Mid-Point order restriction
      */
-    MID_POINT('f', "Mid-Point order restriction"),
+    MID_POINT_ORDER_RESTRICTION('f', "Mid-Point order restriction"),
 
     /**
      * Pre-Market order restriction
      */
-    PRE_MARKET('g', "Pre-Market order restriction"),
+    PRE_MARKET_ORDER_RESTRICTION('g', "Pre-Market order restriction"),
 
     /**
      * Post market order restriction
      */
-    POST_MARKET('h', "Post market order restriction"),
+    POST_MARKET_ORDER_RESTRICTION('h', "Post market order restriction"),
 
     /**
      * Short sale order restriction
      */
-    SHORT_SALE('i', "Short sale order restriction"),
+    SHORT_SALE_ORDER_RESTRICTION('i', "Short sale order restriction"),
 
     /**
      * On Open order restriction
      */
-    ON_OPEN('j', "On Open order restriction"),
+    ON_OPEN_ORDER_RESTRICTION('j', "On Open order restriction"),
 
     /**
      * On Close order restriction
      */
-    ON_CLOSE('k', "On Close order restriction"),
+    ON_CLOSE_ORDER_RESTRICTION('k', "On Close order restriction"),
 
     /**
      * Two sided quote reject
      */
-    TWO_SIDED('l', "Two sided quote reject"),
+    TWO_SIDED_QUOTE_REJECT('l', "Two sided quote reject"),
 
     /**
      * Exceeded shares limit
      */
-    EXCEEDED_M('m', "Exceeded shares limit"),
+    EXCEEDED_SHARES_LIMIT('m', "Exceeded shares limit"),
 
     /**
      * Exceeded dollar value limit
      */
-    EXCEEDED_N('n', "Exceeded dollar value limit");
+    EXCEEDED_DOLLAR_VALUE_LIMIT('n', "Exceeded dollar value limit");
 
     private final char wire;
 
@@ -189,23 +189,23 @@ public enum RejectedReason {
             case 'M' -> Optional.of(OUTSIDE_OF_PERMITTED_TIMES);
             case 'R' -> Optional.of(THIS_ORDER_IS_NOT_ALLOWED_IN_THIS_TYPE_OF_CROSS);
             case 'X' -> Optional.of(INVALID_PRICE);
-            case 'N' -> Optional.of(INVALID_MINIMUM);
+            case 'N' -> Optional.of(INVALID_MINIMUM_QUANTITY);
             case 'W' -> Optional.of(INVALID_MIDPOINT);
             case 'q' -> Optional.of(MIDPOINT_PEG_ORDERS_ARE_NOT_ACCEPTED);
-            case 'a' -> Optional.of(REJECT);
-            case 'b' -> Optional.of(EASY_TO_BORROW_ETB);
-            case 'c' -> Optional.of(RESTRICTED);
-            case 'd' -> Optional.of(ISO);
-            case 'e' -> Optional.of(ODD);
-            case 'f' -> Optional.of(MID_POINT);
-            case 'g' -> Optional.of(PRE_MARKET);
-            case 'h' -> Optional.of(POST_MARKET);
-            case 'i' -> Optional.of(SHORT_SALE);
-            case 'j' -> Optional.of(ON_OPEN);
-            case 'k' -> Optional.of(ON_CLOSE);
-            case 'l' -> Optional.of(TWO_SIDED);
-            case 'm' -> Optional.of(EXCEEDED_M);
-            case 'n' -> Optional.of(EXCEEDED_N);
+            case 'a' -> Optional.of(REJECT_ALL_ENABLED);
+            case 'b' -> Optional.of(EASY_TO_BORROW_REJECT);
+            case 'c' -> Optional.of(RESTRICTED_SYMBOL_LIST_REJECT);
+            case 'd' -> Optional.of(ISO_ORDER_RESTRICTION);
+            case 'e' -> Optional.of(ODD_LOT_ORDER_RESTRICTION);
+            case 'f' -> Optional.of(MID_POINT_ORDER_RESTRICTION);
+            case 'g' -> Optional.of(PRE_MARKET_ORDER_RESTRICTION);
+            case 'h' -> Optional.of(POST_MARKET_ORDER_RESTRICTION);
+            case 'i' -> Optional.of(SHORT_SALE_ORDER_RESTRICTION);
+            case 'j' -> Optional.of(ON_OPEN_ORDER_RESTRICTION);
+            case 'k' -> Optional.of(ON_CLOSE_ORDER_RESTRICTION);
+            case 'l' -> Optional.of(TWO_SIDED_QUOTE_REJECT);
+            case 'm' -> Optional.of(EXCEEDED_SHARES_LIMIT);
+            case 'n' -> Optional.of(EXCEEDED_DOLLAR_VALUE_LIMIT);
             default -> Optional.empty();
         };
     }

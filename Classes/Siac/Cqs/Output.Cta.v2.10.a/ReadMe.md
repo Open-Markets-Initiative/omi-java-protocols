@@ -52,7 +52,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `MarketWideCircuitBreakerDeclineLevelStatusMessage` | `messages.application` | `'K'` | 47 |
 | `MarketWideCircuitBreakerStatusMessage` | `messages.application` | `'L'` | 24 |
 | `ResetBlockSequenceNumberMessage` | `messages.application` | `'L'` | 22 |
-| `ShortQuoteMessage` | `messages.application` | `'Q'` | 43 |
+| `ShortQuoteMessage` | `messages.application` | `'Q'` | 37 |
 | `SpecialLongQuoteMessage` | `messages.application` | `'S'` | 116 |
 | `StartOfDayMessage` | `messages.application` | `'A'` | 22 |
 | `SymbolReferenceDataMessage` | `messages.application` | `'S'` | 205 |

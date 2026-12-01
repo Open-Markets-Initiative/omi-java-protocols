@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.psxequities.totalview.glimpse.v4_1.fields.ReasonField;
-import omi.nasdaq.psxequities.totalview.glimpse.v4_1.fields.ReservedField;
 import omi.nasdaq.psxequities.totalview.glimpse.v4_1.fields.StockField;
 import omi.nasdaq.psxequities.totalview.glimpse.v4_1.fields.TimestampNanosecondsField;
 import omi.nasdaq.psxequities.totalview.glimpse.v4_1.fields.TradingStateField;
@@ -38,6 +37,13 @@ public final class StockTradingActionMessage implements Message {
     public static final String NAME = "Stock Trading Action Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 13, 1 };
+
+    /**
      * Nanoseconds portion of the timestamp.
      */
     private final TimestampNanosecondsField timestampNanoseconds = new TimestampNanosecondsField();
@@ -53,11 +59,6 @@ public final class StockTradingActionMessage implements Message {
     private final TradingStateField tradingState = new TradingStateField();
 
     /**
-     * Reserved.
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * Trading Action reason.
      */
     private final ReasonField reason = new ReasonField();
@@ -65,7 +66,7 @@ public final class StockTradingActionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampNanoseconds, stock, tradingState, reserved, reason);
+    private final List<Field> fields = List.of(timestampNanoseconds, stock, tradingState, reason);
 
     private byte[] buffer;
 
@@ -99,15 +100,6 @@ public final class StockTradingActionMessage implements Message {
     }
 
     /**
-     * Reserved.
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
-    /**
      * Trading Action reason.
      *
      * @return the Reason field
@@ -134,7 +126,7 @@ public final class StockTradingActionMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -175,10 +167,7 @@ public final class StockTradingActionMessage implements Message {
             return false;
         }
         cursor += TradingStateField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         return reason.parse(data, cursor);
     }
 
@@ -189,7 +178,12 @@ public final class StockTradingActionMessage implements Message {
         cursor = timestampNanoseconds.encode(data, cursor);
         cursor = stock.encode(data, cursor);
         cursor = tradingState.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 14) {
+            System.arraycopy(buffer, 13, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = reason.encode(data, cursor);
         return cursor;
     }
@@ -274,7 +268,6 @@ public final class StockTradingActionMessage implements Message {
             case "TimestampNanoseconds" -> Optional.of(timestampNanoseconds);
             case "Stock" -> Optional.of(stock);
             case "TradingState" -> Optional.of(tradingState);
-            case "Reserved" -> Optional.of(reserved);
             case "Reason" -> Optional.of(reason);
             default -> Optional.empty();
         };

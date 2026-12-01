@@ -18,7 +18,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.PriceFormationF
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.ReasonField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.RptTimeField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SecurityIdField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.TextField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.TradeCaptureReportRejectV2ReturnBitfield10Field;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.TradeCaptureReportRejectV2ReturnBitfield11Field;
@@ -186,9 +186,9 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     private final NoSidesField noSides = new NoSidesField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Id Source
@@ -243,7 +243,7 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, tradeReportId, reason, text, numberOfReturnBitfields, tradeCaptureReportRejectV2ReturnBitfield1, tradeCaptureReportRejectV2ReturnBitfield2, tradeCaptureReportRejectV2ReturnBitfield3, tradeCaptureReportRejectV2ReturnBitfield4, tradeCaptureReportRejectV2ReturnBitfield5, tradeCaptureReportRejectV2ReturnBitfield6, tradeCaptureReportRejectV2ReturnBitfield7, tradeCaptureReportRejectV2ReturnBitfield8, tradeCaptureReportRejectV2ReturnBitfield9, tradeCaptureReportRejectV2ReturnBitfield10, tradeCaptureReportRejectV2ReturnBitfield11, tradeCaptureReportRejectV2ReturnBitfield12, tradeCaptureReportRejectV2ReturnBitfield13, tradeCaptureReportRejectV2ReturnBitfield14, tradeCaptureReportRejectV2ReturnBitfield15, tradeCaptureReportRejectV2ReturnBitfield16, tradeCaptureReportRejectV2ReturnBitfield17, tradeCaptureReportRejectV2ReturnBitfield18, noSides, symbolAlphanumeric, idSource, securityId, clearingFirm, orderQty, tradeReportTypeReturn, tradePublishIndicator, rptTime, priceFormation, algorithmicIndicator);
+    private final List<Field> fields = List.of(transactionTime, tradeReportId, reason, text, numberOfReturnBitfields, tradeCaptureReportRejectV2ReturnBitfield1, tradeCaptureReportRejectV2ReturnBitfield2, tradeCaptureReportRejectV2ReturnBitfield3, tradeCaptureReportRejectV2ReturnBitfield4, tradeCaptureReportRejectV2ReturnBitfield5, tradeCaptureReportRejectV2ReturnBitfield6, tradeCaptureReportRejectV2ReturnBitfield7, tradeCaptureReportRejectV2ReturnBitfield8, tradeCaptureReportRejectV2ReturnBitfield9, tradeCaptureReportRejectV2ReturnBitfield10, tradeCaptureReportRejectV2ReturnBitfield11, tradeCaptureReportRejectV2ReturnBitfield12, tradeCaptureReportRejectV2ReturnBitfield13, tradeCaptureReportRejectV2ReturnBitfield14, tradeCaptureReportRejectV2ReturnBitfield15, tradeCaptureReportRejectV2ReturnBitfield16, tradeCaptureReportRejectV2ReturnBitfield17, tradeCaptureReportRejectV2ReturnBitfield18, noSides, symbolLong, idSource, securityId, clearingFirm, orderQty, tradeReportTypeReturn, tradePublishIndicator, rptTime, priceFormation, algorithmicIndicator);
 
     private byte[] buffer;
 
@@ -466,12 +466,12 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -765,13 +765,13 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (tradeCaptureReportRejectV2ReturnBitfield2Present() && tradeCaptureReportRejectV2ReturnBitfield2.tradeCaptureReportRejectV2ReturnBitfield2Symbol());
     }
 
@@ -875,7 +875,7 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != tradeCaptureReportRejectV2ReturnBitfield1 || tradeCaptureReportRejectV2ReturnBitfield1Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield2 || tradeCaptureReportRejectV2ReturnBitfield2Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield3 || tradeCaptureReportRejectV2ReturnBitfield3Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield4 || tradeCaptureReportRejectV2ReturnBitfield4Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield5 || tradeCaptureReportRejectV2ReturnBitfield5Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield6 || tradeCaptureReportRejectV2ReturnBitfield6Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield7 || tradeCaptureReportRejectV2ReturnBitfield7Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield8 || tradeCaptureReportRejectV2ReturnBitfield8Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield9 || tradeCaptureReportRejectV2ReturnBitfield9Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield10 || tradeCaptureReportRejectV2ReturnBitfield10Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield11 || tradeCaptureReportRejectV2ReturnBitfield11Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield12 || tradeCaptureReportRejectV2ReturnBitfield12Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield13 || tradeCaptureReportRejectV2ReturnBitfield13Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield14 || tradeCaptureReportRejectV2ReturnBitfield14Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield15 || tradeCaptureReportRejectV2ReturnBitfield15Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield16 || tradeCaptureReportRejectV2ReturnBitfield16Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield17 || tradeCaptureReportRejectV2ReturnBitfield17Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield18 || tradeCaptureReportRejectV2ReturnBitfield18Present()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != orderQty || orderQtyPresent()) && (field != tradeReportTypeReturn || tradeReportTypeReturnPresent()) && (field != tradePublishIndicator || tradePublishIndicatorPresent()) && (field != rptTime || rptTimePresent()) && (field != priceFormation || priceFormationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent());
+        return (field != tradeCaptureReportRejectV2ReturnBitfield1 || tradeCaptureReportRejectV2ReturnBitfield1Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield2 || tradeCaptureReportRejectV2ReturnBitfield2Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield3 || tradeCaptureReportRejectV2ReturnBitfield3Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield4 || tradeCaptureReportRejectV2ReturnBitfield4Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield5 || tradeCaptureReportRejectV2ReturnBitfield5Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield6 || tradeCaptureReportRejectV2ReturnBitfield6Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield7 || tradeCaptureReportRejectV2ReturnBitfield7Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield8 || tradeCaptureReportRejectV2ReturnBitfield8Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield9 || tradeCaptureReportRejectV2ReturnBitfield9Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield10 || tradeCaptureReportRejectV2ReturnBitfield10Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield11 || tradeCaptureReportRejectV2ReturnBitfield11Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield12 || tradeCaptureReportRejectV2ReturnBitfield12Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield13 || tradeCaptureReportRejectV2ReturnBitfield13Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield14 || tradeCaptureReportRejectV2ReturnBitfield14Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield15 || tradeCaptureReportRejectV2ReturnBitfield15Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield16 || tradeCaptureReportRejectV2ReturnBitfield16Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield17 || tradeCaptureReportRejectV2ReturnBitfield17Present()) && (field != tradeCaptureReportRejectV2ReturnBitfield18 || tradeCaptureReportRejectV2ReturnBitfield18Present()) && (field != symbolLong || symbolLongPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != orderQty || orderQtyPresent()) && (field != tradeReportTypeReturn || tradeReportTypeReturnPresent()) && (field != tradePublishIndicator || tradePublishIndicatorPresent()) && (field != rptTime || rptTimePresent()) && (field != priceFormation || priceFormationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent());
     }
 
     /**
@@ -893,7 +893,7 @@ public final class TradeCaptureReportRejectV2Message implements Message {
     @Override
     public int byteLength() {
         giveEntryInputs();
-        return MINIMUM_BYTE_LENGTH + (tradeCaptureReportRejectV2ReturnBitfield1Present() ? TradeCaptureReportRejectV2ReturnBitfield1Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield2Present() ? TradeCaptureReportRejectV2ReturnBitfield2Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield3Present() ? TradeCaptureReportRejectV2ReturnBitfield3Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield4Present() ? TradeCaptureReportRejectV2ReturnBitfield4Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield5Present() ? TradeCaptureReportRejectV2ReturnBitfield5Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield6Present() ? TradeCaptureReportRejectV2ReturnBitfield6Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield7Present() ? TradeCaptureReportRejectV2ReturnBitfield7Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield8Present() ? TradeCaptureReportRejectV2ReturnBitfield8Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield9Present() ? TradeCaptureReportRejectV2ReturnBitfield9Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield10Present() ? TradeCaptureReportRejectV2ReturnBitfield10Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield11Present() ? TradeCaptureReportRejectV2ReturnBitfield11Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield12Present() ? TradeCaptureReportRejectV2ReturnBitfield12Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield13Present() ? TradeCaptureReportRejectV2ReturnBitfield13Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield14Present() ? TradeCaptureReportRejectV2ReturnBitfield14Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield15Present() ? TradeCaptureReportRejectV2ReturnBitfield15Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield16Present() ? TradeCaptureReportRejectV2ReturnBitfield16Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield17Present() ? TradeCaptureReportRejectV2ReturnBitfield17Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield18Present() ? TradeCaptureReportRejectV2ReturnBitfield18Field.BYTE_LENGTH : 0) + tradeCaptureReportRejectV2TrdCapAckSideGrp.byteLength() + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (tradeReportTypeReturnPresent() ? TradeReportTypeReturnField.BYTE_LENGTH : 0) + (tradePublishIndicatorPresent() ? TradePublishIndicatorField.BYTE_LENGTH : 0) + (rptTimePresent() ? RptTimeField.BYTE_LENGTH : 0) + (priceFormationPresent() ? PriceFormationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (tradeCaptureReportRejectV2ReturnBitfield1Present() ? TradeCaptureReportRejectV2ReturnBitfield1Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield2Present() ? TradeCaptureReportRejectV2ReturnBitfield2Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield3Present() ? TradeCaptureReportRejectV2ReturnBitfield3Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield4Present() ? TradeCaptureReportRejectV2ReturnBitfield4Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield5Present() ? TradeCaptureReportRejectV2ReturnBitfield5Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield6Present() ? TradeCaptureReportRejectV2ReturnBitfield6Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield7Present() ? TradeCaptureReportRejectV2ReturnBitfield7Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield8Present() ? TradeCaptureReportRejectV2ReturnBitfield8Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield9Present() ? TradeCaptureReportRejectV2ReturnBitfield9Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield10Present() ? TradeCaptureReportRejectV2ReturnBitfield10Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield11Present() ? TradeCaptureReportRejectV2ReturnBitfield11Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield12Present() ? TradeCaptureReportRejectV2ReturnBitfield12Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield13Present() ? TradeCaptureReportRejectV2ReturnBitfield13Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield14Present() ? TradeCaptureReportRejectV2ReturnBitfield14Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield15Present() ? TradeCaptureReportRejectV2ReturnBitfield15Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield16Present() ? TradeCaptureReportRejectV2ReturnBitfield16Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield17Present() ? TradeCaptureReportRejectV2ReturnBitfield17Field.BYTE_LENGTH : 0) + (tradeCaptureReportRejectV2ReturnBitfield18Present() ? TradeCaptureReportRejectV2ReturnBitfield18Field.BYTE_LENGTH : 0) + tradeCaptureReportRejectV2TrdCapAckSideGrp.byteLength() + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (tradeReportTypeReturnPresent() ? TradeReportTypeReturnField.BYTE_LENGTH : 0) + (tradePublishIndicatorPresent() ? TradePublishIndicatorField.BYTE_LENGTH : 0) + (rptTimePresent() ? RptTimeField.BYTE_LENGTH : 0) + (priceFormationPresent() ? PriceFormationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -981,7 +981,7 @@ public final class TradeCaptureReportRejectV2Message implements Message {
         }
         cursor += 1;
         cursor += tradeCaptureReportRejectV2TrdCapAckSideGrp.byteLength();
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (idSourcePresent()) {
@@ -1235,11 +1235,11 @@ public final class TradeCaptureReportRejectV2Message implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1387,8 +1387,8 @@ public final class TradeCaptureReportRejectV2Message implements Message {
         if (tradeCaptureReportRejectV2ReturnBitfield18Present() != tradeCaptureReportRejectV2ReturnBitfield18.hasValue()) {
             throw new IllegalStateException(tradeCaptureReportRejectV2ReturnBitfield18.hasValue() ? "tradeCaptureReportRejectV2ReturnBitfield18 holds a value the fields before it leave off the wire" : "tradeCaptureReportRejectV2ReturnBitfield18 holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (idSourcePresent() != idSource.hasValue()) {
             throw new IllegalStateException(idSource.hasValue() ? "idSource holds a value the fields before it leave off the wire" : "idSource holds no value, though the fields before it put it on the wire");
@@ -1485,8 +1485,8 @@ public final class TradeCaptureReportRejectV2Message implements Message {
         }
         cursor = noSides.encode(data, cursor);
         cursor = tradeCaptureReportRejectV2TrdCapAckSideGrp.encode(data, cursor);
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (idSourcePresent()) {
             cursor = idSource.encode(data, cursor);
@@ -1664,8 +1664,8 @@ public final class TradeCaptureReportRejectV2Message implements Message {
         if (!tradeCaptureReportRejectV2TrdCapAckSideGrp.isDecoded()) {
             return Optional.of(tradeCaptureReportRejectV2TrdCapAckSideGrp.failedEntry().flatMap(TradeCaptureReportRejectV2TrdCapAckSideGrpEntry::failedAt).orElse(noSides));
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (idSourcePresent() && !idSource.isDecoded()) {
             return Optional.of(idSource);
@@ -1729,7 +1729,7 @@ public final class TradeCaptureReportRejectV2Message implements Message {
             case "TradeCaptureReportRejectV2ReturnBitfield17" -> Optional.of(tradeCaptureReportRejectV2ReturnBitfield17);
             case "TradeCaptureReportRejectV2ReturnBitfield18" -> Optional.of(tradeCaptureReportRejectV2ReturnBitfield18);
             case "NoSides" -> Optional.of(noSides);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "IdSource" -> Optional.of(idSource);
             case "SecurityId" -> Optional.of(securityId);
             case "ClearingFirm" -> Optional.of(clearingFirm);

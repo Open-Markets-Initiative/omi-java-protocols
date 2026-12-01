@@ -12,7 +12,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdFiel
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientSendTimeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.CtiCodeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.CustomerOrderHandlingInstructionField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MinQtyField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MpIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OperatorIdField;
@@ -90,7 +90,7 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
      * Limit price of the order
@@ -98,7 +98,7 @@ public final class NewOrderRequestMessage implements Message {
     private final PriceField price = new PriceField();
 
     /**
-     * Stop Order Trigger Price, Ignored if not a stop order
+     * Stop Order Trigger Price. Ignored if not a stop order.
      */
     private final StopOrderTriggerPriceField stopOrderTriggerPrice = new StopOrderTriggerPriceField();
 
@@ -175,7 +175,7 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clientSendTime, mpId, operatorId, operatorLocation, account, clientOrderId, instrumentIdBinaryU, price, stopOrderTriggerPrice, sizeBinaryU, orderInstructions, timeInForce, orderType, selfTradeProtection, selfTradeProtectionGroup, purgeGroup, customerOrderHandlingInstruction, additionalOrderIndicators, minQty, orderExpiryDate, tradingCollarDollarValue, ctiCode, textMemo);
+    private final List<Field> fields = List.of(clientSendTime, mpId, operatorId, operatorLocation, account, clientOrderId, instrumentId, price, stopOrderTriggerPrice, sizeBinaryU, orderInstructions, timeInForce, orderType, selfTradeProtection, selfTradeProtectionGroup, purgeGroup, customerOrderHandlingInstruction, additionalOrderIndicators, minQty, orderExpiryDate, tradingCollarDollarValue, ctiCode, textMemo);
 
     private byte[] buffer;
 
@@ -238,10 +238,10 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
@@ -254,7 +254,7 @@ public final class NewOrderRequestMessage implements Message {
     }
 
     /**
-     * Stop Order Trigger Price, Ignored if not a stop order
+     * Stop Order Trigger Price. Ignored if not a stop order.
      *
      * @return the StopOrderTriggerPrice field
      */
@@ -459,10 +459,10 @@ public final class NewOrderRequestMessage implements Message {
             return false;
         }
         cursor += ClientOrderIdField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!price.parse(data, cursor)) {
             return false;
         }
@@ -541,7 +541,7 @@ public final class NewOrderRequestMessage implements Message {
         cursor = operatorLocation.encode(data, cursor);
         cursor = account.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = stopOrderTriggerPrice.encode(data, cursor);
         cursor = sizeBinaryU.encode(data, cursor);
@@ -650,7 +650,7 @@ public final class NewOrderRequestMessage implements Message {
             case "OperatorLocation" -> Optional.of(operatorLocation);
             case "Account" -> Optional.of(account);
             case "ClientOrderId" -> Optional.of(clientOrderId);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "Price" -> Optional.of(price);
             case "StopOrderTriggerPrice" -> Optional.of(stopOrderTriggerPrice);
             case "SizeBinaryU" -> Optional.of(sizeBinaryU);

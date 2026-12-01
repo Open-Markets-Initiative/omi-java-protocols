@@ -47,7 +47,7 @@ public final class OptionsTradeCancelMessage implements Message {
     private final SeriesSeqNumField seriesSeqNum = new SeriesSeqNumField();
 
     /**
-     * Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
+     * Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
      */
     private final TradeIdField tradeId = new TradeIdField();
 
@@ -88,7 +88,7 @@ public final class OptionsTradeCancelMessage implements Message {
     }
 
     /**
-     * Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
+     * Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
      *
      * @return the TradeId field
      */

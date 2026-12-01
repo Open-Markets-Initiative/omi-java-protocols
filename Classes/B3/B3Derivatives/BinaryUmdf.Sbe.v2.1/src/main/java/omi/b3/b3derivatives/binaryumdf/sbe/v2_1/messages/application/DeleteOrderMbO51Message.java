@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MatchEventIndicatorField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MdCorporateOffsetPriceOptionalField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MdEntryPositionNoField;
-import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MdEntrySizeQuantityField;
+import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MdEntrySizeField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.MdEntryTypeField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.RptSeqField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v2_1.fields.SecondaryOrderIdField;
@@ -66,7 +66,7 @@ public final class DeleteOrderMbO51Message implements Message {
     /**
      * mDEntrySize
      */
-    private final MdEntrySizeQuantityField mdEntrySizeQuantity = new MdEntrySizeQuantityField();
+    private final MdEntrySizeField mdEntrySize = new MdEntrySizeField();
 
     /**
      * secondaryOrderID
@@ -91,7 +91,7 @@ public final class DeleteOrderMbO51Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityId, matchEventIndicator, mdEntryType, mdEntryPositionNo, mdEntrySizeQuantity, secondaryOrderId, transactTime, rptSeq, mdCorporateOffsetPriceOptional);
+    private final List<Field> fields = List.of(securityId, matchEventIndicator, mdEntryType, mdEntryPositionNo, mdEntrySize, secondaryOrderId, transactTime, rptSeq, mdCorporateOffsetPriceOptional);
 
     private byte[] buffer;
 
@@ -136,10 +136,10 @@ public final class DeleteOrderMbO51Message implements Message {
     /**
      * mDEntrySize
      *
-     * @return the MdEntrySizeQuantity field
+     * @return the MdEntrySize field
      */
-    public MdEntrySizeQuantityField mdEntrySizeQuantity() {
-        return mdEntrySizeQuantity;
+    public MdEntrySizeField mdEntrySize() {
+        return mdEntrySize;
     }
 
     /**
@@ -201,7 +201,7 @@ public final class DeleteOrderMbO51Message implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -243,10 +243,10 @@ public final class DeleteOrderMbO51Message implements Message {
             return false;
         }
         cursor += MdEntryPositionNoField.BYTE_LENGTH;
-        if (!mdEntrySizeQuantity.parse(data, cursor)) {
+        if (!mdEntrySize.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntrySizeQuantityField.BYTE_LENGTH;
+        cursor += MdEntrySizeField.BYTE_LENGTH;
         if (!secondaryOrderId.parse(data, cursor)) {
             return false;
         }
@@ -282,7 +282,7 @@ public final class DeleteOrderMbO51Message implements Message {
         }
         cursor += 1;
         cursor = mdEntryPositionNo.encode(data, cursor);
-        cursor = mdEntrySizeQuantity.encode(data, cursor);
+        cursor = mdEntrySize.encode(data, cursor);
         cursor = secondaryOrderId.encode(data, cursor);
         cursor = transactTime.encode(data, cursor);
         cursor = rptSeq.encode(data, cursor);
@@ -371,7 +371,7 @@ public final class DeleteOrderMbO51Message implements Message {
             case "MatchEventIndicator" -> Optional.of(matchEventIndicator);
             case "MdEntryType" -> Optional.of(mdEntryType);
             case "MdEntryPositionNo" -> Optional.of(mdEntryPositionNo);
-            case "MdEntrySizeQuantity" -> Optional.of(mdEntrySizeQuantity);
+            case "MdEntrySize" -> Optional.of(mdEntrySize);
             case "SecondaryOrderId" -> Optional.of(secondaryOrderId);
             case "TransactTime" -> Optional.of(transactTime);
             case "RptSeq" -> Optional.of(rptSeq);

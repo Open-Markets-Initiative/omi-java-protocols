@@ -22,7 +22,12 @@ public enum TradingCapacity {
     /**
      * Any other capacity
      */
-    AOTC((short) 2, "Any other capacity");
+    AOTC((short) 2, "Any other capacity"),
+
+    /**
+     * tradingCapacity
+     */
+    NO_VALUE((short) 255, "tradingCapacity");
 
     private final short wire;
 
@@ -62,6 +67,7 @@ public enum TradingCapacity {
             case 0 -> Optional.of(DEAL);
             case 1 -> Optional.of(MTCH);
             case 2 -> Optional.of(AOTC);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

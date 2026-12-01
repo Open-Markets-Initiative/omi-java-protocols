@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.IndexPriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.InstrumentIdField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.MarkPriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.MaxBuyPriceField;
@@ -25,7 +24,7 @@ public final class InstrumentInfoMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 40;
+    public static final int BYTE_LENGTH = 32;
 
     /**
      * This message's declared name.
@@ -48,11 +47,6 @@ public final class InstrumentInfoMessage implements Message {
     private final MaxBuyPriceField maxBuyPrice = new MaxBuyPriceField();
 
     /**
-     * indexPrice
-     */
-    private final IndexPriceField indexPrice = new IndexPriceField();
-
-    /**
      * markPrice
      */
     private final MarkPriceField markPrice = new MarkPriceField();
@@ -60,7 +54,7 @@ public final class InstrumentInfoMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, minSellPrice, maxBuyPrice, indexPrice, markPrice);
+    private final List<Field> fields = List.of(instrumentId, minSellPrice, maxBuyPrice, markPrice);
 
     private byte[] buffer;
 
@@ -91,15 +85,6 @@ public final class InstrumentInfoMessage implements Message {
      */
     public MaxBuyPriceField maxBuyPrice() {
         return maxBuyPrice;
-    }
-
-    /**
-     * indexPrice
-     *
-     * @return the IndexPrice field
-     */
-    public IndexPriceField indexPrice() {
-        return indexPrice;
     }
 
     /**
@@ -170,10 +155,6 @@ public final class InstrumentInfoMessage implements Message {
             return false;
         }
         cursor += MaxBuyPriceField.BYTE_LENGTH;
-        if (!indexPrice.parse(data, cursor)) {
-            return false;
-        }
-        cursor += IndexPriceField.BYTE_LENGTH;
         return markPrice.parse(data, cursor);
     }
 
@@ -184,7 +165,6 @@ public final class InstrumentInfoMessage implements Message {
         cursor = instrumentId.encode(data, cursor);
         cursor = minSellPrice.encode(data, cursor);
         cursor = maxBuyPrice.encode(data, cursor);
-        cursor = indexPrice.encode(data, cursor);
         cursor = markPrice.encode(data, cursor);
         return cursor;
     }
@@ -269,7 +249,6 @@ public final class InstrumentInfoMessage implements Message {
             case "InstrumentId" -> Optional.of(instrumentId);
             case "MinSellPrice" -> Optional.of(minSellPrice);
             case "MaxBuyPrice" -> Optional.of(maxBuyPrice);
-            case "IndexPrice" -> Optional.of(indexPrice);
             case "MarkPrice" -> Optional.of(markPrice);
             default -> Optional.empty();
         };

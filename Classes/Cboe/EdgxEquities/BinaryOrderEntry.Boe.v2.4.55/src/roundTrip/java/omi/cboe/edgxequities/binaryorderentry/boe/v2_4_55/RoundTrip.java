@@ -40,22 +40,22 @@ public final class RoundTrip {
     public static void main(String[] args) {
         checkGrouped(CancelOrderMessage::new, RoundTrip::wire0, true, true, false, 1, 0);
         checkGrouped(CancelRejectedMessage::new, RoundTrip::wire1, true, true, false, 1, 0);
-        check(LoginRequestMessage::new);
-        check(LoginResponseMessage::new);
-        check(LogoutMessage::new);
+        checkGrouped(LoginRequestMessage::new, RoundTrip::wire2, true, true, true, 8, 0);
+        checkGrouped(LoginResponseMessage::new, RoundTrip::wire3, true, true, true, 8, 0);
+        checkGrouped(LogoutMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
         check(MassCancelAcknowledgmentMessage::new);
-        checkGrouped(ModifyOrderMessage::new, RoundTrip::wire2, true, true, false, 1, 0);
-        checkGrouped(NewOrderMessage::new, RoundTrip::wire3, true, true, false, 1, 0);
-        checkGrouped(OrderAcknowledgmentMessage::new, RoundTrip::wire4, true, true, false, 1, 0);
-        checkGrouped(OrderCancelledMessage::new, RoundTrip::wire5, true, true, false, 1, 0);
-        checkGrouped(OrderExecutionMessage::new, RoundTrip::wire6, true, true, false, 1, 0);
-        checkGrouped(OrderModifiedMessage::new, RoundTrip::wire7, true, true, false, 1, 0);
-        checkGrouped(OrderRejectedMessage::new, RoundTrip::wire8, true, true, false, 1, 0);
-        checkGrouped(OrderRestatedMessage::new, RoundTrip::wire9, true, true, false, 1, 0);
-        checkGrouped(PurgeOrdersMessage::new, RoundTrip::wire10, true, true, false, 1, 0);
-        checkGrouped(PurgeRejectedMessage::new, RoundTrip::wire11, true, true, false, 1, 0);
-        checkGrouped(TradeCancelOrCorrectMessage::new, RoundTrip::wire12, true, true, false, 1, 0);
-        checkGrouped(UserModifyRejectedMessage::new, RoundTrip::wire13, true, true, false, 1, 0);
+        checkGrouped(ModifyOrderMessage::new, RoundTrip::wire5, true, true, false, 1, 0);
+        checkGrouped(NewOrderMessage::new, RoundTrip::wire6, true, true, false, 1, 0);
+        checkGrouped(OrderAcknowledgmentMessage::new, RoundTrip::wire7, true, true, false, 1, 0);
+        checkGrouped(OrderCancelledMessage::new, RoundTrip::wire8, true, true, false, 1, 0);
+        checkGrouped(OrderExecutionMessage::new, RoundTrip::wire9, true, true, false, 1, 0);
+        checkGrouped(OrderModifiedMessage::new, RoundTrip::wire10, true, true, false, 1, 0);
+        checkGrouped(OrderRejectedMessage::new, RoundTrip::wire11, true, true, false, 1, 0);
+        checkGrouped(OrderRestatedMessage::new, RoundTrip::wire12, true, true, false, 1, 0);
+        checkGrouped(PurgeOrdersMessage::new, RoundTrip::wire13, true, true, true, 1, 0);
+        checkGrouped(PurgeRejectedMessage::new, RoundTrip::wire14, true, true, false, 1, 0);
+        checkGrouped(TradeCancelOrCorrectMessage::new, RoundTrip::wire15, true, true, false, 1, 0);
+        checkGrouped(UserModifyRejectedMessage::new, RoundTrip::wire16, true, true, false, 1, 0);
         check(LogoutRequestMessage::new);
         check(ClientHeartbeatMessage::new);
         check(ServerHeartbeatMessage::new);
@@ -161,7 +161,7 @@ public final class RoundTrip {
     private static byte[] wire0(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 20);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 1L : 0L, 1, true);
         }
@@ -181,7 +181,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -280,9 +280,192 @@ public final class RoundTrip {
 
     private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 10);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            int pick0 = random.nextInt(2);
+            random(wire, random, 2);
+            count(wire, new long[] { 128L, 129L }[pick0], 1, false);
+            if (pick0 == 0) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                    random(wire, random, 4);
+                }
+            } else if (pick0 == 1) {
+                random(wire, random, 1);
+                count(wire, entries > 0 ? 19L : 0L, 1, false);
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+            }
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire3(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, 60);
+        random(wire, random, 1);
+        random(wire, random, 4);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 1);
+            random(wire, random, 4);
+        }
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            int pick1 = random.nextInt(2);
+            random(wire, random, 2);
+            count(wire, new long[] { 128L, 129L }[pick1], 1, false);
+            if (pick1 == 0) {
+                random(wire, random, 1);
+                count(wire, count, 1, false);
+                for (int entry1 = 0; entry1 < entries; entry1++) {
+                    random(wire, random, 1);
+                    random(wire, random, 4);
+                }
+            } else if (pick1 == 1) {
+                random(wire, random, 1);
+                count(wire, entries > 0 ? 19L : 0L, 1, false);
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+                if (entries > 0) {
+                    random(wire, random, 1);
+                }
+            }
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire4(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, 60);
+        random(wire, random, 4);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 1);
+            random(wire, random, 4);
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire5(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 20);
         random(wire, random, 20);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 253L : 0L, 1, true);
         }
@@ -322,12 +505,12 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire3(Random random, int entries, long count) {
+    private static byte[] wire6(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 4);
-        count(wire, entries > 0 ? 10L : 0L, 1, true);
+        count(wire, entries > 0 ? 10L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 255L : 0L, 1, true);
         }
@@ -460,13 +643,13 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire4(Random random, int entries, long count) {
+    private static byte[] wire7(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -647,13 +830,13 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire5(Random random, int entries, long count) {
+    private static byte[] wire8(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -822,7 +1005,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire6(Random random, int entries, long count) {
+    private static byte[] wire9(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
@@ -834,7 +1017,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 4);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -982,13 +1165,13 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire7(Random random, int entries, long count) {
+    private static byte[] wire10(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1157,14 +1340,14 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire8(Random random, int entries, long count) {
+    private static byte[] wire11(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1306,14 +1489,14 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire9(Random random, int entries, long count) {
+    private static byte[] wire12(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 127L : 0L, 1, true);
         }
@@ -1485,15 +1668,19 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire10(Random random, int entries, long count) {
+    private static byte[] wire13(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 1);
-        count(wire, entries > 0 ? 2L : 0L, 1, true);
+        count(wire, entries > 0 ? 2L : 0L, 1, false);
         if (entries > 0) {
             count(wire, entries > 0 ? 21L : 0L, 1, true);
         }
         if (entries > 0) {
             count(wire, entries > 0 ? 131L : 0L, 1, true);
+        }
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 2);
         }
         if (entries > 0) {
             random(wire, random, 4);
@@ -1516,13 +1703,13 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire11(Random random, int entries, long count) {
+    private static byte[] wire14(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             random(wire, random, 1);
         }
@@ -1586,7 +1773,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire12(Random random, int entries, long count) {
+    private static byte[] wire15(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
@@ -1601,7 +1788,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 8);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             random(wire, random, 1);
         }
@@ -1674,14 +1861,14 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire13(Random random, int entries, long count) {
+    private static byte[] wire16(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 1);
-        count(wire, entries > 0 ? 19L : 0L, 1, true);
+        count(wire, entries > 0 ? 19L : 0L, 1, false);
         if (entries > 0) {
             random(wire, random, 1);
         }

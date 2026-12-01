@@ -53,7 +53,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `FixingIndicativePriceMessage` | `messages.application` | `'0'` | 25 |
 | `FixingLockdownMessage` | `messages.application` | `'4'` | 78 |
 | `FixingTransitionMessage` | `messages.application` | `'3'` | 25 |
-| `FragmentWrapperMessage` | `messages.application` | `'Z'` | 15 |
+| `FragmentWrapperMessage` | `messages.application` | `'Z'` | 6 |
 | `IndexPricesMessage` | `messages.application` | `'z'` | 64 |
 | `IntervalPriceLimitNotificationMessage` | `messages.application` | `'V'` | 34 |
 | `InvestigatedTradeMessage` | `messages.application` | `'H'` | 37 |

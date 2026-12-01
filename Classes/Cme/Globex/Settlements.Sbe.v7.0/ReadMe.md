@@ -61,7 +61,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `MdIncrementalRefreshHighLow` | `messages.application` |  | 11 |
 | `MdIncrementalRefreshSettle` | `messages.application` |  | 11 |
 | `MdIncrementalRefreshVoi` | `messages.application` |  | 11 |
-| `AdminHeartbeat` | `messages.application` |  | 0 |
+| `AdminHeartbeat` | `messages.session` |  | 0 |
 
 ## Verification
 

@@ -53,7 +53,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `SecurityListRequest` | `messages.application` |  | 11 |
 | `SecurityStatusRequest` | `messages.application` |  | 11 |
 | `Terminate` | `messages.application` |  | 70 |
-| `SubscriberHeartbeat` | `messages.application` |  | 0 |
+| `SubscriberHeartbeat` | `messages.session` |  | 0 |
 
 ## Verification
 

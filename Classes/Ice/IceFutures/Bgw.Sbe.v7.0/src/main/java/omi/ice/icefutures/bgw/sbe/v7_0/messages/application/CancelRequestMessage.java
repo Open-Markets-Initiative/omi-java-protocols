@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -35,7 +35,7 @@ public final class CancelRequestMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * originatorUserID
@@ -50,17 +50,17 @@ public final class CancelRequestMessage implements Message {
     /**
      * origClOrdID
      */
-    private final OrigClOrdIDIntField origClOrdIDInt = new OrigClOrdIDIntField();
+    private final OrigClOrdIdField origClOrdId = new OrigClOrdIdField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolInt, originatorUserId, clOrdId, origClOrdIDInt, sideSideEnum);
+    private final List<Field> fields = List.of(symbol, originatorUserId, clOrdId, origClOrdId, side);
 
     private byte[] buffer;
 
@@ -69,10 +69,10 @@ public final class CancelRequestMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
@@ -96,19 +96,19 @@ public final class CancelRequestMessage implements Message {
     /**
      * origClOrdID
      *
-     * @return the OrigClOrdIDInt field
+     * @return the OrigClOrdId field
      */
-    public OrigClOrdIDIntField origClOrdIDInt() {
-        return origClOrdIDInt;
+    public OrigClOrdIdField origClOrdId() {
+        return origClOrdId;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     @Override
@@ -158,10 +158,10 @@ public final class CancelRequestMessage implements Message {
         }
 
         int cursor = offset;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
+        cursor += SymbolField.BYTE_LENGTH;
         if (!originatorUserId.parse(data, cursor)) {
             return false;
         }
@@ -170,22 +170,22 @@ public final class CancelRequestMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!origClOrdIDInt.parse(data, cursor)) {
+        if (!origClOrdId.parse(data, cursor)) {
             return false;
         }
-        cursor += OrigClOrdIDIntField.BYTE_LENGTH;
-        return sideSideEnum.parse(data, cursor);
+        cursor += OrigClOrdIdField.BYTE_LENGTH;
+        return side.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = symbolInt.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
         cursor = originatorUserId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = origClOrdIDInt.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = origClOrdId.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         return cursor;
     }
 
@@ -266,11 +266,11 @@ public final class CancelRequestMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SymbolInt" -> Optional.of(symbolInt);
+            case "Symbol" -> Optional.of(symbol);
             case "OriginatorUserId" -> Optional.of(originatorUserId);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "OrigClOrdIDInt" -> Optional.of(origClOrdIDInt);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
+            case "OrigClOrdId" -> Optional.of(origClOrdId);
+            case "Side" -> Optional.of(side);
             default -> Optional.empty();
         };
     }

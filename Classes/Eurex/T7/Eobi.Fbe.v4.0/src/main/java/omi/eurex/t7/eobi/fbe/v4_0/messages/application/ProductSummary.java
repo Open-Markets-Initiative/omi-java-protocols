@@ -31,7 +31,7 @@ public final class ProductSummary implements Message {
     public static final String NAME = "Product Summary";
 
     /**
-     * Last Msg Seq Num Processed
+     * Last message sequence number that was processed, regardless of message type
      */
     private final LastMsgSeqNumProcessedField lastMsgSeqNumProcessed = new LastMsgSeqNumProcessedField();
 
@@ -65,7 +65,7 @@ public final class ProductSummary implements Message {
     private boolean decoded;
 
     /**
-     * Last Msg Seq Num Processed
+     * Last message sequence number that was processed, regardless of message type
      *
      * @return the LastMsgSeqNumProcessed field
      */

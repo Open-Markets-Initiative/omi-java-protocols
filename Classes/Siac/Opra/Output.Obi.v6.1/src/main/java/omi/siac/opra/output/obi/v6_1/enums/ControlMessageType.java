@@ -52,37 +52,7 @@ public enum ControlMessageType {
     /**
      * Disaster Recovery Data Center Activation
      */
-    DISASTER_RECOVERY_DATA_CENTER_ACTIVATION('P', "Disaster Recovery Data Center Activation"),
-
-    /**
-     * Start of Test Cycle
-     */
-    START_OF_TEST_CYCLE('A', "Start of Test Cycle"),
-
-    /**
-     * End of Test Cycle
-     */
-    END_OF_TEST_CYCLE('B', "End of Test Cycle"),
-
-    /**
-     * Good Morning
-     */
-    GOOD_MORNING('D', "Good Morning"),
-
-    /**
-     * Early Market Close
-     */
-    EARLY_MARKET_CLOSE('G', "Early Market Close"),
-
-    /**
-     * End of Transaction Reporting
-     */
-    END_OF_TRANSACTION_REPORTING('H', "End of Transaction Reporting"),
-
-    /**
-     * Good Night
-     */
-    GOOD_NIGHT('I', "Good Night");
+    DISASTER_RECOVERY_DATA_CENTER_ACTIVATION('P', "Disaster Recovery Data Center Activation");
 
     private final char wire;
 
@@ -128,12 +98,6 @@ public enum ControlMessageType {
             case 'M' -> Optional.of(END_OF_OPEN_INTEREST);
             case 'N' -> Optional.of(LINE_INTEGRITY);
             case 'P' -> Optional.of(DISASTER_RECOVERY_DATA_CENTER_ACTIVATION);
-            case 'A' -> Optional.of(START_OF_TEST_CYCLE);
-            case 'B' -> Optional.of(END_OF_TEST_CYCLE);
-            case 'D' -> Optional.of(GOOD_MORNING);
-            case 'G' -> Optional.of(EARLY_MARKET_CLOSE);
-            case 'H' -> Optional.of(END_OF_TRANSACTION_REPORTING);
-            case 'I' -> Optional.of(GOOD_NIGHT);
             default -> Optional.empty();
         };
     }

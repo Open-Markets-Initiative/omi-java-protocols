@@ -46,7 +46,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `SecurityGroupStatusMessage` | `messages.application` |  | 38 |
 | `SequenceResetMessage` | `messages.application` |  | 4 |
 | `TradingSessionStatusMessage` | `messages.application` |  | 48 |
-| `HeartbeatMessage` | `messages.application` |  | 0 |
+| `HeartbeatMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

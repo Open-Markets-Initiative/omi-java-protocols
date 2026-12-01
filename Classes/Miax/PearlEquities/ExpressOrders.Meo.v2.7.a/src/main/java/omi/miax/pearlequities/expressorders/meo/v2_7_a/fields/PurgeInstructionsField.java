@@ -9,35 +9,28 @@ import omi.miax.pearlequities.expressorders.meo.v2_7_a.types.PrintOptions;
 /**
  * Asp flags
  *
- * <p>A 2-byte packed bitfield; each accessor masks its own bit range out of the container.</p>
+ * <p>A 1-byte packed bitfield; each accessor masks its own bit range out of the container.</p>
  */
 public final class PurgeInstructionsField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 2;
+    public static final int BYTE_LENGTH = 1;
 
     /**
      * This field's declared name.
      */
     public static final String NAME = "PurgeInstructions";
 
-    /**
-     * Whether the container is stored least significant byte first.
-     *
-     * <p>A bitfield container carries an endianness trait only when the model states one; absent that, the bitfield convention of least significant byte first applies.</p>
-     */
-    public static final boolean LITTLE_ENDIAN = true;
-
-    private short value;
+    private byte value;
 
     /**
      * Returns the whole bitfield container. Prefer the named accessors below.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public short value() {
+    public byte value() {
         return value;
     }
 
@@ -46,7 +39,7 @@ public final class PurgeInstructionsField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(short value) {
+    public void value(byte value) {
         this.value = value;
         markSet(true);
     }
@@ -63,10 +56,10 @@ public final class PurgeInstructionsField extends Field {
     /**
      * Reserved for future use
      *
-     * @return bits 1 through 15 of the container
+     * @return bits 1 through 7 of the container
      */
     public int unused() {
-        return (int) ((value >>> 1) & 0x7FFFL);
+        return (int) ((value >>> 1) & 0x7FL);
     }
 
     @Override
@@ -90,7 +83,7 @@ public final class PurgeInstructionsField extends Field {
             return false;
         }
 
-        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = (byte) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -98,14 +91,14 @@ public final class PurgeInstructionsField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, value, LITTLE_ENDIAN);
+        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = (short) 0;
+        this.value = (byte) 0;
     }
 
     @Override
@@ -116,7 +109,7 @@ public final class PurgeInstructionsField extends Field {
             return;
         }
 
-        builder.append("0x").append(Integer.toHexString(value & 0xFFFF));
+        builder.append("0x").append(Integer.toHexString(value & 0xFF));
     }
 
     @Override

@@ -7,7 +7,7 @@ import omi.nasdaq.nsmequities.lastsale.itch.v4_0_2026.types.FieldKind;
 import omi.nasdaq.nsmequities.lastsale.itch.v4_0_2026.types.PrintOptions;
 
 /**
- * Denotes the security symbol for the issue in the Nasdaq execution system.
+ * Denotes the security symbol for the issue in Nasdaq execution system.
  *
  * <p>A 8-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */

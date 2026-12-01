@@ -63,12 +63,21 @@ public final class FlagsFillFlagsField extends Field {
     }
 
     /**
-     * 6 reserved bits
+     * isLiquidation
      *
-     * @return bits 2 through 7 of the container
+     * @return bit 2 of the container
      */
-    public int reserved() {
-        return (int) ((value >>> 2) & 0x3FL);
+    public boolean isLiquidation() {
+        return ((value >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * 5 reserved bits
+     *
+     * @return bits 3 through 7 of the container
+     */
+    public int reserved4To() {
+        return (int) ((value >>> 3) & 0x1FL);
     }
 
     @Override

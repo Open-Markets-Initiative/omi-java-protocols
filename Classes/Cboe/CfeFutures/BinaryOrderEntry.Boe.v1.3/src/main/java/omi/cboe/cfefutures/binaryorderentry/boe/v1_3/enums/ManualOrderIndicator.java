@@ -17,22 +17,7 @@ public enum ManualOrderIndicator {
     /**
      * Automated Order Entry
      */
-    AUTOMATED_ORDER_ENTRY('N', "Automated Order Entry"),
-
-    /**
-     * Simple Instrument Execution
-     */
-    SIMPLE_INSTRUMENT_EXECUTION('1', "Simple Instrument Execution"),
-
-    /**
-     * Simple Instrument Execution That Is Part Of A Spread Execution
-     */
-    SIMPLE_INSTRUMENT_EXECUTION_THAT_IS_PART_OF_A_SPREAD_EXECUTION('2', "Simple Instrument Execution That Is Part Of A Spread Execution"),
-
-    /**
-     * Spread Instrument Execution
-     */
-    SPREAD_INSTRUMENT_EXECUTION('3', "Spread Instrument Execution");
+    AUTOMATED_ORDER_ENTRY('N', "Automated Order Entry");
 
     private final char wire;
 
@@ -71,9 +56,6 @@ public enum ManualOrderIndicator {
         return switch (wire) {
             case 'Y' -> Optional.of(MANUAL_ORDER_ENTRY);
             case 'N' -> Optional.of(AUTOMATED_ORDER_ENTRY);
-            case '1' -> Optional.of(SIMPLE_INSTRUMENT_EXECUTION);
-            case '2' -> Optional.of(SIMPLE_INSTRUMENT_EXECUTION_THAT_IS_PART_OF_A_SPREAD_EXECUTION);
-            case '3' -> Optional.of(SPREAD_INSTRUMENT_EXECUTION);
             default -> Optional.empty();
         };
     }

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.miax.pearlequities.topofmarket.mach.v1_1_a.fields.CorrectionNumberField;
+import omi.miax.pearlequities.topofmarket.mach.v1_1_a.fields.FlagsField;
 import omi.miax.pearlequities.topofmarket.mach.v1_1_a.fields.NanosecondsField;
 import omi.miax.pearlequities.topofmarket.mach.v1_1_a.fields.PriceField;
 import omi.miax.pearlequities.topofmarket.mach.v1_1_a.fields.SizeField;
@@ -31,7 +32,7 @@ public final class LastSaleMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 29;
+    public static final int BYTE_LENGTH = 30;
 
     /**
      * This message's declared name.
@@ -69,9 +70,14 @@ public final class LastSaleMessage implements Message {
     private final SizeField size = new SizeField();
 
     /**
+     * Last Sale trade flags. Bit 0 indicates SIP reportability; bits 1-7 are undefined.
+     */
+    private final FlagsField flags = new FlagsField();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(nanoseconds, symbolId, tradeId, correctionNumber, price, size);
+    private final List<Field> fields = List.of(nanoseconds, symbolId, tradeId, correctionNumber, price, size, flags);
 
     private byte[] buffer;
 
@@ -129,6 +135,15 @@ public final class LastSaleMessage implements Message {
      */
     public SizeField size() {
         return size;
+    }
+
+    /**
+     * Last Sale trade flags. Bit 0 indicates SIP reportability; bits 1-7 are undefined.
+     *
+     * @return the Flags field
+     */
+    public FlagsField flags() {
+        return flags;
     }
 
     @Override
@@ -198,7 +213,11 @@ public final class LastSaleMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        return size.parse(data, cursor);
+        if (!size.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SizeField.BYTE_LENGTH;
+        return flags.parse(data, cursor);
     }
 
     @Override
@@ -211,6 +230,7 @@ public final class LastSaleMessage implements Message {
         cursor = correctionNumber.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = size.encode(data, cursor);
+        cursor = flags.encode(data, cursor);
         return cursor;
     }
 
@@ -297,6 +317,7 @@ public final class LastSaleMessage implements Message {
             case "CorrectionNumber" -> Optional.of(correctionNumber);
             case "Price" -> Optional.of(price);
             case "Size" -> Optional.of(size);
+            case "Flags" -> Optional.of(flags);
             default -> Optional.empty();
         };
     }

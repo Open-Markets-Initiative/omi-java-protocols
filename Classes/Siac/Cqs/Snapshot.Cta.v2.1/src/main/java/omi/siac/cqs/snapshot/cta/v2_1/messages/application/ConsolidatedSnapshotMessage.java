@@ -27,7 +27,6 @@ import omi.siac.cqs.snapshot.cta.v2_1.fields.NationalBestOfferSizeField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.NumberOfExtensionsField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.ParticipantIdField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.PrimaryListingMarketParticipantIdField;
-import omi.siac.cqs.snapshot.cta.v2_1.fields.ReservedField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.SecuritySymbolField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.ShortSaleRestrictionIndicatorField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.UpperLimitPriceBandField;
@@ -56,6 +55,13 @@ public final class ConsolidatedSnapshotMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Consolidated Snapshot Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 95, 1 };
 
     /**
      * Identifies the Participant or Processor that generated the message
@@ -178,14 +184,9 @@ public final class ConsolidatedSnapshotMessage implements Message {
     private final HaltReasonField haltReason = new HaltReasonField();
 
     /**
-     * Space-filled, reserved for future use
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(participantId, securitySymbol, instrumentType, lowerLimitPriceBand, upperLimitPriceBand, auctionCollarReferencePrice, auctionCollarUpperThresholdPrice, auctionCollarLowerThresholdPrice, numberOfExtensions, nationalBestBidParticipantId, nationalBestBidQuoteCondition, nationalBestBidPrice, nationalBestBidSize, finraBestBidMarketMakerId, nationalBestOfferParticipantId, nationalBestOfferQuoteCondition, nationalBestOfferPrice, nationalBestOfferSize, finraBestOfferMarketMakerId, nationalBboLuldIndicator, primaryListingMarketParticipantId, financialStatusIndicator, shortSaleRestrictionIndicator, haltReason, reserved);
+    private final List<Field> fields = List.of(participantId, securitySymbol, instrumentType, lowerLimitPriceBand, upperLimitPriceBand, auctionCollarReferencePrice, auctionCollarUpperThresholdPrice, auctionCollarLowerThresholdPrice, numberOfExtensions, nationalBestBidParticipantId, nationalBestBidQuoteCondition, nationalBestBidPrice, nationalBestBidSize, finraBestBidMarketMakerId, nationalBestOfferParticipantId, nationalBestOfferQuoteCondition, nationalBestOfferPrice, nationalBestOfferSize, finraBestOfferMarketMakerId, nationalBboLuldIndicator, primaryListingMarketParticipantId, financialStatusIndicator, shortSaleRestrictionIndicator, haltReason);
 
     private byte[] buffer;
 
@@ -407,15 +408,6 @@ public final class ConsolidatedSnapshotMessage implements Message {
         return haltReason;
     }
 
-    /**
-     * Space-filled, reserved for future use
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.of(MESSAGE_TYPE);
@@ -434,7 +426,7 @@ public final class ConsolidatedSnapshotMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -559,7 +551,8 @@ public final class ConsolidatedSnapshotMessage implements Message {
             return false;
         }
         cursor += HaltReasonField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -590,7 +583,12 @@ public final class ConsolidatedSnapshotMessage implements Message {
         cursor = financialStatusIndicator.encode(data, cursor);
         cursor = shortSaleRestrictionIndicator.encode(data, cursor);
         cursor = haltReason.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 96) {
+            System.arraycopy(buffer, 95, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -695,7 +693,6 @@ public final class ConsolidatedSnapshotMessage implements Message {
             case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);
             case "ShortSaleRestrictionIndicator" -> Optional.of(shortSaleRestrictionIndicator);
             case "HaltReason" -> Optional.of(haltReason);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

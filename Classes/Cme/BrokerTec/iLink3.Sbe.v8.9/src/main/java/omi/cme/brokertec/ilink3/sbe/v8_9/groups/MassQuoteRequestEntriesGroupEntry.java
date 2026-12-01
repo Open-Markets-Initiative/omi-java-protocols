@@ -9,8 +9,8 @@ import omi.cme.brokertec.ilink3.sbe.v8_9.fields.OrderQtyField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.PriceField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteEntryIdField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteSetIdField;
+import omi.cme.brokertec.ilink3.sbe.v8_9.fields.QuoteSideField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.fields.SecurityIdField;
-import omi.cme.brokertec.ilink3.sbe.v8_9.fields.SideSideField;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.Field;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.GroupEntry;
 import omi.cme.brokertec.ilink3.sbe.v8_9.types.PrintOptions;
@@ -55,7 +55,7 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
     /**
      * Quote side
      */
-    private final SideSideField sideSide = new SideSideField();
+    private final QuoteSideField quoteSide = new QuoteSideField();
 
     /**
      * Unique identifier for a quote. The QuoteEntryID stays with the quote as a static identifier even if the quote is updated. For fills this value is transposed into client order ID (tag 11)
@@ -70,7 +70,7 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityId, price, orderQty, sideSide, quoteEntryId, quoteSetId);
+    private final List<Field> fields = List.of(securityId, price, orderQty, quoteSide, quoteEntryId, quoteSetId);
 
     private byte[] buffer;
 
@@ -106,10 +106,10 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
     /**
      * Quote side
      *
-     * @return the SideSide field
+     * @return the QuoteSide field
      */
-    public SideSideField sideSide() {
-        return sideSide;
+    public QuoteSideField quoteSide() {
+        return quoteSide;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
             cursor += OrderQtyField.BYTE_LENGTH;
         }
         if (known >= 17) {
-            if (!sideSide.parse(data, cursor)) {
+            if (!quoteSide.parse(data, cursor)) {
                 return false;
             }
-            cursor += SideSideField.BYTE_LENGTH;
+            cursor += QuoteSideField.BYTE_LENGTH;
         }
         if (known >= 21) {
             if (!quoteEntryId.parse(data, cursor)) {
@@ -290,7 +290,7 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
             cursor = orderQty.encode(data, cursor);
         }
         if (known >= 17) {
-            cursor = sideSide.encode(data, cursor);
+            cursor = quoteSide.encode(data, cursor);
         }
         if (known >= 21) {
             cursor = quoteEntryId.encode(data, cursor);
@@ -386,7 +386,7 @@ public final class MassQuoteRequestEntriesGroupEntry implements GroupEntry {
             case "SecurityId" -> Optional.of(securityId);
             case "Price" -> Optional.of(price);
             case "OrderQty" -> Optional.of(orderQty);
-            case "SideSide" -> Optional.of(sideSide);
+            case "QuoteSide" -> Optional.of(quoteSide);
             case "QuoteEntryId" -> Optional.of(quoteEntryId);
             case "QuoteSetId" -> Optional.of(quoteSetId);
             default -> Optional.empty();

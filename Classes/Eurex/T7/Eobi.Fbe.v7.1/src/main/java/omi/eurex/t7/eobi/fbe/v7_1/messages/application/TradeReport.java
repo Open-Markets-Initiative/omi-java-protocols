@@ -35,7 +35,7 @@ public final class TradeReport implements Message {
     public static final String NAME = "Trade Report";
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -45,7 +45,7 @@ public final class TradeReport implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      */
     private final LastQtyField lastQty = new LastQtyField();
 
@@ -89,7 +89,7 @@ public final class TradeReport implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */
@@ -107,7 +107,7 @@ public final class TradeReport implements Message {
     }
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      *
      * @return the LastQty field
      */

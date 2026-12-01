@@ -45,6 +45,11 @@ public enum TickerType {
     INDEX_OPTION('X', "INDEX_OPTION"),
 
     /**
+     * Option on a spot currency rate (e.g. HKEX USD/CNH options: physical delivery at the spot fixing), not on a currency future.
+     */
+    CURRENCY_OPTION('C', "Option on a spot currency rate (e.g. HKEX USD/CNH options: physical delivery at the spot fixing), not on a currency future."),
+
+    /**
      * UNSET
      */
     UNSET('U', "UNSET");
@@ -91,6 +96,7 @@ public enum TickerType {
             case 'S' -> Optional.of(SPREAD);
             case 'I' -> Optional.of(INDEX);
             case 'X' -> Optional.of(INDEX_OPTION);
+            case 'C' -> Optional.of(CURRENCY_OPTION);
             case 'U' -> Optional.of(UNSET);
             default -> Optional.empty();
         };

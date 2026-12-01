@@ -10,19 +10,19 @@ import java.util.Optional;
 public enum OptionExpirationType {
 
     /**
-     * American Style
+     * American Style Options
      */
-    AMERICAN_STYLE('A', "American Style"),
+    AMERICAN_STYLE_OPTIONS('A', "American Style Options"),
 
     /**
-     * European Style
+     * European Style Options
      */
-    EUROPEAN_STYLE('E', "European Style"),
+    EUROPEAN_STYLE_OPTIONS('E', "European Style Options"),
 
     /**
-     * Na When
+     * Na When Instrument Type Not Equal To O
      */
-    NA_WHEN('N', "Na When");
+    NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O('N', "Na When Instrument Type Not Equal To O");
 
     private final char wire;
 
@@ -59,9 +59,9 @@ public enum OptionExpirationType {
      */
     public static Optional<OptionExpirationType> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(AMERICAN_STYLE);
-            case 'E' -> Optional.of(EUROPEAN_STYLE);
-            case 'N' -> Optional.of(NA_WHEN);
+            case 'A' -> Optional.of(AMERICAN_STYLE_OPTIONS);
+            case 'E' -> Optional.of(EUROPEAN_STYLE_OPTIONS);
+            case 'N' -> Optional.of(NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O);
             default -> Optional.empty();
         };
     }

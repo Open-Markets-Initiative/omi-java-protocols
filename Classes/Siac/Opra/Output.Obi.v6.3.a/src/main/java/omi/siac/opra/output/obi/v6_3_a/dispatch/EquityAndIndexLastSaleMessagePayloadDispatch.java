@@ -43,27 +43,7 @@ public final class EquityAndIndexLastSaleMessagePayloadDispatch {
             message = new EquityAndIndexLastSaleMessage();
         } else if (equityAndIndexLastSaleMessageType == 'J') {
             message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'K') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'L') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'M') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'N') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'O') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'P') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'Q') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'R') {
-            message = new EquityAndIndexLastSaleMessage();
         } else if (equityAndIndexLastSaleMessageType == 'S') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'T') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'X') {
             message = new EquityAndIndexLastSaleMessage();
         } else if (equityAndIndexLastSaleMessageType == 'a') {
             message = new EquityAndIndexLastSaleMessage();

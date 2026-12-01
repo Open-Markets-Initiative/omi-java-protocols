@@ -254,7 +254,7 @@ public final class InstAttribValueField extends Field {
      *
      * @return bits 22 through 31 of the container
      */
-    public int reserved() {
+    public int reserved23To() {
         return (int) ((value >>> 22) & 0x3FFL);
     }
 

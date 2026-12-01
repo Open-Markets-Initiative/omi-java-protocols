@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.AuctionTypeField;
-import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.PriceBinaryField;
+import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.PriceLongField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SharesLongField;
-import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolShortField;
+import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolLongField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.TimeOffsetField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.Field;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.Message;
@@ -40,7 +40,7 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction
@@ -48,9 +48,9 @@ public final class AuctionSummaryMessage implements Message {
     private final AuctionTypeField auctionType = new AuctionTypeField();
 
     /**
-     * Auction price
+     * The limit order price
      */
-    private final PriceBinaryField priceBinary = new PriceBinaryField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Number of shares associated with this order after this modify (may be less than the number of shares entered)
@@ -60,7 +60,7 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolShort, auctionType, priceBinary, sharesLong);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, auctionType, priceLong, sharesLong);
 
     private byte[] buffer;
 
@@ -78,10 +78,10 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -94,12 +94,12 @@ public final class AuctionSummaryMessage implements Message {
     }
 
     /**
-     * Auction price
+     * The limit order price
      *
-     * @return the PriceBinary field
+     * @return the PriceLong field
      */
-    public PriceBinaryField priceBinary() {
-        return priceBinary;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
@@ -162,18 +162,18 @@ public final class AuctionSummaryMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!auctionType.parse(data, cursor)) {
             return false;
         }
         cursor += AuctionTypeField.BYTE_LENGTH;
-        if (!priceBinary.parse(data, cursor)) {
+        if (!priceLong.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceBinaryField.BYTE_LENGTH;
+        cursor += PriceLongField.BYTE_LENGTH;
         return sharesLong.parse(data, cursor);
     }
 
@@ -182,9 +182,9 @@ public final class AuctionSummaryMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = auctionType.encode(data, cursor);
-        cursor = priceBinary.encode(data, cursor);
+        cursor = priceLong.encode(data, cursor);
         cursor = sharesLong.encode(data, cursor);
         return cursor;
     }
@@ -267,9 +267,9 @@ public final class AuctionSummaryMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "AuctionType" -> Optional.of(auctionType);
-            case "PriceBinary" -> Optional.of(priceBinary);
+            case "PriceLong" -> Optional.of(priceLong);
             case "SharesLong" -> Optional.of(sharesLong);
             default -> Optional.empty();
         };

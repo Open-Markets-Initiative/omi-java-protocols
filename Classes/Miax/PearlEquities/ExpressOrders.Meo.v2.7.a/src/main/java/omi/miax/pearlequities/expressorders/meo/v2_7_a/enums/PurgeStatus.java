@@ -20,9 +20,9 @@ public enum PurgeStatus {
     MATCHING_ENGINE_IS_NOT_AVAILABLE('C', "Matching Engine Is Not Available"),
 
     /**
-     * Exceeded Test Symbol Throttle
+     * Exceeded Test Symbol Throttle Or Test Symbol Not Allowed
      */
-    EXCEEDED_TEST_SYMBOL_THROTTLE('E', "Exceeded Test Symbol Throttle"),
+    EXCEEDED_TEST_SYMBOL_THROTTLE_OR_TEST_SYMBOL_NOT_ALLOWED('E', "Exceeded Test Symbol Throttle Or Test Symbol Not Allowed"),
 
     /**
      * Invalid Mpid
@@ -101,7 +101,7 @@ public enum PurgeStatus {
         return switch (wire) {
             case ' ' -> Optional.of(SUCCESSFUL);
             case 'C' -> Optional.of(MATCHING_ENGINE_IS_NOT_AVAILABLE);
-            case 'E' -> Optional.of(EXCEEDED_TEST_SYMBOL_THROTTLE);
+            case 'E' -> Optional.of(EXCEEDED_TEST_SYMBOL_THROTTLE_OR_TEST_SYMBOL_NOT_ALLOWED);
             case 'I' -> Optional.of(INVALID_MPID);
             case 'J' -> Optional.of(INVALID_PRICE);
             case 'O' -> Optional.of(INVALID_CLIENT_ORDER_ID);

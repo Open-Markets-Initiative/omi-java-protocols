@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.EstimatedTotalTurnoverCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.EstimatedTotalTurnoverValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ReservedField2;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
@@ -37,7 +37,7 @@ public final class EstimatedTotalTurnover implements GroupEntry {
     /**
      * Indicates the estimated total turnover.
      */
-    private final EstimatedTotalTurnoverCField estimatedTotalTurnoverC = new EstimatedTotalTurnoverCField();
+    private final EstimatedTotalTurnoverValueField estimatedTotalTurnoverValue = new EstimatedTotalTurnoverValueField();
 
     /**
      * This item is reserved for future use.
@@ -47,7 +47,7 @@ public final class EstimatedTotalTurnover implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, estimatedTotalTurnoverC, reserved);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, estimatedTotalTurnoverValue, reserved);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class EstimatedTotalTurnover implements GroupEntry {
     /**
      * Indicates the estimated total turnover.
      *
-     * @return the EstimatedTotalTurnoverC field
+     * @return the EstimatedTotalTurnoverValue field
      */
-    public EstimatedTotalTurnoverCField estimatedTotalTurnoverC() {
-        return estimatedTotalTurnoverC;
+    public EstimatedTotalTurnoverValueField estimatedTotalTurnoverValue() {
+        return estimatedTotalTurnoverValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class EstimatedTotalTurnover implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        if (!estimatedTotalTurnoverC.parse(data, cursor)) {
+        if (!estimatedTotalTurnoverValue.parse(data, cursor)) {
             return false;
         }
-        cursor += EstimatedTotalTurnoverCField.BYTE_LENGTH;
+        cursor += EstimatedTotalTurnoverValueField.BYTE_LENGTH;
         return reserved.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class EstimatedTotalTurnover implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = estimatedTotalTurnoverC.encode(data, cursor);
+        cursor = estimatedTotalTurnoverValue.encode(data, cursor);
         cursor = reserved.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class EstimatedTotalTurnover implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "EstimatedTotalTurnoverC" -> Optional.of(estimatedTotalTurnoverC);
+            case "EstimatedTotalTurnoverValue" -> Optional.of(estimatedTotalTurnoverValue);
             case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };

@@ -12,12 +12,12 @@ public enum AuctionType {
     /**
      * Core Opening Auction
      */
-    CORE_OPENING_AUCTION('m', "Core Opening Auction"),
+    CORE_OPENING_AUCTION('M', "Core Opening Auction"),
 
     /**
-     * Reopening Auction
+     * Reopening Auction (Halt resume)
      */
-    REOPENING_AUCTION('h', "Reopening Auction");
+    REOPENING_AUCTION_HALT_RESUME('H', "Reopening Auction (Halt resume)");
 
     private final char wire;
 
@@ -54,8 +54,8 @@ public enum AuctionType {
      */
     public static Optional<AuctionType> fromWire(char wire) {
         return switch (wire) {
-            case 'm' -> Optional.of(CORE_OPENING_AUCTION);
-            case 'h' -> Optional.of(REOPENING_AUCTION);
+            case 'M' -> Optional.of(CORE_OPENING_AUCTION);
+            case 'H' -> Optional.of(REOPENING_AUCTION_HALT_RESUME);
             default -> Optional.empty();
         };
     }

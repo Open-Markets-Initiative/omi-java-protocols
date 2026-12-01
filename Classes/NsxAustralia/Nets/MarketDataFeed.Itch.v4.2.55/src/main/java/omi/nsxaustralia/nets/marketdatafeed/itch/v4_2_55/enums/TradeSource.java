@@ -32,7 +32,7 @@ public enum TradeSource {
     /**
      * Special Crossing Less Than A Marketable Parcel
      */
-    SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_E('E', "Special Crossing Less Than A Marketable Parcel"),
+    SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_CROSSING('E', "Special Crossing Less Than A Marketable Parcel"),
 
     /**
      * Forward Delivery
@@ -72,7 +72,7 @@ public enum TradeSource {
     /**
      * Special Crossing Less Than A Marketable Parcel
      */
-    SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_Q('Q', "Special Crossing Less Than A Marketable Parcel"),
+    SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL('Q', "Special Crossing Less Than A Marketable Parcel"),
 
     /**
      * Strategy
@@ -148,7 +148,7 @@ public enum TradeSource {
             case 'B' -> Optional.of(BEST_EXECUTION);
             case 'C' -> Optional.of(OFF_MARKET_AUTOMATIC_CROSSING);
             case 'D' -> Optional.of(DIRECTED_REPORTING_OR_OFF_MARKET_TRADES_CROSSING);
-            case 'E' -> Optional.of(SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_E);
+            case 'E' -> Optional.of(SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_CROSSING);
             case 'F' -> Optional.of(FORWARD_DELIVERY);
             case 'I' -> Optional.of(APPROVED_INDEX_CROSSING);
             case 'K' -> Optional.of(BUY_BACK_SALES);
@@ -156,7 +156,7 @@ public enum TradeSource {
             case 'N' -> Optional.of(TRADES_INCLUDING_CROSSINGS_OUTSIDE_OF_MARKET_HOURS);
             case 'O' -> Optional.of(FOREIGN_RESIDENTS_OR_RECOGNISED_OVERSEAS_EXCHANGE);
             case 'P' -> Optional.of(BLOCK_SPECIAL_CROSSING_OR_LOAN_SECURITIES);
-            case 'Q' -> Optional.of(SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL_Q);
+            case 'Q' -> Optional.of(SPECIAL_CROSSING_LESS_THAN_A_MARKETABLE_PARCEL);
             case 'R' -> Optional.of(STRATEGY);
             case 'S' -> Optional.of(SHORT_SALES);
             case 'U' -> Optional.of(FOR_FOREIGN_TO_FOREIGN_SECURITIES);

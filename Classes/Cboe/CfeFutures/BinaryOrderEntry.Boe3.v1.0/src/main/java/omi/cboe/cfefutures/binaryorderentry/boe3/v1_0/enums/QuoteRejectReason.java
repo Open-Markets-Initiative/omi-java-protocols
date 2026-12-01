@@ -32,7 +32,7 @@ public enum QuoteRejectReason {
     /**
      * Order Rate Threshold Exceeded
      */
-    ORDER_RATE_THRESHOLD_EXCEEDED('K', "Order Rate Threshold Exceeded"),
+    MESSAGE_RATE_THRESHOLD('K', "Order Rate Threshold Exceeded"),
 
     /**
      * Invalid Quote Cnt
@@ -87,7 +87,7 @@ public enum QuoteRejectReason {
     /**
      * Risk Management Mpid Or Custom Group Id Level
      */
-    RISK_MANAGEMENT_MPID_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Mpid Or Custom Group Id Level"),
+    RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Mpid Or Custom Group Id Level"),
 
     /**
      * Invalid Cti Code
@@ -137,7 +137,7 @@ public enum QuoteRejectReason {
     /**
      * Order Received By Cfe During Replay
      */
-    ORDER_RECEIVED_BY_CFE_DURING_REPLAY('y', "Order Received By Cfe During Replay"),
+    QUOTE_RECEIVED_BY_CFE_DURING_REPLAY('y', "Order Received By Cfe During Replay"),
 
     /**
      * Invalid Size Modifier
@@ -183,7 +183,7 @@ public enum QuoteRejectReason {
             case 'D' -> Optional.of(INVALID_WASH_ID);
             case 'F' -> Optional.of(NOT_ENABLED_FOR_QUOTES);
             case 'I' -> Optional.of(INCORRECT_DATA_CENTER);
-            case 'K' -> Optional.of(ORDER_RATE_THRESHOLD_EXCEEDED);
+            case 'K' -> Optional.of(MESSAGE_RATE_THRESHOLD);
             case 'L' -> Optional.of(INVALID_QUOTE_CNT);
             case 'M' -> Optional.of(SYMBOLS_NOT_ON_SAME_MATCHING_ENGINE);
             case 'O' -> Optional.of(INVALID_MANUAL_ORDER_INDICATOR);
@@ -194,7 +194,7 @@ public enum QuoteRejectReason {
             case 'a' -> Optional.of(ADMIN);
             case 'c' -> Optional.of(INVALID_CAPACITY);
             case 'e' -> Optional.of(INVALID_OEOID);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_MPID_OR_CUSTOM_GROUP_ID_LEVEL);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'i' -> Optional.of(INVALID_CTI_CODE);
             case 'm' -> Optional.of(INVALID_WASH_METHOD);
             case 'n' -> Optional.of(EXCEEDS_MAX_NOTIONAL_VALUE_PER_ORDER);
@@ -204,7 +204,7 @@ public enum QuoteRejectReason {
             case 's' -> Optional.of(INVALID_SIDE);
             case 'u' -> Optional.of(SYMBOL_RANGE_UNREACHABLE);
             case 'x' -> Optional.of(EXCEEDS_MAX_SIZE_PER_ORDER);
-            case 'y' -> Optional.of(ORDER_RECEIVED_BY_CFE_DURING_REPLAY);
+            case 'y' -> Optional.of(QUOTE_RECEIVED_BY_CFE_DURING_REPLAY);
             case 'z' -> Optional.of(INVALID_SIZE_MODIFIER);
             default -> Optional.empty();
         };

@@ -7,7 +7,7 @@ A division of [National Association of Securities Dealers Automated Quotations (
 
 | [Protocol][Omi.Nasdaq.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Nasdaq.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [MarketData][Nasdaq.NordicDerivatives.MarketData] | [GeniumAmd][Omi.Encoding.GeniumAmd] | [2.28.7][Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7.Parser] | 10/31/2017 | 16,001 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7.Pdf] |
+| [MarketData][Nasdaq.NordicDerivatives.MarketData] | [GeniumAmd][Omi.Encoding.GeniumAmd] | [2.28.7][Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7.Parser] | 10/31/2017 | 16,399 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7.Pdf] |
 | [DepthOfBook][Nasdaq.NordicDerivatives.DepthOfBook] | [Glimpse][Omi.Encoding.Glimpse] | [2.22.4][Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4.Parser] | 8/16/2017 | 16,177 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4.Url] - [pdf][Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4.Pdf] |
 
 

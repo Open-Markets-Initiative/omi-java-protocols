@@ -16,6 +16,7 @@ import omi.siac.opra.output.obi.v6_1.fields.ParticipantReferenceNumberField;
 import omi.siac.opra.output.obi.v6_1.fields.SecuritySymbolShortField;
 import omi.siac.opra.output.obi.v6_1.fields.StrikePriceShortField;
 import omi.siac.opra.output.obi.v6_1.fields.TransactionIdField;
+import omi.siac.opra.output.obi.v6_1.structs.BestBidAndOfferAppendage;
 import omi.siac.opra.output.obi.v6_1.structs.BestBidAppendage;
 import omi.siac.opra.output.obi.v6_1.structs.BestOfferAppendage;
 import omi.siac.opra.output.obi.v6_1.structs.ExpirationBlock;
@@ -99,6 +100,11 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
      * Best Offer Appendage
      */
     private final BestOfferAppendage bestOfferAppendage = new BestOfferAppendage();
+
+    /**
+     * Best Bid and Offer Appendage
+     */
+    private final BestBidAndOfferAppendage bestBidAndOfferAppendage = new BestBidAndOfferAppendage();
 
     /**
      * This message's fields, in wire order.
@@ -218,6 +224,15 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
     }
 
     /**
+     * Best Bid and Offer Appendage
+     *
+     * @return the BestBidAndOfferAppendage record
+     */
+    public BestBidAndOfferAppendage bestBidAndOfferAppendage() {
+        return bestBidAndOfferAppendage;
+    }
+
+    /**
      * Returns whether the fields before the BestBidAppendage put it on the wire.
      *
      * <p>Decode reads the BestBidAppendage where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
@@ -239,6 +254,17 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         return (bboIndicator.rawValue() == 'C') || (bboIndicator.rawValue() == 'G') || (bboIndicator.rawValue() == 'K');
     }
 
+    /**
+     * Returns whether the fields before the BestBidAndOfferAppendage put it on the wire.
+     *
+     * <p>Decode reads the BestBidAndOfferAppendage where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     *
+     * @return true when the BestBidAndOfferAppendage is on the wire
+     */
+    public boolean bestBidAndOfferAppendagePresent() {
+        return bboIndicator.rawValue() == 'O';
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -246,7 +272,7 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (bestBidAppendagePresent() ? bestBidAppendage.byteLength() : 0) + (bestOfferAppendagePresent() ? bestOfferAppendage.byteLength() : 0);
+        return MINIMUM_BYTE_LENGTH + (bestBidAppendagePresent() ? bestBidAppendage.byteLength() : 0) + (bestOfferAppendagePresent() ? bestOfferAppendage.byteLength() : 0) + (bestBidAndOfferAppendagePresent() ? bestBidAndOfferAppendage.byteLength() : 0);
     }
 
     /**
@@ -341,6 +367,15 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
             }
             cursor += bestOfferAppendage.byteLength();
         }
+        if (end - cursor < 0) {
+            return false;
+        }
+        if (bestBidAndOfferAppendagePresent()) {
+            if (!bestBidAndOfferAppendage.parseFrom(data, cursor, end)) {
+                return false;
+            }
+            cursor += bestBidAndOfferAppendage.byteLength();
+        }
 
         return cursor <= end;
     }
@@ -365,6 +400,9 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         if (bestOfferAppendagePresent()) {
             cursor = bestOfferAppendage.encode(data, cursor);
         }
+        if (bestBidAndOfferAppendagePresent()) {
+            cursor = bestBidAndOfferAppendage.encode(data, cursor);
+        }
         return cursor;
     }
 
@@ -383,6 +421,7 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         expirationBlock.clear();
         bestBidAppendage.clear();
         bestOfferAppendage.clear();
+        bestBidAndOfferAppendage.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -402,7 +441,10 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         if (bestBidAppendagePresent() && !bestBidAppendage.isRecognized()) {
             return false;
         }
-        return !bestOfferAppendagePresent() || bestOfferAppendage.isRecognized();
+        if (bestOfferAppendagePresent() && !bestOfferAppendage.isRecognized()) {
+            return false;
+        }
+        return !bestBidAndOfferAppendagePresent() || bestBidAndOfferAppendage.isRecognized();
     }
 
     @Override
@@ -416,6 +458,9 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
             return false;
         }
         if (bestOfferAppendagePresent() && !bestOfferAppendage.isValid()) {
+            return false;
+        }
+        if (bestBidAndOfferAppendagePresent() && !bestBidAndOfferAppendage.isValid()) {
             return false;
         }
         return isRecognized();
@@ -483,6 +528,7 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         }
         changed.addAll(bestBidAppendage.diffFields(message.bestBidAppendage));
         changed.addAll(bestOfferAppendage.diffFields(message.bestOfferAppendage));
+        changed.addAll(bestBidAndOfferAppendage.diffFields(message.bestBidAndOfferAppendage));
         return changed;
     }
 
@@ -524,6 +570,10 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
                 builder.append(", ");
                 bestOfferAppendage.toFormattedString(builder, options);
             }
+            if (bestBidAndOfferAppendagePresent()) {
+                builder.append(", ");
+                bestBidAndOfferAppendage.toFormattedString(builder, options);
+            }
             builder.append(" }");
             return;
         }
@@ -541,6 +591,9 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         if (bestOfferAppendagePresent()) {
             bestOfferAppendage.toFormattedString(builder, nested);
         }
+        if (bestBidAndOfferAppendagePresent()) {
+            bestBidAndOfferAppendage.toFormattedString(builder, nested);
+        }
     }
 
     @Override
@@ -556,11 +609,11 @@ public final class ShortEquityAndIndexQuoteMessage implements Message {
         if (!(other instanceof ShortEquityAndIndexQuoteMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && bestBidAppendage.equals(message.bestBidAppendage) && bestOfferAppendage.equals(message.bestOfferAppendage);
+        return fields.equals(message.fields) && bestBidAppendage.equals(message.bestBidAppendage) && bestOfferAppendage.equals(message.bestOfferAppendage) && bestBidAndOfferAppendage.equals(message.bestBidAndOfferAppendage);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, bestBidAppendage, bestOfferAppendage);
+        return Objects.hash(fields, bestBidAppendage, bestOfferAppendage, bestBidAndOfferAppendage);
     }
 }

@@ -35,7 +35,7 @@ public final class AuctionBbo implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -68,7 +68,7 @@ public final class AuctionBbo implements Message {
     }
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */

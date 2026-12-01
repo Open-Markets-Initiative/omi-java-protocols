@@ -108,11 +108,11 @@ public final class TradeQualifierField extends Field {
     }
 
     /**
-     * Unused TradeQualifier_set 7
+     * 1 reserved bit
      *
      * @return bit 7 of the container
      */
-    public boolean unusedTradeQualifierset() {
+    public boolean reserved() {
         return ((value >>> 7) & 1L) != 0L;
     }
 

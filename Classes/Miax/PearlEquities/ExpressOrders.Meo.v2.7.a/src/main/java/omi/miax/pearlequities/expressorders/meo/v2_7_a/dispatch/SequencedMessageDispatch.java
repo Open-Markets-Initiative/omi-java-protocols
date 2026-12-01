@@ -11,7 +11,7 @@ import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.NewO
 import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.NewOrderResponseMessage;
 import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.OrderPriceUpdateNotification;
 import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.ReserveOrderReplenishmentNotification;
-import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.SymbolUpdate;
+import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.SymbolUpdateMessage;
 import omi.miax.pearlequities.expressorders.meo.v2_7_a.messages.application.SystemStateNotification;
 import omi.miax.pearlequities.expressorders.meo.v2_7_a.types.Message;
 
@@ -35,7 +35,7 @@ public final class SequencedMessageDispatch {
     public static Optional<Message> decode(String sequencedMessageType, byte[] data, int offset, int end) {
         Message message;
         if ("SU".equals(sequencedMessageType)) {
-            message = new SymbolUpdate();
+            message = new SymbolUpdateMessage();
         } else if ("NR".equals(sequencedMessageType)) {
             message = new NewOrderResponseMessage();
         } else if ("MR".equals(sequencedMessageType)) {

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TotalMarketValueCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TotalMarketValueAmountField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -36,12 +36,12 @@ public final class TotalMarketValue implements GroupEntry {
     /**
      * Indicates the total market value. The unit used for the computation is 1 million yen.
      */
-    private final TotalMarketValueCField totalMarketValueC = new TotalMarketValueCField();
+    private final TotalMarketValueAmountField totalMarketValueAmount = new TotalMarketValueAmountField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, totalMarketValueC);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, totalMarketValueAmount);
 
     private byte[] buffer;
 
@@ -59,10 +59,10 @@ public final class TotalMarketValue implements GroupEntry {
     /**
      * Indicates the total market value. The unit used for the computation is 1 million yen.
      *
-     * @return the TotalMarketValueC field
+     * @return the TotalMarketValueAmount field
      */
-    public TotalMarketValueCField totalMarketValueC() {
-        return totalMarketValueC;
+    public TotalMarketValueAmountField totalMarketValueAmount() {
+        return totalMarketValueAmount;
     }
 
     @Override
@@ -106,7 +106,7 @@ public final class TotalMarketValue implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        return totalMarketValueC.parse(data, cursor);
+        return totalMarketValueAmount.parse(data, cursor);
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class TotalMarketValue implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = totalMarketValueC.encode(data, cursor);
+        cursor = totalMarketValueAmount.encode(data, cursor);
         return cursor;
     }
 
@@ -196,7 +196,7 @@ public final class TotalMarketValue implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "TotalMarketValueC" -> Optional.of(totalMarketValueC);
+            case "TotalMarketValueAmount" -> Optional.of(totalMarketValueAmount);
             default -> Optional.empty();
         };
     }

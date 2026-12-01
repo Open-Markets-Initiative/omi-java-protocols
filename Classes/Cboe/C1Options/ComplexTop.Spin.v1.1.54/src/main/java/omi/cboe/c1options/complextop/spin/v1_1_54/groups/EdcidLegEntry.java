@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.complextop.spin.v1_1_54.fields.LegRatioField;
-import omi.cboe.c1options.complextop.spin.v1_1_54.fields.LegSymbolPrintableAsciiField2;
+import omi.cboe.c1options.complextop.spin.v1_1_54.fields.LegSymbolShortField;
 import omi.cboe.c1options.complextop.spin.v1_1_54.types.Field;
 import omi.cboe.c1options.complextop.spin.v1_1_54.types.GroupEntry;
 import omi.cboe.c1options.complextop.spin.v1_1_54.types.PrintOptions;
@@ -31,7 +31,7 @@ public final class EdcidLegEntry implements GroupEntry {
     /**
      * Option symbol of leg, right padded with spaces.
      */
-    private final LegSymbolPrintableAsciiField2 legSymbolPrintableAscii = new LegSymbolPrintableAsciiField2();
+    private final LegSymbolShortField legSymbolShort = new LegSymbolShortField();
 
     /**
      * Leg ratio (positive for buy-side, negative for sell-side). For options this is the number of contracts, for equities this is the number of shares.
@@ -41,7 +41,7 @@ public final class EdcidLegEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(legSymbolPrintableAscii, legRatio);
+    private final List<Field> fields = List.of(legSymbolShort, legRatio);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class EdcidLegEntry implements GroupEntry {
     /**
      * Option symbol of leg, right padded with spaces.
      *
-     * @return the LegSymbolPrintableAscii field
+     * @return the LegSymbolShort field
      */
-    public LegSymbolPrintableAsciiField2 legSymbolPrintableAscii() {
-        return legSymbolPrintableAscii;
+    public LegSymbolShortField legSymbolShort() {
+        return legSymbolShort;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class EdcidLegEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!legSymbolPrintableAscii.parse(data, cursor)) {
+        if (!legSymbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += LegSymbolPrintableAsciiField2.BYTE_LENGTH;
+        cursor += LegSymbolShortField.BYTE_LENGTH;
         return legRatio.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class EdcidLegEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = legSymbolPrintableAscii.encode(data, cursor);
+        cursor = legSymbolShort.encode(data, cursor);
         cursor = legRatio.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class EdcidLegEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "LegSymbolPrintableAscii" -> Optional.of(legSymbolPrintableAscii);
+            case "LegSymbolShort" -> Optional.of(legSymbolShort);
             case "LegRatio" -> Optional.of(legRatio);
             default -> Optional.empty();
         };

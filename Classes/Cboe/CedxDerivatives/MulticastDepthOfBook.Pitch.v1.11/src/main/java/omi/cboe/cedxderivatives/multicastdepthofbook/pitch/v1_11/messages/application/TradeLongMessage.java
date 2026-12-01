@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ExecutionIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.OrderIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
@@ -29,7 +29,7 @@ public final class TradeLongMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 44;
+    public static final int BYTE_LENGTH = 46;
 
     /**
      * This message's declared name.
@@ -54,7 +54,7 @@ public final class TradeLongMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      */
-    private final ContractsShortField contractsShort = new ContractsShortField();
+    private final ContractsLongField contractsLong = new ContractsLongField();
 
     /**
      * Symbol
@@ -79,7 +79,7 @@ public final class TradeLongMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(orderId), List.<Field>of(sideIndicator), List.<Field>of(contractsShort), List.<Field>of(symbolLong), List.<Field>of(price), List.<Field>of(executionId), tradeFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(orderId), List.<Field>of(sideIndicator), List.<Field>of(contractsLong), List.<Field>of(symbolLong), List.<Field>of(price), List.<Field>of(executionId), tradeFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -115,10 +115,10 @@ public final class TradeLongMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      *
-     * @return the ContractsShort field
+     * @return the ContractsLong field
      */
-    public ContractsShortField contractsShort() {
-        return contractsShort;
+    public ContractsLongField contractsLong() {
+        return contractsLong;
     }
 
     /**
@@ -216,10 +216,10 @@ public final class TradeLongMessage implements Message {
             return false;
         }
         cursor += SideIndicatorField.BYTE_LENGTH;
-        if (!contractsShort.parse(data, cursor)) {
+        if (!contractsLong.parse(data, cursor)) {
             return false;
         }
-        cursor += ContractsShortField.BYTE_LENGTH;
+        cursor += ContractsLongField.BYTE_LENGTH;
         if (!symbolLong.parse(data, cursor)) {
             return false;
         }
@@ -242,7 +242,7 @@ public final class TradeLongMessage implements Message {
         cursor = timeOffset.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = sideIndicator.encode(data, cursor);
-        cursor = contractsShort.encode(data, cursor);
+        cursor = contractsLong.encode(data, cursor);
         cursor = symbolLong.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = executionId.encode(data, cursor);
@@ -331,7 +331,7 @@ public final class TradeLongMessage implements Message {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "OrderId" -> Optional.of(orderId);
             case "SideIndicator" -> Optional.of(sideIndicator);
-            case "ContractsShort" -> Optional.of(contractsShort);
+            case "ContractsLong" -> Optional.of(contractsLong);
             case "SymbolLong" -> Optional.of(symbolLong);
             case "Price" -> Optional.of(price);
             case "ExecutionId" -> Optional.of(executionId);

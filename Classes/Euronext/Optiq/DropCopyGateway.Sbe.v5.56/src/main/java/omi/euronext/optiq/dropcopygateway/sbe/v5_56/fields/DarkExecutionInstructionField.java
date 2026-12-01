@@ -103,7 +103,7 @@ public final class DarkExecutionInstructionField extends Field {
      *
      * @return bits 6 through 7 of the container
      */
-    public int reserved() {
+    public int reserved7To() {
         return (int) ((value >>> 6) & 0x3L);
     }
 

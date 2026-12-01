@@ -10,24 +10,24 @@ import java.util.Optional;
 public enum SystemStatus {
 
     /**
-     * Start Of
+     * Start Of System Hours
      */
-    START_OF_S('S', "Start Of"),
+    START_OF_SYSTEM_HOURS('S', "Start Of System Hours"),
 
     /**
-     * End Of
+     * End Of System Hours
      */
-    END_OF_C('C', "End Of"),
+    END_OF_SYSTEM_HOURS('C', "End Of System Hours"),
 
     /**
-     * Start Of
+     * Start Of Test Session Sent Before Tests
      */
-    START_OF_1('1', "Start Of"),
+    START_OF_TEST_SESSION_SENT_BEFORE_TESTS('1', "Start Of Test Session Sent Before Tests"),
 
     /**
-     * End Of
+     * End Of Test Session
      */
-    END_OF_2('2', "End Of");
+    END_OF_TEST_SESSION('2', "End Of Test Session");
 
     private final char wire;
 
@@ -64,10 +64,10 @@ public enum SystemStatus {
      */
     public static Optional<SystemStatus> fromWire(char wire) {
         return switch (wire) {
-            case 'S' -> Optional.of(START_OF_S);
-            case 'C' -> Optional.of(END_OF_C);
-            case '1' -> Optional.of(START_OF_1);
-            case '2' -> Optional.of(END_OF_2);
+            case 'S' -> Optional.of(START_OF_SYSTEM_HOURS);
+            case 'C' -> Optional.of(END_OF_SYSTEM_HOURS);
+            case '1' -> Optional.of(START_OF_TEST_SESSION_SENT_BEFORE_TESTS);
+            case '2' -> Optional.of(END_OF_TEST_SESSION);
             default -> Optional.empty();
         };
     }

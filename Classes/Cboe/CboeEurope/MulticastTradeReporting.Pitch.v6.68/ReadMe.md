@@ -42,11 +42,11 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
-| `AddOrderExpandedMessage` | `messages.application` |  | 36 |
-| `AddOrderLongMessage` | `messages.application` |  | 31 |
+| `AddOrderExpandedMessage` | `messages.application` |  | 38 |
+| `AddOrderLongMessage` | `messages.application` |  | 33 |
 | `AddOrderShortMessage` | `messages.application` |  | 23 |
-| `AuctionSummaryMessage` | `messages.application` |  | 23 |
-| `AuctionUpdateMessage` | `messages.application` |  | 33 |
+| `AuctionSummaryMessage` | `messages.application` |  | 25 |
+| `AuctionUpdateMessage` | `messages.application` |  | 35 |
 | `DeleteOrderMessage` | `messages.application` |  | 12 |
 | `EndOfSession` | `messages.application` |  | 4 |
 | `IndexQuoteEdspMessage` | `messages.application` |  | 26 |
@@ -57,13 +57,14 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OrderExecutedMessage` | `messages.application` |  | 28 |
 | `ReduceSizeLongMessage` | `messages.application` |  | 16 |
 | `ReduceSizeShortMessage` | `messages.application` |  | 14 |
-| `StatisticsMessage` | `messages.application` |  | 20 |
+| `StatisticsMessage` | `messages.application` |  | 22 |
 | `TimeMessage` | `messages.application` |  | 4 |
-| `TradeExtendedMessage` | `messages.application` |  | 64 |
-| `TradeLongMessage` | `messages.application` |  | 44 |
+| `TradeBreakMessage` | `messages.application` |  | 12 |
+| `TradeExtendedMessage` | `messages.application` |  | 66 |
+| `TradeLongMessage` | `messages.application` |  | 46 |
 | `TradeShortMessage` | `messages.application` |  | 36 |
 | `TradeUnknownSymbolMessage` | `messages.application` |  | 70 |
-| `TradingStatusMessage` | `messages.application` |  | 14 |
+| `TradingStatusMessage` | `messages.application` |  | 16 |
 | `TransactionBeginMessage` | `messages.application` |  | 4 |
 | `TransactionEndMessage` | `messages.application` |  | 4 |
 | `UnitClearMessage` | `messages.application` |  | 4 |

@@ -7,7 +7,7 @@ import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.FieldKind;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.PrintOptions;
 
 /**
- * Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
+ * Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

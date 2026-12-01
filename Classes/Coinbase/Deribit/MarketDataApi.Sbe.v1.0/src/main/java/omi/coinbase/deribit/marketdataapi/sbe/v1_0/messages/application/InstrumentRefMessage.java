@@ -11,6 +11,7 @@ import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.DeliveryPriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.EstimatedDeliveryPriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.Funding8HField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.InstrumentIdField;
+import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.OpenInterestField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.SettlementPriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.Field;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.Message;
@@ -26,7 +27,7 @@ public final class InstrumentRefMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 48;
+    public static final int BYTE_LENGTH = 56;
 
     /**
      * This message's declared name.
@@ -64,9 +65,14 @@ public final class InstrumentRefMessage implements Message {
     private final SettlementPriceField settlementPrice = new SettlementPriceField();
 
     /**
+     * openInterest
+     */
+    private final OpenInterestField openInterest = new OpenInterestField();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, currentFunding, funding8H, estimatedDeliveryPrice, deliveryPrice, settlementPrice);
+    private final List<Field> fields = List.of(instrumentId, currentFunding, funding8H, estimatedDeliveryPrice, deliveryPrice, settlementPrice, openInterest);
 
     private byte[] buffer;
 
@@ -124,6 +130,15 @@ public final class InstrumentRefMessage implements Message {
      */
     public SettlementPriceField settlementPrice() {
         return settlementPrice;
+    }
+
+    /**
+     * openInterest
+     *
+     * @return the OpenInterest field
+     */
+    public OpenInterestField openInterest() {
+        return openInterest;
     }
 
     @Override
@@ -193,7 +208,11 @@ public final class InstrumentRefMessage implements Message {
             return false;
         }
         cursor += DeliveryPriceField.BYTE_LENGTH;
-        return settlementPrice.parse(data, cursor);
+        if (!settlementPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SettlementPriceField.BYTE_LENGTH;
+        return openInterest.parse(data, cursor);
     }
 
     @Override
@@ -206,6 +225,7 @@ public final class InstrumentRefMessage implements Message {
         cursor = estimatedDeliveryPrice.encode(data, cursor);
         cursor = deliveryPrice.encode(data, cursor);
         cursor = settlementPrice.encode(data, cursor);
+        cursor = openInterest.encode(data, cursor);
         return cursor;
     }
 
@@ -292,6 +312,7 @@ public final class InstrumentRefMessage implements Message {
             case "EstimatedDeliveryPrice" -> Optional.of(estimatedDeliveryPrice);
             case "DeliveryPrice" -> Optional.of(deliveryPrice);
             case "SettlementPrice" -> Optional.of(settlementPrice);
+            case "OpenInterest" -> Optional.of(openInterest);
             default -> Optional.empty();
         };
     }

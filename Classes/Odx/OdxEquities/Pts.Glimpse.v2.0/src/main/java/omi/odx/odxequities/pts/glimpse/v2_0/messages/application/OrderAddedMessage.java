@@ -70,7 +70,7 @@ public final class OrderAddedMessage implements Message {
     private final GroupField group = new GroupField();
 
     /**
-     * Price of the order For a reference price update, a value of 214,748,364.7 (7FFFFFFF hex) denotes no reference price available
+     * Price of the order
      */
     private final PriceField price = new PriceField();
 
@@ -138,7 +138,7 @@ public final class OrderAddedMessage implements Message {
     }
 
     /**
-     * Price of the order For a reference price update, a value of 214,748,364.7 (7FFFFFFF hex) denotes no reference price available
+     * Price of the order
      *
      * @return the Price field
      */

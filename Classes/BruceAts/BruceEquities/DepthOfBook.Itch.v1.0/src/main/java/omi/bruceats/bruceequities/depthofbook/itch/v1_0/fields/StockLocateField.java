@@ -7,7 +7,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * Alway 0
+ * Always 0
  *
  * <p>An unsigned 16-bit big-endian integer, widened to int.</p>
  */

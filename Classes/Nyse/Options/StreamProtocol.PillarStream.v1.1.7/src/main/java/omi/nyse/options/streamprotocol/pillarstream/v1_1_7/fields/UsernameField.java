@@ -9,7 +9,7 @@ import omi.nyse.options.streamprotocol.pillarstream.v1_1_7.types.PrintOptions;
 /**
  * Pillar Username
  *
- * <p>A 16-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
+ * <p>A 16-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */
 public final class UsernameField extends Field {
 
@@ -24,9 +24,9 @@ public final class UsernameField extends Field {
     public static final String NAME = "Username";
 
     /**
-     * The byte this field is right-padded with (null characters).
+     * The byte this field is right-padded with (spaces).
      */
-    public static final byte PADDING = 0;
+    public static final byte PADDING = (byte) ' ';
 
     private String value = "";
 

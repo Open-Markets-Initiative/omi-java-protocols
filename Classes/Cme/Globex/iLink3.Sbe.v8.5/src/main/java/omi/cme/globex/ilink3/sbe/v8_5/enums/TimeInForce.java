@@ -32,7 +32,12 @@ public enum TimeInForce {
     /**
      * Good Till Date
      */
-    GOOD_TILL_DATE((short) 6, "Good Till Date");
+    GOOD_TILL_DATE((short) 6, "Good Till Date"),
+
+    /**
+     * No Value
+     */
+    NO_VALUE((short) 255, "No Value");
 
     private final short wire;
 
@@ -74,6 +79,7 @@ public enum TimeInForce {
             case 3 -> Optional.of(FILL_AND_KILL);
             case 4 -> Optional.of(FILL_OR_KILL);
             case 6 -> Optional.of(GOOD_TILL_DATE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

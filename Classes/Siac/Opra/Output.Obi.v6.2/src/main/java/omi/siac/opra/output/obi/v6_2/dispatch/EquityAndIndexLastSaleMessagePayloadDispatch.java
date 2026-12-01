@@ -43,27 +43,51 @@ public final class EquityAndIndexLastSaleMessagePayloadDispatch {
             message = new EquityAndIndexLastSaleMessage();
         } else if (equityAndIndexLastSaleMessageType == 'J') {
             message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'K') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'L') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'M') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'N') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'O') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'P') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'Q') {
-            message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'R') {
-            message = new EquityAndIndexLastSaleMessage();
         } else if (equityAndIndexLastSaleMessageType == 'S') {
             message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'T') {
+        } else if (equityAndIndexLastSaleMessageType == 'a') {
             message = new EquityAndIndexLastSaleMessage();
-        } else if (equityAndIndexLastSaleMessageType == 'X') {
+        } else if (equityAndIndexLastSaleMessageType == 'b') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'c') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'd') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'e') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'f') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'g') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'h') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'i') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'j') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'k') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'l') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'm') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'n') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'o') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'p') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'q') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'r') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 's') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 't') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'u') {
+            message = new EquityAndIndexLastSaleMessage();
+        } else if (equityAndIndexLastSaleMessageType == 'v') {
             message = new EquityAndIndexLastSaleMessage();
         } else {
             return Optional.empty();

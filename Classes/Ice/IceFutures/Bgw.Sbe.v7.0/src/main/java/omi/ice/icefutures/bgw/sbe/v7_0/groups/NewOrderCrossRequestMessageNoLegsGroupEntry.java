@@ -12,7 +12,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSecurityIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSecurityIdSourceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSecurityTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSymbolInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSymbolOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.GroupEntry;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -42,7 +42,7 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
     /**
      * legSymbol
      */
-    private final LegSymbolInt32NullField legSymbolInt32Null = new LegSymbolInt32NullField();
+    private final LegSymbolOptionalField legSymbolOptional = new LegSymbolOptionalField();
 
     /**
      * legSecurityIDSource
@@ -82,7 +82,7 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(legSymbolInt32Null, legSecurityIdSource, legOptAttribute, legQty, legPrice, legSecurityType, legMemoField, legSecurityId);
+    private final List<Field> fields = List.of(legSymbolOptional, legSecurityIdSource, legOptAttribute, legQty, legPrice, legSecurityType, legMemoField, legSecurityId);
 
     private byte[] buffer;
 
@@ -91,10 +91,10 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
     /**
      * legSymbol
      *
-     * @return the LegSymbolInt32Null field
+     * @return the LegSymbolOptional field
      */
-    public LegSymbolInt32NullField legSymbolInt32Null() {
-        return legSymbolInt32Null;
+    public LegSymbolOptionalField legSymbolOptional() {
+        return legSymbolOptional;
     }
 
     /**
@@ -268,10 +268,10 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            if (!legSymbolInt32Null.parse(data, cursor)) {
+            if (!legSymbolOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += LegSymbolInt32NullField.BYTE_LENGTH;
+            cursor += LegSymbolOptionalField.BYTE_LENGTH;
         }
         if (known >= 5) {
             if (!legSecurityIdSource.parse(data, cursor)) {
@@ -329,7 +329,7 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            cursor = legSymbolInt32Null.encode(data, cursor);
+            cursor = legSymbolOptional.encode(data, cursor);
         }
         if (known >= 5) {
             cursor = legSecurityIdSource.encode(data, cursor);
@@ -437,7 +437,7 @@ public final class NewOrderCrossRequestMessageNoLegsGroupEntry implements GroupE
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "LegSymbolInt32Null" -> Optional.of(legSymbolInt32Null);
+            case "LegSymbolOptional" -> Optional.of(legSymbolOptional);
             case "LegSecurityIdSource" -> Optional.of(legSecurityIdSource);
             case "LegOptAttribute" -> Optional.of(legOptAttribute);
             case "LegQty" -> Optional.of(legQty);

@@ -42,7 +42,12 @@ public enum SystemEvent {
     /**
      * EndOfMessages
      */
-    END_OF_MESSAGES('C', "EndOfMessages");
+    END_OF_MESSAGES('C', "EndOfMessages"),
+
+    /**
+     * Not set: no source has given a value.
+     */
+    UNSET('U', "Not set: no source has given a value.");
 
     private final char wire;
 
@@ -86,6 +91,7 @@ public enum SystemEvent {
             case 'M' -> Optional.of(END_OF_REGULAR_MARKET_HOURS);
             case 'E' -> Optional.of(END_OF_SYSTEM_HOURS);
             case 'C' -> Optional.of(END_OF_MESSAGES);
+            case 'U' -> Optional.of(UNSET);
             default -> Optional.empty();
         };
     }

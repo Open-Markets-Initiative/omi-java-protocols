@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.OrderIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.TimeOffsetField;
@@ -24,7 +24,7 @@ public final class ModifyOrderLongMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 22;
+    public static final int BYTE_LENGTH = 24;
 
     /**
      * This message's declared name.
@@ -44,7 +44,7 @@ public final class ModifyOrderLongMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      */
-    private final ContractsShortField contractsShort = new ContractsShortField();
+    private final ContractsLongField contractsLong = new ContractsLongField();
 
     /**
      * The limit order price
@@ -54,7 +54,7 @@ public final class ModifyOrderLongMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, contractsShort, price);
+    private final List<Field> fields = List.of(timeOffset, orderId, contractsLong, price);
 
     private byte[] buffer;
 
@@ -81,10 +81,10 @@ public final class ModifyOrderLongMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      *
-     * @return the ContractsShort field
+     * @return the ContractsLong field
      */
-    public ContractsShortField contractsShort() {
-        return contractsShort;
+    public ContractsLongField contractsLong() {
+        return contractsLong;
     }
 
     /**
@@ -151,10 +151,10 @@ public final class ModifyOrderLongMessage implements Message {
             return false;
         }
         cursor += OrderIdField.BYTE_LENGTH;
-        if (!contractsShort.parse(data, cursor)) {
+        if (!contractsLong.parse(data, cursor)) {
             return false;
         }
-        cursor += ContractsShortField.BYTE_LENGTH;
+        cursor += ContractsLongField.BYTE_LENGTH;
         return price.parse(data, cursor);
     }
 
@@ -164,7 +164,7 @@ public final class ModifyOrderLongMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
-        cursor = contractsShort.encode(data, cursor);
+        cursor = contractsLong.encode(data, cursor);
         cursor = price.encode(data, cursor);
         return cursor;
     }
@@ -248,7 +248,7 @@ public final class ModifyOrderLongMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "OrderId" -> Optional.of(orderId);
-            case "ContractsShort" -> Optional.of(contractsShort);
+            case "ContractsLong" -> Optional.of(contractsLong);
             case "Price" -> Optional.of(price);
             default -> Optional.empty();
         };

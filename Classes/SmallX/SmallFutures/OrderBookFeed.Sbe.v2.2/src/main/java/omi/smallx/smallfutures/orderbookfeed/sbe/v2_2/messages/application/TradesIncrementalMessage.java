@@ -12,8 +12,8 @@ import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.InstrumentMessageNo
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.InstrumentTradingStatusField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradePriceField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeSizeField;
-import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeTimeTimestampOptionalField;
-import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TotalVolumeQuantityField;
+import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeTimeOptionalField;
+import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TotalVolumeField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TradingSessionDateField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TransactTimeField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.structs.IncrementalTradeGroups;
@@ -81,12 +81,12 @@ public final class TradesIncrementalMessage implements Message {
     /**
      * Timestamp of the last trade for the day
      */
-    private final LastTradeTimeTimestampOptionalField lastTradeTimeTimestampOptional = new LastTradeTimeTimestampOptionalField();
+    private final LastTradeTimeOptionalField lastTradeTimeOptional = new LastTradeTimeOptionalField();
 
     /**
      * Total day traded volume for the instrument
      */
-    private final TotalVolumeQuantityField totalVolumeQuantity = new TotalVolumeQuantityField();
+    private final TotalVolumeField totalVolume = new TotalVolumeField();
 
     /**
      * Trades repeating group
@@ -96,7 +96,7 @@ public final class TradesIncrementalMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, instrumentMessageNo, transactTime, tradingSessionDate, instrumentTradingStatus, incrementalMessageInstructions, lastTradePrice, lastTradeSize, lastTradeTimeTimestampOptional, totalVolumeQuantity);
+    private final List<Field> fields = List.of(instrumentId, instrumentMessageNo, transactTime, tradingSessionDate, instrumentTradingStatus, incrementalMessageInstructions, lastTradePrice, lastTradeSize, lastTradeTimeOptional, totalVolume);
 
     private byte[] buffer;
 
@@ -177,19 +177,19 @@ public final class TradesIncrementalMessage implements Message {
     /**
      * Timestamp of the last trade for the day
      *
-     * @return the LastTradeTimeTimestampOptional field
+     * @return the LastTradeTimeOptional field
      */
-    public LastTradeTimeTimestampOptionalField lastTradeTimeTimestampOptional() {
-        return lastTradeTimeTimestampOptional;
+    public LastTradeTimeOptionalField lastTradeTimeOptional() {
+        return lastTradeTimeOptional;
     }
 
     /**
      * Total day traded volume for the instrument
      *
-     * @return the TotalVolumeQuantity field
+     * @return the TotalVolume field
      */
-    public TotalVolumeQuantityField totalVolumeQuantity() {
-        return totalVolumeQuantity;
+    public TotalVolumeField totalVolume() {
+        return totalVolume;
     }
 
     /**
@@ -280,14 +280,14 @@ public final class TradesIncrementalMessage implements Message {
             return false;
         }
         cursor += LastTradeSizeField.BYTE_LENGTH;
-        if (!lastTradeTimeTimestampOptional.parse(data, cursor)) {
+        if (!lastTradeTimeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += LastTradeTimeTimestampOptionalField.BYTE_LENGTH;
-        if (!totalVolumeQuantity.parse(data, cursor)) {
+        cursor += LastTradeTimeOptionalField.BYTE_LENGTH;
+        if (!totalVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += TotalVolumeQuantityField.BYTE_LENGTH;
+        cursor += TotalVolumeField.BYTE_LENGTH;
         if (!incrementalTradeGroups.parseFrom(data, cursor, end)) {
             return false;
         }
@@ -308,8 +308,8 @@ public final class TradesIncrementalMessage implements Message {
         cursor = incrementalMessageInstructions.encode(data, cursor);
         cursor = lastTradePrice.encode(data, cursor);
         cursor = lastTradeSize.encode(data, cursor);
-        cursor = lastTradeTimeTimestampOptional.encode(data, cursor);
-        cursor = totalVolumeQuantity.encode(data, cursor);
+        cursor = lastTradeTimeOptional.encode(data, cursor);
+        cursor = totalVolume.encode(data, cursor);
         cursor = incrementalTradeGroups.encode(data, cursor);
         return cursor;
     }
@@ -409,11 +409,11 @@ public final class TradesIncrementalMessage implements Message {
         if (!lastTradeSize.isDecoded()) {
             return Optional.of(lastTradeSize);
         }
-        if (!lastTradeTimeTimestampOptional.isDecoded()) {
-            return Optional.of(lastTradeTimeTimestampOptional);
+        if (!lastTradeTimeOptional.isDecoded()) {
+            return Optional.of(lastTradeTimeOptional);
         }
-        if (!totalVolumeQuantity.isDecoded()) {
-            return Optional.of(totalVolumeQuantity);
+        if (!totalVolume.isDecoded()) {
+            return Optional.of(totalVolume);
         }
         if (!incrementalTradeGroups.isDecoded()) {
             return incrementalTradeGroups.failedAt();
@@ -437,8 +437,8 @@ public final class TradesIncrementalMessage implements Message {
             case "IncrementalMessageInstructions" -> Optional.of(incrementalMessageInstructions);
             case "LastTradePrice" -> Optional.of(lastTradePrice);
             case "LastTradeSize" -> Optional.of(lastTradeSize);
-            case "LastTradeTimeTimestampOptional" -> Optional.of(lastTradeTimeTimestampOptional);
-            case "TotalVolumeQuantity" -> Optional.of(totalVolumeQuantity);
+            case "LastTradeTimeOptional" -> Optional.of(lastTradeTimeOptional);
+            case "TotalVolume" -> Optional.of(totalVolume);
             default -> Optional.empty();
         };
     }

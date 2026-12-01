@@ -9,14 +9,14 @@ import omi.omi.sbe.example.sbe.v2.types.PrintOptions;
 /**
  * symbol
  *
- * <p>A 12-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
+ * <p>A 16-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */
 public final class SymbolField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 12;
+    public static final int BYTE_LENGTH = 16;
 
     /**
      * This field's declared name.

@@ -11,7 +11,7 @@ import omi.nasdaq.nsmequities.lastsaletrftradesfilterview.itch.v3_0_2024.types.P
 /**
  * The NAV premium or discount that should be applied to the Proxy Price. This is a signed (+/-) field.
  *
- * <p>Fixed-point decimal: a raw 4-byte big-endian unsigned integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 4-byte big-endian signed integer scaled by 10^-4.</p>
  */
 public final class NavPremiumDiscountAmountField extends Field {
 
@@ -93,7 +93,7 @@ public final class NavPremiumDiscountAmountField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;

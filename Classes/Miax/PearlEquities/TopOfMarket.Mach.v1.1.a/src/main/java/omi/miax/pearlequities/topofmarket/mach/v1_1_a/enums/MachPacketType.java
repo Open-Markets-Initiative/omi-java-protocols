@@ -3,7 +3,7 @@ package omi.miax.pearlequities.topofmarket.mach.v1_1_a.enums;
 import java.util.Optional;
 
 /**
- * protocol packet type
+ * Mach protocol packet type
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

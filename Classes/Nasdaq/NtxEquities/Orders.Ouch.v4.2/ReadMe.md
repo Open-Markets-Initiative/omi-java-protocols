@@ -45,7 +45,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `AcceptedMessage` | `messages.application` | `'A'` | 65 |
-| `AiqCanceledMessage` | `messages.application` | `'D'` | 36 |
+| `AiqCancelledMessage` | `messages.application` | `'D'` | 37 |
 | `BrokenTradeMessage` | `messages.application` | `'B'` | 31 |
 | `CancelOrderMessage` | `messages.application` | `'X'` | 18 |
 | `CancelPendingMessage` | `messages.application` | `'P'` | 22 |

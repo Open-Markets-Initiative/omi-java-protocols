@@ -39,7 +39,7 @@ public final class InstrumentStateChange implements Message {
     private static final int[] PADDING = { 12, 4 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -78,7 +78,7 @@ public final class InstrumentStateChange implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */

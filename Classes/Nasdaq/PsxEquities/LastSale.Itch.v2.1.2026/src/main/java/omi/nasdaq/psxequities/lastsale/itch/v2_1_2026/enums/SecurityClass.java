@@ -22,7 +22,7 @@ public enum SecurityClass {
     /**
      * NYSE Amex
      */
-    NYSE_AMEX('A', "NYSE Amex"),
+    NYSE_AMERICAN('A', "NYSE Amex"),
 
     /**
      * NYSE Arca
@@ -76,7 +76,7 @@ public enum SecurityClass {
         return switch (wire) {
             case 'Q' -> Optional.of(NASDAQ);
             case 'N' -> Optional.of(NYSE);
-            case 'A' -> Optional.of(NYSE_AMEX);
+            case 'A' -> Optional.of(NYSE_AMERICAN);
             case 'P' -> Optional.of(NYSE_ARCA);
             case 'Z' -> Optional.of(BATS);
             case 'V' -> Optional.of(INVESTORS_EXCHANGE);

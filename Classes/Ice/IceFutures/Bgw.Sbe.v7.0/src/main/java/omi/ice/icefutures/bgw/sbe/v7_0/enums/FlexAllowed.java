@@ -17,7 +17,12 @@ public enum FlexAllowed {
     /**
      * True
      */
-    TRUE((short) 1, "True");
+    TRUE((short) 1, "True"),
+
+    /**
+     * flexAllowed
+     */
+    NO_VALUE((short) 255, "flexAllowed");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum FlexAllowed {
         return switch (wire) {
             case 0 -> Optional.of(FALSE);
             case 1 -> Optional.of(TRUE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

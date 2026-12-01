@@ -13,9 +13,9 @@ Gradle project `:omi-sbe-example-sbe-v2` builds package `omi.omi.sbe.example.sbe
 Decode one message. The offset is where the message starts, after any packet or message header:
 
 ```java
-import omi.omi.sbe.example.sbe.v2.messages.application.EquityNbboQuoteMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookOrderMessage;
 
-EquityNbboQuoteMessage message = new EquityNbboQuoteMessage();
+BookOrderMessage message = new BookOrderMessage();
 if (message.parseFrom(data, offset)) {
     System.out.println(message);
     byte[] bytes = message.toBytes();
@@ -42,9 +42,13 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
-| `EquityNbboQuoteMessage` | `messages.application` |  | 64 |
-| `EquityTradeMessage` | `messages.application` |  | 155 |
-| `InstrumentDefinitionMessage` | `messages.application` |  | 145 |
+| `BookOrderMessage` | `messages.application` |  | 76 |
+| `BookTopMessage` | `messages.application` |  | 170 |
+| `BookTradeMessage` | `messages.application` |  | 158 |
+| `EquityNbboQuoteMessage` | `messages.application` |  | 60 |
+| `EquityTradeMessage` | `messages.application` |  | 152 |
+| `IndexValueMessage` | `messages.application` |  | 73 |
+| `InstrumentDefinitionMessage` | `messages.application` |  | 198 |
 | `MarketStateMessage` | `messages.application` |  | 13 |
 | `OpraAdministrativeMessage` | `messages.application` |  | 14 |
 | `OpraControlMessage` | `messages.application` |  | 9 |
@@ -53,8 +57,10 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OpraNbboQuoteMessage` | `messages.application` |  | 134 |
 | `OpraOpenInterestMessage` | `messages.application` |  | 66 |
 | `OpraUnderlyingValueMessage` | `messages.application` |  | 57 |
-| `OrderMessage` | `messages.application` |  | 67 |
+| `OrderMessage` | `messages.application` |  | 75 |
 | `SecurityGroupStatusMessage` | `messages.application` |  | 23 |
+| `SymbolUniverseMessage` | `messages.application` |  | 49 |
+| `TradingDayMessage` | `messages.application` |  | 25 |
 
 ## Verification
 

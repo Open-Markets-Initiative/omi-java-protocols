@@ -3,7 +3,7 @@ package omi.bruceats.bruceequities.depthofbook.itch.v1_0.enums;
 import java.util.Optional;
 
 /**
- * Flags whether the issue is treated by the Bruce ATS as a live/production symbol or a test symbol
+ * Flags whether an issue is treated by Bruce ATS as a live/production symbol or a test symbol
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

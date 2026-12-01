@@ -45,39 +45,12 @@ public final class MatchEventIndicatorField extends Field {
     }
 
     /**
-     * Unused MatchEventIndicator 0
+     * 4 unused bits
      *
-     * @return bit 0 of the container
+     * @return bits 0 through 3 of the container
      */
-    public boolean unusedMatchEventIndicator0() {
-        return (value & 1L) != 0L;
-    }
-
-    /**
-     * Unused MatchEventIndicator 1
-     *
-     * @return bit 1 of the container
-     */
-    public boolean unusedMatchEventIndicator1() {
-        return ((value >>> 1) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MatchEventIndicator 2
-     *
-     * @return bit 2 of the container
-     */
-    public boolean unusedMatchEventIndicator2() {
-        return ((value >>> 2) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MatchEventIndicator 3
-     *
-     * @return bit 3 of the container
-     */
-    public boolean unusedMatchEventIndicator3() {
-        return ((value >>> 3) & 1L) != 0L;
+    public int unusedBits1To() {
+        return (int) (value & 0xFL);
     }
 
     /**
@@ -99,11 +72,11 @@ public final class MatchEventIndicatorField extends Field {
     }
 
     /**
-     * Unused MatchEventIndicator 6
+     * 1 unused bit
      *
      * @return bit 6 of the container
      */
-    public boolean unusedMatchEventIndicator6() {
+    public boolean unusedBit() {
         return ((value >>> 6) & 1L) != 0L;
     }
 

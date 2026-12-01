@@ -15,7 +15,7 @@ import omi.cboe.cboeeurope.multicasttradereporting.pitch.v6_68.types.PrintOption
 /**
  * Represents the DeleteOrderMessage message from the MulticastTradeReporting protocol.
  *
- * <p>The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message.</p>
+ * <p>The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message.</p>
  */
 public final class DeleteOrderMessage implements Message {
 

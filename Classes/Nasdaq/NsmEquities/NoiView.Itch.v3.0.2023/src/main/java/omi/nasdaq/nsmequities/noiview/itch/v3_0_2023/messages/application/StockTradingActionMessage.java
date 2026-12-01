@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.CurrentTradingStateField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.ReasonField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2023.types.Field;
@@ -48,9 +48,9 @@ public final class StockTradingActionMessage implements Message {
     private final TimestampField timestampField = new TimestampField();
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * Reflects the current trading state for the issue
@@ -65,7 +65,7 @@ public final class StockTradingActionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, stockAlphanumeric, currentTradingState, reason);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, stock, currentTradingState, reason);
 
     private byte[] buffer;
 
@@ -90,12 +90,12 @@ public final class StockTradingActionMessage implements Message {
     }
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class StockTradingActionMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!currentTradingState.parse(data, cursor)) {
             return false;
         }
@@ -188,7 +188,7 @@ public final class StockTradingActionMessage implements Message {
         int cursor = offset;
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = currentTradingState.encode(data, cursor);
         cursor = reason.encode(data, cursor);
         return cursor;
@@ -273,7 +273,7 @@ public final class StockTradingActionMessage implements Message {
         return switch (name) {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "CurrentTradingState" -> Optional.of(currentTradingState);
             case "Reason" -> Optional.of(reason);
             default -> Optional.empty();

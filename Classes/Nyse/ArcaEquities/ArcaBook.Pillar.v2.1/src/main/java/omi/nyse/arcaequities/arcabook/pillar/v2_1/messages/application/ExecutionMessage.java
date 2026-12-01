@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.ExecutionReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdgtcIndicatorField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.PriceField;
-import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.ReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SourceTimeNsField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SymbolIndexField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SymbolSeqNumField;
@@ -72,9 +72,9 @@ public final class ExecutionMessage implements Message {
     private final OrderIdgtcIndicatorField orderIdgtcIndicator = new OrderIdgtcIndicatorField();
 
     /**
-     * Modify Reason
+     * Execution Reason
      */
-    private final ReasonCodeField reasonCode = new ReasonCodeField();
+    private final ExecutionReasonCodeField executionReasonCode = new ExecutionReasonCodeField();
 
     /**
      * The TradeID identifies a unique transaction in the matching engine and allows clients to correlate execution reports to the last sale.
@@ -84,7 +84,7 @@ public final class ExecutionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, price, volume, orderIdgtcIndicator, reasonCode, tradeId);
+    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, price, volume, orderIdgtcIndicator, executionReasonCode, tradeId);
 
     private byte[] buffer;
 
@@ -154,12 +154,12 @@ public final class ExecutionMessage implements Message {
     }
 
     /**
-     * Modify Reason
+     * Execution Reason
      *
-     * @return the ReasonCode field
+     * @return the ExecutionReasonCode field
      */
-    public ReasonCodeField reasonCode() {
-        return reasonCode;
+    public ExecutionReasonCodeField executionReasonCode() {
+        return executionReasonCode;
     }
 
     /**
@@ -246,10 +246,10 @@ public final class ExecutionMessage implements Message {
             return false;
         }
         cursor += OrderIdgtcIndicatorField.BYTE_LENGTH;
-        if (!reasonCode.parse(data, cursor)) {
+        if (!executionReasonCode.parse(data, cursor)) {
             return false;
         }
-        cursor += ReasonCodeField.BYTE_LENGTH;
+        cursor += ExecutionReasonCodeField.BYTE_LENGTH;
         return tradeId.parse(data, cursor);
     }
 
@@ -264,7 +264,7 @@ public final class ExecutionMessage implements Message {
         cursor = price.encode(data, cursor);
         cursor = volume.encode(data, cursor);
         cursor = orderIdgtcIndicator.encode(data, cursor);
-        cursor = reasonCode.encode(data, cursor);
+        cursor = executionReasonCode.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         return cursor;
     }
@@ -353,7 +353,7 @@ public final class ExecutionMessage implements Message {
             case "Price" -> Optional.of(price);
             case "Volume" -> Optional.of(volume);
             case "OrderIdgtcIndicator" -> Optional.of(orderIdgtcIndicator);
-            case "ReasonCode" -> Optional.of(reasonCode);
+            case "ExecutionReasonCode" -> Optional.of(executionReasonCode);
             case "TradeId" -> Optional.of(tradeId);
             default -> Optional.empty();
         };

@@ -17,7 +17,7 @@ public enum SenderLocationId {
     /**
      * (or not present) for electronic execution.
      */
-    OR_NOT_PRESENT_FOR_ELECTRONIC_EXECUTION(' ', "(or not present) for electronic execution.");
+    ELECTRONIC_EXECUTION(' ', "(or not present) for electronic execution.");
 
     private final char wire;
 
@@ -55,7 +55,7 @@ public enum SenderLocationId {
     public static Optional<SenderLocationId> fromWire(char wire) {
         return switch (wire) {
             case 'F' -> Optional.of(FLOOR);
-            case ' ' -> Optional.of(OR_NOT_PRESENT_FOR_ELECTRONIC_EXECUTION);
+            case ' ' -> Optional.of(ELECTRONIC_EXECUTION);
             default -> Optional.empty();
         };
     }

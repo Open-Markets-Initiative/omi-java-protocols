@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.neoequities.orderentry.boe3.v1_0_19.fields.BrokerIdField;
 import omi.cboe.neoequities.orderentry.boe3.v1_0_19.fields.ClOrdIdField;
-import omi.cboe.neoequities.orderentry.boe3.v1_0_19.fields.SymbolField2;
+import omi.cboe.neoequities.orderentry.boe3.v1_0_19.fields.SymbolShortField;
 import omi.cboe.neoequities.orderentry.boe3.v1_0_19.fields.TransactionTimeField;
 import omi.cboe.neoequities.orderentry.boe3.v1_0_19.types.Field;
 import omi.cboe.neoequities.orderentry.boe3.v1_0_19.types.Message;
@@ -49,12 +49,12 @@ public final class DoneForDayCaEquitiesV implements Message {
     /**
      * Symbol (upper case)
      */
-    private final SymbolField2 symbol = new SymbolField2();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, brokerId, symbol);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, brokerId, symbolShort);
 
     private byte[] buffer;
 
@@ -90,10 +90,10 @@ public final class DoneForDayCaEquitiesV implements Message {
     /**
      * Symbol (upper case)
      *
-     * @return the Symbol field
+     * @return the SymbolShort field
      */
-    public SymbolField2 symbol() {
-        return symbol;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     @Override
@@ -155,7 +155,7 @@ public final class DoneForDayCaEquitiesV implements Message {
             return false;
         }
         cursor += BrokerIdField.BYTE_LENGTH;
-        return symbol.parse(data, cursor);
+        return symbolShort.parse(data, cursor);
     }
 
     @Override
@@ -165,7 +165,7 @@ public final class DoneForDayCaEquitiesV implements Message {
         cursor = transactionTime.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = brokerId.encode(data, cursor);
-        cursor = symbol.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         return cursor;
     }
 
@@ -249,7 +249,7 @@ public final class DoneForDayCaEquitiesV implements Message {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "ClOrdId" -> Optional.of(clOrdId);
             case "BrokerId" -> Optional.of(brokerId);
-            case "Symbol" -> Optional.of(symbol);
+            case "SymbolShort" -> Optional.of(symbolShort);
             default -> Optional.empty();
         };
     }

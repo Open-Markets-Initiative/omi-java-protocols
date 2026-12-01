@@ -9,14 +9,14 @@ import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_24.types.PrintOptions;
 /**
  * Symbol right padded with spaces
  *
- * <p>A 8-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
+ * <p>A 6-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */
 public final class SymbolShortField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 6;
 
     /**
      * This field's declared name.

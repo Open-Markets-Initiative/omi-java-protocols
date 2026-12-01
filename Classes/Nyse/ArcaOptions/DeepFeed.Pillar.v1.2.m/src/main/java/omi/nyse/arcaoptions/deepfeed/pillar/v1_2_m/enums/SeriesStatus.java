@@ -25,6 +25,11 @@ public enum SeriesStatus {
     SUSPEND('6', "Suspend"),
 
     /**
+     * Core Pre Opening Eth Eligible Only
+     */
+    CORE_PRE_OPENING_ETH_ELIGIBLE_ONLY('7', "Core Pre Opening Eth Eligible Only"),
+
+    /**
      * Pre Opening
      */
     PRE_OPENING('P', "Pre Opening"),
@@ -35,9 +40,19 @@ public enum SeriesStatus {
     BEGIN_ACCEPTING_ORDERS('B', "Begin Accepting Orders"),
 
     /**
+     * Early Session Eth Eligible Only
+     */
+    EARLY_SESSION_ETH_ELIGIBLE_ONLY('E', "Early Session Eth Eligible Only"),
+
+    /**
      * Core Session
      */
     CORE_SESSION('O', "Core Session"),
+
+    /**
+     * Late Session Eth Eligible Only
+     */
+    LATE_SESSION_ETH_ELIGIBLE_ONLY('L', "Late Session Eth Eligible Only"),
 
     /**
      * Closed
@@ -82,9 +97,12 @@ public enum SeriesStatus {
             case '4' -> Optional.of(TRADING_HALT);
             case '5' -> Optional.of(RESUME);
             case '6' -> Optional.of(SUSPEND);
+            case '7' -> Optional.of(CORE_PRE_OPENING_ETH_ELIGIBLE_ONLY);
             case 'P' -> Optional.of(PRE_OPENING);
             case 'B' -> Optional.of(BEGIN_ACCEPTING_ORDERS);
+            case 'E' -> Optional.of(EARLY_SESSION_ETH_ELIGIBLE_ONLY);
             case 'O' -> Optional.of(CORE_SESSION);
+            case 'L' -> Optional.of(LATE_SESSION_ETH_ELIGIBLE_ONLY);
             case 'X' -> Optional.of(CLOSED);
             default -> Optional.empty();
         };

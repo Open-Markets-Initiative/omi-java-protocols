@@ -33,9 +33,9 @@ import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.LotSizeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MarketModelTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MarketStructureIdField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MicField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MultiplierMultiplierField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.MultiplierField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.NominalCurrencyField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.NominalValuePriceField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.NominalValueField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.NominalValueTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.OptionTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.PreTradeCheckMaxPriceField;
@@ -47,7 +47,7 @@ import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.PreTradeCheckMinValueField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.PriceExpressionTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductCodeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationProductIdentificationField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductNameField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductSubtypeField;
@@ -181,7 +181,7 @@ public final class Instrument implements Message {
     /**
      * Nominal value of the financial instrument
      */
-    private final NominalValuePriceField nominalValuePrice = new NominalValuePriceField();
+    private final NominalValueField nominalValue = new NominalValueField();
 
     /**
      * Type of the product's nominal value (no nominal, constant or unknown)
@@ -191,7 +191,7 @@ public final class Instrument implements Message {
     /**
      * Product value multiplier
      */
-    private final MultiplierMultiplierField multiplierMultiplier = new MultiplierMultiplierField();
+    private final MultiplierField multiplier = new MultiplierField();
 
     /**
      * Product strike price
@@ -206,7 +206,7 @@ public final class Instrument implements Message {
     /**
      * Product identification
      */
-    private final ProductIdentificationProductIdentificationField productIdentificationProductIdentification = new ProductIdentificationProductIdentificationField();
+    private final ProductIdentificationField productIdentification = new ProductIdentificationField();
 
     /**
      * Product identification type
@@ -396,7 +396,7 @@ public final class Instrument implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, productType, productSubtype, firstTradingDate, lastTradingDate, productId, currency, icebergMinValue, lotSize, priceExpressionType, calendarId, marketStructureId, tickTableId, referenceInstrumentId, collarGroupId, tradingScheduleId, description, mic, nominalValuePrice, nominalValueType, multiplierMultiplier, strikePrice, strikePriceCurrency, productIdentificationProductIdentification, productIdentificationType, settlementCalendarId, bondCouponType, preTradeCheckMinPrice, preTradeCheckMaxPrice, preTradeCheckMinQuantity, preTradeCheckMaxQuantity, preTradeCheckMaxValue, preTradeCheckMinValue, liquidity, marketModelType, issuer, issuerRegCountry, underlyingInstrumentId, productCode, cfi, fisn, issueSize, nominalCurrency, usIndicator, expiryDate, versionNumber, settlementType, optionType, exerciseType, productName, referencePrice, status, initialPhaseId, thresholdMax, thresholdMin, isLeverage, accruedInterestValue, kid, kidIssueDate, valueAtRisk, externalUnderlyingId);
+    private final List<Field> fields = List.of(instrumentId, productType, productSubtype, firstTradingDate, lastTradingDate, productId, currency, icebergMinValue, lotSize, priceExpressionType, calendarId, marketStructureId, tickTableId, referenceInstrumentId, collarGroupId, tradingScheduleId, description, mic, nominalValue, nominalValueType, multiplier, strikePrice, strikePriceCurrency, productIdentification, productIdentificationType, settlementCalendarId, bondCouponType, preTradeCheckMinPrice, preTradeCheckMaxPrice, preTradeCheckMinQuantity, preTradeCheckMaxQuantity, preTradeCheckMaxValue, preTradeCheckMinValue, liquidity, marketModelType, issuer, issuerRegCountry, underlyingInstrumentId, productCode, cfi, fisn, issueSize, nominalCurrency, usIndicator, expiryDate, versionNumber, settlementType, optionType, exerciseType, productName, referencePrice, status, initialPhaseId, thresholdMax, thresholdMin, isLeverage, accruedInterestValue, kid, kidIssueDate, valueAtRisk, externalUnderlyingId);
 
     private byte[] buffer;
 
@@ -567,10 +567,10 @@ public final class Instrument implements Message {
     /**
      * Nominal value of the financial instrument
      *
-     * @return the NominalValuePrice field
+     * @return the NominalValue field
      */
-    public NominalValuePriceField nominalValuePrice() {
-        return nominalValuePrice;
+    public NominalValueField nominalValue() {
+        return nominalValue;
     }
 
     /**
@@ -585,10 +585,10 @@ public final class Instrument implements Message {
     /**
      * Product value multiplier
      *
-     * @return the MultiplierMultiplier field
+     * @return the Multiplier field
      */
-    public MultiplierMultiplierField multiplierMultiplier() {
-        return multiplierMultiplier;
+    public MultiplierField multiplier() {
+        return multiplier;
     }
 
     /**
@@ -612,10 +612,10 @@ public final class Instrument implements Message {
     /**
      * Product identification
      *
-     * @return the ProductIdentificationProductIdentification field
+     * @return the ProductIdentification field
      */
-    public ProductIdentificationProductIdentificationField productIdentificationProductIdentification() {
-        return productIdentificationProductIdentification;
+    public ProductIdentificationField productIdentification() {
+        return productIdentification;
     }
 
     /**
@@ -1070,18 +1070,18 @@ public final class Instrument implements Message {
             return false;
         }
         cursor += MicField.BYTE_LENGTH;
-        if (!nominalValuePrice.parse(data, cursor)) {
+        if (!nominalValue.parse(data, cursor)) {
             return false;
         }
-        cursor += NominalValuePriceField.BYTE_LENGTH;
+        cursor += NominalValueField.BYTE_LENGTH;
         if (!nominalValueType.parse(data, cursor)) {
             return false;
         }
         cursor += NominalValueTypeField.BYTE_LENGTH;
-        if (!multiplierMultiplier.parse(data, cursor)) {
+        if (!multiplier.parse(data, cursor)) {
             return false;
         }
-        cursor += MultiplierMultiplierField.BYTE_LENGTH;
+        cursor += MultiplierField.BYTE_LENGTH;
         if (!strikePrice.parse(data, cursor)) {
             return false;
         }
@@ -1090,10 +1090,10 @@ public final class Instrument implements Message {
             return false;
         }
         cursor += StrikePriceCurrencyField.BYTE_LENGTH;
-        if (!productIdentificationProductIdentification.parse(data, cursor)) {
+        if (!productIdentification.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIdentificationProductIdentificationField.BYTE_LENGTH;
+        cursor += ProductIdentificationField.BYTE_LENGTH;
         if (!productIdentificationType.parse(data, cursor)) {
             return false;
         }
@@ -1263,12 +1263,12 @@ public final class Instrument implements Message {
         cursor = tradingScheduleId.encode(data, cursor);
         cursor = description.encode(data, cursor);
         cursor = mic.encode(data, cursor);
-        cursor = nominalValuePrice.encode(data, cursor);
+        cursor = nominalValue.encode(data, cursor);
         cursor = nominalValueType.encode(data, cursor);
-        cursor = multiplierMultiplier.encode(data, cursor);
+        cursor = multiplier.encode(data, cursor);
         cursor = strikePrice.encode(data, cursor);
         cursor = strikePriceCurrency.encode(data, cursor);
-        cursor = productIdentificationProductIdentification.encode(data, cursor);
+        cursor = productIdentification.encode(data, cursor);
         cursor = productIdentificationType.encode(data, cursor);
         cursor = settlementCalendarId.encode(data, cursor);
         cursor = bondCouponType.encode(data, cursor);
@@ -1404,12 +1404,12 @@ public final class Instrument implements Message {
             case "TradingScheduleId" -> Optional.of(tradingScheduleId);
             case "Description" -> Optional.of(description);
             case "Mic" -> Optional.of(mic);
-            case "NominalValuePrice" -> Optional.of(nominalValuePrice);
+            case "NominalValue" -> Optional.of(nominalValue);
             case "NominalValueType" -> Optional.of(nominalValueType);
-            case "MultiplierMultiplier" -> Optional.of(multiplierMultiplier);
+            case "Multiplier" -> Optional.of(multiplier);
             case "StrikePrice" -> Optional.of(strikePrice);
             case "StrikePriceCurrency" -> Optional.of(strikePriceCurrency);
-            case "ProductIdentificationProductIdentification" -> Optional.of(productIdentificationProductIdentification);
+            case "ProductIdentification" -> Optional.of(productIdentification);
             case "ProductIdentificationType" -> Optional.of(productIdentificationType);
             case "SettlementCalendarId" -> Optional.of(settlementCalendarId);
             case "BondCouponType" -> Optional.of(bondCouponType);

@@ -7,7 +7,7 @@ import omi.coinbase.coinbasederivatives.session.tcp.v1_2.types.FieldKind;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.types.PrintOptions;
 
 /**
- * details
+ * Logout details
  *
  * <p>A 64-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

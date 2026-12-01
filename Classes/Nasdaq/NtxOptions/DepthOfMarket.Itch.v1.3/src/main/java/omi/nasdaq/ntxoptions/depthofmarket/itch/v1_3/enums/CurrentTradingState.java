@@ -27,17 +27,7 @@ public enum CurrentTradingState {
     /**
      * Sell Side Trading Suspended –i.e. Sell orders are not executable)
      */
-    SELL_SIDE_TRADING_SUSPENDED('S', "Sell Side Trading Suspended \u2013i.e. Sell orders are not executable)"),
-
-    /**
-     * Open for auto execution
-     */
-    OPEN('Y', "Open for auto execution"),
-
-    /**
-     * Closed for auto execution
-     */
-    CLOSED('N', "Closed for auto execution");
+    SELL_SIDE_TRADING_SUSPENDED('S', "Sell Side Trading Suspended \u2013i.e. Sell orders are not executable)");
 
     private final char wire;
 
@@ -78,8 +68,6 @@ public enum CurrentTradingState {
             case 'T' -> Optional.of(TRADING);
             case 'B' -> Optional.of(BUY_SIDE_TRADING_SUSPENDED);
             case 'S' -> Optional.of(SELL_SIDE_TRADING_SUSPENDED);
-            case 'Y' -> Optional.of(OPEN);
-            case 'N' -> Optional.of(CLOSED);
             default -> Optional.empty();
         };
     }

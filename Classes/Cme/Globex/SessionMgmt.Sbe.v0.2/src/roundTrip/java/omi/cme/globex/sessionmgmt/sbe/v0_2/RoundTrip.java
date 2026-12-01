@@ -12,8 +12,8 @@ import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.RequestAck;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.RequestReject;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SecurityListRequest;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SecurityStatusRequest;
-import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SubscriberHeartbeat;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.Terminate;
+import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.session.SubscriberHeartbeat;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

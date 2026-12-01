@@ -77,7 +77,12 @@ public enum QuoteRejectReason {
     /**
      * InvalidMassQuoteID
      */
-    INVALID_MASS_QUOTE_ID((short) 112, "InvalidMassQuoteID");
+    INVALID_MASS_QUOTE_ID((short) 112, "InvalidMassQuoteID"),
+
+    /**
+     * quoteRejectReason
+     */
+    NO_VALUE((short) 255, "quoteRejectReason");
 
     private final short wire;
 
@@ -128,6 +133,7 @@ public enum QuoteRejectReason {
             case 110 -> Optional.of(EXCEEDS_ALLOWED_MASS_QUOTE_SETS);
             case 111 -> Optional.of(EXCEEDS_ALLOWED_MASS_QUOTES);
             case 112 -> Optional.of(INVALID_MASS_QUOTE_ID);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

@@ -5,12 +5,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.AllDayVwapCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.AllDayVwapValueField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.LotSizeUnitFlagField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SecondReservedField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SignField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
 import omi.jpx.sseequities.standard.flex.v19_5.types.PrintOptions;
@@ -45,7 +45,7 @@ public final class AllDayVwap implements GroupEntry {
     /**
      * Indicates the All-Day VWAP.
      */
-    private final AllDayVwapCField allDayVwapC = new AllDayVwapCField();
+    private final AllDayVwapValueField allDayVwapValue = new AllDayVwapValueField();
 
     /**
      * Indicates sign.
@@ -55,7 +55,7 @@ public final class AllDayVwap implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -65,7 +65,7 @@ public final class AllDayVwap implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved, lotSizeUnitFlag, allDayVwapC, sign, timeC, secondReserved);
+    private final List<Field> fields = List.of(reserved, lotSizeUnitFlag, allDayVwapValue, sign, time, secondReserved);
 
     private byte[] buffer;
 
@@ -92,10 +92,10 @@ public final class AllDayVwap implements GroupEntry {
     /**
      * Indicates the All-Day VWAP.
      *
-     * @return the AllDayVwapC field
+     * @return the AllDayVwapValue field
      */
-    public AllDayVwapCField allDayVwapC() {
-        return allDayVwapC;
+    public AllDayVwapValueField allDayVwapValue() {
+        return allDayVwapValue;
     }
 
     /**
@@ -110,10 +110,10 @@ public final class AllDayVwap implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -170,18 +170,18 @@ public final class AllDayVwap implements GroupEntry {
             return false;
         }
         cursor += LotSizeUnitFlagField.BYTE_LENGTH;
-        if (!allDayVwapC.parse(data, cursor)) {
+        if (!allDayVwapValue.parse(data, cursor)) {
             return false;
         }
-        cursor += AllDayVwapCField.BYTE_LENGTH;
+        cursor += AllDayVwapValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
         cursor += SignField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return secondReserved.parse(data, cursor);
     }
 
@@ -191,9 +191,9 @@ public final class AllDayVwap implements GroupEntry {
         int cursor = offset;
         cursor = reserved.encode(data, cursor);
         cursor = lotSizeUnitFlag.encode(data, cursor);
-        cursor = allDayVwapC.encode(data, cursor);
+        cursor = allDayVwapValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = secondReserved.encode(data, cursor);
         return cursor;
     }
@@ -277,9 +277,9 @@ public final class AllDayVwap implements GroupEntry {
         return switch (name) {
             case "Reserved" -> Optional.of(reserved);
             case "LotSizeUnitFlag" -> Optional.of(lotSizeUnitFlag);
-            case "AllDayVwapC" -> Optional.of(allDayVwapC);
+            case "AllDayVwapValue" -> Optional.of(allDayVwapValue);
             case "Sign" -> Optional.of(sign);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "SecondReserved" -> Optional.of(secondReserved);
             default -> Optional.empty();
         };

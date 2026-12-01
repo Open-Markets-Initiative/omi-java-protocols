@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.OrderReferenceNumberField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.PriceField;
-import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.SharesNumericField;
+import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.SharesField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.SideField;
-import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.StockAlphaField;
+import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.fields.StockField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.types.Field;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.types.Message;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_2.types.PrintOptions;
@@ -50,12 +50,12 @@ public final class AddOrderMessage implements Message {
     /**
      * The total number of shares associated with the order being added to the book.
      */
-    private final SharesNumericField sharesNumeric = new SharesNumericField();
+    private final SharesField shares = new SharesField();
 
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system. Refer to Appendix B for stock symbol convention information.
      */
-    private final StockAlphaField stockAlpha = new StockAlphaField();
+    private final StockField stock = new StockField();
 
     /**
      * The display price of the new order. Refer to Data Types for field processing notes.
@@ -65,7 +65,7 @@ public final class AddOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(orderReferenceNumber, side, sharesNumeric, stockAlpha, price);
+    private final List<Field> fields = List.of(orderReferenceNumber, side, shares, stock, price);
 
     private byte[] buffer;
 
@@ -92,19 +92,19 @@ public final class AddOrderMessage implements Message {
     /**
      * The total number of shares associated with the order being added to the book.
      *
-     * @return the SharesNumeric field
+     * @return the Shares field
      */
-    public SharesNumericField sharesNumeric() {
-        return sharesNumeric;
+    public SharesField shares() {
+        return shares;
     }
 
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system. Refer to Appendix B for stock symbol convention information.
      *
-     * @return the StockAlpha field
+     * @return the Stock field
      */
-    public StockAlphaField stockAlpha() {
-        return stockAlpha;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -171,14 +171,14 @@ public final class AddOrderMessage implements Message {
             return false;
         }
         cursor += SideField.BYTE_LENGTH;
-        if (!sharesNumeric.parse(data, cursor)) {
+        if (!shares.parse(data, cursor)) {
             return false;
         }
-        cursor += SharesNumericField.BYTE_LENGTH;
-        if (!stockAlpha.parse(data, cursor)) {
+        cursor += SharesField.BYTE_LENGTH;
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphaField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         return price.parse(data, cursor);
     }
 
@@ -188,8 +188,8 @@ public final class AddOrderMessage implements Message {
         int cursor = offset;
         cursor = orderReferenceNumber.encode(data, cursor);
         cursor = side.encode(data, cursor);
-        cursor = sharesNumeric.encode(data, cursor);
-        cursor = stockAlpha.encode(data, cursor);
+        cursor = shares.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = price.encode(data, cursor);
         return cursor;
     }
@@ -273,8 +273,8 @@ public final class AddOrderMessage implements Message {
         return switch (name) {
             case "OrderReferenceNumber" -> Optional.of(orderReferenceNumber);
             case "Side" -> Optional.of(side);
-            case "SharesNumeric" -> Optional.of(sharesNumeric);
-            case "StockAlpha" -> Optional.of(stockAlpha);
+            case "Shares" -> Optional.of(shares);
+            case "Stock" -> Optional.of(stock);
             case "Price" -> Optional.of(price);
             default -> Optional.empty();
         };

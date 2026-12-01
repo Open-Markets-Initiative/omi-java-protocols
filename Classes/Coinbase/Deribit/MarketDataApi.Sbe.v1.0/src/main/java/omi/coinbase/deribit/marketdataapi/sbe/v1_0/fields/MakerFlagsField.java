@@ -70,12 +70,21 @@ public final class MakerFlagsField extends Field {
     }
 
     /**
-     * 30 reserved bits
+     * wasDelayed
      *
-     * @return bits 2 through 31 of the container
+     * @return bit 2 of the container
      */
-    public int reserved() {
-        return (int) ((value >>> 2) & 0x3FFFFFFFL);
+    public boolean wasDelayed() {
+        return ((value >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * 29 reserved bits
+     *
+     * @return bits 3 through 31 of the container
+     */
+    public int reserved4To() {
+        return (int) ((value >>> 3) & 0x1FFFFFFFL);
     }
 
     @Override

@@ -291,7 +291,7 @@ public final class IndexDataMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(indexTime.value());
     }
 
     @Override

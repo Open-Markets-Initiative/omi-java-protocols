@@ -1,28 +1,28 @@
 package omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.dispatch;
 
 import java.util.Optional;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderCancelledMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderExecutionMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderModifiedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteCancelledMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteExecutionMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteRestatedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasQuoteRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TradeCancelOrCorrectMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceQuoteRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceRestatementMessage;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderCancelled;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderExecution;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderModified;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteCancelled;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteExecution;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteRestated;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasQuoteRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TradeCancelOrCorrect;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceQuoteRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceRestatement;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LoginResponseMessage;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LogoutResponseMessage;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.ReplayComplete;
@@ -57,49 +57,49 @@ public final class ExchangeMessageDispatch {
         } else if (exchangeMessageType == 504L) {
             message = new ServerHeartbeat();
         } else if (exchangeMessageType == 1501L) {
-            message = new OrderAcknowledgementMessage();
+            message = new OrderAcknowledgement();
         } else if (exchangeMessageType == 1502L) {
-            message = new OrderRejectedMessage();
+            message = new OrderRejected();
         } else if (exchangeMessageType == 1503L) {
-            message = new OrderModifiedMessage();
+            message = new OrderModified();
         } else if (exchangeMessageType == 1504L) {
-            message = new ModifyRejectedMessage();
+            message = new ModifyRejected();
         } else if (exchangeMessageType == 1505L) {
-            message = new OrderExecutionMessage();
+            message = new OrderExecution();
         } else if (exchangeMessageType == 1506L) {
-            message = new OrderCancelledMessage();
+            message = new OrderCancelled();
         } else if (exchangeMessageType == 1507L) {
-            message = new CancelRejectedMessage();
+            message = new CancelRejected();
         } else if (exchangeMessageType == 1508L) {
-            message = new MassCancelAcknowledgementMessage();
+            message = new MassCancelAcknowledgement();
         } else if (exchangeMessageType == 1509L) {
-            message = new MassCancelRejectedMessage();
+            message = new MassCancelRejected();
         } else if (exchangeMessageType == 1510L) {
-            message = new PurgeAcknowledgementMessage();
+            message = new PurgeAcknowledgement();
         } else if (exchangeMessageType == 1511L) {
-            message = new PurgeRejectedMessage();
+            message = new PurgeRejected();
         } else if (exchangeMessageType == 1512L) {
-            message = new TradeCancelOrCorrectMessage();
+            message = new TradeCancelOrCorrect();
         } else if (exchangeMessageType == 1513L) {
-            message = new TasRestatementMessage();
+            message = new TasRestatement();
         } else if (exchangeMessageType == 1514L) {
-            message = new VarianceRestatementMessage();
+            message = new VarianceRestatement();
         } else if (exchangeMessageType == 1515L) {
-            message = new QuoteUpdateAcknowledgementMessage();
+            message = new QuoteUpdateAcknowledgement();
         } else if (exchangeMessageType == 1516L) {
-            message = new QuoteUpdateRejectedMessage();
+            message = new QuoteUpdateRejected();
         } else if (exchangeMessageType == 1517L) {
-            message = new QuoteRestatedMessage();
+            message = new QuoteRestated();
         } else if (exchangeMessageType == 1518L) {
-            message = new QuoteExecutionMessage();
+            message = new QuoteExecution();
         } else if (exchangeMessageType == 1519L) {
-            message = new QuoteCancelledMessage();
+            message = new QuoteCancelled();
         } else if (exchangeMessageType == 1520L) {
-            message = new TasQuoteRestatementMessage();
+            message = new TasQuoteRestatement();
         } else if (exchangeMessageType == 1521L) {
-            message = new VarianceQuoteRestatementMessage();
+            message = new VarianceQuoteRestatement();
         } else if (exchangeMessageType == 1522L) {
-            message = new ResetRiskAcknowledgementMessage();
+            message = new ResetRiskAcknowledgement();
         } else {
             return Optional.empty();
         }

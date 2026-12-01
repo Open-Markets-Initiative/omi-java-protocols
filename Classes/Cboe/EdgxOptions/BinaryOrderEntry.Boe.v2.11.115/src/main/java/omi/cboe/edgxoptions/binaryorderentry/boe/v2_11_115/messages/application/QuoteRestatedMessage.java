@@ -11,9 +11,9 @@ import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.OrderIdField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.QuoteUpdateIdField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.RestatementReasonField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SideField;
-import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField2;
+import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolShortField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.TransactionTimeField;
-import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.WorkingPriceBinaryField;
+import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.WorkingPriceField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.types.Message;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.types.PrintOptions;
@@ -56,14 +56,14 @@ public final class QuoteRestatedMessage implements Message {
     private final LeavesQtyField leavesQty = new LeavesQtyField();
 
     /**
-     * New working price
+     * Working Price
      */
-    private final WorkingPriceBinaryField workingPriceBinary = new WorkingPriceBinaryField();
+    private final WorkingPriceField workingPrice = new WorkingPriceField();
 
     /**
      * Cboe native identifier
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell
@@ -78,7 +78,7 @@ public final class QuoteRestatedMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, leavesQty, workingPriceBinary, symbolAlphanumeric, side, restatementReason);
+    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, leavesQty, workingPrice, symbolShort, side, restatementReason);
 
     private byte[] buffer;
 
@@ -121,21 +121,21 @@ public final class QuoteRestatedMessage implements Message {
     }
 
     /**
-     * New working price
+     * Working Price
      *
-     * @return the WorkingPriceBinary field
+     * @return the WorkingPrice field
      */
-    public WorkingPriceBinaryField workingPriceBinary() {
-        return workingPriceBinary;
+    public WorkingPriceField workingPrice() {
+        return workingPrice;
     }
 
     /**
      * Cboe native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -219,14 +219,14 @@ public final class QuoteRestatedMessage implements Message {
             return false;
         }
         cursor += LeavesQtyField.BYTE_LENGTH;
-        if (!workingPriceBinary.parse(data, cursor)) {
+        if (!workingPrice.parse(data, cursor)) {
             return false;
         }
-        cursor += WorkingPriceBinaryField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        cursor += WorkingPriceField.BYTE_LENGTH;
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -242,8 +242,8 @@ public final class QuoteRestatedMessage implements Message {
         cursor = quoteUpdateId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
-        cursor = workingPriceBinary.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = workingPrice.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = restatementReason.encode(data, cursor);
         return cursor;
@@ -330,8 +330,8 @@ public final class QuoteRestatedMessage implements Message {
             case "QuoteUpdateId" -> Optional.of(quoteUpdateId);
             case "OrderId" -> Optional.of(orderId);
             case "LeavesQty" -> Optional.of(leavesQty);
-            case "WorkingPriceBinary" -> Optional.of(workingPriceBinary);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "WorkingPrice" -> Optional.of(workingPrice);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "Side" -> Optional.of(side);
             case "RestatementReason" -> Optional.of(restatementReason);
             default -> Optional.empty();

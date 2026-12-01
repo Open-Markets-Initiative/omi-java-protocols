@@ -66,7 +66,7 @@ public final class RoundTrip {
         check(FixingIndicativePriceMessage::new);
         check(FixingLockdownMessage::new);
         check(FixingTransitionMessage::new);
-        check(FragmentWrapperMessage::new);
+        checkGrouped(FragmentWrapperMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(IndexPricesMessage::new);
         check(IntervalPriceLimitNotificationMessage::new);
         check(InvestigatedTradeMessage::new);
@@ -78,9 +78,9 @@ public final class RoundTrip {
         check(MarketStatisticsMessage::new);
         check(MessageBundleMarker::new);
         check(NewExpiryMessage::new);
-        checkGrouped(NewFuturesStrategyDefinitionMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
+        checkGrouped(NewFuturesStrategyDefinitionMessage::new, RoundTrip::wire1, true, true, true, 1, 0);
         check(NewOptionsMarketDefinitionMessage::new);
-        checkGrouped(NewOptionsStrategyDefinitionMessage::new, RoundTrip::wire1, true, true, true, 1, 0);
+        checkGrouped(NewOptionsStrategyDefinitionMessage::new, RoundTrip::wire2, true, true, true, 1, 0);
         check(OldStyleOptionsTradeAndMarketStatsMessage::new);
         check(OpenInterestMessage::new);
         check(OpenPriceMessage::new);
@@ -89,7 +89,7 @@ public final class RoundTrip {
         check(PreOpenPriceIndicatorMessage::new);
         check(RfqMessage::new);
         check(SettlementPriceMessage::new);
-        checkGrouped(SpecialFieldMessage::new, RoundTrip::wire2, true, true, true, 8, 0);
+        checkGrouped(SpecialFieldMessage::new, RoundTrip::wire3, true, true, true, 8, 0);
         check(SpotMarketTradeMessage::new);
         check(StripInfoMessage::new);
         check(SystemTextMessage::new);
@@ -194,6 +194,15 @@ public final class RoundTrip {
 
     private static byte[] wire0(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 2);
+        random(wire, random, 2);
+        count(wire, count, 2, false);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 4);
         random(wire, random, 70);
         random(wire, random, 1);
@@ -269,7 +278,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire1(Random random, int entries, long count) {
+    private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 4);
         random(wire, random, 4);
@@ -339,7 +348,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire2(Random random, int entries, long count) {
+    private static byte[] wire3(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {

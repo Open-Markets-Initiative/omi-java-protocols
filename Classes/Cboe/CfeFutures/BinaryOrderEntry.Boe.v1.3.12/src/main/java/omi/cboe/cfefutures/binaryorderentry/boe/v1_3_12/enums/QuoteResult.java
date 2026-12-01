@@ -17,12 +17,12 @@ public enum QuoteResult {
     /**
      * Modified; loss of priority
      */
-    MODIFIED_L('L', "Modified; loss of priority"),
+    MODIFIED_LOSS_OF_PRIORITY('L', "Modified; loss of priority"),
 
     /**
      * Modified; retains priority (size reduction)
      */
-    MODIFIED_R('R', "Modified; retains priority (size reduction)"),
+    MODIFIED_RETAINS_PRIORITY('R', "Modified; retains priority (size reduction)"),
 
     /**
      * No change, matches existing quote
@@ -57,7 +57,7 @@ public enum QuoteResult {
     /**
      * Risk management EFID or Custom Group ID level
      */
-    RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID('f', "Risk management EFID or Custom Group ID level"),
+    RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk management EFID or Custom Group ID level"),
 
     /**
      * Rejected, symbol not found
@@ -77,7 +77,7 @@ public enum QuoteResult {
     /**
      * Risk management configuration is not sufficient
      */
-    RISK_MANAGEMENT_CONFIGURATION_IS_NOT('n', "Risk management configuration is not sufficient"),
+    RISK_MANAGEMENT_CONFIGURATION_IS_NOT_SUFFICIENT('n', "Risk management configuration is not sufficient"),
 
     /**
      * Rejected, other reason Additional reasons indicating a reject may be added in the future with no notice.
@@ -120,19 +120,19 @@ public enum QuoteResult {
     public static Optional<QuoteResult> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(NEW_QUOTE);
-            case 'L' -> Optional.of(MODIFIED_L);
-            case 'R' -> Optional.of(MODIFIED_R);
+            case 'L' -> Optional.of(MODIFIED_LOSS_OF_PRIORITY);
+            case 'R' -> Optional.of(MODIFIED_RETAINS_PRIORITY);
             case 'N' -> Optional.of(NO_CHANGE_MATCHES_EXISTING_QUOTE);
             case 'D' -> Optional.of(NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY);
             case 'd' -> Optional.of(MODIFIED_BUT_MAY_REMOVE_LIQUIDITY);
             case 'U' -> Optional.of(USER_CANCELLED);
             case 'a' -> Optional.of(ADMIN);
             case 'P' -> Optional.of(REJECTED_CANT_POST);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'S' -> Optional.of(REJECTED_SYMBOL_NOT_FOUND);
             case 'p' -> Optional.of(REJECTED_INVALID_PRICE);
             case 's' -> Optional.of(RISK_MANAGEMENT_PRODUCT_ROOT_LEVEL);
-            case 'n' -> Optional.of(RISK_MANAGEMENT_CONFIGURATION_IS_NOT);
+            case 'n' -> Optional.of(RISK_MANAGEMENT_CONFIGURATION_IS_NOT_SUFFICIENT);
             case 'u' -> Optional.of(REJECTED_OTHER_REASON);
             default -> Optional.empty();
         };

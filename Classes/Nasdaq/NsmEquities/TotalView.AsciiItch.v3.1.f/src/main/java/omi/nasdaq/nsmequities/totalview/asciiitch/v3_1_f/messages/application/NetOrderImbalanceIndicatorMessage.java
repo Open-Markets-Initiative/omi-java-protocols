@@ -14,7 +14,7 @@ import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.ImbalanceSharesF
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.NearPriceField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.PairedSharesField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.PriceVariationIndicatorField;
-import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.StockAlphaField;
+import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.StockField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.Field;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.Message;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.PrintOptions;
@@ -59,7 +59,7 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
     /**
      * Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix B for NASDAQ Single Book stock symbol convention information.
      */
-    private final StockAlphaField stockAlpha = new StockAlphaField();
+    private final StockField stock = new StockField();
 
     /**
      * A hypothetical auction-clearing price for cross orders only.
@@ -89,7 +89,7 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(pairedShares, imbalanceShares, imbalanceDirection, stockAlpha, farPrice, nearPrice, currentReferencePrice, crossType, priceVariationIndicator);
+    private final List<Field> fields = List.of(pairedShares, imbalanceShares, imbalanceDirection, stock, farPrice, nearPrice, currentReferencePrice, crossType, priceVariationIndicator);
 
     private byte[] buffer;
 
@@ -125,10 +125,10 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
     /**
      * Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix B for NASDAQ Single Book stock symbol convention information.
      *
-     * @return the StockAlpha field
+     * @return the Stock field
      */
-    public StockAlphaField stockAlpha() {
-        return stockAlpha;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -235,10 +235,10 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
             return false;
         }
         cursor += ImbalanceDirectionField.BYTE_LENGTH;
-        if (!stockAlpha.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphaField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!farPrice.parse(data, cursor)) {
             return false;
         }
@@ -265,7 +265,7 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
         cursor = pairedShares.encode(data, cursor);
         cursor = imbalanceShares.encode(data, cursor);
         cursor = imbalanceDirection.encode(data, cursor);
-        cursor = stockAlpha.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = farPrice.encode(data, cursor);
         cursor = nearPrice.encode(data, cursor);
         cursor = currentReferencePrice.encode(data, cursor);
@@ -354,7 +354,7 @@ public final class NetOrderImbalanceIndicatorMessage implements Message {
             case "PairedShares" -> Optional.of(pairedShares);
             case "ImbalanceShares" -> Optional.of(imbalanceShares);
             case "ImbalanceDirection" -> Optional.of(imbalanceDirection);
-            case "StockAlpha" -> Optional.of(stockAlpha);
+            case "Stock" -> Optional.of(stock);
             case "FarPrice" -> Optional.of(farPrice);
             case "NearPrice" -> Optional.of(nearPrice);
             case "CurrentReferencePrice" -> Optional.of(currentReferencePrice);

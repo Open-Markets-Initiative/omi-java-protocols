@@ -20,13 +20,6 @@ import omi.nse.nsecom.orderentry.nnf.v3_5.fields.DisclosedVolField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.DisclosedVolRemainingField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.EndAlphaField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.EntryDateTimeField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.Filler17Field;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.Filler18Field;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.Filler1Field;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.Filler9Field;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerOptionsField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerxField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FilleryField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.GiveupFlagField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.GoodTillDateField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.LastActivityReferenceField;
@@ -85,17 +78,12 @@ public final class SpOrderCancelInMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 180, 2, 214, 2, 224, 52 };
+    private static final int[] PADDING = { 1, 1, 7, 1, 51, 1, 52, 3, 55, 1, 180, 2, 182, 1, 183, 1, 214, 2, 224, 52, 317, 1, 359, 1, 397, 1, 439, 1 };
 
     /**
      * This is not used
      */
     private final ParticipantTypeField participantType = new ParticipantTypeField();
-
-    /**
-     * Filler1
-     */
-    private final Filler1Field filler1 = new Filler1Field();
 
     /**
      * This is not used
@@ -111,11 +99,6 @@ public final class SpOrderCancelInMessage implements Message {
      * ModCxlBy1
      */
     private final ModCxlByField modCxlBy = new ModCxlByField();
-
-    /**
-     * Filler9
-     */
-    private final Filler9Field filler9 = new Filler9Field();
 
     /**
      * This is not used
@@ -141,21 +124,6 @@ public final class SpOrderCancelInMessage implements Message {
      * OpBrokerId1
      */
     private final OpBrokerIdField opBrokerId = new OpBrokerIdField();
-
-    /**
-     * Fillerx1
-     */
-    private final FillerxField fillerx = new FillerxField();
-
-    /**
-     * FillerOptions1
-     */
-    private final FillerOptionsField fillerOptions = new FillerOptionsField();
-
-    /**
-     * Fillery1
-     */
-    private final FilleryField fillery = new FilleryField();
 
     /**
      * This field should be set to blank
@@ -293,16 +261,6 @@ public final class SpOrderCancelInMessage implements Message {
     private final GiveupFlagField giveupFlag = new GiveupFlagField();
 
     /**
-     * Filler17
-     */
-    private final Filler17Field filler17 = new Filler17Field();
-
-    /**
-     * Filler18
-     */
-    private final Filler18Field filler18 = new Filler18Field();
-
-    /**
      * NnfField
      */
     private final NnfFieldField nnfField = new NnfFieldField();
@@ -350,7 +308,7 @@ public final class SpOrderCancelInMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(participantType), List.<Field>of(filler1), List.<Field>of(competitorPeriod), List.<Field>of(solicitorPeriod), List.<Field>of(modCxlBy), List.<Field>of(filler9), List.<Field>of(reasonCode), List.<Field>of(startAlpha), List.<Field>of(endAlpha), List.<Field>of(token), contractDesc.fields(), List.<Field>of(opBrokerId), List.<Field>of(fillerx), List.<Field>of(fillerOptions), List.<Field>of(fillery), List.<Field>of(orderType), List.<Field>of(orderNumber), List.<Field>of(accountNumber), List.<Field>of(bookType), List.<Field>of(buySell), List.<Field>of(disclosedVol), List.<Field>of(disclosedVolRemaining), List.<Field>of(totalVolRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(goodTillDate), List.<Field>of(entryDateTime), List.<Field>of(minFillAon), List.<Field>of(lastModified), List.<Field>of(stOrderFlags), List.<Field>of(branchId), List.<Field>of(traderId), List.<Field>of(brokerId), List.<Field>of(cOrdFiller), List.<Field>of(openClose), List.<Field>of(settlor), List.<Field>of(proClient), List.<Field>of(settlementPeriod), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag), List.<Field>of(filler17), List.<Field>of(filler18), List.<Field>of(nnfField), List.<Field>of(mktReplay), List.<Field>of(pan), List.<Field>of(algoId), List.<Field>of(lastActivityReference), List.<Field>of(priceDiff), msSpdLegInfoLeg2.fields(), msSpdLegInfoLeg3.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(participantType), List.<Field>of(competitorPeriod), List.<Field>of(solicitorPeriod), List.<Field>of(modCxlBy), List.<Field>of(reasonCode), List.<Field>of(startAlpha), List.<Field>of(endAlpha), List.<Field>of(token), contractDesc.fields(), List.<Field>of(opBrokerId), List.<Field>of(orderType), List.<Field>of(orderNumber), List.<Field>of(accountNumber), List.<Field>of(bookType), List.<Field>of(buySell), List.<Field>of(disclosedVol), List.<Field>of(disclosedVolRemaining), List.<Field>of(totalVolRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(goodTillDate), List.<Field>of(entryDateTime), List.<Field>of(minFillAon), List.<Field>of(lastModified), List.<Field>of(stOrderFlags), List.<Field>of(branchId), List.<Field>of(traderId), List.<Field>of(brokerId), List.<Field>of(cOrdFiller), List.<Field>of(openClose), List.<Field>of(settlor), List.<Field>of(proClient), List.<Field>of(settlementPeriod), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag), List.<Field>of(nnfField), List.<Field>of(mktReplay), List.<Field>of(pan), List.<Field>of(algoId), List.<Field>of(lastActivityReference), List.<Field>of(priceDiff), msSpdLegInfoLeg2.fields(), msSpdLegInfoLeg3.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -363,15 +321,6 @@ public final class SpOrderCancelInMessage implements Message {
      */
     public ParticipantTypeField participantType() {
         return participantType;
-    }
-
-    /**
-     * Filler1
-     *
-     * @return the Filler1 field
-     */
-    public Filler1Field filler1() {
-        return filler1;
     }
 
     /**
@@ -399,15 +348,6 @@ public final class SpOrderCancelInMessage implements Message {
      */
     public ModCxlByField modCxlBy() {
         return modCxlBy;
-    }
-
-    /**
-     * Filler9
-     *
-     * @return the Filler9 field
-     */
-    public Filler9Field filler9() {
-        return filler9;
     }
 
     /**
@@ -453,33 +393,6 @@ public final class SpOrderCancelInMessage implements Message {
      */
     public OpBrokerIdField opBrokerId() {
         return opBrokerId;
-    }
-
-    /**
-     * Fillerx1
-     *
-     * @return the Fillerx field
-     */
-    public FillerxField fillerx() {
-        return fillerx;
-    }
-
-    /**
-     * FillerOptions1
-     *
-     * @return the FillerOptions field
-     */
-    public FillerOptionsField fillerOptions() {
-        return fillerOptions;
-    }
-
-    /**
-     * Fillery1
-     *
-     * @return the Fillery field
-     */
-    public FilleryField fillery() {
-        return fillery;
     }
 
     /**
@@ -726,24 +639,6 @@ public final class SpOrderCancelInMessage implements Message {
     }
 
     /**
-     * Filler17
-     *
-     * @return the Filler17 field
-     */
-    public Filler17Field filler17() {
-        return filler17;
-    }
-
-    /**
-     * Filler18
-     *
-     * @return the Filler18 field
-     */
-    public Filler18Field filler18() {
-        return filler18;
-    }
-
-    /**
      * NnfField
      *
      * @return the NnfField field
@@ -875,10 +770,7 @@ public final class SpOrderCancelInMessage implements Message {
             return false;
         }
         cursor += ParticipantTypeField.BYTE_LENGTH;
-        if (!filler1.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Filler1Field.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!competitorPeriod.parse(data, cursor)) {
             return false;
         }
@@ -891,10 +783,7 @@ public final class SpOrderCancelInMessage implements Message {
             return false;
         }
         cursor += ModCxlByField.BYTE_LENGTH;
-        if (!filler9.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Filler9Field.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!reasonCode.parse(data, cursor)) {
             return false;
         }
@@ -919,18 +808,7 @@ public final class SpOrderCancelInMessage implements Message {
             return false;
         }
         cursor += OpBrokerIdField.BYTE_LENGTH;
-        if (!fillerx.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerxField.BYTE_LENGTH;
-        if (!fillerOptions.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerOptionsField.BYTE_LENGTH;
-        if (!fillery.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FilleryField.BYTE_LENGTH;
+        cursor += 5; // padding
         if (!orderType.parse(data, cursor)) {
             return false;
         }
@@ -1039,15 +917,7 @@ public final class SpOrderCancelInMessage implements Message {
             return false;
         }
         cursor += GiveupFlagField.BYTE_LENGTH;
-        cursor += 2; // padding
-        if (!filler17.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Filler17Field.BYTE_LENGTH;
-        if (!filler18.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Filler18Field.BYTE_LENGTH;
+        cursor += 4; // padding
         if (!nnfField.parse(data, cursor)) {
             return false;
         }
@@ -1086,20 +956,33 @@ public final class SpOrderCancelInMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = participantType.encode(data, cursor);
-        cursor = filler1.encode(data, cursor);
+        if (buffer != null && buffer.length >= 2) {
+            System.arraycopy(buffer, 1, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = competitorPeriod.encode(data, cursor);
         cursor = solicitorPeriod.encode(data, cursor);
         cursor = modCxlBy.encode(data, cursor);
-        cursor = filler9.encode(data, cursor);
+        if (buffer != null && buffer.length >= 8) {
+            System.arraycopy(buffer, 7, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = reasonCode.encode(data, cursor);
         cursor = startAlpha.encode(data, cursor);
         cursor = endAlpha.encode(data, cursor);
         cursor = token.encode(data, cursor);
         cursor = contractDesc.encode(data, cursor);
         cursor = opBrokerId.encode(data, cursor);
-        cursor = fillerx.encode(data, cursor);
-        cursor = fillerOptions.encode(data, cursor);
-        cursor = fillery.encode(data, cursor);
+        if (buffer != null && buffer.length >= 56) {
+            System.arraycopy(buffer, 51, data, cursor, 5); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 5, (byte) 0); // padding
+        }
+        cursor += 5;
         cursor = orderType.encode(data, cursor);
         cursor = orderNumber.encode(data, cursor);
         cursor = accountNumber.encode(data, cursor);
@@ -1127,14 +1010,12 @@ public final class SpOrderCancelInMessage implements Message {
         cursor = settlementPeriod.encode(data, cursor);
         cursor = additionalOrderFlags.encode(data, cursor);
         cursor = giveupFlag.encode(data, cursor);
-        if (buffer != null && buffer.length >= 182) {
-            System.arraycopy(buffer, 180, data, cursor, 2); // padding
+        if (buffer != null && buffer.length >= 184) {
+            System.arraycopy(buffer, 180, data, cursor, 4); // padding
         } else {
-            Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
+            Arrays.fill(data, cursor, cursor + 4, (byte) 0); // padding
         }
-        cursor += 2;
-        cursor = filler17.encode(data, cursor);
-        cursor = filler18.encode(data, cursor);
+        cursor += 4;
         cursor = nnfField.encode(data, cursor);
         cursor = mktReplay.encode(data, cursor);
         cursor = pan.encode(data, cursor);
@@ -1239,19 +1120,14 @@ public final class SpOrderCancelInMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ParticipantType" -> Optional.of(participantType);
-            case "Filler1" -> Optional.of(filler1);
             case "CompetitorPeriod" -> Optional.of(competitorPeriod);
             case "SolicitorPeriod" -> Optional.of(solicitorPeriod);
             case "ModCxlBy" -> Optional.of(modCxlBy);
-            case "Filler9" -> Optional.of(filler9);
             case "ReasonCode" -> Optional.of(reasonCode);
             case "StartAlpha" -> Optional.of(startAlpha);
             case "EndAlpha" -> Optional.of(endAlpha);
             case "Token" -> Optional.of(token);
             case "OpBrokerId" -> Optional.of(opBrokerId);
-            case "Fillerx" -> Optional.of(fillerx);
-            case "FillerOptions" -> Optional.of(fillerOptions);
-            case "Fillery" -> Optional.of(fillery);
             case "OrderType" -> Optional.of(orderType);
             case "OrderNumber" -> Optional.of(orderNumber);
             case "AccountNumber" -> Optional.of(accountNumber);
@@ -1279,8 +1155,6 @@ public final class SpOrderCancelInMessage implements Message {
             case "SettlementPeriod" -> Optional.of(settlementPeriod);
             case "AdditionalOrderFlags" -> Optional.of(additionalOrderFlags);
             case "GiveupFlag" -> Optional.of(giveupFlag);
-            case "Filler17" -> Optional.of(filler17);
-            case "Filler18" -> Optional.of(filler18);
             case "NnfField" -> Optional.of(nnfField);
             case "MktReplay" -> Optional.of(mktReplay);
             case "Pan" -> Optional.of(pan);

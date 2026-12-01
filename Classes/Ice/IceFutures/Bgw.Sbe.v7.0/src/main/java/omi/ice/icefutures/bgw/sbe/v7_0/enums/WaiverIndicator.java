@@ -22,7 +22,12 @@ public enum WaiverIndicator {
     /**
      * = Illiquid instrument
      */
-    ILQD((short) 3, "= Illiquid instrument");
+    ILQD((short) 3, "= Illiquid instrument"),
+
+    /**
+     * waiverIndicator
+     */
+    NO_VALUE((short) 255, "waiverIndicator");
 
     private final short wire;
 
@@ -62,6 +67,7 @@ public enum WaiverIndicator {
             case 1 -> Optional.of(LRGS);
             case 2 -> Optional.of(SIZE);
             case 3 -> Optional.of(ILQD);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

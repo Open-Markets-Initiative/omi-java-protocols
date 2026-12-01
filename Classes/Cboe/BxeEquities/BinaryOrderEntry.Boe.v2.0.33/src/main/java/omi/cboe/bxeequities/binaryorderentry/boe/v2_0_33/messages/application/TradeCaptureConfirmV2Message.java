@@ -25,7 +25,6 @@ import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.InvestorIdField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.InvestorQualifiedRoleField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.LargeSizeField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.LastMktField;
-import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.LastPxTradePriceField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.LastSharesField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.LiquidityProvisionField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.NoSidesField;
@@ -53,6 +52,7 @@ import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeCaptureConf
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeCaptureConfirmV2Bitfield7Field;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeCaptureConfirmV2Bitfield8Field;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeCaptureConfirmV2Bitfield9Field;
+import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeCaptureLastPxField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeIdField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradePublishIndicatorField;
 import omi.cboe.bxeequities.binaryorderentry.boe.v2_0_33.fields.TradeReportIdField;
@@ -111,7 +111,7 @@ public final class TradeCaptureConfirmV2Message implements Message {
     /**
      * Corresponds to LastPx (31) in Bats FIX. Price of this fill.
      */
-    private final LastPxTradePriceField lastPxTradePrice = new LastPxTradePriceField();
+    private final TradeCaptureLastPxField tradeCaptureLastPx = new TradeCaptureLastPxField();
 
     /**
      * Corresponds to ContraBroker (375) in Bats FIX. Indicates the market of execution. A value of LP identifies an execution from an external liquidity provider, all other markets are identified by their ISO Market Identification Code (MIC)12
@@ -351,7 +351,7 @@ public final class TradeCaptureConfirmV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, tradeReportId, tradeReportRefId, tradeId, lastShares, lastPxTradePrice, contraBroker, numberOfTradeCaptureConfirmV2Bitfields, tradeCaptureConfirmV2Bitfield1, tradeCaptureConfirmV2Bitfield2, tradeCaptureConfirmV2Bitfield3, tradeCaptureConfirmV2Bitfield4, tradeCaptureConfirmV2Bitfield5, tradeCaptureConfirmV2Bitfield6, tradeCaptureConfirmV2Bitfield7, tradeCaptureConfirmV2Bitfield8, tradeCaptureConfirmV2Bitfield9, tradeCaptureConfirmV2Bitfield10, tradeCaptureConfirmV2Bitfield11, tradeCaptureConfirmV2Bitfield12, tradeCaptureConfirmV2Bitfield13, tradeCaptureConfirmV2Bitfield14, noSides, execInst, symbol, currency, idSource, securityId, securityExchange, clearingFirm, orderQty, correctedSize, tradeReportTypeReturn, tradePublishIndicator, rptTime, text, largeSize, lastMkt, echoText, orderCategory, liquidityProvision, waiverType, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, deferralReason, investorQualifiedRole, executorQualifiedRole);
+    private final List<Field> fields = List.of(transactionTime, tradeReportId, tradeReportRefId, tradeId, lastShares, tradeCaptureLastPx, contraBroker, numberOfTradeCaptureConfirmV2Bitfields, tradeCaptureConfirmV2Bitfield1, tradeCaptureConfirmV2Bitfield2, tradeCaptureConfirmV2Bitfield3, tradeCaptureConfirmV2Bitfield4, tradeCaptureConfirmV2Bitfield5, tradeCaptureConfirmV2Bitfield6, tradeCaptureConfirmV2Bitfield7, tradeCaptureConfirmV2Bitfield8, tradeCaptureConfirmV2Bitfield9, tradeCaptureConfirmV2Bitfield10, tradeCaptureConfirmV2Bitfield11, tradeCaptureConfirmV2Bitfield12, tradeCaptureConfirmV2Bitfield13, tradeCaptureConfirmV2Bitfield14, noSides, execInst, symbol, currency, idSource, securityId, securityExchange, clearingFirm, orderQty, correctedSize, tradeReportTypeReturn, tradePublishIndicator, rptTime, text, largeSize, lastMkt, echoText, orderCategory, liquidityProvision, waiverType, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, deferralReason, investorQualifiedRole, executorQualifiedRole);
 
     private byte[] buffer;
 
@@ -405,10 +405,10 @@ public final class TradeCaptureConfirmV2Message implements Message {
     /**
      * Corresponds to LastPx (31) in Bats FIX. Price of this fill.
      *
-     * @return the LastPxTradePrice field
+     * @return the TradeCaptureLastPx field
      */
-    public LastPxTradePriceField lastPxTradePrice() {
-        return lastPxTradePrice;
+    public TradeCaptureLastPxField tradeCaptureLastPx() {
+        return tradeCaptureLastPx;
     }
 
     /**
@@ -1543,10 +1543,10 @@ public final class TradeCaptureConfirmV2Message implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!lastPxTradePrice.parse(data, cursor)) {
+        if (!tradeCaptureLastPx.parse(data, cursor)) {
             return false;
         }
-        cursor += LastPxTradePriceField.BYTE_LENGTH;
+        cursor += TradeCaptureLastPxField.BYTE_LENGTH;
         if (!contraBroker.parse(data, cursor)) {
             return false;
         }
@@ -2098,7 +2098,7 @@ public final class TradeCaptureConfirmV2Message implements Message {
         cursor = tradeReportRefId.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = lastPxTradePrice.encode(data, cursor);
+        cursor = tradeCaptureLastPx.encode(data, cursor);
         cursor = contraBroker.encode(data, cursor);
         if (buffer != null && buffer.length >= 73) {
             System.arraycopy(buffer, 72, data, cursor, 1); // padding
@@ -2327,8 +2327,8 @@ public final class TradeCaptureConfirmV2Message implements Message {
         if (!lastShares.isDecoded()) {
             return Optional.of(lastShares);
         }
-        if (!lastPxTradePrice.isDecoded()) {
-            return Optional.of(lastPxTradePrice);
+        if (!tradeCaptureLastPx.isDecoded()) {
+            return Optional.of(tradeCaptureLastPx);
         }
         if (!contraBroker.isDecoded()) {
             return Optional.of(contraBroker);
@@ -2487,7 +2487,7 @@ public final class TradeCaptureConfirmV2Message implements Message {
             case "TradeReportRefId" -> Optional.of(tradeReportRefId);
             case "TradeId" -> Optional.of(tradeId);
             case "LastShares" -> Optional.of(lastShares);
-            case "LastPxTradePrice" -> Optional.of(lastPxTradePrice);
+            case "TradeCaptureLastPx" -> Optional.of(tradeCaptureLastPx);
             case "ContraBroker" -> Optional.of(contraBroker);
             case "NumberOfTradeCaptureConfirmV2Bitfields" -> Optional.of(numberOfTradeCaptureConfirmV2Bitfields);
             case "TradeCaptureConfirmV2Bitfield1" -> Optional.of(tradeCaptureConfirmV2Bitfield1);

@@ -7,15 +7,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassCancelRequestTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDString41NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceDecimal9NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumNullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolInt32NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceTimeInForceEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -45,17 +45,17 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumNullField ordTypeOrderTypeEnumNull = new OrdTypeOrderTypeEnumNullField();
+    private final OrdTypeOptionalField ordTypeOptional = new OrdTypeOptionalField();
 
     /**
      * side
      */
-    private final SideSideEnumNullField sideSideEnumNull = new SideSideEnumNullField();
+    private final SideOptionalField sideOptional = new SideOptionalField();
 
     /**
      * symbol
      */
-    private final SymbolInt32NullField symbolInt32Null = new SymbolInt32NullField();
+    private final SymbolOptionalField symbolOptional = new SymbolOptionalField();
 
     /**
      * clOrdID
@@ -65,12 +65,12 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDInt32NullField marketTypeIDInt32Null = new MarketTypeIDInt32NullField();
+    private final MarketTypeIDOptionalField marketTypeIDOptional = new MarketTypeIDOptionalField();
 
     /**
      * price
      */
-    private final PriceDecimal9NullField priceDecimal9Null = new PriceDecimal9NullField();
+    private final PriceOptionalField priceOptional = new PriceOptionalField();
 
     /**
      * massCancelRequestType
@@ -80,17 +80,17 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * timeInForce
      */
-    private final TimeInForceTimeInForceEnumNullField timeInForceTimeInForceEnumNull = new TimeInForceTimeInForceEnumNullField();
+    private final TimeInForceOptionalField timeInForceOptional = new TimeInForceOptionalField();
 
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDString41NullField onBehalfOfSubIDString41Null = new OnBehalfOfSubIDString41NullField();
+    private final OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional = new OnBehalfOfSubIDOptionalField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, ordTypeOrderTypeEnumNull, sideSideEnumNull, symbolInt32Null, clOrdId, marketTypeIDInt32Null, priceDecimal9Null, massCancelRequestType, timeInForceTimeInForceEnumNull, onBehalfOfSubIDString41Null);
+    private final List<Field> fields = List.of(originatorUserId, ordTypeOptional, sideOptional, symbolOptional, clOrdId, marketTypeIDOptional, priceOptional, massCancelRequestType, timeInForceOptional, onBehalfOfSubIDOptional);
 
     private byte[] buffer;
 
@@ -108,28 +108,28 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnumNull field
+     * @return the OrdTypeOptional field
      */
-    public OrdTypeOrderTypeEnumNullField ordTypeOrderTypeEnumNull() {
-        return ordTypeOrderTypeEnumNull;
+    public OrdTypeOptionalField ordTypeOptional() {
+        return ordTypeOptional;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnumNull field
+     * @return the SideOptional field
      */
-    public SideSideEnumNullField sideSideEnumNull() {
-        return sideSideEnumNull;
+    public SideOptionalField sideOptional() {
+        return sideOptional;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt32Null field
+     * @return the SymbolOptional field
      */
-    public SymbolInt32NullField symbolInt32Null() {
-        return symbolInt32Null;
+    public SymbolOptionalField symbolOptional() {
+        return symbolOptional;
     }
 
     /**
@@ -144,19 +144,19 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt32Null field
+     * @return the MarketTypeIDOptional field
      */
-    public MarketTypeIDInt32NullField marketTypeIDInt32Null() {
-        return marketTypeIDInt32Null;
+    public MarketTypeIDOptionalField marketTypeIDOptional() {
+        return marketTypeIDOptional;
     }
 
     /**
      * price
      *
-     * @return the PriceDecimal9Null field
+     * @return the PriceOptional field
      */
-    public PriceDecimal9NullField priceDecimal9Null() {
-        return priceDecimal9Null;
+    public PriceOptionalField priceOptional() {
+        return priceOptional;
     }
 
     /**
@@ -171,19 +171,19 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * timeInForce
      *
-     * @return the TimeInForceTimeInForceEnumNull field
+     * @return the TimeInForceOptional field
      */
-    public TimeInForceTimeInForceEnumNullField timeInForceTimeInForceEnumNull() {
-        return timeInForceTimeInForceEnumNull;
+    public TimeInForceOptionalField timeInForceOptional() {
+        return timeInForceOptional;
     }
 
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDString41Null field
+     * @return the OnBehalfOfSubIDOptional field
      */
-    public OnBehalfOfSubIDString41NullField onBehalfOfSubIDString41Null() {
-        return onBehalfOfSubIDString41Null;
+    public OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional() {
+        return onBehalfOfSubIDOptional;
     }
 
     @Override
@@ -237,39 +237,39 @@ public final class OrderMassCancelRequestMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnumNull.parse(data, cursor)) {
+        if (!ordTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumNullField.BYTE_LENGTH;
-        if (!sideSideEnumNull.parse(data, cursor)) {
+        cursor += OrdTypeOptionalField.BYTE_LENGTH;
+        if (!sideOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumNullField.BYTE_LENGTH;
-        if (!symbolInt32Null.parse(data, cursor)) {
+        cursor += SideOptionalField.BYTE_LENGTH;
+        if (!symbolOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolInt32NullField.BYTE_LENGTH;
+        cursor += SymbolOptionalField.BYTE_LENGTH;
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!marketTypeIDInt32Null.parse(data, cursor)) {
+        if (!marketTypeIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDInt32NullField.BYTE_LENGTH;
-        if (!priceDecimal9Null.parse(data, cursor)) {
+        cursor += MarketTypeIDOptionalField.BYTE_LENGTH;
+        if (!priceOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceDecimal9NullField.BYTE_LENGTH;
+        cursor += PriceOptionalField.BYTE_LENGTH;
         if (!massCancelRequestType.parse(data, cursor)) {
             return false;
         }
         cursor += MassCancelRequestTypeField.BYTE_LENGTH;
-        if (!timeInForceTimeInForceEnumNull.parse(data, cursor)) {
+        if (!timeInForceOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeInForceTimeInForceEnumNullField.BYTE_LENGTH;
-        return onBehalfOfSubIDString41Null.parse(data, cursor);
+        cursor += TimeInForceOptionalField.BYTE_LENGTH;
+        return onBehalfOfSubIDOptional.parse(data, cursor);
     }
 
     @Override
@@ -277,15 +277,15 @@ public final class OrderMassCancelRequestMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnumNull.encode(data, cursor);
-        cursor = sideSideEnumNull.encode(data, cursor);
-        cursor = symbolInt32Null.encode(data, cursor);
+        cursor = ordTypeOptional.encode(data, cursor);
+        cursor = sideOptional.encode(data, cursor);
+        cursor = symbolOptional.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = marketTypeIDInt32Null.encode(data, cursor);
-        cursor = priceDecimal9Null.encode(data, cursor);
+        cursor = marketTypeIDOptional.encode(data, cursor);
+        cursor = priceOptional.encode(data, cursor);
         cursor = massCancelRequestType.encode(data, cursor);
-        cursor = timeInForceTimeInForceEnumNull.encode(data, cursor);
-        cursor = onBehalfOfSubIDString41Null.encode(data, cursor);
+        cursor = timeInForceOptional.encode(data, cursor);
+        cursor = onBehalfOfSubIDOptional.encode(data, cursor);
         return cursor;
     }
 
@@ -367,15 +367,15 @@ public final class OrderMassCancelRequestMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "OrdTypeOrderTypeEnumNull" -> Optional.of(ordTypeOrderTypeEnumNull);
-            case "SideSideEnumNull" -> Optional.of(sideSideEnumNull);
-            case "SymbolInt32Null" -> Optional.of(symbolInt32Null);
+            case "OrdTypeOptional" -> Optional.of(ordTypeOptional);
+            case "SideOptional" -> Optional.of(sideOptional);
+            case "SymbolOptional" -> Optional.of(symbolOptional);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "MarketTypeIDInt32Null" -> Optional.of(marketTypeIDInt32Null);
-            case "PriceDecimal9Null" -> Optional.of(priceDecimal9Null);
+            case "MarketTypeIDOptional" -> Optional.of(marketTypeIDOptional);
+            case "PriceOptional" -> Optional.of(priceOptional);
             case "MassCancelRequestType" -> Optional.of(massCancelRequestType);
-            case "TimeInForceTimeInForceEnumNull" -> Optional.of(timeInForceTimeInForceEnumNull);
-            case "OnBehalfOfSubIDString41Null" -> Optional.of(onBehalfOfSubIDString41Null);
+            case "TimeInForceOptional" -> Optional.of(timeInForceOptional);
+            case "OnBehalfOfSubIDOptional" -> Optional.of(onBehalfOfSubIDOptional);
             default -> Optional.empty();
         };
     }

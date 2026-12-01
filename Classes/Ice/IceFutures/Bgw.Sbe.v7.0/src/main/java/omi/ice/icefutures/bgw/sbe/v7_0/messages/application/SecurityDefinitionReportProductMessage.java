@@ -10,12 +10,12 @@ import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossingOrderFuturesAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossingOrderOptionsAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ListSeqNoField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassQuotesAllowedField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidRegulatedMarketBooleanEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidRegulatedMarketField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NoRptsField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OptionsAllowedField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfqFuturesAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfqOptionsAllowedField;
@@ -24,7 +24,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityResponseIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityResponseTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfBlockAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StopsAllowedField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorBooleanEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UdsFuturesAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UdsOptionsAllowedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ProductDesc;
@@ -69,7 +69,7 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * noRpts
@@ -84,7 +84,7 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * productID
      */
-    private final ProductIDIntField productIDInt = new ProductIDIntField();
+    private final ProductIdField productId = new ProductIdField();
 
     /**
      * productType
@@ -94,12 +94,12 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * mifidRegulatedMarket
      */
-    private final MifidRegulatedMarketBooleanEnumField mifidRegulatedMarketBooleanEnum = new MifidRegulatedMarketBooleanEnumField();
+    private final MifidRegulatedMarketField mifidRegulatedMarket = new MifidRegulatedMarketField();
 
     /**
      * testMarketIndicator
      */
-    private final TestMarketIndicatorBooleanEnumField testMarketIndicatorBooleanEnum = new TestMarketIndicatorBooleanEnumField();
+    private final TestMarketIndicatorField testMarketIndicator = new TestMarketIndicatorField();
 
     /**
      * stopsAllowed
@@ -169,7 +169,7 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(securityReqId), List.<Field>of(securityResponseType), List.<Field>of(securityResponseId), List.<Field>of(marketTypeIDInt), List.<Field>of(noRpts), List.<Field>of(listSeqNo), List.<Field>of(productIDInt), List.<Field>of(productType), List.<Field>of(mifidRegulatedMarketBooleanEnum), List.<Field>of(testMarketIndicatorBooleanEnum), List.<Field>of(stopsAllowed), List.<Field>of(optionsAllowed), List.<Field>of(udsOptionsAllowed), List.<Field>of(udsFuturesAllowed), List.<Field>of(massQuotesAllowed), List.<Field>of(rfqFuturesAllowed), List.<Field>of(rfqOptionsAllowed), List.<Field>of(crossingOrderFuturesAllowed), List.<Field>of(crossingOrderOptionsAllowed), List.<Field>of(selfBlockAllowed), productName.fields(), productDesc.fields(), productGroup.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(securityReqId), List.<Field>of(securityResponseType), List.<Field>of(securityResponseId), List.<Field>of(marketTypeId), List.<Field>of(noRpts), List.<Field>of(listSeqNo), List.<Field>of(productId), List.<Field>of(productType), List.<Field>of(mifidRegulatedMarket), List.<Field>of(testMarketIndicator), List.<Field>of(stopsAllowed), List.<Field>of(optionsAllowed), List.<Field>of(udsOptionsAllowed), List.<Field>of(udsFuturesAllowed), List.<Field>of(massQuotesAllowed), List.<Field>of(rfqFuturesAllowed), List.<Field>of(rfqOptionsAllowed), List.<Field>of(crossingOrderFuturesAllowed), List.<Field>of(crossingOrderOptionsAllowed), List.<Field>of(selfBlockAllowed), productName.fields(), productDesc.fields(), productGroup.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -205,10 +205,10 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     /**
@@ -232,10 +232,10 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * productID
      *
-     * @return the ProductIDInt field
+     * @return the ProductId field
      */
-    public ProductIDIntField productIDInt() {
-        return productIDInt;
+    public ProductIdField productId() {
+        return productId;
     }
 
     /**
@@ -250,19 +250,19 @@ public final class SecurityDefinitionReportProductMessage implements Message {
     /**
      * mifidRegulatedMarket
      *
-     * @return the MifidRegulatedMarketBooleanEnum field
+     * @return the MifidRegulatedMarket field
      */
-    public MifidRegulatedMarketBooleanEnumField mifidRegulatedMarketBooleanEnum() {
-        return mifidRegulatedMarketBooleanEnum;
+    public MifidRegulatedMarketField mifidRegulatedMarket() {
+        return mifidRegulatedMarket;
     }
 
     /**
      * testMarketIndicator
      *
-     * @return the TestMarketIndicatorBooleanEnum field
+     * @return the TestMarketIndicator field
      */
-    public TestMarketIndicatorBooleanEnumField testMarketIndicatorBooleanEnum() {
-        return testMarketIndicatorBooleanEnum;
+    public TestMarketIndicatorField testMarketIndicator() {
+        return testMarketIndicator;
     }
 
     /**
@@ -441,10 +441,10 @@ public final class SecurityDefinitionReportProductMessage implements Message {
             return false;
         }
         cursor += SecurityResponseIdField.BYTE_LENGTH;
-        if (!marketTypeIDInt.parse(data, cursor)) {
+        if (!marketTypeId.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDIntField.BYTE_LENGTH;
+        cursor += MarketTypeIdField.BYTE_LENGTH;
         if (!noRpts.parse(data, cursor)) {
             return false;
         }
@@ -453,22 +453,22 @@ public final class SecurityDefinitionReportProductMessage implements Message {
             return false;
         }
         cursor += ListSeqNoField.BYTE_LENGTH;
-        if (!productIDInt.parse(data, cursor)) {
+        if (!productId.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDIntField.BYTE_LENGTH;
+        cursor += ProductIdField.BYTE_LENGTH;
         if (!productType.parse(data, cursor)) {
             return false;
         }
         cursor += ProductTypeField.BYTE_LENGTH;
-        if (!mifidRegulatedMarketBooleanEnum.parse(data, cursor)) {
+        if (!mifidRegulatedMarket.parse(data, cursor)) {
             return false;
         }
-        cursor += MifidRegulatedMarketBooleanEnumField.BYTE_LENGTH;
-        if (!testMarketIndicatorBooleanEnum.parse(data, cursor)) {
+        cursor += MifidRegulatedMarketField.BYTE_LENGTH;
+        if (!testMarketIndicator.parse(data, cursor)) {
             return false;
         }
-        cursor += TestMarketIndicatorBooleanEnumField.BYTE_LENGTH;
+        cursor += TestMarketIndicatorField.BYTE_LENGTH;
         if (!stopsAllowed.parse(data, cursor)) {
             return false;
         }
@@ -538,13 +538,13 @@ public final class SecurityDefinitionReportProductMessage implements Message {
         cursor = securityReqId.encode(data, cursor);
         cursor = securityResponseType.encode(data, cursor);
         cursor = securityResponseId.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
         cursor = noRpts.encode(data, cursor);
         cursor = listSeqNo.encode(data, cursor);
-        cursor = productIDInt.encode(data, cursor);
+        cursor = productId.encode(data, cursor);
         cursor = productType.encode(data, cursor);
-        cursor = mifidRegulatedMarketBooleanEnum.encode(data, cursor);
-        cursor = testMarketIndicatorBooleanEnum.encode(data, cursor);
+        cursor = mifidRegulatedMarket.encode(data, cursor);
+        cursor = testMarketIndicator.encode(data, cursor);
         cursor = stopsAllowed.encode(data, cursor);
         cursor = optionsAllowed.encode(data, cursor);
         cursor = udsOptionsAllowed.encode(data, cursor);
@@ -644,13 +644,13 @@ public final class SecurityDefinitionReportProductMessage implements Message {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityResponseType" -> Optional.of(securityResponseType);
             case "SecurityResponseId" -> Optional.of(securityResponseId);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
             case "NoRpts" -> Optional.of(noRpts);
             case "ListSeqNo" -> Optional.of(listSeqNo);
-            case "ProductIDInt" -> Optional.of(productIDInt);
+            case "ProductId" -> Optional.of(productId);
             case "ProductType" -> Optional.of(productType);
-            case "MifidRegulatedMarketBooleanEnum" -> Optional.of(mifidRegulatedMarketBooleanEnum);
-            case "TestMarketIndicatorBooleanEnum" -> Optional.of(testMarketIndicatorBooleanEnum);
+            case "MifidRegulatedMarket" -> Optional.of(mifidRegulatedMarket);
+            case "TestMarketIndicator" -> Optional.of(testMarketIndicator);
             case "StopsAllowed" -> Optional.of(stopsAllowed);
             case "OptionsAllowed" -> Optional.of(optionsAllowed);
             case "UdsOptionsAllowed" -> Optional.of(udsOptionsAllowed);

@@ -7,7 +7,7 @@ import omi.eurex.t7.eobi.fbe.v9_1.types.FieldKind;
 import omi.eurex.t7.eobi.fbe.v9_1.types.PrintOptions;
 
 /**
- * Security Id
+ * Unique instrument identifier
  */
 public final class SecurityIdField extends Field {
 

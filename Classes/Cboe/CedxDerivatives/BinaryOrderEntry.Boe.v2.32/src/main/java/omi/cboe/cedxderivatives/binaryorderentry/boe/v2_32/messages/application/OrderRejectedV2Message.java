@@ -59,7 +59,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SecurityIdFiel
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SideField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.StopPxField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SubreasonField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.TextField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.TimeInForceField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.TransactionTimeField;
@@ -230,9 +230,9 @@ public final class OrderRejectedV2Message implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Id Source
@@ -367,7 +367,7 @@ public final class OrderRejectedV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, orderRejectReason, text, numberOfReturnBitfields, orderRejectedV2ReturnBitfield1, orderRejectedV2ReturnBitfield2, orderRejectedV2ReturnBitfield3, orderRejectedV2ReturnBitfield4, orderRejectedV2ReturnBitfield5, orderRejectedV2ReturnBitfield6, orderRejectedV2ReturnBitfield7, orderRejectedV2ReturnBitfield8, orderRejectedV2ReturnBitfield9, orderRejectedV2ReturnBitfield10, orderRejectedV2ReturnBitfield11, orderRejectedV2ReturnBitfield12, orderRejectedV2ReturnBitfield13, orderRejectedV2ReturnBitfield14, orderRejectedV2ReturnBitfield15, orderRejectedV2ReturnBitfield16, orderRejectedV2ReturnBitfield17, orderRejectedV2ReturnBitfield18, orderRejectedV2ReturnBitfield19, side, price, ordType, timeInForce, minQty, symbolAlphanumeric, idSource, securityId, capacity, account, clearingFirm, clearingAccount, displayIndicator, orderQty, preventMatch, openClose, secondaryOrderId, extExecInst, stopPx, routingInst, liquidityProvision, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, investorQualifiedRole, executorQualifiedRole, custOrderHandlingInst, accountType, subreason);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, orderRejectReason, text, numberOfReturnBitfields, orderRejectedV2ReturnBitfield1, orderRejectedV2ReturnBitfield2, orderRejectedV2ReturnBitfield3, orderRejectedV2ReturnBitfield4, orderRejectedV2ReturnBitfield5, orderRejectedV2ReturnBitfield6, orderRejectedV2ReturnBitfield7, orderRejectedV2ReturnBitfield8, orderRejectedV2ReturnBitfield9, orderRejectedV2ReturnBitfield10, orderRejectedV2ReturnBitfield11, orderRejectedV2ReturnBitfield12, orderRejectedV2ReturnBitfield13, orderRejectedV2ReturnBitfield14, orderRejectedV2ReturnBitfield15, orderRejectedV2ReturnBitfield16, orderRejectedV2ReturnBitfield17, orderRejectedV2ReturnBitfield18, orderRejectedV2ReturnBitfield19, side, price, ordType, timeInForce, minQty, symbolLong, idSource, securityId, capacity, account, clearingFirm, clearingAccount, displayIndicator, orderQty, preventMatch, openClose, secondaryOrderId, extExecInst, stopPx, routingInst, liquidityProvision, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, investorQualifiedRole, executorQualifiedRole, custOrderHandlingInst, accountType, subreason);
 
     private byte[] buffer;
 
@@ -635,12 +635,12 @@ public final class OrderRejectedV2Message implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -1142,13 +1142,13 @@ public final class OrderRejectedV2Message implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (orderRejectedV2ReturnBitfield2Present() && orderRejectedV2ReturnBitfield2.orderRejectedV2ReturnBitfield2Symbol());
     }
 
@@ -1439,7 +1439,7 @@ public final class OrderRejectedV2Message implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != orderRejectedV2ReturnBitfield1 || orderRejectedV2ReturnBitfield1Present()) && (field != orderRejectedV2ReturnBitfield2 || orderRejectedV2ReturnBitfield2Present()) && (field != orderRejectedV2ReturnBitfield3 || orderRejectedV2ReturnBitfield3Present()) && (field != orderRejectedV2ReturnBitfield4 || orderRejectedV2ReturnBitfield4Present()) && (field != orderRejectedV2ReturnBitfield5 || orderRejectedV2ReturnBitfield5Present()) && (field != orderRejectedV2ReturnBitfield6 || orderRejectedV2ReturnBitfield6Present()) && (field != orderRejectedV2ReturnBitfield7 || orderRejectedV2ReturnBitfield7Present()) && (field != orderRejectedV2ReturnBitfield8 || orderRejectedV2ReturnBitfield8Present()) && (field != orderRejectedV2ReturnBitfield9 || orderRejectedV2ReturnBitfield9Present()) && (field != orderRejectedV2ReturnBitfield10 || orderRejectedV2ReturnBitfield10Present()) && (field != orderRejectedV2ReturnBitfield11 || orderRejectedV2ReturnBitfield11Present()) && (field != orderRejectedV2ReturnBitfield12 || orderRejectedV2ReturnBitfield12Present()) && (field != orderRejectedV2ReturnBitfield13 || orderRejectedV2ReturnBitfield13Present()) && (field != orderRejectedV2ReturnBitfield14 || orderRejectedV2ReturnBitfield14Present()) && (field != orderRejectedV2ReturnBitfield15 || orderRejectedV2ReturnBitfield15Present()) && (field != orderRejectedV2ReturnBitfield16 || orderRejectedV2ReturnBitfield16Present()) && (field != orderRejectedV2ReturnBitfield17 || orderRejectedV2ReturnBitfield17Present()) && (field != orderRejectedV2ReturnBitfield18 || orderRejectedV2ReturnBitfield18Present()) && (field != orderRejectedV2ReturnBitfield19 || orderRejectedV2ReturnBitfield19Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != displayIndicator || displayIndicatorPresent()) && (field != orderQty || orderQtyPresent()) && (field != preventMatch || preventMatchPresent()) && (field != openClose || openClosePresent()) && (field != secondaryOrderId || secondaryOrderIdPresent()) && (field != extExecInst || extExecInstPresent()) && (field != stopPx || stopPxPresent()) && (field != routingInst || routingInstPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != clientQualifiedRole || clientQualifiedRolePresent()) && (field != clientId || clientIdPresent()) && (field != investorId || investorIdPresent()) && (field != executorId || executorIdPresent()) && (field != orderOrigination || orderOriginationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent()) && (field != investorQualifiedRole || investorQualifiedRolePresent()) && (field != executorQualifiedRole || executorQualifiedRolePresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent()) && (field != accountType || accountTypePresent()) && (field != subreason || subreasonPresent());
+        return (field != orderRejectedV2ReturnBitfield1 || orderRejectedV2ReturnBitfield1Present()) && (field != orderRejectedV2ReturnBitfield2 || orderRejectedV2ReturnBitfield2Present()) && (field != orderRejectedV2ReturnBitfield3 || orderRejectedV2ReturnBitfield3Present()) && (field != orderRejectedV2ReturnBitfield4 || orderRejectedV2ReturnBitfield4Present()) && (field != orderRejectedV2ReturnBitfield5 || orderRejectedV2ReturnBitfield5Present()) && (field != orderRejectedV2ReturnBitfield6 || orderRejectedV2ReturnBitfield6Present()) && (field != orderRejectedV2ReturnBitfield7 || orderRejectedV2ReturnBitfield7Present()) && (field != orderRejectedV2ReturnBitfield8 || orderRejectedV2ReturnBitfield8Present()) && (field != orderRejectedV2ReturnBitfield9 || orderRejectedV2ReturnBitfield9Present()) && (field != orderRejectedV2ReturnBitfield10 || orderRejectedV2ReturnBitfield10Present()) && (field != orderRejectedV2ReturnBitfield11 || orderRejectedV2ReturnBitfield11Present()) && (field != orderRejectedV2ReturnBitfield12 || orderRejectedV2ReturnBitfield12Present()) && (field != orderRejectedV2ReturnBitfield13 || orderRejectedV2ReturnBitfield13Present()) && (field != orderRejectedV2ReturnBitfield14 || orderRejectedV2ReturnBitfield14Present()) && (field != orderRejectedV2ReturnBitfield15 || orderRejectedV2ReturnBitfield15Present()) && (field != orderRejectedV2ReturnBitfield16 || orderRejectedV2ReturnBitfield16Present()) && (field != orderRejectedV2ReturnBitfield17 || orderRejectedV2ReturnBitfield17Present()) && (field != orderRejectedV2ReturnBitfield18 || orderRejectedV2ReturnBitfield18Present()) && (field != orderRejectedV2ReturnBitfield19 || orderRejectedV2ReturnBitfield19Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolLong || symbolLongPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != displayIndicator || displayIndicatorPresent()) && (field != orderQty || orderQtyPresent()) && (field != preventMatch || preventMatchPresent()) && (field != openClose || openClosePresent()) && (field != secondaryOrderId || secondaryOrderIdPresent()) && (field != extExecInst || extExecInstPresent()) && (field != stopPx || stopPxPresent()) && (field != routingInst || routingInstPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != clientQualifiedRole || clientQualifiedRolePresent()) && (field != clientId || clientIdPresent()) && (field != investorId || investorIdPresent()) && (field != executorId || executorIdPresent()) && (field != orderOrigination || orderOriginationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent()) && (field != investorQualifiedRole || investorQualifiedRolePresent()) && (field != executorQualifiedRole || executorQualifiedRolePresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent()) && (field != accountType || accountTypePresent()) && (field != subreason || subreasonPresent());
     }
 
     @Override
@@ -1449,7 +1449,7 @@ public final class OrderRejectedV2Message implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (orderRejectedV2ReturnBitfield1Present() ? OrderRejectedV2ReturnBitfield1Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield2Present() ? OrderRejectedV2ReturnBitfield2Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield3Present() ? OrderRejectedV2ReturnBitfield3Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield4Present() ? OrderRejectedV2ReturnBitfield4Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield5Present() ? OrderRejectedV2ReturnBitfield5Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield6Present() ? OrderRejectedV2ReturnBitfield6Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield7Present() ? OrderRejectedV2ReturnBitfield7Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield8Present() ? OrderRejectedV2ReturnBitfield8Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield9Present() ? OrderRejectedV2ReturnBitfield9Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield10Present() ? OrderRejectedV2ReturnBitfield10Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield11Present() ? OrderRejectedV2ReturnBitfield11Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield12Present() ? OrderRejectedV2ReturnBitfield12Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield13Present() ? OrderRejectedV2ReturnBitfield13Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield14Present() ? OrderRejectedV2ReturnBitfield14Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield15Present() ? OrderRejectedV2ReturnBitfield15Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield16Present() ? OrderRejectedV2ReturnBitfield16Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield17Present() ? OrderRejectedV2ReturnBitfield17Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield18Present() ? OrderRejectedV2ReturnBitfield18Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield19Present() ? OrderRejectedV2ReturnBitfield19Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (displayIndicatorPresent() ? DisplayIndicatorField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (secondaryOrderIdPresent() ? SecondaryOrderIdField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (routingInstPresent() ? RoutingInstField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (clientQualifiedRolePresent() ? ClientQualifiedRoleField.BYTE_LENGTH : 0) + (clientIdPresent() ? ClientIdField.BYTE_LENGTH : 0) + (investorIdPresent() ? InvestorIdField.BYTE_LENGTH : 0) + (executorIdPresent() ? ExecutorIdField.BYTE_LENGTH : 0) + (orderOriginationPresent() ? OrderOriginationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0) + (investorQualifiedRolePresent() ? InvestorQualifiedRoleField.BYTE_LENGTH : 0) + (executorQualifiedRolePresent() ? ExecutorQualifiedRoleField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0) + (accountTypePresent() ? AccountTypeField.BYTE_LENGTH : 0) + (subreasonPresent() ? SubreasonField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (orderRejectedV2ReturnBitfield1Present() ? OrderRejectedV2ReturnBitfield1Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield2Present() ? OrderRejectedV2ReturnBitfield2Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield3Present() ? OrderRejectedV2ReturnBitfield3Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield4Present() ? OrderRejectedV2ReturnBitfield4Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield5Present() ? OrderRejectedV2ReturnBitfield5Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield6Present() ? OrderRejectedV2ReturnBitfield6Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield7Present() ? OrderRejectedV2ReturnBitfield7Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield8Present() ? OrderRejectedV2ReturnBitfield8Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield9Present() ? OrderRejectedV2ReturnBitfield9Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield10Present() ? OrderRejectedV2ReturnBitfield10Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield11Present() ? OrderRejectedV2ReturnBitfield11Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield12Present() ? OrderRejectedV2ReturnBitfield12Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield13Present() ? OrderRejectedV2ReturnBitfield13Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield14Present() ? OrderRejectedV2ReturnBitfield14Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield15Present() ? OrderRejectedV2ReturnBitfield15Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield16Present() ? OrderRejectedV2ReturnBitfield16Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield17Present() ? OrderRejectedV2ReturnBitfield17Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield18Present() ? OrderRejectedV2ReturnBitfield18Field.BYTE_LENGTH : 0) + (orderRejectedV2ReturnBitfield19Present() ? OrderRejectedV2ReturnBitfield19Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (displayIndicatorPresent() ? DisplayIndicatorField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (secondaryOrderIdPresent() ? SecondaryOrderIdField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (routingInstPresent() ? RoutingInstField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (clientQualifiedRolePresent() ? ClientQualifiedRoleField.BYTE_LENGTH : 0) + (clientIdPresent() ? ClientIdField.BYTE_LENGTH : 0) + (investorIdPresent() ? InvestorIdField.BYTE_LENGTH : 0) + (executorIdPresent() ? ExecutorIdField.BYTE_LENGTH : 0) + (orderOriginationPresent() ? OrderOriginationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0) + (investorQualifiedRolePresent() ? InvestorQualifiedRoleField.BYTE_LENGTH : 0) + (executorQualifiedRolePresent() ? ExecutorQualifiedRoleField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0) + (accountTypePresent() ? AccountTypeField.BYTE_LENGTH : 0) + (subreasonPresent() ? SubreasonField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1553,7 +1553,7 @@ public final class OrderRejectedV2Message implements Message {
         if (minQtyPresent()) {
             cursor += 4;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (idSourcePresent()) {
@@ -1900,11 +1900,11 @@ public final class OrderRejectedV2Message implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -2219,8 +2219,8 @@ public final class OrderRejectedV2Message implements Message {
         if (minQtyPresent() != minQty.hasValue()) {
             throw new IllegalStateException(minQty.hasValue() ? "minQty holds a value the fields before it leave off the wire" : "minQty holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (idSourcePresent() != idSource.hasValue()) {
             throw new IllegalStateException(idSource.hasValue() ? "idSource holds a value the fields before it leave off the wire" : "idSource holds no value, though the fields before it put it on the wire");
@@ -2384,8 +2384,8 @@ public final class OrderRejectedV2Message implements Message {
         if (minQtyPresent()) {
             cursor = minQty.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (idSourcePresent()) {
             cursor = idSource.encode(data, cursor);
@@ -2574,7 +2574,7 @@ public final class OrderRejectedV2Message implements Message {
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "IdSource" -> Optional.of(idSource);
             case "SecurityId" -> Optional.of(securityId);
             case "Capacity" -> Optional.of(capacity);

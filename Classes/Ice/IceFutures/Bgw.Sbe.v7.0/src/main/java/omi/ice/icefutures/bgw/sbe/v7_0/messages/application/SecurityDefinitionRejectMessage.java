@@ -7,11 +7,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityResponseTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeSecurityTypeEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -52,12 +52,12 @@ public final class SecurityDefinitionRejectMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * securityType
      */
-    private final SecurityTypeSecurityTypeEnumNullField securityTypeSecurityTypeEnumNull = new SecurityTypeSecurityTypeEnumNullField();
+    private final SecurityTypeOptionalField securityTypeOptional = new SecurityTypeOptionalField();
 
     /**
      * exchangeCode
@@ -72,7 +72,7 @@ public final class SecurityDefinitionRejectMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityResponseType, securityRequestType, marketTypeIDInt, securityTypeSecurityTypeEnumNull, exchangeCode, text);
+    private final List<Field> fields = List.of(securityReqId, securityResponseType, securityRequestType, marketTypeId, securityTypeOptional, exchangeCode, text);
 
     private byte[] buffer;
 
@@ -108,19 +108,19 @@ public final class SecurityDefinitionRejectMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     /**
      * securityType
      *
-     * @return the SecurityTypeSecurityTypeEnumNull field
+     * @return the SecurityTypeOptional field
      */
-    public SecurityTypeSecurityTypeEnumNullField securityTypeSecurityTypeEnumNull() {
-        return securityTypeSecurityTypeEnumNull;
+    public SecurityTypeOptionalField securityTypeOptional() {
+        return securityTypeOptional;
     }
 
     /**
@@ -200,14 +200,14 @@ public final class SecurityDefinitionRejectMessage implements Message {
             return false;
         }
         cursor += SecurityRequestTypeField.BYTE_LENGTH;
-        if (!marketTypeIDInt.parse(data, cursor)) {
+        if (!marketTypeId.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDIntField.BYTE_LENGTH;
-        if (!securityTypeSecurityTypeEnumNull.parse(data, cursor)) {
+        cursor += MarketTypeIdField.BYTE_LENGTH;
+        if (!securityTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SecurityTypeSecurityTypeEnumNullField.BYTE_LENGTH;
+        cursor += SecurityTypeOptionalField.BYTE_LENGTH;
         if (!exchangeCode.parse(data, cursor)) {
             return false;
         }
@@ -222,8 +222,8 @@ public final class SecurityDefinitionRejectMessage implements Message {
         cursor = securityReqId.encode(data, cursor);
         cursor = securityResponseType.encode(data, cursor);
         cursor = securityRequestType.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
-        cursor = securityTypeSecurityTypeEnumNull.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
+        cursor = securityTypeOptional.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = text.encode(data, cursor);
         return cursor;
@@ -309,8 +309,8 @@ public final class SecurityDefinitionRejectMessage implements Message {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityResponseType" -> Optional.of(securityResponseType);
             case "SecurityRequestType" -> Optional.of(securityRequestType);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
-            case "SecurityTypeSecurityTypeEnumNull" -> Optional.of(securityTypeSecurityTypeEnumNull);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
+            case "SecurityTypeOptional" -> Optional.of(securityTypeOptional);
             case "ExchangeCode" -> Optional.of(exchangeCode);
             case "Text" -> Optional.of(text);
             default -> Optional.empty();

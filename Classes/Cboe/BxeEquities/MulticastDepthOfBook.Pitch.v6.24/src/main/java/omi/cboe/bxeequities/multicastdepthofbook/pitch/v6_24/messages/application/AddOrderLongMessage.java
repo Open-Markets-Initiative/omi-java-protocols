@@ -10,7 +10,7 @@ import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.OrderIdField
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.PriceLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.QuantityLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.SideIndicatorField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.SymbolShortField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.SymbolLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.types.Field;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.types.Message;
@@ -56,7 +56,7 @@ public final class AddOrderLongMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * The limit order price
@@ -66,7 +66,7 @@ public final class AddOrderLongMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantityLong, symbolShort, priceLong);
+    private final List<Field> fields = List.of(timeOffset, orderId, sideIndicator, quantityLong, symbolLong, priceLong);
 
     private byte[] buffer;
 
@@ -111,10 +111,10 @@ public final class AddOrderLongMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -189,10 +189,10 @@ public final class AddOrderLongMessage implements Message {
             return false;
         }
         cursor += QuantityLongField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         return priceLong.parse(data, cursor);
     }
 
@@ -204,7 +204,7 @@ public final class AddOrderLongMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = sideIndicator.encode(data, cursor);
         cursor = quantityLong.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = priceLong.encode(data, cursor);
         return cursor;
     }
@@ -290,7 +290,7 @@ public final class AddOrderLongMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "SideIndicator" -> Optional.of(sideIndicator);
             case "QuantityLong" -> Optional.of(quantityLong);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PriceLong" -> Optional.of(priceLong);
             default -> Optional.empty();
         };

@@ -15,14 +15,14 @@ public enum QuoteResult {
     NEW_QUOTE('A', "New Quote"),
 
     /**
-     * Modified Loss Of Priority
+     * Modified loss of priority
      */
-    MODIFIED_LOSS_OF_PRIORITY('L', "Modified Loss Of Priority"),
+    MODIFIED_LOSS_OF_PRIORITY('L', "Modified loss of priority"),
 
     /**
-     * Modified Retains Priority
+     * Modified retains priority
      */
-    MODIFIED_RETAINS_PRIORITY('R', "Modified Retains Priority"),
+    MODIFIED_RETAINS_PRIORITY('R', "Modified retains priority"),
 
     /**
      * No Change Matches Existing Quote
@@ -57,7 +57,7 @@ public enum QuoteResult {
     /**
      * Risk Management Firm Or Custom Group Id Level
      */
-    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Firm Or Custom Group Id Level"),
+    RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Firm Or Custom Group Id Level"),
 
     /**
      * Rejected Symbol Not Found
@@ -72,7 +72,7 @@ public enum QuoteResult {
     /**
      * Risk Management Risk Root Level
      */
-    RISK_MANAGEMENT_RISK_ROOT_LEVEL('s', "Risk Management Risk Root Level"),
+    RISK_MANAGEMENT_PRODUCT_ROOT_LEVEL('s', "Risk Management Risk Root Level"),
 
     /**
      * Rejected Other Reason
@@ -123,10 +123,10 @@ public enum QuoteResult {
             case 'U' -> Optional.of(USER_CANCELLED);
             case 'a' -> Optional.of(ADMIN_REJECTION);
             case 'P' -> Optional.of(REJECTED_CANT_POST);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'S' -> Optional.of(REJECTED_SYMBOL_NOT_FOUND);
             case 'p' -> Optional.of(REJECTED_INVALID_PRICE);
-            case 's' -> Optional.of(RISK_MANAGEMENT_RISK_ROOT_LEVEL);
+            case 's' -> Optional.of(RISK_MANAGEMENT_PRODUCT_ROOT_LEVEL);
             case 'u' -> Optional.of(REJECTED_OTHER_REASON);
             default -> Optional.empty();
         };

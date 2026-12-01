@@ -7,7 +7,6 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.AmendOrderRe
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderByIdRequestMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderRequestMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.CancelOrderResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GapFillMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetMassQuoteMmpStatusRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetMassQuoteMmpStatusRequestMessage;
@@ -18,7 +17,6 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.GetOrdersMmp
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.HeartbeatMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LoggedOutMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogonConfMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogonMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.LogoutMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassCancelRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassCancelRequestMessage;
@@ -32,12 +30,12 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteReq
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderRejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderRequestMessage;
-import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.NewOrderResponseMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrderFilledMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrderPlacedMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersCanceledMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersMmpTriggeredMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersMmpUnfrozenMessage;
+import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.PositionMovedMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.RejectMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.ResendRequestMessage;
 import omi.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.TestRequestMessage;
@@ -45,6 +43,8 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_5.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Template Id.
+ *
+ * <p>Messages it may select that this library does not decode: LogonMessage, NewOrderResponseMessage, CancelOrderResponseMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -62,9 +62,7 @@ public final class PayloadDispatch {
      */
     public static Optional<Message> decode(long templateId, byte[] data, int offset, int end) {
         Message message;
-        if (templateId == 1L) {
-            message = new LogonMessage();
-        } else if (templateId == 2L) {
+        if (templateId == 2L) {
             message = new LogonConfMessage();
         } else if (templateId == 4L) {
             message = new LogoutMessage();
@@ -98,16 +96,12 @@ public final class PayloadDispatch {
             message = new GetMassQuoteMmpStatusRequestMessage();
         } else if (templateId == 156L) {
             message = new GetOrdersMmpStatusRequestMessage();
-        } else if (templateId == 200L) {
-            message = new NewOrderResponseMessage();
         } else if (templateId == 202L) {
             message = new NewOrderRejectMessage();
         } else if (templateId == 210L) {
             message = new AmendOrderResponseMessage();
         } else if (templateId == 212L) {
             message = new AmendOrderRejectMessage();
-        } else if (templateId == 220L) {
-            message = new CancelOrderResponseMessage();
         } else if (templateId == 222L) {
             message = new CancelOrderRejectMessage();
         } else if (templateId == 230L) {
@@ -142,6 +136,8 @@ public final class PayloadDispatch {
             message = new MassQuoteMmpUnfrozenMessage();
         } else if (templateId == 326L) {
             message = new OrdersMmpUnfrozenMessage();
+        } else if (templateId == 330L) {
+            message = new PositionMovedMessage();
         } else {
             return Optional.empty();
         }

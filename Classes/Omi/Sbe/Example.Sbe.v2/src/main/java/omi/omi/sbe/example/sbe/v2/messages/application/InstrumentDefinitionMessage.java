@@ -8,11 +8,14 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.omi.sbe.example.sbe.v2.fields.AdjustedPocPriceField;
+import omi.omi.sbe.example.sbe.v2.fields.BookIdField;
 import omi.omi.sbe.example.sbe.v2.fields.DirectBookDepthField;
 import omi.omi.sbe.example.sbe.v2.fields.ExchangeIdField;
+import omi.omi.sbe.example.sbe.v2.fields.ExerciseStyleField;
 import omi.omi.sbe.example.sbe.v2.fields.ImpliedBookDepthField;
 import omi.omi.sbe.example.sbe.v2.fields.InstrumentIdField;
 import omi.omi.sbe.example.sbe.v2.fields.InstrumentTypeField;
+import omi.omi.sbe.example.sbe.v2.fields.LastTradingTimestampField;
 import omi.omi.sbe.example.sbe.v2.fields.LuldTierField;
 import omi.omi.sbe.example.sbe.v2.fields.MatchAlgorithmField;
 import omi.omi.sbe.example.sbe.v2.fields.MinPriceIncrementField;
@@ -26,6 +29,7 @@ import omi.omi.sbe.example.sbe.v2.fields.SecurityEventField;
 import omi.omi.sbe.example.sbe.v2.fields.SecurityExchangeField;
 import omi.omi.sbe.example.sbe.v2.fields.SecurityGroupCodeField;
 import omi.omi.sbe.example.sbe.v2.fields.SecurityIdField;
+import omi.omi.sbe.example.sbe.v2.fields.SettlementTimestampField;
 import omi.omi.sbe.example.sbe.v2.fields.ShortSaleDetailField;
 import omi.omi.sbe.example.sbe.v2.fields.ShortSalePriceTestStatusField;
 import omi.omi.sbe.example.sbe.v2.fields.SymbolField;
@@ -34,6 +38,7 @@ import omi.omi.sbe.example.sbe.v2.fields.TradingReferencePriceField;
 import omi.omi.sbe.example.sbe.v2.fields.TradingStatusField;
 import omi.omi.sbe.example.sbe.v2.fields.UnderlyingInstrumentIdField;
 import omi.omi.sbe.example.sbe.v2.fields.UnderlyingSecurityIdField;
+import omi.omi.sbe.example.sbe.v2.fields.UnderlyingSymbolField;
 import omi.omi.sbe.example.sbe.v2.structs.InstrumentDefinitionMessageNoLegsGroups;
 import omi.omi.sbe.example.sbe.v2.structs.OptionKey;
 import omi.omi.sbe.example.sbe.v2.types.Field;
@@ -50,7 +55,7 @@ public final class InstrumentDefinitionMessage implements Message {
     /**
      * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int MINIMUM_BYTE_LENGTH = 145;
+    public static final int MINIMUM_BYTE_LENGTH = 198;
 
     /**
      * This message's declared name.
@@ -193,6 +198,31 @@ public final class InstrumentDefinitionMessage implements Message {
     private final SecurityEventField securityEvent = new SecurityEventField();
 
     /**
+     * bookId
+     */
+    private final BookIdField bookId = new BookIdField();
+
+    /**
+     * underlyingSymbol
+     */
+    private final UnderlyingSymbolField underlyingSymbol = new UnderlyingSymbolField();
+
+    /**
+     * exerciseStyle
+     */
+    private final ExerciseStyleField exerciseStyle = new ExerciseStyleField();
+
+    /**
+     * lastTradingTimestamp
+     */
+    private final LastTradingTimestampField lastTradingTimestamp = new LastTradingTimestampField();
+
+    /**
+     * settlementTimestamp
+     */
+    private final SettlementTimestampField settlementTimestamp = new SettlementTimestampField();
+
+    /**
      * OpraNbboQuoteMessage
      */
     private final OptionKey optionKey = new OptionKey();
@@ -205,7 +235,7 @@ public final class InstrumentDefinitionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(instrumentId), List.<Field>of(exchangeId), List.<Field>of(symbol), List.<Field>of(timestampField), List.<Field>of(tradingStatus), optionKey.fields(), List.<Field>of(securityId), List.<Field>of(matchAlgorithm), List.<Field>of(directBookDepth), List.<Field>of(impliedBookDepth), List.<Field>of(underlyingSecurityId), List.<Field>of(underlyingInstrumentId), List.<Field>of(normalizationTerm), List.<Field>of(tradingReferencePrice), List.<Field>of(minPriceIncrement), List.<Field>of(securityExchange), List.<Field>of(securityGroupCode), List.<Field>of(instrumentType), List.<Field>of(roundLotSize), List.<Field>of(adjustedPocPrice), List.<Field>of(luldTier), List.<Field>of(securityDirectoryFlags), List.<Field>of(reason), List.<Field>of(retailLiquidityIndicator), List.<Field>of(operationalHaltStatus), List.<Field>of(shortSalePriceTestStatus), List.<Field>of(shortSaleDetail), List.<Field>of(securityEvent)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(instrumentId), List.<Field>of(exchangeId), List.<Field>of(symbol), List.<Field>of(timestampField), List.<Field>of(tradingStatus), optionKey.fields(), List.<Field>of(securityId), List.<Field>of(matchAlgorithm), List.<Field>of(directBookDepth), List.<Field>of(impliedBookDepth), List.<Field>of(underlyingSecurityId), List.<Field>of(underlyingInstrumentId), List.<Field>of(normalizationTerm), List.<Field>of(tradingReferencePrice), List.<Field>of(minPriceIncrement), List.<Field>of(securityExchange), List.<Field>of(securityGroupCode), List.<Field>of(instrumentType), List.<Field>of(roundLotSize), List.<Field>of(adjustedPocPrice), List.<Field>of(luldTier), List.<Field>of(securityDirectoryFlags), List.<Field>of(reason), List.<Field>of(retailLiquidityIndicator), List.<Field>of(operationalHaltStatus), List.<Field>of(shortSalePriceTestStatus), List.<Field>of(shortSaleDetail), List.<Field>of(securityEvent), List.<Field>of(bookId), List.<Field>of(underlyingSymbol), List.<Field>of(exerciseStyle), List.<Field>of(lastTradingTimestamp), List.<Field>of(settlementTimestamp)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -455,6 +485,51 @@ public final class InstrumentDefinitionMessage implements Message {
     }
 
     /**
+     * bookId
+     *
+     * @return the BookId field
+     */
+    public BookIdField bookId() {
+        return bookId;
+    }
+
+    /**
+     * underlyingSymbol
+     *
+     * @return the UnderlyingSymbol field
+     */
+    public UnderlyingSymbolField underlyingSymbol() {
+        return underlyingSymbol;
+    }
+
+    /**
+     * exerciseStyle
+     *
+     * @return the ExerciseStyle field
+     */
+    public ExerciseStyleField exerciseStyle() {
+        return exerciseStyle;
+    }
+
+    /**
+     * lastTradingTimestamp
+     *
+     * @return the LastTradingTimestamp field
+     */
+    public LastTradingTimestampField lastTradingTimestamp() {
+        return lastTradingTimestamp;
+    }
+
+    /**
+     * settlementTimestamp
+     *
+     * @return the SettlementTimestamp field
+     */
+    public SettlementTimestampField settlementTimestamp() {
+        return settlementTimestamp;
+    }
+
+    /**
      * OpraNbboQuoteMessage
      *
      * @return the OptionKey record
@@ -495,7 +570,7 @@ public final class InstrumentDefinitionMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(timestampField.value());
     }
 
     @Override
@@ -539,7 +614,7 @@ public final class InstrumentDefinitionMessage implements Message {
             return false;
         }
         cursor += TradingStatusField.BYTE_LENGTH;
-        if (!optionKey.parseFrom(data, cursor, end - 74)) {
+        if (!optionKey.parseFrom(data, cursor, end - 123)) {
             return false;
         }
         cursor += optionKey.byteLength();
@@ -631,6 +706,26 @@ public final class InstrumentDefinitionMessage implements Message {
             return false;
         }
         cursor += SecurityEventField.BYTE_LENGTH;
+        if (!bookId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += BookIdField.BYTE_LENGTH;
+        if (!underlyingSymbol.parse(data, cursor)) {
+            return false;
+        }
+        cursor += UnderlyingSymbolField.BYTE_LENGTH;
+        if (!exerciseStyle.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ExerciseStyleField.BYTE_LENGTH;
+        if (!lastTradingTimestamp.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LastTradingTimestampField.BYTE_LENGTH;
+        if (!settlementTimestamp.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SettlementTimestampField.BYTE_LENGTH;
         if (!instrumentDefinitionMessageNoLegsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
@@ -671,6 +766,11 @@ public final class InstrumentDefinitionMessage implements Message {
         cursor = shortSalePriceTestStatus.encode(data, cursor);
         cursor = shortSaleDetail.encode(data, cursor);
         cursor = securityEvent.encode(data, cursor);
+        cursor = bookId.encode(data, cursor);
+        cursor = underlyingSymbol.encode(data, cursor);
+        cursor = exerciseStyle.encode(data, cursor);
+        cursor = lastTradingTimestamp.encode(data, cursor);
+        cursor = settlementTimestamp.encode(data, cursor);
         cursor = instrumentDefinitionMessageNoLegsGroups.encode(data, cursor);
         return cursor;
     }
@@ -831,6 +931,21 @@ public final class InstrumentDefinitionMessage implements Message {
         if (!securityEvent.isDecoded()) {
             return Optional.of(securityEvent);
         }
+        if (!bookId.isDecoded()) {
+            return Optional.of(bookId);
+        }
+        if (!underlyingSymbol.isDecoded()) {
+            return Optional.of(underlyingSymbol);
+        }
+        if (!exerciseStyle.isDecoded()) {
+            return Optional.of(exerciseStyle);
+        }
+        if (!lastTradingTimestamp.isDecoded()) {
+            return Optional.of(lastTradingTimestamp);
+        }
+        if (!settlementTimestamp.isDecoded()) {
+            return Optional.of(settlementTimestamp);
+        }
         if (!instrumentDefinitionMessageNoLegsGroups.isDecoded()) {
             return instrumentDefinitionMessageNoLegsGroups.failedAt();
         }
@@ -872,6 +987,11 @@ public final class InstrumentDefinitionMessage implements Message {
             case "ShortSalePriceTestStatus" -> Optional.of(shortSalePriceTestStatus);
             case "ShortSaleDetail" -> Optional.of(shortSaleDetail);
             case "SecurityEvent" -> Optional.of(securityEvent);
+            case "BookId" -> Optional.of(bookId);
+            case "UnderlyingSymbol" -> Optional.of(underlyingSymbol);
+            case "ExerciseStyle" -> Optional.of(exerciseStyle);
+            case "LastTradingTimestamp" -> Optional.of(lastTradingTimestamp);
+            case "SettlementTimestamp" -> Optional.of(settlementTimestamp);
             default -> Optional.empty();
         };
     }

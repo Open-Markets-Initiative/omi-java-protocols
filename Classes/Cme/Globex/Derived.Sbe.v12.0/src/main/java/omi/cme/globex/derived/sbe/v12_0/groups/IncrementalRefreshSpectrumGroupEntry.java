@@ -10,8 +10,8 @@ import omi.cme.globex.derived.sbe.v12_0.fields.InstrumentGuidField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryPxField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntrySizeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryTimeField;
-import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryTypeSpectrumEntryTypeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.SecurityIdField;
+import omi.cme.globex.derived.sbe.v12_0.fields.SpectrumMdEntryTypeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.SymbolField;
 import omi.cme.globex.derived.sbe.v12_0.types.Field;
 import omi.cme.globex.derived.sbe.v12_0.types.GroupEntry;
@@ -42,7 +42,7 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      */
-    private final MdEntryTypeSpectrumEntryTypeField mdEntryTypeSpectrumEntryType = new MdEntryTypeSpectrumEntryTypeField();
+    private final SpectrumMdEntryTypeField spectrumMdEntryType = new SpectrumMdEntryTypeField();
 
     /**
      * Financial instrument long name
@@ -82,7 +82,7 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryTypeSpectrumEntryType, financialInstrumentFullName, symbol, instrumentGuid, securityId, mdEntryPx, mdEntrySize, mdEntryTime);
+    private final List<Field> fields = List.of(spectrumMdEntryType, financialInstrumentFullName, symbol, instrumentGuid, securityId, mdEntryPx, mdEntrySize, mdEntryTime);
 
     private byte[] buffer;
 
@@ -91,10 +91,10 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      *
-     * @return the MdEntryTypeSpectrumEntryType field
+     * @return the SpectrumMdEntryType field
      */
-    public MdEntryTypeSpectrumEntryTypeField mdEntryTypeSpectrumEntryType() {
-        return mdEntryTypeSpectrumEntryType;
+    public SpectrumMdEntryTypeField spectrumMdEntryType() {
+        return spectrumMdEntryType;
     }
 
     /**
@@ -268,10 +268,10 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            if (!mdEntryTypeSpectrumEntryType.parse(data, cursor)) {
+            if (!spectrumMdEntryType.parse(data, cursor)) {
                 return false;
             }
-            cursor += MdEntryTypeSpectrumEntryTypeField.BYTE_LENGTH;
+            cursor += SpectrumMdEntryTypeField.BYTE_LENGTH;
         }
         if (known >= 36) {
             if (!financialInstrumentFullName.parse(data, cursor)) {
@@ -329,7 +329,7 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            cursor = mdEntryTypeSpectrumEntryType.encode(data, cursor);
+            cursor = spectrumMdEntryType.encode(data, cursor);
         }
         if (known >= 36) {
             cursor = financialInstrumentFullName.encode(data, cursor);
@@ -437,7 +437,7 @@ public final class IncrementalRefreshSpectrumGroupEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryTypeSpectrumEntryType" -> Optional.of(mdEntryTypeSpectrumEntryType);
+            case "SpectrumMdEntryType" -> Optional.of(spectrumMdEntryType);
             case "FinancialInstrumentFullName" -> Optional.of(financialInstrumentFullName);
             case "Symbol" -> Optional.of(symbol);
             case "InstrumentGuid" -> Optional.of(instrumentGuid);

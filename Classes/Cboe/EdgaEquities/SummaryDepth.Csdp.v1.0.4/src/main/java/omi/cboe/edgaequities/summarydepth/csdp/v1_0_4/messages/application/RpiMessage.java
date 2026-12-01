@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.ReservedField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.RetailPriceImprovementField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.TimestampField;
@@ -32,6 +31,13 @@ public final class RpiMessage implements Message {
     public static final String NAME = "Rpi Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 16, 1 };
+
+    /**
      * Timestamp of when the Market Status changed, encoded as the number of nanoseconds since midnight.
      */
     private final TimestampField timestampField = new TimestampField();
@@ -42,11 +48,6 @@ public final class RpiMessage implements Message {
     private final SymbolField symbol = new SymbolField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * Retail Price Improvement
      */
     private final RetailPriceImprovementField retailPriceImprovement = new RetailPriceImprovementField();
@@ -54,7 +55,7 @@ public final class RpiMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, symbol, reserved, retailPriceImprovement);
+    private final List<Field> fields = List.of(timestampField, symbol, retailPriceImprovement);
 
     private byte[] buffer;
 
@@ -76,15 +77,6 @@ public final class RpiMessage implements Message {
      */
     public SymbolField symbol() {
         return symbol;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     /**
@@ -114,7 +106,7 @@ public final class RpiMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -151,10 +143,7 @@ public final class RpiMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         return retailPriceImprovement.parse(data, cursor);
     }
 
@@ -164,7 +153,12 @@ public final class RpiMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 17) {
+            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = retailPriceImprovement.encode(data, cursor);
         return cursor;
     }
@@ -248,7 +242,6 @@ public final class RpiMessage implements Message {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
             case "Symbol" -> Optional.of(symbol);
-            case "Reserved" -> Optional.of(reserved);
             case "RetailPriceImprovement" -> Optional.of(retailPriceImprovement);
             default -> Optional.empty();
         };

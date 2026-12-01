@@ -46,14 +46,14 @@ import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.MinQtyField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.NumberOfReturnBitfieldsField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OpenCloseField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrdTypeField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PutOrCallField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.RoutingFirmIdField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SideField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.StopPxField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.StopPxTypeField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.StrikePriceField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolLongField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.TargetPartyIdField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.TextField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.TimeInForceField;
@@ -205,9 +205,9 @@ public final class CancelRejectedMessage implements Message {
     private final SideField side = new SideField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Exec Inst
@@ -230,9 +230,9 @@ public final class CancelRejectedMessage implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -337,7 +337,7 @@ public final class CancelRejectedMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, cancelRejectReason, text, numberOfReturnBitfields, cancelRejectedReturnBitfield1, cancelRejectedReturnBitfield2, cancelRejectedReturnBitfield3, cancelRejectedReturnBitfield4, cancelRejectedReturnBitfield5, cancelRejectedReturnBitfield6, cancelRejectedReturnBitfield7, cancelRejectedReturnBitfield8, cancelRejectedReturnBitfield9, cancelRejectedReturnBitfield10, cancelRejectedReturnBitfield11, cancelRejectedReturnBitfield12, cancelRejectedReturnBitfield13, cancelRejectedReturnBitfield14, cancelRejectedReturnBitfield15, cancelRejectedReturnBitfield16, cancelRejectedReturnBitfield17, cancelRejectedReturnBitfield18, cancelRejectedReturnBitfield19, side, priceBinaryPrice, execInst, ordType, timeInForce, minQty, symbolAlphanumeric, capacity, maturityDate, strikePrice, putOrCall, openClose, correctedSize, echoText, stopPx, marketingFeeCode, targetPartyId, auctionId, cmtaNumber, crossId, allocQty, giveUpFirmId, routingFirmId, crossExclusionIndicator, clearingOptionalData, massCancelId, stopPxType);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, cancelRejectReason, text, numberOfReturnBitfields, cancelRejectedReturnBitfield1, cancelRejectedReturnBitfield2, cancelRejectedReturnBitfield3, cancelRejectedReturnBitfield4, cancelRejectedReturnBitfield5, cancelRejectedReturnBitfield6, cancelRejectedReturnBitfield7, cancelRejectedReturnBitfield8, cancelRejectedReturnBitfield9, cancelRejectedReturnBitfield10, cancelRejectedReturnBitfield11, cancelRejectedReturnBitfield12, cancelRejectedReturnBitfield13, cancelRejectedReturnBitfield14, cancelRejectedReturnBitfield15, cancelRejectedReturnBitfield16, cancelRejectedReturnBitfield17, cancelRejectedReturnBitfield18, cancelRejectedReturnBitfield19, side, priceLong, execInst, ordType, timeInForce, minQty, symbolLong, capacity, maturityDate, strikePrice, putOrCall, openClose, correctedSize, echoText, stopPx, marketingFeeCode, targetPartyId, auctionId, cmtaNumber, crossId, allocQty, giveUpFirmId, routingFirmId, crossExclusionIndicator, clearingOptionalData, massCancelId, stopPxType);
 
     private byte[] buffer;
 
@@ -569,12 +569,12 @@ public final class CancelRejectedMessage implements Message {
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
@@ -614,12 +614,12 @@ public final class CancelRejectedMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -1023,13 +1023,13 @@ public final class CancelRejectedMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the PriceBinaryPrice put it on the wire.
+     * Returns whether the fields before the PriceLong put it on the wire.
      *
-     * <p>Decode reads the PriceBinaryPrice where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the PriceLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the PriceBinaryPrice is on the wire
+     * @return true when the PriceLong is on the wire
      */
-    public boolean priceBinaryPricePresent() {
+    public boolean priceLongPresent() {
         return (numberOfReturnBitfields.value() >= 1L) && (cancelRejectedReturnBitfield1Present() && cancelRejectedReturnBitfield1.cancelRejectedReturnBitfield1Price());
     }
 
@@ -1078,13 +1078,13 @@ public final class CancelRejectedMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (cancelRejectedReturnBitfield2Present() && cancelRejectedReturnBitfield2.cancelRejectedReturnBitfield2Symbol());
     }
 
@@ -1309,7 +1309,7 @@ public final class CancelRejectedMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != cancelRejectedReturnBitfield1 || cancelRejectedReturnBitfield1Present()) && (field != cancelRejectedReturnBitfield2 || cancelRejectedReturnBitfield2Present()) && (field != cancelRejectedReturnBitfield3 || cancelRejectedReturnBitfield3Present()) && (field != cancelRejectedReturnBitfield4 || cancelRejectedReturnBitfield4Present()) && (field != cancelRejectedReturnBitfield5 || cancelRejectedReturnBitfield5Present()) && (field != cancelRejectedReturnBitfield6 || cancelRejectedReturnBitfield6Present()) && (field != cancelRejectedReturnBitfield7 || cancelRejectedReturnBitfield7Present()) && (field != cancelRejectedReturnBitfield8 || cancelRejectedReturnBitfield8Present()) && (field != cancelRejectedReturnBitfield9 || cancelRejectedReturnBitfield9Present()) && (field != cancelRejectedReturnBitfield10 || cancelRejectedReturnBitfield10Present()) && (field != cancelRejectedReturnBitfield11 || cancelRejectedReturnBitfield11Present()) && (field != cancelRejectedReturnBitfield12 || cancelRejectedReturnBitfield12Present()) && (field != cancelRejectedReturnBitfield13 || cancelRejectedReturnBitfield13Present()) && (field != cancelRejectedReturnBitfield14 || cancelRejectedReturnBitfield14Present()) && (field != cancelRejectedReturnBitfield15 || cancelRejectedReturnBitfield15Present()) && (field != cancelRejectedReturnBitfield16 || cancelRejectedReturnBitfield16Present()) && (field != cancelRejectedReturnBitfield17 || cancelRejectedReturnBitfield17Present()) && (field != cancelRejectedReturnBitfield18 || cancelRejectedReturnBitfield18Present()) && (field != cancelRejectedReturnBitfield19 || cancelRejectedReturnBitfield19Present()) && (field != side || sidePresent()) && (field != priceBinaryPrice || priceBinaryPricePresent()) && (field != execInst || execInstPresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != maturityDate || maturityDatePresent()) && (field != strikePrice || strikePricePresent()) && (field != putOrCall || putOrCallPresent()) && (field != openClose || openClosePresent()) && (field != correctedSize || correctedSizePresent()) && (field != echoText || echoTextPresent()) && (field != stopPx || stopPxPresent()) && (field != marketingFeeCode || marketingFeeCodePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != auctionId || auctionIdPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != crossId || crossIdPresent()) && (field != allocQty || allocQtyPresent()) && (field != giveUpFirmId || giveUpFirmIdPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != crossExclusionIndicator || crossExclusionIndicatorPresent()) && (field != clearingOptionalData || clearingOptionalDataPresent()) && (field != massCancelId || massCancelIdPresent()) && (field != stopPxType || stopPxTypePresent());
+        return (field != cancelRejectedReturnBitfield1 || cancelRejectedReturnBitfield1Present()) && (field != cancelRejectedReturnBitfield2 || cancelRejectedReturnBitfield2Present()) && (field != cancelRejectedReturnBitfield3 || cancelRejectedReturnBitfield3Present()) && (field != cancelRejectedReturnBitfield4 || cancelRejectedReturnBitfield4Present()) && (field != cancelRejectedReturnBitfield5 || cancelRejectedReturnBitfield5Present()) && (field != cancelRejectedReturnBitfield6 || cancelRejectedReturnBitfield6Present()) && (field != cancelRejectedReturnBitfield7 || cancelRejectedReturnBitfield7Present()) && (field != cancelRejectedReturnBitfield8 || cancelRejectedReturnBitfield8Present()) && (field != cancelRejectedReturnBitfield9 || cancelRejectedReturnBitfield9Present()) && (field != cancelRejectedReturnBitfield10 || cancelRejectedReturnBitfield10Present()) && (field != cancelRejectedReturnBitfield11 || cancelRejectedReturnBitfield11Present()) && (field != cancelRejectedReturnBitfield12 || cancelRejectedReturnBitfield12Present()) && (field != cancelRejectedReturnBitfield13 || cancelRejectedReturnBitfield13Present()) && (field != cancelRejectedReturnBitfield14 || cancelRejectedReturnBitfield14Present()) && (field != cancelRejectedReturnBitfield15 || cancelRejectedReturnBitfield15Present()) && (field != cancelRejectedReturnBitfield16 || cancelRejectedReturnBitfield16Present()) && (field != cancelRejectedReturnBitfield17 || cancelRejectedReturnBitfield17Present()) && (field != cancelRejectedReturnBitfield18 || cancelRejectedReturnBitfield18Present()) && (field != cancelRejectedReturnBitfield19 || cancelRejectedReturnBitfield19Present()) && (field != side || sidePresent()) && (field != priceLong || priceLongPresent()) && (field != execInst || execInstPresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != maturityDate || maturityDatePresent()) && (field != strikePrice || strikePricePresent()) && (field != putOrCall || putOrCallPresent()) && (field != openClose || openClosePresent()) && (field != correctedSize || correctedSizePresent()) && (field != echoText || echoTextPresent()) && (field != stopPx || stopPxPresent()) && (field != marketingFeeCode || marketingFeeCodePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != auctionId || auctionIdPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != crossId || crossIdPresent()) && (field != allocQty || allocQtyPresent()) && (field != giveUpFirmId || giveUpFirmIdPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != crossExclusionIndicator || crossExclusionIndicatorPresent()) && (field != clearingOptionalData || clearingOptionalDataPresent()) && (field != massCancelId || massCancelIdPresent()) && (field != stopPxType || stopPxTypePresent());
     }
 
     @Override
@@ -1319,7 +1319,7 @@ public final class CancelRejectedMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (cancelRejectedReturnBitfield1Present() ? CancelRejectedReturnBitfield1Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield2Present() ? CancelRejectedReturnBitfield2Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield3Present() ? CancelRejectedReturnBitfield3Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield4Present() ? CancelRejectedReturnBitfield4Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield5Present() ? CancelRejectedReturnBitfield5Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield6Present() ? CancelRejectedReturnBitfield6Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield7Present() ? CancelRejectedReturnBitfield7Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield8Present() ? CancelRejectedReturnBitfield8Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield9Present() ? CancelRejectedReturnBitfield9Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield10Present() ? CancelRejectedReturnBitfield10Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield11Present() ? CancelRejectedReturnBitfield11Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield12Present() ? CancelRejectedReturnBitfield12Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield13Present() ? CancelRejectedReturnBitfield13Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield14Present() ? CancelRejectedReturnBitfield14Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield15Present() ? CancelRejectedReturnBitfield15Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield16Present() ? CancelRejectedReturnBitfield16Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield17Present() ? CancelRejectedReturnBitfield17Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield18Present() ? CancelRejectedReturnBitfield18Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield19Present() ? CancelRejectedReturnBitfield19Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (priceBinaryPricePresent() ? PriceBinaryPriceField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (strikePricePresent() ? StrikePriceField.BYTE_LENGTH : 0) + (putOrCallPresent() ? PutOrCallField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (correctedSizePresent() ? CorrectedSizeField.BYTE_LENGTH : 0) + (echoTextPresent() ? EchoTextField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (marketingFeeCodePresent() ? MarketingFeeCodeField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (auctionIdPresent() ? AuctionIdField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (crossIdPresent() ? CrossIdField.BYTE_LENGTH : 0) + (allocQtyPresent() ? AllocQtyField.BYTE_LENGTH : 0) + (giveUpFirmIdPresent() ? GiveUpFirmIdField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (crossExclusionIndicatorPresent() ? CrossExclusionIndicatorField.BYTE_LENGTH : 0) + (clearingOptionalDataPresent() ? ClearingOptionalDataField.BYTE_LENGTH : 0) + (massCancelIdPresent() ? MassCancelIdField.BYTE_LENGTH : 0) + (stopPxTypePresent() ? StopPxTypeField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (cancelRejectedReturnBitfield1Present() ? CancelRejectedReturnBitfield1Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield2Present() ? CancelRejectedReturnBitfield2Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield3Present() ? CancelRejectedReturnBitfield3Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield4Present() ? CancelRejectedReturnBitfield4Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield5Present() ? CancelRejectedReturnBitfield5Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield6Present() ? CancelRejectedReturnBitfield6Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield7Present() ? CancelRejectedReturnBitfield7Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield8Present() ? CancelRejectedReturnBitfield8Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield9Present() ? CancelRejectedReturnBitfield9Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield10Present() ? CancelRejectedReturnBitfield10Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield11Present() ? CancelRejectedReturnBitfield11Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield12Present() ? CancelRejectedReturnBitfield12Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield13Present() ? CancelRejectedReturnBitfield13Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield14Present() ? CancelRejectedReturnBitfield14Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield15Present() ? CancelRejectedReturnBitfield15Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield16Present() ? CancelRejectedReturnBitfield16Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield17Present() ? CancelRejectedReturnBitfield17Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield18Present() ? CancelRejectedReturnBitfield18Field.BYTE_LENGTH : 0) + (cancelRejectedReturnBitfield19Present() ? CancelRejectedReturnBitfield19Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (priceLongPresent() ? PriceLongField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (strikePricePresent() ? StrikePriceField.BYTE_LENGTH : 0) + (putOrCallPresent() ? PutOrCallField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (correctedSizePresent() ? CorrectedSizeField.BYTE_LENGTH : 0) + (echoTextPresent() ? EchoTextField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (marketingFeeCodePresent() ? MarketingFeeCodeField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (auctionIdPresent() ? AuctionIdField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (crossIdPresent() ? CrossIdField.BYTE_LENGTH : 0) + (allocQtyPresent() ? AllocQtyField.BYTE_LENGTH : 0) + (giveUpFirmIdPresent() ? GiveUpFirmIdField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (crossExclusionIndicatorPresent() ? CrossExclusionIndicatorField.BYTE_LENGTH : 0) + (clearingOptionalDataPresent() ? ClearingOptionalDataField.BYTE_LENGTH : 0) + (massCancelIdPresent() ? MassCancelIdField.BYTE_LENGTH : 0) + (stopPxTypePresent() ? StopPxTypeField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1411,7 +1411,7 @@ public final class CancelRejectedMessage implements Message {
         if (sidePresent()) {
             cursor += 1;
         }
-        if (priceBinaryPricePresent()) {
+        if (priceLongPresent()) {
             cursor += 8;
         }
         if (execInstPresent()) {
@@ -1426,7 +1426,7 @@ public final class CancelRejectedMessage implements Message {
         if (minQtyPresent()) {
             cursor += 4;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (capacityPresent()) {
@@ -1719,11 +1719,11 @@ public final class CancelRejectedMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (priceBinaryPricePresent()) {
-            if (end - cursor < PriceBinaryPriceField.BYTE_LENGTH || !priceBinaryPrice.parse(data, cursor)) {
+        if (priceLongPresent()) {
+            if (end - cursor < PriceLongField.BYTE_LENGTH || !priceLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += PriceBinaryPriceField.BYTE_LENGTH;
+            cursor += PriceLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1764,11 +1764,11 @@ public final class CancelRejectedMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -2017,8 +2017,8 @@ public final class CancelRejectedMessage implements Message {
         if (sidePresent() != side.hasValue()) {
             throw new IllegalStateException(side.hasValue() ? "side holds a value the fields before it leave off the wire" : "side holds no value, though the fields before it put it on the wire");
         }
-        if (priceBinaryPricePresent() != priceBinaryPrice.hasValue()) {
-            throw new IllegalStateException(priceBinaryPrice.hasValue() ? "priceBinaryPrice holds a value the fields before it leave off the wire" : "priceBinaryPrice holds no value, though the fields before it put it on the wire");
+        if (priceLongPresent() != priceLong.hasValue()) {
+            throw new IllegalStateException(priceLong.hasValue() ? "priceLong holds a value the fields before it leave off the wire" : "priceLong holds no value, though the fields before it put it on the wire");
         }
         if (execInstPresent() != execInst.hasValue()) {
             throw new IllegalStateException(execInst.hasValue() ? "execInst holds a value the fields before it leave off the wire" : "execInst holds no value, though the fields before it put it on the wire");
@@ -2032,8 +2032,8 @@ public final class CancelRejectedMessage implements Message {
         if (minQtyPresent() != minQty.hasValue()) {
             throw new IllegalStateException(minQty.hasValue() ? "minQty holds a value the fields before it leave off the wire" : "minQty holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -2167,8 +2167,8 @@ public final class CancelRejectedMessage implements Message {
         if (sidePresent()) {
             cursor = side.encode(data, cursor);
         }
-        if (priceBinaryPricePresent()) {
-            cursor = priceBinaryPrice.encode(data, cursor);
+        if (priceLongPresent()) {
+            cursor = priceLong.encode(data, cursor);
         }
         if (execInstPresent()) {
             cursor = execInst.encode(data, cursor);
@@ -2182,8 +2182,8 @@ public final class CancelRejectedMessage implements Message {
         if (minQtyPresent()) {
             cursor = minQty.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -2350,12 +2350,12 @@ public final class CancelRejectedMessage implements Message {
             case "CancelRejectedReturnBitfield18" -> Optional.of(cancelRejectedReturnBitfield18);
             case "CancelRejectedReturnBitfield19" -> Optional.of(cancelRejectedReturnBitfield19);
             case "Side" -> Optional.of(side);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
+            case "PriceLong" -> Optional.of(priceLong);
             case "ExecInst" -> Optional.of(execInst);
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "MaturityDate" -> Optional.of(maturityDate);
             case "StrikePrice" -> Optional.of(strikePrice);

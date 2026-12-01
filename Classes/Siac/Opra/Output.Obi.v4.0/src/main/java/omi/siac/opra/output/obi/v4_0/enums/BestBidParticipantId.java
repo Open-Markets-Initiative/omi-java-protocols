@@ -32,7 +32,7 @@ public enum BestBidParticipantId {
     /**
      * Cboe EDGX Options
      */
-    CBOE_EDGX_OPTIONS('E', "Cboe EDGX Options"),
+    CBOE_EDGX_OPTIONS_EXCHANGE('E', "Cboe EDGX Options"),
 
     /**
      * Nasdaq GEMX
@@ -82,7 +82,7 @@ public enum BestBidParticipantId {
     /**
      * Cboe C2 Options
      */
-    CBOE_C2_OPTIONS('W', "Cboe C2 Options"),
+    CBOE_C2_OPTIONS_EXCHANGE('W', "Cboe C2 Options"),
 
     /**
      * NASDAQ PHLX
@@ -133,7 +133,7 @@ public enum BestBidParticipantId {
             case 'B' -> Optional.of(BOSTON_OPTIONS_EXCHANGE);
             case 'C' -> Optional.of(CBOE_OPTIONS_EXCHANGE);
             case 'D' -> Optional.of(MIAX_EMERALD);
-            case 'E' -> Optional.of(CBOE_EDGX_OPTIONS);
+            case 'E' -> Optional.of(CBOE_EDGX_OPTIONS_EXCHANGE);
             case 'H' -> Optional.of(NASDAQ_GEMX);
             case 'I' -> Optional.of(NASDAQ_ISE);
             case 'J' -> Optional.of(NASDAQ_MRX);
@@ -143,7 +143,7 @@ public enum BestBidParticipantId {
             case 'P' -> Optional.of(MIAX_PEARL);
             case 'Q' -> Optional.of(NASDAQ_OPTIONS_MARKET);
             case 'T' -> Optional.of(NASDAQ_BX_OPTIONS);
-            case 'W' -> Optional.of(CBOE_C2_OPTIONS);
+            case 'W' -> Optional.of(CBOE_C2_OPTIONS_EXCHANGE);
             case 'X' -> Optional.of(NASDAQ_PHLX);
             case 'Z' -> Optional.of(CBOE_BZX_OPTIONS_EXCHANGE);
             default -> Optional.empty();

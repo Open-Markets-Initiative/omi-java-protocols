@@ -50,7 +50,6 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `CancelOrderByIdRequestMessage` | `messages.application` |  | 24 |
 | `CancelOrderRejectMessage` | `messages.application` |  | 50 |
 | `CancelOrderRequestMessage` | `messages.application` |  | 24 |
-| `CancelOrderResponseMessage` | `messages.application` |  | 74 |
 | `GapFillMessage` | `messages.application` |  | 8 |
 | `GetMassQuoteMmpStatusRejectMessage` | `messages.application` |  | 17 |
 | `GetMassQuoteMmpStatusRequestMessage` | `messages.application` |  | 16 |
@@ -61,7 +60,6 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `HeartbeatMessage` | `messages.application` |  | 8 |
 | `LoggedOutMessage` | `messages.application` |  | 1 |
 | `LogonConfMessage` | `messages.application` |  | 6 |
-| `LogonMessage` | `messages.application` |  | 68 |
 | `LogoutMessage` | `messages.application` |  | 1 |
 | `MassCancelRejectMessage` | `messages.application` |  | 26 |
 | `MassCancelRequestMessage` | `messages.application` |  | 26 |
@@ -75,12 +73,12 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `MassQuoteResponseMessage` | `messages.application` |  | 64 |
 | `NewOrderRejectMessage` | `messages.application` |  | 50 |
 | `NewOrderRequestMessage` | `messages.application` |  | 63 |
-| `NewOrderResponseMessage` | `messages.application` |  | 104 |
 | `OrderFilledMessage` | `messages.application` |  | 24 |
 | `OrderPlacedMessage` | `messages.application` |  | 96 |
 | `OrdersCanceledMessage` | `messages.application` |  | 21 |
 | `OrdersMmpTriggeredMessage` | `messages.application` |  | 57 |
 | `OrdersMmpUnfrozenMessage` | `messages.application` |  | 32 |
+| `PositionMovedMessage` | `messages.application` |  | 52 |
 | `RejectMessage` | `messages.application` |  | 10 |
 | `ResendRequestMessage` | `messages.application` |  | 16 |
 | `TestRequestMessage` | `messages.application` |  | 8 |

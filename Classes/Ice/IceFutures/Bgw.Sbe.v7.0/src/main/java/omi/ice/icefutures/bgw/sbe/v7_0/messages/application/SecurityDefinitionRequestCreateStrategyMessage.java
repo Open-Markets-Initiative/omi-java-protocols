@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.EndDateField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecuritySubTypeInt16NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeSecurityTypeEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecuritySubTypeOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StartDateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
@@ -49,17 +49,17 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * securitySubType
      */
-    private final SecuritySubTypeInt16NullField securitySubTypeInt16Null = new SecuritySubTypeInt16NullField();
+    private final SecuritySubTypeOptionalField securitySubTypeOptional = new SecuritySubTypeOptionalField();
 
     /**
      * productID
      */
-    private final ProductIDInt32NullField productIDInt32Null = new ProductIDInt32NullField();
+    private final ProductIDOptionalField productIDOptional = new ProductIDOptionalField();
 
     /**
      * startDate
@@ -74,7 +74,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * securityType
      */
-    private final SecurityTypeSecurityTypeEnumField securityTypeSecurityTypeEnum = new SecurityTypeSecurityTypeEnumField();
+    private final SecurityTypeField securityType = new SecurityTypeField();
 
     /**
      * noLegs Block
@@ -84,7 +84,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeIDInt, securitySubTypeInt16Null, productIDInt32Null, startDate, endDate, securityTypeSecurityTypeEnum);
+    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securitySubTypeOptional, productIDOptional, startDate, endDate, securityType);
 
     private byte[] buffer;
 
@@ -111,28 +111,28 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     /**
      * securitySubType
      *
-     * @return the SecuritySubTypeInt16Null field
+     * @return the SecuritySubTypeOptional field
      */
-    public SecuritySubTypeInt16NullField securitySubTypeInt16Null() {
-        return securitySubTypeInt16Null;
+    public SecuritySubTypeOptionalField securitySubTypeOptional() {
+        return securitySubTypeOptional;
     }
 
     /**
      * productID
      *
-     * @return the ProductIDInt32Null field
+     * @return the ProductIDOptional field
      */
-    public ProductIDInt32NullField productIDInt32Null() {
-        return productIDInt32Null;
+    public ProductIDOptionalField productIDOptional() {
+        return productIDOptional;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * securityType
      *
-     * @return the SecurityTypeSecurityTypeEnum field
+     * @return the SecurityType field
      */
-    public SecurityTypeSecurityTypeEnumField securityTypeSecurityTypeEnum() {
-        return securityTypeSecurityTypeEnum;
+    public SecurityTypeField securityType() {
+        return securityType;
     }
 
     /**
@@ -226,18 +226,18 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             return false;
         }
         cursor += SecurityRequestTypeField.BYTE_LENGTH;
-        if (!marketTypeIDInt.parse(data, cursor)) {
+        if (!marketTypeId.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDIntField.BYTE_LENGTH;
-        if (!securitySubTypeInt16Null.parse(data, cursor)) {
+        cursor += MarketTypeIdField.BYTE_LENGTH;
+        if (!securitySubTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SecuritySubTypeInt16NullField.BYTE_LENGTH;
-        if (!productIDInt32Null.parse(data, cursor)) {
+        cursor += SecuritySubTypeOptionalField.BYTE_LENGTH;
+        if (!productIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDInt32NullField.BYTE_LENGTH;
+        cursor += ProductIDOptionalField.BYTE_LENGTH;
         if (!startDate.parse(data, cursor)) {
             return false;
         }
@@ -246,10 +246,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             return false;
         }
         cursor += EndDateField.BYTE_LENGTH;
-        if (!securityTypeSecurityTypeEnum.parse(data, cursor)) {
+        if (!securityType.parse(data, cursor)) {
             return false;
         }
-        cursor += SecurityTypeSecurityTypeEnumField.BYTE_LENGTH;
+        cursor += SecurityTypeField.BYTE_LENGTH;
         if (!securityDefinitionRequestCreateStrategyMessageNoLegsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
@@ -264,12 +264,12 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         int cursor = offset;
         cursor = securityReqId.encode(data, cursor);
         cursor = securityRequestType.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
-        cursor = securitySubTypeInt16Null.encode(data, cursor);
-        cursor = productIDInt32Null.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
+        cursor = securitySubTypeOptional.encode(data, cursor);
+        cursor = productIDOptional.encode(data, cursor);
         cursor = startDate.encode(data, cursor);
         cursor = endDate.encode(data, cursor);
-        cursor = securityTypeSecurityTypeEnum.encode(data, cursor);
+        cursor = securityType.encode(data, cursor);
         cursor = securityDefinitionRequestCreateStrategyMessageNoLegsGroups.encode(data, cursor);
         return cursor;
     }
@@ -351,14 +351,14 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         if (!securityRequestType.isDecoded()) {
             return Optional.of(securityRequestType);
         }
-        if (!marketTypeIDInt.isDecoded()) {
-            return Optional.of(marketTypeIDInt);
+        if (!marketTypeId.isDecoded()) {
+            return Optional.of(marketTypeId);
         }
-        if (!securitySubTypeInt16Null.isDecoded()) {
-            return Optional.of(securitySubTypeInt16Null);
+        if (!securitySubTypeOptional.isDecoded()) {
+            return Optional.of(securitySubTypeOptional);
         }
-        if (!productIDInt32Null.isDecoded()) {
-            return Optional.of(productIDInt32Null);
+        if (!productIDOptional.isDecoded()) {
+            return Optional.of(productIDOptional);
         }
         if (!startDate.isDecoded()) {
             return Optional.of(startDate);
@@ -366,8 +366,8 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         if (!endDate.isDecoded()) {
             return Optional.of(endDate);
         }
-        if (!securityTypeSecurityTypeEnum.isDecoded()) {
-            return Optional.of(securityTypeSecurityTypeEnum);
+        if (!securityType.isDecoded()) {
+            return Optional.of(securityType);
         }
         if (!securityDefinitionRequestCreateStrategyMessageNoLegsGroups.isDecoded()) {
             return securityDefinitionRequestCreateStrategyMessageNoLegsGroups.failedAt();
@@ -385,12 +385,12 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         return switch (name) {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityRequestType" -> Optional.of(securityRequestType);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
-            case "SecuritySubTypeInt16Null" -> Optional.of(securitySubTypeInt16Null);
-            case "ProductIDInt32Null" -> Optional.of(productIDInt32Null);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
+            case "SecuritySubTypeOptional" -> Optional.of(securitySubTypeOptional);
+            case "ProductIDOptional" -> Optional.of(productIDOptional);
             case "StartDate" -> Optional.of(startDate);
             case "EndDate" -> Optional.of(endDate);
-            case "SecurityTypeSecurityTypeEnum" -> Optional.of(securityTypeSecurityTypeEnum);
+            case "SecurityType" -> Optional.of(securityType);
             default -> Optional.empty();
         };
     }

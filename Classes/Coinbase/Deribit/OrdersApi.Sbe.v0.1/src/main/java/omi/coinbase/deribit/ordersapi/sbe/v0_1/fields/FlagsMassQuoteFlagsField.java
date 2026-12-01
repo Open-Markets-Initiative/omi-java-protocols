@@ -58,7 +58,7 @@ public final class FlagsMassQuoteFlagsField extends Field {
      *
      * @return bits 1 through 7 of the container
      */
-    public int reserved() {
+    public int reserved2To() {
         return (int) ((value >>> 1) & 0x7FL);
     }
 

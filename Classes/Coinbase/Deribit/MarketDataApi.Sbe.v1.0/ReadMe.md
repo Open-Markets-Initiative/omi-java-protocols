@@ -48,12 +48,12 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `BidDeleteMessage` | `messages.application` |  | 16 |
 | `BidPutMessage` | `messages.application` |  | 40 |
 | `BidQtyReducedMessage` | `messages.application` |  | 24 |
-| `BlockTradeMessage` | `messages.application` |  | 78 |
 | `EndOfCycleMessage` | `messages.application` |  | 4 |
 | `IndexDefinitionMessage` | `messages.application` |  | 136 |
+| `IndexInfoMessage` | `messages.application` |  | 16 |
 | `InstrumentDefinitionMessage` | `messages.application` |  | 268 |
-| `InstrumentInfoMessage` | `messages.application` |  | 40 |
-| `InstrumentRefMessage` | `messages.application` |  | 48 |
+| `InstrumentInfoMessage` | `messages.application` |  | 32 |
+| `InstrumentRefMessage` | `messages.application` |  | 56 |
 | `InstrumentStatusUpdateMessage` | `messages.application` |  | 9 |
 | `RetransmitRejectMessage` | `messages.application` |  | 49 |
 | `RetransmitRequestMessage` | `messages.application` |  | 9 |

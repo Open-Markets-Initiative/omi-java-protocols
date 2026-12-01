@@ -6,13 +6,11 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.ApplicationLayerRejectMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.BulkQuoteAckMessage;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.ClientHeartbeatMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.ExecutionReportMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.GatewayHeartbeatMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.InstrumentRefDataMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.LoginRequestMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.LoginResponseMessage;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.LogoutRequestMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.MarketMakerSymbolAppointmentMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.MassCancelAckMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.MassCancelRequestMessage;
@@ -42,6 +40,8 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.Termin
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.TradeBustCorrectMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.UnderlyingRefDataMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.UnsolicitedModifyAckMessage;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.session.ClientHeartbeatMessage;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.session.LogoutRequestMessage;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

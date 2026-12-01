@@ -7,9 +7,9 @@ import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.AskQtyRe
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidDeleteMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidPutMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidQtyReducedMessage;
-import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BlockTradeMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.EndOfCycleMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexDefinitionMessage;
+import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexInfoMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentDefinitionMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentInfoMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentRefMessage;
@@ -24,6 +24,8 @@ import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Template Id.
+ *
+ * <p>Messages it may select that this library does not decode: BlockTradeMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -45,6 +47,8 @@ public final class PayloadDispatch {
             message = new InstrumentDefinitionMessage();
         } else if (templateId == 11L) {
             message = new IndexDefinitionMessage();
+        } else if (templateId == 12L) {
+            message = new IndexInfoMessage();
         } else if (templateId == 14L) {
             message = new InstrumentInfoMessage();
         } else if (templateId == 15L) {
@@ -67,8 +71,6 @@ public final class PayloadDispatch {
             message = new TradeSummaryMessage();
         } else if (templateId == 31L) {
             message = new TradeMessage();
-        } else if (templateId == 33L) {
-            message = new BlockTradeMessage();
         } else if (templateId == 100L) {
             message = new SnapshotHeaderMessage();
         } else if (templateId == 101L) {

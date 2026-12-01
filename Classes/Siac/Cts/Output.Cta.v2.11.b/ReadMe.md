@@ -58,12 +58,12 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `FractionalLongTradeMessage` | `messages.application` | `'R'` | 72 |
 | `FractionalParticipantEndOfDaySummaryMessage` | `messages.application` | `'P'` | 80 |
 | `FractionalPriorDayTradeCancelErrorMessage` | `messages.application` | `'E'` | 68 |
-| `FractionalPriorDayTradeCorrectionMessage` | `messages.application` | `'O'` | 67 |
+| `FractionalPriorDayTradeCorrectionMessage` | `messages.application` | `'O'` | 99 |
 | `FractionalPriorDayTradeMessage` | `messages.application` | `'R'` | 67 |
 | `FractionalShortTradeMessage` | `messages.application` | `'H'` | 38 |
 | `FractionalTradeCancelErrorMessage` | `messages.application` | `'E'` | 161 |
 | `FractionalTradeCorrectionMessage` | `messages.application` | `'O'` | 184 |
-| `Index` | `messages.application` | `'I'` | 41 |
+| `IndexMessage` | `messages.application` | `'I'` | 41 |
 | `LineIntegrityMessage` | `messages.application` | `'T'` | 22 |
 | `LongTradeMessage` | `messages.application` | `'L'` | 68 |
 | `MarketWideCircuitBreakerDeclineLevelStatusMessage` | `messages.application` | `'K'` | 47 |

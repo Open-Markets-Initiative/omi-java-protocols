@@ -28,7 +28,7 @@ import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.InvestorIdField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.InvestorQualifiedRoleField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LargeSizeField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastMktField;
-import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastPxBinaryPriceField;
+import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastPxField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LastSharesField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.LiquidityProvisionField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_30.fields.NumberOfReturnBitfieldsField;
@@ -128,9 +128,9 @@ public final class TradeCancelOrCorrectV2Message implements Message {
     private final LastSharesField lastShares = new LastSharesField();
 
     /**
-     * Last Px Binary Price
+     * Last Px
      */
-    private final LastPxBinaryPriceField lastPxBinaryPrice = new LastPxBinaryPriceField();
+    private final LastPxField lastPx = new LastPxField();
 
     /**
      * For trade corrections, this is the new trade price. For trade breaks, this is set to 0.
@@ -355,7 +355,7 @@ public final class TradeCancelOrCorrectV2Message implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, execRefId, side, baseLiquidityIndicator, clearingFirm, clearingAccount, lastShares, lastPxBinaryPrice, correctedPrice, origTime, numberOfReturnBitfields, tradeCancelorCorrectV2ReturnBitfield1, tradeCancelorCorrectV2ReturnBitfield2, tradeCancelorCorrectV2ReturnBitfield3, tradeCancelorCorrectV2ReturnBitfield4, tradeCancelorCorrectV2ReturnBitfield5, tradeCancelorCorrectV2ReturnBitfield6, tradeCancelorCorrectV2ReturnBitfield7, tradeCancelorCorrectV2ReturnBitfield8, tradeCancelorCorrectV2ReturnBitfield9, tradeCancelorCorrectV2ReturnBitfield10, tradeCancelorCorrectV2ReturnBitfield11, tradeCancelorCorrectV2ReturnBitfield12, tradeCancelorCorrectV2ReturnBitfield13, tradeCancelorCorrectV2ReturnBitfield14, symbol, currency, idSource, securityId, securityExchange, capacity, correctedSize, tradeReportTypeReturn, tradePublishIndicator, rptTime, text, bidPx, bidSize, offerPx, offerSize, largeSize, lastMkt, liquidityProvision, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, investorQualifiedRole, executorQualifiedRole);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, execRefId, side, baseLiquidityIndicator, clearingFirm, clearingAccount, lastShares, lastPx, correctedPrice, origTime, numberOfReturnBitfields, tradeCancelorCorrectV2ReturnBitfield1, tradeCancelorCorrectV2ReturnBitfield2, tradeCancelorCorrectV2ReturnBitfield3, tradeCancelorCorrectV2ReturnBitfield4, tradeCancelorCorrectV2ReturnBitfield5, tradeCancelorCorrectV2ReturnBitfield6, tradeCancelorCorrectV2ReturnBitfield7, tradeCancelorCorrectV2ReturnBitfield8, tradeCancelorCorrectV2ReturnBitfield9, tradeCancelorCorrectV2ReturnBitfield10, tradeCancelorCorrectV2ReturnBitfield11, tradeCancelorCorrectV2ReturnBitfield12, tradeCancelorCorrectV2ReturnBitfield13, tradeCancelorCorrectV2ReturnBitfield14, symbol, currency, idSource, securityId, securityExchange, capacity, correctedSize, tradeReportTypeReturn, tradePublishIndicator, rptTime, text, bidPx, bidSize, offerPx, offerSize, largeSize, lastMkt, liquidityProvision, priceFormation, clientQualifiedRole, clientId, investorId, executorId, orderOrigination, algorithmicIndicator, investorQualifiedRole, executorQualifiedRole);
 
     private byte[] buffer;
 
@@ -443,12 +443,12 @@ public final class TradeCancelOrCorrectV2Message implements Message {
     }
 
     /**
-     * Last Px Binary Price
+     * Last Px
      *
-     * @return the LastPxBinaryPrice field
+     * @return the LastPx field
      */
-    public LastPxBinaryPriceField lastPxBinaryPrice() {
-        return lastPxBinaryPrice;
+    public LastPxField lastPx() {
+        return lastPx;
     }
 
     /**
@@ -1537,10 +1537,10 @@ public final class TradeCancelOrCorrectV2Message implements Message {
             return false;
         }
         cursor += LastSharesField.BYTE_LENGTH;
-        if (!lastPxBinaryPrice.parse(data, cursor)) {
+        if (!lastPx.parse(data, cursor)) {
             return false;
         }
-        cursor += LastPxBinaryPriceField.BYTE_LENGTH;
+        cursor += LastPxField.BYTE_LENGTH;
         if (!correctedPrice.parse(data, cursor)) {
             return false;
         }
@@ -2060,7 +2060,7 @@ public final class TradeCancelOrCorrectV2Message implements Message {
         cursor = clearingFirm.encode(data, cursor);
         cursor = clearingAccount.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
-        cursor = lastPxBinaryPrice.encode(data, cursor);
+        cursor = lastPx.encode(data, cursor);
         cursor = correctedPrice.encode(data, cursor);
         cursor = origTime.encode(data, cursor);
         if (buffer != null && buffer.length >= 83) {
@@ -2282,7 +2282,7 @@ public final class TradeCancelOrCorrectV2Message implements Message {
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "ClearingAccount" -> Optional.of(clearingAccount);
             case "LastShares" -> Optional.of(lastShares);
-            case "LastPxBinaryPrice" -> Optional.of(lastPxBinaryPrice);
+            case "LastPx" -> Optional.of(lastPx);
             case "CorrectedPrice" -> Optional.of(correctedPrice);
             case "OrigTime" -> Optional.of(origTime);
             case "NumberOfReturnBitfields" -> Optional.of(numberOfReturnBitfields);

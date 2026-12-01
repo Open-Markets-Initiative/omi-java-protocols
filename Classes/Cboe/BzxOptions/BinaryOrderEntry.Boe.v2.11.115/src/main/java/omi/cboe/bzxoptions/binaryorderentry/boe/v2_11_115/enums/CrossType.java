@@ -12,7 +12,7 @@ public enum CrossType {
     /**
      * Automated Improvement Mechamism (AIM)
      */
-    AUTOMATED_IMPROVEMENT_MECHAMISM('1', "Automated Improvement Mechamism (AIM)"),
+    AUTOMATED_IMPROVEMENT_MECHANISM('1', "Automated Improvement Mechamism (AIM)"),
 
     /**
      * Qualified Contingent Cross (QCC)
@@ -69,7 +69,7 @@ public enum CrossType {
      */
     public static Optional<CrossType> fromWire(char wire) {
         return switch (wire) {
-            case '1' -> Optional.of(AUTOMATED_IMPROVEMENT_MECHAMISM);
+            case '1' -> Optional.of(AUTOMATED_IMPROVEMENT_MECHANISM);
             case '2' -> Optional.of(QUALIFIED_CONTINGENT_CROSS);
             case '3' -> Optional.of(SOLICITATION_CROSS);
             case '4' -> Optional.of(POSITION_COMPRESSION_CROSS);

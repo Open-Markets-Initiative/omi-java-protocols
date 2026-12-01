@@ -72,48 +72,12 @@ public final class ExecInstField extends Field {
     }
 
     /**
-     * Reserved1
+     * 5 reserved bits
      *
-     * @return bit 3 of the container
+     * @return bits 3 through 7 of the container
      */
-    public boolean execInstReserved1() {
-        return ((value >>> 3) & 1L) != 0L;
-    }
-
-    /**
-     * Reserved2
-     *
-     * @return bit 4 of the container
-     */
-    public boolean execInstReserved2() {
-        return ((value >>> 4) & 1L) != 0L;
-    }
-
-    /**
-     * Reserved3
-     *
-     * @return bit 5 of the container
-     */
-    public boolean execInstReserved3() {
-        return ((value >>> 5) & 1L) != 0L;
-    }
-
-    /**
-     * Reserved4
-     *
-     * @return bit 6 of the container
-     */
-    public boolean execInstReserved4() {
-        return ((value >>> 6) & 1L) != 0L;
-    }
-
-    /**
-     * Reserved5
-     *
-     * @return bit 7 of the container
-     */
-    public boolean execInstReserved5() {
-        return ((value >>> 7) & 1L) != 0L;
+    public int reserved4To() {
+        return (int) ((value >>> 3) & 0x1FL);
     }
 
     @Override

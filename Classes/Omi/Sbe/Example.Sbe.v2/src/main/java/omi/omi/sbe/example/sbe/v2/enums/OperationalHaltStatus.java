@@ -17,7 +17,12 @@ public enum OperationalHaltStatus {
     /**
      * NotHalted
      */
-    NOT_HALTED('N', "NotHalted");
+    NOT_HALTED('N', "NotHalted"),
+
+    /**
+     * Not set: no source has given a value.
+     */
+    UNSET('U', "Not set: no source has given a value.");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum OperationalHaltStatus {
         return switch (wire) {
             case 'O' -> Optional.of(OPERATIONAL_HALT);
             case 'N' -> Optional.of(NOT_HALTED);
+            case 'U' -> Optional.of(UNSET);
             default -> Optional.empty();
         };
     }

@@ -118,7 +118,7 @@ public final class NewOrderRequestMessage implements Message {
     private final RoutingField routing = new RoutingField();
 
     /**
-     * Market Order Custom Dollar Value Trading Collar Protection
+     * Custom Dollar Value Trading Collar Protection
      */
     private final TradingCollarDollarValueField tradingCollarDollarValue = new TradingCollarDollarValueField();
 
@@ -290,7 +290,7 @@ public final class NewOrderRequestMessage implements Message {
     }
 
     /**
-     * Market Order Custom Dollar Value Trading Collar Protection
+     * Custom Dollar Value Trading Collar Protection
      *
      * @return the TradingCollarDollarValue field
      */

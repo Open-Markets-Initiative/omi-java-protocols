@@ -1,7 +1,6 @@
 package omi.cboe.cfefutures.multicastdepthofbook.pitch.v1_2_22.fields;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Objects;
 import omi.cboe.cfefutures.multicastdepthofbook.pitch.v1_2_22.types.ByteOps;
@@ -12,7 +11,7 @@ import omi.cboe.cfefutures.multicastdepthofbook.pitch.v1_2_22.types.PrintOptions
 /**
  * The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume &gt; 0). Block and ECRP trades (Trade Condition=B or E) do not update Open Price.
  *
- * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-4.</p>
  */
 public final class OpenPriceField extends Field {
 
@@ -94,8 +93,8 @@ public final class OpenPriceField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
-        this.value = new BigDecimal(new BigInteger(Long.toUnsignedString(rawValue)), SCALE);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;
     }

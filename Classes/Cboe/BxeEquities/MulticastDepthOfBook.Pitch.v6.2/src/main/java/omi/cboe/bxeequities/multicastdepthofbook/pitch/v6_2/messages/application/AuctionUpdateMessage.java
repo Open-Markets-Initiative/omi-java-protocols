@@ -10,9 +10,8 @@ import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.AuctionTypeFi
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.BuySharesField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.IndicativePriceField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.ReferencePriceField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.ReservedField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.SellSharesField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolShortField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.types.Field;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.types.Message;
@@ -36,6 +35,13 @@ public final class AuctionUpdateMessage implements Message {
     public static final String NAME = "Auction Update Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 37, 8 };
+
+    /**
      * Nanosecond offset from last unit timestamp
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
@@ -43,7 +49,7 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction
@@ -71,14 +77,9 @@ public final class AuctionUpdateMessage implements Message {
     private final IndicativePriceField indicativePrice = new IndicativePriceField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolShort, auctionType, referencePrice, buyShares, sellShares, indicativePrice, reserved);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, auctionType, referencePrice, buyShares, sellShares, indicativePrice);
 
     private byte[] buffer;
 
@@ -96,10 +97,10 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -147,15 +148,6 @@ public final class AuctionUpdateMessage implements Message {
         return indicativePrice;
     }
 
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -174,7 +166,7 @@ public final class AuctionUpdateMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -207,10 +199,10 @@ public final class AuctionUpdateMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!auctionType.parse(data, cursor)) {
             return false;
         }
@@ -231,7 +223,8 @@ public final class AuctionUpdateMessage implements Message {
             return false;
         }
         cursor += IndicativePriceField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -239,13 +232,18 @@ public final class AuctionUpdateMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = auctionType.encode(data, cursor);
         cursor = referencePrice.encode(data, cursor);
         cursor = buyShares.encode(data, cursor);
         cursor = sellShares.encode(data, cursor);
         cursor = indicativePrice.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 45) {
+            System.arraycopy(buffer, 37, data, cursor, 8); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 8, (byte) 0); // padding
+        }
+        cursor += 8;
         return cursor;
     }
 
@@ -327,13 +325,12 @@ public final class AuctionUpdateMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "AuctionType" -> Optional.of(auctionType);
             case "ReferencePrice" -> Optional.of(referencePrice);
             case "BuyShares" -> Optional.of(buyShares);
             case "SellShares" -> Optional.of(sellShares);
             case "IndicativePrice" -> Optional.of(indicativePrice);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.nse.nsecd.orderentry.nnf.v6_3.fields.BookTypeShortField;
+import omi.nse.nsecd.orderentry.nnf.v6_3.fields.BookTypeField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.BrokerIdField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.BuySellField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.CaLevelField;
@@ -14,7 +14,6 @@ import omi.nse.nsecd.orderentry.nnf.v6_3.fields.ExpiryDateField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.FillNumberField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.FillPriceField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.FillVolumeField;
-import omi.nse.nsecd.orderentry.nnf.v6_3.fields.FillerField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.GiveupFlagField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.InitiatedByControlField;
 import omi.nse.nsecd.orderentry.nnf.v6_3.fields.InstrumentNameField;
@@ -51,7 +50,7 @@ public final class Giveup implements GroupEntry {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 64, 1 };
+    private static final int[] PADDING = { 53, 1, 64, 1 };
 
     /**
      * This field must be sent as blank for the order entry request
@@ -109,11 +108,6 @@ public final class Giveup implements GroupEntry {
     private final BrokerIdField brokerId = new BrokerIdField();
 
     /**
-     * Reserved
-     */
-    private final FillerField filler = new FillerField();
-
-    /**
      * This field should contain one of the following values to specify whether the order is a buy or sell order. ‘1’ denotes Buy order ‘2’ denotes Sell order Note: - Must follow same rules as mentioned in Order Modification section in Currency NN
      */
     private final BuySellField buySell = new BuySellField();
@@ -121,7 +115,7 @@ public final class Giveup implements GroupEntry {
     /**
      * This field should contain the type of order
      */
-    private final BookTypeShortField bookTypeShort = new BookTypeShortField();
+    private final BookTypeField bookType = new BookTypeField();
 
     /**
      * LastModifiedDateTime
@@ -156,7 +150,7 @@ public final class Giveup implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(orderNumber, fillNumber, instrumentName, symbol, expiryDate, strikePrice, optionType, caLevel, fillVolume, fillPrice, brokerId, filler, buySell, bookTypeShort, lastModifiedDateTime, initiatedByControl, openClose, participant, giveupFlag, deleted);
+    private final List<Field> fields = List.of(orderNumber, fillNumber, instrumentName, symbol, expiryDate, strikePrice, optionType, caLevel, fillVolume, fillPrice, brokerId, buySell, bookType, lastModifiedDateTime, initiatedByControl, openClose, participant, giveupFlag, deleted);
 
     private byte[] buffer;
 
@@ -262,15 +256,6 @@ public final class Giveup implements GroupEntry {
     }
 
     /**
-     * Reserved
-     *
-     * @return the Filler field
-     */
-    public FillerField filler() {
-        return filler;
-    }
-
-    /**
      * This field should contain one of the following values to specify whether the order is a buy or sell order. ‘1’ denotes Buy order ‘2’ denotes Sell order Note: - Must follow same rules as mentioned in Order Modification section in Currency NN
      *
      * @return the BuySell field
@@ -282,10 +267,10 @@ public final class Giveup implements GroupEntry {
     /**
      * This field should contain the type of order
      *
-     * @return the BookTypeShort field
+     * @return the BookType field
      */
-    public BookTypeShortField bookTypeShort() {
-        return bookTypeShort;
+    public BookTypeField bookType() {
+        return bookType;
     }
 
     /**
@@ -423,18 +408,15 @@ public final class Giveup implements GroupEntry {
             return false;
         }
         cursor += BrokerIdField.BYTE_LENGTH;
-        if (!filler.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!buySell.parse(data, cursor)) {
             return false;
         }
         cursor += BuySellField.BYTE_LENGTH;
-        if (!bookTypeShort.parse(data, cursor)) {
+        if (!bookType.parse(data, cursor)) {
             return false;
         }
-        cursor += BookTypeShortField.BYTE_LENGTH;
+        cursor += BookTypeField.BYTE_LENGTH;
         if (!lastModifiedDateTime.parse(data, cursor)) {
             return false;
         }
@@ -474,9 +456,14 @@ public final class Giveup implements GroupEntry {
         cursor = fillVolume.encode(data, cursor);
         cursor = fillPrice.encode(data, cursor);
         cursor = brokerId.encode(data, cursor);
-        cursor = filler.encode(data, cursor);
+        if (buffer != null && buffer.length >= 54) {
+            System.arraycopy(buffer, 53, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = buySell.encode(data, cursor);
-        cursor = bookTypeShort.encode(data, cursor);
+        cursor = bookType.encode(data, cursor);
         cursor = lastModifiedDateTime.encode(data, cursor);
         cursor = initiatedByControl.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
@@ -580,9 +567,8 @@ public final class Giveup implements GroupEntry {
             case "FillVolume" -> Optional.of(fillVolume);
             case "FillPrice" -> Optional.of(fillPrice);
             case "BrokerId" -> Optional.of(brokerId);
-            case "Filler" -> Optional.of(filler);
             case "BuySell" -> Optional.of(buySell);
-            case "BookTypeShort" -> Optional.of(bookTypeShort);
+            case "BookType" -> Optional.of(bookType);
             case "LastModifiedDateTime" -> Optional.of(lastModifiedDateTime);
             case "InitiatedByControl" -> Optional.of(initiatedByControl);
             case "OpenClose" -> Optional.of(openClose);

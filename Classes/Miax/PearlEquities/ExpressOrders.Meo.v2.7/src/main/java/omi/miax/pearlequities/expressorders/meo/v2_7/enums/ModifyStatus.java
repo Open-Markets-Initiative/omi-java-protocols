@@ -35,9 +35,9 @@ public enum ModifyStatus {
     CANNOT_FIND_ORDER_WITH_TARGET_CLIENT_ORDER_ID('D', "Cannot Find Order With Target Client Order Id"),
 
     /**
-     * Exceeded Test Symbol Throttle
+     * Exceeded Test Symbol Throttle Or Test Symbol Not Allowed
      */
-    EXCEEDED_TEST_SYMBOL_THROTTLE('E', "Exceeded Test Symbol Throttle"),
+    EXCEEDED_TEST_SYMBOL_THROTTLE_OR_TEST_SYMBOL_NOT_ALLOWED('E', "Exceeded Test Symbol Throttle Or Test Symbol Not Allowed"),
 
     /**
      * Order Is Routed
@@ -70,9 +70,9 @@ public enum ModifyStatus {
     INVALID_SIZE('K', "Invalid Size"),
 
     /**
-     * Blocked By Firm Over Miax Member Firm Portal Or By Helpdesk
+     * Blocked By Firm Over Miax Member Firm Portal Api Or By Helpdesk
      */
-    BLOCKED_BY_FIRM_OVER_MIAX_MEMBER_FIRM_PORTAL_OR_BY_HELPDESK('L', "Blocked By Firm Over Miax Member Firm Portal Or By Helpdesk"),
+    BLOCKED_BY_FIRM_OVER_MIAX_MEMBER_FIRM_PORTAL_API_OR_BY_HELPDESK('L', "Blocked By Firm Over Miax Member Firm Portal Api Or By Helpdesk"),
 
     /**
      * Exceeded Max Allowed Size
@@ -170,9 +170,9 @@ public enum ModifyStatus {
     INVALID_MAX_FLOOR_QTY('t', "Invalid Max Floor Qty"),
 
     /**
-     * Pac Orders Are Not Allowed Routing To Primary
+     * Pac Orders Are Not Allowed Routing To Primary Listing Market Disabled
      */
-    PAC_ORDERS_ARE_NOT_ALLOWED_ROUTING_TO_PRIMARY('y', "Pac Orders Are Not Allowed Routing To Primary"),
+    PAC_ORDERS_ARE_NOT_ALLOWED_ROUTING_TO_PRIMARY_LISTING_MARKET_DISABLED('y', "Pac Orders Are Not Allowed Routing To Primary Listing Market Disabled"),
 
     /**
      * Short Sale Exempt Orders Not Allowed
@@ -180,9 +180,9 @@ public enum ModifyStatus {
     SHORT_SALE_EXEMPT_ORDERS_NOT_ALLOWED('z', "Short Sale Exempt Orders Not Allowed"),
 
     /**
-     * Limit Price More Aggressive Than Market Impact
+     * Limit Price More Aggressive Than Market Impact Collar
      */
-    LIMIT_PRICE_MORE_AGGRESSIVE_THAN_MARKET_IMPACT('0', "Limit Price More Aggressive Than Market Impact"),
+    LIMIT_PRICE_MORE_AGGRESSIVE_THAN_MARKET_IMPACT_COLLAR('0', "Limit Price More Aggressive Than Market Impact Collar"),
 
     /**
      * Market Orders Not Allowed
@@ -225,14 +225,14 @@ public enum ModifyStatus {
     INVALID_ORDER_EXPIRY_TIME('@', "Invalid Order Expiry Time"),
 
     /**
-     * Early Trading Session Restriction
+     * Invalid Time In Force
      */
-    EARLY_TRADING_SESSION_RESTRICTION('#', "Early Trading Session Restriction"),
+    INVALID_TIME_IN_FORCE('#', "Invalid Time In Force"),
 
     /**
-     * Late Trading Session Restriction
+     * Early Trading Session Restriction
      */
-    LATE_TRADING_SESSION_RESTRICTION('$', "Late Trading Session Restriction"),
+    EARLY_TRADING_SESSION_RESTRICTION('$', "Early Trading Session Restriction"),
 
     /**
      * Downgraded From Older Version
@@ -279,14 +279,14 @@ public enum ModifyStatus {
             case 'B' -> Optional.of(NOT_IN_LIVE_ORDER_WINDOW);
             case 'C' -> Optional.of(MATCHING_ENGINE_IS_NOT_AVAILABLE);
             case 'D' -> Optional.of(CANNOT_FIND_ORDER_WITH_TARGET_CLIENT_ORDER_ID);
-            case 'E' -> Optional.of(EXCEEDED_TEST_SYMBOL_THROTTLE);
+            case 'E' -> Optional.of(EXCEEDED_TEST_SYMBOL_THROTTLE_OR_TEST_SYMBOL_NOT_ALLOWED);
             case 'F' -> Optional.of(ORDER_IS_ROUTED);
             case 'G' -> Optional.of(SHORT_SALE_ORDERS_NOT_ALLOWED);
             case 'H' -> Optional.of(BLOCKED_BY_MEO_USER);
             case 'I' -> Optional.of(INVALID_MPID);
             case 'J' -> Optional.of(INVALID_PRICE);
             case 'K' -> Optional.of(INVALID_SIZE);
-            case 'L' -> Optional.of(BLOCKED_BY_FIRM_OVER_MIAX_MEMBER_FIRM_PORTAL_OR_BY_HELPDESK);
+            case 'L' -> Optional.of(BLOCKED_BY_FIRM_OVER_MIAX_MEMBER_FIRM_PORTAL_API_OR_BY_HELPDESK);
             case 'M' -> Optional.of(EXCEEDED_MAX_ALLOWED_SIZE);
             case 'N' -> Optional.of(EXCEEDED_MAX_NOTIONAL_VALUE);
             case 'O' -> Optional.of(INVALID_CLIENT_ORDER_ID);
@@ -306,9 +306,9 @@ public enum ModifyStatus {
             case 'd' -> Optional.of(NOT_ALLOWED_ORDER_IS_ALREADY_PENDING_MODIFICATION);
             case 'p' -> Optional.of(INVALID_FOR_CURRENT_SYMBOL_TRADING_STATUS_OR_MARKET_STATE);
             case 't' -> Optional.of(INVALID_MAX_FLOOR_QTY);
-            case 'y' -> Optional.of(PAC_ORDERS_ARE_NOT_ALLOWED_ROUTING_TO_PRIMARY);
+            case 'y' -> Optional.of(PAC_ORDERS_ARE_NOT_ALLOWED_ROUTING_TO_PRIMARY_LISTING_MARKET_DISABLED);
             case 'z' -> Optional.of(SHORT_SALE_EXEMPT_ORDERS_NOT_ALLOWED);
-            case '0' -> Optional.of(LIMIT_PRICE_MORE_AGGRESSIVE_THAN_MARKET_IMPACT);
+            case '0' -> Optional.of(LIMIT_PRICE_MORE_AGGRESSIVE_THAN_MARKET_IMPACT_COLLAR);
             case '1' -> Optional.of(MARKET_ORDERS_NOT_ALLOWED);
             case '2' -> Optional.of(RESTRICTED_SECURITY_NOT_ALLOWED);
             case '3' -> Optional.of(BLOCKED_BY_ORDER_RATE_METRICS);
@@ -317,8 +317,8 @@ public enum ModifyStatus {
             case '8' -> Optional.of(BLOCKED_BY_DROP_COPY_ACOD_EVENT);
             case '9' -> Optional.of(BLOCKED_BY_DROP_COPY_ACOSF_EVENT);
             case '@' -> Optional.of(INVALID_ORDER_EXPIRY_TIME);
-            case '#' -> Optional.of(EARLY_TRADING_SESSION_RESTRICTION);
-            case '$' -> Optional.of(LATE_TRADING_SESSION_RESTRICTION);
+            case '#' -> Optional.of(INVALID_TIME_IN_FORCE);
+            case '$' -> Optional.of(EARLY_TRADING_SESSION_RESTRICTION);
             case '*' -> Optional.of(DOWNGRADED_FROM_OLDER_VERSION);
             default -> Optional.empty();
         };

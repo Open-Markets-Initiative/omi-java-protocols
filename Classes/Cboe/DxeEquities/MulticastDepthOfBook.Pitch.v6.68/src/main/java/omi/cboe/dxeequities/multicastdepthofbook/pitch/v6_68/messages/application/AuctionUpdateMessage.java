@@ -12,7 +12,7 @@ import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.IndicativePr
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.IndicativeSharesField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.OutsideToleranceField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.ReferencePriceField;
-import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolShortField;
+import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolLongField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.TimeOffsetField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.types.Field;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.types.Message;
@@ -28,7 +28,7 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 33;
+    public static final int BYTE_LENGTH = 35;
 
     /**
      * This message's declared name.
@@ -43,7 +43,7 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * Symbol
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Auction Type
@@ -78,7 +78,7 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolShort, auctionType, referencePrice, indicativePrice, indicativeShares, outsideTolerance, includesPrimary);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, auctionType, referencePrice, indicativePrice, indicativeShares, outsideTolerance, includesPrimary);
 
     private byte[] buffer;
 
@@ -96,10 +96,10 @@ public final class AuctionUpdateMessage implements Message {
     /**
      * Symbol
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -207,10 +207,10 @@ public final class AuctionUpdateMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!auctionType.parse(data, cursor)) {
             return false;
         }
@@ -239,7 +239,7 @@ public final class AuctionUpdateMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = auctionType.encode(data, cursor);
         cursor = referencePrice.encode(data, cursor);
         cursor = indicativePrice.encode(data, cursor);
@@ -327,7 +327,7 @@ public final class AuctionUpdateMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "AuctionType" -> Optional.of(auctionType);
             case "ReferencePrice" -> Optional.of(referencePrice);
             case "IndicativePrice" -> Optional.of(indicativePrice);

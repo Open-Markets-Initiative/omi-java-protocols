@@ -33,7 +33,7 @@ public final class PriceMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 29;
+    public static final int BYTE_LENGTH = 32;
 
     /**
      * This message's declared name.

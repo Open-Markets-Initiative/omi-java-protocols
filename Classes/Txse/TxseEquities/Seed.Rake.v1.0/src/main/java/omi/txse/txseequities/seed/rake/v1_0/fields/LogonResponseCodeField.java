@@ -27,7 +27,7 @@ public final class LogonResponseCodeField extends Field {
     /**
      * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
      */
-    private short rawValue;
+    private byte rawValue;
 
     /**
      * Returns the declared value this field decoded to.
@@ -45,7 +45,7 @@ public final class LogonResponseCodeField extends Field {
      */
     public void value(LogonResponseCode value) {
         this.value = value;
-        this.rawValue = value == null ? (short) 0 : value.wire();
+        this.rawValue = value == null ? (byte) 0 : value.wire();
         markSet(value != null);
     }
 
@@ -54,7 +54,7 @@ public final class LogonResponseCodeField extends Field {
      *
      * @return the value exactly as it appeared on the wire
      */
-    public short rawValue() {
+    public byte rawValue() {
         return rawValue;
     }
 
@@ -79,7 +79,7 @@ public final class LogonResponseCodeField extends Field {
             return false;
         }
 
-        this.rawValue = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
+        this.rawValue = (byte) ByteOps.signed(data, offset, BYTE_LENGTH, false);
         this.value = LogonResponseCode.fromWire(rawValue).orElse(null);
         markDecoded(data, offset);
         return true;
@@ -96,7 +96,7 @@ public final class LogonResponseCodeField extends Field {
     public void reset() {
         super.reset();
         this.value = null;
-        this.rawValue = (short) 0;
+        this.rawValue = (byte) 0;
     }
 
     /**

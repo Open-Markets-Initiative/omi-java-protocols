@@ -17,42 +17,42 @@ public enum RiskResetResult {
     /**
      * Rejected; exceeds Custom Group ID limit
      */
-    REJECTED_67('C', "Rejected; exceeds Custom Group ID limit"),
+    REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT('C', "Rejected; exceeds Custom Group ID limit"),
 
     /**
      * Rejected; automatic risk resets are disabled
      */
-    REJECTED_68('D', "Rejected; automatic risk resets are disabled"),
+    REJECTED_AUTOMATIC_RISK_RESETS_ARE_DISABLED('D', "Rejected; automatic risk resets are disabled"),
 
     /**
      * Rejected; empty ResetRisk field
      */
-    REJECTED_69('E', "Rejected; empty ResetRisk field"),
+    REJECTED_EMPTY_RESETRISK_FIELD('E', "Rejected; empty ResetRisk field"),
 
     /**
      * Rejected; exceeds firm reset limit
      */
-    REJECTED_70('F', "Rejected; exceeds firm reset limit"),
+    REJECTED_EXCEEDS_FIRM_RESET_LIMIT('F', "Rejected; exceeds firm reset limit"),
 
     /**
      * Rejected; incorrect data center
      */
-    REJECTED_73('I', "Rejected; incorrect data center"),
+    REJECTED_INCORRECT_DATA_CENTER('I', "Rejected; incorrect data center"),
 
     /**
      * Rejected; invalid matching unit
      */
-    REJECTED_77('M', "Rejected; invalid matching unit"),
+    REJECTED_INVALID_MATCHING_UNIT('M', "Rejected; invalid matching unit"),
 
     /**
      * Rejected; exceeds risk root reset limit
      */
-    REJECTED_83('S', "Rejected; exceeds risk root reset limit"),
+    REJECTED_EXCEEDS_RISK_ROOT_RESET_LIMIT('S', "Rejected; exceeds risk root reset limit"),
 
     /**
      * Rejected; invalid RiskRoot
      */
-    REJECTED_85('U', "Rejected; invalid RiskRoot"),
+    REJECTED_INVALID_RISKROOT('U', "Rejected; invalid RiskRoot"),
 
     /**
      * Success
@@ -62,12 +62,12 @@ public enum RiskResetResult {
     /**
      * Rejected; invalid EFID/ClearingFirm
      */
-    REJECTED_99('c', "Rejected; invalid EFID/ClearingFirm"),
+    REJECTED_INVALID_EFID_CLEARINGFIRM('c', "Rejected; invalid EFID/ClearingFirm"),
 
     /**
      * Rejected; in replay Additional reject values may be added in the future with no notice.
      */
-    REJECTED_121('y', "Rejected; in replay Additional reject values may be added in the future with no notice.");
+    REJECTED_IN_REPLAY('y', "Rejected; in replay Additional reject values may be added in the future with no notice.");
 
     private final char wire;
 
@@ -105,17 +105,17 @@ public enum RiskResetResult {
     public static Optional<RiskResetResult> fromWire(char wire) {
         return switch (wire) {
             case ' ' -> Optional.of(IGNORED);
-            case 'C' -> Optional.of(REJECTED_67);
-            case 'D' -> Optional.of(REJECTED_68);
-            case 'E' -> Optional.of(REJECTED_69);
-            case 'F' -> Optional.of(REJECTED_70);
-            case 'I' -> Optional.of(REJECTED_73);
-            case 'M' -> Optional.of(REJECTED_77);
-            case 'S' -> Optional.of(REJECTED_83);
-            case 'U' -> Optional.of(REJECTED_85);
+            case 'C' -> Optional.of(REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT);
+            case 'D' -> Optional.of(REJECTED_AUTOMATIC_RISK_RESETS_ARE_DISABLED);
+            case 'E' -> Optional.of(REJECTED_EMPTY_RESETRISK_FIELD);
+            case 'F' -> Optional.of(REJECTED_EXCEEDS_FIRM_RESET_LIMIT);
+            case 'I' -> Optional.of(REJECTED_INCORRECT_DATA_CENTER);
+            case 'M' -> Optional.of(REJECTED_INVALID_MATCHING_UNIT);
+            case 'S' -> Optional.of(REJECTED_EXCEEDS_RISK_ROOT_RESET_LIMIT);
+            case 'U' -> Optional.of(REJECTED_INVALID_RISKROOT);
             case 'Y' -> Optional.of(SUCCESS);
-            case 'c' -> Optional.of(REJECTED_99);
-            case 'y' -> Optional.of(REJECTED_121);
+            case 'c' -> Optional.of(REJECTED_INVALID_EFID_CLEARINGFIRM);
+            case 'y' -> Optional.of(REJECTED_IN_REPLAY);
             default -> Optional.empty();
         };
     }

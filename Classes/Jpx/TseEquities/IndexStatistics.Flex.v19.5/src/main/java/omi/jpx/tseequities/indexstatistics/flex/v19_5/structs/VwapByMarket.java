@@ -5,13 +5,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ReservedField2;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondSignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.UnitFlagField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.VwapByMarketCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.VwapByMarketValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -41,7 +41,7 @@ public final class VwapByMarket implements GroupEntry {
     /**
      * Indicates the VWAP by market. Unit used for computation: 1/100 yen
      */
-    private final VwapByMarketCField vwapByMarketC = new VwapByMarketCField();
+    private final VwapByMarketValueField vwapByMarketValue = new VwapByMarketValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -61,7 +61,7 @@ public final class VwapByMarket implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      */
-    private final DayOnDayComparisonCField dayOnDayComparisonC = new DayOnDayComparisonCField();
+    private final DayOnDayComparisonField dayOnDayComparison = new DayOnDayComparisonField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -71,7 +71,7 @@ public final class VwapByMarket implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, vwapByMarketC, sign, reserved, secondUnitFlag, dayOnDayComparisonC, secondSign);
+    private final List<Field> fields = List.of(unitFlag, vwapByMarketValue, sign, reserved, secondUnitFlag, dayOnDayComparison, secondSign);
 
     private byte[] buffer;
 
@@ -89,10 +89,10 @@ public final class VwapByMarket implements GroupEntry {
     /**
      * Indicates the VWAP by market. Unit used for computation: 1/100 yen
      *
-     * @return the VwapByMarketC field
+     * @return the VwapByMarketValue field
      */
-    public VwapByMarketCField vwapByMarketC() {
-        return vwapByMarketC;
+    public VwapByMarketValueField vwapByMarketValue() {
+        return vwapByMarketValue;
     }
 
     /**
@@ -125,10 +125,10 @@ public final class VwapByMarket implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      *
-     * @return the DayOnDayComparisonC field
+     * @return the DayOnDayComparison field
      */
-    public DayOnDayComparisonCField dayOnDayComparisonC() {
-        return dayOnDayComparisonC;
+    public DayOnDayComparisonField dayOnDayComparison() {
+        return dayOnDayComparison;
     }
 
     /**
@@ -181,10 +181,10 @@ public final class VwapByMarket implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!vwapByMarketC.parse(data, cursor)) {
+        if (!vwapByMarketValue.parse(data, cursor)) {
             return false;
         }
-        cursor += VwapByMarketCField.BYTE_LENGTH;
+        cursor += VwapByMarketValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
@@ -197,10 +197,10 @@ public final class VwapByMarket implements GroupEntry {
             return false;
         }
         cursor += SecondUnitFlagField.BYTE_LENGTH;
-        if (!dayOnDayComparisonC.parse(data, cursor)) {
+        if (!dayOnDayComparison.parse(data, cursor)) {
             return false;
         }
-        cursor += DayOnDayComparisonCField.BYTE_LENGTH;
+        cursor += DayOnDayComparisonField.BYTE_LENGTH;
         return secondSign.parse(data, cursor);
     }
 
@@ -209,11 +209,11 @@ public final class VwapByMarket implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = vwapByMarketC.encode(data, cursor);
+        cursor = vwapByMarketValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         cursor = reserved.encode(data, cursor);
         cursor = secondUnitFlag.encode(data, cursor);
-        cursor = dayOnDayComparisonC.encode(data, cursor);
+        cursor = dayOnDayComparison.encode(data, cursor);
         cursor = secondSign.encode(data, cursor);
         return cursor;
     }
@@ -296,11 +296,11 @@ public final class VwapByMarket implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "VwapByMarketC" -> Optional.of(vwapByMarketC);
+            case "VwapByMarketValue" -> Optional.of(vwapByMarketValue);
             case "Sign" -> Optional.of(sign);
             case "Reserved" -> Optional.of(reserved);
             case "SecondUnitFlag" -> Optional.of(secondUnitFlag);
-            case "DayOnDayComparisonC" -> Optional.of(dayOnDayComparisonC);
+            case "DayOnDayComparison" -> Optional.of(dayOnDayComparison);
             case "SecondSign" -> Optional.of(secondSign);
             default -> Optional.empty();
         };

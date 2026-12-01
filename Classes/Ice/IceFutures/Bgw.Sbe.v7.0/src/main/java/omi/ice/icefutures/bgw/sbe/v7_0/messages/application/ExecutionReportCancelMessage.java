@@ -9,14 +9,14 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CancelReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDInt64NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeUtcTimestampField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDInt64NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
@@ -54,27 +54,27 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum = new OrdTypeOrderTypeEnumField();
+    private final OrdTypeField ordType = new OrdTypeField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * origClOrdID
      */
-    private final OrigClOrdIDInt64NullField origClOrdIDInt64Null = new OrigClOrdIDInt64NullField();
+    private final OrigClOrdIDOptionalField origClOrdIDOptional = new OrigClOrdIDOptionalField();
 
     /**
      * meAcceptanceTime
      */
-    private final MeAcceptanceTimeUtcTimestampField meAcceptanceTimeUtcTimestamp = new MeAcceptanceTimeUtcTimestampField();
+    private final MeAcceptanceTimeField meAcceptanceTime = new MeAcceptanceTimeField();
 
     /**
      * exchangeCode
@@ -89,7 +89,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * crossID
      */
-    private final CrossIDInt64NullField crossIDInt64Null = new CrossIDInt64NullField();
+    private final CrossIDOptionalField crossIDOptional = new CrossIDOptionalField();
 
     /**
      * text
@@ -109,7 +109,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbolInt), List.<Field>of(ordTypeOrderTypeEnum), List.<Field>of(sideSideEnum), origOrderId.fields(), List.<Field>of(origClOrdIDInt64Null), List.<Field>of(meAcceptanceTimeUtcTimestamp), List.<Field>of(exchangeCode), List.<Field>of(cancelReason), List.<Field>of(crossIDInt64Null), List.<Field>of(text)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIDOptional), List.<Field>of(meAcceptanceTime), List.<Field>of(exchangeCode), List.<Field>of(cancelReason), List.<Field>of(crossIDOptional), List.<Field>of(text)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -136,46 +136,46 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnum field
+     * @return the OrdType field
      */
-    public OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum() {
-        return ordTypeOrderTypeEnum;
+    public OrdTypeField ordType() {
+        return ordType;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
      * origClOrdID
      *
-     * @return the OrigClOrdIDInt64Null field
+     * @return the OrigClOrdIDOptional field
      */
-    public OrigClOrdIDInt64NullField origClOrdIDInt64Null() {
-        return origClOrdIDInt64Null;
+    public OrigClOrdIDOptionalField origClOrdIDOptional() {
+        return origClOrdIDOptional;
     }
 
     /**
      * meAcceptanceTime
      *
-     * @return the MeAcceptanceTimeUtcTimestamp field
+     * @return the MeAcceptanceTime field
      */
-    public MeAcceptanceTimeUtcTimestampField meAcceptanceTimeUtcTimestamp() {
-        return meAcceptanceTimeUtcTimestamp;
+    public MeAcceptanceTimeField meAcceptanceTime() {
+        return meAcceptanceTime;
     }
 
     /**
@@ -199,10 +199,10 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * crossID
      *
-     * @return the CrossIDInt64Null field
+     * @return the CrossIDOptional field
      */
-    public CrossIDInt64NullField crossIDInt64Null() {
-        return crossIDInt64Null;
+    public CrossIDOptionalField crossIDOptional() {
+        return crossIDOptional;
     }
 
     /**
@@ -255,7 +255,7 @@ public final class ExecutionReportCancelMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -291,30 +291,30 @@ public final class ExecutionReportCancelMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnum.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!ordType.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumField.BYTE_LENGTH;
-        if (!sideSideEnum.parse(data, cursor)) {
+        cursor += OrdTypeField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumField.BYTE_LENGTH;
+        cursor += SideField.BYTE_LENGTH;
         if (!origOrderId.parseFrom(data, cursor, end - 129)) {
             return false;
         }
         cursor += origOrderId.byteLength();
-        if (!origClOrdIDInt64Null.parse(data, cursor)) {
+        if (!origClOrdIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrigClOrdIDInt64NullField.BYTE_LENGTH;
-        if (!meAcceptanceTimeUtcTimestamp.parse(data, cursor)) {
+        cursor += OrigClOrdIDOptionalField.BYTE_LENGTH;
+        if (!meAcceptanceTime.parse(data, cursor)) {
             return false;
         }
-        cursor += MeAcceptanceTimeUtcTimestampField.BYTE_LENGTH;
+        cursor += MeAcceptanceTimeField.BYTE_LENGTH;
         if (!exchangeCode.parse(data, cursor)) {
             return false;
         }
@@ -323,10 +323,10 @@ public final class ExecutionReportCancelMessage implements Message {
             return false;
         }
         cursor += CancelReasonField.BYTE_LENGTH;
-        if (!crossIDInt64Null.parse(data, cursor)) {
+        if (!crossIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDInt64NullField.BYTE_LENGTH;
+        cursor += CrossIDOptionalField.BYTE_LENGTH;
         return text.parse(data, cursor);
     }
 
@@ -337,15 +337,15 @@ public final class ExecutionReportCancelMessage implements Message {
         cursor = originatorUserId.encode(data, cursor);
         cursor = execIDOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnum.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = ordType.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
-        cursor = origClOrdIDInt64Null.encode(data, cursor);
-        cursor = meAcceptanceTimeUtcTimestamp.encode(data, cursor);
+        cursor = origClOrdIDOptional.encode(data, cursor);
+        cursor = meAcceptanceTime.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = cancelReason.encode(data, cursor);
-        cursor = crossIDInt64Null.encode(data, cursor);
+        cursor = crossIDOptional.encode(data, cursor);
         cursor = text.encode(data, cursor);
         return cursor;
     }
@@ -431,14 +431,14 @@ public final class ExecutionReportCancelMessage implements Message {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "OrdTypeOrderTypeEnum" -> Optional.of(ordTypeOrderTypeEnum);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
-            case "OrigClOrdIDInt64Null" -> Optional.of(origClOrdIDInt64Null);
-            case "MeAcceptanceTimeUtcTimestamp" -> Optional.of(meAcceptanceTimeUtcTimestamp);
+            case "Symbol" -> Optional.of(symbol);
+            case "OrdType" -> Optional.of(ordType);
+            case "Side" -> Optional.of(side);
+            case "OrigClOrdIDOptional" -> Optional.of(origClOrdIDOptional);
+            case "MeAcceptanceTime" -> Optional.of(meAcceptanceTime);
             case "ExchangeCode" -> Optional.of(exchangeCode);
             case "CancelReason" -> Optional.of(cancelReason);
-            case "CrossIDInt64Null" -> Optional.of(crossIDInt64Null);
+            case "CrossIDOptional" -> Optional.of(crossIDOptional);
             case "Text" -> Optional.of(text);
             default -> Optional.empty();
         };

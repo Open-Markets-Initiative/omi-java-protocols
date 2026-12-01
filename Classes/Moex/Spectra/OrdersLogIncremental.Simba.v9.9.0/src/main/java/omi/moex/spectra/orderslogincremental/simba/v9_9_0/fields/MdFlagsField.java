@@ -79,84 +79,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 3
+     * 9 unused bits
      *
-     * @return bit 3 of the container
+     * @return bits 3 through 11 of the container
      */
-    public boolean unusedMdFlagsSet3() {
-        return ((value >>> 3) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 4
-     *
-     * @return bit 4 of the container
-     */
-    public boolean unusedMdFlagsSet4() {
-        return ((value >>> 4) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 5
-     *
-     * @return bit 5 of the container
-     */
-    public boolean unusedMdFlagsSet5() {
-        return ((value >>> 5) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 6
-     *
-     * @return bit 6 of the container
-     */
-    public boolean unusedMdFlagsSet6() {
-        return ((value >>> 6) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 7
-     *
-     * @return bit 7 of the container
-     */
-    public boolean unusedMdFlagsSet7() {
-        return ((value >>> 7) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 8
-     *
-     * @return bit 8 of the container
-     */
-    public boolean unusedMdFlagsSet8() {
-        return ((value >>> 8) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 9
-     *
-     * @return bit 9 of the container
-     */
-    public boolean unusedMdFlagsSet9() {
-        return ((value >>> 9) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 10
-     *
-     * @return bit 10 of the container
-     */
-    public boolean unusedMdFlagsSet10() {
-        return ((value >>> 10) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 11
-     *
-     * @return bit 11 of the container
-     */
-    public boolean unusedMdFlagsSet11() {
-        return ((value >>> 11) & 1L) != 0L;
+    public int unusedBits4To() {
+        return (int) ((value >>> 3) & 0x1FFL);
     }
 
     /**
@@ -187,39 +115,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 15
+     * 4 unused bits
      *
-     * @return bit 15 of the container
+     * @return bits 15 through 18 of the container
      */
-    public boolean unusedMdFlagsSet15() {
-        return ((value >>> 15) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 16
-     *
-     * @return bit 16 of the container
-     */
-    public boolean unusedMdFlagsSet16() {
-        return ((value >>> 16) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 17
-     *
-     * @return bit 17 of the container
-     */
-    public boolean unusedMdFlagsSet17() {
-        return ((value >>> 17) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 18
-     *
-     * @return bit 18 of the container
-     */
-    public boolean unusedMdFlagsSet18() {
-        return ((value >>> 18) & 1L) != 0L;
+    public int unusedBits16To() {
+        return (int) ((value >>> 15) & 0xFL);
     }
 
     /**
@@ -259,30 +160,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 23
+     * 3 unused bits
      *
-     * @return bit 23 of the container
+     * @return bits 23 through 25 of the container
      */
-    public boolean unusedMdFlagsSet23() {
-        return ((value >>> 23) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 24
-     *
-     * @return bit 24 of the container
-     */
-    public boolean unusedMdFlagsSet24() {
-        return ((value >>> 24) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 25
-     *
-     * @return bit 25 of the container
-     */
-    public boolean unusedMdFlagsSet25() {
-        return ((value >>> 25) & 1L) != 0L;
+    public int unusedBits24To() {
+        return (int) ((value >>> 23) & 0x7L);
     }
 
     /**
@@ -304,11 +187,11 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 28
+     * 1 unused bit
      *
      * @return bit 28 of the container
      */
-    public boolean unusedMdFlagsSet28() {
+    public boolean unusedBit29() {
         return ((value >>> 28) & 1L) != 0L;
     }
 
@@ -322,11 +205,11 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 30
+     * 1 unused bit
      *
      * @return bit 30 of the container
      */
-    public boolean unusedMdFlagsSet30() {
+    public boolean unusedBit31() {
         return ((value >>> 30) & 1L) != 0L;
     }
 
@@ -349,75 +232,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 33
+     * 8 unused bits
      *
-     * @return bit 33 of the container
+     * @return bits 33 through 40 of the container
      */
-    public boolean unusedMdFlagsSet33() {
-        return ((value >>> 33) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 34
-     *
-     * @return bit 34 of the container
-     */
-    public boolean unusedMdFlagsSet34() {
-        return ((value >>> 34) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 35
-     *
-     * @return bit 35 of the container
-     */
-    public boolean unusedMdFlagsSet35() {
-        return ((value >>> 35) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 36
-     *
-     * @return bit 36 of the container
-     */
-    public boolean unusedMdFlagsSet36() {
-        return ((value >>> 36) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 37
-     *
-     * @return bit 37 of the container
-     */
-    public boolean unusedMdFlagsSet37() {
-        return ((value >>> 37) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 38
-     *
-     * @return bit 38 of the container
-     */
-    public boolean unusedMdFlagsSet38() {
-        return ((value >>> 38) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 39
-     *
-     * @return bit 39 of the container
-     */
-    public boolean unusedMdFlagsSet39() {
-        return ((value >>> 39) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 40
-     *
-     * @return bit 40 of the container
-     */
-    public boolean unusedMdFlagsSet40() {
-        return ((value >>> 40) & 1L) != 0L;
+    public int unusedBits34To() {
+        return (int) ((value >>> 33) & 0xFFL);
     }
 
     /**
@@ -439,21 +259,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 43
+     * 2 unused bits
      *
-     * @return bit 43 of the container
+     * @return bits 43 through 44 of the container
      */
-    public boolean unusedMdFlagsSet43() {
-        return ((value >>> 43) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 44
-     *
-     * @return bit 44 of the container
-     */
-    public boolean unusedMdFlagsSet44() {
-        return ((value >>> 44) & 1L) != 0L;
+    public int unusedBits44To() {
+        return (int) ((value >>> 43) & 0x3L);
     }
 
     /**
@@ -475,93 +286,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 47
+     * 10 unused bits
      *
-     * @return bit 47 of the container
+     * @return bits 47 through 56 of the container
      */
-    public boolean unusedMdFlagsSet47() {
-        return ((value >>> 47) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 48
-     *
-     * @return bit 48 of the container
-     */
-    public boolean unusedMdFlagsSet48() {
-        return ((value >>> 48) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 49
-     *
-     * @return bit 49 of the container
-     */
-    public boolean unusedMdFlagsSet49() {
-        return ((value >>> 49) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 50
-     *
-     * @return bit 50 of the container
-     */
-    public boolean unusedMdFlagsSet50() {
-        return ((value >>> 50) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 51
-     *
-     * @return bit 51 of the container
-     */
-    public boolean unusedMdFlagsSet51() {
-        return ((value >>> 51) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 52
-     *
-     * @return bit 52 of the container
-     */
-    public boolean unusedMdFlagsSet52() {
-        return ((value >>> 52) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 53
-     *
-     * @return bit 53 of the container
-     */
-    public boolean unusedMdFlagsSet53() {
-        return ((value >>> 53) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 54
-     *
-     * @return bit 54 of the container
-     */
-    public boolean unusedMdFlagsSet54() {
-        return ((value >>> 54) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 55
-     *
-     * @return bit 55 of the container
-     */
-    public boolean unusedMdFlagsSet55() {
-        return ((value >>> 55) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 56
-     *
-     * @return bit 56 of the container
-     */
-    public boolean unusedMdFlagsSet56() {
-        return ((value >>> 56) & 1L) != 0L;
+    public int unusedBits48To() {
+        return (int) ((value >>> 47) & 0x3FFL);
     }
 
     /**
@@ -574,21 +304,12 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 58
+     * 2 unused bits
      *
-     * @return bit 58 of the container
+     * @return bits 58 through 59 of the container
      */
-    public boolean unusedMdFlagsSet58() {
-        return ((value >>> 58) & 1L) != 0L;
-    }
-
-    /**
-     * Unused MDFlagsSet 59
-     *
-     * @return bit 59 of the container
-     */
-    public boolean unusedMdFlagsSet59() {
-        return ((value >>> 59) & 1L) != 0L;
+    public int unusedBits59To() {
+        return (int) ((value >>> 58) & 0x3L);
     }
 
     /**
@@ -601,11 +322,11 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 61
+     * 1 unused bit
      *
      * @return bit 61 of the container
      */
-    public boolean unusedMdFlagsSet61() {
+    public boolean unusedBit62() {
         return ((value >>> 61) & 1L) != 0L;
     }
 
@@ -619,11 +340,11 @@ public final class MdFlagsField extends Field {
     }
 
     /**
-     * Unused MDFlagsSet 63
+     * 1 reserved bit
      *
      * @return bit 63 of the container
      */
-    public boolean unusedMdFlagsSet63() {
+    public boolean reserved() {
         return ((value >>> 63) & 1L) != 0L;
     }
 

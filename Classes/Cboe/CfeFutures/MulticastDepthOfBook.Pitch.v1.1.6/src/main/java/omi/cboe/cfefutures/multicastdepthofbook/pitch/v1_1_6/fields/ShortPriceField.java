@@ -11,7 +11,7 @@ import omi.cboe.cfefutures.multicastdepthofbook.pitch.v1_1_6.types.PrintOptions;
 /**
  * The limit order price
  *
- * <p>Fixed-point decimal: a raw 2-byte little-endian unsigned integer scaled by 10^-2.</p>
+ * <p>Fixed-point decimal: a raw 2-byte little-endian signed integer scaled by 10^-2.</p>
  */
 public final class ShortPriceField extends Field {
 
@@ -93,7 +93,7 @@ public final class ShortPriceField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;

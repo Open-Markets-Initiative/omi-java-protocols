@@ -9,7 +9,7 @@ import omi.miax.pearlequities.expressorders.meo.v2_7.types.FieldKind;
 import omi.miax.pearlequities.expressorders.meo.v2_7.types.PrintOptions;
 
 /**
- * Market Order Custom Dollar Value Trading Collar Protection
+ * Custom Dollar Value Trading Collar Protection
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-6.</p>
  */

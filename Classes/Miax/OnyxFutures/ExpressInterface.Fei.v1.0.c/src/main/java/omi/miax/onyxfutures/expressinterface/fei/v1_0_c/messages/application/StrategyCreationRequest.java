@@ -62,7 +62,7 @@ public final class StrategyCreationRequest implements Message {
     private final ClientOrderIdField clientOrderId = new ClientOrderIdField();
 
     /**
-     * Number of strategy legs. The fields below
+     * Number of strategy legs. The fields below (marked with →) are repeated for each specified leg
      */
     private final NumberOfLegsField numberOfLegs = new NumberOfLegsField();
 
@@ -126,7 +126,7 @@ public final class StrategyCreationRequest implements Message {
     }
 
     /**
-     * Number of strategy legs. The fields below
+     * Number of strategy legs. The fields below (marked with →) are repeated for each specified leg
      *
      * @return the NumberOfLegs field
      */

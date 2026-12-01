@@ -12,6 +12,7 @@ import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.Snaps
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotRequestMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotResponseMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SymbolStatusMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.TimeMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -32,6 +33,7 @@ public final class RoundTrip {
         check(SnapshotRequestMessage::new);
         check(SnapshotResponseMessage::new);
         check(SymbolStatusMessage::new);
+        check(TimeMessage::new);
         check(LogoutRequestMessage::new);
 
         if (failures > 0) {

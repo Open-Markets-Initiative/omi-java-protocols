@@ -65,7 +65,7 @@ public final class OrderAttributesField extends Field {
      *
      * @return bits 1 through 15 of the container
      */
-    public int reserved() {
+    public int reserved2To() {
         return (int) ((value >>> 1) & 0x7FFFL);
     }
 

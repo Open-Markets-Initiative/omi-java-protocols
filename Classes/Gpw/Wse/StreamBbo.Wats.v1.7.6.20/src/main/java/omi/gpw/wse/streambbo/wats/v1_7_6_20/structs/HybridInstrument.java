@@ -20,7 +20,7 @@ import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.NoTradesField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.OpeningPriceField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.PctChangeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.SettlementPriceField;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.SettlementValuePriceField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.SettlementValueField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.TotalValueField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.TotalVolumeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.VwapField;
@@ -128,7 +128,7 @@ public final class HybridInstrument implements GroupEntry {
     /**
      * Settlement value
      */
-    private final SettlementValuePriceField settlementValuePrice = new SettlementValuePriceField();
+    private final SettlementValueField settlementValue = new SettlementValueField();
 
     /**
      * End of trading date
@@ -143,7 +143,7 @@ public final class HybridInstrument implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, marketModelType, lastTradedPrice, closingPrice, closingPriceType, adjustedClosingPrice, adjustedClosingPriceReason, pctChange, vwap, noTrades, totalVolume, totalValue, openingPrice, maxPrice, minPrice, settlementPrice, settlementValuePrice, endTradingDate, lastTradeDate);
+    private final List<Field> fields = List.of(instrumentId, marketModelType, lastTradedPrice, closingPrice, closingPriceType, adjustedClosingPrice, adjustedClosingPriceReason, pctChange, vwap, noTrades, totalVolume, totalValue, openingPrice, maxPrice, minPrice, settlementPrice, settlementValue, endTradingDate, lastTradeDate);
 
     private byte[] buffer;
 
@@ -296,10 +296,10 @@ public final class HybridInstrument implements GroupEntry {
     /**
      * Settlement value
      *
-     * @return the SettlementValuePrice field
+     * @return the SettlementValue field
      */
-    public SettlementValuePriceField settlementValuePrice() {
-        return settlementValuePrice;
+    public SettlementValueField settlementValue() {
+        return settlementValue;
     }
 
     /**
@@ -421,10 +421,10 @@ public final class HybridInstrument implements GroupEntry {
             return false;
         }
         cursor += SettlementPriceField.BYTE_LENGTH;
-        if (!settlementValuePrice.parse(data, cursor)) {
+        if (!settlementValue.parse(data, cursor)) {
             return false;
         }
-        cursor += SettlementValuePriceField.BYTE_LENGTH;
+        cursor += SettlementValueField.BYTE_LENGTH;
         if (!endTradingDate.parse(data, cursor)) {
             return false;
         }
@@ -452,7 +452,7 @@ public final class HybridInstrument implements GroupEntry {
         cursor = maxPrice.encode(data, cursor);
         cursor = minPrice.encode(data, cursor);
         cursor = settlementPrice.encode(data, cursor);
-        cursor = settlementValuePrice.encode(data, cursor);
+        cursor = settlementValue.encode(data, cursor);
         cursor = endTradingDate.encode(data, cursor);
         cursor = lastTradeDate.encode(data, cursor);
         return cursor;
@@ -551,7 +551,7 @@ public final class HybridInstrument implements GroupEntry {
             case "MaxPrice" -> Optional.of(maxPrice);
             case "MinPrice" -> Optional.of(minPrice);
             case "SettlementPrice" -> Optional.of(settlementPrice);
-            case "SettlementValuePrice" -> Optional.of(settlementValuePrice);
+            case "SettlementValue" -> Optional.of(settlementValue);
             case "EndTradingDate" -> Optional.of(endTradingDate);
             case "LastTradeDate" -> Optional.of(lastTradeDate);
             default -> Optional.empty();

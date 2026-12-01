@@ -22,12 +22,7 @@ public enum EventCode {
     /**
      * Start of Market hours. This message is intended to indicate that Market Hours orders are available for execution.
      */
-    START_OF_MARKET_HOURS('Q', "Start of Market hours. This message is intended to indicate that Market Hours orders are available for execution."),
-
-    /**
-     * End of Market hours. This message is intended to indicate that Market Hours orders are no longer available for execution.
-     */
-    END_OF_MARKET_HOURS('M', "End of Market hours. This message is intended to indicate that Market Hours orders are no longer available for execution."),
+    START_OF_OPENING_PROCESS('Q', "Start of Market hours. This message is intended to indicate that Market Hours orders are available for execution."),
 
     /**
      * End of System hours. It indicates that NASDAQ is now closed and will not accept any new orders today. It is still possible to receive Broken Trade messages and Order Delete messages after the End of Day.
@@ -37,7 +32,17 @@ public enum EventCode {
     /**
      * End of Messages. This is always the last message sent in any trading day.
      */
-    END_OF_MESSAGES('C', "End of Messages. This is always the last message sent in any trading day.");
+    END_OF_MESSAGES('C', "End of Messages. This is always the last message sent in any trading day."),
+
+    /**
+     * End of Normal Hours Processing - BX will no longer accept any new orders or changes to existing orders for options that trade during normal trading hours.
+     */
+    END_OF_NORMAL_HOURS_PROCESSING('N', "End of Normal Hours Processing - BX will no longer accept any new orders or changes to existing orders for options that trade during normal trading hours."),
+
+    /**
+     * End of Late Hours Processing - BX will no longer accept any new orders or changes to existing orders for options that trade during extended hours.
+     */
+    END_OF_LATE_HOURS_PROCESSING('L', "End of Late Hours Processing - BX will no longer accept any new orders or changes to existing orders for options that trade during extended hours.");
 
     private final char wire;
 
@@ -76,10 +81,11 @@ public enum EventCode {
         return switch (wire) {
             case 'O' -> Optional.of(START_OF_MESSAGES);
             case 'S' -> Optional.of(START_OF_SYSTEM_HOURS);
-            case 'Q' -> Optional.of(START_OF_MARKET_HOURS);
-            case 'M' -> Optional.of(END_OF_MARKET_HOURS);
+            case 'Q' -> Optional.of(START_OF_OPENING_PROCESS);
             case 'E' -> Optional.of(END_OF_SYSTEM_HOURS);
             case 'C' -> Optional.of(END_OF_MESSAGES);
+            case 'N' -> Optional.of(END_OF_NORMAL_HOURS_PROCESSING);
+            case 'L' -> Optional.of(END_OF_LATE_HOURS_PROCESSING);
             default -> Optional.empty();
         };
     }

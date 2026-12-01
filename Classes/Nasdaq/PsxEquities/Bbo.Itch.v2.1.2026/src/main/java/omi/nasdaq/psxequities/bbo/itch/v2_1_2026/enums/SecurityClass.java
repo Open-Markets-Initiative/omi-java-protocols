@@ -42,12 +42,7 @@ public enum SecurityClass {
     /**
      * Investors Exchange
      */
-    IEXG('V', "Investors Exchange"),
-
-    /**
-     * Not Available
-     */
-    NA(' ', "Not Available");
+    IEXG('V', "Investors Exchange");
 
     private final char wire;
 
@@ -91,7 +86,6 @@ public enum SecurityClass {
             case 'M' -> Optional.of(NYSE_TEXAS);
             case 'Z' -> Optional.of(BATS);
             case 'V' -> Optional.of(IEXG);
-            case ' ' -> Optional.of(NA);
             default -> Optional.empty();
         };
     }

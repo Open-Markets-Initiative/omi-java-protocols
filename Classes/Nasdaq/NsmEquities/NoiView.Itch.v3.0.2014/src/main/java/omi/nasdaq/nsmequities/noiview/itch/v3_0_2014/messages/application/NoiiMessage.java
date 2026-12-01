@@ -14,7 +14,7 @@ import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.ImbalanceSharesField
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.NearPriceField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.PairedSharesField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.PriceVariationIndicatorField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2014.types.Field;
@@ -69,9 +69,9 @@ public final class NoiiMessage implements Message {
     private final ImbalanceDirectionField imbalanceDirection = new ImbalanceDirectionField();
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * A hypothetical auction-clearing price for cross orders only.
@@ -101,7 +101,7 @@ public final class NoiiMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, pairedShares, imbalanceShares, imbalanceDirection, stockAlphanumeric, farPrice, nearPrice, currentReferencePrice, crossType, priceVariationIndicator);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, pairedShares, imbalanceShares, imbalanceDirection, stock, farPrice, nearPrice, currentReferencePrice, crossType, priceVariationIndicator);
 
     private byte[] buffer;
 
@@ -153,12 +153,12 @@ public final class NoiiMessage implements Message {
     }
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -273,10 +273,10 @@ public final class NoiiMessage implements Message {
             return false;
         }
         cursor += ImbalanceDirectionField.BYTE_LENGTH;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!farPrice.parse(data, cursor)) {
             return false;
         }
@@ -305,7 +305,7 @@ public final class NoiiMessage implements Message {
         cursor = pairedShares.encode(data, cursor);
         cursor = imbalanceShares.encode(data, cursor);
         cursor = imbalanceDirection.encode(data, cursor);
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = farPrice.encode(data, cursor);
         cursor = nearPrice.encode(data, cursor);
         cursor = currentReferencePrice.encode(data, cursor);
@@ -396,7 +396,7 @@ public final class NoiiMessage implements Message {
             case "PairedShares" -> Optional.of(pairedShares);
             case "ImbalanceShares" -> Optional.of(imbalanceShares);
             case "ImbalanceDirection" -> Optional.of(imbalanceDirection);
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "FarPrice" -> Optional.of(farPrice);
             case "NearPrice" -> Optional.of(nearPrice);
             case "CurrentReferencePrice" -> Optional.of(currentReferencePrice);

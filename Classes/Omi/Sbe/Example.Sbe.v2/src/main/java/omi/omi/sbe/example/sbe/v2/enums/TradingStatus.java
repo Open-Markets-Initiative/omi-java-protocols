@@ -107,7 +107,12 @@ public enum TradingStatus {
     /**
      * Closed
      */
-    CLOSED((short) 88, "Closed");
+    CLOSED((short) 88, "Closed"),
+
+    /**
+     * Not set: no source has given a value.
+     */
+    UNSET((short) 255, "Not set: no source has given a value.");
 
     private final short wire;
 
@@ -164,6 +169,7 @@ public enum TradingStatus {
             case 83 -> Optional.of(EXCHANGE_SPECIFIC_SUSPENSION);
             case 84 -> Optional.of(TRADING);
             case 88 -> Optional.of(CLOSED);
+            case 255 -> Optional.of(UNSET);
             default -> Optional.empty();
         };
     }

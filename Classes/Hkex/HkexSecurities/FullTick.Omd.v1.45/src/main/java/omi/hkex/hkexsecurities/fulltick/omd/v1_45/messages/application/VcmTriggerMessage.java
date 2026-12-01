@@ -149,7 +149,7 @@ public final class VcmTriggerMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(coolingOffStartTime.value());
     }
 
     @Override

@@ -58,7 +58,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OrderModifiedMessage` | `messages.application` |  | 38 |
 | `OrderRejectedMessage` | `messages.application` |  | 91 |
 | `OrderRestatedMessage` | `messages.application` |  | 39 |
-| `PurgeOrdersMessage` | `messages.application` |  | 2 |
+| `PurgeOrdersMessage` | `messages.application` |  | 3 |
 | `PurgeRejectedMessage` | `messages.application` |  | 71 |
 | `TradeCancelOrCorrectMessage` | `messages.application` |  | 84 |
 | `UserModifyRejectedMessage` | `messages.application` |  | 91 |

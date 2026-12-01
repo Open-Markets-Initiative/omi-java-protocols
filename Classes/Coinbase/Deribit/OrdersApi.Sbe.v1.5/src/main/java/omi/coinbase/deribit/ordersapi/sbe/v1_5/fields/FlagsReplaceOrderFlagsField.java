@@ -52,11 +52,11 @@ public final class FlagsReplaceOrderFlagsField extends Field {
     }
 
     /**
-     * Unused ReplaceOrderFlags 0
+     * 1 unused bit
      *
      * @return bit 0 of the container
      */
-    public boolean unusedReplaceOrderFlags() {
+    public boolean unusedBit() {
         return (value & 1L) != 0L;
     }
 
@@ -83,7 +83,7 @@ public final class FlagsReplaceOrderFlagsField extends Field {
      *
      * @return bits 3 through 15 of the container
      */
-    public int reserved() {
+    public int reserved4To() {
         return (int) ((value >>> 3) & 0x1FFFL);
     }
 

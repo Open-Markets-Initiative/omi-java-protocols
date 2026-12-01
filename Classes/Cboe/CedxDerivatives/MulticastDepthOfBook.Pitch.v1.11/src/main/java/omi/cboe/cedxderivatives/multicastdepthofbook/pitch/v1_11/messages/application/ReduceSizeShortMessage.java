@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.CanceledContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.CancelledContractsShortField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.OrderIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.TimeOffsetField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.types.Field;
@@ -41,14 +41,14 @@ public final class ReduceSizeShortMessage implements Message {
     private final OrderIdField orderId = new OrderIdField();
 
     /**
-     * Number of contracts canceled
+     * Number of contracts cancelled
      */
-    private final CanceledContractsShortField canceledContractsShort = new CanceledContractsShortField();
+    private final CancelledContractsShortField cancelledContractsShort = new CancelledContractsShortField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, canceledContractsShort);
+    private final List<Field> fields = List.of(timeOffset, orderId, cancelledContractsShort);
 
     private byte[] buffer;
 
@@ -73,12 +73,12 @@ public final class ReduceSizeShortMessage implements Message {
     }
 
     /**
-     * Number of contracts canceled
+     * Number of contracts cancelled
      *
-     * @return the CanceledContractsShort field
+     * @return the CancelledContractsShort field
      */
-    public CanceledContractsShortField canceledContractsShort() {
-        return canceledContractsShort;
+    public CancelledContractsShortField cancelledContractsShort() {
+        return cancelledContractsShort;
     }
 
     @Override
@@ -136,7 +136,7 @@ public final class ReduceSizeShortMessage implements Message {
             return false;
         }
         cursor += OrderIdField.BYTE_LENGTH;
-        return canceledContractsShort.parse(data, cursor);
+        return cancelledContractsShort.parse(data, cursor);
     }
 
     @Override
@@ -145,7 +145,7 @@ public final class ReduceSizeShortMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
-        cursor = canceledContractsShort.encode(data, cursor);
+        cursor = cancelledContractsShort.encode(data, cursor);
         return cursor;
     }
 
@@ -228,7 +228,7 @@ public final class ReduceSizeShortMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "OrderId" -> Optional.of(orderId);
-            case "CanceledContractsShort" -> Optional.of(canceledContractsShort);
+            case "CancelledContractsShort" -> Optional.of(cancelledContractsShort);
             default -> Optional.empty();
         };
     }

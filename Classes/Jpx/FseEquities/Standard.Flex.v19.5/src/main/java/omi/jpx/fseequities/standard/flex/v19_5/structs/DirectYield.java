@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.fseequities.standard.flex.v19_5.fields.DirectYieldCField;
+import omi.jpx.fseequities.standard.flex.v19_5.fields.DirectYieldValueField;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.SignField;
 import omi.jpx.fseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.fseequities.standard.flex.v19_5.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class DirectYield implements GroupEntry {
     /**
      * Indicates the Direct Yield. The unit is 1/100%.
      */
-    private final DirectYieldCField directYieldC = new DirectYieldCField();
+    private final DirectYieldValueField directYieldValue = new DirectYieldValueField();
 
     /**
      * Indicates sign.
@@ -41,7 +41,7 @@ public final class DirectYield implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(directYieldC, sign);
+    private final List<Field> fields = List.of(directYieldValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class DirectYield implements GroupEntry {
     /**
      * Indicates the Direct Yield. The unit is 1/100%.
      *
-     * @return the DirectYieldC field
+     * @return the DirectYieldValue field
      */
-    public DirectYieldCField directYieldC() {
-        return directYieldC;
+    public DirectYieldValueField directYieldValue() {
+        return directYieldValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class DirectYield implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!directYieldC.parse(data, cursor)) {
+        if (!directYieldValue.parse(data, cursor)) {
             return false;
         }
-        cursor += DirectYieldCField.BYTE_LENGTH;
+        cursor += DirectYieldValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class DirectYield implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = directYieldC.encode(data, cursor);
+        cursor = directYieldValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class DirectYield implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "DirectYieldC" -> Optional.of(directYieldC);
+            case "DirectYieldValue" -> Optional.of(directYieldValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

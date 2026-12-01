@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AccountNumberField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AdditionalOrderFlagsField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AlgoIdField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BookTypeShortField;
+import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BookTypeField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BranchIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BrokerIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BuySellIndicatorField;
@@ -135,7 +135,7 @@ public final class OrderCancelInMessage implements Message {
     /**
      * This field should contain the type of order
      */
-    private final BookTypeShortField bookTypeShort = new BookTypeShortField();
+    private final BookTypeField bookType = new BookTypeField();
 
     /**
      * Buy/SellIndicator
@@ -290,7 +290,7 @@ public final class OrderCancelInMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(participantType), List.<Field>of(competitorPeriod), List.<Field>of(solicitorPeriod), List.<Field>of(modifiedCancelledBy), List.<Field>of(reasonCode), List.<Field>of(tokenNo), contractDesc.fields(), List.<Field>of(counterPartyBrokerId), List.<Field>of(closeoutFlag), List.<Field>of(orderType), List.<Field>of(orderNumber), List.<Field>of(accountNumber), List.<Field>of(bookTypeShort), List.<Field>of(buySellIndicator), List.<Field>of(disclosedVolume), List.<Field>of(disclosedVolumeRemaining), List.<Field>of(totalVolumeRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(goodTillDate), List.<Field>of(entryDateTime), List.<Field>of(minimumFillAonVolume), List.<Field>of(lastModified), List.<Field>of(stOrderFlags), List.<Field>of(branchId), List.<Field>of(traderId), List.<Field>of(brokerId), List.<Field>of(cOrdFiller), List.<Field>of(openClose), List.<Field>of(settlor), List.<Field>of(proClientIndicator), List.<Field>of(settlementPeriod), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag), List.<Field>of(reference), List.<Field>of(nnfField), List.<Field>of(mktReplay), List.<Field>of(pan), List.<Field>of(algoId), List.<Field>of(lastActivityReference)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(participantType), List.<Field>of(competitorPeriod), List.<Field>of(solicitorPeriod), List.<Field>of(modifiedCancelledBy), List.<Field>of(reasonCode), List.<Field>of(tokenNo), contractDesc.fields(), List.<Field>of(counterPartyBrokerId), List.<Field>of(closeoutFlag), List.<Field>of(orderType), List.<Field>of(orderNumber), List.<Field>of(accountNumber), List.<Field>of(bookType), List.<Field>of(buySellIndicator), List.<Field>of(disclosedVolume), List.<Field>of(disclosedVolumeRemaining), List.<Field>of(totalVolumeRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(goodTillDate), List.<Field>of(entryDateTime), List.<Field>of(minimumFillAonVolume), List.<Field>of(lastModified), List.<Field>of(stOrderFlags), List.<Field>of(branchId), List.<Field>of(traderId), List.<Field>of(brokerId), List.<Field>of(cOrdFiller), List.<Field>of(openClose), List.<Field>of(settlor), List.<Field>of(proClientIndicator), List.<Field>of(settlementPeriod), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag), List.<Field>of(reference), List.<Field>of(nnfField), List.<Field>of(mktReplay), List.<Field>of(pan), List.<Field>of(algoId), List.<Field>of(lastActivityReference)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -398,10 +398,10 @@ public final class OrderCancelInMessage implements Message {
     /**
      * This field should contain the type of order
      *
-     * @return the BookTypeShort field
+     * @return the BookType field
      */
-    public BookTypeShortField bookTypeShort() {
-        return bookTypeShort;
+    public BookTypeField bookType() {
+        return bookType;
     }
 
     /**
@@ -774,10 +774,10 @@ public final class OrderCancelInMessage implements Message {
             return false;
         }
         cursor += AccountNumberField.BYTE_LENGTH;
-        if (!bookTypeShort.parse(data, cursor)) {
+        if (!bookType.parse(data, cursor)) {
             return false;
         }
-        cursor += BookTypeShortField.BYTE_LENGTH;
+        cursor += BookTypeField.BYTE_LENGTH;
         if (!buySellIndicator.parse(data, cursor)) {
             return false;
         }
@@ -945,7 +945,7 @@ public final class OrderCancelInMessage implements Message {
         cursor = orderType.encode(data, cursor);
         cursor = orderNumber.encode(data, cursor);
         cursor = accountNumber.encode(data, cursor);
-        cursor = bookTypeShort.encode(data, cursor);
+        cursor = bookType.encode(data, cursor);
         cursor = buySellIndicator.encode(data, cursor);
         cursor = disclosedVolume.encode(data, cursor);
         cursor = disclosedVolumeRemaining.encode(data, cursor);
@@ -1079,7 +1079,7 @@ public final class OrderCancelInMessage implements Message {
             case "OrderType" -> Optional.of(orderType);
             case "OrderNumber" -> Optional.of(orderNumber);
             case "AccountNumber" -> Optional.of(accountNumber);
-            case "BookTypeShort" -> Optional.of(bookTypeShort);
+            case "BookType" -> Optional.of(bookType);
             case "BuySellIndicator" -> Optional.of(buySellIndicator);
             case "DisclosedVolume" -> Optional.of(disclosedVolume);
             case "DisclosedVolumeRemaining" -> Optional.of(disclosedVolumeRemaining);

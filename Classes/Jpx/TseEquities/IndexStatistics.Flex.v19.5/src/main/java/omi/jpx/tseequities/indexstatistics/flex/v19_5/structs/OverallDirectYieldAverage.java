@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonCField2;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DirectYieldAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonRateField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DirectYieldAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondSignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
@@ -33,7 +33,7 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     /**
      * Indicates the direct yield. The unit is 1/100%.
      */
-    private final DirectYieldAverageCField directYieldAverageC = new DirectYieldAverageCField();
+    private final DirectYieldAverageValueField directYieldAverageValue = new DirectYieldAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -43,7 +43,7 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     /**
      * Indicates the change in the final yield from the previous day.
      */
-    private final DayOnDayComparisonCField2 dayOnDayComparisonC = new DayOnDayComparisonCField2();
+    private final DayOnDayComparisonRateField dayOnDayComparisonRate = new DayOnDayComparisonRateField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -53,7 +53,7 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(directYieldAverageC, sign, dayOnDayComparisonC, secondSign);
+    private final List<Field> fields = List.of(directYieldAverageValue, sign, dayOnDayComparisonRate, secondSign);
 
     private byte[] buffer;
 
@@ -62,10 +62,10 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     /**
      * Indicates the direct yield. The unit is 1/100%.
      *
-     * @return the DirectYieldAverageC field
+     * @return the DirectYieldAverageValue field
      */
-    public DirectYieldAverageCField directYieldAverageC() {
-        return directYieldAverageC;
+    public DirectYieldAverageValueField directYieldAverageValue() {
+        return directYieldAverageValue;
     }
 
     /**
@@ -80,10 +80,10 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     /**
      * Indicates the change in the final yield from the previous day.
      *
-     * @return the DayOnDayComparisonC field
+     * @return the DayOnDayComparisonRate field
      */
-    public DayOnDayComparisonCField2 dayOnDayComparisonC() {
-        return dayOnDayComparisonC;
+    public DayOnDayComparisonRateField dayOnDayComparisonRate() {
+        return dayOnDayComparisonRate;
     }
 
     /**
@@ -132,18 +132,18 @@ public final class OverallDirectYieldAverage implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!directYieldAverageC.parse(data, cursor)) {
+        if (!directYieldAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += DirectYieldAverageCField.BYTE_LENGTH;
+        cursor += DirectYieldAverageValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
         cursor += SignField.BYTE_LENGTH;
-        if (!dayOnDayComparisonC.parse(data, cursor)) {
+        if (!dayOnDayComparisonRate.parse(data, cursor)) {
             return false;
         }
-        cursor += DayOnDayComparisonCField2.BYTE_LENGTH;
+        cursor += DayOnDayComparisonRateField.BYTE_LENGTH;
         return secondSign.parse(data, cursor);
     }
 
@@ -151,9 +151,9 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = directYieldAverageC.encode(data, cursor);
+        cursor = directYieldAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
-        cursor = dayOnDayComparisonC.encode(data, cursor);
+        cursor = dayOnDayComparisonRate.encode(data, cursor);
         cursor = secondSign.encode(data, cursor);
         return cursor;
     }
@@ -235,9 +235,9 @@ public final class OverallDirectYieldAverage implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "DirectYieldAverageC" -> Optional.of(directYieldAverageC);
+            case "DirectYieldAverageValue" -> Optional.of(directYieldAverageValue);
             case "Sign" -> Optional.of(sign);
-            case "DayOnDayComparisonC" -> Optional.of(dayOnDayComparisonC);
+            case "DayOnDayComparisonRate" -> Optional.of(dayOnDayComparisonRate);
             case "SecondSign" -> Optional.of(secondSign);
             default -> Optional.empty();
         };

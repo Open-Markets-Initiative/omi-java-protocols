@@ -48,7 +48,7 @@ public final class BidirectionalBusinessHeader implements GroupEntry {
     private final SendingTimeField sendingTime = new SendingTimeField();
 
     /**
-     * eventIndicator
+     * EventIndicator bit set
      */
     private final EventIndicatorField eventIndicator = new EventIndicatorField();
 
@@ -99,7 +99,7 @@ public final class BidirectionalBusinessHeader implements GroupEntry {
     }
 
     /**
-     * eventIndicator
+     * EventIndicator bit set
      *
      * @return the EventIndicator field
      */

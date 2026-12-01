@@ -26,7 +26,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.OrderQtyField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.PreventMatchField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.PriceField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SecurityIdField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.groups.OrderAllocationsEntry;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.groups.OrderAllocationsList;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.Field;
@@ -101,9 +101,9 @@ public final class NewOrderCrossMessage implements Message {
     private final GroupCntField groupCnt = new GroupCntField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Id Source
@@ -158,7 +158,7 @@ public final class NewOrderCrossMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, price, orderQty, numberOfNewOrderCrossBitfields, newOrderCrossBitfield1, newOrderCrossBitfield2, newOrderCrossBitfield3, groupCnt, symbolAlphanumeric, idSource, securityId, liquidityProvision, preventMatch, autoMatch, autoMatchPrice, lastPriority, drillThruProtection, extExecInst);
+    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, price, orderQty, numberOfNewOrderCrossBitfields, newOrderCrossBitfield1, newOrderCrossBitfield2, newOrderCrossBitfield3, groupCnt, symbolLong, idSource, securityId, liquidityProvision, preventMatch, autoMatch, autoMatchPrice, lastPriority, drillThruProtection, extExecInst);
 
     private byte[] buffer;
 
@@ -255,12 +255,12 @@ public final class NewOrderCrossMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -389,13 +389,13 @@ public final class NewOrderCrossMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfNewOrderCrossBitfields.value() >= 1L) && (newOrderCrossBitfield1Present() && newOrderCrossBitfield1.newOrderCrossBitfield1Symbol());
     }
 
@@ -499,7 +499,7 @@ public final class NewOrderCrossMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != newOrderCrossBitfield1 || newOrderCrossBitfield1Present()) && (field != newOrderCrossBitfield2 || newOrderCrossBitfield2Present()) && (field != newOrderCrossBitfield3 || newOrderCrossBitfield3Present()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != extExecInst || extExecInstPresent());
+        return (field != newOrderCrossBitfield1 || newOrderCrossBitfield1Present()) && (field != newOrderCrossBitfield2 || newOrderCrossBitfield2Present()) && (field != newOrderCrossBitfield3 || newOrderCrossBitfield3Present()) && (field != symbolLong || symbolLongPresent()) && (field != idSource || idSourcePresent()) && (field != securityId || securityIdPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != extExecInst || extExecInstPresent());
     }
 
     /**
@@ -517,7 +517,7 @@ public final class NewOrderCrossMessage implements Message {
     @Override
     public int byteLength() {
         giveEntryInputs();
-        return MINIMUM_BYTE_LENGTH + (newOrderCrossBitfield1Present() ? NewOrderCrossBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossBitfield2Present() ? NewOrderCrossBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossBitfield3Present() ? NewOrderCrossBitfield3Field.BYTE_LENGTH : 0) + orderAllocations.byteLength() + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (newOrderCrossBitfield1Present() ? NewOrderCrossBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossBitfield2Present() ? NewOrderCrossBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossBitfield3Present() ? NewOrderCrossBitfield3Field.BYTE_LENGTH : 0) + orderAllocations.byteLength() + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (idSourcePresent() ? IdSourceField.BYTE_LENGTH : 0) + (securityIdPresent() ? SecurityIdField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -620,11 +620,11 @@ public final class NewOrderCrossMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -727,8 +727,8 @@ public final class NewOrderCrossMessage implements Message {
         if (newOrderCrossBitfield3Present() != newOrderCrossBitfield3.hasValue()) {
             throw new IllegalStateException(newOrderCrossBitfield3.hasValue() ? "newOrderCrossBitfield3 holds a value the fields before it leave off the wire" : "newOrderCrossBitfield3 holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (idSourcePresent() != idSource.hasValue()) {
             throw new IllegalStateException(idSource.hasValue() ? "idSource holds a value the fields before it leave off the wire" : "idSource holds no value, though the fields before it put it on the wire");
@@ -775,8 +775,8 @@ public final class NewOrderCrossMessage implements Message {
         }
         cursor = groupCnt.encode(data, cursor);
         cursor = orderAllocations.encode(data, cursor);
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (idSourcePresent()) {
             cursor = idSource.encode(data, cursor);
@@ -912,8 +912,8 @@ public final class NewOrderCrossMessage implements Message {
         if (!orderAllocations.isDecoded()) {
             return Optional.of(orderAllocations.failedEntry().flatMap(OrderAllocationsEntry::failedAt).orElse(groupCnt));
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (idSourcePresent() && !idSource.isDecoded()) {
             return Optional.of(idSource);
@@ -963,7 +963,7 @@ public final class NewOrderCrossMessage implements Message {
             case "NewOrderCrossBitfield2" -> Optional.of(newOrderCrossBitfield2);
             case "NewOrderCrossBitfield3" -> Optional.of(newOrderCrossBitfield3);
             case "GroupCnt" -> Optional.of(groupCnt);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "IdSource" -> Optional.of(idSource);
             case "SecurityId" -> Optional.of(securityId);
             case "LiquidityProvision" -> Optional.of(liquidityProvision);

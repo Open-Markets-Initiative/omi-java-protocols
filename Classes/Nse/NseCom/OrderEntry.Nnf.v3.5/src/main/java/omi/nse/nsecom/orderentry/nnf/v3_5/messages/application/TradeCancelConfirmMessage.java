@@ -12,7 +12,6 @@ import omi.nse.nsecom.orderentry.nnf.v3_5.fields.ActivityTimeField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.ActivityTypeField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AdditionalOrderFlagsField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AlgoIdField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BookTypeCharField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BrokerIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BuySellIndicatorField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.CounterBrokerIdField;
@@ -39,6 +38,7 @@ import omi.nse.nsecom.orderentry.nnf.v3_5.fields.RemainingVolumeField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.ResponseOrderNumberField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.StOrderFlagsField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.TokenField;
+import omi.nse.nsecom.orderentry.nnf.v3_5.fields.TradeBookTypeField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.TraderNumberField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.VolumeFilledTodayField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.structs.ContractDesc;
@@ -188,7 +188,7 @@ public final class TradeCancelConfirmMessage implements Message {
     /**
      * This field should contain the type of order
      */
-    private final BookTypeCharField bookTypeChar = new BookTypeCharField();
+    private final TradeBookTypeField tradeBookType = new TradeBookTypeField();
 
     /**
      * This field should contain a new volume which must be a multiple of the board lot and of tick size
@@ -248,7 +248,7 @@ public final class TradeCancelConfirmMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(responseOrderNumber), List.<Field>of(brokerId), List.<Field>of(traderNumber), List.<Field>of(accountNumber), List.<Field>of(buySellIndicator), List.<Field>of(originalVolume), List.<Field>of(disclosedVolume), List.<Field>of(remainingVolume), List.<Field>of(disclosedVolumeRemaining), List.<Field>of(price), List.<Field>of(stOrderFlags), List.<Field>of(goodTillDate), List.<Field>of(fillNumber), List.<Field>of(fillQuantity), List.<Field>of(fillPrice), List.<Field>of(volumeFilledToday), List.<Field>of(activityType), List.<Field>of(activityTime), List.<Field>of(counterTraderOrderNumber), List.<Field>of(counterBrokerId), List.<Field>of(token), contractDesc.fields(), List.<Field>of(openClose), List.<Field>of(oldOpenClose), List.<Field>of(bookTypeChar), List.<Field>of(newVolume), List.<Field>of(oldAccountNumber), List.<Field>of(participant), List.<Field>of(oldParticipant), List.<Field>of(additionalOrderFlags), List.<Field>of(giveUpTrade), List.<Field>of(pan), List.<Field>of(oldPan), List.<Field>of(algoId), List.<Field>of(lastActivityReference)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(responseOrderNumber), List.<Field>of(brokerId), List.<Field>of(traderNumber), List.<Field>of(accountNumber), List.<Field>of(buySellIndicator), List.<Field>of(originalVolume), List.<Field>of(disclosedVolume), List.<Field>of(remainingVolume), List.<Field>of(disclosedVolumeRemaining), List.<Field>of(price), List.<Field>of(stOrderFlags), List.<Field>of(goodTillDate), List.<Field>of(fillNumber), List.<Field>of(fillQuantity), List.<Field>of(fillPrice), List.<Field>of(volumeFilledToday), List.<Field>of(activityType), List.<Field>of(activityTime), List.<Field>of(counterTraderOrderNumber), List.<Field>of(counterBrokerId), List.<Field>of(token), contractDesc.fields(), List.<Field>of(openClose), List.<Field>of(oldOpenClose), List.<Field>of(tradeBookType), List.<Field>of(newVolume), List.<Field>of(oldAccountNumber), List.<Field>of(participant), List.<Field>of(oldParticipant), List.<Field>of(additionalOrderFlags), List.<Field>of(giveUpTrade), List.<Field>of(pan), List.<Field>of(oldPan), List.<Field>of(algoId), List.<Field>of(lastActivityReference)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -464,10 +464,10 @@ public final class TradeCancelConfirmMessage implements Message {
     /**
      * This field should contain the type of order
      *
-     * @return the BookTypeChar field
+     * @return the TradeBookType field
      */
-    public BookTypeCharField bookTypeChar() {
-        return bookTypeChar;
+    public TradeBookTypeField tradeBookType() {
+        return tradeBookType;
     }
 
     /**
@@ -714,10 +714,10 @@ public final class TradeCancelConfirmMessage implements Message {
             return false;
         }
         cursor += OldOpenCloseField.BYTE_LENGTH;
-        if (!bookTypeChar.parse(data, cursor)) {
+        if (!tradeBookType.parse(data, cursor)) {
             return false;
         }
-        cursor += BookTypeCharField.BYTE_LENGTH;
+        cursor += TradeBookTypeField.BYTE_LENGTH;
         cursor += 1; // padding
         if (!newVolume.parse(data, cursor)) {
             return false;
@@ -806,7 +806,7 @@ public final class TradeCancelConfirmMessage implements Message {
         cursor = contractDesc.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
         cursor = oldOpenClose.encode(data, cursor);
-        cursor = bookTypeChar.encode(data, cursor);
+        cursor = tradeBookType.encode(data, cursor);
         if (buffer != null && buffer.length >= 128) {
             System.arraycopy(buffer, 127, data, cursor, 1); // padding
         } else {
@@ -951,7 +951,7 @@ public final class TradeCancelConfirmMessage implements Message {
             case "Token" -> Optional.of(token);
             case "OpenClose" -> Optional.of(openClose);
             case "OldOpenClose" -> Optional.of(oldOpenClose);
-            case "BookTypeChar" -> Optional.of(bookTypeChar);
+            case "TradeBookType" -> Optional.of(tradeBookType);
             case "NewVolume" -> Optional.of(newVolume);
             case "OldAccountNumber" -> Optional.of(oldAccountNumber);
             case "Participant" -> Optional.of(participant);

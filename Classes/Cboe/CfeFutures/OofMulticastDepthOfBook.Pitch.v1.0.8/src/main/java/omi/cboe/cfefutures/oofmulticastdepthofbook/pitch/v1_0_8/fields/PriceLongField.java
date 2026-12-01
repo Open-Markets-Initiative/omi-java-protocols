@@ -1,7 +1,6 @@
 package omi.cboe.cfefutures.oofmulticastdepthofbook.pitch.v1_0_8.fields;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Objects;
 import omi.cboe.cfefutures.oofmulticastdepthofbook.pitch.v1_0_8.types.ByteOps;
@@ -12,7 +11,7 @@ import omi.cboe.cfefutures.oofmulticastdepthofbook.pitch.v1_0_8.types.PrintOptio
 /**
  * The limit order price.
  *
- * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-4.</p>
  */
 public final class PriceLongField extends Field {
 
@@ -94,8 +93,8 @@ public final class PriceLongField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
-        this.value = new BigDecimal(new BigInteger(Long.toUnsignedString(rawValue)), SCALE);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;
     }

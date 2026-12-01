@@ -187,7 +187,7 @@ public final class RoundTrip {
         random(wire, random, 5);
         random(wire, random, 8);
         random(wire, random, 8);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 8);
@@ -197,7 +197,7 @@ public final class RoundTrip {
 
     private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 1);
@@ -218,7 +218,7 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 4);
         random(wire, random, 20);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
         }

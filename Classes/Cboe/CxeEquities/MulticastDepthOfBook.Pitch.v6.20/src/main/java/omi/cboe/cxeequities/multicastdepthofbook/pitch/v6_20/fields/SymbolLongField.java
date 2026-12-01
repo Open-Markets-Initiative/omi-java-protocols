@@ -7,16 +7,16 @@ import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_20.types.FieldKind;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_20.types.PrintOptions;
 
 /**
- * Symbol in ISIN
+ * Symbol right padded with spaces
  *
- * <p>A 12-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
+ * <p>A 8-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */
 public final class SymbolLongField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 12;
+    public static final int BYTE_LENGTH = 8;
 
     /**
      * This field's declared name.

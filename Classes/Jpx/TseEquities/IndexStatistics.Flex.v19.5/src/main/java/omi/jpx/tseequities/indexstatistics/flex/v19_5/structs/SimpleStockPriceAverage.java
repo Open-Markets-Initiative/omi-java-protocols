@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleStockPriceAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleStockPriceAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.UnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -37,7 +37,7 @@ public final class SimpleStockPriceAverage implements GroupEntry {
     /**
      * Indicates the simple stock price average. The unit used for the computation is 1/100 yen (i.e., sen).
      */
-    private final SimpleStockPriceAverageCField simpleStockPriceAverageC = new SimpleStockPriceAverageCField();
+    private final SimpleStockPriceAverageValueField simpleStockPriceAverageValue = new SimpleStockPriceAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -47,7 +47,7 @@ public final class SimpleStockPriceAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, simpleStockPriceAverageC, sign);
+    private final List<Field> fields = List.of(unitFlag, simpleStockPriceAverageValue, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class SimpleStockPriceAverage implements GroupEntry {
     /**
      * Indicates the simple stock price average. The unit used for the computation is 1/100 yen (i.e., sen).
      *
-     * @return the SimpleStockPriceAverageC field
+     * @return the SimpleStockPriceAverageValue field
      */
-    public SimpleStockPriceAverageCField simpleStockPriceAverageC() {
-        return simpleStockPriceAverageC;
+    public SimpleStockPriceAverageValueField simpleStockPriceAverageValue() {
+        return simpleStockPriceAverageValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class SimpleStockPriceAverage implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!simpleStockPriceAverageC.parse(data, cursor)) {
+        if (!simpleStockPriceAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += SimpleStockPriceAverageCField.BYTE_LENGTH;
+        cursor += SimpleStockPriceAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class SimpleStockPriceAverage implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = simpleStockPriceAverageC.encode(data, cursor);
+        cursor = simpleStockPriceAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class SimpleStockPriceAverage implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "SimpleStockPriceAverageC" -> Optional.of(simpleStockPriceAverageC);
+            case "SimpleStockPriceAverageValue" -> Optional.of(simpleStockPriceAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

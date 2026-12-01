@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OpenCloseField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OrderQtyLongField;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SideField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField2;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SymbolShortField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.types.GroupEntry;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.types.PrintOptions;
@@ -41,7 +41,7 @@ public final class QuoteEntry implements GroupEntry {
     /**
      * Cboe native identifier
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell
@@ -54,19 +54,19 @@ public final class QuoteEntry implements GroupEntry {
     private final OpenCloseField openClose = new OpenCloseField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      */
-    private final OrderQtyBinaryField orderQtyBinary = new OrderQtyBinaryField();
+    private final OrderQtyLongField orderQtyLong = new OrderQtyLongField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolAlphanumeric, side, openClose, priceBinaryPrice, orderQtyBinary);
+    private final List<Field> fields = List.of(symbolShort, side, openClose, priceLong, orderQtyLong);
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class QuoteEntry implements GroupEntry {
     /**
      * Cboe native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -100,21 +100,21 @@ public final class QuoteEntry implements GroupEntry {
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyLong field
      */
-    public OrderQtyBinaryField orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyLongField orderQtyLong() {
+        return orderQtyLong;
     }
 
     @Override
@@ -154,10 +154,10 @@ public final class QuoteEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -166,14 +166,14 @@ public final class QuoteEntry implements GroupEntry {
             return false;
         }
         cursor += OpenCloseField.BYTE_LENGTH;
-        if (!priceBinaryPrice.parse(data, cursor)) {
+        if (!priceLong.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceBinaryPriceField.BYTE_LENGTH;
-        if (!orderQtyBinary.parse(data, cursor)) {
+        cursor += PriceLongField.BYTE_LENGTH;
+        if (!orderQtyLong.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyBinaryField.BYTE_LENGTH;
+        cursor += OrderQtyLongField.BYTE_LENGTH;
 
         return true;
     }
@@ -182,11 +182,11 @@ public final class QuoteEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
-        cursor = priceBinaryPrice.encode(data, cursor);
-        cursor = orderQtyBinary.encode(data, cursor);
+        cursor = priceLong.encode(data, cursor);
+        cursor = orderQtyLong.encode(data, cursor);
         if (buffer != null && buffer.length >= 32) {
             System.arraycopy(buffer, 20, data, cursor, 12); // padding
         } else {
@@ -273,11 +273,11 @@ public final class QuoteEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "Side" -> Optional.of(side);
             case "OpenClose" -> Optional.of(openClose);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
+            case "PriceLong" -> Optional.of(priceLong);
+            case "OrderQtyLong" -> Optional.of(orderQtyLong);
             default -> Optional.empty();
         };
     }

@@ -10,14 +10,14 @@ import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderStatusField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDInt64NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RejectResponseToField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
@@ -55,22 +55,22 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumNullField ordTypeOrderTypeEnumNull = new OrdTypeOrderTypeEnumNullField();
+    private final OrdTypeOptionalField ordTypeOptional = new OrdTypeOptionalField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * origClOrdID
      */
-    private final OrigClOrdIDInt64NullField origClOrdIDInt64Null = new OrigClOrdIDInt64NullField();
+    private final OrigClOrdIDOptionalField origClOrdIDOptional = new OrigClOrdIDOptionalField();
 
     /**
      * orderStatus
@@ -115,7 +115,7 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbolInt), List.<Field>of(ordTypeOrderTypeEnumNull), List.<Field>of(sideSideEnum), origOrderId.fields(), List.<Field>of(origClOrdIDInt64Null), List.<Field>of(orderStatus), List.<Field>of(rejectResponseTo), List.<Field>of(rejectReason), List.<Field>of(exchangeCode), List.<Field>of(memo), List.<Field>of(text)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordTypeOptional), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIDOptional), List.<Field>of(orderStatus), List.<Field>of(rejectResponseTo), List.<Field>of(rejectReason), List.<Field>of(exchangeCode), List.<Field>of(memo), List.<Field>of(text)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -142,37 +142,37 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnumNull field
+     * @return the OrdTypeOptional field
      */
-    public OrdTypeOrderTypeEnumNullField ordTypeOrderTypeEnumNull() {
-        return ordTypeOrderTypeEnumNull;
+    public OrdTypeOptionalField ordTypeOptional() {
+        return ordTypeOptional;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
      * origClOrdID
      *
-     * @return the OrigClOrdIDInt64Null field
+     * @return the OrigClOrdIDOptional field
      */
-    public OrigClOrdIDInt64NullField origClOrdIDInt64Null() {
-        return origClOrdIDInt64Null;
+    public OrigClOrdIDOptionalField origClOrdIDOptional() {
+        return origClOrdIDOptional;
     }
 
     /**
@@ -270,7 +270,7 @@ public final class ExecutionReportRejectMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -306,26 +306,26 @@ public final class ExecutionReportRejectMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnumNull.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!ordTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumNullField.BYTE_LENGTH;
-        if (!sideSideEnum.parse(data, cursor)) {
+        cursor += OrdTypeOptionalField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumField.BYTE_LENGTH;
+        cursor += SideField.BYTE_LENGTH;
         if (!origOrderId.parseFrom(data, cursor, end - 145)) {
             return false;
         }
         cursor += origOrderId.byteLength();
-        if (!origClOrdIDInt64Null.parse(data, cursor)) {
+        if (!origClOrdIDOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrigClOrdIDInt64NullField.BYTE_LENGTH;
+        cursor += OrigClOrdIDOptionalField.BYTE_LENGTH;
         if (!orderStatus.parse(data, cursor)) {
             return false;
         }
@@ -356,11 +356,11 @@ public final class ExecutionReportRejectMessage implements Message {
         cursor = originatorUserId.encode(data, cursor);
         cursor = execIDOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnumNull.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = ordTypeOptional.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
-        cursor = origClOrdIDInt64Null.encode(data, cursor);
+        cursor = origClOrdIDOptional.encode(data, cursor);
         cursor = orderStatus.encode(data, cursor);
         cursor = rejectResponseTo.encode(data, cursor);
         cursor = rejectReason.encode(data, cursor);
@@ -451,10 +451,10 @@ public final class ExecutionReportRejectMessage implements Message {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "OrdTypeOrderTypeEnumNull" -> Optional.of(ordTypeOrderTypeEnumNull);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
-            case "OrigClOrdIDInt64Null" -> Optional.of(origClOrdIDInt64Null);
+            case "Symbol" -> Optional.of(symbol);
+            case "OrdTypeOptional" -> Optional.of(ordTypeOptional);
+            case "Side" -> Optional.of(side);
+            case "OrigClOrdIDOptional" -> Optional.of(origClOrdIDOptional);
             case "OrderStatus" -> Optional.of(orderStatus);
             case "RejectResponseTo" -> Optional.of(rejectResponseTo);
             case "RejectReason" -> Optional.of(rejectReason);

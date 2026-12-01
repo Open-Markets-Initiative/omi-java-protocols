@@ -27,7 +27,12 @@ public enum MassCancelRejectReason {
     /**
      * Other
      */
-    OTHER((short) 99, "Other");
+    OTHER((short) 99, "Other"),
+
+    /**
+     * massCancelRejectReason
+     */
+    NO_VALUE((short) 255, "massCancelRejectReason");
 
     private final short wire;
 
@@ -68,6 +73,7 @@ public enum MassCancelRejectReason {
             case 6 -> Optional.of(INVALID_TRADING_SESSION);
             case 7 -> Optional.of(INVALID_MARKET);
             case 99 -> Optional.of(OTHER);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

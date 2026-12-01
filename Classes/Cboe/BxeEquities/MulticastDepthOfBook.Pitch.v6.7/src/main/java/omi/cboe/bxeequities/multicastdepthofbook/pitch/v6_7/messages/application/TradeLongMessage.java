@@ -12,7 +12,7 @@ import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.OrderIdField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.PriceLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.SharesLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.SideIndicatorField;
-import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.SymbolShortField;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.SymbolLongField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.fields.TimeOffsetField;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.structs.TradeFlags;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_7.types.Field;
@@ -59,7 +59,7 @@ public final class TradeLongMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * The limit order price
@@ -79,7 +79,7 @@ public final class TradeLongMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(orderId), List.<Field>of(sideIndicator), List.<Field>of(sharesLong), List.<Field>of(symbolShort), List.<Field>of(priceLong), List.<Field>of(executionId), tradeFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(orderId), List.<Field>of(sideIndicator), List.<Field>of(sharesLong), List.<Field>of(symbolLong), List.<Field>of(priceLong), List.<Field>of(executionId), tradeFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -124,10 +124,10 @@ public final class TradeLongMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -220,10 +220,10 @@ public final class TradeLongMessage implements Message {
             return false;
         }
         cursor += SharesLongField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!priceLong.parse(data, cursor)) {
             return false;
         }
@@ -243,7 +243,7 @@ public final class TradeLongMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = sideIndicator.encode(data, cursor);
         cursor = sharesLong.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = priceLong.encode(data, cursor);
         cursor = executionId.encode(data, cursor);
         cursor = tradeFlags.encode(data, cursor);
@@ -332,7 +332,7 @@ public final class TradeLongMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "SideIndicator" -> Optional.of(sideIndicator);
             case "SharesLong" -> Optional.of(sharesLong);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PriceLong" -> Optional.of(priceLong);
             case "ExecutionId" -> Optional.of(executionId);
             default -> Optional.empty();

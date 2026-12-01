@@ -52,39 +52,12 @@ public final class FlagsField extends Field {
     }
 
     /**
-     * Unused FlagsSet 0
+     * 4 unused bits
      *
-     * @return bit 0 of the container
+     * @return bits 0 through 3 of the container
      */
-    public boolean unusedFlagsSet0() {
-        return (value & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 1
-     *
-     * @return bit 1 of the container
-     */
-    public boolean unusedFlagsSet1() {
-        return ((value >>> 1) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 2
-     *
-     * @return bit 2 of the container
-     */
-    public boolean unusedFlagsSet2() {
-        return ((value >>> 2) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 3
-     *
-     * @return bit 3 of the container
-     */
-    public boolean unusedFlagsSet3() {
-        return ((value >>> 3) & 1L) != 0L;
+    public int unusedBits1To() {
+        return (int) (value & 0xFL);
     }
 
     /**
@@ -106,21 +79,12 @@ public final class FlagsField extends Field {
     }
 
     /**
-     * Unused FlagsSet 6
+     * 2 unused bits
      *
-     * @return bit 6 of the container
+     * @return bits 6 through 7 of the container
      */
-    public boolean unusedFlagsSet6() {
-        return ((value >>> 6) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 7
-     *
-     * @return bit 7 of the container
-     */
-    public boolean unusedFlagsSet7() {
-        return ((value >>> 7) & 1L) != 0L;
+    public int unusedBits7To() {
+        return (int) ((value >>> 6) & 0x3L);
     }
 
     /**
@@ -133,84 +97,12 @@ public final class FlagsField extends Field {
     }
 
     /**
-     * Unused FlagsSet 9
+     * 9 unused bits
      *
-     * @return bit 9 of the container
+     * @return bits 9 through 17 of the container
      */
-    public boolean unusedFlagsSet9() {
-        return ((value >>> 9) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 10
-     *
-     * @return bit 10 of the container
-     */
-    public boolean unusedFlagsSet10() {
-        return ((value >>> 10) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 11
-     *
-     * @return bit 11 of the container
-     */
-    public boolean unusedFlagsSet11() {
-        return ((value >>> 11) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 12
-     *
-     * @return bit 12 of the container
-     */
-    public boolean unusedFlagsSet12() {
-        return ((value >>> 12) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 13
-     *
-     * @return bit 13 of the container
-     */
-    public boolean unusedFlagsSet13() {
-        return ((value >>> 13) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 14
-     *
-     * @return bit 14 of the container
-     */
-    public boolean unusedFlagsSet14() {
-        return ((value >>> 14) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 15
-     *
-     * @return bit 15 of the container
-     */
-    public boolean unusedFlagsSet15() {
-        return ((value >>> 15) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 16
-     *
-     * @return bit 16 of the container
-     */
-    public boolean unusedFlagsSet16() {
-        return ((value >>> 16) & 1L) != 0L;
-    }
-
-    /**
-     * Unused FlagsSet 17
-     *
-     * @return bit 17 of the container
-     */
-    public boolean unusedFlagsSet17() {
-        return ((value >>> 17) & 1L) != 0L;
+    public int unusedBits10To() {
+        return (int) ((value >>> 9) & 0x1FFL);
     }
 
     /**
@@ -236,7 +128,7 @@ public final class FlagsField extends Field {
      *
      * @return bits 20 through 63 of the container
      */
-    public long reserved() {
+    public long reserved21To() {
         return ((value >>> 20) & 0xFFFFFFFFFFFL);
     }
 

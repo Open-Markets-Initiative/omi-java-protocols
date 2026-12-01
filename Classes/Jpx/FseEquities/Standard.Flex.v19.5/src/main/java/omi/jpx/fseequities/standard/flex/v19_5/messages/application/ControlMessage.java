@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.ReservedField;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.StartEndFlagField;
 import omi.jpx.fseequities.standard.flex.v19_5.fields.TestModeFlagField;
-import omi.jpx.fseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.fseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.fseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.fseequities.standard.flex.v19_5.types.Message;
 import omi.jpx.fseequities.standard.flex.v19_5.types.PrintOptions;
@@ -49,12 +49,12 @@ public final class ControlMessage implements Message {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved, testModeFlag, startEndFlag, timeC);
+    private final List<Field> fields = List.of(reserved, testModeFlag, startEndFlag, time);
 
     private byte[] buffer;
 
@@ -90,10 +90,10 @@ public final class ControlMessage implements Message {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     @Override
@@ -155,7 +155,7 @@ public final class ControlMessage implements Message {
             return false;
         }
         cursor += StartEndFlagField.BYTE_LENGTH;
-        return timeC.parse(data, cursor);
+        return time.parse(data, cursor);
     }
 
     @Override
@@ -165,7 +165,7 @@ public final class ControlMessage implements Message {
         cursor = reserved.encode(data, cursor);
         cursor = testModeFlag.encode(data, cursor);
         cursor = startEndFlag.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         return cursor;
     }
 
@@ -249,7 +249,7 @@ public final class ControlMessage implements Message {
             case "Reserved" -> Optional.of(reserved);
             case "TestModeFlag" -> Optional.of(testModeFlag);
             case "StartEndFlag" -> Optional.of(startEndFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             default -> Optional.empty();
         };
     }

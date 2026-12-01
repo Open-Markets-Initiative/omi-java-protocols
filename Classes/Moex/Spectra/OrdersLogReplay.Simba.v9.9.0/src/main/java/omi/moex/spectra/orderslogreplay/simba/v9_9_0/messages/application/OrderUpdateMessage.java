@@ -6,9 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntryIdIntField;
-import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntryPxDecimalField;
-import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntrySizeIntField;
+import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntryIdField;
+import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntryPxField;
+import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntrySizeField;
 import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdEntryTypeField;
 import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdFlags2Field;
 import omi.moex.spectra.orderslogreplay.simba.v9_9_0.fields.MdFlagsField;
@@ -39,17 +39,17 @@ public final class OrderUpdateMessage implements Message {
     /**
      * MDEntryID
      */
-    private final MdEntryIdIntField mdEntryIdInt = new MdEntryIdIntField();
+    private final MdEntryIdField mdEntryId = new MdEntryIdField();
 
     /**
      * MDEntryPx
      */
-    private final MdEntryPxDecimalField mdEntryPxDecimal = new MdEntryPxDecimalField();
+    private final MdEntryPxField mdEntryPx = new MdEntryPxField();
 
     /**
      * MDEntrySize
      */
-    private final MdEntrySizeIntField mdEntrySizeInt = new MdEntrySizeIntField();
+    private final MdEntrySizeField mdEntrySize = new MdEntrySizeField();
 
     /**
      * MDFlagsSet bit set
@@ -84,7 +84,7 @@ public final class OrderUpdateMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryIdInt, mdEntryPxDecimal, mdEntrySizeInt, mdFlags, mdFlags2, securityId, rptSeq, mdUpdateAction, mdEntryType);
+    private final List<Field> fields = List.of(mdEntryId, mdEntryPx, mdEntrySize, mdFlags, mdFlags2, securityId, rptSeq, mdUpdateAction, mdEntryType);
 
     private byte[] buffer;
 
@@ -93,28 +93,28 @@ public final class OrderUpdateMessage implements Message {
     /**
      * MDEntryID
      *
-     * @return the MdEntryIdInt field
+     * @return the MdEntryId field
      */
-    public MdEntryIdIntField mdEntryIdInt() {
-        return mdEntryIdInt;
+    public MdEntryIdField mdEntryId() {
+        return mdEntryId;
     }
 
     /**
      * MDEntryPx
      *
-     * @return the MdEntryPxDecimal field
+     * @return the MdEntryPx field
      */
-    public MdEntryPxDecimalField mdEntryPxDecimal() {
-        return mdEntryPxDecimal;
+    public MdEntryPxField mdEntryPx() {
+        return mdEntryPx;
     }
 
     /**
      * MDEntrySize
      *
-     * @return the MdEntrySizeInt field
+     * @return the MdEntrySize field
      */
-    public MdEntrySizeIntField mdEntrySizeInt() {
-        return mdEntrySizeInt;
+    public MdEntrySizeField mdEntrySize() {
+        return mdEntrySize;
     }
 
     /**
@@ -218,18 +218,18 @@ public final class OrderUpdateMessage implements Message {
         }
 
         int cursor = offset;
-        if (!mdEntryIdInt.parse(data, cursor)) {
+        if (!mdEntryId.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntryIdIntField.BYTE_LENGTH;
-        if (!mdEntryPxDecimal.parse(data, cursor)) {
+        cursor += MdEntryIdField.BYTE_LENGTH;
+        if (!mdEntryPx.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntryPxDecimalField.BYTE_LENGTH;
-        if (!mdEntrySizeInt.parse(data, cursor)) {
+        cursor += MdEntryPxField.BYTE_LENGTH;
+        if (!mdEntrySize.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntrySizeIntField.BYTE_LENGTH;
+        cursor += MdEntrySizeField.BYTE_LENGTH;
         if (!mdFlags.parse(data, cursor)) {
             return false;
         }
@@ -257,9 +257,9 @@ public final class OrderUpdateMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = mdEntryIdInt.encode(data, cursor);
-        cursor = mdEntryPxDecimal.encode(data, cursor);
-        cursor = mdEntrySizeInt.encode(data, cursor);
+        cursor = mdEntryId.encode(data, cursor);
+        cursor = mdEntryPx.encode(data, cursor);
+        cursor = mdEntrySize.encode(data, cursor);
         cursor = mdFlags.encode(data, cursor);
         cursor = mdFlags2.encode(data, cursor);
         cursor = securityId.encode(data, cursor);
@@ -346,9 +346,9 @@ public final class OrderUpdateMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryIdInt" -> Optional.of(mdEntryIdInt);
-            case "MdEntryPxDecimal" -> Optional.of(mdEntryPxDecimal);
-            case "MdEntrySizeInt" -> Optional.of(mdEntrySizeInt);
+            case "MdEntryId" -> Optional.of(mdEntryId);
+            case "MdEntryPx" -> Optional.of(mdEntryPx);
+            case "MdEntrySize" -> Optional.of(mdEntrySize);
             case "MdFlags" -> Optional.of(mdFlags);
             case "MdFlags2" -> Optional.of(mdFlags2);
             case "SecurityId" -> Optional.of(securityId);

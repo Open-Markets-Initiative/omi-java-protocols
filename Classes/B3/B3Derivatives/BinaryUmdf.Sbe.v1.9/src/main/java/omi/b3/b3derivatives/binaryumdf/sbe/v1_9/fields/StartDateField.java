@@ -1,6 +1,7 @@
 package omi.b3.b3derivatives.binaryumdf.sbe.v1_9.fields;
 
 import java.util.Objects;
+import omi.b3.b3derivatives.binaryumdf.sbe.v1_9.enums.StartDate;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_9.types.ByteOps;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_9.types.Field;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_9.types.FieldKind;
@@ -26,25 +27,40 @@ public final class StartDateField extends Field {
      */
     public static final boolean LITTLE_ENDIAN = true;
 
-    private int value;
+    private StartDate value;
 
     /**
-     * Returns the decoded value.
-     *
-     * @return the decoded value, zero when the field has not decoded
+     * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
      */
-    public int value() {
+    private int rawValue;
+
+    /**
+     * Returns the declared value this field decoded to.
+     *
+     * @return the decoded value, or null when the field has not decoded or holds an undeclared value
+     */
+    public StartDate value() {
         return value;
     }
 
     /**
-     * Sets the value to encode.
+     * Sets the value, deriving the wire encoding from it.
      *
-     * @param value the value to encode
+     * @param value the value to encode, or null to clear the field
      */
-    public void value(int value) {
+    public void value(StartDate value) {
         this.value = value;
-        markSet(true);
+        this.rawValue = value == null ? 0 : value.wire();
+        markSet(value != null);
+    }
+
+    /**
+     * Returns the undecoded wire value.
+     *
+     * @return the value exactly as it appeared on the wire
+     */
+    public int rawValue() {
+        return rawValue;
     }
 
     @Override
@@ -54,7 +70,7 @@ public final class StartDateField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.SIGNED_INTEGER;
+        return FieldKind.ENUM;
     }
 
     @Override
@@ -68,7 +84,8 @@ public final class StartDateField extends Field {
             return false;
         }
 
-        this.value = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.rawValue = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = StartDate.fromWire(rawValue).orElse(null);
         markDecoded(data, offset);
         return true;
     }
@@ -76,14 +93,27 @@ public final class StartDateField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, value, LITTLE_ENDIAN);
+        ByteOps.put(data, offset, BYTE_LENGTH, rawValue, LITTLE_ENDIAN);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = 0;
+        this.value = null;
+        this.rawValue = 0;
+    }
+
+    /**
+     * Returns whether the decoded wire value is one the protocol declares.
+     *
+     * <p>An undeclared value still decodes: the wire encoding is available from {@link #rawValue()} and re-encodes unchanged.</p>
+     *
+     * @return true when the value is a declared one
+     */
+    @Override
+    public boolean isRecognized() {
+        return hasValue() && value != null;
     }
 
     @Override
@@ -94,7 +124,11 @@ public final class StartDateField extends Field {
             return;
         }
 
-        builder.append(value);
+        if (value == null) {
+            builder.append("<undeclared ").append(rawValue).append('>');
+        } else {
+            builder.append(value.name());
+        }
     }
 
     @Override
@@ -105,11 +139,11 @@ public final class StartDateField extends Field {
         if (!(other instanceof StartDateField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && value == field.value;
+        return hasValue() == field.hasValue() && rawValue == field.rawValue;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), value);
+        return Objects.hash(hasValue(), rawValue);
     }
 }

@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.byxequities.summarydepth.csdp.v1_0_4.fields.LastUpdateTimestampField;
-import omi.cboe.byxequities.summarydepth.csdp.v1_0_4.fields.ReservedField;
 import omi.cboe.byxequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.byxequities.summarydepth.csdp.v1_0_4.types.Field;
 import omi.cboe.byxequities.summarydepth.csdp.v1_0_4.types.Message;
@@ -31,6 +30,13 @@ public final class ClearQuoteMessage implements Message {
     public static final String NAME = "Clear Quote Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 16, 1 };
+
+    /**
      * Timestamp of the last matching engine message that updated the quote information for this symbol in the Cboe Summary Depth server's cache.
      */
     private final LastUpdateTimestampField lastUpdateTimestamp = new LastUpdateTimestampField();
@@ -41,14 +47,9 @@ public final class ClearQuoteMessage implements Message {
     private final SymbolField symbol = new SymbolField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(lastUpdateTimestamp, symbol, reserved);
+    private final List<Field> fields = List.of(lastUpdateTimestamp, symbol);
 
     private byte[] buffer;
 
@@ -72,15 +73,6 @@ public final class ClearQuoteMessage implements Message {
         return symbol;
     }
 
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -99,7 +91,7 @@ public final class ClearQuoteMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -136,7 +128,8 @@ public final class ClearQuoteMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -145,7 +138,12 @@ public final class ClearQuoteMessage implements Message {
         int cursor = offset;
         cursor = lastUpdateTimestamp.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 17) {
+            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -228,7 +226,6 @@ public final class ClearQuoteMessage implements Message {
         return switch (name) {
             case "LastUpdateTimestamp" -> Optional.of(lastUpdateTimestamp);
             case "Symbol" -> Optional.of(symbol);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

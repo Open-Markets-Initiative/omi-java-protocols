@@ -7,11 +7,11 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegOptionDeltaField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegPriceField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegRatioQtyDenominatorInt16NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegRatioQtyNumeratorInt16NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegRatioQtyDenominatorOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegRatioQtyNumeratorOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSecurityTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSideField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.LegSymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.GroupEntry;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -41,7 +41,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     /**
      * legSymbol
      */
-    private final LegSymbolIntField legSymbolInt = new LegSymbolIntField();
+    private final LegSymbolField legSymbol = new LegSymbolField();
 
     /**
      * legSecurityType
@@ -56,12 +56,12 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     /**
      * Required if legSecurityType is OPT or FUT
      */
-    private final LegRatioQtyDenominatorInt16NullField legRatioQtyDenominatorInt16Null = new LegRatioQtyDenominatorInt16NullField();
+    private final LegRatioQtyDenominatorOptionalField legRatioQtyDenominatorOptional = new LegRatioQtyDenominatorOptionalField();
 
     /**
      * Required if legSecurityType is OPT or FUT
      */
-    private final LegRatioQtyNumeratorInt16NullField legRatioQtyNumeratorInt16Null = new LegRatioQtyNumeratorInt16NullField();
+    private final LegRatioQtyNumeratorOptionalField legRatioQtyNumeratorOptional = new LegRatioQtyNumeratorOptionalField();
 
     /**
      * Required if legSecurityType is FUT
@@ -76,7 +76,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(legSymbolInt, legSecurityType, legSide, legRatioQtyDenominatorInt16Null, legRatioQtyNumeratorInt16Null, legPrice, legOptionDelta);
+    private final List<Field> fields = List.of(legSymbol, legSecurityType, legSide, legRatioQtyDenominatorOptional, legRatioQtyNumeratorOptional, legPrice, legOptionDelta);
 
     private byte[] buffer;
 
@@ -85,10 +85,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     /**
      * legSymbol
      *
-     * @return the LegSymbolInt field
+     * @return the LegSymbol field
      */
-    public LegSymbolIntField legSymbolInt() {
-        return legSymbolInt;
+    public LegSymbolField legSymbol() {
+        return legSymbol;
     }
 
     /**
@@ -112,19 +112,19 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     /**
      * Required if legSecurityType is OPT or FUT
      *
-     * @return the LegRatioQtyDenominatorInt16Null field
+     * @return the LegRatioQtyDenominatorOptional field
      */
-    public LegRatioQtyDenominatorInt16NullField legRatioQtyDenominatorInt16Null() {
-        return legRatioQtyDenominatorInt16Null;
+    public LegRatioQtyDenominatorOptionalField legRatioQtyDenominatorOptional() {
+        return legRatioQtyDenominatorOptional;
     }
 
     /**
      * Required if legSecurityType is OPT or FUT
      *
-     * @return the LegRatioQtyNumeratorInt16Null field
+     * @return the LegRatioQtyNumeratorOptional field
      */
-    public LegRatioQtyNumeratorInt16NullField legRatioQtyNumeratorInt16Null() {
-        return legRatioQtyNumeratorInt16Null;
+    public LegRatioQtyNumeratorOptionalField legRatioQtyNumeratorOptional() {
+        return legRatioQtyNumeratorOptional;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            if (!legSymbolInt.parse(data, cursor)) {
+            if (!legSymbol.parse(data, cursor)) {
                 return false;
             }
-            cursor += LegSymbolIntField.BYTE_LENGTH;
+            cursor += LegSymbolField.BYTE_LENGTH;
         }
         if (known >= 5) {
             if (!legSecurityType.parse(data, cursor)) {
@@ -268,16 +268,16 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
             cursor += LegSideField.BYTE_LENGTH;
         }
         if (known >= 8) {
-            if (!legRatioQtyDenominatorInt16Null.parse(data, cursor)) {
+            if (!legRatioQtyDenominatorOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += LegRatioQtyDenominatorInt16NullField.BYTE_LENGTH;
+            cursor += LegRatioQtyDenominatorOptionalField.BYTE_LENGTH;
         }
         if (known >= 10) {
-            if (!legRatioQtyNumeratorInt16Null.parse(data, cursor)) {
+            if (!legRatioQtyNumeratorOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += LegRatioQtyNumeratorInt16NullField.BYTE_LENGTH;
+            cursor += LegRatioQtyNumeratorOptionalField.BYTE_LENGTH;
         }
         if (known >= 18) {
             if (!legPrice.parse(data, cursor)) {
@@ -305,7 +305,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
         int cursor = offset;
         int known = knownBytes();
         if (known >= 4) {
-            cursor = legSymbolInt.encode(data, cursor);
+            cursor = legSymbol.encode(data, cursor);
         }
         if (known >= 5) {
             cursor = legSecurityType.encode(data, cursor);
@@ -314,10 +314,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
             cursor = legSide.encode(data, cursor);
         }
         if (known >= 8) {
-            cursor = legRatioQtyDenominatorInt16Null.encode(data, cursor);
+            cursor = legRatioQtyDenominatorOptional.encode(data, cursor);
         }
         if (known >= 10) {
-            cursor = legRatioQtyNumeratorInt16Null.encode(data, cursor);
+            cursor = legRatioQtyNumeratorOptional.encode(data, cursor);
         }
         if (known >= 18) {
             cursor = legPrice.encode(data, cursor);
@@ -410,11 +410,11 @@ public final class SecurityDefinitionRequestCreateStrategyMessageNoLegsGroupEntr
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "LegSymbolInt" -> Optional.of(legSymbolInt);
+            case "LegSymbol" -> Optional.of(legSymbol);
             case "LegSecurityType" -> Optional.of(legSecurityType);
             case "LegSide" -> Optional.of(legSide);
-            case "LegRatioQtyDenominatorInt16Null" -> Optional.of(legRatioQtyDenominatorInt16Null);
-            case "LegRatioQtyNumeratorInt16Null" -> Optional.of(legRatioQtyNumeratorInt16Null);
+            case "LegRatioQtyDenominatorOptional" -> Optional.of(legRatioQtyDenominatorOptional);
+            case "LegRatioQtyNumeratorOptional" -> Optional.of(legRatioQtyNumeratorOptional);
             case "LegPrice" -> Optional.of(legPrice);
             case "LegOptionDelta" -> Optional.of(legOptionDelta);
             default -> Optional.empty();

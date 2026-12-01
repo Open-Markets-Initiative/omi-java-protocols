@@ -8,9 +8,9 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ClosingPriceInputFlagField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.CurrentChangeFlagField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.PreciseTimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.StqReferencePointFlagField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField2;
 import omi.jpx.sseequities.standard.flex.v19_5.structs.Price;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
@@ -36,7 +36,7 @@ public final class Current implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      */
-    private final TimeCField2 timeC = new TimeCField2();
+    private final PreciseTimeField preciseTime = new PreciseTimeField();
 
     /**
      * Indicates whether this has changed or not.
@@ -66,7 +66,7 @@ public final class Current implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(price.fields(), List.<Field>of(timeC), List.<Field>of(currentChangeFlag), List.<Field>of(stqReferencePointFlag), List.<Field>of(reserved), List.<Field>of(closingPriceInputFlag)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(price.fields(), List.<Field>of(preciseTime), List.<Field>of(currentChangeFlag), List.<Field>of(stqReferencePointFlag), List.<Field>of(reserved), List.<Field>of(closingPriceInputFlag)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class Current implements GroupEntry {
     /**
      * Indicates the changed time of Status Change Information.
      *
-     * @return the TimeC field
+     * @return the PreciseTime field
      */
-    public TimeCField2 timeC() {
-        return timeC;
+    public PreciseTimeField preciseTime() {
+        return preciseTime;
     }
 
     /**
@@ -167,10 +167,10 @@ public final class Current implements GroupEntry {
             return false;
         }
         cursor += price.byteLength();
-        if (!timeC.parse(data, cursor)) {
+        if (!preciseTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField2.BYTE_LENGTH;
+        cursor += PreciseTimeField.BYTE_LENGTH;
         if (!currentChangeFlag.parse(data, cursor)) {
             return false;
         }
@@ -191,7 +191,7 @@ public final class Current implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = price.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = preciseTime.encode(data, cursor);
         cursor = currentChangeFlag.encode(data, cursor);
         cursor = stqReferencePointFlag.encode(data, cursor);
         cursor = reserved.encode(data, cursor);
@@ -277,7 +277,7 @@ public final class Current implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "TimeC" -> Optional.of(timeC);
+            case "PreciseTime" -> Optional.of(preciseTime);
             case "CurrentChangeFlag" -> Optional.of(currentChangeFlag);
             case "StqReferencePointFlag" -> Optional.of(stqReferencePointFlag);
             case "Reserved" -> Optional.of(reserved);

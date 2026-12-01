@@ -32,7 +32,7 @@ public enum MarketCategory {
     /**
      * NYSE MKT
      */
-    NYSE_MKT('A', "NYSE MKT"),
+    NYSE_AMERICAN('A', "NYSE MKT"),
 
     /**
      * NYSE Arca
@@ -93,7 +93,7 @@ public enum MarketCategory {
             case 'G' -> Optional.of(NASDAQ_GLOBAL_MARKET);
             case 'S' -> Optional.of(NASDAQ_CAPITAL_MARKET);
             case 'N' -> Optional.of(NYSE);
-            case 'A' -> Optional.of(NYSE_MKT);
+            case 'A' -> Optional.of(NYSE_AMERICAN);
             case 'P' -> Optional.of(NYSE_ARCA);
             case 'Z' -> Optional.of(BATS_Z);
             case 'V' -> Optional.of(INVESTORS_EXCHANGE);

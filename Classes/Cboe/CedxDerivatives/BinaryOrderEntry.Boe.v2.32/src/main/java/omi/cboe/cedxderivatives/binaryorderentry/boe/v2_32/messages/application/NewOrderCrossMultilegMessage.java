@@ -23,7 +23,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.NumberOfNewOrd
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.OrderQtyField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.PreventMatchField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.PriceField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.groups.NewOrderCrossMultilegOrderAllocationsEntry;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.groups.NewOrderCrossMultilegOrderAllocationsList;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_32.types.Field;
@@ -98,9 +98,9 @@ public final class NewOrderCrossMultilegMessage implements Message {
     private final GroupCntField groupCnt = new GroupCntField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Liquidity Provision
@@ -140,7 +140,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, price, orderQty, numberOfNewOrderCrossMultilegBitfields, newOrderCrossMultilegBitfield1, newOrderCrossMultilegBitfield2, newOrderCrossMultilegBitfield3, groupCnt, symbolAlphanumeric, liquidityProvision, preventMatch, autoMatch, autoMatchPrice, lastPriority, extExecInst);
+    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, price, orderQty, numberOfNewOrderCrossMultilegBitfields, newOrderCrossMultilegBitfield1, newOrderCrossMultilegBitfield2, newOrderCrossMultilegBitfield3, groupCnt, symbolLong, liquidityProvision, preventMatch, autoMatch, autoMatchPrice, lastPriority, extExecInst);
 
     private byte[] buffer;
 
@@ -237,12 +237,12 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -344,13 +344,13 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfNewOrderCrossMultilegBitfields.value() >= 1L) && (newOrderCrossMultilegBitfield1Present() && newOrderCrossMultilegBitfield1.newOrderCrossMultilegBitfield1Symbol());
     }
 
@@ -421,7 +421,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != newOrderCrossMultilegBitfield1 || newOrderCrossMultilegBitfield1Present()) && (field != newOrderCrossMultilegBitfield2 || newOrderCrossMultilegBitfield2Present()) && (field != newOrderCrossMultilegBitfield3 || newOrderCrossMultilegBitfield3Present()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != extExecInst || extExecInstPresent());
+        return (field != newOrderCrossMultilegBitfield1 || newOrderCrossMultilegBitfield1Present()) && (field != newOrderCrossMultilegBitfield2 || newOrderCrossMultilegBitfield2Present()) && (field != newOrderCrossMultilegBitfield3 || newOrderCrossMultilegBitfield3Present()) && (field != symbolLong || symbolLongPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != extExecInst || extExecInstPresent());
     }
 
     /**
@@ -439,7 +439,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     @Override
     public int byteLength() {
         giveEntryInputs();
-        return MINIMUM_BYTE_LENGTH + (newOrderCrossMultilegBitfield1Present() ? NewOrderCrossMultilegBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield2Present() ? NewOrderCrossMultilegBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield3Present() ? NewOrderCrossMultilegBitfield3Field.BYTE_LENGTH : 0) + newOrderCrossMultilegOrderAllocations.byteLength() + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (newOrderCrossMultilegBitfield1Present() ? NewOrderCrossMultilegBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield2Present() ? NewOrderCrossMultilegBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield3Present() ? NewOrderCrossMultilegBitfield3Field.BYTE_LENGTH : 0) + newOrderCrossMultilegOrderAllocations.byteLength() + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (extExecInstPresent() ? ExtExecInstField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -542,11 +542,11 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -622,8 +622,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (newOrderCrossMultilegBitfield3Present() != newOrderCrossMultilegBitfield3.hasValue()) {
             throw new IllegalStateException(newOrderCrossMultilegBitfield3.hasValue() ? "newOrderCrossMultilegBitfield3 holds a value the fields before it leave off the wire" : "newOrderCrossMultilegBitfield3 holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (liquidityProvisionPresent() != liquidityProvision.hasValue()) {
             throw new IllegalStateException(liquidityProvision.hasValue() ? "liquidityProvision holds a value the fields before it leave off the wire" : "liquidityProvision holds no value, though the fields before it put it on the wire");
@@ -661,8 +661,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         }
         cursor = groupCnt.encode(data, cursor);
         cursor = newOrderCrossMultilegOrderAllocations.encode(data, cursor);
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (liquidityProvisionPresent()) {
             cursor = liquidityProvision.encode(data, cursor);
@@ -789,8 +789,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (!newOrderCrossMultilegOrderAllocations.isDecoded()) {
             return Optional.of(newOrderCrossMultilegOrderAllocations.failedEntry().flatMap(NewOrderCrossMultilegOrderAllocationsEntry::failedAt).orElse(groupCnt));
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (liquidityProvisionPresent() && !liquidityProvision.isDecoded()) {
             return Optional.of(liquidityProvision);
@@ -831,7 +831,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
             case "NewOrderCrossMultilegBitfield2" -> Optional.of(newOrderCrossMultilegBitfield2);
             case "NewOrderCrossMultilegBitfield3" -> Optional.of(newOrderCrossMultilegBitfield3);
             case "GroupCnt" -> Optional.of(groupCnt);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "LiquidityProvision" -> Optional.of(liquidityProvision);
             case "PreventMatch" -> Optional.of(preventMatch);
             case "AutoMatch" -> Optional.of(autoMatch);

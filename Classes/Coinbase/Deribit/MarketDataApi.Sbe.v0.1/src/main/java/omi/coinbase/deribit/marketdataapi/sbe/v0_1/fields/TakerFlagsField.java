@@ -74,7 +74,7 @@ public final class TakerFlagsField extends Field {
      *
      * @return bits 2 through 31 of the container
      */
-    public int reserved() {
+    public int reserved3To() {
         return (int) ((value >>> 2) & 0x3FFFFFFFL);
     }
 

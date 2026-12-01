@@ -46,7 +46,7 @@ public final class AddComplexInstrument implements Message {
     private static final int[] PADDING = { 23, 1, 28, 4, 54, 2, 60, 4, 86, 2, 92, 4, 118, 2, 124, 4, 150, 2, 156, 4, 182, 2, 188, 4, 214, 2, 220, 4, 246, 2, 252, 4, 278, 2, 284, 4, 310, 2, 316, 4, 342, 2, 348, 4, 374, 2, 380, 4, 406, 2, 412, 4, 438, 2, 444, 4, 470, 2, 476, 4, 502, 2, 508, 4, 534, 2, 540, 4, 566, 2, 572, 4, 598, 2, 604, 4, 630, 2, 636, 4, 662, 2 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -90,7 +90,7 @@ public final class AddComplexInstrument implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */

@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.CancelReasonField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientSendTimeField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastPriceField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastSizeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LeavesQtyField;
@@ -74,10 +74,10 @@ public final class CancelReduceSizeOrderNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      */
     private final OrderIdField orderId = new OrderIdField();
 
@@ -92,24 +92,24 @@ public final class CancelReduceSizeOrderNotification implements Message {
     private final LeavesQtyField leavesQty = new LeavesQtyField();
 
     /**
-     * Note,Can
+     * Cancel Reason
      */
     private final CancelReasonField cancelReason = new CancelReasonField();
 
     /**
-     * Match price if the order had not been prevented
+     * Match price if the order had not been prevented from execution by Self Trade Protection.
      */
     private final LastPriceField lastPrice = new LastPriceField();
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      */
     private final LastSizeField lastSize = new LastSizeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, mpId, operatorId, operatorLocation, clientOrderId, instrumentIdBinaryU, orderId, clientSendTime, leavesQty, cancelReason, lastPrice, lastSize);
+    private final List<Field> fields = List.of(matchingEngineTime, mpId, operatorId, operatorLocation, clientOrderId, instrumentId, orderId, clientSendTime, leavesQty, cancelReason, lastPrice, lastSize);
 
     private byte[] buffer;
 
@@ -163,14 +163,14 @@ public final class CancelReduceSizeOrderNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      *
      * @return the OrderId field
      */
@@ -197,7 +197,7 @@ public final class CancelReduceSizeOrderNotification implements Message {
     }
 
     /**
-     * Note,Can
+     * Cancel Reason
      *
      * @return the CancelReason field
      */
@@ -206,7 +206,7 @@ public final class CancelReduceSizeOrderNotification implements Message {
     }
 
     /**
-     * Match price if the order had not been prevented
+     * Match price if the order had not been prevented from execution by Self Trade Protection.
      *
      * @return the LastPrice field
      */
@@ -215,7 +215,7 @@ public final class CancelReduceSizeOrderNotification implements Message {
     }
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      *
      * @return the LastSize field
      */
@@ -290,10 +290,10 @@ public final class CancelReduceSizeOrderNotification implements Message {
             return false;
         }
         cursor += ClientOrderIdField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!orderId.parse(data, cursor)) {
             return false;
         }
@@ -331,7 +331,7 @@ public final class CancelReduceSizeOrderNotification implements Message {
         cursor = operatorId.encode(data, cursor);
         cursor = operatorLocation.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = clientSendTime.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
@@ -429,7 +429,7 @@ public final class CancelReduceSizeOrderNotification implements Message {
             case "OperatorId" -> Optional.of(operatorId);
             case "OperatorLocation" -> Optional.of(operatorLocation);
             case "ClientOrderId" -> Optional.of(clientOrderId);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "OrderId" -> Optional.of(orderId);
             case "ClientSendTime" -> Optional.of(clientSendTime);
             case "LeavesQty" -> Optional.of(leavesQty);

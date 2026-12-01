@@ -8,7 +8,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * The current trading state for the issue.
+ * Indicates the current trading state for the stock.
  */
 public final class TradingStateField extends Field {
 

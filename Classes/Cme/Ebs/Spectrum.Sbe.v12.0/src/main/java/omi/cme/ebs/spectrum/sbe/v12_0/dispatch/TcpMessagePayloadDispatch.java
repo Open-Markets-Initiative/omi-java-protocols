@@ -1,12 +1,12 @@
 package omi.cme.ebs.spectrum.sbe.v12_0.dispatch;
 
 import java.util.Optional;
-import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.AdminHeartbeat;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.GlobalDayRoll;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdIncrementalRefreshSpectrum;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdIncrementalRefreshTicker;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdSnapshotRefreshSpectrum;
 import omi.cme.ebs.spectrum.sbe.v12_0.messages.application.MdSnapshotRefreshTicker;
+import omi.cme.ebs.spectrum.sbe.v12_0.messages.session.AdminHeartbeat;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.Message;
 
 /**

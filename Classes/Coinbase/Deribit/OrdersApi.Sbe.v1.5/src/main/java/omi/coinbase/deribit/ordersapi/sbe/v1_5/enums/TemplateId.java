@@ -207,7 +207,12 @@ public enum TemplateId {
     /**
      * OrdersMmpUnfrozenMessage
      */
-    ORDERS_MMP_UNFROZEN_MESSAGE(326, "OrdersMmpUnfrozenMessage");
+    ORDERS_MMP_UNFROZEN_MESSAGE(326, "OrdersMmpUnfrozenMessage"),
+
+    /**
+     * PositionMovedMessage
+     */
+    POSITION_MOVED_MESSAGE(330, "PositionMovedMessage");
 
     private final int wire;
 
@@ -284,6 +289,7 @@ public enum TemplateId {
             case 322 -> Optional.of(ORDERS_MMP_TRIGGERED_MESSAGE);
             case 324 -> Optional.of(MASS_QUOTE_MMP_UNFROZEN_MESSAGE);
             case 326 -> Optional.of(ORDERS_MMP_UNFROZEN_MESSAGE);
+            case 330 -> Optional.of(POSITION_MOVED_MESSAGE);
             default -> Optional.empty();
         };
     }

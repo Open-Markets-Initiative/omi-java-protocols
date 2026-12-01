@@ -5,140 +5,140 @@ import java.util.Optional;
 /**
  * Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.
  *
- * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ * <p>Backed by byte. Values correspond to the wire integer encoding.</p>
  */
 public enum MessageType {
 
     /**
      * Client-specified limit order.
      */
-    LIMIT_ORDER_MESSAGE((short) 76, "Client-specified limit order."),
+    LIMIT_ORDER_MESSAGE((byte) 76, "Client-specified limit order."),
 
     /**
      * Client-specified market order.
      */
-    MARKET_ORDER_MESSAGE((short) 65, "Client-specified market order."),
+    MARKET_ORDER_MESSAGE((byte) 65, "Client-specified market order."),
 
     /**
      * Cancel all outstanding shares of an order.
      */
-    CANCEL_ORDER_MESSAGE((short) 67, "Cancel all outstanding shares of an order."),
+    CANCEL_ORDER_MESSAGE((byte) 67, "Cancel all outstanding shares of an order."),
 
     /**
      * Request to modify an existing order without losing book priority.
      */
-    MODIFY_ORDER_MESSAGE((short) 77, "Request to modify an existing order without losing book priority."),
+    MODIFY_ORDER_MESSAGE((byte) 77, "Request to modify an existing order without losing book priority."),
 
     /**
      * Replace an existing order with a new order, always losing priority.
      */
-    REPLACE_ORDER_MESSAGE((short) 82, "Replace an existing order with a new order, always losing priority."),
+    REPLACE_ORDER_MESSAGE((byte) 82, "Replace an existing order with a new order, always losing priority."),
 
     /**
      * Cancels all resting orders matching the specified scope and optional filters.
      */
-    MASS_CANCEL_MESSAGE((short) 86, "Cancels all resting orders matching the specified scope and optional filters."),
+    MASS_CANCEL_MESSAGE((byte) 86, "Cancels all resting orders matching the specified scope and optional filters."),
 
     /**
      * Market-wide status representing the overall state of the trading session.
      */
-    TRADING_SESSION_STATUS_MESSAGE((short) 105, "Market-wide status representing the overall state of the trading session."),
+    TRADING_SESSION_STATUS_MESSAGE((byte) 105, "Market-wide status representing the overall state of the trading session."),
 
     /**
      * Symbol definition containing instrument details and trading parameters. A DefineSymbol will be followed by a SymbolStatus message establishing the initial trading state for the symbol. Clients must treat a symbol as operationally HALTED while awaiting the accompanying SymbolStatus.
      */
-    DEFINE_SYMBOL_MESSAGE((short) 115, "Symbol definition containing instrument details and trading parameters. A DefineSymbol will be followed by a SymbolStatus message establishing the initial trading state for the symbol. Clients must treat a symbol as operationally HALTED while awaiting the accompanying SymbolStatus."),
+    DEFINE_SYMBOL_MESSAGE((byte) 115, "Symbol definition containing instrument details and trading parameters. A DefineSymbol will be followed by a SymbolStatus message establishing the initial trading state for the symbol. Clients must treat a symbol as operationally HALTED while awaiting the accompanying SymbolStatus."),
 
     /**
      * Symbol-specific trading status representing the current state and restrictions for an individual security. A SymbolStatus is sent for every symbol, including those that open in the TRADING state. Clients must treat a symbol as operationally HALTED while awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading state or short-sale restriction changes.
      */
-    SYMBOL_STATUS_MESSAGE((short) 121, "Symbol-specific trading status representing the current state and restrictions for an individual security. A SymbolStatus is sent for every symbol, including those that open in the TRADING state. Clients must treat a symbol as operationally HALTED while awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading state or short-sale restriction changes."),
+    SYMBOL_STATUS_MESSAGE((byte) 121, "Symbol-specific trading status representing the current state and restrictions for an individual security. A SymbolStatus is sent for every symbol, including those that open in the TRADING state. Clients must treat a symbol as operationally HALTED while awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading state or short-sale restriction changes."),
 
     /**
      * Acknowledges acceptance of a submitted LimitOrder.
      */
-    LIMIT_ORDER_ACCEPTED_MESSAGE((short) 73, "Acknowledges acceptance of a submitted LimitOrder."),
+    LIMIT_ORDER_ACCEPTED_MESSAGE((byte) 73, "Acknowledges acceptance of a submitted LimitOrder."),
 
     /**
      * The submitted limit order has been rejected by the Exchange.
      */
-    LIMIT_ORDER_REJECTED_MESSAGE((short) 85, "The submitted limit order has been rejected by the Exchange."),
+    LIMIT_ORDER_REJECTED_MESSAGE((byte) 85, "The submitted limit order has been rejected by the Exchange."),
 
     /**
      * Acknowledges acceptance of a submitted MarketOrder.
      */
-    MARKET_ORDER_ACCEPTED_MESSAGE((short) 68, "Acknowledges acceptance of a submitted MarketOrder."),
+    MARKET_ORDER_ACCEPTED_MESSAGE((byte) 68, "Acknowledges acceptance of a submitted MarketOrder."),
 
     /**
      * The submitted market order has been rejected by the Exchange.
      */
-    MARKET_ORDER_REJECTED_MESSAGE((short) 84, "The submitted market order has been rejected by the Exchange."),
+    MARKET_ORDER_REJECTED_MESSAGE((byte) 84, "The submitted market order has been rejected by the Exchange."),
 
     /**
      * This order has been canceled. No shares are left on the Exchange. The Member will receive this message in response to a CancelOrder message, as well as unsolicited messages from the Exchange for various reasons.
      */
-    ORDER_CANCELED_MESSAGE((short) 88, "This order has been canceled. No shares are left on the Exchange. The Member will receive this message in response to a CancelOrder message, as well as unsolicited messages from the Exchange for various reasons."),
+    ORDER_CANCELED_MESSAGE((byte) 88, "This order has been canceled. No shares are left on the Exchange. The Member will receive this message in response to a CancelOrder message, as well as unsolicited messages from the Exchange for various reasons."),
 
     /**
      * The requested CancelOrder has been rejected.
      */
-    CANCEL_REJECTED_MESSAGE((short) 87, "The requested CancelOrder has been rejected."),
+    CANCEL_REJECTED_MESSAGE((byte) 87, "The requested CancelOrder has been rejected."),
 
     /**
      * An order has been modified.
      */
-    ORDER_MODIFIED_MESSAGE((short) 89, "An order has been modified."),
+    ORDER_MODIFIED_MESSAGE((byte) 89, "An order has been modified."),
 
     /**
      * The requested ModifyOrder has been rejected.
      */
-    MODIFY_REJECTED_MESSAGE((short) 78, "The requested ModifyOrder has been rejected."),
+    MODIFY_REJECTED_MESSAGE((byte) 78, "The requested ModifyOrder has been rejected."),
 
     /**
      * Replace an existing order with a new order.
      */
-    ORDER_REPLACED_MESSAGE((short) 74, "Replace an existing order with a new order."),
+    ORDER_REPLACED_MESSAGE((byte) 74, "Replace an existing order with a new order."),
 
     /**
      * The requested ReplaceOrder has been rejected.
      */
-    REPLACE_REJECTED_MESSAGE((short) 75, "The requested ReplaceOrder has been rejected."),
+    REPLACE_REJECTED_MESSAGE((byte) 75, "The requested ReplaceOrder has been rejected."),
 
     /**
      * An order has executed.
      */
-    ORDER_EXECUTED_MESSAGE((short) 69, "An order has executed."),
+    ORDER_EXECUTED_MESSAGE((byte) 69, "An order has executed."),
 
     /**
      * Informational message from the Exchange. Sent when the Exchange performs work on the Member's order, such as repricing after entry or a reserve replenishment. For a replenishment, the OrderId refers to the new displayed portion of the order. For a repricing, the OrderId is the new OrderId for the entire order. This message is informational.
      */
-    ORDER_RESTATED_MESSAGE((short) 70, "Informational message from the Exchange. Sent when the Exchange performs work on the Member's order, such as repricing after entry or a reserve replenishment. For a replenishment, the OrderId refers to the new displayed portion of the order. For a repricing, the OrderId is the new OrderId for the entire order. This message is informational."),
+    ORDER_RESTATED_MESSAGE((byte) 70, "Informational message from the Exchange. Sent when the Exchange performs work on the Member's order, such as repricing after entry or a reserve replenishment. For a replenishment, the OrderId refers to the new displayed portion of the order. For a repricing, the OrderId is the new OrderId for the entire order. This message is informational."),
 
     /**
      * Notification that a self-match was detected and prevented according to the order's self-match prevention instructions. The message reports the quantity that would have executed, the quantity that was canceled, and the remaining quantity still active on the book.
      */
-    SELF_MATCH_PREVENTED_MESSAGE((short) 90, "Notification that a self-match was detected and prevented according to the order's self-match prevention instructions. The message reports the quantity that would have executed, the quantity that was canceled, and the remaining quantity still active on the book."),
+    SELF_MATCH_PREVENTED_MESSAGE((byte) 90, "Notification that a self-match was detected and prevented according to the order's self-match prevention instructions. The message reports the quantity that would have executed, the quantity that was canceled, and the remaining quantity still active on the book."),
 
     /**
      * The Mass Cancel has been accepted and is being processed.
      */
-    MASS_CANCEL_ACCEPTED_MESSAGE((short) 79, "The Mass Cancel has been accepted and is being processed."),
+    MASS_CANCEL_ACCEPTED_MESSAGE((byte) 79, "The Mass Cancel has been accepted and is being processed."),
 
     /**
      * The Mass Cancel has been rejected.
      */
-    MASS_CANCEL_REJECTED_MESSAGE((short) 80, "The Mass Cancel has been rejected."),
+    MASS_CANCEL_REJECTED_MESSAGE((byte) 80, "The Mass Cancel has been rejected."),
 
     /**
      * Confirms sweep completion. Sent after all affected orders have been canceled.
      */
-    MASS_CANCEL_RESULT_MESSAGE((short) 81, "Confirms sweep completion. Sent after all affected orders have been canceled.");
+    MASS_CANCEL_RESULT_MESSAGE((byte) 81, "Confirms sweep completion. Sent after all affected orders have been canceled.");
 
-    private final short wire;
+    private final byte wire;
 
     private final String description;
 
-    MessageType(short wire, String description) {
+    MessageType(byte wire, String description) {
         this.wire = wire;
         this.description = description;
     }
@@ -148,7 +148,7 @@ public enum MessageType {
      *
      * @return the wire value
      */
-    public short wire() {
+    public byte wire() {
         return wire;
     }
 
@@ -167,7 +167,7 @@ public enum MessageType {
      * @param wire the encoding read from the wire
      * @return the matching value, or empty when the protocol declares no value for it
      */
-    public static Optional<MessageType> fromWire(short wire) {
+    public static Optional<MessageType> fromWire(byte wire) {
         return switch (wire) {
             case 76 -> Optional.of(LIMIT_ORDER_MESSAGE);
             case 65 -> Optional.of(MARKET_ORDER_MESSAGE);

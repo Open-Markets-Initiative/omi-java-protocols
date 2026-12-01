@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MassCancelStatusField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MatchingEngineTimeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MpIdField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.StatusField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.Field;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.Message;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
@@ -54,14 +54,14 @@ public final class MassCancelResponse implements Message {
     private final ClientOrderIdField clientOrderId = new ClientOrderIdField();
 
     /**
-     * Note,RejectRe
+     * Status
      */
-    private final StatusField status = new StatusField();
+    private final MassCancelStatusField massCancelStatus = new MassCancelStatusField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, mpId, clientOrderId, status);
+    private final List<Field> fields = List.of(matchingEngineTime, mpId, clientOrderId, massCancelStatus);
 
     private byte[] buffer;
 
@@ -95,12 +95,12 @@ public final class MassCancelResponse implements Message {
     }
 
     /**
-     * Note,RejectRe
+     * Status
      *
-     * @return the Status field
+     * @return the MassCancelStatus field
      */
-    public StatusField status() {
-        return status;
+    public MassCancelStatusField massCancelStatus() {
+        return massCancelStatus;
     }
 
     @Override
@@ -162,10 +162,10 @@ public final class MassCancelResponse implements Message {
             return false;
         }
         cursor += ClientOrderIdField.BYTE_LENGTH;
-        if (!status.parse(data, cursor)) {
+        if (!massCancelStatus.parse(data, cursor)) {
             return false;
         }
-        cursor += StatusField.BYTE_LENGTH;
+        cursor += MassCancelStatusField.BYTE_LENGTH;
 
         return true;
     }
@@ -177,7 +177,7 @@ public final class MassCancelResponse implements Message {
         cursor = matchingEngineTime.encode(data, cursor);
         cursor = mpId.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
-        cursor = status.encode(data, cursor);
+        cursor = massCancelStatus.encode(data, cursor);
         if (buffer != null && buffer.length >= 44) {
             System.arraycopy(buffer, 34, data, cursor, 10); // padding
         } else {
@@ -267,7 +267,7 @@ public final class MassCancelResponse implements Message {
             case "MatchingEngineTime" -> Optional.of(matchingEngineTime);
             case "MpId" -> Optional.of(mpId);
             case "ClientOrderId" -> Optional.of(clientOrderId);
-            case "Status" -> Optional.of(status);
+            case "MassCancelStatus" -> Optional.of(massCancelStatus);
             default -> Optional.empty();
         };
     }

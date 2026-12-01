@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.CorrelationIdField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.ReasonMmpStatusRejectReasonField;
+import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.MmpStatusRejectReasonField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.TimestampField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.types.Message;
@@ -43,12 +43,12 @@ public final class GetOrdersMmpStatusRejectMessage implements Message {
     /**
      * reason
      */
-    private final ReasonMmpStatusRejectReasonField reasonMmpStatusRejectReason = new ReasonMmpStatusRejectReasonField();
+    private final MmpStatusRejectReasonField mmpStatusRejectReason = new MmpStatusRejectReasonField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, correlationId, reasonMmpStatusRejectReason);
+    private final List<Field> fields = List.of(timestampField, correlationId, mmpStatusRejectReason);
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class GetOrdersMmpStatusRejectMessage implements Message {
     /**
      * reason
      *
-     * @return the ReasonMmpStatusRejectReason field
+     * @return the MmpStatusRejectReason field
      */
-    public ReasonMmpStatusRejectReasonField reasonMmpStatusRejectReason() {
-        return reasonMmpStatusRejectReason;
+    public MmpStatusRejectReasonField mmpStatusRejectReason() {
+        return mmpStatusRejectReason;
     }
 
     @Override
@@ -136,7 +136,7 @@ public final class GetOrdersMmpStatusRejectMessage implements Message {
             return false;
         }
         cursor += CorrelationIdField.BYTE_LENGTH;
-        return reasonMmpStatusRejectReason.parse(data, cursor);
+        return mmpStatusRejectReason.parse(data, cursor);
     }
 
     @Override
@@ -145,7 +145,7 @@ public final class GetOrdersMmpStatusRejectMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = correlationId.encode(data, cursor);
-        cursor = reasonMmpStatusRejectReason.encode(data, cursor);
+        cursor = mmpStatusRejectReason.encode(data, cursor);
         return cursor;
     }
 
@@ -228,7 +228,7 @@ public final class GetOrdersMmpStatusRejectMessage implements Message {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
             case "CorrelationId" -> Optional.of(correlationId);
-            case "ReasonMmpStatusRejectReason" -> Optional.of(reasonMmpStatusRejectReason);
+            case "MmpStatusRejectReason" -> Optional.of(mmpStatusRejectReason);
             default -> Optional.empty();
         };
     }

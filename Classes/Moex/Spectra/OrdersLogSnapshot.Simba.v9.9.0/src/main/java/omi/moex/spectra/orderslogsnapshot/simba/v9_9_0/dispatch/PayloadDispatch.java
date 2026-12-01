@@ -1,9 +1,9 @@
 package omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.dispatch;
 
 import java.util.Optional;
-import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.messages.application.HeartbeatMessage;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.messages.application.OrderBookSnapshotMessage;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.messages.application.SequenceResetMessage;
+import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.messages.session.HeartbeatMessage;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.types.Message;
 
 /**

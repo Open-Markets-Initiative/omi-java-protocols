@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonCField2;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonRateField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class YieldDayOnDayComparison implements GroupEntry {
     /**
      * Indicates the change in the final yield from the previous day.
      */
-    private final DayOnDayComparisonCField2 dayOnDayComparisonC = new DayOnDayComparisonCField2();
+    private final DayOnDayComparisonRateField dayOnDayComparisonRate = new DayOnDayComparisonRateField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -41,7 +41,7 @@ public final class YieldDayOnDayComparison implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(dayOnDayComparisonC, sign);
+    private final List<Field> fields = List.of(dayOnDayComparisonRate, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class YieldDayOnDayComparison implements GroupEntry {
     /**
      * Indicates the change in the final yield from the previous day.
      *
-     * @return the DayOnDayComparisonC field
+     * @return the DayOnDayComparisonRate field
      */
-    public DayOnDayComparisonCField2 dayOnDayComparisonC() {
-        return dayOnDayComparisonC;
+    public DayOnDayComparisonRateField dayOnDayComparisonRate() {
+        return dayOnDayComparisonRate;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class YieldDayOnDayComparison implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!dayOnDayComparisonC.parse(data, cursor)) {
+        if (!dayOnDayComparisonRate.parse(data, cursor)) {
             return false;
         }
-        cursor += DayOnDayComparisonCField2.BYTE_LENGTH;
+        cursor += DayOnDayComparisonRateField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class YieldDayOnDayComparison implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = dayOnDayComparisonC.encode(data, cursor);
+        cursor = dayOnDayComparisonRate.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class YieldDayOnDayComparison implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "DayOnDayComparisonC" -> Optional.of(dayOnDayComparisonC);
+            case "DayOnDayComparisonRate" -> Optional.of(dayOnDayComparisonRate);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

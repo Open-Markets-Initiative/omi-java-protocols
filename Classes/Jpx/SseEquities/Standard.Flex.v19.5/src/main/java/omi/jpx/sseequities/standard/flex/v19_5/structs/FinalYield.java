@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.FinalYieldCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.FinalYieldValueField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SignField;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class FinalYield implements GroupEntry {
     /**
      * Indicates the final yield. The unit is 1/1000%.
      */
-    private final FinalYieldCField finalYieldC = new FinalYieldCField();
+    private final FinalYieldValueField finalYieldValue = new FinalYieldValueField();
 
     /**
      * Indicates sign.
@@ -41,7 +41,7 @@ public final class FinalYield implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(finalYieldC, sign);
+    private final List<Field> fields = List.of(finalYieldValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class FinalYield implements GroupEntry {
     /**
      * Indicates the final yield. The unit is 1/1000%.
      *
-     * @return the FinalYieldC field
+     * @return the FinalYieldValue field
      */
-    public FinalYieldCField finalYieldC() {
-        return finalYieldC;
+    public FinalYieldValueField finalYieldValue() {
+        return finalYieldValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class FinalYield implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!finalYieldC.parse(data, cursor)) {
+        if (!finalYieldValue.parse(data, cursor)) {
             return false;
         }
-        cursor += FinalYieldCField.BYTE_LENGTH;
+        cursor += FinalYieldValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class FinalYield implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = finalYieldC.encode(data, cursor);
+        cursor = finalYieldValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class FinalYield implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "FinalYieldC" -> Optional.of(finalYieldC);
+            case "FinalYieldValue" -> Optional.of(finalYieldValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

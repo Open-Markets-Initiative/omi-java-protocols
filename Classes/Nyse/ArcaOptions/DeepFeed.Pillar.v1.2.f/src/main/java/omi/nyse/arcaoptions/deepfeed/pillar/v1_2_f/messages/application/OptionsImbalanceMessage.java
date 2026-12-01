@@ -17,6 +17,7 @@ import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.MarketImbalanceQtyFiel
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.PairedQtyField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SeriesIndexField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SeriesSeqNumField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SourceTimeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SourceTimeNsField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.TotalImbalanceQtyField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.UpperCollarField;
@@ -34,7 +35,7 @@ public final class OptionsImbalanceMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 57;
+    public static final int BYTE_LENGTH = 61;
 
     /**
      * This message's declared name.
@@ -46,7 +47,12 @@ public final class OptionsImbalanceMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 12, 4, 28, 2, 40, 4 };
+    private static final int[] PADDING = { 16, 4, 32, 2, 44, 4 };
+
+    /**
+     * The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.
+     */
+    private final SourceTimeField sourceTime = new SourceTimeField();
 
     /**
      * The nanosecond offset from the SourceTime
@@ -121,11 +127,20 @@ public final class OptionsImbalanceMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTimeNs, seriesIndex, seriesSeqNum, pairedQty, totalImbalanceQty, marketImbalanceQty, auctionType, imbalanceSide, continuousBookClearingPrice, auctionInterestClearingPrice, indicativeMatchPrice, upperCollar, lowerCollar, auctionStatus);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, seriesIndex, seriesSeqNum, pairedQty, totalImbalanceQty, marketImbalanceQty, auctionType, imbalanceSide, continuousBookClearingPrice, auctionInterestClearingPrice, indicativeMatchPrice, upperCollar, lowerCollar, auctionStatus);
 
     private byte[] buffer;
 
     private boolean decoded;
+
+    /**
+     * The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.
+     *
+     * @return the SourceTime field
+     */
+    public SourceTimeField sourceTime() {
+        return sourceTime;
+    }
 
     /**
      * The nanosecond offset from the SourceTime
@@ -300,6 +315,10 @@ public final class OptionsImbalanceMessage implements Message {
         }
 
         int cursor = offset;
+        if (!sourceTime.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SourceTimeField.BYTE_LENGTH;
         if (!sourceTimeNs.parse(data, cursor)) {
             return false;
         }
@@ -362,11 +381,12 @@ public final class OptionsImbalanceMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
+        cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = seriesIndex.encode(data, cursor);
         cursor = seriesSeqNum.encode(data, cursor);
-        if (buffer != null && buffer.length >= 16) {
-            System.arraycopy(buffer, 12, data, cursor, 4); // padding
+        if (buffer != null && buffer.length >= 20) {
+            System.arraycopy(buffer, 16, data, cursor, 4); // padding
         } else {
             Arrays.fill(data, cursor, cursor + 4, (byte) 0); // padding
         }
@@ -374,8 +394,8 @@ public final class OptionsImbalanceMessage implements Message {
         cursor = pairedQty.encode(data, cursor);
         cursor = totalImbalanceQty.encode(data, cursor);
         cursor = marketImbalanceQty.encode(data, cursor);
-        if (buffer != null && buffer.length >= 30) {
-            System.arraycopy(buffer, 28, data, cursor, 2); // padding
+        if (buffer != null && buffer.length >= 34) {
+            System.arraycopy(buffer, 32, data, cursor, 2); // padding
         } else {
             Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
         }
@@ -384,8 +404,8 @@ public final class OptionsImbalanceMessage implements Message {
         cursor = imbalanceSide.encode(data, cursor);
         cursor = continuousBookClearingPrice.encode(data, cursor);
         cursor = auctionInterestClearingPrice.encode(data, cursor);
-        if (buffer != null && buffer.length >= 44) {
-            System.arraycopy(buffer, 40, data, cursor, 4); // padding
+        if (buffer != null && buffer.length >= 48) {
+            System.arraycopy(buffer, 44, data, cursor, 4); // padding
         } else {
             Arrays.fill(data, cursor, cursor + 4, (byte) 0); // padding
         }
@@ -474,6 +494,7 @@ public final class OptionsImbalanceMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
+            case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SeriesIndex" -> Optional.of(seriesIndex);
             case "SeriesSeqNum" -> Optional.of(seriesSeqNum);

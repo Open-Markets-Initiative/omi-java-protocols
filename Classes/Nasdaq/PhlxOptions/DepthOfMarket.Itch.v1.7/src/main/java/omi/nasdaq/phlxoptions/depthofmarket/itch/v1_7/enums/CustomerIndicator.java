@@ -32,7 +32,7 @@ public enum CustomerIndicator {
     /**
      * Broker Dealer/ Non-PHLX
      */
-    NON_PHLX('B', "Broker Dealer/ Non-PHLX");
+    BROKER_DEALER_NON_PHLX('B', "Broker Dealer/ Non-PHLX");
 
     private final char wire;
 
@@ -73,7 +73,7 @@ public enum CustomerIndicator {
             case 'F' -> Optional.of(FIRM);
             case 'M' -> Optional.of(ON_FLOOR);
             case 'P' -> Optional.of(PROFESSIONAL);
-            case 'B' -> Optional.of(NON_PHLX);
+            case 'B' -> Optional.of(BROKER_DEALER_NON_PHLX);
             default -> Optional.empty();
         };
     }

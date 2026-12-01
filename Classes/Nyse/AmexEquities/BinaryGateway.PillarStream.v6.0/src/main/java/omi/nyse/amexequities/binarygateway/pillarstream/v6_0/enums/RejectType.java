@@ -32,7 +32,7 @@ public enum RejectType {
     /**
      * Reserved for future use
      */
-    RESERVED((short) 5, "Reserved for future use"),
+    RESERVED_FOR_FUTURE_USE_5((short) 5, "Reserved for future use"),
 
     /**
      * Manual Action Response reject
@@ -47,17 +47,17 @@ public enum RejectType {
     /**
      * Not applicable for equities markets
      */
-    NOT_APPLICABLE_EQUITIES((short) 8, "Not applicable for equities markets"),
+    NOT_APPLICABLE_FOR_EQUITIES_MARKETS_8((short) 8, "Not applicable for equities markets"),
 
     /**
      * Reserved for future use
      */
-    RESERVED_FUTURE((short) 9, "Reserved for future use"),
+    RESERVED_FOR_FUTURE_USE_9((short) 9, "Reserved for future use"),
 
     /**
      * Not applicable for equities markets
      */
-    NOT_APPLICABLE_EQUITIES_ALT((short) 10, "Not applicable for equities markets"),
+    NOT_APPLICABLE_FOR_EQUITIES_MARKETS_10((short) 10, "Not applicable for equities markets"),
 
     /**
      * Risk Action Request reject
@@ -103,12 +103,12 @@ public enum RejectType {
             case 2 -> Optional.of(MODIFY_REQUEST);
             case 3 -> Optional.of(CANCEL_REQUEST);
             case 4 -> Optional.of(BULK_CANCEL_REQUEST);
-            case 5 -> Optional.of(RESERVED);
+            case 5 -> Optional.of(RESERVED_FOR_FUTURE_USE_5);
             case 6 -> Optional.of(MANUAL_ACTION_RESPONSE);
             case 7 -> Optional.of(RISK_LIMIT_UPDATE_REQUEST);
-            case 8 -> Optional.of(NOT_APPLICABLE_EQUITIES);
-            case 9 -> Optional.of(RESERVED_FUTURE);
-            case 10 -> Optional.of(NOT_APPLICABLE_EQUITIES_ALT);
+            case 8 -> Optional.of(NOT_APPLICABLE_FOR_EQUITIES_MARKETS_8);
+            case 9 -> Optional.of(RESERVED_FOR_FUTURE_USE_9);
+            case 10 -> Optional.of(NOT_APPLICABLE_FOR_EQUITIES_MARKETS_10);
             case 11 -> Optional.of(RISK_ACTION_REQUEST);
             default -> Optional.empty();
         };

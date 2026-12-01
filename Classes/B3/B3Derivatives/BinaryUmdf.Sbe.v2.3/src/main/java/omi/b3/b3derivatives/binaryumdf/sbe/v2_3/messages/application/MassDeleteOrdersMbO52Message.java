@@ -156,7 +156,7 @@ public final class MassDeleteOrdersMbO52Message implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override

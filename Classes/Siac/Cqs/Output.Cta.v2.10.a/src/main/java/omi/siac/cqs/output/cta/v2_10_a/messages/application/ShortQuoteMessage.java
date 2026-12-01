@@ -16,7 +16,7 @@ import omi.siac.cqs.output.cta.v2_10_a.fields.OfferSizeShortField;
 import omi.siac.cqs.output.cta.v2_10_a.fields.ParticipantIdField;
 import omi.siac.cqs.output.cta.v2_10_a.fields.ParticipantReferenceNumberField;
 import omi.siac.cqs.output.cta.v2_10_a.fields.PrimaryListingMarketParticipantIdField;
-import omi.siac.cqs.output.cta.v2_10_a.fields.SecuritySymbolField;
+import omi.siac.cqs.output.cta.v2_10_a.fields.SecuritySymbolField2;
 import omi.siac.cqs.output.cta.v2_10_a.fields.TransactionIdField;
 import omi.siac.cqs.output.cta.v2_10_a.structs.NationalBestBidAndOfferLongAppendage;
 import omi.siac.cqs.output.cta.v2_10_a.structs.NationalBestBidAndOfferShortAppendage;
@@ -44,7 +44,7 @@ public final class ShortQuoteMessage implements Message {
     /**
      * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int MINIMUM_BYTE_LENGTH = 43;
+    public static final int MINIMUM_BYTE_LENGTH = 37;
 
     /**
      * This message's declared name.
@@ -74,7 +74,7 @@ public final class ShortQuoteMessage implements Message {
     /**
      * Contains the security symbol. Left justified, space-filled
      */
-    private final SecuritySymbolField securitySymbol = new SecuritySymbolField();
+    private final SecuritySymbolField2 securitySymbol = new SecuritySymbolField2();
 
     /**
      * Represents the highest price a prospective buyer is prepared to pay at a particular time for a security. Has implied 2 decimal places
@@ -191,7 +191,7 @@ public final class ShortQuoteMessage implements Message {
      *
      * @return the SecuritySymbol field
      */
-    public SecuritySymbolField securitySymbol() {
+    public SecuritySymbolField2 securitySymbol() {
         return securitySymbol;
     }
 
@@ -429,7 +429,7 @@ public final class ShortQuoteMessage implements Message {
             return false;
         }
         cursor += ParticipantIdField.BYTE_LENGTH;
-        if (!timestampField.parseFrom(data, cursor, end - 34)) {
+        if (!timestampField.parseFrom(data, cursor, end - 28)) {
             return false;
         }
         cursor += timestampField.byteLength();
@@ -448,7 +448,7 @@ public final class ShortQuoteMessage implements Message {
         if (!securitySymbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SecuritySymbolField.BYTE_LENGTH;
+        cursor += SecuritySymbolField2.BYTE_LENGTH;
         if (!bidPriceShort.parse(data, cursor)) {
             return false;
         }

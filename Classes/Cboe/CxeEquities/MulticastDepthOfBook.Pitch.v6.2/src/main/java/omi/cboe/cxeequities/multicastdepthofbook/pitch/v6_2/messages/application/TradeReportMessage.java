@@ -11,7 +11,7 @@ import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.CurrencyField
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.ExecutionVenueField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.PriceLongField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SharesExtendedField;
-import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolShortField;
+import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.SymbolLongField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.TimeOffsetField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.TradeIdField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.fields.TradeTimestampField;
@@ -50,7 +50,7 @@ public final class TradeReportMessage implements Message {
     /**
      * Symbol right padded with spaces
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * The limit order price
@@ -85,7 +85,7 @@ public final class TradeReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(sharesExtended), List.<Field>of(symbolShort), List.<Field>of(priceLong), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), tradeReportFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(sharesExtended), List.<Field>of(symbolLong), List.<Field>of(priceLong), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), tradeReportFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -112,10 +112,10 @@ public final class TradeReportMessage implements Message {
     /**
      * Symbol right padded with spaces
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -195,7 +195,7 @@ public final class TradeReportMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(tradeTimestamp.value());
     }
 
     @Override
@@ -227,10 +227,10 @@ public final class TradeReportMessage implements Message {
             return false;
         }
         cursor += SharesExtendedField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!priceLong.parse(data, cursor)) {
             return false;
         }
@@ -260,7 +260,7 @@ public final class TradeReportMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = sharesExtended.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = priceLong.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         cursor = tradeTimestamp.encode(data, cursor);
@@ -350,7 +350,7 @@ public final class TradeReportMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "SharesExtended" -> Optional.of(sharesExtended);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PriceLong" -> Optional.of(priceLong);
             case "TradeId" -> Optional.of(tradeId);
             case "TradeTimestamp" -> Optional.of(tradeTimestamp);

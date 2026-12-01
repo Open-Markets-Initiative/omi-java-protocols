@@ -43,13 +43,13 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `AdministrativeMessage` | `messages.application` | `' '` | 11 |
-| `ControlMessage` | `messages.application` |  | 11 |
+| `ControlMessage` | `messages.application` |  | 9 |
 | `EquityAndIndexEndOfDaySummaryMessage` | `messages.application` | `' '` | 69 |
 | `EquityAndIndexLastSaleMessage` | `messages.application` |  | 40 |
 | `LongEquityAndIndexQuoteMessage` | `messages.application` |  | 40 |
 | `OpenInterestMessage` | `messages.application` | `' '` | 27 |
 | `ShortEquityAndIndexQuoteMessage` | `messages.application` |  | 26 |
-| `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 28 |
+| `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 24 |
 | `UnderlyingValueLastSaleMessage` | `messages.application` | `' '` | 24 |
 
 ## Verification

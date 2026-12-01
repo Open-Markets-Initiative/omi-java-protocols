@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.fields.MidnightReferenceField;
+import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.fields.TimeField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.fields.TimeOffsetField;
-import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.fields.TimeReferenceField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.fields.TradeDateField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.types.Field;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_66.types.Message;
@@ -37,9 +37,9 @@ public final class TimeReferenceMessage implements Message {
     private final MidnightReferenceField midnightReference = new MidnightReferenceField();
 
     /**
-     * Number of whole seconds from midnight Eastern time.
+     * Number of whole seconds elapsed since the start of the current Eastern Time calendar day, derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds. On Daylight Saving Time transition days, Time reflects wall clock seconds and does not adjust for the UTC offset change. On a DST spring-forward day, the maximum value will be 82,799 (23 hours). On a DST fall-back day, values between 3,600 and 7,199 will appear twice. Recipients requiring unambiguous absolute timestamps should use Epoch Time (where available) or Midnight Reference in the Time Reference message.
      */
-    private final TimeReferenceField timeReference = new TimeReferenceField();
+    private final TimeField time = new TimeField();
 
     /**
      * Nanosecond offset from last unit timestamp.
@@ -54,7 +54,7 @@ public final class TimeReferenceMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(midnightReference, timeReference, timeOffset, tradeDate);
+    private final List<Field> fields = List.of(midnightReference, time, timeOffset, tradeDate);
 
     private byte[] buffer;
 
@@ -70,12 +70,12 @@ public final class TimeReferenceMessage implements Message {
     }
 
     /**
-     * Number of whole seconds from midnight Eastern time.
+     * Number of whole seconds elapsed since the start of the current Eastern Time calendar day, derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds. On Daylight Saving Time transition days, Time reflects wall clock seconds and does not adjust for the UTC offset change. On a DST spring-forward day, the maximum value will be 82,799 (23 hours). On a DST fall-back day, values between 3,600 and 7,199 will appear twice. Recipients requiring unambiguous absolute timestamps should use Epoch Time (where available) or Midnight Reference in the Time Reference message.
      *
-     * @return the TimeReference field
+     * @return the Time field
      */
-    public TimeReferenceField timeReference() {
-        return timeReference;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -147,10 +147,10 @@ public final class TimeReferenceMessage implements Message {
             return false;
         }
         cursor += MidnightReferenceField.BYTE_LENGTH;
-        if (!timeReference.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeReferenceField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         if (!timeOffset.parse(data, cursor)) {
             return false;
         }
@@ -163,7 +163,7 @@ public final class TimeReferenceMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = midnightReference.encode(data, cursor);
-        cursor = timeReference.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = timeOffset.encode(data, cursor);
         cursor = tradeDate.encode(data, cursor);
         return cursor;
@@ -247,7 +247,7 @@ public final class TimeReferenceMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MidnightReference" -> Optional.of(midnightReference);
-            case "TimeReference" -> Optional.of(timeReference);
+            case "Time" -> Optional.of(time);
             case "TimeOffset" -> Optional.of(timeOffset);
             case "TradeDate" -> Optional.of(tradeDate);
             default -> Optional.empty();

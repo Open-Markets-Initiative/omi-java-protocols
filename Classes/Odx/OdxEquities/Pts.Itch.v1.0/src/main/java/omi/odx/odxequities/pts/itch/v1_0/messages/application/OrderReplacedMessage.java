@@ -58,7 +58,7 @@ public final class OrderReplacedMessage implements Message {
     private final QuantityField quantity = new QuantityField();
 
     /**
-     * Price of the order For a reference price message, a value of 214,748,3647 (7FFFFFFF hex) denotes no reference price available
+     * Price of the order
      */
     private final PriceField price = new PriceField();
 
@@ -108,7 +108,7 @@ public final class OrderReplacedMessage implements Message {
     }
 
     /**
-     * Price of the order For a reference price message, a value of 214,748,3647 (7FFFFFFF hex) denotes no reference price available
+     * Price of the order
      *
      * @return the Price field
      */

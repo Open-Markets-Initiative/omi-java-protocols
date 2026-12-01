@@ -15,6 +15,11 @@ public enum ExchangeCode {
     NYSE_AMERICAN('A', "Nyse American"),
 
     /**
+     * Txse
+     */
+    TXSE('F', "Txse"),
+
+    /**
      * Ltse
      */
     LTSE('L', "Ltse"),
@@ -90,6 +95,7 @@ public enum ExchangeCode {
     public static Optional<ExchangeCode> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(NYSE_AMERICAN);
+            case 'F' -> Optional.of(TXSE);
             case 'L' -> Optional.of(LTSE);
             case 'M' -> Optional.of(NYSE_TEXAS);
             case 'N' -> Optional.of(NYSE);

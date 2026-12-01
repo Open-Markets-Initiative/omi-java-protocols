@@ -13,7 +13,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.InstrumentIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.LeavesQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.MarketParticipantIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrderIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrderQtyQuantityNonZeroField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrderQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrigClOrdIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.PricePriceField2;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.ReasonCodeOptionalField;
@@ -73,7 +73,7 @@ public final class UnsolicitedModifyAckMessage implements Message {
     /**
      * orderQty
      */
-    private final OrderQtyQuantityNonZeroField orderQtyQuantityNonZero = new OrderQtyQuantityNonZeroField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * leavesQty
@@ -108,7 +108,7 @@ public final class UnsolicitedModifyAckMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactTime, instrumentId, marketParticipantId, origClOrdId, orderId, pricePrice, orderQtyQuantityNonZero, leavesQty, effectiveLimitPrice, displayPrice, restatementReason, reasonCodeOptional, ackType);
+    private final List<Field> fields = List.of(transactTime, instrumentId, marketParticipantId, origClOrdId, orderId, pricePrice, orderQty, leavesQty, effectiveLimitPrice, displayPrice, restatementReason, reasonCodeOptional, ackType);
 
     private byte[] buffer;
 
@@ -171,10 +171,10 @@ public final class UnsolicitedModifyAckMessage implements Message {
     /**
      * orderQty
      *
-     * @return the OrderQtyQuantityNonZero field
+     * @return the OrderQty field
      */
-    public OrderQtyQuantityNonZeroField orderQtyQuantityNonZero() {
-        return orderQtyQuantityNonZero;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     /**
@@ -254,7 +254,7 @@ public final class UnsolicitedModifyAckMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -302,10 +302,10 @@ public final class UnsolicitedModifyAckMessage implements Message {
             return false;
         }
         cursor += PricePriceField2.BYTE_LENGTH;
-        if (!orderQtyQuantityNonZero.parse(data, cursor)) {
+        if (!orderQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyQuantityNonZeroField.BYTE_LENGTH;
+        cursor += OrderQtyField.BYTE_LENGTH;
         if (!leavesQty.parse(data, cursor)) {
             return false;
         }
@@ -339,7 +339,7 @@ public final class UnsolicitedModifyAckMessage implements Message {
         cursor = origClOrdId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = pricePrice.encode(data, cursor);
-        cursor = orderQtyQuantityNonZero.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
         cursor = effectiveLimitPrice.encode(data, cursor);
         cursor = displayPrice.encode(data, cursor);
@@ -432,7 +432,7 @@ public final class UnsolicitedModifyAckMessage implements Message {
             case "OrigClOrdId" -> Optional.of(origClOrdId);
             case "OrderId" -> Optional.of(orderId);
             case "PricePrice" -> Optional.of(pricePrice);
-            case "OrderQtyQuantityNonZero" -> Optional.of(orderQtyQuantityNonZero);
+            case "OrderQty" -> Optional.of(orderQty);
             case "LeavesQty" -> Optional.of(leavesQty);
             case "EffectiveLimitPrice" -> Optional.of(effectiveLimitPrice);
             case "DisplayPrice" -> Optional.of(displayPrice);

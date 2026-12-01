@@ -12,7 +12,7 @@ public enum AuctionType {
     /**
      * Frequent Lit Auctions
      */
-    FREQUENT_LIT_AUCTIONS('L', "Frequent Lit Auctions");
+    FREQUENT_PERIODIC_AUCTIONS('L', "Frequent Lit Auctions");
 
     private final char wire;
 
@@ -48,6 +48,6 @@ public enum AuctionType {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<AuctionType> fromWire(char wire) {
-        return wire == 'L' ? Optional.of(FREQUENT_LIT_AUCTIONS) : Optional.empty();
+        return wire == 'L' ? Optional.of(FREQUENT_PERIODIC_AUCTIONS) : Optional.empty();
     }
 }

@@ -25,9 +25,9 @@ public enum MarketState {
     CORE_SESSION('O', "Core Session"),
 
     /**
-     * Late Session Non Nyse Only
+     * Late Session
      */
-    LATE_SESSION_NON_NYSE_ONLY('L', "Late Session Non Nyse Only"),
+    LATE_SESSION('L', "Late Session"),
 
     /**
      * Closed
@@ -72,7 +72,7 @@ public enum MarketState {
             case 'P' -> Optional.of(PRE_OPENING);
             case 'E' -> Optional.of(EARLY_SESSION);
             case 'O' -> Optional.of(CORE_SESSION);
-            case 'L' -> Optional.of(LATE_SESSION_NON_NYSE_ONLY);
+            case 'L' -> Optional.of(LATE_SESSION);
             case 'X' -> Optional.of(CLOSED);
             default -> Optional.empty();
         };

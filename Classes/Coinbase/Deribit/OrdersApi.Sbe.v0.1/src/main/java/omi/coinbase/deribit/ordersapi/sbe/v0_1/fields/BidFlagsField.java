@@ -52,11 +52,11 @@ public final class BidFlagsField extends Field {
     }
 
     /**
-     * Unused OrderFlags 0
+     * 1 unused bit
      *
      * @return bit 0 of the container
      */
-    public boolean unusedOrderFlags() {
+    public boolean unusedBit() {
         return (value & 1L) != 0L;
     }
 
@@ -110,7 +110,7 @@ public final class BidFlagsField extends Field {
      *
      * @return bits 6 through 15 of the container
      */
-    public int reserved() {
+    public int reserved7To() {
         return (int) ((value >>> 6) & 0x3FFL);
     }
 

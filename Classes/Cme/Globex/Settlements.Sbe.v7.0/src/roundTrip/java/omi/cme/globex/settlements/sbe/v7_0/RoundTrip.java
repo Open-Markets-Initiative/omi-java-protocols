@@ -4,10 +4,10 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.cme.globex.settlements.sbe.v7_0.messages.application.AdminHeartbeat;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshHighLow;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshSettle;
 import omi.cme.globex.settlements.sbe.v7_0.messages.application.MdIncrementalRefreshVoi;
+import omi.cme.globex.settlements.sbe.v7_0.messages.session.AdminHeartbeat;
 import omi.cme.globex.settlements.sbe.v7_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

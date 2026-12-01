@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
-import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TurnoverCField;
+import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TurnoverValueField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.Field;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.PrintOptions;
@@ -36,12 +36,12 @@ public final class Turnover implements GroupEntry {
     /**
      * Indiactes the turnover.
      */
-    private final TurnoverCField turnoverC = new TurnoverCField();
+    private final TurnoverValueField turnoverValue = new TurnoverValueField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, turnoverC);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, turnoverValue);
 
     private byte[] buffer;
 
@@ -59,10 +59,10 @@ public final class Turnover implements GroupEntry {
     /**
      * Indiactes the turnover.
      *
-     * @return the TurnoverC field
+     * @return the TurnoverValue field
      */
-    public TurnoverCField turnoverC() {
-        return turnoverC;
+    public TurnoverValueField turnoverValue() {
+        return turnoverValue;
     }
 
     @Override
@@ -106,7 +106,7 @@ public final class Turnover implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        return turnoverC.parse(data, cursor);
+        return turnoverValue.parse(data, cursor);
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class Turnover implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = turnoverC.encode(data, cursor);
+        cursor = turnoverValue.encode(data, cursor);
         return cursor;
     }
 
@@ -196,7 +196,7 @@ public final class Turnover implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "TurnoverC" -> Optional.of(turnoverC);
+            case "TurnoverValue" -> Optional.of(turnoverValue);
             default -> Optional.empty();
         };
     }

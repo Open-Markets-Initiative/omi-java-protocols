@@ -11,7 +11,6 @@ import omi.siac.cqs.output.cta.v2_9.fields.AuctionCollarLowerThresholdPriceField
 import omi.siac.cqs.output.cta.v2_9.fields.AuctionCollarReferencePriceField;
 import omi.siac.cqs.output.cta.v2_9.fields.AuctionCollarUpperThresholdPriceField;
 import omi.siac.cqs.output.cta.v2_9.fields.FinancialStatusIndicatorField;
-import omi.siac.cqs.output.cta.v2_9.fields.FutureField;
 import omi.siac.cqs.output.cta.v2_9.fields.InstrumentTypeField;
 import omi.siac.cqs.output.cta.v2_9.fields.MessageIdField;
 import omi.siac.cqs.output.cta.v2_9.fields.NumberOfExtensionsField;
@@ -41,12 +40,19 @@ public final class AuctionStatusMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 63;
+    public static final int BYTE_LENGTH = 124;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Auction Status Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 62, 62 };
 
     /**
      * Participant or Processor that generated the message
@@ -114,11 +120,6 @@ public final class AuctionStatusMessage implements Message {
     private final FinancialStatusIndicatorField financialStatusIndicator = new FinancialStatusIndicatorField();
 
     /**
-     * Field is reserved for future use.
-     */
-    private final FutureField future = new FutureField();
-
-    /**
      * Participant Timestamp
      */
     private final ParticipantTimestamp participantTimestamp = new ParticipantTimestamp();
@@ -126,7 +127,7 @@ public final class AuctionStatusMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(participantId), participantTimestamp.fields(), List.<Field>of(messageId), List.<Field>of(transactionId), List.<Field>of(participantReferenceNumber), List.<Field>of(securitySymbolLong), List.<Field>of(instrumentType), List.<Field>of(auctionCollarReferencePrice), List.<Field>of(auctionCollarUpperThresholdPrice), List.<Field>of(auctionCollarLowerThresholdPrice), List.<Field>of(numberOfExtensions), List.<Field>of(shortSaleRestrictionIndicator), List.<Field>of(primaryListingMarketParticipantId), List.<Field>of(financialStatusIndicator), List.<Field>of(future)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(participantId), participantTimestamp.fields(), List.<Field>of(messageId), List.<Field>of(transactionId), List.<Field>of(participantReferenceNumber), List.<Field>of(securitySymbolLong), List.<Field>of(instrumentType), List.<Field>of(auctionCollarReferencePrice), List.<Field>of(auctionCollarUpperThresholdPrice), List.<Field>of(auctionCollarLowerThresholdPrice), List.<Field>of(numberOfExtensions), List.<Field>of(shortSaleRestrictionIndicator), List.<Field>of(primaryListingMarketParticipantId), List.<Field>of(financialStatusIndicator)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -250,15 +251,6 @@ public final class AuctionStatusMessage implements Message {
     }
 
     /**
-     * Field is reserved for future use.
-     *
-     * @return the Future field
-     */
-    public FutureField future() {
-        return future;
-    }
-
-    /**
      * Participant Timestamp
      *
      * @return the ParticipantTimestamp record
@@ -285,7 +277,7 @@ public final class AuctionStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -318,7 +310,7 @@ public final class AuctionStatusMessage implements Message {
             return false;
         }
         cursor += ParticipantIdField.BYTE_LENGTH;
-        if (!participantTimestamp.parseFrom(data, cursor, end - 54)) {
+        if (!participantTimestamp.parseFrom(data, cursor, end - 115)) {
             return false;
         }
         cursor += participantTimestamp.byteLength();
@@ -370,7 +362,8 @@ public final class AuctionStatusMessage implements Message {
             return false;
         }
         cursor += FinancialStatusIndicatorField.BYTE_LENGTH;
-        return future.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -391,7 +384,12 @@ public final class AuctionStatusMessage implements Message {
         cursor = shortSaleRestrictionIndicator.encode(data, cursor);
         cursor = primaryListingMarketParticipantId.encode(data, cursor);
         cursor = financialStatusIndicator.encode(data, cursor);
-        cursor = future.encode(data, cursor);
+        if (buffer != null && buffer.length >= 124) {
+            System.arraycopy(buffer, 62, data, cursor, 62); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 62, (byte) 0); // padding
+        }
+        cursor += 62;
         return cursor;
     }
 
@@ -486,7 +484,6 @@ public final class AuctionStatusMessage implements Message {
             case "ShortSaleRestrictionIndicator" -> Optional.of(shortSaleRestrictionIndicator);
             case "PrimaryListingMarketParticipantId" -> Optional.of(primaryListingMarketParticipantId);
             case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);
-            case "Future" -> Optional.of(future);
             default -> Optional.empty();
         };
     }

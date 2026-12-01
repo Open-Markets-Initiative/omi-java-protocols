@@ -3,7 +3,7 @@ package omi.bruceats.bruceequities.depthofbook.itch.v1_0.enums;
 import java.util.Optional;
 
 /**
- * Indicates Listing market for the issue
+ * Indicates Listing market or listing market tier for the issue
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
@@ -30,19 +30,19 @@ public enum MarketCategory {
     NASDAQ('Q', "NASDAQ"),
 
     /**
-     * Investors Exchange LLC
+     * Investors’ Exchange LLC
      */
-    INVESTORS_EXCHANGE_LLC('V', "Investors Exchange LLC"),
+    INVESTORS_EXCHANGE_LLC('V', "Investors\u2019 Exchange LLC"),
 
     /**
      * CBOE BZX Exchange
      */
-    CBOE_BZX('Z', "CBOE BZX Exchange"),
+    CBOE_BZX_EXCHANGE('Z', "CBOE BZX Exchange"),
 
     /**
-     * Not Available
+     * Not available
      */
-    NOT_AVAILABLE(' ', "Not Available");
+    NOT_AVAILABLE(' ', "Not available");
 
     private final char wire;
 
@@ -84,7 +84,7 @@ public enum MarketCategory {
             case 'P' -> Optional.of(NYSE_ARCA);
             case 'Q' -> Optional.of(NASDAQ);
             case 'V' -> Optional.of(INVESTORS_EXCHANGE_LLC);
-            case 'Z' -> Optional.of(CBOE_BZX);
+            case 'Z' -> Optional.of(CBOE_BZX_EXCHANGE);
             case ' ' -> Optional.of(NOT_AVAILABLE);
             default -> Optional.empty();
         };

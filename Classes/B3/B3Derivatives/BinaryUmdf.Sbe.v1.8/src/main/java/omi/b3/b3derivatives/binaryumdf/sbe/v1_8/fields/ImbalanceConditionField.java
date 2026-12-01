@@ -52,75 +52,12 @@ public final class ImbalanceConditionField extends Field {
     }
 
     /**
-     * Unused ImbalanceCondition 0
+     * 8 unused bits
      *
-     * @return bit 0 of the container
+     * @return bits 0 through 7 of the container
      */
-    public boolean unusedImbalanceCondition0() {
-        return (value & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 1
-     *
-     * @return bit 1 of the container
-     */
-    public boolean unusedImbalanceCondition1() {
-        return ((value >>> 1) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 2
-     *
-     * @return bit 2 of the container
-     */
-    public boolean unusedImbalanceCondition2() {
-        return ((value >>> 2) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 3
-     *
-     * @return bit 3 of the container
-     */
-    public boolean unusedImbalanceCondition3() {
-        return ((value >>> 3) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 4
-     *
-     * @return bit 4 of the container
-     */
-    public boolean unusedImbalanceCondition4() {
-        return ((value >>> 4) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 5
-     *
-     * @return bit 5 of the container
-     */
-    public boolean unusedImbalanceCondition5() {
-        return ((value >>> 5) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 6
-     *
-     * @return bit 6 of the container
-     */
-    public boolean unusedImbalanceCondition6() {
-        return ((value >>> 6) & 1L) != 0L;
-    }
-
-    /**
-     * Unused ImbalanceCondition 7
-     *
-     * @return bit 7 of the container
-     */
-    public boolean unusedImbalanceCondition7() {
-        return ((value >>> 7) & 1L) != 0L;
+    public int unusedBits1To() {
+        return (int) (value & 0xFFL);
     }
 
     /**
@@ -146,7 +83,7 @@ public final class ImbalanceConditionField extends Field {
      *
      * @return bits 10 through 15 of the container
      */
-    public int reserved() {
+    public int reserved11To() {
         return (int) ((value >>> 10) & 0x3FL);
     }
 

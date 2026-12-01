@@ -39,7 +39,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PriceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.RiskResetField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.StopPxField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField2;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolLongField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TimeInForceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Message;
@@ -158,9 +158,9 @@ public final class NewOrderMessage implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -240,7 +240,7 @@ public final class NewOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, side, orderQty, numberOfNewOrderBitfields, newOrderBitfield1, newOrderBitfield2, newOrderBitfield3, newOrderBitfield4, newOrderBitfield5, newOrderBitfield6, newOrderBitfield7, newOrderBitfield8, newOrderBitfield9, clearingFirm, clearingAccount, price, ordType, timeInForce, minQty, symbolAlphanumeric, capacity, account, preventMatch, expireTime, maturityDate, riskReset, openClose, cmtaNumber, stopPx, customGroupId, ctiCode, manualOrderIndicator, oeoid, frequentTraderId, custOrderHandlingInst);
+    private final List<Field> fields = List.of(clOrdId, side, orderQty, numberOfNewOrderBitfields, newOrderBitfield1, newOrderBitfield2, newOrderBitfield3, newOrderBitfield4, newOrderBitfield5, newOrderBitfield6, newOrderBitfield7, newOrderBitfield8, newOrderBitfield9, clearingFirm, clearingAccount, price, ordType, timeInForce, minQty, symbolLong, capacity, account, preventMatch, expireTime, maturityDate, riskReset, openClose, cmtaNumber, stopPx, customGroupId, ctiCode, manualOrderIndicator, oeoid, frequentTraderId, custOrderHandlingInst);
 
     private byte[] buffer;
 
@@ -418,12 +418,12 @@ public final class NewOrderMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -727,13 +727,13 @@ public final class NewOrderMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfNewOrderBitfields.value() >= 2L) && (newOrderBitfield2Present() && newOrderBitfield2.newOrderBitfield2Symbol());
     }
 
@@ -903,7 +903,7 @@ public final class NewOrderMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != newOrderBitfield1 || newOrderBitfield1Present()) && (field != newOrderBitfield2 || newOrderBitfield2Present()) && (field != newOrderBitfield3 || newOrderBitfield3Present()) && (field != newOrderBitfield4 || newOrderBitfield4Present()) && (field != newOrderBitfield5 || newOrderBitfield5Present()) && (field != newOrderBitfield6 || newOrderBitfield6Present()) && (field != newOrderBitfield7 || newOrderBitfield7Present()) && (field != newOrderBitfield8 || newOrderBitfield8Present()) && (field != newOrderBitfield9 || newOrderBitfield9Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != expireTime || expireTimePresent()) && (field != maturityDate || maturityDatePresent()) && (field != riskReset || riskResetPresent()) && (field != openClose || openClosePresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != stopPx || stopPxPresent()) && (field != customGroupId || customGroupIdPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
+        return (field != newOrderBitfield1 || newOrderBitfield1Present()) && (field != newOrderBitfield2 || newOrderBitfield2Present()) && (field != newOrderBitfield3 || newOrderBitfield3Present()) && (field != newOrderBitfield4 || newOrderBitfield4Present()) && (field != newOrderBitfield5 || newOrderBitfield5Present()) && (field != newOrderBitfield6 || newOrderBitfield6Present()) && (field != newOrderBitfield7 || newOrderBitfield7Present()) && (field != newOrderBitfield8 || newOrderBitfield8Present()) && (field != newOrderBitfield9 || newOrderBitfield9Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != expireTime || expireTimePresent()) && (field != maturityDate || maturityDatePresent()) && (field != riskReset || riskResetPresent()) && (field != openClose || openClosePresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != stopPx || stopPxPresent()) && (field != customGroupId || customGroupIdPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
     }
 
     @Override
@@ -913,7 +913,7 @@ public final class NewOrderMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (newOrderBitfield1Present() ? NewOrderBitfield1Field.BYTE_LENGTH : 0) + (newOrderBitfield2Present() ? NewOrderBitfield2Field.BYTE_LENGTH : 0) + (newOrderBitfield3Present() ? NewOrderBitfield3Field.BYTE_LENGTH : 0) + (newOrderBitfield4Present() ? NewOrderBitfield4Field.BYTE_LENGTH : 0) + (newOrderBitfield5Present() ? NewOrderBitfield5Field.BYTE_LENGTH : 0) + (newOrderBitfield6Present() ? NewOrderBitfield6Field.BYTE_LENGTH : 0) + (newOrderBitfield7Present() ? NewOrderBitfield7Field.BYTE_LENGTH : 0) + (newOrderBitfield8Present() ? NewOrderBitfield8Field.BYTE_LENGTH : 0) + (newOrderBitfield9Present() ? NewOrderBitfield9Field.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (riskResetPresent() ? RiskResetField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (customGroupIdPresent() ? CustomGroupIdField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (newOrderBitfield1Present() ? NewOrderBitfield1Field.BYTE_LENGTH : 0) + (newOrderBitfield2Present() ? NewOrderBitfield2Field.BYTE_LENGTH : 0) + (newOrderBitfield3Present() ? NewOrderBitfield3Field.BYTE_LENGTH : 0) + (newOrderBitfield4Present() ? NewOrderBitfield4Field.BYTE_LENGTH : 0) + (newOrderBitfield5Present() ? NewOrderBitfield5Field.BYTE_LENGTH : 0) + (newOrderBitfield6Present() ? NewOrderBitfield6Field.BYTE_LENGTH : 0) + (newOrderBitfield7Present() ? NewOrderBitfield7Field.BYTE_LENGTH : 0) + (newOrderBitfield8Present() ? NewOrderBitfield8Field.BYTE_LENGTH : 0) + (newOrderBitfield9Present() ? NewOrderBitfield9Field.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (riskResetPresent() ? RiskResetField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (customGroupIdPresent() ? CustomGroupIdField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1104,11 +1104,11 @@ public final class NewOrderMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1297,8 +1297,8 @@ public final class NewOrderMessage implements Message {
         if (minQtyPresent() != minQty.hasValue()) {
             throw new IllegalStateException(minQty.hasValue() ? "minQty holds a value the fields before it leave off the wire" : "minQty holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -1395,8 +1395,8 @@ public final class NewOrderMessage implements Message {
         if (minQtyPresent()) {
             cursor = minQty.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -1542,7 +1542,7 @@ public final class NewOrderMessage implements Message {
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "Account" -> Optional.of(account);
             case "PreventMatch" -> Optional.of(preventMatch);

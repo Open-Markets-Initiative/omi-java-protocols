@@ -27,7 +27,7 @@ public final class PriceCancelMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 3;
+    public static final int BYTE_LENGTH = 6;
 
     /**
      * This message's declared name.

@@ -32,7 +32,12 @@ public enum OrderState {
     /**
      * Elected
      */
-    ELECTED((short) 6, "Elected");
+    ELECTED((short) 6, "Elected"),
+
+    /**
+     * orderState
+     */
+    NO_VALUE((short) 255, "orderState");
 
     private final short wire;
 
@@ -74,6 +79,7 @@ public enum OrderState {
             case 2 -> Optional.of(WITHDRAWN);
             case 4 -> Optional.of(CONSUMMATED);
             case 6 -> Optional.of(ELECTED);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

@@ -4,11 +4,11 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.application.HeartbeatMessage;
 import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.application.SecurityDefinitionMessage;
 import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.application.SecurityGroupStatusMessage;
 import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.application.SequenceResetMessage;
 import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.application.TradingSessionStatusMessage;
+import omi.moex.spectra.optinforeplay.simba.v9_9_0.messages.session.HeartbeatMessage;
 import omi.moex.spectra.optinforeplay.simba.v9_9_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

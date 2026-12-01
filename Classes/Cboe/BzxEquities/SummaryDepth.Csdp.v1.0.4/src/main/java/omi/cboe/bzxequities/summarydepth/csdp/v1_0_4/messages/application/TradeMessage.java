@@ -10,8 +10,6 @@ import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.CboeCumulativeExecut
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.ExecutionIdField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.LastPriceField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.LastQuantityField;
-import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.Reserved1Field;
-import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.Reserved8Field;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.TradeFlagsField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.TransactionTimeField;
@@ -37,6 +35,13 @@ public final class TradeMessage implements Message {
     public static final String NAME = "Trade Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 16, 1, 49, 8 };
+
+    /**
      * The time the trade occurred, encoded as the number of nanoseconds since midnight.
      */
     private final TransactionTimeField transactionTime = new TransactionTimeField();
@@ -45,11 +50,6 @@ public final class TradeMessage implements Message {
      * Symbol right padded with spaces.
      */
     private final SymbolField symbol = new SymbolField();
-
-    /**
-     * Reserved
-     */
-    private final Reserved1Field reserved1 = new Reserved1Field();
 
     /**
      * Execution identifier of this trade.
@@ -72,11 +72,6 @@ public final class TradeMessage implements Message {
     private final CboeCumulativeExecutedVolumeField cboeCumulativeExecutedVolume = new CboeCumulativeExecutedVolumeField();
 
     /**
-     * Reserved
-     */
-    private final Reserved8Field reserved8 = new Reserved8Field();
-
-    /**
      * Trade Flags
      */
     private final TradeFlagsField tradeFlags = new TradeFlagsField();
@@ -84,7 +79,7 @@ public final class TradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, symbol, reserved1, executionId, lastPrice, lastQuantity, cboeCumulativeExecutedVolume, reserved8, tradeFlags);
+    private final List<Field> fields = List.of(transactionTime, symbol, executionId, lastPrice, lastQuantity, cboeCumulativeExecutedVolume, tradeFlags);
 
     private byte[] buffer;
 
@@ -106,15 +101,6 @@ public final class TradeMessage implements Message {
      */
     public SymbolField symbol() {
         return symbol;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved1 field
-     */
-    public Reserved1Field reserved1() {
-        return reserved1;
     }
 
     /**
@@ -154,15 +140,6 @@ public final class TradeMessage implements Message {
     }
 
     /**
-     * Reserved
-     *
-     * @return the Reserved8 field
-     */
-    public Reserved8Field reserved8() {
-        return reserved8;
-    }
-
-    /**
      * Trade Flags
      *
      * @return the TradeFlags field
@@ -189,7 +166,7 @@ public final class TradeMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -226,10 +203,7 @@ public final class TradeMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        if (!reserved1.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Reserved1Field.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!executionId.parse(data, cursor)) {
             return false;
         }
@@ -246,10 +220,7 @@ public final class TradeMessage implements Message {
             return false;
         }
         cursor += CboeCumulativeExecutedVolumeField.BYTE_LENGTH;
-        if (!reserved8.parse(data, cursor)) {
-            return false;
-        }
-        cursor += Reserved8Field.BYTE_LENGTH;
+        cursor += 8; // padding
         return tradeFlags.parse(data, cursor);
     }
 
@@ -259,12 +230,22 @@ public final class TradeMessage implements Message {
         int cursor = offset;
         cursor = transactionTime.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = reserved1.encode(data, cursor);
+        if (buffer != null && buffer.length >= 17) {
+            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = executionId.encode(data, cursor);
         cursor = lastPrice.encode(data, cursor);
         cursor = lastQuantity.encode(data, cursor);
         cursor = cboeCumulativeExecutedVolume.encode(data, cursor);
-        cursor = reserved8.encode(data, cursor);
+        if (buffer != null && buffer.length >= 57) {
+            System.arraycopy(buffer, 49, data, cursor, 8); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 8, (byte) 0); // padding
+        }
+        cursor += 8;
         cursor = tradeFlags.encode(data, cursor);
         return cursor;
     }
@@ -348,12 +329,10 @@ public final class TradeMessage implements Message {
         return switch (name) {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "Symbol" -> Optional.of(symbol);
-            case "Reserved1" -> Optional.of(reserved1);
             case "ExecutionId" -> Optional.of(executionId);
             case "LastPrice" -> Optional.of(lastPrice);
             case "LastQuantity" -> Optional.of(lastQuantity);
             case "CboeCumulativeExecutedVolume" -> Optional.of(cboeCumulativeExecutedVolume);
-            case "Reserved8" -> Optional.of(reserved8);
             case "TradeFlags" -> Optional.of(tradeFlags);
             default -> Optional.empty();
         };

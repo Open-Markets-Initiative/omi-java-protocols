@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum CrossType {
 
     /**
-     * Market Center Opening Auction
-     */
-    MARKET_CENTER_OPENING_AUCTION('0', "Market Center Opening Auction"),
-
-    /**
      * Market Center Reopening Auction
      */
-    MARKET_CENTER_REOPENING_AUCTION('5', "Market Center Reopening Auction");
+    MARKET_CENTER_REOPENING_AUCTION('5', "Market Center Reopening Auction"),
+
+    /**
+     * Market Center Opening Auction
+     */
+    MARKET_CENTER_OPENING_AUCTION('O', "Market Center Opening Auction");
 
     private final char wire;
 
@@ -54,8 +54,8 @@ public enum CrossType {
      */
     public static Optional<CrossType> fromWire(char wire) {
         return switch (wire) {
-            case '0' -> Optional.of(MARKET_CENTER_OPENING_AUCTION);
             case '5' -> Optional.of(MARKET_CENTER_REOPENING_AUCTION);
+            case 'O' -> Optional.of(MARKET_CENTER_OPENING_AUCTION);
             default -> Optional.empty();
         };
     }

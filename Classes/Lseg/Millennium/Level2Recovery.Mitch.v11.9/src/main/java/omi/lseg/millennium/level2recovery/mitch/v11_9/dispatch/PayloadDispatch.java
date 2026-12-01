@@ -10,6 +10,7 @@ import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.Snaps
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotRequestMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotResponseMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SymbolStatusMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.TimeMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.types.Message;
 
 /**
@@ -43,6 +44,8 @@ public final class PayloadDispatch {
             message = new SnapshotCompleteMessage();
         } else if (messageType == 5L) {
             message = new LogoutRequestMessage();
+        } else if (messageType == 84L) {
+            message = new TimeMessage();
         } else if (messageType == 72L) {
             message = new SymbolStatusMessage();
         } else if (messageType == 65L) {

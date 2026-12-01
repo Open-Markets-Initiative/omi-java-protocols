@@ -108,11 +108,11 @@ public final class DarkExecutionInstructionField extends Field {
     }
 
     /**
-     * Unused DarkExecutionInstruction_set 7
+     * 1 reserved bit
      *
      * @return bit 7 of the container
      */
-    public boolean unusedDarkExecutionInstructionset() {
+    public boolean reserved() {
         return ((value >>> 7) & 1L) != 0L;
     }
 

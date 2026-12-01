@@ -9,7 +9,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Match price if the order had not been prevented
+ * Match price if the order had not been prevented from execution by Self Trade Protection.
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-9.</p>
  */

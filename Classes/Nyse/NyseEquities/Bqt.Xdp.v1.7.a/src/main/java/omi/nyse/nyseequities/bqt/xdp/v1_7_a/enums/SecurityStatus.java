@@ -50,19 +50,9 @@ public enum SecurityStatus {
     PRE_OPENING('P', "Pre-opening"),
 
     /**
-     * Early session
-     */
-    EARLY_SESSION('E', "Early session"),
-
-    /**
      * Core session
      */
     CORE_SESSION('O', "Core session"),
-
-    /**
-     * Late session (Non-NYSE only)
-     */
-    LATE_SESSION_NON_NYSE_ONLY('L', "Late session (Non-NYSE only)"),
 
     /**
      * Closed
@@ -132,9 +122,7 @@ public enum SecurityStatus {
             case 'C' -> Optional.of(SHORT_SALE_RESTRICTION_CONTINUED_DAY_2);
             case 'D' -> Optional.of(SHORT_SALE_RESTRICTION_DEACTIVATED);
             case 'P' -> Optional.of(PRE_OPENING);
-            case 'E' -> Optional.of(EARLY_SESSION);
             case 'O' -> Optional.of(CORE_SESSION);
-            case 'L' -> Optional.of(LATE_SESSION_NON_NYSE_ONLY);
             case 'X' -> Optional.of(CLOSED);
             case 'T' -> Optional.of(TIME);
             case 'I' -> Optional.of(PRICE_INDICATION);

@@ -47,7 +47,7 @@ public final class OutboundBusinessHeader implements GroupEntry {
     private final SendingTimeField sendingTime = new SendingTimeField();
 
     /**
-     * eventIndicator
+     * EventIndicator bit set
      */
     private final EventIndicatorField eventIndicator = new EventIndicatorField();
 
@@ -93,7 +93,7 @@ public final class OutboundBusinessHeader implements GroupEntry {
     }
 
     /**
-     * eventIndicator
+     * EventIndicator bit set
      *
      * @return the EventIndicator field
      */

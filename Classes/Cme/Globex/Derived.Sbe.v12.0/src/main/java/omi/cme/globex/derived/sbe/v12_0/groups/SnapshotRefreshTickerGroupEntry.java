@@ -9,8 +9,8 @@ import omi.cme.globex.derived.sbe.v12_0.fields.AggressorSideField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryPxField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntrySizeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryTimeField;
-import omi.cme.globex.derived.sbe.v12_0.fields.MdEntryTypeTickerEntryTypeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.OpenCloseSettlFlagField;
+import omi.cme.globex.derived.sbe.v12_0.fields.TickerMdEntryTypeField;
 import omi.cme.globex.derived.sbe.v12_0.fields.TradingSessionIdField;
 import omi.cme.globex.derived.sbe.v12_0.types.Field;
 import omi.cme.globex.derived.sbe.v12_0.types.GroupEntry;
@@ -41,7 +41,7 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      */
-    private final MdEntryTypeTickerEntryTypeField mdEntryTypeTickerEntryType = new MdEntryTypeTickerEntryTypeField();
+    private final TickerMdEntryTypeField tickerMdEntryType = new TickerMdEntryTypeField();
 
     /**
      * Market Data entry price
@@ -76,7 +76,7 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryTypeTickerEntryType, mdEntryPx, mdEntrySize, mdEntryTime, openCloseSettlFlag, tradingSessionId, aggressorSide);
+    private final List<Field> fields = List.of(tickerMdEntryType, mdEntryPx, mdEntrySize, mdEntryTime, openCloseSettlFlag, tradingSessionId, aggressorSide);
 
     private byte[] buffer;
 
@@ -85,10 +85,10 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      *
-     * @return the MdEntryTypeTickerEntryType field
+     * @return the TickerMdEntryType field
      */
-    public MdEntryTypeTickerEntryTypeField mdEntryTypeTickerEntryType() {
-        return mdEntryTypeTickerEntryType;
+    public TickerMdEntryTypeField tickerMdEntryType() {
+        return tickerMdEntryType;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            if (!mdEntryTypeTickerEntryType.parse(data, cursor)) {
+            if (!tickerMdEntryType.parse(data, cursor)) {
                 return false;
             }
-            cursor += MdEntryTypeTickerEntryTypeField.BYTE_LENGTH;
+            cursor += TickerMdEntryTypeField.BYTE_LENGTH;
         }
         if (known >= 9) {
             if (!mdEntryPx.parse(data, cursor)) {
@@ -305,7 +305,7 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            cursor = mdEntryTypeTickerEntryType.encode(data, cursor);
+            cursor = tickerMdEntryType.encode(data, cursor);
         }
         if (known >= 9) {
             cursor = mdEntryPx.encode(data, cursor);
@@ -410,7 +410,7 @@ public final class SnapshotRefreshTickerGroupEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryTypeTickerEntryType" -> Optional.of(mdEntryTypeTickerEntryType);
+            case "TickerMdEntryType" -> Optional.of(tickerMdEntryType);
             case "MdEntryPx" -> Optional.of(mdEntryPx);
             case "MdEntrySize" -> Optional.of(mdEntrySize);
             case "MdEntryTime" -> Optional.of(mdEntryTime);

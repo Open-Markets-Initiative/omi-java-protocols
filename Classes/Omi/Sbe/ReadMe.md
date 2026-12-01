@@ -7,7 +7,7 @@ A division of [Open Markets Initiative](..).
 
 | [Protocol][Omi.Omi.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Omi.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [Example][Omi.Sbe.Example] | [Sbe][Omi.Encoding.Sbe] | [2][Omi.Sbe.Example.Sbe.v2.Parser] | 7/18/2025 | 26,812 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [Example][Omi.Sbe.Example] | [Sbe][Omi.Encoding.Sbe] | [2][Omi.Sbe.Example.Sbe.v2.Parser] | 7/18/2025 | 33,794 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 <p align="center"><a href="https://openmarketsinitiative.com" title="Open Markets Initiative Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/open-markets-initiative" title="Open Markets Initiative on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a></p>

@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.omi.sbe.example.sbe.v2.fields.AmendmentTypeField;
-import omi.omi.sbe.example.sbe.v2.fields.CaptureTimestampField;
 import omi.omi.sbe.example.sbe.v2.fields.ConsolidatedHighLowLastIndicatorField;
 import omi.omi.sbe.example.sbe.v2.fields.ExchangeIdField;
 import omi.omi.sbe.example.sbe.v2.fields.FinancialStatusIndicatorField;
@@ -39,6 +38,7 @@ import omi.omi.sbe.example.sbe.v2.fields.TradePriceField;
 import omi.omi.sbe.example.sbe.v2.fields.TradeReportingFacilityField;
 import omi.omi.sbe.example.sbe.v2.fields.TradeThroughExemptField;
 import omi.omi.sbe.example.sbe.v2.fields.TradeTimestampField;
+import omi.omi.sbe.example.sbe.v2.fields.TradeTypeField;
 import omi.omi.sbe.example.sbe.v2.fields.TradeVolumeField;
 import omi.omi.sbe.example.sbe.v2.types.Field;
 import omi.omi.sbe.example.sbe.v2.types.Message;
@@ -54,7 +54,7 @@ public final class EquityTradeMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 155;
+    public static final int BYTE_LENGTH = 152;
 
     /**
      * This message's declared name.
@@ -95,11 +95,6 @@ public final class EquityTradeMessage implements Message {
      * participantToken
      */
     private final ParticipantTokenField participantToken = new ParticipantTokenField();
-
-    /**
-     * captureTimestamp
-     */
-    private final CaptureTimestampField captureTimestamp = new CaptureTimestampField();
 
     /**
      * tradeTimestamp
@@ -145,6 +140,11 @@ public final class EquityTradeMessage implements Message {
      * participantOpenHighLowLastIndicator
      */
     private final ParticipantOpenHighLowLastIndicatorField participantOpenHighLowLastIndicator = new ParticipantOpenHighLowLastIndicatorField();
+
+    /**
+     * tradeType
+     */
+    private final TradeTypeField tradeType = new TradeTypeField();
 
     /**
      * tradeThroughExempt
@@ -234,7 +234,7 @@ public final class EquityTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, exchangeId, symbol, participantId, tradeId, instrumentType, participantToken, captureTimestamp, tradeTimestamp, sipTimestamp, finraTimestamp, originalTradeTimestamp, tradePrice, tradeVolume, saleConditions, consolidatedHighLowLastIndicator, participantOpenHighLowLastIndicator, tradeThroughExempt, shortSaleRestriction, financialStatusIndicator, heldTradeIndicator, stopStockIndicator, sellersSaleDays, tradeReportingFacility, amendmentType, originalTradeId, originalTradePrice, originalTradeVolume, originalSaleConditions, originalTradeThroughExempt, originalSellersSaleDays, originalStopStockIndicator, originalShortSaleRestriction, originalParticipantToken);
+    private final List<Field> fields = List.of(instrumentId, exchangeId, symbol, participantId, tradeId, instrumentType, participantToken, tradeTimestamp, sipTimestamp, finraTimestamp, originalTradeTimestamp, tradePrice, tradeVolume, saleConditions, consolidatedHighLowLastIndicator, participantOpenHighLowLastIndicator, tradeType, tradeThroughExempt, shortSaleRestriction, financialStatusIndicator, heldTradeIndicator, stopStockIndicator, sellersSaleDays, tradeReportingFacility, amendmentType, originalTradeId, originalTradePrice, originalTradeVolume, originalSaleConditions, originalTradeThroughExempt, originalSellersSaleDays, originalStopStockIndicator, originalShortSaleRestriction, originalParticipantToken);
 
     private byte[] buffer;
 
@@ -301,15 +301,6 @@ public final class EquityTradeMessage implements Message {
      */
     public ParticipantTokenField participantToken() {
         return participantToken;
-    }
-
-    /**
-     * captureTimestamp
-     *
-     * @return the CaptureTimestamp field
-     */
-    public CaptureTimestampField captureTimestamp() {
-        return captureTimestamp;
     }
 
     /**
@@ -391,6 +382,15 @@ public final class EquityTradeMessage implements Message {
      */
     public ParticipantOpenHighLowLastIndicatorField participantOpenHighLowLastIndicator() {
         return participantOpenHighLowLastIndicator;
+    }
+
+    /**
+     * tradeType
+     *
+     * @return the TradeType field
+     */
+    public TradeTypeField tradeType() {
+        return tradeType;
     }
 
     /**
@@ -569,7 +569,7 @@ public final class EquityTradeMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(tradeTimestamp.value());
     }
 
     @Override
@@ -621,10 +621,6 @@ public final class EquityTradeMessage implements Message {
             return false;
         }
         cursor += ParticipantTokenField.BYTE_LENGTH;
-        if (!captureTimestamp.parse(data, cursor)) {
-            return false;
-        }
-        cursor += CaptureTimestampField.BYTE_LENGTH;
         if (!tradeTimestamp.parse(data, cursor)) {
             return false;
         }
@@ -661,6 +657,10 @@ public final class EquityTradeMessage implements Message {
             return false;
         }
         cursor += ParticipantOpenHighLowLastIndicatorField.BYTE_LENGTH;
+        if (!tradeType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TradeTypeField.BYTE_LENGTH;
         if (!tradeThroughExempt.parse(data, cursor)) {
             return false;
         }
@@ -739,7 +739,6 @@ public final class EquityTradeMessage implements Message {
         cursor = tradeId.encode(data, cursor);
         cursor = instrumentType.encode(data, cursor);
         cursor = participantToken.encode(data, cursor);
-        cursor = captureTimestamp.encode(data, cursor);
         cursor = tradeTimestamp.encode(data, cursor);
         cursor = sipTimestamp.encode(data, cursor);
         cursor = finraTimestamp.encode(data, cursor);
@@ -749,6 +748,7 @@ public final class EquityTradeMessage implements Message {
         cursor = saleConditions.encode(data, cursor);
         cursor = consolidatedHighLowLastIndicator.encode(data, cursor);
         cursor = participantOpenHighLowLastIndicator.encode(data, cursor);
+        cursor = tradeType.encode(data, cursor);
         cursor = tradeThroughExempt.encode(data, cursor);
         cursor = shortSaleRestriction.encode(data, cursor);
         cursor = financialStatusIndicator.encode(data, cursor);
@@ -853,7 +853,6 @@ public final class EquityTradeMessage implements Message {
             case "TradeId" -> Optional.of(tradeId);
             case "InstrumentType" -> Optional.of(instrumentType);
             case "ParticipantToken" -> Optional.of(participantToken);
-            case "CaptureTimestamp" -> Optional.of(captureTimestamp);
             case "TradeTimestamp" -> Optional.of(tradeTimestamp);
             case "SipTimestamp" -> Optional.of(sipTimestamp);
             case "FinraTimestamp" -> Optional.of(finraTimestamp);
@@ -863,6 +862,7 @@ public final class EquityTradeMessage implements Message {
             case "SaleConditions" -> Optional.of(saleConditions);
             case "ConsolidatedHighLowLastIndicator" -> Optional.of(consolidatedHighLowLastIndicator);
             case "ParticipantOpenHighLowLastIndicator" -> Optional.of(participantOpenHighLowLastIndicator);
+            case "TradeType" -> Optional.of(tradeType);
             case "TradeThroughExempt" -> Optional.of(tradeThroughExempt);
             case "ShortSaleRestriction" -> Optional.of(shortSaleRestriction);
             case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);

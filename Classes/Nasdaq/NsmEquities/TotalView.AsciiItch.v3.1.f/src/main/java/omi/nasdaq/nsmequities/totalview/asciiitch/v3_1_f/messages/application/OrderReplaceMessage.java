@@ -10,7 +10,7 @@ import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.DisplayField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.NewOrderReferenceNumberField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.OriginalOrderReferenceNumberField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.PriceField;
-import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.SharesNumericField;
+import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.fields.SharesField;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.Field;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.Message;
 import omi.nasdaq.nsmequities.totalview.asciiitch.v3_1_f.types.PrintOptions;
@@ -50,7 +50,7 @@ public final class OrderReplaceMessage implements Message {
     /**
      * The total number of shares associated with the order being added to the book.
      */
-    private final SharesNumericField sharesNumeric = new SharesNumericField();
+    private final SharesField shares = new SharesField();
 
     /**
      * The display price of the new order. Refer to Data Types for field processing notes.
@@ -65,7 +65,7 @@ public final class OrderReplaceMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originalOrderReferenceNumber, newOrderReferenceNumber, sharesNumeric, price, display);
+    private final List<Field> fields = List.of(originalOrderReferenceNumber, newOrderReferenceNumber, shares, price, display);
 
     private byte[] buffer;
 
@@ -92,10 +92,10 @@ public final class OrderReplaceMessage implements Message {
     /**
      * The total number of shares associated with the order being added to the book.
      *
-     * @return the SharesNumeric field
+     * @return the Shares field
      */
-    public SharesNumericField sharesNumeric() {
-        return sharesNumeric;
+    public SharesField shares() {
+        return shares;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class OrderReplaceMessage implements Message {
             return false;
         }
         cursor += NewOrderReferenceNumberField.BYTE_LENGTH;
-        if (!sharesNumeric.parse(data, cursor)) {
+        if (!shares.parse(data, cursor)) {
             return false;
         }
-        cursor += SharesNumericField.BYTE_LENGTH;
+        cursor += SharesField.BYTE_LENGTH;
         if (!price.parse(data, cursor)) {
             return false;
         }
@@ -188,7 +188,7 @@ public final class OrderReplaceMessage implements Message {
         int cursor = offset;
         cursor = originalOrderReferenceNumber.encode(data, cursor);
         cursor = newOrderReferenceNumber.encode(data, cursor);
-        cursor = sharesNumeric.encode(data, cursor);
+        cursor = shares.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = display.encode(data, cursor);
         return cursor;
@@ -273,7 +273,7 @@ public final class OrderReplaceMessage implements Message {
         return switch (name) {
             case "OriginalOrderReferenceNumber" -> Optional.of(originalOrderReferenceNumber);
             case "NewOrderReferenceNumber" -> Optional.of(newOrderReferenceNumber);
-            case "SharesNumeric" -> Optional.of(sharesNumeric);
+            case "Shares" -> Optional.of(shares);
             case "Price" -> Optional.of(price);
             case "Display" -> Optional.of(display);
             default -> Optional.empty();

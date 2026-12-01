@@ -9,8 +9,8 @@ import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.AllocHandlInstField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.AllocationAccountField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClientIdCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CommodityDerivIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CustOrderHandlingInstField;
@@ -27,20 +27,20 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaxShowField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfCompIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIDStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyDecimalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PositionEffectField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceDecimal9NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionInstructionField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StopPxField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceTimeInForceEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradingCapacityField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -66,27 +66,27 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * price
      */
-    private final PriceDecimal9NullField priceDecimal9Null = new PriceDecimal9NullField();
+    private final PriceOptionalField priceOptional = new PriceOptionalField();
 
     /**
      * orderQty
      */
-    private final OrderQtyDecimalField orderQtyDecimal = new OrderQtyDecimalField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * timeInForce
      */
-    private final TimeInForceTimeInForceEnumField timeInForceTimeInForceEnum = new TimeInForceTimeInForceEnumField();
+    private final TimeInForceField timeInForce = new TimeInForceField();
 
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * originatorUserID
@@ -96,7 +96,7 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum = new OrdTypeOrderTypeEnumField();
+    private final OrdTypeField ordType = new OrdTypeField();
 
     /**
      * manualOrderIndicator
@@ -126,7 +126,7 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * clearingFirm
      */
-    private final ClearingFirmIntField clearingFirmInt = new ClearingFirmIntField();
+    private final ClearingFirmField clearingFirm = new ClearingFirmField();
 
     /**
      * selfMatchPreventionID
@@ -211,7 +211,7 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * clearingAccount
      */
-    private final ClearingAccountStringField clearingAccountString = new ClearingAccountStringField();
+    private final ClearingAccountField clearingAccount = new ClearingAccountField();
 
     /**
      * customerAccountRefID
@@ -236,17 +236,17 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDStringField onBehalfOfSubIDString = new OnBehalfOfSubIDStringField();
+    private final OnBehalfOfSubIdField onBehalfOfSubId = new OnBehalfOfSubIdField();
 
     /**
      * onBehalfOfLocationID
      */
-    private final OnBehalfOfLocationIDStringField onBehalfOfLocationIDString = new OnBehalfOfLocationIDStringField();
+    private final OnBehalfOfLocationIdField onBehalfOfLocationId = new OnBehalfOfLocationIdField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(priceDecimal9Null, orderQtyDecimal, symbolInt, timeInForceTimeInForceEnum, sideSideEnum, originatorUserId, ordTypeOrderTypeEnum, manualOrderIndicator, clOrdId, maxShow, stopPx, giveUpClearingFirm, clearingFirmInt, selfMatchPreventionId, expireDate, selfMatchPreventionInstruction, execInst, directElectronicAccess, tradingCapacity, liquidityProvision, commodityDerivIndicator, investmentDecision, executionDecision, clientIdCode, mifidId, custOrderHandlingInst, positionEffect, allocHandlInst, priceType, clearingAccountString, customerAccountRefId, memo, allocationAccount, onBehalfOfCompId, onBehalfOfSubIDString, onBehalfOfLocationIDString);
+    private final List<Field> fields = List.of(priceOptional, orderQty, symbol, timeInForce, side, originatorUserId, ordType, manualOrderIndicator, clOrdId, maxShow, stopPx, giveUpClearingFirm, clearingFirm, selfMatchPreventionId, expireDate, selfMatchPreventionInstruction, execInst, directElectronicAccess, tradingCapacity, liquidityProvision, commodityDerivIndicator, investmentDecision, executionDecision, clientIdCode, mifidId, custOrderHandlingInst, positionEffect, allocHandlInst, priceType, clearingAccount, customerAccountRefId, memo, allocationAccount, onBehalfOfCompId, onBehalfOfSubId, onBehalfOfLocationId);
 
     private byte[] buffer;
 
@@ -255,46 +255,46 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * price
      *
-     * @return the PriceDecimal9Null field
+     * @return the PriceOptional field
      */
-    public PriceDecimal9NullField priceDecimal9Null() {
-        return priceDecimal9Null;
+    public PriceOptionalField priceOptional() {
+        return priceOptional;
     }
 
     /**
      * orderQty
      *
-     * @return the OrderQtyDecimal field
+     * @return the OrderQty field
      */
-    public OrderQtyDecimalField orderQtyDecimal() {
-        return orderQtyDecimal;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * timeInForce
      *
-     * @return the TimeInForceTimeInForceEnum field
+     * @return the TimeInForce field
      */
-    public TimeInForceTimeInForceEnumField timeInForceTimeInForceEnum() {
-        return timeInForceTimeInForceEnum;
+    public TimeInForceField timeInForce() {
+        return timeInForce;
     }
 
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
@@ -309,10 +309,10 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnum field
+     * @return the OrdType field
      */
-    public OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum() {
-        return ordTypeOrderTypeEnum;
+    public OrdTypeField ordType() {
+        return ordType;
     }
 
     /**
@@ -363,10 +363,10 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * clearingFirm
      *
-     * @return the ClearingFirmInt field
+     * @return the ClearingFirm field
      */
-    public ClearingFirmIntField clearingFirmInt() {
-        return clearingFirmInt;
+    public ClearingFirmField clearingFirm() {
+        return clearingFirm;
     }
 
     /**
@@ -516,10 +516,10 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * clearingAccount
      *
-     * @return the ClearingAccountString field
+     * @return the ClearingAccount field
      */
-    public ClearingAccountStringField clearingAccountString() {
-        return clearingAccountString;
+    public ClearingAccountField clearingAccount() {
+        return clearingAccount;
     }
 
     /**
@@ -561,19 +561,19 @@ public final class NewOrderRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDString field
+     * @return the OnBehalfOfSubId field
      */
-    public OnBehalfOfSubIDStringField onBehalfOfSubIDString() {
-        return onBehalfOfSubIDString;
+    public OnBehalfOfSubIdField onBehalfOfSubId() {
+        return onBehalfOfSubId;
     }
 
     /**
      * onBehalfOfLocationID
      *
-     * @return the OnBehalfOfLocationIDString field
+     * @return the OnBehalfOfLocationId field
      */
-    public OnBehalfOfLocationIDStringField onBehalfOfLocationIDString() {
-        return onBehalfOfLocationIDString;
+    public OnBehalfOfLocationIdField onBehalfOfLocationId() {
+        return onBehalfOfLocationId;
     }
 
     @Override
@@ -623,34 +623,34 @@ public final class NewOrderRequestMessage implements Message {
         }
 
         int cursor = offset;
-        if (!priceDecimal9Null.parse(data, cursor)) {
+        if (!priceOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceDecimal9NullField.BYTE_LENGTH;
-        if (!orderQtyDecimal.parse(data, cursor)) {
+        cursor += PriceOptionalField.BYTE_LENGTH;
+        if (!orderQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyDecimalField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        cursor += OrderQtyField.BYTE_LENGTH;
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!timeInForceTimeInForceEnum.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!timeInForce.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeInForceTimeInForceEnumField.BYTE_LENGTH;
-        if (!sideSideEnum.parse(data, cursor)) {
+        cursor += TimeInForceField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumField.BYTE_LENGTH;
+        cursor += SideField.BYTE_LENGTH;
         if (!originatorUserId.parse(data, cursor)) {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnum.parse(data, cursor)) {
+        if (!ordType.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumField.BYTE_LENGTH;
+        cursor += OrdTypeField.BYTE_LENGTH;
         if (!manualOrderIndicator.parse(data, cursor)) {
             return false;
         }
@@ -671,10 +671,10 @@ public final class NewOrderRequestMessage implements Message {
             return false;
         }
         cursor += GiveUpClearingFirmField.BYTE_LENGTH;
-        if (!clearingFirmInt.parse(data, cursor)) {
+        if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingFirmIntField.BYTE_LENGTH;
+        cursor += ClearingFirmField.BYTE_LENGTH;
         if (!selfMatchPreventionId.parse(data, cursor)) {
             return false;
         }
@@ -739,10 +739,10 @@ public final class NewOrderRequestMessage implements Message {
             return false;
         }
         cursor += PriceTypeField.BYTE_LENGTH;
-        if (!clearingAccountString.parse(data, cursor)) {
+        if (!clearingAccount.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingAccountStringField.BYTE_LENGTH;
+        cursor += ClearingAccountField.BYTE_LENGTH;
         if (!customerAccountRefId.parse(data, cursor)) {
             return false;
         }
@@ -759,30 +759,30 @@ public final class NewOrderRequestMessage implements Message {
             return false;
         }
         cursor += OnBehalfOfCompIdField.BYTE_LENGTH;
-        if (!onBehalfOfSubIDString.parse(data, cursor)) {
+        if (!onBehalfOfSubId.parse(data, cursor)) {
             return false;
         }
-        cursor += OnBehalfOfSubIDStringField.BYTE_LENGTH;
-        return onBehalfOfLocationIDString.parse(data, cursor);
+        cursor += OnBehalfOfSubIdField.BYTE_LENGTH;
+        return onBehalfOfLocationId.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = priceDecimal9Null.encode(data, cursor);
-        cursor = orderQtyDecimal.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = timeInForceTimeInForceEnum.encode(data, cursor);
-        cursor = sideSideEnum.encode(data, cursor);
+        cursor = priceOptional.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = timeInForce.encode(data, cursor);
+        cursor = side.encode(data, cursor);
         cursor = originatorUserId.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnum.encode(data, cursor);
+        cursor = ordType.encode(data, cursor);
         cursor = manualOrderIndicator.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = maxShow.encode(data, cursor);
         cursor = stopPx.encode(data, cursor);
         cursor = giveUpClearingFirm.encode(data, cursor);
-        cursor = clearingFirmInt.encode(data, cursor);
+        cursor = clearingFirm.encode(data, cursor);
         cursor = selfMatchPreventionId.encode(data, cursor);
         cursor = expireDate.encode(data, cursor);
         cursor = selfMatchPreventionInstruction.encode(data, cursor);
@@ -799,13 +799,13 @@ public final class NewOrderRequestMessage implements Message {
         cursor = positionEffect.encode(data, cursor);
         cursor = allocHandlInst.encode(data, cursor);
         cursor = priceType.encode(data, cursor);
-        cursor = clearingAccountString.encode(data, cursor);
+        cursor = clearingAccount.encode(data, cursor);
         cursor = customerAccountRefId.encode(data, cursor);
         cursor = memo.encode(data, cursor);
         cursor = allocationAccount.encode(data, cursor);
         cursor = onBehalfOfCompId.encode(data, cursor);
-        cursor = onBehalfOfSubIDString.encode(data, cursor);
-        cursor = onBehalfOfLocationIDString.encode(data, cursor);
+        cursor = onBehalfOfSubId.encode(data, cursor);
+        cursor = onBehalfOfLocationId.encode(data, cursor);
         return cursor;
     }
 
@@ -886,19 +886,19 @@ public final class NewOrderRequestMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "PriceDecimal9Null" -> Optional.of(priceDecimal9Null);
-            case "OrderQtyDecimal" -> Optional.of(orderQtyDecimal);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "TimeInForceTimeInForceEnum" -> Optional.of(timeInForceTimeInForceEnum);
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
+            case "PriceOptional" -> Optional.of(priceOptional);
+            case "OrderQty" -> Optional.of(orderQty);
+            case "Symbol" -> Optional.of(symbol);
+            case "TimeInForce" -> Optional.of(timeInForce);
+            case "Side" -> Optional.of(side);
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "OrdTypeOrderTypeEnum" -> Optional.of(ordTypeOrderTypeEnum);
+            case "OrdType" -> Optional.of(ordType);
             case "ManualOrderIndicator" -> Optional.of(manualOrderIndicator);
             case "ClOrdId" -> Optional.of(clOrdId);
             case "MaxShow" -> Optional.of(maxShow);
             case "StopPx" -> Optional.of(stopPx);
             case "GiveUpClearingFirm" -> Optional.of(giveUpClearingFirm);
-            case "ClearingFirmInt" -> Optional.of(clearingFirmInt);
+            case "ClearingFirm" -> Optional.of(clearingFirm);
             case "SelfMatchPreventionId" -> Optional.of(selfMatchPreventionId);
             case "ExpireDate" -> Optional.of(expireDate);
             case "SelfMatchPreventionInstruction" -> Optional.of(selfMatchPreventionInstruction);
@@ -915,13 +915,13 @@ public final class NewOrderRequestMessage implements Message {
             case "PositionEffect" -> Optional.of(positionEffect);
             case "AllocHandlInst" -> Optional.of(allocHandlInst);
             case "PriceType" -> Optional.of(priceType);
-            case "ClearingAccountString" -> Optional.of(clearingAccountString);
+            case "ClearingAccount" -> Optional.of(clearingAccount);
             case "CustomerAccountRefId" -> Optional.of(customerAccountRefId);
             case "Memo" -> Optional.of(memo);
             case "AllocationAccount" -> Optional.of(allocationAccount);
             case "OnBehalfOfCompId" -> Optional.of(onBehalfOfCompId);
-            case "OnBehalfOfSubIDString" -> Optional.of(onBehalfOfSubIDString);
-            case "OnBehalfOfLocationIDString" -> Optional.of(onBehalfOfLocationIDString);
+            case "OnBehalfOfSubId" -> Optional.of(onBehalfOfSubId);
+            case "OnBehalfOfLocationId" -> Optional.of(onBehalfOfLocationId);
             default -> Optional.empty();
         };
     }

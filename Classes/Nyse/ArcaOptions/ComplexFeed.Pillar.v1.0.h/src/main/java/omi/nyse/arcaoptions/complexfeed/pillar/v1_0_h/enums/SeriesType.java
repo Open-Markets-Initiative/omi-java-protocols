@@ -22,7 +22,12 @@ public enum SeriesType {
     /**
      * Flex Percentage
      */
-    FLEX_PERCENTAGE((short) 2, "Flex Percentage");
+    FLEX_PERCENTAGE((short) 2, "Flex Percentage"),
+
+    /**
+     * Binary
+     */
+    BINARY((short) 4, "Binary");
 
     private final short wire;
 
@@ -62,6 +67,7 @@ public enum SeriesType {
             case 0 -> Optional.of(STANDARD);
             case 1 -> Optional.of(FLEX);
             case 2 -> Optional.of(FLEX_PERCENTAGE);
+            case 4 -> Optional.of(BINARY);
             default -> Optional.empty();
         };
     }

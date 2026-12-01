@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.MarketStatusField;
-import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.ReservedField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.SessionIndicatorField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.fields.TimestampField;
 import omi.cboe.edgaequities.summarydepth.csdp.v1_0_4.types.Field;
@@ -32,14 +31,16 @@ public final class CboeMarketStatusMessage implements Message {
     public static final String NAME = "Cboe Market Status Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 8, 1 };
+
+    /**
      * Timestamp of when the Market Status changed, encoded as the number of nanoseconds since midnight.
      */
     private final TimestampField timestampField = new TimestampField();
-
-    /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
 
     /**
      * Market Status
@@ -54,7 +55,7 @@ public final class CboeMarketStatusMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, reserved, marketStatus, sessionIndicator);
+    private final List<Field> fields = List.of(timestampField, marketStatus, sessionIndicator);
 
     private byte[] buffer;
 
@@ -67,15 +68,6 @@ public final class CboeMarketStatusMessage implements Message {
      */
     public TimestampField timestampField() {
         return timestampField;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     /**
@@ -114,7 +106,7 @@ public final class CboeMarketStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -147,10 +139,7 @@ public final class CboeMarketStatusMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!marketStatus.parse(data, cursor)) {
             return false;
         }
@@ -163,7 +152,12 @@ public final class CboeMarketStatusMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 9) {
+            System.arraycopy(buffer, 8, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = marketStatus.encode(data, cursor);
         cursor = sessionIndicator.encode(data, cursor);
         return cursor;
@@ -247,7 +241,6 @@ public final class CboeMarketStatusMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
-            case "Reserved" -> Optional.of(reserved);
             case "MarketStatus" -> Optional.of(marketStatus);
             case "SessionIndicator" -> Optional.of(sessionIndicator);
             default -> Optional.empty();

@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.fields.ExchangeTradingSessionIdField;
-import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.fields.LastMsgSeqNumProcessedUIntField;
+import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.fields.LastMsgSeqNumProcessedField;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.fields.RptSeqField;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.fields.SecurityIdField;
-import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.structs.OrderBookSnapshotMessageNoMDEntriesGroups;
+import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.structs.OrderBookSnapshotMessageNoMdEntriesGroups;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.types.Field;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.types.Message;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_9_0.types.PrintOptions;
@@ -40,7 +40,7 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * LastMsgSeqNumProcessed
      */
-    private final LastMsgSeqNumProcessedUIntField lastMsgSeqNumProcessedUInt = new LastMsgSeqNumProcessedUIntField();
+    private final LastMsgSeqNumProcessedField lastMsgSeqNumProcessed = new LastMsgSeqNumProcessedField();
 
     /**
      * RptSeq
@@ -55,12 +55,12 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * NoMDEntries Block
      */
-    private final OrderBookSnapshotMessageNoMDEntriesGroups orderBookSnapshotMessageNoMDEntriesGroups = new OrderBookSnapshotMessageNoMDEntriesGroups();
+    private final OrderBookSnapshotMessageNoMdEntriesGroups orderBookSnapshotMessageNoMdEntriesGroups = new OrderBookSnapshotMessageNoMdEntriesGroups();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityId, lastMsgSeqNumProcessedUInt, rptSeq, exchangeTradingSessionId);
+    private final List<Field> fields = List.of(securityId, lastMsgSeqNumProcessed, rptSeq, exchangeTradingSessionId);
 
     private byte[] buffer;
 
@@ -78,10 +78,10 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * LastMsgSeqNumProcessed
      *
-     * @return the LastMsgSeqNumProcessedUInt field
+     * @return the LastMsgSeqNumProcessed field
      */
-    public LastMsgSeqNumProcessedUIntField lastMsgSeqNumProcessedUInt() {
-        return lastMsgSeqNumProcessedUInt;
+    public LastMsgSeqNumProcessedField lastMsgSeqNumProcessed() {
+        return lastMsgSeqNumProcessed;
     }
 
     /**
@@ -105,10 +105,10 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the OrderBookSnapshotMessageNoMDEntriesGroups record
+     * @return the OrderBookSnapshotMessageNoMdEntriesGroups record
      */
-    public OrderBookSnapshotMessageNoMDEntriesGroups orderBookSnapshotMessageNoMDEntriesGroups() {
-        return orderBookSnapshotMessageNoMDEntriesGroups;
+    public OrderBookSnapshotMessageNoMdEntriesGroups orderBookSnapshotMessageNoMdEntriesGroups() {
+        return orderBookSnapshotMessageNoMdEntriesGroups;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class OrderBookSnapshotMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + orderBookSnapshotMessageNoMDEntriesGroups.byteLength() - OrderBookSnapshotMessageNoMDEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + orderBookSnapshotMessageNoMdEntriesGroups.byteLength() - OrderBookSnapshotMessageNoMdEntriesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -162,10 +162,10 @@ public final class OrderBookSnapshotMessage implements Message {
             return false;
         }
         cursor += SecurityIdField.BYTE_LENGTH;
-        if (!lastMsgSeqNumProcessedUInt.parse(data, cursor)) {
+        if (!lastMsgSeqNumProcessed.parse(data, cursor)) {
             return false;
         }
-        cursor += LastMsgSeqNumProcessedUIntField.BYTE_LENGTH;
+        cursor += LastMsgSeqNumProcessedField.BYTE_LENGTH;
         if (!rptSeq.parse(data, cursor)) {
             return false;
         }
@@ -174,10 +174,10 @@ public final class OrderBookSnapshotMessage implements Message {
             return false;
         }
         cursor += ExchangeTradingSessionIdField.BYTE_LENGTH;
-        if (!orderBookSnapshotMessageNoMDEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!orderBookSnapshotMessageNoMdEntriesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += orderBookSnapshotMessageNoMDEntriesGroups.byteLength();
+        cursor += orderBookSnapshotMessageNoMdEntriesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -187,10 +187,10 @@ public final class OrderBookSnapshotMessage implements Message {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
         cursor = securityId.encode(data, cursor);
-        cursor = lastMsgSeqNumProcessedUInt.encode(data, cursor);
+        cursor = lastMsgSeqNumProcessed.encode(data, cursor);
         cursor = rptSeq.encode(data, cursor);
         cursor = exchangeTradingSessionId.encode(data, cursor);
-        cursor = orderBookSnapshotMessageNoMDEntriesGroups.encode(data, cursor);
+        cursor = orderBookSnapshotMessageNoMdEntriesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -206,7 +206,7 @@ public final class OrderBookSnapshotMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        orderBookSnapshotMessageNoMDEntriesGroups.clear();
+        orderBookSnapshotMessageNoMdEntriesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -226,7 +226,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 return false;
             }
         }
-        return orderBookSnapshotMessageNoMDEntriesGroups.isRecognized();
+        return orderBookSnapshotMessageNoMdEntriesGroups.isRecognized();
     }
 
     @Override
@@ -239,7 +239,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 return false;
             }
         }
-        if (!orderBookSnapshotMessageNoMDEntriesGroups.isValid()) {
+        if (!orderBookSnapshotMessageNoMdEntriesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -268,8 +268,8 @@ public final class OrderBookSnapshotMessage implements Message {
         if (!securityId.isDecoded()) {
             return Optional.of(securityId);
         }
-        if (!lastMsgSeqNumProcessedUInt.isDecoded()) {
-            return Optional.of(lastMsgSeqNumProcessedUInt);
+        if (!lastMsgSeqNumProcessed.isDecoded()) {
+            return Optional.of(lastMsgSeqNumProcessed);
         }
         if (!rptSeq.isDecoded()) {
             return Optional.of(rptSeq);
@@ -277,8 +277,8 @@ public final class OrderBookSnapshotMessage implements Message {
         if (!exchangeTradingSessionId.isDecoded()) {
             return Optional.of(exchangeTradingSessionId);
         }
-        if (!orderBookSnapshotMessageNoMDEntriesGroups.isDecoded()) {
-            return orderBookSnapshotMessageNoMDEntriesGroups.failedAt();
+        if (!orderBookSnapshotMessageNoMdEntriesGroups.isDecoded()) {
+            return orderBookSnapshotMessageNoMdEntriesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -292,7 +292,7 @@ public final class OrderBookSnapshotMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "SecurityId" -> Optional.of(securityId);
-            case "LastMsgSeqNumProcessedUInt" -> Optional.of(lastMsgSeqNumProcessedUInt);
+            case "LastMsgSeqNumProcessed" -> Optional.of(lastMsgSeqNumProcessed);
             case "RptSeq" -> Optional.of(rptSeq);
             case "ExchangeTradingSessionId" -> Optional.of(exchangeTradingSessionId);
             default -> Optional.empty();
@@ -310,7 +310,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(orderBookSnapshotMessageNoMDEntriesGroups.diffFields(message.orderBookSnapshotMessageNoMDEntriesGroups));
+        changed.addAll(orderBookSnapshotMessageNoMdEntriesGroups.diffFields(message.orderBookSnapshotMessageNoMdEntriesGroups));
         return changed;
     }
 
@@ -345,7 +345,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            orderBookSnapshotMessageNoMDEntriesGroups.toFormattedString(builder, options);
+            orderBookSnapshotMessageNoMdEntriesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -357,7 +357,7 @@ public final class OrderBookSnapshotMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        orderBookSnapshotMessageNoMDEntriesGroups.toFormattedString(builder, nested);
+        orderBookSnapshotMessageNoMdEntriesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -373,11 +373,11 @@ public final class OrderBookSnapshotMessage implements Message {
         if (!(other instanceof OrderBookSnapshotMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && orderBookSnapshotMessageNoMDEntriesGroups.equals(message.orderBookSnapshotMessageNoMDEntriesGroups);
+        return fields.equals(message.fields) && orderBookSnapshotMessageNoMdEntriesGroups.equals(message.orderBookSnapshotMessageNoMdEntriesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, orderBookSnapshotMessageNoMDEntriesGroups);
+        return Objects.hash(fields, orderBookSnapshotMessageNoMdEntriesGroups);
     }
 }

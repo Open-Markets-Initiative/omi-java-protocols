@@ -43,7 +43,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.PriceField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.RiskResetField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.RoutingInstField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SideField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.fields.TimeInForceField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.groups.ComplexLegOrderInfoEntry;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_6.groups.ComplexLegOrderInfoList;
@@ -154,9 +154,9 @@ public final class NewComplexOrderMessage implements Message {
     private final TimeInForceField timeInForce = new TimeInForceField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -271,7 +271,7 @@ public final class NewComplexOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, side, orderQty, numberOfNewComplexOrderBitfields, newComplexOrderBitfield1, newComplexOrderBitfield2, newComplexOrderBitfield3, newComplexOrderBitfield4, newComplexOrderBitfield5, newComplexOrderBitfield6, newComplexOrderBitfield7, noLegs, clearingFirm, clearingAccount, price, ordType, timeInForce, symbolAlphanumeric, capacity, routingInst, account, preventMatch, expireTime, auctionId, drillThruProtection, riskReset, customGroupId, liquidityProvision, orderOrigination, algorithmicIndicator, clientId, clientQualifiedRole, investorId, investorQualifiedRole, executorId, executorQualifiedRole, custOrderHandlingInst, accountType, displayIndicator);
+    private final List<Field> fields = List.of(clOrdId, side, orderQty, numberOfNewComplexOrderBitfields, newComplexOrderBitfield1, newComplexOrderBitfield2, newComplexOrderBitfield3, newComplexOrderBitfield4, newComplexOrderBitfield5, newComplexOrderBitfield6, newComplexOrderBitfield7, noLegs, clearingFirm, clearingAccount, price, ordType, timeInForce, symbolLong, capacity, routingInst, account, preventMatch, expireTime, auctionId, drillThruProtection, riskReset, customGroupId, liquidityProvision, orderOrigination, algorithmicIndicator, clientId, clientQualifiedRole, investorId, investorQualifiedRole, executorId, executorQualifiedRole, custOrderHandlingInst, accountType, displayIndicator);
 
     private byte[] buffer;
 
@@ -431,12 +431,12 @@ public final class NewComplexOrderMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -772,13 +772,13 @@ public final class NewComplexOrderMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfNewComplexOrderBitfields.value() >= 1L) && (newComplexOrderBitfield1Present() && newComplexOrderBitfield1.newComplexOrderBitfield1Symbol());
     }
 
@@ -1014,7 +1014,7 @@ public final class NewComplexOrderMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != newComplexOrderBitfield1 || newComplexOrderBitfield1Present()) && (field != newComplexOrderBitfield2 || newComplexOrderBitfield2Present()) && (field != newComplexOrderBitfield3 || newComplexOrderBitfield3Present()) && (field != newComplexOrderBitfield4 || newComplexOrderBitfield4Present()) && (field != newComplexOrderBitfield5 || newComplexOrderBitfield5Present()) && (field != newComplexOrderBitfield6 || newComplexOrderBitfield6Present()) && (field != newComplexOrderBitfield7 || newComplexOrderBitfield7Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != routingInst || routingInstPresent()) && (field != account || accountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != expireTime || expireTimePresent()) && (field != auctionId || auctionIdPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != riskReset || riskResetPresent()) && (field != customGroupId || customGroupIdPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != orderOrigination || orderOriginationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent()) && (field != clientId || clientIdPresent()) && (field != clientQualifiedRole || clientQualifiedRolePresent()) && (field != investorId || investorIdPresent()) && (field != investorQualifiedRole || investorQualifiedRolePresent()) && (field != executorId || executorIdPresent()) && (field != executorQualifiedRole || executorQualifiedRolePresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent()) && (field != accountType || accountTypePresent()) && (field != displayIndicator || displayIndicatorPresent());
+        return (field != newComplexOrderBitfield1 || newComplexOrderBitfield1Present()) && (field != newComplexOrderBitfield2 || newComplexOrderBitfield2Present()) && (field != newComplexOrderBitfield3 || newComplexOrderBitfield3Present()) && (field != newComplexOrderBitfield4 || newComplexOrderBitfield4Present()) && (field != newComplexOrderBitfield5 || newComplexOrderBitfield5Present()) && (field != newComplexOrderBitfield6 || newComplexOrderBitfield6Present()) && (field != newComplexOrderBitfield7 || newComplexOrderBitfield7Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != routingInst || routingInstPresent()) && (field != account || accountPresent()) && (field != preventMatch || preventMatchPresent()) && (field != expireTime || expireTimePresent()) && (field != auctionId || auctionIdPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != riskReset || riskResetPresent()) && (field != customGroupId || customGroupIdPresent()) && (field != liquidityProvision || liquidityProvisionPresent()) && (field != orderOrigination || orderOriginationPresent()) && (field != algorithmicIndicator || algorithmicIndicatorPresent()) && (field != clientId || clientIdPresent()) && (field != clientQualifiedRole || clientQualifiedRolePresent()) && (field != investorId || investorIdPresent()) && (field != investorQualifiedRole || investorQualifiedRolePresent()) && (field != executorId || executorIdPresent()) && (field != executorQualifiedRole || executorQualifiedRolePresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent()) && (field != accountType || accountTypePresent()) && (field != displayIndicator || displayIndicatorPresent());
     }
 
     @Override
@@ -1024,7 +1024,7 @@ public final class NewComplexOrderMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (newComplexOrderBitfield1Present() ? NewComplexOrderBitfield1Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield2Present() ? NewComplexOrderBitfield2Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield3Present() ? NewComplexOrderBitfield3Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield4Present() ? NewComplexOrderBitfield4Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield5Present() ? NewComplexOrderBitfield5Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield6Present() ? NewComplexOrderBitfield6Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield7Present() ? NewComplexOrderBitfield7Field.BYTE_LENGTH : 0) + complexLegOrderInfo.byteLength() + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (routingInstPresent() ? RoutingInstField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (auctionIdPresent() ? AuctionIdField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (riskResetPresent() ? RiskResetField.BYTE_LENGTH : 0) + (customGroupIdPresent() ? CustomGroupIdField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (orderOriginationPresent() ? OrderOriginationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0) + (clientIdPresent() ? ClientIdField.BYTE_LENGTH : 0) + (clientQualifiedRolePresent() ? ClientQualifiedRoleField.BYTE_LENGTH : 0) + (investorIdPresent() ? InvestorIdField.BYTE_LENGTH : 0) + (investorQualifiedRolePresent() ? InvestorQualifiedRoleField.BYTE_LENGTH : 0) + (executorIdPresent() ? ExecutorIdField.BYTE_LENGTH : 0) + (executorQualifiedRolePresent() ? ExecutorQualifiedRoleField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0) + (accountTypePresent() ? AccountTypeField.BYTE_LENGTH : 0) + (displayIndicatorPresent() ? DisplayIndicatorField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (newComplexOrderBitfield1Present() ? NewComplexOrderBitfield1Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield2Present() ? NewComplexOrderBitfield2Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield3Present() ? NewComplexOrderBitfield3Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield4Present() ? NewComplexOrderBitfield4Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield5Present() ? NewComplexOrderBitfield5Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield6Present() ? NewComplexOrderBitfield6Field.BYTE_LENGTH : 0) + (newComplexOrderBitfield7Present() ? NewComplexOrderBitfield7Field.BYTE_LENGTH : 0) + complexLegOrderInfo.byteLength() + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (routingInstPresent() ? RoutingInstField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (auctionIdPresent() ? AuctionIdField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (riskResetPresent() ? RiskResetField.BYTE_LENGTH : 0) + (customGroupIdPresent() ? CustomGroupIdField.BYTE_LENGTH : 0) + (liquidityProvisionPresent() ? LiquidityProvisionField.BYTE_LENGTH : 0) + (orderOriginationPresent() ? OrderOriginationField.BYTE_LENGTH : 0) + (algorithmicIndicatorPresent() ? AlgorithmicIndicatorField.BYTE_LENGTH : 0) + (clientIdPresent() ? ClientIdField.BYTE_LENGTH : 0) + (clientQualifiedRolePresent() ? ClientQualifiedRoleField.BYTE_LENGTH : 0) + (investorIdPresent() ? InvestorIdField.BYTE_LENGTH : 0) + (investorQualifiedRolePresent() ? InvestorQualifiedRoleField.BYTE_LENGTH : 0) + (executorIdPresent() ? ExecutorIdField.BYTE_LENGTH : 0) + (executorQualifiedRolePresent() ? ExecutorQualifiedRoleField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0) + (accountTypePresent() ? AccountTypeField.BYTE_LENGTH : 0) + (displayIndicatorPresent() ? DisplayIndicatorField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1199,11 +1199,11 @@ public final class NewComplexOrderMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1441,8 +1441,8 @@ public final class NewComplexOrderMessage implements Message {
         if (timeInForcePresent() != timeInForce.hasValue()) {
             throw new IllegalStateException(timeInForce.hasValue() ? "timeInForce holds a value the fields before it leave off the wire" : "timeInForce holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -1550,8 +1550,8 @@ public final class NewComplexOrderMessage implements Message {
         if (timeInForcePresent()) {
             cursor = timeInForce.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -1744,8 +1744,8 @@ public final class NewComplexOrderMessage implements Message {
         if (timeInForcePresent() && !timeInForce.isDecoded()) {
             return Optional.of(timeInForce);
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (capacityPresent() && !capacity.isDecoded()) {
             return Optional.of(capacity);
@@ -1838,7 +1838,7 @@ public final class NewComplexOrderMessage implements Message {
             case "Price" -> Optional.of(price);
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "RoutingInst" -> Optional.of(routingInst);
             case "Account" -> Optional.of(account);

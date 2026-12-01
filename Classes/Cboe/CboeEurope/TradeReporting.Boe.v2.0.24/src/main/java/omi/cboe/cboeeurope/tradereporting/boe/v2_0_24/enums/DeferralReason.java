@@ -22,7 +22,7 @@ public enum DeferralReason {
     /**
      * Deferral for Illiquid Instrument (for RTS2 only) (ILQD)
      */
-    DEFERRAL_FOR_ILLIQUID_INSTRUMENT_7('7', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD)"),
+    DEFERRAL_FOR_ILLIQUID_INSTRUMENT('7', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD)"),
 
     /**
      * Deferral for Size Specific (for RTS2 only) (SIZE)
@@ -32,12 +32,12 @@ public enum DeferralReason {
     /**
      * Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Large In Scale (LRGS)
      */
-    DEFERRAL_FOR_ILLIQUID_INSTRUMENT_C('C', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Large In Scale (LRGS)"),
+    DEFERRAL_FOR_ILLIQUID_INSTRUMENT_AND_DEFERRAL_FOR_LARGE_IN_SCALE('C', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Large In Scale (LRGS)"),
 
     /**
      * Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Size Specific (for RTS2 only) (SIZE) Each Deferral Reason is represented by a distinct value that can be requested individually. Deferrals that can be applied together are represented by values that indicates the deferrals being set together. Based upon what is requested, the system calculates which of these are valid. The business confirmation contains the deferral(s) that have been appplied.
      */
-    DEFERRAL_FOR_ILLIQUID_INSTRUMENT_D('D', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Size Specific (for RTS2 only) (SIZE) Each Deferral Reason is represented by a distinct value that can be requested individually. Deferrals that can be applied together are represented by values that indicates the deferrals being set together. Based upon what is requested, the system calculates which of these are valid. The business confirmation contains the deferral(s) that have been appplied.");
+    DEFERRAL_FOR_ILLIQUID_INSTRUMENT_AND_DEFERRAL_FOR_SIZE_SPECIFIC('D', "Deferral for Illiquid Instrument (for RTS2 only) (ILQD) AND Deferral for Size Specific (for RTS2 only) (SIZE) Each Deferral Reason is represented by a distinct value that can be requested individually. Deferrals that can be applied together are represented by values that indicates the deferrals being set together. Based upon what is requested, the system calculates which of these are valid. The business confirmation contains the deferral(s) that have been appplied.");
 
     private final char wire;
 
@@ -76,10 +76,10 @@ public enum DeferralReason {
         return switch (wire) {
             case '-' -> Optional.of(NO_DEFERRAL_REASON);
             case '6' -> Optional.of(DEFERRAL_FOR_LARGE_IN_SCALE);
-            case '7' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT_7);
+            case '7' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT);
             case '8' -> Optional.of(DEFERRAL_FOR_SIZE_SPECIFIC);
-            case 'C' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT_C);
-            case 'D' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT_D);
+            case 'C' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT_AND_DEFERRAL_FOR_LARGE_IN_SCALE);
+            case 'D' -> Optional.of(DEFERRAL_FOR_ILLIQUID_INSTRUMENT_AND_DEFERRAL_FOR_SIZE_SPECIFIC);
             default -> Optional.empty();
         };
     }

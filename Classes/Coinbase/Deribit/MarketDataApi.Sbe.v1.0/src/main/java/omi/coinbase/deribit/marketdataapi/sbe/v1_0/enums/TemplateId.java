@@ -20,6 +20,11 @@ public enum TemplateId {
     INDEX_DEFINITION_MESSAGE(11, "IndexDefinitionMessage"),
 
     /**
+     * IndexInfoMessage
+     */
+    INDEX_INFO_MESSAGE(12, "IndexInfoMessage"),
+
+    /**
      * InstrumentInfoMessage
      */
     INSTRUMENT_INFO_MESSAGE(14, "InstrumentInfoMessage"),
@@ -141,6 +146,7 @@ public enum TemplateId {
         return switch (wire) {
             case 10 -> Optional.of(INSTRUMENT_DEFINITION_MESSAGE);
             case 11 -> Optional.of(INDEX_DEFINITION_MESSAGE);
+            case 12 -> Optional.of(INDEX_INFO_MESSAGE);
             case 14 -> Optional.of(INSTRUMENT_INFO_MESSAGE);
             case 15 -> Optional.of(INSTRUMENT_REF_MESSAGE);
             case 16 -> Optional.of(INSTRUMENT_STATUS_UPDATE_MESSAGE);

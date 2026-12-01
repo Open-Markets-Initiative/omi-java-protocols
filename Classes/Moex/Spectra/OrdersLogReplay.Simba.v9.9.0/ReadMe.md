@@ -50,8 +50,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `MarketDataRequestMessage` | `messages.application` |  | 8 |
 | `OrderExecutionMessage` | `messages.application` |  | 74 |
 | `OrderUpdateMessage` | `messages.application` |  | 50 |
-| `LogonMessage` | `messages.application` |  | 0 |
-| `HeartbeatMessage` | `messages.application` |  | 0 |
+| `LogonMessage` | `messages.session` |  | 0 |
+| `HeartbeatMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

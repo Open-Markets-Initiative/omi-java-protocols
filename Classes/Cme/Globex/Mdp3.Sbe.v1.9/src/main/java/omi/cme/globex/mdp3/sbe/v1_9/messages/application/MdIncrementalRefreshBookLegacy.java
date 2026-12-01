@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.MatchEventIndicatorField;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.TransactTimeField;
-import omi.cme.globex.mdp3.sbe.v1_9.structs.IncrementalRefreshBookGroups;
+import omi.cme.globex.mdp3.sbe.v1_9.structs.IncrementalRefreshBookLegacyGroups;
 import omi.cme.globex.mdp3.sbe.v1_9.structs.IncrementalRefreshBookOrderIdGroups;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Message;
@@ -45,7 +45,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
     /**
      * NoMDEntries Block
      */
-    private final IncrementalRefreshBookGroups incrementalRefreshBookGroups = new IncrementalRefreshBookGroups();
+    private final IncrementalRefreshBookLegacyGroups incrementalRefreshBookLegacyGroups = new IncrementalRefreshBookLegacyGroups();
 
     /**
      * NoOrderIDEntries Block
@@ -82,10 +82,10 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the IncrementalRefreshBookGroups record
+     * @return the IncrementalRefreshBookLegacyGroups record
      */
-    public IncrementalRefreshBookGroups incrementalRefreshBookGroups() {
-        return incrementalRefreshBookGroups;
+    public IncrementalRefreshBookLegacyGroups incrementalRefreshBookLegacyGroups() {
+        return incrementalRefreshBookLegacyGroups;
     }
 
     /**
@@ -104,7 +104,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + incrementalRefreshBookGroups.byteLength() - IncrementalRefreshBookGroups.MINIMUM_BYTE_LENGTH + incrementalRefreshBookOrderIdGroups.byteLength() - IncrementalRefreshBookOrderIdGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + incrementalRefreshBookLegacyGroups.byteLength() - IncrementalRefreshBookLegacyGroups.MINIMUM_BYTE_LENGTH + incrementalRefreshBookOrderIdGroups.byteLength() - IncrementalRefreshBookOrderIdGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -133,7 +133,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
         cursor += 1;
         runs.add(cursor).add(2);
         cursor += 2;
-        cursor = incrementalRefreshBookGroups.padding(runs, cursor);
+        cursor = incrementalRefreshBookLegacyGroups.padding(runs, cursor);
         cursor = incrementalRefreshBookOrderIdGroups.padding(runs, cursor);
         return cursor;
     }
@@ -173,10 +173,10 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
         }
         cursor += MatchEventIndicatorField.BYTE_LENGTH;
         cursor += 2; // padding
-        if (!incrementalRefreshBookGroups.parseFrom(data, cursor, end - 8)) {
+        if (!incrementalRefreshBookLegacyGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += incrementalRefreshBookGroups.byteLength();
+        cursor += incrementalRefreshBookLegacyGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
@@ -200,7 +200,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
             Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
         }
         cursor += 2;
-        cursor = incrementalRefreshBookGroups.encode(data, cursor);
+        cursor = incrementalRefreshBookLegacyGroups.encode(data, cursor);
         cursor = incrementalRefreshBookOrderIdGroups.encode(data, cursor);
         return cursor;
     }
@@ -217,7 +217,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        incrementalRefreshBookGroups.clear();
+        incrementalRefreshBookLegacyGroups.clear();
         incrementalRefreshBookOrderIdGroups.clear();
         this.buffer = null;
         this.decoded = false;
@@ -238,7 +238,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
                 return false;
             }
         }
-        if (!incrementalRefreshBookGroups.isRecognized()) {
+        if (!incrementalRefreshBookLegacyGroups.isRecognized()) {
             return false;
         }
         return incrementalRefreshBookOrderIdGroups.isRecognized();
@@ -254,7 +254,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
                 return false;
             }
         }
-        if (!incrementalRefreshBookGroups.isValid()) {
+        if (!incrementalRefreshBookLegacyGroups.isValid()) {
             return false;
         }
         if (!incrementalRefreshBookOrderIdGroups.isValid()) {
@@ -289,8 +289,8 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
         if (!matchEventIndicator.isDecoded()) {
             return Optional.of(matchEventIndicator);
         }
-        if (!incrementalRefreshBookGroups.isDecoded()) {
-            return incrementalRefreshBookGroups.failedAt();
+        if (!incrementalRefreshBookLegacyGroups.isDecoded()) {
+            return incrementalRefreshBookLegacyGroups.failedAt();
         }
         if (!incrementalRefreshBookOrderIdGroups.isDecoded()) {
             return incrementalRefreshBookOrderIdGroups.failedAt();
@@ -323,7 +323,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(incrementalRefreshBookGroups.diffFields(message.incrementalRefreshBookGroups));
+        changed.addAll(incrementalRefreshBookLegacyGroups.diffFields(message.incrementalRefreshBookLegacyGroups));
         changed.addAll(incrementalRefreshBookOrderIdGroups.diffFields(message.incrementalRefreshBookOrderIdGroups));
         return changed;
     }
@@ -359,7 +359,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            incrementalRefreshBookGroups.toFormattedString(builder, options);
+            incrementalRefreshBookLegacyGroups.toFormattedString(builder, options);
             builder.append(", ");
             incrementalRefreshBookOrderIdGroups.toFormattedString(builder, options);
             builder.append(" }");
@@ -373,7 +373,7 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        incrementalRefreshBookGroups.toFormattedString(builder, nested);
+        incrementalRefreshBookLegacyGroups.toFormattedString(builder, nested);
         incrementalRefreshBookOrderIdGroups.toFormattedString(builder, nested);
     }
 
@@ -390,11 +390,11 @@ public final class MdIncrementalRefreshBookLegacy implements Message {
         if (!(other instanceof MdIncrementalRefreshBookLegacy message)) {
             return false;
         }
-        return fields.equals(message.fields) && incrementalRefreshBookGroups.equals(message.incrementalRefreshBookGroups) && incrementalRefreshBookOrderIdGroups.equals(message.incrementalRefreshBookOrderIdGroups);
+        return fields.equals(message.fields) && incrementalRefreshBookLegacyGroups.equals(message.incrementalRefreshBookLegacyGroups) && incrementalRefreshBookOrderIdGroups.equals(message.incrementalRefreshBookOrderIdGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, incrementalRefreshBookGroups, incrementalRefreshBookOrderIdGroups);
+        return Objects.hash(fields, incrementalRefreshBookLegacyGroups, incrementalRefreshBookOrderIdGroups);
     }
 }

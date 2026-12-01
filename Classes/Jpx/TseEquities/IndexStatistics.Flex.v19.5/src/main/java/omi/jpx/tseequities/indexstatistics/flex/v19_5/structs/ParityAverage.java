@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ParityAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ParityAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.UnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
@@ -37,7 +37,7 @@ public final class ParityAverage implements GroupEntry {
     /**
      * Indicates the parity average. The unit used for the computation is 1/100 points.
      */
-    private final ParityAverageCField parityAverageC = new ParityAverageCField();
+    private final ParityAverageValueField parityAverageValue = new ParityAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -47,7 +47,7 @@ public final class ParityAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, parityAverageC, sign);
+    private final List<Field> fields = List.of(unitFlag, parityAverageValue, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class ParityAverage implements GroupEntry {
     /**
      * Indicates the parity average. The unit used for the computation is 1/100 points.
      *
-     * @return the ParityAverageC field
+     * @return the ParityAverageValue field
      */
-    public ParityAverageCField parityAverageC() {
-        return parityAverageC;
+    public ParityAverageValueField parityAverageValue() {
+        return parityAverageValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class ParityAverage implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!parityAverageC.parse(data, cursor)) {
+        if (!parityAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += ParityAverageCField.BYTE_LENGTH;
+        cursor += ParityAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class ParityAverage implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = parityAverageC.encode(data, cursor);
+        cursor = parityAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class ParityAverage implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "ParityAverageC" -> Optional.of(parityAverageC);
+            case "ParityAverageValue" -> Optional.of(parityAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

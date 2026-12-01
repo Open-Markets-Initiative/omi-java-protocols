@@ -60,169 +60,119 @@ public enum EquityAndIndexLastSaleMessageType {
     REOP('J', "Transaction is a reopening of an option contract in which trading has been previously halted. Prefix appears solely for information; process as a regular transaction."),
 
     /**
-     * Transaction is an option contract for which the terms have been adjusted to reflect a stock dividend, stock split, or similar event. Prefix appears solely for information; process as a regular transaction.
-     */
-    AJST('K', "Transaction is an option contract for which the terms have been adjusted to reflect a stock dividend, stock split, or similar event. Prefix appears solely for information; process as a regular transaction."),
-
-    /**
-     * Transaction represents a trade in two options in the same class (a buy and a sell in the same class). Prefix appears solely for information; process as a regular transaction.
-     */
-    SPRD('L', "Transaction represents a trade in two options in the same class (a buy and a sell in the same class). Prefix appears solely for information; process as a regular transaction."),
-
-    /**
-     * Transaction represents a trade in two options in the same class (a buy and a sell in a put and a call). Prefix appears solely for information; process as a regular transaction.
-     */
-    STDL('M', "Transaction represents a trade in two options in the same class (a buy and a sell in a put and a call). Prefix appears solely for information; process as a regular transaction."),
-
-    /**
-     * Transaction is the execution of a sale at a price agreed upon by the floor personnel involved, where a condition of the trade is that it reported following a non-stopped trade of the same series at the same price.
-     */
-    STPD('N', "Transaction is the execution of a sale at a price agreed upon by the floor personnel involved, where a condition of the trade is that it reported following a non-stopped trade of the same series at the same price."),
-
-    /**
-     * Cancel stopped transaction.
-     */
-    CSTP('O', "Cancel stopped transaction."),
-
-    /**
-     * Transaction represents the option portion of an order involving a single option leg (buy or sell of a call or put) and stock. Prefix appears solely for information: process as a regular transaction.
-     */
-    BWRT('P', "Transaction represents the option portion of an order involving a single option leg (buy or sell of a call or put) and stock. Prefix appears solely for information: process as a regular transaction."),
-
-    /**
-     * Transaction represents the buying of a call and the selling of a put for the same underlying stock or index. Prefix appears solely for information; process as a regular transaction.
-     */
-    CMBO('Q', "Transaction represents the buying of a call and the selling of a put for the same underlying stock or index. Prefix appears solely for information; process as a regular transaction."),
-
-    /**
-     * Transaction was the execution of an order which was "stopped" at a price that did not constitute a Trade-Through on another market at the time of the stop. Process like a normal transaction.
-     */
-    SPIM('R', "Transaction was the execution of an order which was \"stopped\" at a price that did not constitute a Trade-Through on another market at the time of the stop. Process like a normal transaction."),
-
-    /**
      * Transaction was the execution of an order identified as an Intermarket Sweep Order. Process like normal transaction.
      */
     ISOI('S', "Transaction was the execution of an order identified as an Intermarket Sweep Order. Process like normal transaction."),
 
     /**
-     * Transaction reflects the execution of a "benchmark trade". A "Benchmark Trade" is a trade resulting from the matching of "Benchmark Orders". A "Benchmark Order" is an order for which the price is not based, directly or indirectly, on the quote price of the option at the time of the order's execution and for which the material terms were not reasonably determinable at the time a commitment to trade the order was made. Process like a normal transaction except don't update "last".
+     * Single Leg Auction Non ISO: Transaction was the execution of an electronic order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period.
      */
-    BNMT('T', "Transaction reflects the execution of a \"benchmark trade\". A \"Benchmark Trade\" is a trade resulting from the matching of \"Benchmark Orders\". A \"Benchmark Order\" is an order for which the price is not based, directly or indirectly, on the quote price of the option at the time of the order's execution and for which the material terms were not reasonably determinable at the time a commitment to trade the order was made. Process like a normal transaction except don't update \"last\"."),
+    SLAN('a', "Single Leg Auction Non ISO: Transaction was the execution of an electronic order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period."),
 
     /**
-     * Transaction is Trade Through Exempt. The transaction should be treated like a regular sale.
+     * Single Leg Auction ISO: Transaction was the execution of an Intermarket Sweep electronic order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period.
      */
-    XMPT('X', "Transaction is Trade Through Exempt. The transaction should be treated like a regular sale."),
+    SLAI('b', "Single Leg Auction ISO: Transaction was the execution of an Intermarket Sweep electronic order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period."),
 
     /**
-     * SLAN
+     * Single Leg Cross Non ISO: Transaction was the execution of an electronic order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.
      */
-    SLAN('a', "SLAN"),
+    SLCN('c', "Single Leg Cross Non ISO: Transaction was the execution of an electronic order which was \"stopped\" at a price and traded in a two sided crossing mechanism that does not go through an exposure period."),
 
     /**
-     * SLAI
+     * Single Leg Cross ISO: Transaction was the execution of an Intermarket Sweep electronic order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.
      */
-    SLAI('b', "SLAI"),
+    SCLI('d', "Single Leg Cross ISO: Transaction was the execution of an Intermarket Sweep electronic order which was \"stopped\" at a price and traded in a two sided crossing mechanism that does not go through an exposure period."),
 
     /**
-     * SLCN
+     * Single Leg Floor Trade: Transaction represents a non-electronic trade executed on a trading floor.
      */
-    SLCN('c', "SLCN"),
+    SLFT('e', "Single Leg Floor Trade: Transaction represents a non-electronic trade executed on a trading floor."),
 
     /**
-     * SCLI
+     * Multi Leg auto-electronic trade: Transaction represents an electronic execution of a multi leg order traded in a complex order book.
      */
-    SCLI('d', "SCLI"),
+    MLET('f', "Multi Leg auto-electronic trade: Transaction represents an electronic execution of a multi leg order traded in a complex order book."),
 
     /**
-     * SLFT
+     * Multi Leg Auction: Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book.
      */
-    SLFT('e', "SLFT"),
+    MLAT('g', "Multi Leg Auction: Transaction was the execution of an electronic multi leg order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book."),
 
     /**
-     * MLET
+     * Multi Leg Cross: Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.
      */
-    MLET('f', "MLET"),
+    MLCT('h', "Multi Leg Cross: Transaction was the execution of an electronic multi leg order which was \"stopped\" at a price and traded in a two sided crossing mechanism that does not go through an exposure period."),
 
     /**
-     * MLAT
+     * Multi Leg floor trade: Transaction represents a non-electronic multi leg order trade executed against other multi-leg order(s) on a trading floor.
      */
-    MLAT('g', "MLAT"),
+    MLFT('i', "Multi Leg floor trade: Transaction represents a non-electronic multi leg order trade executed against other multi-leg order(s) on a trading floor."),
 
     /**
-     * MLCT
+     * Multi Leg auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg order traded against single leg orders/ quotes.
      */
-    MLCT('h', "MLCT"),
+    MESL('j', "Multi Leg auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg order traded against single leg orders/ quotes."),
 
     /**
-     * MLFT
+     * Stock Options Auction: Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book.
      */
-    MLFT('i', "MLFT"),
+    TLAT('k', "Stock Options Auction: Transaction was the execution of an electronic multi leg stock/options order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period in a complex order book."),
 
     /**
-     * MESL
+     * Multi Leg Auction against single leg(s): Transaction was the execution of an electronic multi leg order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes.
      */
-    MESL('j', "MESL"),
+    MASL('l', "Multi Leg Auction against single leg(s): Transaction was the execution of an electronic multi leg order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes."),
 
     /**
-     * TLAT
+     * Multi Leg floor trade against single leg(s): Transaction represents a non-electronic multi leg order trade executed on a trading floor against single leg orders/ quotes.
      */
-    TLAT('k', "TLAT"),
+    MFSL('m', "Multi Leg floor trade against single leg(s): Transaction represents a non-electronic multi leg order trade executed on a trading floor against single leg orders/ quotes."),
 
     /**
-     * MASL
+     * Stock Options auto-electronic trade: Transaction represents an electronic execution of a multi leg stock/options order traded in a complex order book.
      */
-    MASL('l', "MASL"),
+    TLET('n', "Stock Options auto-electronic trade: Transaction represents an electronic execution of a multi leg stock/options order traded in a complex order book."),
 
     /**
-     * MFSL
+     * Stock Options Cross: Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided crossing mechanism that does not go through an exposure period.
      */
-    MFSL('m', "MFSL"),
+    TLCT('o', "Stock Options Cross: Transaction was the execution of an electronic multi leg stock/options order which was \"stopped\" at a price and traded in a two sided crossing mechanism that does not go through an exposure period."),
 
     /**
-     * TLET
+     * Stock Options floor trade: Transaction represents a non-electronic multi leg order stock/options trade executed on a trading floor in a Complex order book.
      */
-    TLET('n', "TLET"),
+    TLFT('p', "Stock Options floor trade: Transaction represents a non-electronic multi leg order stock/options trade executed on a trading floor in a Complex order book."),
 
     /**
-     * TLCT
+     * Stock Options auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg stock/options order traded against single leg orders/ quotes.
      */
-    TLCT('o', "TLCT"),
+    TESL('q', "Stock Options auto-electronic trade against single leg(s): Transaction represents an electronic execution of a multi Leg stock/options order traded against single leg orders/ quotes."),
 
     /**
-     * TLFT
+     * Stock Options Auction against single leg(s): Transaction was the execution of an electronic multi leg stock/options order which was "stopped" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes.
      */
-    TLFT('p', "TLFT"),
+    TASL('r', "Stock Options Auction against single leg(s): Transaction was the execution of an electronic multi leg stock/options order which was \"stopped\" at a price and traded in a two sided auction mechanism that goes through an exposure period and trades against single leg orders/ quotes."),
 
     /**
-     * TESL
+     * Stock Options floor trade against single leg(s): Transaction represents a non-electronic multi leg stock/options order trade executed on a trading floor against single leg orders/ quotes.
      */
-    TESL('q', "TESL"),
+    TFSL('s', "Stock Options floor trade against single leg(s): Transaction represents a non-electronic multi leg stock/options order trade executed on a trading floor against single leg orders/ quotes."),
 
     /**
-     * TASL
+     * Multi Leg Floor Trade of Proprietary Products: Transaction represents execution of a proprietary product non-electronic multi leg order with at least 3 legs.
      */
-    TASL('r', "TASL"),
+    CBMO('t', "Multi Leg Floor Trade of Proprietary Products: Transaction represents execution of a proprietary product non-electronic multi leg order with at least 3 legs."),
 
     /**
-     * TFSL
+     * Multilateral Compression Trade of Proprietary Products: Transaction represents an execution in a proprietary product done as part of a multilateral compression.
      */
-    TFSL('s', "TFSL"),
+    MCTP('u', "Multilateral Compression Trade of Proprietary Products: Transaction represents an execution in a proprietary product done as part of a multilateral compression."),
 
     /**
-     * CBMO
+     * Extended Hours Trade: Transaction represents a trade that was executed outside of regular market hours.
      */
-    CBMO('t', "CBMO"),
-
-    /**
-     * MCTP
-     */
-    MCTP('u', "MCTP"),
-
-    /**
-     * EXHT
-     */
-    EXHT('v', "EXHT");
+    EXHT('v', "Extended Hours Trade: Transaction represents a trade that was executed outside of regular market hours.");
 
     private final char wire;
 
@@ -269,17 +219,7 @@ public enum EquityAndIndexLastSaleMessageType {
             case 'H' -> Optional.of(OPNL);
             case 'I' -> Optional.of(AUTO);
             case 'J' -> Optional.of(REOP);
-            case 'K' -> Optional.of(AJST);
-            case 'L' -> Optional.of(SPRD);
-            case 'M' -> Optional.of(STDL);
-            case 'N' -> Optional.of(STPD);
-            case 'O' -> Optional.of(CSTP);
-            case 'P' -> Optional.of(BWRT);
-            case 'Q' -> Optional.of(CMBO);
-            case 'R' -> Optional.of(SPIM);
             case 'S' -> Optional.of(ISOI);
-            case 'T' -> Optional.of(BNMT);
-            case 'X' -> Optional.of(XMPT);
             case 'a' -> Optional.of(SLAN);
             case 'b' -> Optional.of(SLAI);
             case 'c' -> Optional.of(SLCN);

@@ -27,7 +27,7 @@ public enum WaiverType {
     /**
      * Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)
      */
-    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MAR('5', "Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)");
+    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE('5', "Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)");
 
     private final char wire;
 
@@ -67,7 +67,7 @@ public enum WaiverType {
             case '-' -> Optional.of(NO_WAIVER_TYPE);
             case '3' -> Optional.of(REFERENCE_PRICE);
             case '4' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ILLIQUID_INSTRUMENT);
-            case '5' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MAR);
+            case '5' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE);
             default -> Optional.empty();
         };
     }

@@ -65,9 +65,9 @@ public enum MessageType {
     MODIFY_ORDER_SHORT_MESSAGE((short) 40, "The Modify Order message is sent whenever an open order is visibly modified. The Order Id refers to the Order Id of the original Add Order message."),
 
     /**
-     * The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message.
+     * The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message.
      */
-    DELETE_ORDER_MESSAGE((short) 41, "The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message."),
+    DELETE_ORDER_MESSAGE((short) 41, "The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message."),
 
     /**
      * The Trade message provides information about executions of complex order auctions on the Cboe complex book.
@@ -88,6 +88,11 @@ public enum MessageType {
      * This message provides details of trades reported to Cboe, but traded on a symbol not currently known to Cboe
      */
     TRADE_UNKNOWN_SYMBOL_MESSAGE((short) 53, "This message provides details of trades reported to Cboe, but traded on a symbol not currently known to Cboe"),
+
+    /**
+     * Trade Break. Laid out by the Trade Break message example (Appendix): 14 bytes, Time Offset then Execution Id
+     */
+    TRADE_BREAK_MESSAGE((short) 44, "Trade Break. Laid out by the Trade Break message example (Appendix): 14 bytes, Time Offset then Execution Id"),
 
     /**
      * The End of Session message is sent for each unit when the unit shuts down
@@ -185,6 +190,7 @@ public enum MessageType {
             case 43 -> Optional.of(TRADE_SHORT_MESSAGE);
             case 50 -> Optional.of(TRADE_EXTENDED_MESSAGE);
             case 53 -> Optional.of(TRADE_UNKNOWN_SYMBOL_MESSAGE);
+            case 44 -> Optional.of(TRADE_BREAK_MESSAGE);
             case 45 -> Optional.of(END_OF_SESSION);
             case 188 -> Optional.of(TRANSACTION_BEGIN_MESSAGE);
             case 189 -> Optional.of(TRANSACTION_END_MESSAGE);

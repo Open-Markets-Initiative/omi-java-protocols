@@ -15,9 +15,9 @@ public enum OptionStrikeCurrency {
     US_DOLLAR('U', "Us Dollar"),
 
     /**
-     * Na When
+     * Na When Instrument Type Not Equal To O
      */
-    NA_WHEN('N', "Na When");
+    NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O('N', "Na When Instrument Type Not Equal To O");
 
     private final char wire;
 
@@ -55,7 +55,7 @@ public enum OptionStrikeCurrency {
     public static Optional<OptionStrikeCurrency> fromWire(char wire) {
         return switch (wire) {
             case 'U' -> Optional.of(US_DOLLAR);
-            case 'N' -> Optional.of(NA_WHEN);
+            case 'N' -> Optional.of(NA_WHEN_INSTRUMENT_TYPE_NOT_EQUAL_TO_O);
             default -> Optional.empty();
         };
     }

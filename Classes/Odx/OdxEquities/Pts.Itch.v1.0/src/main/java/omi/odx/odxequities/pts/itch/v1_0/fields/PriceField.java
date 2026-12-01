@@ -9,7 +9,7 @@ import omi.odx.odxequities.pts.itch.v1_0.types.FieldKind;
 import omi.odx.odxequities.pts.itch.v1_0.types.PrintOptions;
 
 /**
- * Price of the order For a reference price message, a value of 214,748,3647 (7FFFFFFF hex) denotes no reference price available
+ * Price of the order
  *
  * <p>Fixed-point decimal: a raw 4-byte big-endian unsigned integer scaled by 10^-1.</p>
  */

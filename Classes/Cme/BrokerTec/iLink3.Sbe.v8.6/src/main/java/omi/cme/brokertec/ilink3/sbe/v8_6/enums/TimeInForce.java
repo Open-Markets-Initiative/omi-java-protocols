@@ -42,7 +42,12 @@ public enum TimeInForce {
     /**
      * Null
      */
-    NULL((short) 255, "Null");
+    NULL((short) 255, "Null"),
+
+    /**
+     * No Value
+     */
+    NO_VALUE((short) 255, "No Value");
 
     private final short wire;
 

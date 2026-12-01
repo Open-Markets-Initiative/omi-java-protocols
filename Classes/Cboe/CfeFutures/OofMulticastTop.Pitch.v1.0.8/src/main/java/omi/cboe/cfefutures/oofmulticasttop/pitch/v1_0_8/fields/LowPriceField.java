@@ -1,7 +1,6 @@
 package omi.cboe.cfefutures.oofmulticasttop.pitch.v1_0_8.fields;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Objects;
 import omi.cboe.cfefutures.oofmulticasttop.pitch.v1_0_8.types.ByteOps;
@@ -12,7 +11,7 @@ import omi.cboe.cfefutures.oofmulticasttop.pitch.v1_0_8.types.PrintOptions;
 /**
  * The lower of lowest offer price and lowest trade price for the day. Block trades (Trade Condition = B or E) do not update Low Price.
  *
- * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-4.</p>
  */
 public final class LowPriceField extends Field {
 
@@ -94,8 +93,8 @@ public final class LowPriceField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
-        this.value = new BigDecimal(new BigInteger(Long.toUnsignedString(rawValue)), SCALE);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;
     }

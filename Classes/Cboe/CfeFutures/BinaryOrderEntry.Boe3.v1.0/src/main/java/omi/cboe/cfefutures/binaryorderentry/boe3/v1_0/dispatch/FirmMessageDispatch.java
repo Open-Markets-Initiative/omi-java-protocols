@@ -1,13 +1,13 @@
 package omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.dispatch;
 
 import java.util.Optional;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.NewOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeOrdersMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskMessage;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.NewOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeOrders;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdate;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRisk;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.ClientHeartbeat;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LoginRequestMessage;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LogoutRequest;
@@ -39,19 +39,19 @@ public final class FirmMessageDispatch {
         } else if (firmMessageType == 3L) {
             message = new ClientHeartbeat();
         } else if (firmMessageType == 1001L) {
-            message = new NewOrderMessage();
+            message = new NewOrder();
         } else if (firmMessageType == 1002L) {
-            message = new ModifyOrderMessage();
+            message = new ModifyOrder();
         } else if (firmMessageType == 1003L) {
-            message = new CancelOrderMessage();
+            message = new CancelOrder();
         } else if (firmMessageType == 1004L) {
-            message = new MassCancelOrderMessage();
+            message = new MassCancelOrder();
         } else if (firmMessageType == 1005L) {
-            message = new PurgeOrdersMessage();
+            message = new PurgeOrders();
         } else if (firmMessageType == 1006L) {
-            message = new QuoteUpdateMessage();
+            message = new QuoteUpdate();
         } else if (firmMessageType == 1007L) {
-            message = new ResetRiskMessage();
+            message = new ResetRisk();
         } else {
             return Optional.empty();
         }

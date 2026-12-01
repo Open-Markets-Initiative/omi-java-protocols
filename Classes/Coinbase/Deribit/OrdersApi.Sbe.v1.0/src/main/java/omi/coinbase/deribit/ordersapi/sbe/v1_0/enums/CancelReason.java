@@ -92,7 +92,12 @@ public enum CancelReason {
     /**
      * post-only order would have crossed
      */
-    POST_ONLY((byte) 16, "post-only order would have crossed");
+    POST_ONLY((byte) 16, "post-only order would have crossed"),
+
+    /**
+     * Cancel reason null sentinel (SBE int8 INT8_MIN)
+     */
+    NO_VALUE((byte) -128, "Cancel reason null sentinel (SBE int8 INT8_MIN)");
 
     private final byte wire;
 
@@ -146,6 +151,7 @@ public enum CancelReason {
             case 14 -> Optional.of(MMP_GROUP_DELETED);
             case 15 -> Optional.of(PORTFOLIO_LOCKED);
             case 16 -> Optional.of(POST_ONLY);
+            case -128 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

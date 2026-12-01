@@ -8,7 +8,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * Indicates Listing market for the issue
+ * Indicates Listing market or listing market tier for the issue
  */
 public final class MarketCategoryField extends Field {
 

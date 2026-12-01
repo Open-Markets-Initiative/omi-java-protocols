@@ -13,7 +13,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ClearingAccountField
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.InstrumentIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.MarketParticipantIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyQuantityNonZeroField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.PricePriceField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ReasonCodeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.SideField;
@@ -93,7 +93,7 @@ public final class NewIocQuoteAckMessage implements Message {
     /**
      * orderQty
      */
-    private final OrderQtyQuantityNonZeroField orderQtyQuantityNonZero = new OrderQtyQuantityNonZeroField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * reasonCode
@@ -108,7 +108,7 @@ public final class NewIocQuoteAckMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactTime, marketParticipantId, clOrdId, clearingAccount, aiq, instrumentId, side, orderId, ackType, pricePrice, orderQtyQuantityNonZero, reasonCode, throttleIndicator);
+    private final List<Field> fields = List.of(transactTime, marketParticipantId, clOrdId, clearingAccount, aiq, instrumentId, side, orderId, ackType, pricePrice, orderQty, reasonCode, throttleIndicator);
 
     private byte[] buffer;
 
@@ -207,10 +207,10 @@ public final class NewIocQuoteAckMessage implements Message {
     /**
      * orderQty
      *
-     * @return the OrderQtyQuantityNonZero field
+     * @return the OrderQty field
      */
-    public OrderQtyQuantityNonZeroField orderQtyQuantityNonZero() {
-        return orderQtyQuantityNonZero;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     /**
@@ -254,7 +254,7 @@ public final class NewIocQuoteAckMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -318,10 +318,10 @@ public final class NewIocQuoteAckMessage implements Message {
             return false;
         }
         cursor += PricePriceField.BYTE_LENGTH;
-        if (!orderQtyQuantityNonZero.parse(data, cursor)) {
+        if (!orderQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyQuantityNonZeroField.BYTE_LENGTH;
+        cursor += OrderQtyField.BYTE_LENGTH;
         if (!reasonCode.parse(data, cursor)) {
             return false;
         }
@@ -343,7 +343,7 @@ public final class NewIocQuoteAckMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = ackType.encode(data, cursor);
         cursor = pricePrice.encode(data, cursor);
-        cursor = orderQtyQuantityNonZero.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
         cursor = reasonCode.encode(data, cursor);
         cursor = throttleIndicator.encode(data, cursor);
         return cursor;
@@ -436,7 +436,7 @@ public final class NewIocQuoteAckMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "AckType" -> Optional.of(ackType);
             case "PricePrice" -> Optional.of(pricePrice);
-            case "OrderQtyQuantityNonZero" -> Optional.of(orderQtyQuantityNonZero);
+            case "OrderQty" -> Optional.of(orderQty);
             case "ReasonCode" -> Optional.of(reasonCode);
             case "ThrottleIndicator" -> Optional.of(throttleIndicator);
             default -> Optional.empty();

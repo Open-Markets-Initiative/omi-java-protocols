@@ -10,7 +10,6 @@ import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BoxIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BrokerIdField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.CryptographicIvField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.CryptographicKeyField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.IpAddressField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.PortField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.SessionKeyField;
@@ -36,6 +35,13 @@ public final class GrResponseMessage implements Message {
     public static final String NAME = "Gr Response Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 7, 1 };
+
+    /**
      * Exchange provided Box ID to be used for this connection
      */
     private final BoxIdField boxId = new BoxIdField();
@@ -44,11 +50,6 @@ public final class GrResponseMessage implements Message {
      * This field should contain the trading member ID
      */
     private final BrokerIdField brokerId = new BrokerIdField();
-
-    /**
-     * Reserved
-     */
-    private final FillerField filler = new FillerField();
 
     /**
      * IP address assigned by exchange
@@ -78,7 +79,7 @@ public final class GrResponseMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(boxId, brokerId, filler, ipAddress, port, sessionKey, cryptographicKey, cryptographicIv);
+    private final List<Field> fields = List.of(boxId, brokerId, ipAddress, port, sessionKey, cryptographicKey, cryptographicIv);
 
     private byte[] buffer;
 
@@ -100,15 +101,6 @@ public final class GrResponseMessage implements Message {
      */
     public BrokerIdField brokerId() {
         return brokerId;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Filler field
-     */
-    public FillerField filler() {
-        return filler;
     }
 
     /**
@@ -174,7 +166,7 @@ public final class GrResponseMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -211,10 +203,7 @@ public final class GrResponseMessage implements Message {
             return false;
         }
         cursor += BrokerIdField.BYTE_LENGTH;
-        if (!filler.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!ipAddress.parse(data, cursor)) {
             return false;
         }
@@ -240,7 +229,12 @@ public final class GrResponseMessage implements Message {
         int cursor = offset;
         cursor = boxId.encode(data, cursor);
         cursor = brokerId.encode(data, cursor);
-        cursor = filler.encode(data, cursor);
+        if (buffer != null && buffer.length >= 8) {
+            System.arraycopy(buffer, 7, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = ipAddress.encode(data, cursor);
         cursor = port.encode(data, cursor);
         cursor = sessionKey.encode(data, cursor);
@@ -328,7 +322,6 @@ public final class GrResponseMessage implements Message {
         return switch (name) {
             case "BoxId" -> Optional.of(boxId);
             case "BrokerId" -> Optional.of(brokerId);
-            case "Filler" -> Optional.of(filler);
             case "IpAddress" -> Optional.of(ipAddress);
             case "Port" -> Optional.of(port);
             case "SessionKey" -> Optional.of(sessionKey);

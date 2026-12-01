@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ChangeFlagField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.PreciseTimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.Reserved2Field;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.Reserved4Field;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField2;
 import omi.jpx.sseequities.standard.flex.v19_5.structs.StatusInformation;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Message;
@@ -46,7 +46,7 @@ public final class StatusInformationMessage implements Message {
     /**
      * Indicates the changed time of Status Change Information.
      */
-    private final TimeCField2 timeC = new TimeCField2();
+    private final PreciseTimeField preciseTime = new PreciseTimeField();
 
     /**
      * This item is reserved.
@@ -61,7 +61,7 @@ public final class StatusInformationMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(reserved2), List.<Field>of(changeFlag), statusInformation.fields(), List.<Field>of(timeC), List.<Field>of(reserved4)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(reserved2), List.<Field>of(changeFlag), statusInformation.fields(), List.<Field>of(preciseTime), List.<Field>of(reserved4)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -88,10 +88,10 @@ public final class StatusInformationMessage implements Message {
     /**
      * Indicates the changed time of Status Change Information.
      *
-     * @return the TimeC field
+     * @return the PreciseTime field
      */
-    public TimeCField2 timeC() {
-        return timeC;
+    public PreciseTimeField preciseTime() {
+        return preciseTime;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class StatusInformationMessage implements Message {
             return false;
         }
         cursor += statusInformation.byteLength();
-        if (!timeC.parse(data, cursor)) {
+        if (!preciseTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField2.BYTE_LENGTH;
+        cursor += PreciseTimeField.BYTE_LENGTH;
         return reserved4.parse(data, cursor);
     }
 
@@ -185,7 +185,7 @@ public final class StatusInformationMessage implements Message {
         cursor = reserved2.encode(data, cursor);
         cursor = changeFlag.encode(data, cursor);
         cursor = statusInformation.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = preciseTime.encode(data, cursor);
         cursor = reserved4.encode(data, cursor);
         return cursor;
     }
@@ -270,7 +270,7 @@ public final class StatusInformationMessage implements Message {
         return switch (name) {
             case "Reserved2" -> Optional.of(reserved2);
             case "ChangeFlag" -> Optional.of(changeFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "PreciseTime" -> Optional.of(preciseTime);
             case "Reserved4" -> Optional.of(reserved4);
             default -> Optional.empty();
         };

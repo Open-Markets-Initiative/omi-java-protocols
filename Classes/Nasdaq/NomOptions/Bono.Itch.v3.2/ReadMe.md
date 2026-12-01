@@ -1,6 +1,6 @@
-# National Association of Securities Dealers Automated Quotations (Nasdaq) Nom Binary Order Entry Itch v3.2
+# National Association of Securities Dealers Automated Quotations (Nasdaq) Best Of Nasdaq Options Itch v3.2
 
-Generated Java parser for Nasdaq Nom Binary Order Entry Itch v3.2.
+Generated Java parser for Nasdaq Best Of Nasdaq Options Itch v3.2.
 
 Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes.
 

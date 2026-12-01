@@ -15,9 +15,9 @@ public enum SsrTriggeringExchangeId {
     NYSE_AMERICAN('A', "Nyse American"),
 
     /**
-     * Nasdaq Omx Bx
+     * Nasdaq Omx Tx
      */
-    NASDAQ_OMX_BX('B', "Nasdaq Omx Bx"),
+    NASDAQ_OMX_TX('B', "Nasdaq Omx Tx"),
 
     /**
      * Nyse National
@@ -40,9 +40,14 @@ public enum SsrTriggeringExchangeId {
     N2_4X('G', "24 X"),
 
     /**
-     * Ise
+     * Miax Pearl
      */
-    ISE('I', "Ise"),
+    MIAX_PEARL('H', "Miax Pearl"),
+
+    /**
+     * Nasdaq Ise
+     */
+    NASDAQ_ISE('I', "Nasdaq Ise"),
 
     /**
      * Cboe Edga
@@ -90,6 +95,11 @@ public enum SsrTriggeringExchangeId {
     NASDAQ_OMX('T', "Nasdaq Omx"),
 
     /**
+     * Memx
+     */
+    MEMX('U', "Memx"),
+
+    /**
      * Iex
      */
     IEX('V', "Iex"),
@@ -113,16 +123,6 @@ public enum SsrTriggeringExchangeId {
      * Cboe Bzx
      */
     CBOE_BZX('Z', "Cboe Bzx"),
-
-    /**
-     * Miax
-     */
-    MIAX('H', "Miax"),
-
-    /**
-     * Memx
-     */
-    MEMX('U', "Memx"),
 
     /**
      * Default (0x20) when the field is not populated
@@ -165,12 +165,13 @@ public enum SsrTriggeringExchangeId {
     public static Optional<SsrTriggeringExchangeId> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(NYSE_AMERICAN);
-            case 'B' -> Optional.of(NASDAQ_OMX_BX);
+            case 'B' -> Optional.of(NASDAQ_OMX_TX);
             case 'C' -> Optional.of(NYSE_NATIONAL);
             case 'D' -> Optional.of(FINRA);
             case 'F' -> Optional.of(TXSE);
             case 'G' -> Optional.of(N2_4X);
-            case 'I' -> Optional.of(ISE);
+            case 'H' -> Optional.of(MIAX_PEARL);
+            case 'I' -> Optional.of(NASDAQ_ISE);
             case 'J' -> Optional.of(CBOE_EDGA);
             case 'K' -> Optional.of(CBOE_EDGX);
             case 'L' -> Optional.of(LTSE);
@@ -180,13 +181,12 @@ public enum SsrTriggeringExchangeId {
             case 'Q' -> Optional.of(NASDAQ);
             case 'S' -> Optional.of(CTS);
             case 'T' -> Optional.of(NASDAQ_OMX);
+            case 'U' -> Optional.of(MEMX);
             case 'V' -> Optional.of(IEX);
             case 'W' -> Optional.of(CBSX);
             case 'X' -> Optional.of(NASDAQ_OMX_PSX);
             case 'Y' -> Optional.of(CBOE_BYX);
             case 'Z' -> Optional.of(CBOE_BZX);
-            case 'H' -> Optional.of(MIAX);
-            case 'U' -> Optional.of(MEMX);
             case ' ' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

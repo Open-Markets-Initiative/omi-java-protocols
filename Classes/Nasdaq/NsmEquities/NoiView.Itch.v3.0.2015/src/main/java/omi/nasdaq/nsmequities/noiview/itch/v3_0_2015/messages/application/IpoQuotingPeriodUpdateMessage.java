@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.IpoPriceField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.IpoQuotationReleaseQualifierField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.IpoQuotationReleaseTimeField;
-import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.TimestampField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.fields.TrackingNumberField;
 import omi.nasdaq.nsmequities.noiview.itch.v3_0_2015.types.Field;
@@ -49,9 +49,9 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
     private final TimestampField timestampField = new TimestampField();
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * Denotes the IPO release time for quotation to the nearest second. Format: HHMMSS
@@ -71,7 +71,7 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(trackingNumber, timestampField, stockAlphanumeric, ipoQuotationReleaseTime, ipoQuotationReleaseQualifier, ipoPrice);
+    private final List<Field> fields = List.of(trackingNumber, timestampField, stock, ipoQuotationReleaseTime, ipoQuotationReleaseQualifier, ipoPrice);
 
     private byte[] buffer;
 
@@ -96,12 +96,12 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
     }
 
     /**
-     * Stock symbol, right padded with spaces
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -186,10 +186,10 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
             return false;
         }
         cursor += TimestampField.BYTE_LENGTH;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!ipoQuotationReleaseTime.parse(data, cursor)) {
             return false;
         }
@@ -207,7 +207,7 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
         int cursor = offset;
         cursor = trackingNumber.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = ipoQuotationReleaseTime.encode(data, cursor);
         cursor = ipoQuotationReleaseQualifier.encode(data, cursor);
         cursor = ipoPrice.encode(data, cursor);
@@ -293,7 +293,7 @@ public final class IpoQuotingPeriodUpdateMessage implements Message {
         return switch (name) {
             case "TrackingNumber" -> Optional.of(trackingNumber);
             case "Timestamp" -> Optional.of(timestampField);
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "IpoQuotationReleaseTime" -> Optional.of(ipoQuotationReleaseTime);
             case "IpoQuotationReleaseQualifier" -> Optional.of(ipoQuotationReleaseQualifier);
             case "IpoPrice" -> Optional.of(ipoPrice);

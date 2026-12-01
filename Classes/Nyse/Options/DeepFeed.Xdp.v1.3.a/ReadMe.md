@@ -47,7 +47,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OutrightSeriesStatusMessage` | `messages.application` |  | 20 |
 | `RefreshOutrightMarketDepthBuyMessage` | `messages.application` |  | 44 |
 | `RefreshOutrightMarketDepthSellMessage` | `messages.application` |  | 44 |
-| `SequenceNumberResetMessage` | `messages.application` |  | 10 |
+| `SequenceNumberResetMessage` | `messages.application` |  | 12 |
 | `SeriesIndexMappingMessage` | `messages.application` |  | 56 |
 | `StreamIdMessage` | `messages.application` |  | 4 |
 | `UnderlyingIndexMappingMessage` | `messages.application` |  | 24 |

@@ -12,7 +12,7 @@ public enum TradeCond2 {
     /**
      * Complex trade with equity trade
      */
-    COMPLEX_TRADE_WITH_EQUITY('P', "Complex trade with equity trade"),
+    COMPLEX_TRADE_WITH_EQUITY_TRADE('P', "Complex trade with equity trade"),
 
     /**
      * Complex trade
@@ -54,7 +54,7 @@ public enum TradeCond2 {
      */
     public static Optional<TradeCond2> fromWire(char wire) {
         return switch (wire) {
-            case 'P' -> Optional.of(COMPLEX_TRADE_WITH_EQUITY);
+            case 'P' -> Optional.of(COMPLEX_TRADE_WITH_EQUITY_TRADE);
             case 'L' -> Optional.of(COMPLEX_TRADE);
             default -> Optional.empty();
         };

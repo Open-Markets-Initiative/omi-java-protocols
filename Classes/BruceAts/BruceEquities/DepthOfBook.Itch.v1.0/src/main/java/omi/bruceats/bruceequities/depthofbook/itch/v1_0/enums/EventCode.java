@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum EventCode {
 
     /**
-     * Denotes that Bruce Last Sale has started its daily transmission schedule
+     * Denotes that Bruce Depth of Book has started its daily transmission schedule
      */
-    START_OF_TRANSMISSIONS('O', "Denotes that Bruce Last Sale has started its daily transmission schedule"),
+    START_OF_TRANSMISSION('O', "Denotes that Bruce Depth of Book has started its daily transmission schedule"),
 
     /**
      * Denotes that Bruce is open and ready to start accepting orders.
@@ -35,9 +35,9 @@ public enum EventCode {
     END_OF_SYSTEM_HOURS('E', "Denotes that Bruce is now closed and will not accept any new orders today."),
 
     /**
-     * Denotes that Bruce Last Sale has completed its daily transmission schedule.
+     * Denotes that Bruce Depth of Book has completed its daily transmission schedule.
      */
-    END_OF_TRANSMISSIONS('C', "Denotes that Bruce Last Sale has completed its daily transmission schedule.");
+    END_OF_TRANSMISSIONS('C', "Denotes that Bruce Depth of Book has completed its daily transmission schedule.");
 
     private final char wire;
 
@@ -74,7 +74,7 @@ public enum EventCode {
      */
     public static Optional<EventCode> fromWire(char wire) {
         return switch (wire) {
-            case 'O' -> Optional.of(START_OF_TRANSMISSIONS);
+            case 'O' -> Optional.of(START_OF_TRANSMISSION);
             case 'S' -> Optional.of(START_OF_SYSTEM_HOURS);
             case 'Q' -> Optional.of(START_OF_MARKET_HOURS);
             case 'M' -> Optional.of(END_OF_MARKET_HOURS);

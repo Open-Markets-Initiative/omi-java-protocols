@@ -6,13 +6,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfcStatusField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -42,17 +42,17 @@ public final class NewOrderCrossReportMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * crossID
      */
-    private final CrossIDIntField crossIDInt = new CrossIDIntField();
+    private final CrossIdField crossId = new CrossIdField();
 
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampField transactTimeUtcTimestamp = new TransactTimeUtcTimestampField();
+    private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
      * rfcStatus
@@ -72,7 +72,7 @@ public final class NewOrderCrossReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, symbolInt, crossIDInt, transactTimeUtcTimestamp, rfcStatus, exchangeCode, text);
+    private final List<Field> fields = List.of(originatorUserId, symbol, crossId, transactTime, rfcStatus, exchangeCode, text);
 
     private byte[] buffer;
 
@@ -90,28 +90,28 @@ public final class NewOrderCrossReportMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * crossID
      *
-     * @return the CrossIDInt field
+     * @return the CrossId field
      */
-    public CrossIDIntField crossIDInt() {
-        return crossIDInt;
+    public CrossIdField crossId() {
+        return crossId;
     }
 
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestamp field
+     * @return the TransactTime field
      */
-    public TransactTimeUtcTimestampField transactTimeUtcTimestamp() {
-        return transactTimeUtcTimestamp;
+    public TransactTimeField transactTime() {
+        return transactTime;
     }
 
     /**
@@ -164,7 +164,7 @@ public final class NewOrderCrossReportMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -192,18 +192,18 @@ public final class NewOrderCrossReportMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!crossIDInt.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!crossId.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDIntField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestamp.parse(data, cursor)) {
+        cursor += CrossIdField.BYTE_LENGTH;
+        if (!transactTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampField.BYTE_LENGTH;
+        cursor += TransactTimeField.BYTE_LENGTH;
         if (!rfcStatus.parse(data, cursor)) {
             return false;
         }
@@ -220,9 +220,9 @@ public final class NewOrderCrossReportMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = crossIDInt.encode(data, cursor);
-        cursor = transactTimeUtcTimestamp.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = crossId.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
         cursor = rfcStatus.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = text.encode(data, cursor);
@@ -307,9 +307,9 @@ public final class NewOrderCrossReportMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "CrossIDInt" -> Optional.of(crossIDInt);
-            case "TransactTimeUtcTimestamp" -> Optional.of(transactTimeUtcTimestamp);
+            case "Symbol" -> Optional.of(symbol);
+            case "CrossId" -> Optional.of(crossId);
+            case "TransactTime" -> Optional.of(transactTime);
             case "RfcStatus" -> Optional.of(rfcStatus);
             case "ExchangeCode" -> Optional.of(exchangeCode);
             case "Text" -> Optional.of(text);

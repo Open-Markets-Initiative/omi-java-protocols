@@ -7,14 +7,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeUtcTimestampNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteAckStatusField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteRejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RiskProtectionResetField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.MassQuoteReportMessageNoQuoteSetsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -65,12 +65,12 @@ public final class MassQuoteReportMessage implements Message {
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampNullField transactTimeUtcTimestampNull = new TransactTimeUtcTimestampNullField();
+    private final TransactTimeOptionalField transactTimeOptional = new TransactTimeOptionalField();
 
     /**
      * meAcceptanceTime
      */
-    private final MeAcceptanceTimeUtcTimestampNullField meAcceptanceTimeUtcTimestampNull = new MeAcceptanceTimeUtcTimestampNullField();
+    private final MeAcceptanceTimeOptionalField meAcceptanceTimeOptional = new MeAcceptanceTimeOptionalField();
 
     /**
      * exchangeCode
@@ -90,7 +90,7 @@ public final class MassQuoteReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(quoteId, originatorUserId, riskProtectionReset, quoteAckStatus, quoteRejectReason, transactTimeUtcTimestampNull, meAcceptanceTimeUtcTimestampNull, exchangeCode, text);
+    private final List<Field> fields = List.of(quoteId, originatorUserId, riskProtectionReset, quoteAckStatus, quoteRejectReason, transactTimeOptional, meAcceptanceTimeOptional, exchangeCode, text);
 
     private byte[] buffer;
 
@@ -144,19 +144,19 @@ public final class MassQuoteReportMessage implements Message {
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestampNull field
+     * @return the TransactTimeOptional field
      */
-    public TransactTimeUtcTimestampNullField transactTimeUtcTimestampNull() {
-        return transactTimeUtcTimestampNull;
+    public TransactTimeOptionalField transactTimeOptional() {
+        return transactTimeOptional;
     }
 
     /**
      * meAcceptanceTime
      *
-     * @return the MeAcceptanceTimeUtcTimestampNull field
+     * @return the MeAcceptanceTimeOptional field
      */
-    public MeAcceptanceTimeUtcTimestampNullField meAcceptanceTimeUtcTimestampNull() {
-        return meAcceptanceTimeUtcTimestampNull;
+    public MeAcceptanceTimeOptionalField meAcceptanceTimeOptional() {
+        return meAcceptanceTimeOptional;
     }
 
     /**
@@ -209,7 +209,7 @@ public final class MassQuoteReportMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTimeOptional.value());
     }
 
     @Override
@@ -253,14 +253,14 @@ public final class MassQuoteReportMessage implements Message {
             return false;
         }
         cursor += QuoteRejectReasonField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestampNull.parse(data, cursor)) {
+        if (!transactTimeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampNullField.BYTE_LENGTH;
-        if (!meAcceptanceTimeUtcTimestampNull.parse(data, cursor)) {
+        cursor += TransactTimeOptionalField.BYTE_LENGTH;
+        if (!meAcceptanceTimeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MeAcceptanceTimeUtcTimestampNullField.BYTE_LENGTH;
+        cursor += MeAcceptanceTimeOptionalField.BYTE_LENGTH;
         if (!exchangeCode.parse(data, cursor)) {
             return false;
         }
@@ -286,8 +286,8 @@ public final class MassQuoteReportMessage implements Message {
         cursor = riskProtectionReset.encode(data, cursor);
         cursor = quoteAckStatus.encode(data, cursor);
         cursor = quoteRejectReason.encode(data, cursor);
-        cursor = transactTimeUtcTimestampNull.encode(data, cursor);
-        cursor = meAcceptanceTimeUtcTimestampNull.encode(data, cursor);
+        cursor = transactTimeOptional.encode(data, cursor);
+        cursor = meAcceptanceTimeOptional.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = text.encode(data, cursor);
         cursor = massQuoteReportMessageNoQuoteSetsGroups.encode(data, cursor);
@@ -380,11 +380,11 @@ public final class MassQuoteReportMessage implements Message {
         if (!quoteRejectReason.isDecoded()) {
             return Optional.of(quoteRejectReason);
         }
-        if (!transactTimeUtcTimestampNull.isDecoded()) {
-            return Optional.of(transactTimeUtcTimestampNull);
+        if (!transactTimeOptional.isDecoded()) {
+            return Optional.of(transactTimeOptional);
         }
-        if (!meAcceptanceTimeUtcTimestampNull.isDecoded()) {
-            return Optional.of(meAcceptanceTimeUtcTimestampNull);
+        if (!meAcceptanceTimeOptional.isDecoded()) {
+            return Optional.of(meAcceptanceTimeOptional);
         }
         if (!exchangeCode.isDecoded()) {
             return Optional.of(exchangeCode);
@@ -411,8 +411,8 @@ public final class MassQuoteReportMessage implements Message {
             case "RiskProtectionReset" -> Optional.of(riskProtectionReset);
             case "QuoteAckStatus" -> Optional.of(quoteAckStatus);
             case "QuoteRejectReason" -> Optional.of(quoteRejectReason);
-            case "TransactTimeUtcTimestampNull" -> Optional.of(transactTimeUtcTimestampNull);
-            case "MeAcceptanceTimeUtcTimestampNull" -> Optional.of(meAcceptanceTimeUtcTimestampNull);
+            case "TransactTimeOptional" -> Optional.of(transactTimeOptional);
+            case "MeAcceptanceTimeOptional" -> Optional.of(meAcceptanceTimeOptional);
             case "ExchangeCode" -> Optional.of(exchangeCode);
             case "Text" -> Optional.of(text);
             default -> Optional.empty();

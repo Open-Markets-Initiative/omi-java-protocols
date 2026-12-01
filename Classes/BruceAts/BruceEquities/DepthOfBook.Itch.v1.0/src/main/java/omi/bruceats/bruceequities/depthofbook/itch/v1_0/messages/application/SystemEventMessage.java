@@ -16,7 +16,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 /**
  * Represents the SystemEventMessage message from the DepthOfBook protocol.
  *
- * <p>The System Event message is used to communicate key market or data feed control events.</p>
+ * <p>The System Event message is used to communicate key market or data feed handler events.</p>
  */
 public final class SystemEventMessage implements Message {
 
@@ -36,12 +36,12 @@ public final class SystemEventMessage implements Message {
     public static final String NAME = "System Event Message";
 
     /**
-     * Alway 0
+     * Always 0
      */
     private final StockLocateField stockLocate = new StockLocateField();
 
     /**
-     * The system time when the outbound message was generated
+     * Time stamp
      */
     private final TimestampField timestampField = new TimestampField();
 
@@ -60,7 +60,7 @@ public final class SystemEventMessage implements Message {
     private boolean decoded;
 
     /**
-     * Alway 0
+     * Always 0
      *
      * @return the StockLocate field
      */
@@ -69,7 +69,7 @@ public final class SystemEventMessage implements Message {
     }
 
     /**
-     * The system time when the outbound message was generated
+     * Time stamp
      *
      * @return the Timestamp field
      */

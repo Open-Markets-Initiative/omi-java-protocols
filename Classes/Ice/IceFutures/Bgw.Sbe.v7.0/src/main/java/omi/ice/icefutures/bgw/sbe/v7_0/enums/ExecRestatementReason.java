@@ -17,7 +17,12 @@ public enum ExecRestatementReason {
     /**
      * OTHER
      */
-    OTHER((short) 99, "OTHER");
+    OTHER((short) 99, "OTHER"),
+
+    /**
+     * execRestatementReason
+     */
+    NO_VALUE((short) 255, "execRestatementReason");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum ExecRestatementReason {
         return switch (wire) {
             case 3 -> Optional.of(REPRICED);
             case 99 -> Optional.of(OTHER);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

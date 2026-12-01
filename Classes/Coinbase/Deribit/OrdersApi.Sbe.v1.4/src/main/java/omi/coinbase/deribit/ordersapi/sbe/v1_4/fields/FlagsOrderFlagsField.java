@@ -110,7 +110,7 @@ public final class FlagsOrderFlagsField extends Field {
      *
      * @return bits 6 through 15 of the container
      */
-    public int reserved() {
+    public int reserved7To() {
         return (int) ((value >>> 6) & 0x3FFL);
     }
 

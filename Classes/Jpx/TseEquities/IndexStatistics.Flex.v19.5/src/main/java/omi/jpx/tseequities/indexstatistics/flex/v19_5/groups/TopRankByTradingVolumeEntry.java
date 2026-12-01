@@ -8,8 +8,8 @@ import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.RankField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.RankedIssueCodeField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ReservedField2;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeCField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -54,12 +54,12 @@ public final class TopRankByTradingVolumeEntry implements GroupEntry {
     /**
      * Indicates the trading volume.
      */
-    private final TradingVolumeCField tradingVolumeC = new TradingVolumeCField();
+    private final TradingVolumeValueField tradingVolumeValue = new TradingVolumeValueField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(rank, rankedIssueCode, reserved, tradingVolumeTurnoverUnitFlag, tradingVolumeC);
+    private final List<Field> fields = List.of(rank, rankedIssueCode, reserved, tradingVolumeTurnoverUnitFlag, tradingVolumeValue);
 
     private byte[] buffer;
 
@@ -104,10 +104,10 @@ public final class TopRankByTradingVolumeEntry implements GroupEntry {
     /**
      * Indicates the trading volume.
      *
-     * @return the TradingVolumeC field
+     * @return the TradingVolumeValue field
      */
-    public TradingVolumeCField tradingVolumeC() {
-        return tradingVolumeC;
+    public TradingVolumeValueField tradingVolumeValue() {
+        return tradingVolumeValue;
     }
 
     @Override
@@ -163,7 +163,7 @@ public final class TopRankByTradingVolumeEntry implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        return tradingVolumeC.parse(data, cursor);
+        return tradingVolumeValue.parse(data, cursor);
     }
 
     @Override
@@ -174,7 +174,7 @@ public final class TopRankByTradingVolumeEntry implements GroupEntry {
         cursor = rankedIssueCode.encode(data, cursor);
         cursor = reserved.encode(data, cursor);
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = tradingVolumeC.encode(data, cursor);
+        cursor = tradingVolumeValue.encode(data, cursor);
         return cursor;
     }
 
@@ -259,7 +259,7 @@ public final class TopRankByTradingVolumeEntry implements GroupEntry {
             case "RankedIssueCode" -> Optional.of(rankedIssueCode);
             case "Reserved" -> Optional.of(reserved);
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "TradingVolumeC" -> Optional.of(tradingVolumeC);
+            case "TradingVolumeValue" -> Optional.of(tradingVolumeValue);
             default -> Optional.empty();
         };
     }

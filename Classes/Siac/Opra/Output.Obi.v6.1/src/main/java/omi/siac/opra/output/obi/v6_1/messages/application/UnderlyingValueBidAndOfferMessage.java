@@ -32,7 +32,7 @@ public final class UnderlyingValueBidAndOfferMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 28;
+    public static final int BYTE_LENGTH = 24;
 
     /**
      * This message's declared name.

@@ -27,7 +27,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OpenCloseField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OptionalDataField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrdTypeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyQuantityNonZeroField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrigClOrdIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.PricePriceField2;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ReasonCodeField;
@@ -181,7 +181,7 @@ public final class OrderAckMessage implements Message {
     /**
      * orderQty
      */
-    private final OrderQtyQuantityNonZeroField orderQtyQuantityNonZero = new OrderQtyQuantityNonZeroField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * leavesQty
@@ -216,7 +216,7 @@ public final class OrderAckMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(accountAccount, transactTime, instrumentId, marketParticipantId, clOrdId, clearingAccount, origClOrdId, orderId, customerOrFirm, openClose, attributedQuote, timeInForce, cancelInsteadOfSlide, displayInst, execInst, ordType, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, side, pricePrice, orderQtyQuantityNonZero, leavesQty, effectiveLimitPrice, displayPrice, reasonCode, ackType, throttleIndicator);
+    private final List<Field> fields = List.of(accountAccount, transactTime, instrumentId, marketParticipantId, clOrdId, clearingAccount, origClOrdId, orderId, customerOrFirm, openClose, attributedQuote, timeInForce, cancelInsteadOfSlide, displayInst, execInst, ordType, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, side, pricePrice, orderQty, leavesQty, effectiveLimitPrice, displayPrice, reasonCode, ackType, throttleIndicator);
 
     private byte[] buffer;
 
@@ -441,10 +441,10 @@ public final class OrderAckMessage implements Message {
     /**
      * orderQty
      *
-     * @return the OrderQtyQuantityNonZero field
+     * @return the OrderQty field
      */
-    public OrderQtyQuantityNonZeroField orderQtyQuantityNonZero() {
-        return orderQtyQuantityNonZero;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     /**
@@ -524,7 +524,7 @@ public final class OrderAckMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -644,10 +644,10 @@ public final class OrderAckMessage implements Message {
             return false;
         }
         cursor += PricePriceField2.BYTE_LENGTH;
-        if (!orderQtyQuantityNonZero.parse(data, cursor)) {
+        if (!orderQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyQuantityNonZeroField.BYTE_LENGTH;
+        cursor += OrderQtyField.BYTE_LENGTH;
         if (!leavesQty.parse(data, cursor)) {
             return false;
         }
@@ -699,7 +699,7 @@ public final class OrderAckMessage implements Message {
         cursor = aiq.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = pricePrice.encode(data, cursor);
-        cursor = orderQtyQuantityNonZero.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
         cursor = leavesQty.encode(data, cursor);
         cursor = effectiveLimitPrice.encode(data, cursor);
         cursor = displayPrice.encode(data, cursor);
@@ -810,7 +810,7 @@ public final class OrderAckMessage implements Message {
             case "Aiq" -> Optional.of(aiq);
             case "Side" -> Optional.of(side);
             case "PricePrice" -> Optional.of(pricePrice);
-            case "OrderQtyQuantityNonZero" -> Optional.of(orderQtyQuantityNonZero);
+            case "OrderQty" -> Optional.of(orderQty);
             case "LeavesQty" -> Optional.of(leavesQty);
             case "EffectiveLimitPrice" -> Optional.of(effectiveLimitPrice);
             case "DisplayPrice" -> Optional.of(displayPrice);

@@ -80,7 +80,7 @@ public final class MassCancelRequest implements Message {
     private final ActionField action = new ActionField();
 
     /**
-     * Product Group Code: e.g. MWE for Hard Red
+     * Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable (5000 Bushels)
      */
     private final ProductGroupCodeField productGroupCode = new ProductGroupCodeField();
 
@@ -167,7 +167,7 @@ public final class MassCancelRequest implements Message {
     }
 
     /**
-     * Product Group Code: e.g. MWE for Hard Red
+     * Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable (5000 Bushels)
      *
      * @return the ProductGroupCode field
      */

@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.ModifyOrderFlagsField;
+import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.ModifyFlagsField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.OrderIdField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.PriceShortField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.QuantityShortField;
@@ -53,14 +53,14 @@ public final class ModifyOrderShortMessage implements Message {
     private final PriceShortField priceShort = new PriceShortField();
 
     /**
-     * Modify Order Flags
+     * Modify Flags
      */
-    private final ModifyOrderFlagsField modifyOrderFlags = new ModifyOrderFlagsField();
+    private final ModifyFlagsField modifyFlags = new ModifyFlagsField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, orderId, quantityShort, priceShort, modifyOrderFlags);
+    private final List<Field> fields = List.of(timeOffset, orderId, quantityShort, priceShort, modifyFlags);
 
     private byte[] buffer;
 
@@ -103,12 +103,12 @@ public final class ModifyOrderShortMessage implements Message {
     }
 
     /**
-     * Modify Order Flags
+     * Modify Flags
      *
-     * @return the ModifyOrderFlags field
+     * @return the ModifyFlags field
      */
-    public ModifyOrderFlagsField modifyOrderFlags() {
-        return modifyOrderFlags;
+    public ModifyFlagsField modifyFlags() {
+        return modifyFlags;
     }
 
     @Override
@@ -174,7 +174,7 @@ public final class ModifyOrderShortMessage implements Message {
             return false;
         }
         cursor += PriceShortField.BYTE_LENGTH;
-        return modifyOrderFlags.parse(data, cursor);
+        return modifyFlags.parse(data, cursor);
     }
 
     @Override
@@ -185,7 +185,7 @@ public final class ModifyOrderShortMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = quantityShort.encode(data, cursor);
         cursor = priceShort.encode(data, cursor);
-        cursor = modifyOrderFlags.encode(data, cursor);
+        cursor = modifyFlags.encode(data, cursor);
         return cursor;
     }
 
@@ -270,7 +270,7 @@ public final class ModifyOrderShortMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "QuantityShort" -> Optional.of(quantityShort);
             case "PriceShort" -> Optional.of(priceShort);
-            case "ModifyOrderFlags" -> Optional.of(modifyOrderFlags);
+            case "ModifyFlags" -> Optional.of(modifyFlags);
             default -> Optional.empty();
         };
     }

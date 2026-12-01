@@ -63,57 +63,12 @@ public final class TradeFlagsField extends Field {
     }
 
     /**
-     * reserved2
+     * 6 reserved bits
      *
-     * @return bit 2 of the container
+     * @return bits 2 through 7 of the container
      */
-    public boolean tradeFlagsReserved2() {
-        return ((value >>> 2) & 1L) != 0L;
-    }
-
-    /**
-     * reserved3
-     *
-     * @return bit 3 of the container
-     */
-    public boolean tradeFlagsReserved3() {
-        return ((value >>> 3) & 1L) != 0L;
-    }
-
-    /**
-     * reserved4
-     *
-     * @return bit 4 of the container
-     */
-    public boolean tradeFlagsReserved4() {
-        return ((value >>> 4) & 1L) != 0L;
-    }
-
-    /**
-     * reserved5
-     *
-     * @return bit 5 of the container
-     */
-    public boolean tradeFlagsReserved5() {
-        return ((value >>> 5) & 1L) != 0L;
-    }
-
-    /**
-     * reserved6
-     *
-     * @return bit 6 of the container
-     */
-    public boolean tradeFlagsReserved6() {
-        return ((value >>> 6) & 1L) != 0L;
-    }
-
-    /**
-     * reserved7
-     *
-     * @return bit 7 of the container
-     */
-    public boolean tradeFlagsReserved7() {
-        return ((value >>> 7) & 1L) != 0L;
+    public int reserved3To() {
+        return (int) ((value >>> 2) & 0x3FL);
     }
 
     @Override

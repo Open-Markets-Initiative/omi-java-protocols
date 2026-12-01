@@ -12,7 +12,7 @@ import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.CurrencyFiel
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.ExecutionVenueField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.PriceLongField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.SharesExtendedField;
-import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolShortField;
+import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolLongField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.TimeOffsetField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.TradeIdField;
 import omi.cboe.dxeequities.multicastdepthofbook.pitch.v6_68.fields.TradeTimestampField;
@@ -31,7 +31,7 @@ public final class TradeExtendedMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 64;
+    public static final int BYTE_LENGTH = 66;
 
     /**
      * This message's declared name.
@@ -51,7 +51,7 @@ public final class TradeExtendedMessage implements Message {
     /**
      * Symbol
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * The limit order price
@@ -91,7 +91,7 @@ public final class TradeExtendedMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(sharesExtended), List.<Field>of(symbolShort), List.<Field>of(priceLong), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), List.<Field>of(cboeTradeFlags), extendedTradeFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(sharesExtended), List.<Field>of(symbolLong), List.<Field>of(priceLong), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), List.<Field>of(cboeTradeFlags), extendedTradeFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -118,10 +118,10 @@ public final class TradeExtendedMessage implements Message {
     /**
      * Symbol
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -210,7 +210,7 @@ public final class TradeExtendedMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(tradeTimestamp.value());
     }
 
     @Override
@@ -242,10 +242,10 @@ public final class TradeExtendedMessage implements Message {
             return false;
         }
         cursor += SharesExtendedField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!priceLong.parse(data, cursor)) {
             return false;
         }
@@ -279,7 +279,7 @@ public final class TradeExtendedMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = sharesExtended.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = priceLong.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         cursor = tradeTimestamp.encode(data, cursor);
@@ -370,7 +370,7 @@ public final class TradeExtendedMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "SharesExtended" -> Optional.of(sharesExtended);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PriceLong" -> Optional.of(priceLong);
             case "TradeId" -> Optional.of(tradeId);
             case "TradeTimestamp" -> Optional.of(tradeTimestamp);

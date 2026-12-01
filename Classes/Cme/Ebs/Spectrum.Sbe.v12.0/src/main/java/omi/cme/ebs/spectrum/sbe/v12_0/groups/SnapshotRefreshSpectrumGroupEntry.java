@@ -8,7 +8,7 @@ import java.util.Optional;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryPxField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntrySizeField;
 import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryTimeField;
-import omi.cme.ebs.spectrum.sbe.v12_0.fields.MdEntryTypeSpectrumEntryTypeField;
+import omi.cme.ebs.spectrum.sbe.v12_0.fields.SpectrumMdEntryTypeField;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.Field;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.GroupEntry;
 import omi.cme.ebs.spectrum.sbe.v12_0.types.PrintOptions;
@@ -38,7 +38,7 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      */
-    private final MdEntryTypeSpectrumEntryTypeField mdEntryTypeSpectrumEntryType = new MdEntryTypeSpectrumEntryTypeField();
+    private final SpectrumMdEntryTypeField spectrumMdEntryType = new SpectrumMdEntryTypeField();
 
     /**
      * Market Data entry price
@@ -58,7 +58,7 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryTypeSpectrumEntryType, mdEntryPx, mdEntrySize, mdEntryTime);
+    private final List<Field> fields = List.of(spectrumMdEntryType, mdEntryPx, mdEntrySize, mdEntryTime);
 
     private byte[] buffer;
 
@@ -67,10 +67,10 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
     /**
      * Market Data entry type, identifies the element
      *
-     * @return the MdEntryTypeSpectrumEntryType field
+     * @return the SpectrumMdEntryType field
      */
-    public MdEntryTypeSpectrumEntryTypeField mdEntryTypeSpectrumEntryType() {
-        return mdEntryTypeSpectrumEntryType;
+    public SpectrumMdEntryTypeField spectrumMdEntryType() {
+        return spectrumMdEntryType;
     }
 
     /**
@@ -196,10 +196,10 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            if (!mdEntryTypeSpectrumEntryType.parse(data, cursor)) {
+            if (!spectrumMdEntryType.parse(data, cursor)) {
                 return false;
             }
-            cursor += MdEntryTypeSpectrumEntryTypeField.BYTE_LENGTH;
+            cursor += SpectrumMdEntryTypeField.BYTE_LENGTH;
         }
         if (known >= 9) {
             if (!mdEntryPx.parse(data, cursor)) {
@@ -233,7 +233,7 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            cursor = mdEntryTypeSpectrumEntryType.encode(data, cursor);
+            cursor = spectrumMdEntryType.encode(data, cursor);
         }
         if (known >= 9) {
             cursor = mdEntryPx.encode(data, cursor);
@@ -329,7 +329,7 @@ public final class SnapshotRefreshSpectrumGroupEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryTypeSpectrumEntryType" -> Optional.of(mdEntryTypeSpectrumEntryType);
+            case "SpectrumMdEntryType" -> Optional.of(spectrumMdEntryType);
             case "MdEntryPx" -> Optional.of(mdEntryPx);
             case "MdEntrySize" -> Optional.of(mdEntrySize);
             case "MdEntryTime" -> Optional.of(mdEntryTime);

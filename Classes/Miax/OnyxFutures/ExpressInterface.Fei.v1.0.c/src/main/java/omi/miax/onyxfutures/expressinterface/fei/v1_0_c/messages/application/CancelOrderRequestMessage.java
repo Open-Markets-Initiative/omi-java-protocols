@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientSendTimeField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MpIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OperatorIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.OperatorLocationField;
@@ -63,7 +63,7 @@ public final class CancelOrderRequestMessage implements Message {
     private final OperatorLocationField operatorLocation = new OperatorLocationField();
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      */
     private final OrderIdField orderId = new OrderIdField();
 
@@ -80,12 +80,12 @@ public final class CancelOrderRequestMessage implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clientSendTime, mpId, operatorId, operatorLocation, orderId, clientOrderId, originalClientOrderId, instrumentIdBinaryU);
+    private final List<Field> fields = List.of(clientSendTime, mpId, operatorId, operatorLocation, orderId, clientOrderId, originalClientOrderId, instrumentId);
 
     private byte[] buffer;
 
@@ -128,7 +128,7 @@ public final class CancelOrderRequestMessage implements Message {
     }
 
     /**
-     * Exchange assigned unique order ID when order is
+     * Exchange assigned unique order ID when order is accepted.
      *
      * @return the OrderId field
      */
@@ -157,10 +157,10 @@ public final class CancelOrderRequestMessage implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     @Override
@@ -238,10 +238,10 @@ public final class CancelOrderRequestMessage implements Message {
             return false;
         }
         cursor += OriginalClientOrderIdField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
 
         return true;
     }
@@ -257,7 +257,7 @@ public final class CancelOrderRequestMessage implements Message {
         cursor = orderId.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
         cursor = originalClientOrderId.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         if (buffer != null && buffer.length >= 99) {
             System.arraycopy(buffer, 89, data, cursor, 10); // padding
         } else {
@@ -351,7 +351,7 @@ public final class CancelOrderRequestMessage implements Message {
             case "OrderId" -> Optional.of(orderId);
             case "ClientOrderId" -> Optional.of(clientOrderId);
             case "OriginalClientOrderId" -> Optional.of(originalClientOrderId);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             default -> Optional.empty();
         };
     }

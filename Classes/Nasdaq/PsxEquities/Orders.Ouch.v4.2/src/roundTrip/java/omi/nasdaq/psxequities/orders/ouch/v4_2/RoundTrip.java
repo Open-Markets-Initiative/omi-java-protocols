@@ -186,7 +186,7 @@ public final class RoundTrip {
         } else if (pick0 == 3) {
             random(wire, random, 27);
         } else if (pick0 == 4) {
-            random(wire, random, 36);
+            random(wire, random, 37);
         } else if (pick0 == 5) {
             random(wire, random, 39);
         } else if (pick0 == 6) {

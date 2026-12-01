@@ -8,7 +8,6 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.fields.HaltStatusField;
 import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.fields.RegShoActionField;
-import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.fields.ReservedField;
 import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.fields.TimestampField;
 import omi.cboe.edgxequities.summarydepth.csdp.v1_0_4.types.Field;
@@ -33,6 +32,13 @@ public final class TradingStatusMessage implements Message {
     public static final String NAME = "Trading Status Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 16, 1 };
+
+    /**
      * Timestamp of when the Market Status changed, encoded as the number of nanoseconds since midnight.
      */
     private final TimestampField timestampField = new TimestampField();
@@ -41,11 +47,6 @@ public final class TradingStatusMessage implements Message {
      * Symbol right padded with spaces.
      */
     private final SymbolField symbol = new SymbolField();
-
-    /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
 
     /**
      * Halt Status
@@ -60,7 +61,7 @@ public final class TradingStatusMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, symbol, reserved, haltStatus, regShoAction);
+    private final List<Field> fields = List.of(timestampField, symbol, haltStatus, regShoAction);
 
     private byte[] buffer;
 
@@ -82,15 +83,6 @@ public final class TradingStatusMessage implements Message {
      */
     public SymbolField symbol() {
         return symbol;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     /**
@@ -129,7 +121,7 @@ public final class TradingStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -166,10 +158,7 @@ public final class TradingStatusMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!haltStatus.parse(data, cursor)) {
             return false;
         }
@@ -183,7 +172,12 @@ public final class TradingStatusMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 17) {
+            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = haltStatus.encode(data, cursor);
         cursor = regShoAction.encode(data, cursor);
         return cursor;
@@ -268,7 +262,6 @@ public final class TradingStatusMessage implements Message {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
             case "Symbol" -> Optional.of(symbol);
-            case "Reserved" -> Optional.of(reserved);
             case "HaltStatus" -> Optional.of(haltStatus);
             case "RegShoAction" -> Optional.of(regShoAction);
             default -> Optional.empty();

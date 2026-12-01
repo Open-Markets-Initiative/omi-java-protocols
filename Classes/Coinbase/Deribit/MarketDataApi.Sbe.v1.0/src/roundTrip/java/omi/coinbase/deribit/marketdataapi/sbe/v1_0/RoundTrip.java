@@ -10,9 +10,9 @@ import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.AskQtyRe
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidDeleteMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidPutMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BidQtyReducedMessage;
-import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.BlockTradeMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.EndOfCycleMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexDefinitionMessage;
+import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexInfoMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentDefinitionMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentInfoMessage;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentRefMessage;
@@ -41,9 +41,9 @@ public final class RoundTrip {
         check(BidDeleteMessage::new);
         check(BidPutMessage::new);
         check(BidQtyReducedMessage::new);
-        check(BlockTradeMessage::new);
         check(EndOfCycleMessage::new);
         check(IndexDefinitionMessage::new);
+        check(IndexInfoMessage::new);
         checkGrouped(InstrumentDefinitionMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(InstrumentInfoMessage::new);
         check(InstrumentRefMessage::new);

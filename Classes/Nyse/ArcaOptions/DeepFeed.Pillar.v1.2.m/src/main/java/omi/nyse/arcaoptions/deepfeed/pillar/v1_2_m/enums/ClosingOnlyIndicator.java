@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum ClosingOnlyIndicator {
 
     /**
-     * Standard Series
+     * Normal Series
      */
-    STANDARD_SERIES('0', "Standard Series"),
+    NORMAL_SERIES('0', "Normal Series"),
 
     /**
      * Closing Only Series
@@ -54,7 +54,7 @@ public enum ClosingOnlyIndicator {
      */
     public static Optional<ClosingOnlyIndicator> fromWire(char wire) {
         return switch (wire) {
-            case '0' -> Optional.of(STANDARD_SERIES);
+            case '0' -> Optional.of(NORMAL_SERIES);
             case '1' -> Optional.of(CLOSING_ONLY_SERIES);
             default -> Optional.empty();
         };

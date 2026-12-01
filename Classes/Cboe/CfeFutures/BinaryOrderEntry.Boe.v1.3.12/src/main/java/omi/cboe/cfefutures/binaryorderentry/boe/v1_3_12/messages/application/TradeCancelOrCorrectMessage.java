@@ -24,7 +24,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OpenCloseField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OrderIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OrigTimeField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField2;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolLongField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TradeCancelorCorrectReturnBitfield10Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TradeCancelorCorrectReturnBitfield11Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TradeCancelorCorrectReturnBitfield12Field;
@@ -221,9 +221,9 @@ public final class TradeCancelOrCorrectMessage implements Message {
     private final TradeCancelorCorrectReturnBitfield18Field tradeCancelorCorrectReturnBitfield18 = new TradeCancelorCorrectReturnBitfield18Field();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -253,7 +253,7 @@ public final class TradeCancelOrCorrectMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, execRefId, side, baseLiquidityIndicator, clearingFirm, clearingAccount, lastShares, lastPx, correctedPrice, origTime, numberOfReturnBitfields, tradeCancelorCorrectReturnBitfield1, tradeCancelorCorrectReturnBitfield2, tradeCancelorCorrectReturnBitfield3, tradeCancelorCorrectReturnBitfield4, tradeCancelorCorrectReturnBitfield5, tradeCancelorCorrectReturnBitfield6, tradeCancelorCorrectReturnBitfield7, tradeCancelorCorrectReturnBitfield8, tradeCancelorCorrectReturnBitfield9, tradeCancelorCorrectReturnBitfield10, tradeCancelorCorrectReturnBitfield11, tradeCancelorCorrectReturnBitfield12, tradeCancelorCorrectReturnBitfield13, tradeCancelorCorrectReturnBitfield14, tradeCancelorCorrectReturnBitfield15, tradeCancelorCorrectReturnBitfield16, tradeCancelorCorrectReturnBitfield17, tradeCancelorCorrectReturnBitfield18, symbolAlphanumeric, capacity, maturityDate, openClose, correctedSize, cmtaNumber);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, execRefId, side, baseLiquidityIndicator, clearingFirm, clearingAccount, lastShares, lastPx, correctedPrice, origTime, numberOfReturnBitfields, tradeCancelorCorrectReturnBitfield1, tradeCancelorCorrectReturnBitfield2, tradeCancelorCorrectReturnBitfield3, tradeCancelorCorrectReturnBitfield4, tradeCancelorCorrectReturnBitfield5, tradeCancelorCorrectReturnBitfield6, tradeCancelorCorrectReturnBitfield7, tradeCancelorCorrectReturnBitfield8, tradeCancelorCorrectReturnBitfield9, tradeCancelorCorrectReturnBitfield10, tradeCancelorCorrectReturnBitfield11, tradeCancelorCorrectReturnBitfield12, tradeCancelorCorrectReturnBitfield13, tradeCancelorCorrectReturnBitfield14, tradeCancelorCorrectReturnBitfield15, tradeCancelorCorrectReturnBitfield16, tradeCancelorCorrectReturnBitfield17, tradeCancelorCorrectReturnBitfield18, symbolLong, capacity, maturityDate, openClose, correctedSize, cmtaNumber);
 
     private byte[] buffer;
 
@@ -539,12 +539,12 @@ public final class TradeCancelOrCorrectMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -791,13 +791,13 @@ public final class TradeCancelOrCorrectMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (tradeCancelorCorrectReturnBitfield2Present() && tradeCancelorCorrectReturnBitfield2.tradeCancelorCorrectReturnBitfield2Symbol());
     }
 
@@ -857,7 +857,7 @@ public final class TradeCancelOrCorrectMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != tradeCancelorCorrectReturnBitfield1 || tradeCancelorCorrectReturnBitfield1Present()) && (field != tradeCancelorCorrectReturnBitfield2 || tradeCancelorCorrectReturnBitfield2Present()) && (field != tradeCancelorCorrectReturnBitfield3 || tradeCancelorCorrectReturnBitfield3Present()) && (field != tradeCancelorCorrectReturnBitfield4 || tradeCancelorCorrectReturnBitfield4Present()) && (field != tradeCancelorCorrectReturnBitfield5 || tradeCancelorCorrectReturnBitfield5Present()) && (field != tradeCancelorCorrectReturnBitfield6 || tradeCancelorCorrectReturnBitfield6Present()) && (field != tradeCancelorCorrectReturnBitfield7 || tradeCancelorCorrectReturnBitfield7Present()) && (field != tradeCancelorCorrectReturnBitfield8 || tradeCancelorCorrectReturnBitfield8Present()) && (field != tradeCancelorCorrectReturnBitfield9 || tradeCancelorCorrectReturnBitfield9Present()) && (field != tradeCancelorCorrectReturnBitfield10 || tradeCancelorCorrectReturnBitfield10Present()) && (field != tradeCancelorCorrectReturnBitfield11 || tradeCancelorCorrectReturnBitfield11Present()) && (field != tradeCancelorCorrectReturnBitfield12 || tradeCancelorCorrectReturnBitfield12Present()) && (field != tradeCancelorCorrectReturnBitfield13 || tradeCancelorCorrectReturnBitfield13Present()) && (field != tradeCancelorCorrectReturnBitfield14 || tradeCancelorCorrectReturnBitfield14Present()) && (field != tradeCancelorCorrectReturnBitfield15 || tradeCancelorCorrectReturnBitfield15Present()) && (field != tradeCancelorCorrectReturnBitfield16 || tradeCancelorCorrectReturnBitfield16Present()) && (field != tradeCancelorCorrectReturnBitfield17 || tradeCancelorCorrectReturnBitfield17Present()) && (field != tradeCancelorCorrectReturnBitfield18 || tradeCancelorCorrectReturnBitfield18Present()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != correctedSize || correctedSizePresent()) && (field != cmtaNumber || cmtaNumberPresent());
+        return (field != tradeCancelorCorrectReturnBitfield1 || tradeCancelorCorrectReturnBitfield1Present()) && (field != tradeCancelorCorrectReturnBitfield2 || tradeCancelorCorrectReturnBitfield2Present()) && (field != tradeCancelorCorrectReturnBitfield3 || tradeCancelorCorrectReturnBitfield3Present()) && (field != tradeCancelorCorrectReturnBitfield4 || tradeCancelorCorrectReturnBitfield4Present()) && (field != tradeCancelorCorrectReturnBitfield5 || tradeCancelorCorrectReturnBitfield5Present()) && (field != tradeCancelorCorrectReturnBitfield6 || tradeCancelorCorrectReturnBitfield6Present()) && (field != tradeCancelorCorrectReturnBitfield7 || tradeCancelorCorrectReturnBitfield7Present()) && (field != tradeCancelorCorrectReturnBitfield8 || tradeCancelorCorrectReturnBitfield8Present()) && (field != tradeCancelorCorrectReturnBitfield9 || tradeCancelorCorrectReturnBitfield9Present()) && (field != tradeCancelorCorrectReturnBitfield10 || tradeCancelorCorrectReturnBitfield10Present()) && (field != tradeCancelorCorrectReturnBitfield11 || tradeCancelorCorrectReturnBitfield11Present()) && (field != tradeCancelorCorrectReturnBitfield12 || tradeCancelorCorrectReturnBitfield12Present()) && (field != tradeCancelorCorrectReturnBitfield13 || tradeCancelorCorrectReturnBitfield13Present()) && (field != tradeCancelorCorrectReturnBitfield14 || tradeCancelorCorrectReturnBitfield14Present()) && (field != tradeCancelorCorrectReturnBitfield15 || tradeCancelorCorrectReturnBitfield15Present()) && (field != tradeCancelorCorrectReturnBitfield16 || tradeCancelorCorrectReturnBitfield16Present()) && (field != tradeCancelorCorrectReturnBitfield17 || tradeCancelorCorrectReturnBitfield17Present()) && (field != tradeCancelorCorrectReturnBitfield18 || tradeCancelorCorrectReturnBitfield18Present()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != correctedSize || correctedSizePresent()) && (field != cmtaNumber || cmtaNumberPresent());
     }
 
     @Override
@@ -867,7 +867,7 @@ public final class TradeCancelOrCorrectMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (tradeCancelorCorrectReturnBitfield1Present() ? TradeCancelorCorrectReturnBitfield1Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield2Present() ? TradeCancelorCorrectReturnBitfield2Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield3Present() ? TradeCancelorCorrectReturnBitfield3Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield4Present() ? TradeCancelorCorrectReturnBitfield4Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield5Present() ? TradeCancelorCorrectReturnBitfield5Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield6Present() ? TradeCancelorCorrectReturnBitfield6Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield7Present() ? TradeCancelorCorrectReturnBitfield7Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield8Present() ? TradeCancelorCorrectReturnBitfield8Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield9Present() ? TradeCancelorCorrectReturnBitfield9Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield10Present() ? TradeCancelorCorrectReturnBitfield10Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield11Present() ? TradeCancelorCorrectReturnBitfield11Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield12Present() ? TradeCancelorCorrectReturnBitfield12Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield13Present() ? TradeCancelorCorrectReturnBitfield13Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield14Present() ? TradeCancelorCorrectReturnBitfield14Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield15Present() ? TradeCancelorCorrectReturnBitfield15Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield16Present() ? TradeCancelorCorrectReturnBitfield16Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield17Present() ? TradeCancelorCorrectReturnBitfield17Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield18Present() ? TradeCancelorCorrectReturnBitfield18Field.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (correctedSizePresent() ? CorrectedSizeField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (tradeCancelorCorrectReturnBitfield1Present() ? TradeCancelorCorrectReturnBitfield1Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield2Present() ? TradeCancelorCorrectReturnBitfield2Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield3Present() ? TradeCancelorCorrectReturnBitfield3Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield4Present() ? TradeCancelorCorrectReturnBitfield4Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield5Present() ? TradeCancelorCorrectReturnBitfield5Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield6Present() ? TradeCancelorCorrectReturnBitfield6Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield7Present() ? TradeCancelorCorrectReturnBitfield7Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield8Present() ? TradeCancelorCorrectReturnBitfield8Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield9Present() ? TradeCancelorCorrectReturnBitfield9Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield10Present() ? TradeCancelorCorrectReturnBitfield10Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield11Present() ? TradeCancelorCorrectReturnBitfield11Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield12Present() ? TradeCancelorCorrectReturnBitfield12Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield13Present() ? TradeCancelorCorrectReturnBitfield13Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield14Present() ? TradeCancelorCorrectReturnBitfield14Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield15Present() ? TradeCancelorCorrectReturnBitfield15Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield16Present() ? TradeCancelorCorrectReturnBitfield16Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield17Present() ? TradeCancelorCorrectReturnBitfield17Field.BYTE_LENGTH : 0) + (tradeCancelorCorrectReturnBitfield18Present() ? TradeCancelorCorrectReturnBitfield18Field.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (correctedSizePresent() ? CorrectedSizeField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -961,7 +961,7 @@ public final class TradeCancelOrCorrectMessage implements Message {
         if (tradeCancelorCorrectReturnBitfield18Present()) {
             cursor += 1;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (capacityPresent()) {
@@ -1223,11 +1223,11 @@ public final class TradeCancelOrCorrectMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1335,8 +1335,8 @@ public final class TradeCancelOrCorrectMessage implements Message {
         if (tradeCancelorCorrectReturnBitfield18Present() != tradeCancelorCorrectReturnBitfield18.hasValue()) {
             throw new IllegalStateException(tradeCancelorCorrectReturnBitfield18.hasValue() ? "tradeCancelorCorrectReturnBitfield18 holds a value the fields before it leave off the wire" : "tradeCancelorCorrectReturnBitfield18 holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -1427,8 +1427,8 @@ public final class TradeCancelOrCorrectMessage implements Message {
         if (tradeCancelorCorrectReturnBitfield18Present()) {
             cursor = tradeCancelorCorrectReturnBitfield18.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -1556,7 +1556,7 @@ public final class TradeCancelOrCorrectMessage implements Message {
             case "TradeCancelorCorrectReturnBitfield16" -> Optional.of(tradeCancelorCorrectReturnBitfield16);
             case "TradeCancelorCorrectReturnBitfield17" -> Optional.of(tradeCancelorCorrectReturnBitfield17);
             case "TradeCancelorCorrectReturnBitfield18" -> Optional.of(tradeCancelorCorrectReturnBitfield18);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "MaturityDate" -> Optional.of(maturityDate);
             case "OpenClose" -> Optional.of(openClose);

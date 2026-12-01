@@ -1,7 +1,8 @@
 package omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.enums.AutoMatchPrice;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.types.ByteOps;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.types.Field;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.types.FieldKind;
@@ -9,6 +10,8 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.types.PrintOptions;
 
 /**
  * Auto Match Price
+ *
+ * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-4.</p>
  */
 public final class AutoMatchPriceField extends Field {
 
@@ -27,7 +30,12 @@ public final class AutoMatchPriceField extends Field {
      */
     public static final boolean LITTLE_ENDIAN = true;
 
-    private AutoMatchPrice value;
+    /**
+     * The number of implied decimal places the wire integer is scaled by.
+     */
+    public static final int SCALE = 4;
+
+    private BigDecimal value;
 
     /**
      * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
@@ -35,22 +43,23 @@ public final class AutoMatchPriceField extends Field {
     private long rawValue;
 
     /**
-     * Returns the declared value this field decoded to.
+     * Returns the decoded value, scaled by the implied decimal places.
      *
-     * @return the decoded value, or null when the field has not decoded or holds an undeclared value
+     * @return the decoded value, or null when the field has not decoded
      */
-    public AutoMatchPrice value() {
+    public BigDecimal value() {
         return value;
     }
 
     /**
-     * Sets the value, deriving the wire encoding from it.
+     * Sets the value, deriving the wire integer from it.
      *
-     * @param value the value to encode, or null to clear the field
+     * @param value the value to encode
+     * @throws ArithmeticException when the value has more decimal places than the field's scale, or does not fit the field's width
      */
-    public void value(AutoMatchPrice value) {
+    public void value(BigDecimal value) {
         this.value = value;
-        this.rawValue = value == null ? 0L : value.wire();
+        this.rawValue = value == null ? 0L : value.setScale(SCALE, RoundingMode.UNNECESSARY).unscaledValue().longValueExact();
         markSet(value != null);
     }
 
@@ -70,7 +79,7 @@ public final class AutoMatchPriceField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.ENUM;
+        return FieldKind.DECIMAL;
     }
 
     @Override
@@ -85,7 +94,7 @@ public final class AutoMatchPriceField extends Field {
         }
 
         this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
-        this.value = AutoMatchPrice.fromWire(rawValue).orElse(null);
+        this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;
     }
@@ -104,18 +113,6 @@ public final class AutoMatchPriceField extends Field {
         this.rawValue = 0L;
     }
 
-    /**
-     * Returns whether the decoded wire value is one the protocol declares.
-     *
-     * <p>An undeclared value still decodes: the wire encoding is available from {@link #rawValue()} and re-encodes unchanged.</p>
-     *
-     * @return true when the value is a declared one
-     */
-    @Override
-    public boolean isRecognized() {
-        return hasValue() && value != null;
-    }
-
     @Override
     public void toFormattedString(StringBuilder builder, PrintOptions options) {
         builder.append(NAME).append(": ");
@@ -124,11 +121,7 @@ public final class AutoMatchPriceField extends Field {
             return;
         }
 
-        if (value == null) {
-            builder.append("<undeclared ").append(Long.toUnsignedString(rawValue)).append('>');
-        } else {
-            builder.append(value.name());
-        }
+        builder.append(value);
     }
 
     @Override

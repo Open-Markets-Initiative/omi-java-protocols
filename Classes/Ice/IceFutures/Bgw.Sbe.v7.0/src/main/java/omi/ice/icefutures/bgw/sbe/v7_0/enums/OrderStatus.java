@@ -37,7 +37,12 @@ public enum OrderStatus {
     /**
      * Rejected
      */
-    REJECTED((short) 8, "Rejected");
+    REJECTED((short) 8, "Rejected"),
+
+    /**
+     * orderStatus
+     */
+    NO_VALUE((short) 255, "orderStatus");
 
     private final short wire;
 
@@ -80,6 +85,7 @@ public enum OrderStatus {
             case 4 -> Optional.of(CANCELED);
             case 5 -> Optional.of(REPLACE);
             case 8 -> Optional.of(REJECTED);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

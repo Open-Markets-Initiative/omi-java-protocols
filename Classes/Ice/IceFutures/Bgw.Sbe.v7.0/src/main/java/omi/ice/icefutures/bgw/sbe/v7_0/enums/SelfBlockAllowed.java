@@ -17,7 +17,12 @@ public enum SelfBlockAllowed {
     /**
      * True
      */
-    TRUE((short) 1, "True");
+    TRUE((short) 1, "True"),
+
+    /**
+     * selfBlockAllowed
+     */
+    NO_VALUE((short) 255, "selfBlockAllowed");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum SelfBlockAllowed {
         return switch (wire) {
             case 0 -> Optional.of(FALSE);
             case 1 -> Optional.of(TRUE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

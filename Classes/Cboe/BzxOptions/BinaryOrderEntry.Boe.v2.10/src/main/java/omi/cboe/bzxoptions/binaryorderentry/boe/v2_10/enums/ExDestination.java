@@ -82,7 +82,12 @@ public enum ExDestination {
     /**
      * Nasdaq Gemx
      */
-    NASDAQ_GEMX('g', "Nasdaq Gemx");
+    NASDAQ_GEMX('g', "Nasdaq Gemx"),
+
+    /**
+     * Nasdaq MRX
+     */
+    NASDAQ_MRX('m', "Nasdaq MRX");
 
     private final char wire;
 
@@ -134,6 +139,7 @@ public enum ExDestination {
             case 'X' -> Optional.of(NASDAQ_PHLX);
             case 'Z' -> Optional.of(BZX_OPTIONS);
             case 'g' -> Optional.of(NASDAQ_GEMX);
+            case 'm' -> Optional.of(NASDAQ_MRX);
             default -> Optional.empty();
         };
     }

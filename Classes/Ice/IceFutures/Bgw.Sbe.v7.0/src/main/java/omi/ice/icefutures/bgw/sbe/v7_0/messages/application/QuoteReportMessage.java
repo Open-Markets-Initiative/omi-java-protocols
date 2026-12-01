@@ -6,15 +6,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyDecimal9NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteAckStatusField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteRejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfqReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfqSystemIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumNullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -44,12 +44,12 @@ public final class QuoteReportMessage implements Message {
     /**
      * side
      */
-    private final SideSideEnumNullField sideSideEnumNull = new SideSideEnumNullField();
+    private final SideOptionalField sideOptional = new SideOptionalField();
 
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * rfqReqID
@@ -64,12 +64,12 @@ public final class QuoteReportMessage implements Message {
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampField transactTimeUtcTimestamp = new TransactTimeUtcTimestampField();
+    private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
      * orderQty
      */
-    private final OrderQtyDecimal9NullField orderQtyDecimal9Null = new OrderQtyDecimal9NullField();
+    private final OrderQtyOptionalField orderQtyOptional = new OrderQtyOptionalField();
 
     /**
      * quoteAckStatus
@@ -84,7 +84,7 @@ public final class QuoteReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, sideSideEnumNull, symbolInt, rfqReqId, rfqSystemId, transactTimeUtcTimestamp, orderQtyDecimal9Null, quoteAckStatus, quoteRejectReason);
+    private final List<Field> fields = List.of(originatorUserId, sideOptional, symbol, rfqReqId, rfqSystemId, transactTime, orderQtyOptional, quoteAckStatus, quoteRejectReason);
 
     private byte[] buffer;
 
@@ -102,19 +102,19 @@ public final class QuoteReportMessage implements Message {
     /**
      * side
      *
-     * @return the SideSideEnumNull field
+     * @return the SideOptional field
      */
-    public SideSideEnumNullField sideSideEnumNull() {
-        return sideSideEnumNull;
+    public SideOptionalField sideOptional() {
+        return sideOptional;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
@@ -138,19 +138,19 @@ public final class QuoteReportMessage implements Message {
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestamp field
+     * @return the TransactTime field
      */
-    public TransactTimeUtcTimestampField transactTimeUtcTimestamp() {
-        return transactTimeUtcTimestamp;
+    public TransactTimeField transactTime() {
+        return transactTime;
     }
 
     /**
      * orderQty
      *
-     * @return the OrderQtyDecimal9Null field
+     * @return the OrderQtyOptional field
      */
-    public OrderQtyDecimal9NullField orderQtyDecimal9Null() {
-        return orderQtyDecimal9Null;
+    public OrderQtyOptionalField orderQtyOptional() {
+        return orderQtyOptional;
     }
 
     /**
@@ -194,7 +194,7 @@ public final class QuoteReportMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -222,14 +222,14 @@ public final class QuoteReportMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!sideSideEnumNull.parse(data, cursor)) {
+        if (!sideOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumNullField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        cursor += SideOptionalField.BYTE_LENGTH;
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
+        cursor += SymbolField.BYTE_LENGTH;
         if (!rfqReqId.parse(data, cursor)) {
             return false;
         }
@@ -238,14 +238,14 @@ public final class QuoteReportMessage implements Message {
             return false;
         }
         cursor += RfqSystemIdField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestamp.parse(data, cursor)) {
+        if (!transactTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampField.BYTE_LENGTH;
-        if (!orderQtyDecimal9Null.parse(data, cursor)) {
+        cursor += TransactTimeField.BYTE_LENGTH;
+        if (!orderQtyOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyDecimal9NullField.BYTE_LENGTH;
+        cursor += OrderQtyOptionalField.BYTE_LENGTH;
         if (!quoteAckStatus.parse(data, cursor)) {
             return false;
         }
@@ -258,12 +258,12 @@ public final class QuoteReportMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = sideSideEnumNull.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
+        cursor = sideOptional.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
         cursor = rfqReqId.encode(data, cursor);
         cursor = rfqSystemId.encode(data, cursor);
-        cursor = transactTimeUtcTimestamp.encode(data, cursor);
-        cursor = orderQtyDecimal9Null.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
+        cursor = orderQtyOptional.encode(data, cursor);
         cursor = quoteAckStatus.encode(data, cursor);
         cursor = quoteRejectReason.encode(data, cursor);
         return cursor;
@@ -347,12 +347,12 @@ public final class QuoteReportMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "SideSideEnumNull" -> Optional.of(sideSideEnumNull);
-            case "SymbolInt" -> Optional.of(symbolInt);
+            case "SideOptional" -> Optional.of(sideOptional);
+            case "Symbol" -> Optional.of(symbol);
             case "RfqReqId" -> Optional.of(rfqReqId);
             case "RfqSystemId" -> Optional.of(rfqSystemId);
-            case "TransactTimeUtcTimestamp" -> Optional.of(transactTimeUtcTimestamp);
-            case "OrderQtyDecimal9Null" -> Optional.of(orderQtyDecimal9Null);
+            case "TransactTime" -> Optional.of(transactTime);
+            case "OrderQtyOptional" -> Optional.of(orderQtyOptional);
             case "QuoteAckStatus" -> Optional.of(quoteAckStatus);
             case "QuoteRejectReason" -> Optional.of(quoteRejectReason);
             default -> Optional.empty();

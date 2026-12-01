@@ -42,7 +42,7 @@ public final class ExecutionSummary implements Message {
     private static final int[] PADDING = { 38, 2, 52, 4 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -62,7 +62,7 @@ public final class ExecutionSummary implements Message {
     private final ExecIdField execId = new ExecIdField();
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      */
     private final LastQtyField lastQty = new LastQtyField();
 
@@ -96,7 +96,7 @@ public final class ExecutionSummary implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */
@@ -132,7 +132,7 @@ public final class ExecutionSummary implements Message {
     }
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      *
      * @return the LastQty field
      */

@@ -12,12 +12,7 @@ public enum MarketCenterIdentifier {
     /**
      * PSX execution system
      */
-    PSX_EXECUTION_SYSTEM_B('B', "PSX execution system"),
-
-    /**
-     * PSX execution system
-     */
-    PSX_EXECUTION_SYSTEM_X('X', "PSX execution system");
+    PSX_EXECUTION_SYSTEM('X', "PSX execution system");
 
     private final char wire;
 
@@ -53,10 +48,6 @@ public enum MarketCenterIdentifier {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<MarketCenterIdentifier> fromWire(char wire) {
-        return switch (wire) {
-            case 'B' -> Optional.of(PSX_EXECUTION_SYSTEM_B);
-            case 'X' -> Optional.of(PSX_EXECUTION_SYSTEM_X);
-            default -> Optional.empty();
-        };
+        return wire == 'X' ? Optional.of(PSX_EXECUTION_SYSTEM) : Optional.empty();
     }
 }

@@ -37,32 +37,32 @@ public enum Liquidity {
     /**
      * Opening Trade (on NYSE)
      */
-    OPENING_TRADE_F('F', "Opening Trade (on NYSE)"),
+    OPENING_TRADE_ON_NYSE('F', "Opening Trade (on NYSE)"),
 
     /**
      * On-Close order (on NYSE)
      */
-    ON_CLOSE_ORDER_G('G', "On-Close order (on NYSE)"),
+    ON_CLOSE_ORDER_ON_NYSE('G', "On-Close order (on NYSE)"),
 
     /**
      * Opening Cross
      */
-    OPENING_CROSS_O('O', "Opening Cross"),
+    OPENING_CROSS('O', "Opening Cross"),
 
     /**
      * Opening Cross (imbalance-only)
      */
-    OPENING_CROSS_M('M', "Opening Cross (imbalance-only)"),
+    OPENING_CROSS_IMBALANCE_ONLY('M', "Opening Cross (imbalance-only)"),
 
     /**
      * Closing Cross
      */
-    CLOSING_CROSS_C('C', "Closing Cross"),
+    CLOSING_CROSS('C', "Closing Cross"),
 
     /**
      * Closing Cross (imbalance-only)
      */
-    CLOSING_CROSS_L('L', "Closing Cross (imbalance-only)"),
+    CLOSING_CROSS_IMBALANCE_ONLY('L', "Closing Cross (imbalance-only)"),
 
     /**
      * Halt/IPO Cross
@@ -107,12 +107,12 @@ public enum Liquidity {
     /**
      * Opening Trade (on ARCA)
      */
-    OPENING_TRADE_T('T', "Opening Trade (on ARCA)"),
+    OPENING_TRADE_ON_ARCA('T', "Opening Trade (on ARCA)"),
 
     /**
      * On-Close order (on ARCA)
      */
-    ON_CLOSE_ORDER_Z('Z', "On-Close order (on ARCA)"),
+    ON_CLOSE_ORDER_ON_ARCA('Z', "On-Close order (on ARCA)"),
 
     /**
      * Added post-only (greyed out, not available)
@@ -234,12 +234,12 @@ public enum Liquidity {
             case 'J' -> Optional.of(NON_DISPLAYED_ADDING_LIQUIDITY);
             case 'X' -> Optional.of(ROUTED);
             case 'D' -> Optional.of(DOT);
-            case 'F' -> Optional.of(OPENING_TRADE_F);
-            case 'G' -> Optional.of(ON_CLOSE_ORDER_G);
-            case 'O' -> Optional.of(OPENING_CROSS_O);
-            case 'M' -> Optional.of(OPENING_CROSS_M);
-            case 'C' -> Optional.of(CLOSING_CROSS_C);
-            case 'L' -> Optional.of(CLOSING_CROSS_L);
+            case 'F' -> Optional.of(OPENING_TRADE_ON_NYSE);
+            case 'G' -> Optional.of(ON_CLOSE_ORDER_ON_NYSE);
+            case 'O' -> Optional.of(OPENING_CROSS);
+            case 'M' -> Optional.of(OPENING_CROSS_IMBALANCE_ONLY);
+            case 'C' -> Optional.of(CLOSING_CROSS);
+            case 'L' -> Optional.of(CLOSING_CROSS_IMBALANCE_ONLY);
             case 'H' -> Optional.of(HALT_IPO_CROSS);
             case 'K' -> Optional.of(HALT_CROSS);
             case 'Y' -> Optional.of(RE_ROUTED_BY_NYSE);
@@ -248,8 +248,8 @@ public enum Liquidity {
             case 'B' -> Optional.of(ROUTED_TO_BX);
             case 'E' -> Optional.of(NYSE_OTHER);
             case 'P' -> Optional.of(ROUTED_TO_PSX);
-            case 'T' -> Optional.of(OPENING_TRADE_T);
-            case 'Z' -> Optional.of(ON_CLOSE_ORDER_Z);
+            case 'T' -> Optional.of(OPENING_TRADE_ON_ARCA);
+            case 'Z' -> Optional.of(ON_CLOSE_ORDER_ON_ARCA);
             case 'W' -> Optional.of(ADDED_POST_ONLY);
             case 'm' -> Optional.of(REMOVED_LIQUIDITY_AT_A_MIDPOINT);
             case 'k' -> Optional.of(ADDED_LIQUIDITY_VIA_A_MIDPOINT_ORDER);

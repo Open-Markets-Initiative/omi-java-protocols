@@ -17,7 +17,12 @@ public enum PositionEffect {
     /**
      * Close
      */
-    CLOSE('C', "Close");
+    CLOSE('C', "Close"),
+
+    /**
+     * positionEffect
+     */
+    NO_VALUE('0', "positionEffect");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum PositionEffect {
         return switch (wire) {
             case 'O' -> Optional.of(OPEN);
             case 'C' -> Optional.of(CLOSE);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

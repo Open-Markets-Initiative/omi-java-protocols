@@ -33,7 +33,7 @@ public final class LoginRequest implements GroupEntry {
     public static final String NAME = "LoginRequest";
 
     /**
-     * Sesm Version
+     * SesM protocol version: 1.0 (right padded with spaces)
      */
     private final SesmVersionField sesmVersion = new SesmVersionField();
 
@@ -72,7 +72,7 @@ public final class LoginRequest implements GroupEntry {
     private boolean decoded;
 
     /**
-     * Sesm Version
+     * SesM protocol version: 1.0 (right padded with spaces)
      *
      * @return the SesmVersion field
      */

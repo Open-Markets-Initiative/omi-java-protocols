@@ -22,7 +22,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.MarketParticipantIdO
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OpenCloseOptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OptionalDataField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrdTypeOptionalField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrderQtyQuantityNonZeroField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrderQtyField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.OrigClOrdIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.PricePrice8OptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.RoutingFirmIdField;
@@ -163,12 +163,12 @@ public final class OrderCancelReplaceRequestMessage implements Message {
     /**
      * orderQty
      */
-    private final OrderQtyQuantityNonZeroField orderQtyQuantityNonZero = new OrderQtyQuantityNonZeroField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(accountAccountOptional, instrumentId, marketParticipantIdOptional, clOrdId, clearingAccountOptional, origClOrdId, customerOrFirmOptional, openCloseOptional, attributedQuoteOptional, timeInForceOptional, cancelInsteadOfSlideOptional, displayInst, execInst, ordTypeOptional, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, sideOptional, pricePrice8Optional, orderQtyQuantityNonZero);
+    private final List<Field> fields = List.of(accountAccountOptional, instrumentId, marketParticipantIdOptional, clOrdId, clearingAccountOptional, origClOrdId, customerOrFirmOptional, openCloseOptional, attributedQuoteOptional, timeInForceOptional, cancelInsteadOfSlideOptional, displayInst, execInst, ordTypeOptional, targetPartyId, auctionId, clearingFirm, optionalData, routingFirmId, aiq, sideOptional, pricePrice8Optional, orderQty);
 
     private byte[] buffer;
 
@@ -375,10 +375,10 @@ public final class OrderCancelReplaceRequestMessage implements Message {
     /**
      * orderQty
      *
-     * @return the OrderQtyQuantityNonZero field
+     * @return the OrderQty field
      */
-    public OrderQtyQuantityNonZeroField orderQtyQuantityNonZero() {
-        return orderQtyQuantityNonZero;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     @Override
@@ -516,7 +516,7 @@ public final class OrderCancelReplaceRequestMessage implements Message {
             return false;
         }
         cursor += PricePrice8OptionalField.BYTE_LENGTH;
-        return orderQtyQuantityNonZero.parse(data, cursor);
+        return orderQty.parse(data, cursor);
     }
 
     @Override
@@ -545,7 +545,7 @@ public final class OrderCancelReplaceRequestMessage implements Message {
         cursor = aiq.encode(data, cursor);
         cursor = sideOptional.encode(data, cursor);
         cursor = pricePrice8Optional.encode(data, cursor);
-        cursor = orderQtyQuantityNonZero.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
         return cursor;
     }
 
@@ -648,7 +648,7 @@ public final class OrderCancelReplaceRequestMessage implements Message {
             case "Aiq" -> Optional.of(aiq);
             case "SideOptional" -> Optional.of(sideOptional);
             case "PricePrice8Optional" -> Optional.of(pricePrice8Optional);
-            case "OrderQtyQuantityNonZero" -> Optional.of(orderQtyQuantityNonZero);
+            case "OrderQty" -> Optional.of(orderQty);
             default -> Optional.empty();
         };
     }

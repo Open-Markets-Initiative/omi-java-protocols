@@ -50,7 +50,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OpenInterestMessage` | `messages.application` | `' '` | 27 |
 | `SeriesMappingMessage` | `messages.application` | `' '` | 152 |
 | `ShortEquityAndIndexQuoteMessage` | `messages.application` |  | 26 |
-| `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 28 |
+| `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 24 |
 | `UnderlyingValueLastSaleMessage` | `messages.application` | `' '` | 24 |
 
 ## Verification

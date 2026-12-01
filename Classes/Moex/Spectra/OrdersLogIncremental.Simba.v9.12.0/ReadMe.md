@@ -47,7 +47,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OrderExecutionMessage` | `messages.application` |  | 74 |
 | `OrderUpdateMessage` | `messages.application` |  | 50 |
 | `SequenceResetMessage` | `messages.application` |  | 4 |
-| `HeartbeatMessage` | `messages.application` |  | 0 |
+| `HeartbeatMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

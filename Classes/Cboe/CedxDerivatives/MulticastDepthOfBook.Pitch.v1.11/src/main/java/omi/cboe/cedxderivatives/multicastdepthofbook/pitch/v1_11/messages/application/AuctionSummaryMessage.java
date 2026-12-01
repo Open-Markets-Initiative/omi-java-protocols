@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.AuctionOpeningTypeField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.TimeOffsetField;
@@ -25,7 +25,7 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 23;
+    public static final int BYTE_LENGTH = 25;
 
     /**
      * This message's declared name.
@@ -55,12 +55,12 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      */
-    private final ContractsShortField contractsShort = new ContractsShortField();
+    private final ContractsLongField contractsLong = new ContractsLongField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolLong, auctionOpeningType, price, contractsShort);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, auctionOpeningType, price, contractsLong);
 
     private byte[] buffer;
 
@@ -105,10 +105,10 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      *
-     * @return the ContractsShort field
+     * @return the ContractsLong field
      */
-    public ContractsShortField contractsShort() {
-        return contractsShort;
+    public ContractsLongField contractsLong() {
+        return contractsLong;
     }
 
     @Override
@@ -174,7 +174,7 @@ public final class AuctionSummaryMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        return contractsShort.parse(data, cursor);
+        return contractsLong.parse(data, cursor);
     }
 
     @Override
@@ -185,7 +185,7 @@ public final class AuctionSummaryMessage implements Message {
         cursor = symbolLong.encode(data, cursor);
         cursor = auctionOpeningType.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = contractsShort.encode(data, cursor);
+        cursor = contractsLong.encode(data, cursor);
         return cursor;
     }
 
@@ -270,7 +270,7 @@ public final class AuctionSummaryMessage implements Message {
             case "SymbolLong" -> Optional.of(symbolLong);
             case "AuctionOpeningType" -> Optional.of(auctionOpeningType);
             case "Price" -> Optional.of(price);
-            case "ContractsShort" -> Optional.of(contractsShort);
+            case "ContractsLong" -> Optional.of(contractsLong);
             default -> Optional.empty();
         };
     }

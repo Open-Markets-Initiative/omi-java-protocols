@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.EstimatedTotalTradingVolumeCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.EstimatedTotalTradingVolumeValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -36,12 +36,12 @@ public final class EstimatedTotalTradingVolume implements GroupEntry {
     /**
      * Indicates the estimated total trading volume for each issue classification.
      */
-    private final EstimatedTotalTradingVolumeCField estimatedTotalTradingVolumeC = new EstimatedTotalTradingVolumeCField();
+    private final EstimatedTotalTradingVolumeValueField estimatedTotalTradingVolumeValue = new EstimatedTotalTradingVolumeValueField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, estimatedTotalTradingVolumeC);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, estimatedTotalTradingVolumeValue);
 
     private byte[] buffer;
 
@@ -59,10 +59,10 @@ public final class EstimatedTotalTradingVolume implements GroupEntry {
     /**
      * Indicates the estimated total trading volume for each issue classification.
      *
-     * @return the EstimatedTotalTradingVolumeC field
+     * @return the EstimatedTotalTradingVolumeValue field
      */
-    public EstimatedTotalTradingVolumeCField estimatedTotalTradingVolumeC() {
-        return estimatedTotalTradingVolumeC;
+    public EstimatedTotalTradingVolumeValueField estimatedTotalTradingVolumeValue() {
+        return estimatedTotalTradingVolumeValue;
     }
 
     @Override
@@ -106,7 +106,7 @@ public final class EstimatedTotalTradingVolume implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        return estimatedTotalTradingVolumeC.parse(data, cursor);
+        return estimatedTotalTradingVolumeValue.parse(data, cursor);
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class EstimatedTotalTradingVolume implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = estimatedTotalTradingVolumeC.encode(data, cursor);
+        cursor = estimatedTotalTradingVolumeValue.encode(data, cursor);
         return cursor;
     }
 
@@ -196,7 +196,7 @@ public final class EstimatedTotalTradingVolume implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "EstimatedTotalTradingVolumeC" -> Optional.of(estimatedTotalTradingVolumeC);
+            case "EstimatedTotalTradingVolumeValue" -> Optional.of(estimatedTotalTradingVolumeValue);
             default -> Optional.empty();
         };
     }

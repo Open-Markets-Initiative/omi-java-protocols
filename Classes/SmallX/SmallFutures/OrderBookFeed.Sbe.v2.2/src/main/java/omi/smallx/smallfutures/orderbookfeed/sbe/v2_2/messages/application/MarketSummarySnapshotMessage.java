@@ -14,7 +14,7 @@ import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.InstrumentTradingSt
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastIncrementalMessageSeqField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradePriceField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeSizeField;
-import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeTimeTimestampField;
+import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LastTradeTimeField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.LowPriceField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.OpenInterestField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.OpenPriceField;
@@ -23,7 +23,7 @@ import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.SettlementPriceFiel
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.SettlementPriceTypeField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.SnapshotInstrumentsCountField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.SnapshotMessageInstructionsField;
-import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TotalVolumeQuantityOptionalField;
+import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TotalVolumeOptionalField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TradingSessionDateField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.fields.TransactTimeField;
 import omi.smallx.smallfutures.orderbookfeed.sbe.v2_2.types.Field;
@@ -100,12 +100,12 @@ public final class MarketSummarySnapshotMessage implements Message {
     /**
      * Timestamp of the session last trade
      */
-    private final LastTradeTimeTimestampField lastTradeTimeTimestamp = new LastTradeTimeTimestampField();
+    private final LastTradeTimeField lastTradeTime = new LastTradeTimeField();
 
     /**
      * Total traded volume for the instrument session
      */
-    private final TotalVolumeQuantityOptionalField totalVolumeQuantityOptional = new TotalVolumeQuantityOptionalField();
+    private final TotalVolumeOptionalField totalVolumeOptional = new TotalVolumeOptionalField();
 
     /**
      * The session opening price; can be indicative. In the Index Snapshot Message, the first index value calculated for a day
@@ -150,7 +150,7 @@ public final class MarketSummarySnapshotMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, instrumentMessageNo, transactTime, tradingSessionDate, instrumentTradingStatus, snapshotMessageInstructions, snapshotInstrumentsCount, lastIncrementalMessageSeq, lastTradePrice, lastTradeSize, lastTradeTimeTimestamp, totalVolumeQuantityOptional, openPrice, openPriceType, highPrice, lowPrice, closePrice, openInterest, settlementPrice, settlementPriceType);
+    private final List<Field> fields = List.of(instrumentId, instrumentMessageNo, transactTime, tradingSessionDate, instrumentTradingStatus, snapshotMessageInstructions, snapshotInstrumentsCount, lastIncrementalMessageSeq, lastTradePrice, lastTradeSize, lastTradeTime, totalVolumeOptional, openPrice, openPriceType, highPrice, lowPrice, closePrice, openInterest, settlementPrice, settlementPriceType);
 
     private byte[] buffer;
 
@@ -249,19 +249,19 @@ public final class MarketSummarySnapshotMessage implements Message {
     /**
      * Timestamp of the session last trade
      *
-     * @return the LastTradeTimeTimestamp field
+     * @return the LastTradeTime field
      */
-    public LastTradeTimeTimestampField lastTradeTimeTimestamp() {
-        return lastTradeTimeTimestamp;
+    public LastTradeTimeField lastTradeTime() {
+        return lastTradeTime;
     }
 
     /**
      * Total traded volume for the instrument session
      *
-     * @return the TotalVolumeQuantityOptional field
+     * @return the TotalVolumeOptional field
      */
-    public TotalVolumeQuantityOptionalField totalVolumeQuantityOptional() {
-        return totalVolumeQuantityOptional;
+    public TotalVolumeOptionalField totalVolumeOptional() {
+        return totalVolumeOptional;
     }
 
     /**
@@ -423,14 +423,14 @@ public final class MarketSummarySnapshotMessage implements Message {
             return false;
         }
         cursor += LastTradeSizeField.BYTE_LENGTH;
-        if (!lastTradeTimeTimestamp.parse(data, cursor)) {
+        if (!lastTradeTime.parse(data, cursor)) {
             return false;
         }
-        cursor += LastTradeTimeTimestampField.BYTE_LENGTH;
-        if (!totalVolumeQuantityOptional.parse(data, cursor)) {
+        cursor += LastTradeTimeField.BYTE_LENGTH;
+        if (!totalVolumeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += TotalVolumeQuantityOptionalField.BYTE_LENGTH;
+        cursor += TotalVolumeOptionalField.BYTE_LENGTH;
         if (!openPrice.parse(data, cursor)) {
             return false;
         }
@@ -476,8 +476,8 @@ public final class MarketSummarySnapshotMessage implements Message {
         cursor = lastIncrementalMessageSeq.encode(data, cursor);
         cursor = lastTradePrice.encode(data, cursor);
         cursor = lastTradeSize.encode(data, cursor);
-        cursor = lastTradeTimeTimestamp.encode(data, cursor);
-        cursor = totalVolumeQuantityOptional.encode(data, cursor);
+        cursor = lastTradeTime.encode(data, cursor);
+        cursor = totalVolumeOptional.encode(data, cursor);
         cursor = openPrice.encode(data, cursor);
         cursor = openPriceType.encode(data, cursor);
         cursor = highPrice.encode(data, cursor);
@@ -576,8 +576,8 @@ public final class MarketSummarySnapshotMessage implements Message {
             case "LastIncrementalMessageSeq" -> Optional.of(lastIncrementalMessageSeq);
             case "LastTradePrice" -> Optional.of(lastTradePrice);
             case "LastTradeSize" -> Optional.of(lastTradeSize);
-            case "LastTradeTimeTimestamp" -> Optional.of(lastTradeTimeTimestamp);
-            case "TotalVolumeQuantityOptional" -> Optional.of(totalVolumeQuantityOptional);
+            case "LastTradeTime" -> Optional.of(lastTradeTime);
+            case "TotalVolumeOptional" -> Optional.of(totalVolumeOptional);
             case "OpenPrice" -> Optional.of(openPrice);
             case "OpenPriceType" -> Optional.of(openPriceType);
             case "HighPrice" -> Optional.of(highPrice);

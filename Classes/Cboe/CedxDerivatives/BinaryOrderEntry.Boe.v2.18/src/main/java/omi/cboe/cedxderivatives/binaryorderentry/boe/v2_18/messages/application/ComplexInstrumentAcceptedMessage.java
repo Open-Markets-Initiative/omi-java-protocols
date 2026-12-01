@@ -31,7 +31,7 @@ import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.NoLegsField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.NoOfSecuritiesField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.NumberOfReturnBitfieldsField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.RevisedLegsField;
-import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.SymbolAlphanumericField2;
+import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.fields.TransactionTimeField;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.groups.ComplexLegEntry;
 import omi.cboe.cedxderivatives.binaryorderentry.boe.v2_18.groups.ComplexLegList;
@@ -67,9 +67,9 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
     private final ClOrdIdField clOrdId = new ClOrdIdField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Indicates if the legs on the created complex strat- egy have been reordered from the original re- quest. If the legs were reordered, the order of the Open- Close fields on a NewComplexOrder must be the order returned by the exchange, not the order from the original request. 1 = Legs were not reordered 2 = Legs were reordered
@@ -194,7 +194,7 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, symbolAlphanumeric, revisedLegs, noOfSecurities, numberOfReturnBitfields, complexInstrumentAcceptedReturnBitfield1, complexInstrumentAcceptedReturnBitfield2, complexInstrumentAcceptedReturnBitfield3, complexInstrumentAcceptedReturnBitfield4, complexInstrumentAcceptedReturnBitfield5, complexInstrumentAcceptedReturnBitfield6, complexInstrumentAcceptedReturnBitfield7, complexInstrumentAcceptedReturnBitfield8, complexInstrumentAcceptedReturnBitfield9, complexInstrumentAcceptedReturnBitfield10, complexInstrumentAcceptedReturnBitfield11, complexInstrumentAcceptedReturnBitfield12, complexInstrumentAcceptedReturnBitfield13, complexInstrumentAcceptedReturnBitfield14, complexInstrumentAcceptedReturnBitfield15, complexInstrumentAcceptedReturnBitfield16, complexInstrumentAcceptedReturnBitfield17, complexInstrumentAcceptedReturnBitfield18, noLegs, legPrice);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, symbolLong, revisedLegs, noOfSecurities, numberOfReturnBitfields, complexInstrumentAcceptedReturnBitfield1, complexInstrumentAcceptedReturnBitfield2, complexInstrumentAcceptedReturnBitfield3, complexInstrumentAcceptedReturnBitfield4, complexInstrumentAcceptedReturnBitfield5, complexInstrumentAcceptedReturnBitfield6, complexInstrumentAcceptedReturnBitfield7, complexInstrumentAcceptedReturnBitfield8, complexInstrumentAcceptedReturnBitfield9, complexInstrumentAcceptedReturnBitfield10, complexInstrumentAcceptedReturnBitfield11, complexInstrumentAcceptedReturnBitfield12, complexInstrumentAcceptedReturnBitfield13, complexInstrumentAcceptedReturnBitfield14, complexInstrumentAcceptedReturnBitfield15, complexInstrumentAcceptedReturnBitfield16, complexInstrumentAcceptedReturnBitfield17, complexInstrumentAcceptedReturnBitfield18, noLegs, legPrice);
 
     private byte[] buffer;
 
@@ -219,12 +219,12 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -794,10 +794,10 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!revisedLegs.parse(data, cursor)) {
             return false;
         }
@@ -1061,7 +1061,7 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
         int cursor = offset;
         cursor = transactionTime.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = revisedLegs.encode(data, cursor);
         cursor = noOfSecurities.encode(data, cursor);
         if (buffer != null && buffer.length >= 42) {
@@ -1210,8 +1210,8 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
         if (!clOrdId.isDecoded()) {
             return Optional.of(clOrdId);
         }
-        if (!symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (!symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (!revisedLegs.isDecoded()) {
             return Optional.of(revisedLegs);
@@ -1298,7 +1298,7 @@ public final class ComplexInstrumentAcceptedMessage implements Message {
         return switch (name) {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "RevisedLegs" -> Optional.of(revisedLegs);
             case "NoOfSecurities" -> Optional.of(noOfSecurities);
             case "NumberOfReturnBitfields" -> Optional.of(numberOfReturnBitfields);

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DirectYieldAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DirectYieldAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class DirectYieldAverage implements GroupEntry {
     /**
      * Indicates the direct yield. The unit is 1/100%.
      */
-    private final DirectYieldAverageCField directYieldAverageC = new DirectYieldAverageCField();
+    private final DirectYieldAverageValueField directYieldAverageValue = new DirectYieldAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -41,7 +41,7 @@ public final class DirectYieldAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(directYieldAverageC, sign);
+    private final List<Field> fields = List.of(directYieldAverageValue, sign);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class DirectYieldAverage implements GroupEntry {
     /**
      * Indicates the direct yield. The unit is 1/100%.
      *
-     * @return the DirectYieldAverageC field
+     * @return the DirectYieldAverageValue field
      */
-    public DirectYieldAverageCField directYieldAverageC() {
-        return directYieldAverageC;
+    public DirectYieldAverageValueField directYieldAverageValue() {
+        return directYieldAverageValue;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class DirectYieldAverage implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!directYieldAverageC.parse(data, cursor)) {
+        if (!directYieldAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += DirectYieldAverageCField.BYTE_LENGTH;
+        cursor += DirectYieldAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class DirectYieldAverage implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = directYieldAverageC.encode(data, cursor);
+        cursor = directYieldAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class DirectYieldAverage implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "DirectYieldAverageC" -> Optional.of(directYieldAverageC);
+            case "DirectYieldAverageValue" -> Optional.of(directYieldAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

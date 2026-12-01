@@ -12,12 +12,12 @@ public enum CrossType {
     /**
      * BX Opening/Reopening Auction
      */
-    BX_OPENING_REOPENING_O('O', "BX Opening/Reopening Auction"),
+    BX_OPENING_REOPENING('O', "BX Opening/Reopening Auction"),
 
     /**
      * BX Opening/Reopening Auction
      */
-    BX_OPENING_REOPENING_P('P', "BX Opening/Reopening Auction");
+    PRICE_IMPROVEMENT_PRISM_AUCTION('P', "BX Opening/Reopening Auction");
 
     private final char wire;
 
@@ -54,8 +54,8 @@ public enum CrossType {
      */
     public static Optional<CrossType> fromWire(char wire) {
         return switch (wire) {
-            case 'O' -> Optional.of(BX_OPENING_REOPENING_O);
-            case 'P' -> Optional.of(BX_OPENING_REOPENING_P);
+            case 'O' -> Optional.of(BX_OPENING_REOPENING);
+            case 'P' -> Optional.of(PRICE_IMPROVEMENT_PRISM_AUCTION);
             default -> Optional.empty();
         };
     }

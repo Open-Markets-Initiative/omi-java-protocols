@@ -3,8 +3,12 @@
 subprojects {
     apply(plugin = "java-library")
 
-    // The generated code depends on nothing outside the JDK, so no repositories and
-    // no dependencies are declared. A protocol builds with a bare Gradle and a JDK.
+    // Classes depends on nothing outside the JDK. Flyweights reads through Agrona, which
+    // each Flyweights protocol declares and Maven Central serves.
+    repositories {
+        mavenCentral()
+    }
+
     extensions.configure<JavaPluginExtension> {
         toolchain {
             languageVersion = JavaLanguageVersion.of(17)

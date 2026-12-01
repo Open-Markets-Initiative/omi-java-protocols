@@ -11,7 +11,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ComplexTradeIdFie
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.CorrectionNumberField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.CtiCodeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ExecutionIdField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastPriceField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastSizeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LiquidityIndicatorField;
@@ -75,7 +75,7 @@ public final class SimpleExecutionNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
      * Firm specified unique order ID
@@ -83,7 +83,7 @@ public final class SimpleExecutionNotification implements Message {
     private final ClientOrderIdField clientOrderId = new ClientOrderIdField();
 
     /**
-     * Exchange assigned unique Simple Trade ID. See
+     * Exchange assigned unique Simple Trade ID. See notes below for details.
      */
     private final SimpleTradeIdField simpleTradeId = new SimpleTradeIdField();
 
@@ -93,7 +93,7 @@ public final class SimpleExecutionNotification implements Message {
     private final ComplexTradeIdField complexTradeId = new ComplexTradeIdField();
 
     /**
-     * Exchange assigned unique Execution ID. See
+     * Exchange assigned unique Execution ID. See notes below for details.
      */
     private final ExecutionIdField executionId = new ExecutionIdField();
 
@@ -113,12 +113,12 @@ public final class SimpleExecutionNotification implements Message {
     private final TradeStatusField tradeStatus = new TradeStatusField();
 
     /**
-     * Match price if the order had not been prevented
+     * Match price if the order had not been prevented from execution by Self Trade Protection.
      */
     private final LastPriceField lastPrice = new LastPriceField();
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      */
     private final LastSizeField lastSize = new LastSizeField();
 
@@ -138,14 +138,14 @@ public final class SimpleExecutionNotification implements Message {
     private final TextMemoField textMemo = new TextMemoField();
 
     /**
-     * Please refer to MIAX Onyx Futures Liquidity
+     * Please refer to MIAX Onyx Futures Liquidity Indicator Codes document (available on the MIAX website) for the list of codes.
      */
     private final LiquidityIndicatorField liquidityIndicator = new LiquidityIndicatorField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, mpId, operatorId, operatorLocation, instrumentIdBinaryU, clientOrderId, simpleTradeId, complexTradeId, executionId, tradeDate, correctionNumber, tradeStatus, lastPrice, lastSize, orderInstructions, ctiCode, textMemo, liquidityIndicator);
+    private final List<Field> fields = List.of(matchingEngineTime, mpId, operatorId, operatorLocation, instrumentId, clientOrderId, simpleTradeId, complexTradeId, executionId, tradeDate, correctionNumber, tradeStatus, lastPrice, lastSize, orderInstructions, ctiCode, textMemo, liquidityIndicator);
 
     private byte[] buffer;
 
@@ -190,10 +190,10 @@ public final class SimpleExecutionNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
@@ -206,7 +206,7 @@ public final class SimpleExecutionNotification implements Message {
     }
 
     /**
-     * Exchange assigned unique Simple Trade ID. See
+     * Exchange assigned unique Simple Trade ID. See notes below for details.
      *
      * @return the SimpleTradeId field
      */
@@ -224,7 +224,7 @@ public final class SimpleExecutionNotification implements Message {
     }
 
     /**
-     * Exchange assigned unique Execution ID. See
+     * Exchange assigned unique Execution ID. See notes below for details.
      *
      * @return the ExecutionId field
      */
@@ -260,7 +260,7 @@ public final class SimpleExecutionNotification implements Message {
     }
 
     /**
-     * Match price if the order had not been prevented
+     * Match price if the order had not been prevented from execution by Self Trade Protection.
      *
      * @return the LastPrice field
      */
@@ -269,7 +269,7 @@ public final class SimpleExecutionNotification implements Message {
     }
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      *
      * @return the LastSize field
      */
@@ -305,7 +305,7 @@ public final class SimpleExecutionNotification implements Message {
     }
 
     /**
-     * Please refer to MIAX Onyx Futures Liquidity
+     * Please refer to MIAX Onyx Futures Liquidity Indicator Codes document (available on the MIAX website) for the list of codes.
      *
      * @return the LiquidityIndicator field
      */
@@ -376,10 +376,10 @@ public final class SimpleExecutionNotification implements Message {
             return false;
         }
         cursor += OperatorLocationField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!clientOrderId.parse(data, cursor)) {
             return false;
         }
@@ -444,7 +444,7 @@ public final class SimpleExecutionNotification implements Message {
         cursor = mpId.encode(data, cursor);
         cursor = operatorId.encode(data, cursor);
         cursor = operatorLocation.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
         cursor = simpleTradeId.encode(data, cursor);
         cursor = complexTradeId.encode(data, cursor);
@@ -548,7 +548,7 @@ public final class SimpleExecutionNotification implements Message {
             case "MpId" -> Optional.of(mpId);
             case "OperatorId" -> Optional.of(operatorId);
             case "OperatorLocation" -> Optional.of(operatorLocation);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "ClientOrderId" -> Optional.of(clientOrderId);
             case "SimpleTradeId" -> Optional.of(simpleTradeId);
             case "ComplexTradeId" -> Optional.of(complexTradeId);

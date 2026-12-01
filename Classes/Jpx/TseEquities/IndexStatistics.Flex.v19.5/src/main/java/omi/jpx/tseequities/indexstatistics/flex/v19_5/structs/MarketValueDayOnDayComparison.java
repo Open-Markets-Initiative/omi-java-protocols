@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.TradingVolumeTurnoverUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
@@ -37,7 +37,7 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      */
-    private final DayOnDayComparisonCField dayOnDayComparisonC = new DayOnDayComparisonCField();
+    private final DayOnDayComparisonField dayOnDayComparison = new DayOnDayComparisonField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -47,7 +47,7 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, dayOnDayComparisonC, sign);
+    private final List<Field> fields = List.of(tradingVolumeTurnoverUnitFlag, dayOnDayComparison, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      *
-     * @return the DayOnDayComparisonC field
+     * @return the DayOnDayComparison field
      */
-    public DayOnDayComparisonCField dayOnDayComparisonC() {
-        return dayOnDayComparisonC;
+    public DayOnDayComparisonField dayOnDayComparison() {
+        return dayOnDayComparison;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
             return false;
         }
         cursor += TradingVolumeTurnoverUnitFlagField.BYTE_LENGTH;
-        if (!dayOnDayComparisonC.parse(data, cursor)) {
+        if (!dayOnDayComparison.parse(data, cursor)) {
             return false;
         }
-        cursor += DayOnDayComparisonCField.BYTE_LENGTH;
+        cursor += DayOnDayComparisonField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = tradingVolumeTurnoverUnitFlag.encode(data, cursor);
-        cursor = dayOnDayComparisonC.encode(data, cursor);
+        cursor = dayOnDayComparison.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class MarketValueDayOnDayComparison implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingVolumeTurnoverUnitFlag" -> Optional.of(tradingVolumeTurnoverUnitFlag);
-            case "DayOnDayComparisonC" -> Optional.of(dayOnDayComparisonC);
+            case "DayOnDayComparison" -> Optional.of(dayOnDayComparison);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

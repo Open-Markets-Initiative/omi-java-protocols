@@ -12,7 +12,7 @@ public enum QuoteResult {
     /**
      * New Quote
      */
-    NEW_QUOTE_A('A', "New Quote"),
+    NEW_QUOTE('A', "New Quote"),
 
     /**
      * Modified Loss Of Priority
@@ -32,7 +32,7 @@ public enum QuoteResult {
     /**
      * May remove liquidity
      */
-    NEW_QUOTE_D('D', "May remove liquidity"),
+    NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY('D', "May remove liquidity"),
 
     /**
      * Modified But May Remove Liquidity
@@ -48,11 +48,6 @@ public enum QuoteResult {
      * Admin
      */
     ADMIN('a', "Admin"),
-
-    /**
-     * Rejected Doesnt Match A Known Quote
-     */
-    REJECTED_DOESNT_MATCH_A_KNOWN_QUOTE('O', "Rejected Doesnt Match A Known Quote"),
 
     /**
      * Rejected Cant Post
@@ -82,7 +77,7 @@ public enum QuoteResult {
     /**
      * Risk Management Configuration Is Insuffcient
      */
-    RISK_MANAGEMENT_CONFIGURATION_IS_INSUFFCIENT('n', "Risk Management Configuration Is Insuffcient"),
+    RISK_MANAGEMENT_CONFIGURATION_IS_INSUFFICIENT('n', "Risk Management Configuration Is Insuffcient"),
 
     /**
      * Rejected Other Reason
@@ -124,21 +119,20 @@ public enum QuoteResult {
      */
     public static Optional<QuoteResult> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(NEW_QUOTE_A);
+            case 'A' -> Optional.of(NEW_QUOTE);
             case 'L' -> Optional.of(MODIFIED_LOSS_OF_PRIORITY);
             case 'R' -> Optional.of(MODIFIED_RETAINS_PRIORITY);
             case 'N' -> Optional.of(NO_CHANGE);
-            case 'D' -> Optional.of(NEW_QUOTE_D);
+            case 'D' -> Optional.of(NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY);
             case 'd' -> Optional.of(MODIFIED_BUT_MAY_REMOVE_LIQUIDITY);
             case 'U' -> Optional.of(USER_CANCELLED);
             case 'a' -> Optional.of(ADMIN);
-            case 'O' -> Optional.of(REJECTED_DOESNT_MATCH_A_KNOWN_QUOTE);
             case 'P' -> Optional.of(REJECTED_CANT_POST);
             case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'S' -> Optional.of(REJECTED_SYMBOL_NOT_FOUND);
             case 'p' -> Optional.of(REJECTED_INVALID_PRICE);
             case 's' -> Optional.of(RISK_MANAGEMENT_PRODUCT_ROOT_LEVEL);
-            case 'n' -> Optional.of(RISK_MANAGEMENT_CONFIGURATION_IS_INSUFFCIENT);
+            case 'n' -> Optional.of(RISK_MANAGEMENT_CONFIGURATION_IS_INSUFFICIENT);
             case 'u' -> Optional.of(REJECTED_OTHER_REASON);
             default -> Optional.empty();
         };

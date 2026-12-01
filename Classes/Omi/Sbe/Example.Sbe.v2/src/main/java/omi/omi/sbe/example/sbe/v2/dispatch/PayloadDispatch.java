@@ -1,8 +1,12 @@
 package omi.omi.sbe.example.sbe.v2.dispatch;
 
 import java.util.Optional;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookOrderMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookTopMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.BookTradeMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.EquityNbboQuoteMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.EquityTradeMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.IndexValueMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.InstrumentDefinitionMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.MarketStateMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OpraAdministrativeMessage;
@@ -14,6 +18,8 @@ import omi.omi.sbe.example.sbe.v2.messages.application.OpraOpenInterestMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OpraUnderlyingValueMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.OrderMessage;
 import omi.omi.sbe.example.sbe.v2.messages.application.SecurityGroupStatusMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.SymbolUniverseMessage;
+import omi.omi.sbe.example.sbe.v2.messages.application.TradingDayMessage;
 import omi.omi.sbe.example.sbe.v2.types.Message;
 
 /**
@@ -59,8 +65,20 @@ public final class PayloadDispatch {
             message = new EquityTradeMessage();
         } else if (templateId == 29L) {
             message = new EquityNbboQuoteMessage();
+        } else if (templateId == 31L) {
+            message = new BookTopMessage();
         } else if (templateId == 30L) {
             message = new SecurityGroupStatusMessage();
+        } else if (templateId == 32L) {
+            message = new BookOrderMessage();
+        } else if (templateId == 33L) {
+            message = new BookTradeMessage();
+        } else if (templateId == 34L) {
+            message = new IndexValueMessage();
+        } else if (templateId == 35L) {
+            message = new SymbolUniverseMessage();
+        } else if (templateId == 36L) {
+            message = new TradingDayMessage();
         } else {
             return Optional.empty();
         }

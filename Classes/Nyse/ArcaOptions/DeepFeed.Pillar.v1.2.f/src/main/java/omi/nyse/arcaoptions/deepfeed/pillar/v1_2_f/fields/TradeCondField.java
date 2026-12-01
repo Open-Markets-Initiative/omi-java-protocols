@@ -1,14 +1,14 @@
 package omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields;
 
 import java.util.Objects;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.enums.TradeCond;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.ByteOps;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.Field;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.FieldKind;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.PrintOptions;
 
 /**
  * Valid values:
- *
- * <p>A single ASCII character stored as one byte.</p>
  */
 public final class TradeCondField extends Field {
 
@@ -22,25 +22,40 @@ public final class TradeCondField extends Field {
      */
     public static final String NAME = "TradeCond";
 
-    private char value;
+    private TradeCond value;
 
     /**
-     * Returns the decoded value.
-     *
-     * @return the decoded value, zero when the field has not decoded
+     * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
      */
-    public char value() {
+    private char rawValue;
+
+    /**
+     * Returns the declared value this field decoded to.
+     *
+     * @return the decoded value, or null when the field has not decoded or holds an undeclared value
+     */
+    public TradeCond value() {
         return value;
     }
 
     /**
-     * Sets the value to encode.
+     * Sets the value, deriving the wire encoding from it.
      *
-     * @param value the value to encode
+     * @param value the value to encode, or null to clear the field
      */
-    public void value(char value) {
+    public void value(TradeCond value) {
         this.value = value;
-        markSet(true);
+        this.rawValue = value == null ? '\0' : value.wire();
+        markSet(value != null);
+    }
+
+    /**
+     * Returns the undecoded wire value.
+     *
+     * @return the value exactly as it appeared on the wire
+     */
+    public char rawValue() {
+        return rawValue;
     }
 
     @Override
@@ -50,7 +65,7 @@ public final class TradeCondField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.CHAR;
+        return FieldKind.ENUM;
     }
 
     @Override
@@ -64,7 +79,8 @@ public final class TradeCondField extends Field {
             return false;
         }
 
-        this.value = (char) (data[offset] & 0xFF);
+        this.rawValue = (char) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
+        this.value = TradeCond.fromWire(rawValue).orElse(null);
         markDecoded(data, offset);
         return true;
     }
@@ -72,14 +88,27 @@ public final class TradeCondField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        data[offset] = (byte) value;
+        ByteOps.put(data, offset, BYTE_LENGTH, rawValue, false);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = '\0';
+        this.value = null;
+        this.rawValue = '\0';
+    }
+
+    /**
+     * Returns whether the decoded wire value is one the protocol declares.
+     *
+     * <p>An undeclared value still decodes: the wire encoding is available from {@link #rawValue()} and re-encodes unchanged.</p>
+     *
+     * @return true when the value is a declared one
+     */
+    @Override
+    public boolean isRecognized() {
+        return hasValue() && value != null;
     }
 
     @Override
@@ -90,7 +119,11 @@ public final class TradeCondField extends Field {
             return;
         }
 
-        builder.append('\'').append(value).append('\'');
+        if (value == null) {
+            builder.append("<undeclared ").append(rawValue).append('>');
+        } else {
+            builder.append(value.name());
+        }
     }
 
     @Override
@@ -101,11 +134,11 @@ public final class TradeCondField extends Field {
         if (!(other instanceof TradeCondField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && value == field.value;
+        return hasValue() == field.hasValue() && rawValue == field.rawValue;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), value);
+        return Objects.hash(hasValue(), rawValue);
     }
 }

@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.fields.DetailsField;
-import omi.coinbase.coinbasederivatives.session.tcp.v1_2.fields.ReasonRejectReasonField;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.fields.RefSequenceNumberField;
+import omi.coinbase.coinbasederivatives.session.tcp.v1_2.fields.RejectReasonField;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.types.Field;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.types.Message;
 import omi.coinbase.coinbasederivatives.session.tcp.v1_2.types.PrintOptions;
@@ -38,17 +38,17 @@ public final class RejectMessage implements Message {
     /**
      * reason
      */
-    private final ReasonRejectReasonField reasonRejectReason = new ReasonRejectReasonField();
+    private final RejectReasonField rejectReason = new RejectReasonField();
 
     /**
-     * details
+     * Logout details
      */
     private final DetailsField details = new DetailsField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(refSequenceNumber, reasonRejectReason, details);
+    private final List<Field> fields = List.of(refSequenceNumber, rejectReason, details);
 
     private byte[] buffer;
 
@@ -66,14 +66,14 @@ public final class RejectMessage implements Message {
     /**
      * reason
      *
-     * @return the ReasonRejectReason field
+     * @return the RejectReason field
      */
-    public ReasonRejectReasonField reasonRejectReason() {
-        return reasonRejectReason;
+    public RejectReasonField rejectReason() {
+        return rejectReason;
     }
 
     /**
-     * details
+     * Logout details
      *
      * @return the Details field
      */
@@ -132,10 +132,10 @@ public final class RejectMessage implements Message {
             return false;
         }
         cursor += RefSequenceNumberField.BYTE_LENGTH;
-        if (!reasonRejectReason.parse(data, cursor)) {
+        if (!rejectReason.parse(data, cursor)) {
             return false;
         }
-        cursor += ReasonRejectReasonField.BYTE_LENGTH;
+        cursor += RejectReasonField.BYTE_LENGTH;
         return details.parse(data, cursor);
     }
 
@@ -144,7 +144,7 @@ public final class RejectMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = refSequenceNumber.encode(data, cursor);
-        cursor = reasonRejectReason.encode(data, cursor);
+        cursor = rejectReason.encode(data, cursor);
         cursor = details.encode(data, cursor);
         return cursor;
     }
@@ -227,7 +227,7 @@ public final class RejectMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "RefSequenceNumber" -> Optional.of(refSequenceNumber);
-            case "ReasonRejectReason" -> Optional.of(reasonRejectReason);
+            case "RejectReason" -> Optional.of(rejectReason);
             case "Details" -> Optional.of(details);
             default -> Optional.empty();
         };

@@ -14,7 +14,7 @@ public final class OfferIndexValueField extends Field {
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 4;
 
     /**
      * This field's declared name.
@@ -26,14 +26,14 @@ public final class OfferIndexValueField extends Field {
      */
     public static final boolean LITTLE_ENDIAN = false;
 
-    private long value;
+    private int value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public long value() {
+    public int value() {
         return value;
     }
 
@@ -42,7 +42,7 @@ public final class OfferIndexValueField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(long value) {
+    public void value(int value) {
         this.value = value;
         markSet(true);
     }
@@ -68,7 +68,7 @@ public final class OfferIndexValueField extends Field {
             return false;
         }
 
-        this.value = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         markDecoded(data, offset);
         return true;
     }
@@ -83,7 +83,7 @@ public final class OfferIndexValueField extends Field {
     @Override
     public void reset() {
         super.reset();
-        this.value = 0L;
+        this.value = 0;
     }
 
     @Override

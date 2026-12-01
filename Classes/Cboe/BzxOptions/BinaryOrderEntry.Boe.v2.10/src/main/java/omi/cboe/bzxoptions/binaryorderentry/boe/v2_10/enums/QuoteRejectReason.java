@@ -122,7 +122,12 @@ public enum QuoteRejectReason {
     /**
      * Quote Received By Cboe During Replay
      */
-    QUOTE_RECEIVED_BY_CBOE_DURING_REPLAY('y', "Quote Received By Cboe During Replay");
+    QUOTE_RECEIVED_BY_CBOE_DURING_REPLAY('y', "Quote Received By Cboe During Replay"),
+
+    /**
+     * Message unable to be sent to Matching Engine
+     */
+    MESSAGE_UNABLE_TO_BE_SENT_TO_MATCHING_ENGINE('U', "Message unable to be sent to Matching Engine");
 
     private final char wire;
 
@@ -182,6 +187,7 @@ public enum QuoteRejectReason {
             case 's' -> Optional.of(INVALID_SIDE);
             case 'u' -> Optional.of(SYMBOL_RANGE_UNREACHABLE);
             case 'y' -> Optional.of(QUOTE_RECEIVED_BY_CBOE_DURING_REPLAY);
+            case 'U' -> Optional.of(MESSAGE_UNABLE_TO_BE_SENT_TO_MATCHING_ENGINE);
             default -> Optional.empty();
         };
     }

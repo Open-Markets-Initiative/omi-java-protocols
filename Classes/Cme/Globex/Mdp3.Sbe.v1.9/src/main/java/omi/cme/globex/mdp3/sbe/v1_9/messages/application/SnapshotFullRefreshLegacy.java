@@ -17,7 +17,7 @@ import omi.cme.globex.mdp3.sbe.v1_9.fields.SecurityIdField;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.TotNumReportsField;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.TradeDateField;
 import omi.cme.globex.mdp3.sbe.v1_9.fields.TransactTimeField;
-import omi.cme.globex.mdp3.sbe.v1_9.structs.SnapshotFullRefreshGroups;
+import omi.cme.globex.mdp3.sbe.v1_9.structs.SnapshotFullRefreshLegacyGroups;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_9.types.Message;
 import omi.cme.globex.mdp3.sbe.v1_9.types.PrintOptions;
@@ -97,7 +97,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
     /**
      * NoMDEntries Block
      */
-    private final SnapshotFullRefreshGroups snapshotFullRefreshGroups = new SnapshotFullRefreshGroups();
+    private final SnapshotFullRefreshLegacyGroups snapshotFullRefreshLegacyGroups = new SnapshotFullRefreshLegacyGroups();
 
     /**
      * This message's fields, in wire order.
@@ -210,10 +210,10 @@ public final class SnapshotFullRefreshLegacy implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the SnapshotFullRefreshGroups record
+     * @return the SnapshotFullRefreshLegacyGroups record
      */
-    public SnapshotFullRefreshGroups snapshotFullRefreshGroups() {
-        return snapshotFullRefreshGroups;
+    public SnapshotFullRefreshLegacyGroups snapshotFullRefreshLegacyGroups() {
+        return snapshotFullRefreshLegacyGroups;
     }
 
     @Override
@@ -223,7 +223,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + snapshotFullRefreshGroups.byteLength() - SnapshotFullRefreshGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + snapshotFullRefreshLegacyGroups.byteLength() - SnapshotFullRefreshLegacyGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -307,10 +307,10 @@ public final class SnapshotFullRefreshLegacy implements Message {
             return false;
         }
         cursor += MaxPriceVariationField.BYTE_LENGTH;
-        if (!snapshotFullRefreshGroups.parseFrom(data, cursor, end)) {
+        if (!snapshotFullRefreshLegacyGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += snapshotFullRefreshGroups.byteLength();
+        cursor += snapshotFullRefreshLegacyGroups.byteLength();
 
         return cursor <= end;
     }
@@ -330,7 +330,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
         cursor = highLimitPrice.encode(data, cursor);
         cursor = lowLimitPrice.encode(data, cursor);
         cursor = maxPriceVariation.encode(data, cursor);
-        cursor = snapshotFullRefreshGroups.encode(data, cursor);
+        cursor = snapshotFullRefreshLegacyGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -346,7 +346,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        snapshotFullRefreshGroups.clear();
+        snapshotFullRefreshLegacyGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -366,7 +366,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
                 return false;
             }
         }
-        return snapshotFullRefreshGroups.isRecognized();
+        return snapshotFullRefreshLegacyGroups.isRecognized();
     }
 
     @Override
@@ -379,7 +379,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
                 return false;
             }
         }
-        if (!snapshotFullRefreshGroups.isValid()) {
+        if (!snapshotFullRefreshLegacyGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -438,8 +438,8 @@ public final class SnapshotFullRefreshLegacy implements Message {
         if (!maxPriceVariation.isDecoded()) {
             return Optional.of(maxPriceVariation);
         }
-        if (!snapshotFullRefreshGroups.isDecoded()) {
-            return snapshotFullRefreshGroups.failedAt();
+        if (!snapshotFullRefreshLegacyGroups.isDecoded()) {
+            return snapshotFullRefreshLegacyGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -478,7 +478,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(snapshotFullRefreshGroups.diffFields(message.snapshotFullRefreshGroups));
+        changed.addAll(snapshotFullRefreshLegacyGroups.diffFields(message.snapshotFullRefreshLegacyGroups));
         return changed;
     }
 
@@ -513,7 +513,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            snapshotFullRefreshGroups.toFormattedString(builder, options);
+            snapshotFullRefreshLegacyGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -525,7 +525,7 @@ public final class SnapshotFullRefreshLegacy implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        snapshotFullRefreshGroups.toFormattedString(builder, nested);
+        snapshotFullRefreshLegacyGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -541,11 +541,11 @@ public final class SnapshotFullRefreshLegacy implements Message {
         if (!(other instanceof SnapshotFullRefreshLegacy message)) {
             return false;
         }
-        return fields.equals(message.fields) && snapshotFullRefreshGroups.equals(message.snapshotFullRefreshGroups);
+        return fields.equals(message.fields) && snapshotFullRefreshLegacyGroups.equals(message.snapshotFullRefreshLegacyGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, snapshotFullRefreshGroups);
+        return Objects.hash(fields, snapshotFullRefreshLegacyGroups);
     }
 }

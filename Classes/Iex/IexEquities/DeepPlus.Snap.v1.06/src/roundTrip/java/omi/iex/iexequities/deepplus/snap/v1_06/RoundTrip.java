@@ -1,6 +1,5 @@
 package omi.iex.iexequities.deepplus.snap.v1_06;
 
-import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
@@ -15,7 +14,6 @@ import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.RetailLiquid
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SecurityDirectoryMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SecurityEventMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.ShortSalePriceTestStatusMessage;
-import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotDataMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotEndMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotRequestMessage;
 import omi.iex.iexequities.deepplus.snap.v1_06.messages.application.SnapshotStartMessage;
@@ -46,7 +44,6 @@ public final class RoundTrip {
         check(SecurityDirectoryMessage::new);
         check(SecurityEventMessage::new);
         check(ShortSalePriceTestStatusMessage::new);
-        checkGrouped(SnapshotDataMessage::new, RoundTrip::wire0, true, true, false, 8, 0);
         check(SnapshotEndMessage::new);
         check(SnapshotRequestMessage::new);
         check(SnapshotStartMessage::new);
@@ -85,91 +82,6 @@ public final class RoundTrip {
         message.clear();
         expect(name + " clears", !message.isDecoded() && message.raw().isEmpty());
         expect(name + " refuses a short buffer", length == 0 || !message.parseFrom(bytes, 1));
-    }
-
-    private static int blockDelta;
-
-    private static int delta(int root) {
-        return blockDelta < 0 ? -Math.min(-blockDelta, root - 1) : blockDelta;
-    }
-
-    private interface Wire {
-        byte[] build(Random random, int entries, long count);
-    }
-
-    private static void checkGrouped(Supplier<Message> create, Wire wire, boolean variable, boolean bounded, boolean counted, int builds, int leaves) {
-        Message message = create.get();
-        String name = message.getClass().getSimpleName();
-        Random random = new Random(name.hashCode());
-
-        for (int delta : new int[] { 0, 3, -1 }) {
-            blockDelta = delta;
-            for (int entries : new int[] { 0, 1, 3 }) {
-                String label = name + " with " + entries + " entries, block " + blockDelta;
-                byte[] bytes = wire.build(random, entries, entries);
-                int offset = 1 + random.nextInt(7);
-                byte[] shifted = new byte[offset + bytes.length + leaves + 3];
-                random.nextBytes(shifted);
-                System.arraycopy(bytes, 0, shifted, offset, bytes.length);
-
-                expect(label + " decodes", message.parseFrom(shifted, offset, offset + bytes.length + leaves) && message.isDecoded());
-                expect(label + " has its length", message.byteLength() == bytes.length);
-                expect(label + " keeps its bytes", message.raw().map(raw -> Arrays.equals(raw, bytes)).orElse(false));
-                expect(label + " encodes to its bytes", Arrays.equals(message.toBytes(), bytes));
-                Arrays.fill(shifted, (byte) 0x5A);
-                expect(label + " keeps its bytes when the buffer is reused", Arrays.equals(message.toBytes(), bytes) && message.raw().map(raw -> Arrays.equals(raw, bytes)).orElse(false));
-
-                Message again = create.get();
-                again.parseFrom(Arrays.copyOf(bytes, bytes.length + leaves), 0);
-                expect(label + " equals a second decode", message.equals(again) && message.hashCode() == again.hashCode());
-
-                expect(label + " refuses a short buffer", !bounded || bytes.length == 0 || !message.parseFrom(bytes, 0, bytes.length - 1));
-                message.clear();
-                expect(label + " clears", !message.isDecoded() && message.raw().isEmpty());
-            }
-        }
-        blockDelta = 0;
-
-        for (int build = 0; build < builds; build++) {
-            if (counted && variable && bounded) {
-                expect(name + " refuses a count beyond its entries", !message.parseFrom(wire.build(random, 1, 2), 0));
-            }
-            if (counted && bounded) {
-                expect(name + " refuses an absurd count", !message.parseFrom(wire.build(random, 1, Long.MAX_VALUE), 0));
-            }
-        }
-    }
-
-    private static void random(ByteArrayOutputStream wire, Random random, int length) {
-        byte[] bytes = new byte[length];
-        random.nextBytes(bytes);
-        wire.writeBytes(bytes);
-    }
-
-    private static void count(ByteArrayOutputStream wire, long count, int width, boolean littleEndian) {
-        for (int index = 0; index < width; index++) {
-            wire.write((int) (count >>> (8 * (littleEndian ? index : width - 1 - index))));
-        }
-    }
-
-    private static byte[] wire0(Random random, int entries, long count) {
-        ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        int pick0 = random.nextInt(15);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 2);
-        random(wire, random, 4);
-        random(wire, random, 4);
-        random(wire, random, 2);
-        random(wire, random, 2);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 8);
-        random(wire, random, 2);
-        count(wire, new long[] { 9L, 30L, 21L, 17L, 17L, 18L, 17L, 37L, 37L, 25L, 45L, 37L, 37L, 17L, 3L }[pick0] - -1L, 2, true);
-        count(wire, new long[] { 83L, 68L, 72L, 73L, 79L, 80L, 69L, 97L, 77L, 82L, 76L, 84L, 66L, 67L, 32L }[pick0], 1, false);
-        random(wire, random, new int[] { 9, 30, 21, 17, 17, 18, 17, 37, 37, 25, 45, 37, 37, 17, 3 }[pick0]);
-        return wire.toByteArray();
     }
 
     private static void expect(String check, boolean passed) {

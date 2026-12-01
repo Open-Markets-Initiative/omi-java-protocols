@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.nasdaq.nsmequities.totalviewplus.itch.v1_0.fields.CanceledSharesField;
+import omi.nasdaq.nsmequities.totalviewplus.itch.v1_0.fields.CancelledSharesField;
 import omi.nasdaq.nsmequities.totalviewplus.itch.v1_0.fields.OrderReferenceNumberField;
 import omi.nasdaq.nsmequities.totalviewplus.itch.v1_0.fields.StockLocateField;
 import omi.nasdaq.nsmequities.totalviewplus.itch.v1_0.fields.TimestampField;
@@ -54,12 +54,12 @@ public final class OrderCancelMessage implements Message {
     /**
      * The number of shares being removed from the display size of the order as the result of a cancellation
      */
-    private final CanceledSharesField canceledShares = new CanceledSharesField();
+    private final CancelledSharesField cancelledShares = new CancelledSharesField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(stockLocate, timestampField, orderReferenceNumber, canceledShares);
+    private final List<Field> fields = List.of(stockLocate, timestampField, orderReferenceNumber, cancelledShares);
 
     private byte[] buffer;
 
@@ -95,10 +95,10 @@ public final class OrderCancelMessage implements Message {
     /**
      * The number of shares being removed from the display size of the order as the result of a cancellation
      *
-     * @return the CanceledShares field
+     * @return the CancelledShares field
      */
-    public CanceledSharesField canceledShares() {
-        return canceledShares;
+    public CancelledSharesField cancelledShares() {
+        return cancelledShares;
     }
 
     @Override
@@ -160,7 +160,7 @@ public final class OrderCancelMessage implements Message {
             return false;
         }
         cursor += OrderReferenceNumberField.BYTE_LENGTH;
-        return canceledShares.parse(data, cursor);
+        return cancelledShares.parse(data, cursor);
     }
 
     @Override
@@ -170,7 +170,7 @@ public final class OrderCancelMessage implements Message {
         cursor = stockLocate.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
         cursor = orderReferenceNumber.encode(data, cursor);
-        cursor = canceledShares.encode(data, cursor);
+        cursor = cancelledShares.encode(data, cursor);
         return cursor;
     }
 
@@ -254,7 +254,7 @@ public final class OrderCancelMessage implements Message {
             case "StockLocate" -> Optional.of(stockLocate);
             case "Timestamp" -> Optional.of(timestampField);
             case "OrderReferenceNumber" -> Optional.of(orderReferenceNumber);
-            case "CanceledShares" -> Optional.of(canceledShares);
+            case "CancelledShares" -> Optional.of(cancelledShares);
             default -> Optional.empty();
         };
     }

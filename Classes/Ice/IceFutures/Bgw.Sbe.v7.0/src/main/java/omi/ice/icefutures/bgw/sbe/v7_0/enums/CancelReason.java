@@ -47,7 +47,12 @@ public enum CancelReason {
     /**
      * CanceledForMarket
      */
-    CANCELED_FOR_MARKET((short) 31, "CanceledForMarket");
+    CANCELED_FOR_MARKET((short) 31, "CanceledForMarket"),
+
+    /**
+     * cancelReason
+     */
+    NO_VALUE((short) 255, "cancelReason");
 
     private final short wire;
 
@@ -92,6 +97,7 @@ public enum CancelReason {
             case 27 -> Optional.of(CANCELED_FOR_IOC);
             case 28 -> Optional.of(CANCELED_FOR_FOK);
             case 31 -> Optional.of(CANCELED_FOR_MARKET);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

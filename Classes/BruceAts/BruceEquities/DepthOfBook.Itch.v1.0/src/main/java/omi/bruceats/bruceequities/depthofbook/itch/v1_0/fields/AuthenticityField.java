@@ -8,7 +8,7 @@ import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.FieldKind;
 import omi.bruceats.bruceequities.depthofbook.itch.v1_0.types.PrintOptions;
 
 /**
- * Flags whether the issue is treated by the Bruce ATS as a live/production symbol or a test symbol
+ * Flags whether an issue is treated by Bruce ATS as a live/production symbol or a test symbol
  */
 public final class AuthenticityField extends Field {
 

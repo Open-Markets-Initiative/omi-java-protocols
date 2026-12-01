@@ -17,7 +17,12 @@ public enum SubLiquidityIndicator {
     /**
      * Qualifying Market Turner order
      */
-    QUALIFYING_MARKET_TURNER_ORDER('U', "Qualifying Market Turner order");
+    QUALIFYING_MARKET_TURNER_ORDER('U', "Qualifying Market Turner order"),
+
+    /**
+     * Normal
+     */
+    NORMAL('N', "Normal");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum SubLiquidityIndicator {
         return switch (wire) {
             case 'C' -> Optional.of(CARRIED_ORDER_INDICATOR);
             case 'U' -> Optional.of(QUALIFYING_MARKET_TURNER_ORDER);
+            case 'N' -> Optional.of(NORMAL);
             default -> Optional.empty();
         };
     }

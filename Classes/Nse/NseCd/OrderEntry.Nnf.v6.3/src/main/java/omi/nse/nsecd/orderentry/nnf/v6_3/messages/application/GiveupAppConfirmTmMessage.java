@@ -35,7 +35,7 @@ public final class GiveupAppConfirmTmMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 66, 1, 81, 1 };
+    private static final int[] PADDING = { 55, 1, 66, 1, 81, 1 };
 
     /**
      * This field contains the reason code for a particular order request rejection or order freeze

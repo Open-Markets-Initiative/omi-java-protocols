@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Product Group Code: e.g. MWE for Hard Red
+ * Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable (5000 Bushels)
  *
  * <p>A 6-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

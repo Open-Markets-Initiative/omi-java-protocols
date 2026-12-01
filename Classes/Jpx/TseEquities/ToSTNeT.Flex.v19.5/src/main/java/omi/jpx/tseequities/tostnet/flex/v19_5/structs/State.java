@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.MarketStateFlagField;
-import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TimeCField;
+import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TimeField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.Field;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.PrintOptions;
@@ -36,12 +36,12 @@ public final class State implements GroupEntry {
     /**
      * Indicates time.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(marketStateFlag, timeC);
+    private final List<Field> fields = List.of(marketStateFlag, time);
 
     private byte[] buffer;
 
@@ -59,10 +59,10 @@ public final class State implements GroupEntry {
     /**
      * Indicates time.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     @Override
@@ -106,7 +106,7 @@ public final class State implements GroupEntry {
             return false;
         }
         cursor += MarketStateFlagField.BYTE_LENGTH;
-        return timeC.parse(data, cursor);
+        return time.parse(data, cursor);
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class State implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = marketStateFlag.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         return cursor;
     }
 
@@ -196,7 +196,7 @@ public final class State implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MarketStateFlag" -> Optional.of(marketStateFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             default -> Optional.empty();
         };
     }

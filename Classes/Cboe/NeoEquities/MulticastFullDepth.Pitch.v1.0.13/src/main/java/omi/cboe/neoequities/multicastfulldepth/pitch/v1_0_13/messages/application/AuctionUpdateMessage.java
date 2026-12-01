@@ -14,7 +14,6 @@ import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.IndicativePr
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.MatchedSharesField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.OrderBookTypeField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.ReferencePriceField;
-import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.ReservedField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.SymbolField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.fields.TimestampField;
 import omi.cboe.neoequities.multicastfulldepth.pitch.v1_0_13.types.Field;
@@ -37,6 +36,13 @@ public final class AuctionUpdateMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Auction Update Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 57, 1 };
 
     /**
      * Time the message was generated.
@@ -89,14 +95,9 @@ public final class AuctionUpdateMessage implements Message {
     private final AuctionOnlyPriceField auctionOnlyPrice = new AuctionOnlyPriceField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, orderBookType, symbol, auctionType, referencePrice, imbalanceQuantity, imbalanceSideIndicator, matchedShares, indicativePrice, auctionOnlyPrice, reserved);
+    private final List<Field> fields = List.of(timestampField, orderBookType, symbol, auctionType, referencePrice, imbalanceQuantity, imbalanceSideIndicator, matchedShares, indicativePrice, auctionOnlyPrice);
 
     private byte[] buffer;
 
@@ -192,15 +193,6 @@ public final class AuctionUpdateMessage implements Message {
         return auctionOnlyPrice;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -219,7 +211,7 @@ public final class AuctionUpdateMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -288,7 +280,8 @@ public final class AuctionUpdateMessage implements Message {
             return false;
         }
         cursor += AuctionOnlyPriceField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -305,7 +298,12 @@ public final class AuctionUpdateMessage implements Message {
         cursor = matchedShares.encode(data, cursor);
         cursor = indicativePrice.encode(data, cursor);
         cursor = auctionOnlyPrice.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 58) {
+            System.arraycopy(buffer, 57, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -396,7 +394,6 @@ public final class AuctionUpdateMessage implements Message {
             case "MatchedShares" -> Optional.of(matchedShares);
             case "IndicativePrice" -> Optional.of(indicativePrice);
             case "AuctionOnlyPrice" -> Optional.of(auctionOnlyPrice);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

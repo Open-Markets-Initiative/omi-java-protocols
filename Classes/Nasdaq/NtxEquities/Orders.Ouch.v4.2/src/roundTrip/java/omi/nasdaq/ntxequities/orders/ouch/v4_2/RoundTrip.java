@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AcceptedMessage;
-import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCanceledMessage;
+import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCancelledMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.BrokenTradeMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelOrderMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelPendingMessage;
@@ -44,7 +44,7 @@ public final class RoundTrip {
 
     public static void main(String[] args) {
         check(AcceptedMessage::new);
-        check(AiqCanceledMessage::new);
+        check(AiqCancelledMessage::new);
         check(BrokenTradeMessage::new);
         check(CancelOrderMessage::new);
         check(CancelPendingMessage::new);
@@ -188,7 +188,7 @@ public final class RoundTrip {
         } else if (pick0 == 3) {
             random(wire, random, 27);
         } else if (pick0 == 4) {
-            random(wire, random, 36);
+            random(wire, random, 37);
         } else if (pick0 == 5) {
             random(wire, random, 39);
         } else if (pick0 == 6) {

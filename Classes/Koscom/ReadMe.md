@@ -5,7 +5,7 @@
 
 | Division | [Protocol][Omi.Koscom.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Koscom.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [MdcsRealtime][MdcsRealtime.Consolidator] | [Koscom][Koscom.MdcsRealtime.Koscom] | [Exture][Omi.Encoding.Exture] | [1.20][Koscom.MdcsRealtime.Koscom.Exture.v1.20.Parser] | 5/26/2022 | 43,920 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Koscom.MdcsRealtime.Koscom.Exture.v1.20.Url] |
+| [MdcsRealtime][MdcsRealtime.Consolidator] | [Koscom][Koscom.MdcsRealtime.Koscom] | [Exture][Omi.Encoding.Exture] | [1.20][Koscom.MdcsRealtime.Koscom.Exture.v1.20.Parser] | 5/26/2022 | 43,999 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Koscom.MdcsRealtime.Koscom.Exture.v1.20.Url] |
 
 
 <p align="center"><a href="https://www.koscom.co.kr" title="Koscom Co., Ltd. Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/koscom" title="Koscom Co., Ltd. on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Koscom" title="Koscom Co., Ltd. on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>

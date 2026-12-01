@@ -30,9 +30,9 @@ public enum BidCondition {
     SIMPLE_AUCTION('S', "Simple Market Auction Or Timer In Progress"),
 
     /**
-     * Complex Auction In Progress
+     * Complex Auction or cPRIME auction in Progress
      */
-    COMPLEX_AUCTION('C', "Complex Auction In Progress"),
+    COMPLEX_AUCTION('C', "Complex Auction or cPRIME auction in Progress"),
 
     /**
      * Simple Market Protections Strategy Match Blocked

@@ -6,8 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.EventTypeOrderBookEventTypeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.InstrumentIdField;
+import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.OrderBookEventTypeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.types.Field;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.types.Message;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.types.PrintOptions;
@@ -37,12 +37,12 @@ public final class OrderBookEvent implements Message {
     /**
      * Type/Kind of book event
      */
-    private final EventTypeOrderBookEventTypeField eventTypeOrderBookEventType = new EventTypeOrderBookEventTypeField();
+    private final OrderBookEventTypeField orderBookEventType = new OrderBookEventTypeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, eventTypeOrderBookEventType);
+    private final List<Field> fields = List.of(instrumentId, orderBookEventType);
 
     private byte[] buffer;
 
@@ -60,10 +60,10 @@ public final class OrderBookEvent implements Message {
     /**
      * Type/Kind of book event
      *
-     * @return the EventTypeOrderBookEventType field
+     * @return the OrderBookEventType field
      */
-    public EventTypeOrderBookEventTypeField eventTypeOrderBookEventType() {
-        return eventTypeOrderBookEventType;
+    public OrderBookEventTypeField orderBookEventType() {
+        return orderBookEventType;
     }
 
     @Override
@@ -117,7 +117,7 @@ public final class OrderBookEvent implements Message {
             return false;
         }
         cursor += InstrumentIdField.BYTE_LENGTH;
-        return eventTypeOrderBookEventType.parse(data, cursor);
+        return orderBookEventType.parse(data, cursor);
     }
 
     @Override
@@ -125,7 +125,7 @@ public final class OrderBookEvent implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = instrumentId.encode(data, cursor);
-        cursor = eventTypeOrderBookEventType.encode(data, cursor);
+        cursor = orderBookEventType.encode(data, cursor);
         return cursor;
     }
 
@@ -207,7 +207,7 @@ public final class OrderBookEvent implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "InstrumentId" -> Optional.of(instrumentId);
-            case "EventTypeOrderBookEventType" -> Optional.of(eventTypeOrderBookEventType);
+            case "OrderBookEventType" -> Optional.of(orderBookEventType);
             default -> Optional.empty();
         };
     }

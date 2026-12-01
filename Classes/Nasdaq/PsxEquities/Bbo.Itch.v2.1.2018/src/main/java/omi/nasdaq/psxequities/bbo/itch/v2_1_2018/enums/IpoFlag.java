@@ -12,12 +12,12 @@ public enum IpoFlag {
     /**
      * NASDAQ listed instrument is set up as a new IPO security
      */
-    NASDAQ_LISTED_INSTRUMENT_Y('Y', "NASDAQ listed instrument is set up as a new IPO security"),
+    NEW_IPO_SECURITY('Y', "NASDAQ listed instrument is set up as a new IPO security"),
 
     /**
      * NASDAQ listed instrument is not set up as a new IPO security
      */
-    NASDAQ_LISTED_INSTRUMENT_N('N', "NASDAQ listed instrument is not set up as a new IPO security"),
+    NOT_NEW_IPO_SECURITY('N', "NASDAQ listed instrument is not set up as a new IPO security"),
 
     /**
      * Not available
@@ -59,8 +59,8 @@ public enum IpoFlag {
      */
     public static Optional<IpoFlag> fromWire(char wire) {
         return switch (wire) {
-            case 'Y' -> Optional.of(NASDAQ_LISTED_INSTRUMENT_Y);
-            case 'N' -> Optional.of(NASDAQ_LISTED_INSTRUMENT_N);
+            case 'Y' -> Optional.of(NEW_IPO_SECURITY);
+            case 'N' -> Optional.of(NOT_NEW_IPO_SECURITY);
             case ' ' -> Optional.of(NA);
             default -> Optional.empty();
         };

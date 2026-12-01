@@ -21,14 +21,14 @@ public final class NumberStreamIdsField extends Field {
      */
     public static final String NAME = "NumberStreamIds";
 
-    private short value;
+    private byte value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public short value() {
+    public byte value() {
         return value;
     }
 
@@ -37,7 +37,7 @@ public final class NumberStreamIdsField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(short value) {
+    public void value(byte value) {
         this.value = value;
         markSet(true);
     }
@@ -49,7 +49,7 @@ public final class NumberStreamIdsField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.SIGNED_INTEGER;
     }
 
     @Override
@@ -63,7 +63,7 @@ public final class NumberStreamIdsField extends Field {
             return false;
         }
 
-        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
+        this.value = (byte) ByteOps.signed(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -78,7 +78,7 @@ public final class NumberStreamIdsField extends Field {
     @Override
     public void reset() {
         super.reset();
-        this.value = (short) 0;
+        this.value = (byte) 0;
     }
 
     @Override

@@ -25,7 +25,7 @@ public final class AggressiveSidePurgeRequest implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 56;
+    public static final int BYTE_LENGTH = 55;
 
     /**
      * This message's declared name.
@@ -37,7 +37,7 @@ public final class AggressiveSidePurgeRequest implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 0, 8, 46, 10 };
+    private static final int[] PADDING = { 0, 8, 45, 10 };
 
     /**
      * Four character NSCC MPID of the Firm
@@ -205,8 +205,8 @@ public final class AggressiveSidePurgeRequest implements Message {
         cursor = symbolId.encode(data, cursor);
         cursor = purgeInstructions.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        if (buffer != null && buffer.length >= 56) {
-            System.arraycopy(buffer, 46, data, cursor, 10); // padding
+        if (buffer != null && buffer.length >= 55) {
+            System.arraycopy(buffer, 45, data, cursor, 10); // padding
         } else {
             Arrays.fill(data, cursor, cursor + 10, (byte) 0); // padding
         }

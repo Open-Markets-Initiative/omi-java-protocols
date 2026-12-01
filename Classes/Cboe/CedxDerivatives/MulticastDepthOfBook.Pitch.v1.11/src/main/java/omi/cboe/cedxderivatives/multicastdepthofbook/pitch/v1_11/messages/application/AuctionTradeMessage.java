@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.AuctionIdField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ExecutionIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.TimeOffsetField;
@@ -27,7 +27,7 @@ public final class AuctionTradeMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 34;
+    public static final int BYTE_LENGTH = 36;
 
     /**
      * This message's declared name.
@@ -57,7 +57,7 @@ public final class AuctionTradeMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      */
-    private final ContractsShortField contractsShort = new ContractsShortField();
+    private final ContractsLongField contractsLong = new ContractsLongField();
 
     /**
      * Execution Flags
@@ -67,7 +67,7 @@ public final class AuctionTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(auctionId), List.<Field>of(executionId), List.<Field>of(price), List.<Field>of(contractsShort), executionFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(auctionId), List.<Field>of(executionId), List.<Field>of(price), List.<Field>of(contractsLong), executionFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -112,10 +112,10 @@ public final class AuctionTradeMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      *
-     * @return the ContractsShort field
+     * @return the ContractsLong field
      */
-    public ContractsShortField contractsShort() {
-        return contractsShort;
+    public ContractsLongField contractsLong() {
+        return contractsLong;
     }
 
     /**
@@ -190,10 +190,10 @@ public final class AuctionTradeMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        if (!contractsShort.parse(data, cursor)) {
+        if (!contractsLong.parse(data, cursor)) {
             return false;
         }
-        cursor += ContractsShortField.BYTE_LENGTH;
+        cursor += ContractsLongField.BYTE_LENGTH;
         return executionFlags.parseFrom(data, cursor, end);
     }
 
@@ -205,7 +205,7 @@ public final class AuctionTradeMessage implements Message {
         cursor = auctionId.encode(data, cursor);
         cursor = executionId.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = contractsShort.encode(data, cursor);
+        cursor = contractsLong.encode(data, cursor);
         cursor = executionFlags.encode(data, cursor);
         return cursor;
     }
@@ -292,7 +292,7 @@ public final class AuctionTradeMessage implements Message {
             case "AuctionId" -> Optional.of(auctionId);
             case "ExecutionId" -> Optional.of(executionId);
             case "Price" -> Optional.of(price);
-            case "ContractsShort" -> Optional.of(contractsShort);
+            case "ContractsLong" -> Optional.of(contractsLong);
             default -> Optional.empty();
         };
     }

@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.AdapBlocksField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.AdapFlagsField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.LastUpdateTimestampField;
-import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.ReservedField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.fields.SymbolField;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.groups.AdapBlockEntry;
 import omi.cboe.bzxequities.summarydepth.csdp.v1_0_4.groups.AdapBlockList;
@@ -50,11 +50,6 @@ public final class AdapMessage implements Message {
     private final AdapFlagsField adapFlags = new AdapFlagsField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * Number of ADAP Blocks to follow
      */
     private final AdapBlocksField adapBlocks = new AdapBlocksField();
@@ -67,7 +62,7 @@ public final class AdapMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(lastUpdateTimestamp, symbol, adapFlags, reserved, adapBlocks);
+    private final List<Field> fields = List.of(lastUpdateTimestamp, symbol, adapFlags, adapBlocks);
 
     private byte[] buffer;
 
@@ -98,15 +93,6 @@ public final class AdapMessage implements Message {
      */
     public AdapFlagsField adapFlags() {
         return adapFlags;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     /**
@@ -147,7 +133,28 @@ public final class AdapMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public int[] padding() {
-        return new int[0];
+        IntStream.Builder runs = IntStream.builder();
+        padding(runs, 0);
+        return runs.build().toArray();
+    }
+
+    /**
+     * Adds the declared padding runs, as offset and length pairs.
+     *
+     * @param runs   the destination
+     * @param offset the offset of this class's first byte, relative to the start of the message
+     * @return the offset just past this class's last byte
+     */
+    public int padding(IntStream.Builder runs, int offset) {
+        int cursor = offset;
+        cursor += 8;
+        cursor += 8;
+        cursor += 1;
+        runs.add(cursor).add(1);
+        cursor += 1;
+        cursor += 1;
+        cursor += adapBlock.byteLength();
+        return cursor;
     }
 
     @Override
@@ -188,10 +195,7 @@ public final class AdapMessage implements Message {
             return false;
         }
         cursor += AdapFlagsField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!adapBlocks.parse(data, cursor)) {
             return false;
         }
@@ -215,7 +219,12 @@ public final class AdapMessage implements Message {
         cursor = lastUpdateTimestamp.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = adapFlags.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 18) {
+            System.arraycopy(buffer, 17, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = adapBlocks.encode(data, cursor);
         cursor = adapBlock.encode(data, cursor);
         return cursor;
@@ -301,9 +310,6 @@ public final class AdapMessage implements Message {
         if (!adapFlags.isDecoded()) {
             return Optional.of(adapFlags);
         }
-        if (!reserved.isDecoded()) {
-            return Optional.of(reserved);
-        }
         if (!adapBlocks.isDecoded()) {
             return Optional.of(adapBlocks);
         }
@@ -324,7 +330,6 @@ public final class AdapMessage implements Message {
             case "LastUpdateTimestamp" -> Optional.of(lastUpdateTimestamp);
             case "Symbol" -> Optional.of(symbol);
             case "AdapFlags" -> Optional.of(adapFlags);
-            case "Reserved" -> Optional.of(reserved);
             case "AdapBlocks" -> Optional.of(adapBlocks);
             default -> Optional.empty();
         };

@@ -5,8 +5,8 @@ import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.MarketDataReques
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.Negotiate;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SecurityListRequest;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SecurityStatusRequest;
-import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.SubscriberHeartbeat;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.application.Terminate;
+import omi.cme.globex.sessionmgmt.sbe.v0_2.messages.session.SubscriberHeartbeat;
 import omi.cme.globex.sessionmgmt.sbe.v0_2.types.Message;
 
 /**

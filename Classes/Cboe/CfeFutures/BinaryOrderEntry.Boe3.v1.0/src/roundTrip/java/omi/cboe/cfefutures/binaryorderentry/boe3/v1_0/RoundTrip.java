@@ -4,35 +4,35 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.NewOrderMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderCancelledMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderExecutionMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderModifiedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeOrdersMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteCancelledMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteExecutionMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteRestatedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateRejectedMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskAcknowledgementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasQuoteRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TradeCancelOrCorrectMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceQuoteRestatementMessage;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceRestatementMessage;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.CancelRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.NewOrder;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderCancelled;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderExecution;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderModified;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeOrders;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteCancelled;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteExecution;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteRestated;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdate;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdateRejected;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRisk;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRiskAcknowledgement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasQuoteRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TasRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.TradeCancelOrCorrect;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceQuoteRestatement;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.VarianceRestatement;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.ClientHeartbeat;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LoginRequestMessage;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LoginResponseMessage;
@@ -52,38 +52,38 @@ public final class RoundTrip {
     }
 
     public static void main(String[] args) {
-        check(CancelOrderMessage::new);
-        check(CancelRejectedMessage::new);
+        check(CancelOrder::new);
+        check(CancelRejected::new);
         checkGrouped(LoginRequestMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         checkGrouped(LoginResponseMessage::new, RoundTrip::wire1, true, true, true, 1, 0);
         check(LogoutResponseMessage::new);
-        check(MassCancelAcknowledgementMessage::new);
-        check(MassCancelOrderMessage::new);
-        check(MassCancelRejectedMessage::new);
-        check(ModifyOrderMessage::new);
-        check(ModifyRejectedMessage::new);
-        check(NewOrderMessage::new);
-        check(OrderAcknowledgementMessage::new);
-        check(OrderCancelledMessage::new);
-        check(OrderExecutionMessage::new);
-        check(OrderModifiedMessage::new);
-        check(OrderRejectedMessage::new);
-        check(PurgeAcknowledgementMessage::new);
-        checkGrouped(PurgeOrdersMessage::new, RoundTrip::wire2, true, true, true, 1, 0);
-        check(PurgeRejectedMessage::new);
-        check(QuoteCancelledMessage::new);
-        check(QuoteExecutionMessage::new);
-        check(QuoteRestatedMessage::new);
-        checkGrouped(QuoteUpdateAcknowledgementMessage::new, RoundTrip::wire3, true, true, true, 1, 0);
-        checkGrouped(QuoteUpdateMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
-        check(QuoteUpdateRejectedMessage::new);
-        check(ResetRiskAcknowledgementMessage::new);
-        check(ResetRiskMessage::new);
-        check(TasQuoteRestatementMessage::new);
-        check(TasRestatementMessage::new);
-        check(TradeCancelOrCorrectMessage::new);
-        check(VarianceQuoteRestatementMessage::new);
-        check(VarianceRestatementMessage::new);
+        check(MassCancelAcknowledgement::new);
+        check(MassCancelOrder::new);
+        check(MassCancelRejected::new);
+        check(ModifyOrder::new);
+        check(ModifyRejected::new);
+        check(NewOrder::new);
+        check(OrderAcknowledgement::new);
+        check(OrderCancelled::new);
+        check(OrderExecution::new);
+        check(OrderModified::new);
+        check(OrderRejected::new);
+        check(PurgeAcknowledgement::new);
+        check(PurgeOrders::new);
+        check(PurgeRejected::new);
+        check(QuoteCancelled::new);
+        check(QuoteExecution::new);
+        check(QuoteRestated::new);
+        checkGrouped(QuoteUpdate::new, RoundTrip::wire2, true, true, true, 1, 0);
+        checkGrouped(QuoteUpdateAcknowledgement::new, RoundTrip::wire3, true, true, true, 1, 0);
+        check(QuoteUpdateRejected::new);
+        check(ResetRisk::new);
+        check(ResetRiskAcknowledgement::new);
+        check(TasQuoteRestatement::new);
+        check(TasRestatement::new);
+        check(TradeCancelOrCorrect::new);
+        check(VarianceQuoteRestatement::new);
+        check(VarianceRestatement::new);
         check(LogoutRequest::new);
         check(ClientHeartbeat::new);
         check(ReplayComplete::new);
@@ -192,7 +192,7 @@ public final class RoundTrip {
         random(wire, random, 4);
         random(wire, random, 10);
         random(wire, random, 1);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 4);
@@ -205,7 +205,7 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 60);
         random(wire, random, 4);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 1);
             random(wire, random, 4);
@@ -214,40 +214,6 @@ public final class RoundTrip {
     }
 
     private static byte[] wire2(Random random, int entries, long count) {
-        ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        random(wire, random, 20);
-        random(wire, random, 4);
-        random(wire, random, 6);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 1);
-        random(wire, random, 11);
-        random(wire, random, 1);
-        random(wire, random, 18);
-        count(wire, count, 1, true);
-        for (int entry0 = 0; entry0 < entries; entry0++) {
-            random(wire, random, 2);
-        }
-        return wire.toByteArray();
-    }
-
-    private static byte[] wire3(Random random, int entries, long count) {
-        ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        random(wire, random, 8);
-        random(wire, random, 16);
-        random(wire, random, 8);
-        count(wire, count, 1, true);
-        for (int entry0 = 0; entry0 < entries; entry0++) {
-            random(wire, random, 8);
-            random(wire, random, 1);
-            random(wire, random, 1);
-        }
-        return wire.toByteArray();
-    }
-
-    private static byte[] wire4(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 16);
         random(wire, random, 4);
@@ -260,13 +226,27 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 18);
         random(wire, random, 1);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             random(wire, random, 6);
             random(wire, random, 1);
             random(wire, random, 1);
             random(wire, random, 8);
             random(wire, random, 4);
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire3(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 8);
+        random(wire, random, 16);
+        random(wire, random, 8);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 8);
+            random(wire, random, 1);
+            random(wire, random, 1);
         }
         return wire.toByteArray();
     }

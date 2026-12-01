@@ -8,7 +8,7 @@ import omi.cme.globex.derived.sbe.v12_0.types.ByteOps;
 import omi.cme.globex.derived.sbe.v12_0.types.Message;
 
 /**
- * Walks a Udp Packet: its headers, then each Message until its bytes run out, selected through {@link MessagePayloadDispatch}.
+ * Walks a Udp Packet: its headers, then each Mdp3 Message until its bytes run out, selected through {@link Mdp3MessagePayloadDispatch}.
  */
 public final class PacketDecoder {
 
@@ -99,7 +99,7 @@ public final class PacketDecoder {
             int frameEnd = position + (int) size;
 
             long templateId = ByteOps.unsigned(data, position + 4, 2, true);
-            Optional<Message> selected = MessagePayloadDispatch.decode(templateId, data, position + MESSAGE_HEADER_LENGTH, frameEnd);
+            Optional<Message> selected = Mdp3MessagePayloadDispatch.decode(templateId, data, position + MESSAGE_HEADER_LENGTH, frameEnd);
             if (selected.isPresent()) {
                 Message message = selected.get();
                 if (!message.isDecoded()) {

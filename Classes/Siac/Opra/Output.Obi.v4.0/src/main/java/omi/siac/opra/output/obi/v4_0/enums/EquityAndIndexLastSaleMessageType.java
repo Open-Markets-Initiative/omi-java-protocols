@@ -117,7 +117,107 @@ public enum EquityAndIndexLastSaleMessageType {
     /**
      * Transaction is Trade Through Exempt. The transaction should be treated like a regular sale.
      */
-    XMPT('X', "Transaction is Trade Through Exempt. The transaction should be treated like a regular sale.");
+    XMPT('X', "Transaction is Trade Through Exempt. The transaction should be treated like a regular sale."),
+
+    /**
+     * Single Leg Auction Non ISO
+     */
+    SLAN('a', "Single Leg Auction Non ISO"),
+
+    /**
+     * Single Leg Auction ISO
+     */
+    SLAI('b', "Single Leg Auction ISO"),
+
+    /**
+     * Single Leg Cross Non ISO
+     */
+    SLCN('c', "Single Leg Cross Non ISO"),
+
+    /**
+     * Single Leg Cross ISO
+     */
+    SCLI('d', "Single Leg Cross ISO"),
+
+    /**
+     * Single Leg Floor Trade
+     */
+    SLFT('e', "Single Leg Floor Trade"),
+
+    /**
+     * Multi Leg auto-electronic trade
+     */
+    MLET('f', "Multi Leg auto-electronic trade"),
+
+    /**
+     * Multi Leg Auction
+     */
+    MLAT('g', "Multi Leg Auction"),
+
+    /**
+     * Multi Leg Cross
+     */
+    MLCT('h', "Multi Leg Cross"),
+
+    /**
+     * Multi Leg floor trade
+     */
+    MLFT('i', "Multi Leg floor trade"),
+
+    /**
+     * Multi Leg auto-electronic trade against single leg(s)
+     */
+    MESL('j', "Multi Leg auto-electronic trade against single leg(s)"),
+
+    /**
+     * Stock Options Auction
+     */
+    TLAT('k', "Stock Options Auction"),
+
+    /**
+     * Multi Leg Auction against single leg(s)
+     */
+    MASL('l', "Multi Leg Auction against single leg(s)"),
+
+    /**
+     * Multi Leg floor trade against single leg(s)
+     */
+    MFSL('m', "Multi Leg floor trade against single leg(s)"),
+
+    /**
+     * Stock Options auto-electronic trade
+     */
+    TLET('n', "Stock Options auto-electronic trade"),
+
+    /**
+     * Stock Options Cross
+     */
+    TLCT('o', "Stock Options Cross"),
+
+    /**
+     * Stock Options floor trade
+     */
+    TLFT('p', "Stock Options floor trade"),
+
+    /**
+     * Stock Options auto-electronic trade against single leg(s)
+     */
+    TESL('q', "Stock Options auto-electronic trade against single leg(s)"),
+
+    /**
+     * Stock Options Auction against single leg(s)
+     */
+    TASL('r', "Stock Options Auction against single leg(s)"),
+
+    /**
+     * Stock Options floor trade against single leg(s)
+     */
+    TFSL('s', "Stock Options floor trade against single leg(s)"),
+
+    /**
+     * Multi Leg Floor Trade of Proprietary Products
+     */
+    CBMO('t', "Multi Leg Floor Trade of Proprietary Products");
 
     private final char wire;
 
@@ -176,6 +276,26 @@ public enum EquityAndIndexLastSaleMessageType {
             case 'S' -> Optional.of(ISOI);
             case 'T' -> Optional.of(BNMT);
             case 'X' -> Optional.of(XMPT);
+            case 'a' -> Optional.of(SLAN);
+            case 'b' -> Optional.of(SLAI);
+            case 'c' -> Optional.of(SLCN);
+            case 'd' -> Optional.of(SCLI);
+            case 'e' -> Optional.of(SLFT);
+            case 'f' -> Optional.of(MLET);
+            case 'g' -> Optional.of(MLAT);
+            case 'h' -> Optional.of(MLCT);
+            case 'i' -> Optional.of(MLFT);
+            case 'j' -> Optional.of(MESL);
+            case 'k' -> Optional.of(TLAT);
+            case 'l' -> Optional.of(MASL);
+            case 'm' -> Optional.of(MFSL);
+            case 'n' -> Optional.of(TLET);
+            case 'o' -> Optional.of(TLCT);
+            case 'p' -> Optional.of(TLFT);
+            case 'q' -> Optional.of(TESL);
+            case 'r' -> Optional.of(TASL);
+            case 's' -> Optional.of(TFSL);
+            case 't' -> Optional.of(CBMO);
             default -> Optional.empty();
         };
     }

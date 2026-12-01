@@ -7,7 +7,7 @@ import omi.nse.nsecd.orderentry.nnf.v6_3.types.FieldKind;
 import omi.nse.nsecd.orderentry.nnf.v6_3.types.PrintOptions;
 
 /**
- * This field should contain one of the following two book types. ‘1’ – Regular lot order ‘2’ – Special terms order
+ * This field should contain the type of order
  */
 public final class BookTypeField extends Field {
 

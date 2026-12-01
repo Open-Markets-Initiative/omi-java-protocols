@@ -45,7 +45,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `CancelOrderRequestMessage` | `messages.application` |  | 99 |
-| `CancelOrderResponse` | `messages.application` |  | 66 |
+| `CancelOrderResponse` | `messages.application` |  | 76 |
 | `CancelReduceSizeOrderNotification` | `messages.application` |  | 102 |
 | `ComplexExecutionNotification` | `messages.application` |  | 93 |
 | `MassCancelRequest` | `messages.application` |  | 86 |
@@ -59,7 +59,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `OrderStatusUpdateNotification` | `messages.application` |  | 53 |
 | `SimpleExecutionNotification` | `messages.application` |  | 159 |
 | `StrategyCreationRequest` | `messages.application` |  | 74 |
-| `StrategyCreationResponseMessage` | `messages.application` |  | 70 |
+| `StrategyCreationResponseMessage` | `messages.application` |  | 54 |
 | `SystemStateNotificationMessage` | `messages.application` |  | 26 |
 
 ## Verification

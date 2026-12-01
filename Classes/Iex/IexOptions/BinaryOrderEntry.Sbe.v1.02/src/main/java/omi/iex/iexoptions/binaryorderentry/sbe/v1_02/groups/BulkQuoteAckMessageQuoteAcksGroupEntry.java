@@ -8,7 +8,7 @@ import java.util.Optional;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.AckTypeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.InstrumentIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyQuantityZeroOptionalField;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.OrderQtyOptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.PricePrice4OptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ReasonCodeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.SideField;
@@ -66,7 +66,7 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
     /**
      * Order quantity
      */
-    private final OrderQtyQuantityZeroOptionalField orderQtyQuantityZeroOptional = new OrderQtyQuantityZeroOptionalField();
+    private final OrderQtyOptionalField orderQtyOptional = new OrderQtyOptionalField();
 
     /**
      * reasonCode
@@ -76,7 +76,7 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, side, orderId, ackType, pricePrice4Optional, orderQtyQuantityZeroOptional, reasonCode);
+    private final List<Field> fields = List.of(instrumentId, side, orderId, ackType, pricePrice4Optional, orderQtyOptional, reasonCode);
 
     private byte[] buffer;
 
@@ -130,10 +130,10 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
     /**
      * Order quantity
      *
-     * @return the OrderQtyQuantityZeroOptional field
+     * @return the OrderQtyOptional field
      */
-    public OrderQtyQuantityZeroOptionalField orderQtyQuantityZeroOptional() {
-        return orderQtyQuantityZeroOptional;
+    public OrderQtyOptionalField orderQtyOptional() {
+        return orderQtyOptional;
     }
 
     /**
@@ -280,10 +280,10 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
             cursor += PricePrice4OptionalField.BYTE_LENGTH;
         }
         if (known >= 22) {
-            if (!orderQtyQuantityZeroOptional.parse(data, cursor)) {
+            if (!orderQtyOptional.parse(data, cursor)) {
                 return false;
             }
-            cursor += OrderQtyQuantityZeroOptionalField.BYTE_LENGTH;
+            cursor += OrderQtyOptionalField.BYTE_LENGTH;
         }
         if (known >= 23) {
             if (!reasonCode.parse(data, cursor)) {
@@ -320,7 +320,7 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
             cursor = pricePrice4Optional.encode(data, cursor);
         }
         if (known >= 22) {
-            cursor = orderQtyQuantityZeroOptional.encode(data, cursor);
+            cursor = orderQtyOptional.encode(data, cursor);
         }
         if (known >= 23) {
             cursor = reasonCode.encode(data, cursor);
@@ -415,7 +415,7 @@ public final class BulkQuoteAckMessageQuoteAcksGroupEntry implements GroupEntry 
             case "OrderId" -> Optional.of(orderId);
             case "AckType" -> Optional.of(ackType);
             case "PricePrice4Optional" -> Optional.of(pricePrice4Optional);
-            case "OrderQtyQuantityZeroOptional" -> Optional.of(orderQtyQuantityZeroOptional);
+            case "OrderQtyOptional" -> Optional.of(orderQtyOptional);
             case "ReasonCode" -> Optional.of(reasonCode);
             default -> Optional.empty();
         };

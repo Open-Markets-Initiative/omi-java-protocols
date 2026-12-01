@@ -3,16 +3,16 @@ package omi.bruceats.bruceequities.depthofbook.itch.v1_0.enums;
 import java.util.Optional;
 
 /**
- * The current trading state for the issue.
+ * Indicates the current trading state for the stock.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum TradingState {
 
     /**
-     * Halted / Paused in the Bruce ATS
+     * Halted/Paused on the Bruce ATS
      */
-    HALTED('H', "Halted / Paused in the Bruce ATS"),
+    HALTED('H', "Halted/Paused on the Bruce ATS"),
 
     /**
      * Trading on the Bruce ATS

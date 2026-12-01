@@ -134,10 +134,10 @@ public final class RoundTrip {
         random(wire, random, 8);
         random(wire, random, 1);
         random(wire, random, 1);
-        count(wire, count, 1, true);
+        count(wire, count, 1, false);
         for (int entry0 = 0; entry0 < entries; entry0++) {
             int pick0 = random.nextInt(2);
-            count(wire, new long[] { 10L, 18L }[pick0], 1, true);
+            count(wire, new long[] { 10L, 18L }[pick0], 1, false);
             random(wire, random, new int[] { 9, 17 }[pick0]);
         }
         return wire.toByteArray();

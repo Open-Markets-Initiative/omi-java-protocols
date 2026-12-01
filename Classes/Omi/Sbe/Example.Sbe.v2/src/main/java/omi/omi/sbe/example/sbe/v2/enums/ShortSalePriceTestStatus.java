@@ -17,7 +17,12 @@ public enum ShortSalePriceTestStatus {
     /**
      * InEffect
      */
-    IN_EFFECT((short) 1, "InEffect");
+    IN_EFFECT((short) 1, "InEffect"),
+
+    /**
+     * Not set: no source has given a value.
+     */
+    UNSET((short) 255, "Not set: no source has given a value.");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum ShortSalePriceTestStatus {
         return switch (wire) {
             case 0 -> Optional.of(NOT_IN_EFFECT);
             case 1 -> Optional.of(IN_EFFECT);
+            case 255 -> Optional.of(UNSET);
             default -> Optional.empty();
         };
     }

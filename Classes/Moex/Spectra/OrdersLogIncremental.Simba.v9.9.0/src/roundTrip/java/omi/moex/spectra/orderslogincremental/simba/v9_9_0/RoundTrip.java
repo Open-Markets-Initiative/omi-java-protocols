@@ -6,10 +6,10 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.BestPricesMessage;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.EmptyBookMessage;
-import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.HeartbeatMessage;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.OrderExecutionMessage;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.OrderUpdateMessage;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.application.SequenceResetMessage;
+import omi.moex.spectra.orderslogincremental.simba.v9_9_0.messages.session.HeartbeatMessage;
 import omi.moex.spectra.orderslogincremental.simba.v9_9_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

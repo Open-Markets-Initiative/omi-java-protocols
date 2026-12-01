@@ -12,12 +12,12 @@ public enum PriceType {
     /**
      * Strike Price Is Amount
      */
-    STRIKE_PRICE_IS_AMOUNT_0((short) 0, "Strike Price Is Amount"),
+    STRIKE_PRICE_IS_DOLLAR_AMOUNT((short) 0, "Strike Price Is Amount"),
 
     /**
      * Strike Price Is Amount
      */
-    STRIKE_PRICE_IS_AMOUNT_1((short) 1, "Strike Price Is Amount");
+    STRIKE_PRICE_IS_PERCENT_AMOUNT((short) 1, "Strike Price Is Amount");
 
     private final short wire;
 
@@ -54,8 +54,8 @@ public enum PriceType {
      */
     public static Optional<PriceType> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(STRIKE_PRICE_IS_AMOUNT_0);
-            case 1 -> Optional.of(STRIKE_PRICE_IS_AMOUNT_1);
+            case 0 -> Optional.of(STRIKE_PRICE_IS_DOLLAR_AMOUNT);
+            case 1 -> Optional.of(STRIKE_PRICE_IS_PERCENT_AMOUNT);
             default -> Optional.empty();
         };
     }

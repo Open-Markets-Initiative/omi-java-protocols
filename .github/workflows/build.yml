@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-1:
-    name: Build 1 of 10 (Classes/24X/24XEquities/MemoirDepthFeed.Sbe.v1.3 to Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.41.29)
+    name: Build 1 of 10 (Classes/24X/24XEquities/MemoirDepthFeed.Sbe.v1.3 to Classes/Cboe/BzxEquities/BinaryOrderEntry.Boe.v2.4.57)
     runs-on: ubuntu-latest
 
     steps:
@@ -149,9 +149,6 @@ jobs:
           :cboe-bzxequities-binaryorderentry-boe-v2-3:build
           :cboe-bzxequities-binaryorderentry-boe-v2-4-55:build
           :cboe-bzxequities-binaryorderentry-boe-v2-4-57:build
-          :cboe-bzxequities-binaryorderentry-boe3-v1-0-14:build
-          :cboe-bzxequities-multicastdepthofbook-pitch-v2-20-4:build
-          :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-29:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -189,14 +186,8 @@ jobs:
       - name: Test Classes/Cboe/BzxEquities/BinaryOrderEntry.Boe.v2.4.57
         run: gradle --quiet :cboe-bzxequities-binaryorderentry-boe-v2-4-57:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.BinaryOrderEntry.Boe.v2.4.55 -Pstrict
 
-      - name: Test Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.20.4
-        run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-pitch-v2-20-4:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.20.4 -Pstrict
-
-      - name: Test Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.41.29
-        run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-29:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29 -Pstrict
-
   build-2:
-    name: Build 2 of 10 (Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.41.64 to Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.49)
+    name: Build 2 of 10 (Classes/Cboe/BzxEquities/BinaryOrderEntry.Boe3.v1.0.14 to Classes/Cboe/CxaEquities/MulticastDepthOfBook.Spin.v1.0.12)
     runs-on: ubuntu-latest
 
     steps:
@@ -215,6 +206,9 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :cboe-bzxequities-binaryorderentry-boe3-v1-0-14:build
+          :cboe-bzxequities-multicastdepthofbook-pitch-v2-20-4:build
+          :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-29:build
           :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-64:build
           :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-66:build
           :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-81:build
@@ -334,15 +328,15 @@ jobs:
           :cboe-cxaequities-binaryorderentry-boe3-v1-0-20:build
           :cboe-cxaequities-multicastdepthofbook-pitch-v1-0-12:build
           :cboe-cxaequities-multicastdepthofbook-spin-v1-0-12:build
-          :cboe-cxaequities-multicasttopofbook-pitch-v1-0-10:build
-          :cboe-cxaequities-multicasttopofbook-spin-v1-0-10:build
-          :cboe-cxeequities-binaryorderentry-boe-v2-0-30:build
-          :cboe-cxeequities-binaryorderentry-boe-v2-0-33:build
-          :cboe-cxeequities-binaryorderentry-boe-v2-0-41:build
-          :cboe-cxeequities-binaryorderentry-boe-v2-0-49:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.20.4
+        run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-pitch-v2-20-4:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.20.4 -Pstrict
+
+      - name: Test Classes/Cboe/BzxEquities/MulticastDepthOfBook.Pitch.v2.41.29
+        run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-pitch-v2-41-29:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29 -Pstrict
 
       - name: Test Classes/Cboe/BzxEquities/MulticastDepthOfBook.Spin.v2.20.4
         run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-spin-v2-20-4:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Spin.v2.20.4 -Pstrict
@@ -375,7 +369,7 @@ jobs:
         run: gradle --quiet :cboe-cfefutures-multicasttop-pitch-v1-2-22:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.MulticastTop.Pitch.v1.2.22 -Pstrict
 
   build-3:
-    name: Build 3 of 10 (Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.52 to Classes/Cnsx/Cse2/Multicast.Mmd.v1.6)
+    name: Build 3 of 10 (Classes/Cboe/CxaEquities/MulticastTopOfBook.Pitch.v1.0.10 to Classes/Cme/Globex/iLink3.Sbe.v8.6)
     runs-on: ubuntu-latest
 
     steps:
@@ -394,6 +388,12 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :cboe-cxaequities-multicasttopofbook-pitch-v1-0-10:build
+          :cboe-cxaequities-multicasttopofbook-spin-v1-0-10:build
+          :cboe-cxeequities-binaryorderentry-boe-v2-0-30:build
+          :cboe-cxeequities-binaryorderentry-boe-v2-0-33:build
+          :cboe-cxeequities-binaryorderentry-boe-v2-0-41:build
+          :cboe-cxeequities-binaryorderentry-boe-v2-0-49:build
           :cboe-cxeequities-binaryorderentry-boe-v2-0-52:build
           :cboe-cxeequities-binaryorderentry-boe-v2-0-56:build
           :cboe-cxeequities-binaryorderentry-boe-v2-0-57:build
@@ -453,11 +453,6 @@ jobs:
           :cboe-edgxoptions-multicasttop-pitch-v1-2-64:build
           :cboe-edgxoptions-multicasttop-spin-v1-2-54:build
           :cboe-edgxoptions-multicasttop-spin-v1-2-64:build
-          :cboe-gapdetection-pitch-v1:build
-          :cboe-gapdetection-pitch-v2:build
-          :cboe-gapdetection-pitch-v4:build
-          :cboe-gapdetection-pitch-v5:build
-          :cboe-gapdetection-pitch-v6:build
           :cboe-gaprequestproxy-pitch-v1:build
           :cboe-matchnow-gaprequestproxy-pitch-v1-0-13:build
           :cboe-matchnow-gaprequestproxy-pitch-v1-0-14:build
@@ -515,10 +510,6 @@ jobs:
           :cme-globex-ilink3-sbe-v8-4:build
           :cme-globex-ilink3-sbe-v8-5:build
           :cme-globex-ilink3-sbe-v8-6:build
-          :cme-globex-ilink3-sbe-v8-7:build
-          :cme-globex-ilink3-sbe-v8-8:build
-          :cme-globex-ilink3-sbe-v8-9:build
-          :cnsx-cse2-multicast-mmd-v1-6:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -551,7 +542,7 @@ jobs:
         run: gradle --quiet :cme-globex-ilink3-sbe-v8-5:captureTest -Pcapture=omi-data-packets/Cme/Globex.iLink3.Sbe.v8.5 -Pstrict
 
   build-4:
-    name: Build 4 of 10 (Classes/Cnsx/Cse2/Retransmission.Mmd.v1.6 to Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.45)
+    name: Build 4 of 10 (Classes/Cme/Globex/iLink3.Sbe.v8.7 to Classes/Hkex/HkexSecurities/Index.Omd.v1.46)
     runs-on: ubuntu-latest
 
     steps:
@@ -570,6 +561,10 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :cme-globex-ilink3-sbe-v8-7:build
+          :cme-globex-ilink3-sbe-v8-8:build
+          :cme-globex-ilink3-sbe-v8-9:build
+          :cnsx-cse2-multicast-mmd-v1-6:build
           :cnsx-cse2-retransmission-mmd-v1-6:build
           :coinbase-coinbasederivatives-marketdataapi-sbe-v1-2:build
           :coinbase-coinbasederivatives-marketdataapi-sbe-v1-3:build
@@ -676,8 +671,6 @@ jobs:
           :finra-finraorf-tdds-dfi-v2-1:build
           :gpw-wse-streambbo-wats-v1-7-6-20:build
           :gpw-wse-streamfulldepth-wats-v1-7-6-20:build
-          :hkex-gapdetection-omd-v1:build
-          :hkex-gapdetection-omd-v2:build
           :hkex-hkexsecurities-fulltick-omd-v1-44:build
           :hkex-hkexsecurities-fulltick-omd-v1-45:build
           :hkex-hkexsecurities-fulltick-omd-v1-46:build
@@ -690,11 +683,6 @@ jobs:
           :hkex-hkexsecurities-index-omd-v1-44:build
           :hkex-hkexsecurities-index-omd-v1-45:build
           :hkex-hkexsecurities-index-omd-v1-46:build
-          :hkex-hkexsecurities-indexrefresh-omd-v1-44:build
-          :hkex-hkexsecurities-indexrefresh-omd-v1-45:build
-          :hkex-hkexsecurities-indexrefresh-omd-v1-46:build
-          :hkex-hkexsecurities-indexretrans-omd-v1-44:build
-          :hkex-hkexsecurities-indexretrans-omd-v1-45:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -736,7 +724,7 @@ jobs:
         run: gradle --quiet :hkex-hkexsecurities-fulltick-omd-v1-46:captureTest -Pcapture=omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46 -Pstrict
 
   build-5:
-    name: Build 5 of 10 (Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.46 to Classes/Lseg/Turquoise/Recovery.Gtp.v24.4)
+    name: Build 5 of 10 (Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.44 to Classes/Lseg/Turquoise/Level1.Gtp.v24.4)
     runs-on: ubuntu-latest
 
     steps:
@@ -755,6 +743,11 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :hkex-hkexsecurities-indexrefresh-omd-v1-44:build
+          :hkex-hkexsecurities-indexrefresh-omd-v1-45:build
+          :hkex-hkexsecurities-indexrefresh-omd-v1-46:build
+          :hkex-hkexsecurities-indexretrans-omd-v1-44:build
+          :hkex-hkexsecurities-indexretrans-omd-v1-45:build
           :hkex-hkexsecurities-indexretrans-omd-v1-46:build
           :hkex-sse-chinaconnect-omd-v1-4:build
           :hkex-sse-chinaconnectrefresh-omd-v1-4:build
@@ -835,7 +828,6 @@ jobs:
           :lme-lmeselect-tradestatisticssnapshot-lmesource-v4-18:build
           :lme-lmeselect-warehousestock-lmesource-v4-18:build
           :lme-lmeselect-warehousestocksnapshot-lmesource-v4-18:build
-          :lseg-gapdetection-mitch-v1:build
           :lseg-lse-analytics-gtp-v26-2:build
           :lseg-lse-analyticsreplay-gtp-v26-2:build
           :lseg-lse-level1-gtp-v26-2:build
@@ -873,13 +865,6 @@ jobs:
           :lseg-turquoise-analytics-gtp-v24-4:build
           :lseg-turquoise-analytics-gtp-v26-3:build
           :lseg-turquoise-level1-gtp-v24-4:build
-          :lseg-turquoise-level1incremental-gtp-v26-3:build
-          :lseg-turquoise-level2incremental-gtp-v24-4:build
-          :lseg-turquoise-level2incremental-gtp-v26-3:build
-          :lseg-turquoise-mifid2posttrade-gtp-v24-4:build
-          :lseg-turquoise-mifid2posttrade-gtp-v26-3:build
-          :lseg-turquoise-mifid2pretrade-gtp-v26-3:build
-          :lseg-turquoise-recovery-gtp-v24-4:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -930,7 +915,7 @@ jobs:
         run: gradle --quiet :jpx-osederivatives-geniuminet-itch-v5-0-6:captureTest -Pcapture=omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6 -Pstrict
 
   build-6:
-    name: Build 6 of 10 (Classes/Lseg/Turquoise/Recovery.Gtp.v26.3 to Classes/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.6)
+    name: Build 6 of 10 (Classes/Lseg/Turquoise/Level1Incremental.Gtp.v26.3 to Classes/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.11)
     runs-on: ubuntu-latest
 
     steps:
@@ -949,6 +934,13 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :lseg-turquoise-level1incremental-gtp-v26-3:build
+          :lseg-turquoise-level2incremental-gtp-v24-4:build
+          :lseg-turquoise-level2incremental-gtp-v26-3:build
+          :lseg-turquoise-mifid2posttrade-gtp-v24-4:build
+          :lseg-turquoise-mifid2posttrade-gtp-v26-3:build
+          :lseg-turquoise-mifid2pretrade-gtp-v26-3:build
+          :lseg-turquoise-recovery-gtp-v24-4:build
           :lseg-turquoise-recovery-gtp-v26-3:build
           :lseg-turquoise-replay-gtp-v24-4:build
           :lseg-turquoise-replay-gtp-v26-3:build
@@ -971,6 +963,9 @@ jobs:
           :memx-memxoptions-memoirtop-sbe-v1-6-a:build
           :miax-miaxoptions-complextopofmarket-mach-v1-1:build
           :miax-miaxoptions-complextopofmarket-mach-v1-3:build
+          :miax-miaxoptions-topofmarket-mach-v1-9:build
+          :miax-miaxoptions-topofmarket-mach-v2-2:build
+          :miax-miaxoptions-topofmarket-mach-v2-3:build
           :miax-onyxfutures-depthofmarket-mach-v1-0-b:build
           :miax-onyxfutures-depthofmarket-mach-v1-3-a:build
           :miax-onyxfutures-expressinterface-fei-v1-0-c:build
@@ -985,10 +980,7 @@ jobs:
           :miax-pearlequities-headeronly-esesm-v1-0-a:build
           :miax-pearlequities-topofmarket-mach-v1-1-a:build
           :miax-pearlequities-topofmarket-mach-v1-1-c:build
-          :miax-pearloptions-topofmarket-mach-v1-0:build
-          :miax-pearloptions-topofmarket-mach-v1-9:build
-          :miax-pearloptions-topofmarket-mach-v2-2:build
-          :miax-pearloptions-topofmarket-mach-v2-3:build
+          :miax-pearloptions-topofmarket-mach-v1-0-b:build
           :moex-spectra-optinfoincremental-simba-v9-12-0:build
           :moex-spectra-optinfoincremental-simba-v9-9-0:build
           :moex-spectra-optinforeplay-simba-v9-12-0:build
@@ -999,17 +991,8 @@ jobs:
           :moex-spectra-orderslogreplay-simba-v9-9-0:build
           :moex-spectra-orderslogsnapshot-simba-v9-12-0:build
           :moex-spectra-orderslogsnapshot-simba-v9-9-0:build
-          :nairobi-nairobiequities-realtime-mitch-v1-22:build
-          :nairobi-nairobiequities-replay-mitch-v1-22:build
-          :nairobi-nairobiequities-snapshot-mitch-v1-22:build
-          :nasdaq-bxequities-drop-asciidrop-v2-2:build
           :nasdaq-common-soupbin-tcp-v3-0:build
           :nasdaq-common-soupbin-tcp-v3-1:build
-          :nasdaq-gapdetection-itch-v11:build
-          :nasdaq-gapdetection-itch-v3:build
-          :nasdaq-gapdetection-itch-v7:build
-          :nasdaq-gapdetection-itch-v8:build
-          :nasdaq-gapdetection-utp-v2:build
           :nasdaq-gemxoptions-cti-itch-v3-0:build
           :nasdaq-gemxoptions-depthofmarket-glimpse-v2-1:build
           :nasdaq-gemxoptions-depthofmarket-itch-v2-1:build
@@ -1073,7 +1056,6 @@ jobs:
           :nasdaq-nordicequities-lastsale-itch-v1-2-9:build
           :nasdaq-nordicequities-orderentry-ouch-v5-01-14:build
           :nasdaq-nordicequities-orderentry-ouch-v5-02-11:build
-          :nasdaq-nordicequities-orderentry-ouch-v5-02-6:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -1100,7 +1082,7 @@ jobs:
         run: gradle --quiet :nasdaq-iseoptions-topcomboquotefeed-itch-v1-0:captureTest -Pcapture=omi-data-packets/Nasdaq/IseOptions.TopComboQuoteFeed.Itch.v1.0 -Pstrict
 
   build-7:
-    name: Build 7 of 10 (Classes/Nasdaq/NordicEquities/RiskControl.Prm.v1.00.1 to Classes/Nasdaq/PsxEquities/Bbo.Itch.v2.0.2014)
+    name: Build 7 of 10 (Classes/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.6 to Classes/Nasdaq/PhlxOptions/TradeFeed.Itch.v2.1)
     runs-on: ubuntu-latest
 
     steps:
@@ -1119,6 +1101,7 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :nasdaq-nordicequities-orderentry-ouch-v5-02-6:build
           :nasdaq-nordicequities-riskcontrol-prm-v1-00-1:build
           :nasdaq-nordicequities-totalview-itch-v3-04-5:build
           :nasdaq-nordicequities-totalview-itch-v3-04-6:build
@@ -1143,7 +1126,6 @@ jobs:
           :nasdaq-nsmequities-lastsaletrftradesfilterview-asciiitch-v2-0-2013:build
           :nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v3-0-2024:build
           :nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v4-0-2026:build
-          :nasdaq-nsmequities-level2-itch-v2-0:build
           :nasdaq-nsmequities-level2-itch-v2-0-2026:build
           :nasdaq-nsmequities-matchview-asciiitch-v1-0:build
           :nasdaq-nsmequities-matchview-asciiitch-v1-1:build
@@ -1241,9 +1223,6 @@ jobs:
           :nasdaq-phlxoptions-topofmarket-itch-v3-3:build
           :nasdaq-phlxoptions-topofmarket-itch-v3-4:build
           :nasdaq-phlxoptions-tradefeed-itch-v2-1:build
-          :nasdaq-psxequities-bbo-asciiitch-v1-1-2013-2:build
-          :nasdaq-psxequities-bbo-asciiitch-v2-0-2013-1:build
-          :nasdaq-psxequities-bbo-itch-v2-0-2014:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -1279,7 +1258,7 @@ jobs:
         run: gradle --quiet :nasdaq-ntxequities-totalview-itch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NtxEquities.TotalView.Itch.v5.0 -Pstrict
 
   build-8:
-    name: Build 8 of 10 (Classes/Nasdaq/PsxEquities/Bbo.Itch.v2.1 to Classes/Nyse/ArcaEquities/DepthFeedRequest.Pillar.v1.7)
+    name: Build 8 of 10 (Classes/Nasdaq/PsxEquities/Bbo.AsciiItch.v1.1.2013.2 to Classes/Nyse/ArcaEquities/Bqt.Xdp.v2.4.b)
     runs-on: ubuntu-latest
 
     steps:
@@ -1298,6 +1277,9 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :nasdaq-psxequities-bbo-asciiitch-v1-1-2013-2:build
+          :nasdaq-psxequities-bbo-asciiitch-v2-0-2013-1:build
+          :nasdaq-psxequities-bbo-itch-v2-0-2014:build
           :nasdaq-psxequities-bbo-itch-v2-1:build
           :nasdaq-psxequities-bbo-itch-v2-1-2017:build
           :nasdaq-psxequities-bbo-itch-v2-1-2018:build
@@ -1356,6 +1338,9 @@ jobs:
           :nse-nsefo-snapshot-tbt-v6-9:build
           :nse-nsefo-snapshot-tbt-v7-0:build
           :nse-nsefo-snapshot-tbt-v7-1:build
+          :nsekenya-nairobiequities-realtime-mitch-v1-22:build
+          :nsekenya-nairobiequities-replay-mitch-v1-22:build
+          :nsekenya-nairobiequities-snapshot-mitch-v1-22:build
           :nsxaustralia-nets-marketdatafeed-itch-v4-2-55:build
           :nyse-amexequities-bbo-pillar-v2-5-d:build
           :nyse-amexequities-binarygateway-pillarstream-v5-17:build
@@ -1413,16 +1398,6 @@ jobs:
           :nyse-arcaequities-binarygateway-pillarstream-v6-1:build
           :nyse-arcaequities-bqt-xdp-v2-4-a:build
           :nyse-arcaequities-bqt-xdp-v2-4-b:build
-          :nyse-arcaequities-bqt-xdp-v2-4-c:build
-          :nyse-arcaequities-depthfeed-pillar-v1-1:build
-          :nyse-arcaequities-depthfeed-pillar-v1-6:build
-          :nyse-arcaequities-depthfeed-pillar-v1-7:build
-          :nyse-arcaequities-depthfeedrefresh-pillar-v1-1:build
-          :nyse-arcaequities-depthfeedrefresh-pillar-v1-6:build
-          :nyse-arcaequities-depthfeedrefresh-pillar-v1-7:build
-          :nyse-arcaequities-depthfeedrequest-pillar-v1-1:build
-          :nyse-arcaequities-depthfeedrequest-pillar-v1-6:build
-          :nyse-arcaequities-depthfeedrequest-pillar-v1-7:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -1467,7 +1442,7 @@ jobs:
         run: gradle --quiet :nyse-arcaequities-bbo-xdp-v2-4-c:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.Bbo.Xdp.v2.4.c -Pstrict
 
   build-9:
-    name: Build 9 of 10 (Classes/Nyse/ArcaEquities/DepthFeedRetransmission.Pillar.v1.1 to Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.1)
+    name: Build 9 of 10 (Classes/Nyse/ArcaEquities/Bqt.Xdp.v2.4.c to Classes/Nyse/NyseEquities/OpenBook.Xdp.v1.9.a)
     runs-on: ubuntu-latest
 
     steps:
@@ -1486,6 +1461,16 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :nyse-arcaequities-bqt-xdp-v2-4-c:build
+          :nyse-arcaequities-depthfeed-pillar-v1-1:build
+          :nyse-arcaequities-depthfeed-pillar-v1-6:build
+          :nyse-arcaequities-depthfeed-pillar-v1-7:build
+          :nyse-arcaequities-depthfeedrefresh-pillar-v1-1:build
+          :nyse-arcaequities-depthfeedrefresh-pillar-v1-6:build
+          :nyse-arcaequities-depthfeedrefresh-pillar-v1-7:build
+          :nyse-arcaequities-depthfeedrequest-pillar-v1-1:build
+          :nyse-arcaequities-depthfeedrequest-pillar-v1-6:build
+          :nyse-arcaequities-depthfeedrequest-pillar-v1-7:build
           :nyse-arcaequities-depthfeedretransmission-pillar-v1-1:build
           :nyse-arcaequities-depthfeedretransmission-pillar-v1-6:build
           :nyse-arcaequities-depthfeedretransmission-pillar-v1-7:build
@@ -1597,20 +1582,6 @@ jobs:
           :nyse-nyseequities-openbook-ultra-v2-1-b:build
           :nyse-nyseequities-openbook-ultra-v2-1-k:build
           :nyse-nyseequities-openbook-xdp-v1-9-a:build
-          :nyse-nyseequities-trades-pillar-v2-6:build
-          :nyse-nyseequities-trades-pillar-v2-6-a:build
-          :nyse-options-deepfeed-xdp-v1-3-a:build
-          :nyse-options-streamprotocol-pillarstream-v1-1-6:build
-          :nyse-options-streamprotocol-pillarstream-v1-1-7:build
-          :nyse-options-topfeed-xdp-v1-3-a:build
-          :nyse-texasequities-bbo-pillar-v2-5-d:build
-          :nyse-texasequities-binarygateway-pillarstream-v5-17:build
-          :nyse-texasequities-binarygateway-pillarstream-v6-0:build
-          :nyse-texasequities-binarygateway-pillarstream-v6-1:build
-          :nyse-texasequities-bqt-xdp-v2-4-a:build
-          :nyse-texasequities-bqt-xdp-v2-4-b:build
-          :nyse-texasequities-bqt-xdp-v2-4-c:build
-          :nyse-texasequities-depthfeed-pillar-v1-1:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
@@ -1691,7 +1662,7 @@ jobs:
         run: gradle --quiet :nyse-nyseequities-openbook-ultra-v2-1-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.OpenBook.Ultra.v2.1.b -Pstrict
 
   build-10:
-    name: Build 10 of 10 (Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.6 to ZeroCopyFlyweight/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1)
+    name: Build 10 of 10 (Classes/Nyse/NyseEquities/Trades.Pillar.v2.6 to Flyweights/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1)
     runs-on: ubuntu-latest
 
     steps:
@@ -1710,6 +1681,20 @@ jobs:
       - name: Build
         run: >-
           gradle
+          :nyse-nyseequities-trades-pillar-v2-6:build
+          :nyse-nyseequities-trades-pillar-v2-6-a:build
+          :nyse-options-deepfeed-xdp-v1-3-a:build
+          :nyse-options-streamprotocol-pillarstream-v1-1-6:build
+          :nyse-options-streamprotocol-pillarstream-v1-1-7:build
+          :nyse-options-topfeed-xdp-v1-3-a:build
+          :nyse-texasequities-bbo-pillar-v2-5-d:build
+          :nyse-texasequities-binarygateway-pillarstream-v5-17:build
+          :nyse-texasequities-binarygateway-pillarstream-v6-0:build
+          :nyse-texasequities-binarygateway-pillarstream-v6-1:build
+          :nyse-texasequities-bqt-xdp-v2-4-a:build
+          :nyse-texasequities-bqt-xdp-v2-4-b:build
+          :nyse-texasequities-bqt-xdp-v2-4-c:build
+          :nyse-texasequities-depthfeed-pillar-v1-1:build
           :nyse-texasequities-depthfeed-pillar-v1-6:build
           :nyse-texasequities-depthfeed-pillar-v1-7:build
           :nyse-texasequities-depthfeedrefresh-pillar-v1-1:build
@@ -1779,7 +1764,6 @@ jobs:
           :siac-cts-output-cta-v2-10:build
           :siac-cts-output-cta-v2-11-b:build
           :siac-cts-output-cta-v2-9:build
-          :siac-gapdetection-obi-v1:build
           :siac-opra-input-obi-v5-0-i:build
           :siac-opra-output-obi-v4-0:build
           :siac-opra-output-obi-v6-1:build
@@ -1787,7 +1771,6 @@ jobs:
           :siac-opra-output-obi-v6-3-a:build
           :smallx-smallfutures-orderbookfeed-sbe-v2-2:build
           :tadawul-saudiexchange-basic-itch-v1-9:build
-          :tadawul-saudiexchange-lv3-mwz-v4-0:build
           :tadawul-saudiexchange-orderentry-ouch-v0-7:build
           :tadawul-saudiexchange-totalview-itch-v1-9:build
           :tmx-mx-solamulticast-hsvf-v1-11:build
@@ -1811,30 +1794,14 @@ jobs:
           :txse-txseequities-bale-rake-v1-0:build
           :txse-txseequities-feed-rake-v1-0:build
           :txse-txseequities-seed-rake-v1-0:build
-          :flyweight-iex-iexequities-deep-iextp-v1-06:build
-          :flyweight-iex-iexequities-deep-iextp-v1-08:build
-          :flyweight-iex-iexequities-deepplus-iextp-v1-01:build
-          :flyweight-iex-iexequities-deepplus-iextp-v1-05:build
-          :flyweight-iex-iexequities-tops-iextp-v1-56:build
-          :flyweight-iex-iexequities-tops-iextp-v1-64:build
-          :flyweight-iex-iexequities-tops-iextp-v1-66:build
-          :flyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1:build
-          :zerocopy-iex-iexequities-deep-iextp-v1-06:build
-          :zerocopy-iex-iexequities-deep-iextp-v1-08:build
-          :zerocopy-iex-iexequities-deepplus-iextp-v1-01:build
-          :zerocopy-iex-iexequities-deepplus-iextp-v1-05:build
-          :zerocopy-iex-iexequities-tops-iextp-v1-56:build
-          :zerocopy-iex-iexequities-tops-iextp-v1-64:build
-          :zerocopy-iex-iexequities-tops-iextp-v1-66:build
-          :zerocopy-nasdaq-iseoptions-ordercombofeed-itch-v1-1:build
-          :zerocopyflyweight-iex-iexequities-deep-iextp-v1-06:build
-          :zerocopyflyweight-iex-iexequities-deep-iextp-v1-08:build
-          :zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-01:build
-          :zerocopyflyweight-iex-iexequities-deepplus-iextp-v1-05:build
-          :zerocopyflyweight-iex-iexequities-tops-iextp-v1-56:build
-          :zerocopyflyweight-iex-iexequities-tops-iextp-v1-64:build
-          :zerocopyflyweight-iex-iexequities-tops-iextp-v1-66:build
-          :zerocopyflyweight-nasdaq-iseoptions-ordercombofeed-itch-v1-1:build
+          :flyweights-iex-iexequities-deep-iextp-v1-06:build
+          :flyweights-iex-iexequities-deep-iextp-v1-08:build
+          :flyweights-iex-iexequities-deepplus-iextp-v1-01:build
+          :flyweights-iex-iexequities-deepplus-iextp-v1-05:build
+          :flyweights-iex-iexequities-tops-iextp-v1-56:build
+          :flyweights-iex-iexequities-tops-iextp-v1-64:build
+          :flyweights-iex-iexequities-tops-iextp-v1-66:build
+          :flyweights-nasdaq-iseoptions-ordercombofeed-itch-v1-1:build
 
       - name: Clone Omi Data
         run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git

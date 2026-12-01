@@ -10,8 +10,6 @@ import omi.nse.nsecom.orderentry.nnf.v3_5.fields.AdditionalOrderFlagsField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.BuySellField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.DisclosedVolField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.DisclosedVolRemainingField;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerYField2;
-import omi.nse.nsecom.orderentry.nnf.v3_5.fields.FillerxField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.GiveupFlagField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.MinFillAonField;
 import omi.nse.nsecom.orderentry.nnf.v3_5.fields.OpBrokerIdField;
@@ -47,6 +45,13 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
     public static final String NAME = "MsSpdLegInfoLeg3";
 
     /**
+     * This entry's declared padding runs, as {@code offset, length} pairs relative to the start of the entry.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 37, 1, 79, 1 };
+
+    /**
      * Token number of leg 2 contract of the spread combination
      */
     private final TokenField token = new TokenField();
@@ -55,11 +60,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
      * OpBrokerId2
      */
     private final OpBrokerIdField opBrokerId = new OpBrokerIdField();
-
-    /**
-     * Fillerx2
-     */
-    private final FillerxField fillerx = new FillerxField();
 
     /**
      * OrderType2
@@ -132,11 +132,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
     private final GiveupFlagField giveupFlag = new GiveupFlagField();
 
     /**
-     * FillerY
-     */
-    private final FillerYField2 fillerY = new FillerYField2();
-
-    /**
      * CONTRACT_DESC
      */
     private final ContractDesc contractDesc = new ContractDesc();
@@ -144,7 +139,7 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(token), contractDesc.fields(), List.<Field>of(opBrokerId), List.<Field>of(fillerx), List.<Field>of(orderType), List.<Field>of(buySell), List.<Field>of(disclosedVol), List.<Field>of(disclosedVolRemaining), List.<Field>of(totalVolRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(minFillAon), List.<Field>of(stOrderFlags), List.<Field>of(openClose), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag), List.<Field>of(fillerY)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(token), contractDesc.fields(), List.<Field>of(opBrokerId), List.<Field>of(orderType), List.<Field>of(buySell), List.<Field>of(disclosedVol), List.<Field>of(disclosedVolRemaining), List.<Field>of(totalVolRemaining), List.<Field>of(volume), List.<Field>of(volumeFilledToday), List.<Field>of(price), List.<Field>of(triggerPrice), List.<Field>of(minFillAon), List.<Field>of(stOrderFlags), List.<Field>of(openClose), List.<Field>of(additionalOrderFlags), List.<Field>of(giveupFlag)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -166,15 +161,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
      */
     public OpBrokerIdField opBrokerId() {
         return opBrokerId;
-    }
-
-    /**
-     * Fillerx2
-     *
-     * @return the Fillerx field
-     */
-    public FillerxField fillerx() {
-        return fillerx;
     }
 
     /**
@@ -304,15 +290,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
     }
 
     /**
-     * FillerY
-     *
-     * @return the FillerY field
-     */
-    public FillerYField2 fillerY() {
-        return fillerY;
-    }
-
-    /**
      * CONTRACT_DESC
      *
      * @return the ContractDesc record
@@ -334,7 +311,7 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -370,10 +347,7 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
             return false;
         }
         cursor += OpBrokerIdField.BYTE_LENGTH;
-        if (!fillerx.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerxField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!orderType.parse(data, cursor)) {
             return false;
         }
@@ -430,7 +404,8 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
             return false;
         }
         cursor += GiveupFlagField.BYTE_LENGTH;
-        return fillerY.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -440,7 +415,12 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
         cursor = token.encode(data, cursor);
         cursor = contractDesc.encode(data, cursor);
         cursor = opBrokerId.encode(data, cursor);
-        cursor = fillerx.encode(data, cursor);
+        if (buffer != null && buffer.length >= 38) {
+            System.arraycopy(buffer, 37, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = orderType.encode(data, cursor);
         cursor = buySell.encode(data, cursor);
         cursor = disclosedVol.encode(data, cursor);
@@ -455,7 +435,12 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
         cursor = openClose.encode(data, cursor);
         cursor = additionalOrderFlags.encode(data, cursor);
         cursor = giveupFlag.encode(data, cursor);
-        cursor = fillerY.encode(data, cursor);
+        if (buffer != null && buffer.length >= 80) {
+            System.arraycopy(buffer, 79, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         return cursor;
     }
 
@@ -539,7 +524,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
         return switch (name) {
             case "Token" -> Optional.of(token);
             case "OpBrokerId" -> Optional.of(opBrokerId);
-            case "Fillerx" -> Optional.of(fillerx);
             case "OrderType" -> Optional.of(orderType);
             case "BuySell" -> Optional.of(buySell);
             case "DisclosedVol" -> Optional.of(disclosedVol);
@@ -554,7 +538,6 @@ public final class MsSpdLegInfoLeg3 implements GroupEntry {
             case "OpenClose" -> Optional.of(openClose);
             case "AdditionalOrderFlags" -> Optional.of(additionalOrderFlags);
             case "GiveupFlag" -> Optional.of(giveupFlag);
-            case "FillerY" -> Optional.of(fillerY);
             default -> Optional.empty();
         };
     }

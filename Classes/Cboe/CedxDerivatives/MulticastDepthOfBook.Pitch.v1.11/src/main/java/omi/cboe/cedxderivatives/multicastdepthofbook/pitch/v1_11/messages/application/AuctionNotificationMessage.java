@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.AuctionEndOffsetField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.AuctionIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.AuctionTypeField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsShortField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.CustomerIndicatorField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ParticipantIdField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
@@ -30,7 +30,7 @@ public final class AuctionNotificationMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 39;
+    public static final int BYTE_LENGTH = 41;
 
     /**
      * This message's declared name.
@@ -70,7 +70,7 @@ public final class AuctionNotificationMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      */
-    private final ContractsShortField contractsShort = new ContractsShortField();
+    private final ContractsLongField contractsLong = new ContractsLongField();
 
     /**
      * Customer Indicator
@@ -90,7 +90,7 @@ public final class AuctionNotificationMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbol, auctionId, auctionType, side, price, contractsShort, customerIndicator, participantId, auctionEndOffset);
+    private final List<Field> fields = List.of(timeOffset, symbol, auctionId, auctionType, side, price, contractsLong, customerIndicator, participantId, auctionEndOffset);
 
     private byte[] buffer;
 
@@ -153,10 +153,10 @@ public final class AuctionNotificationMessage implements Message {
     /**
      * Number of contracts associated with this order after this modify
      *
-     * @return the ContractsShort field
+     * @return the ContractsLong field
      */
-    public ContractsShortField contractsShort() {
-        return contractsShort;
+    public ContractsLongField contractsLong() {
+        return contractsLong;
     }
 
     /**
@@ -257,10 +257,10 @@ public final class AuctionNotificationMessage implements Message {
             return false;
         }
         cursor += PriceField.BYTE_LENGTH;
-        if (!contractsShort.parse(data, cursor)) {
+        if (!contractsLong.parse(data, cursor)) {
             return false;
         }
-        cursor += ContractsShortField.BYTE_LENGTH;
+        cursor += ContractsLongField.BYTE_LENGTH;
         if (!customerIndicator.parse(data, cursor)) {
             return false;
         }
@@ -282,7 +282,7 @@ public final class AuctionNotificationMessage implements Message {
         cursor = auctionType.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = contractsShort.encode(data, cursor);
+        cursor = contractsLong.encode(data, cursor);
         cursor = customerIndicator.encode(data, cursor);
         cursor = participantId.encode(data, cursor);
         cursor = auctionEndOffset.encode(data, cursor);
@@ -372,7 +372,7 @@ public final class AuctionNotificationMessage implements Message {
             case "AuctionType" -> Optional.of(auctionType);
             case "Side" -> Optional.of(side);
             case "Price" -> Optional.of(price);
-            case "ContractsShort" -> Optional.of(contractsShort);
+            case "ContractsLong" -> Optional.of(contractsLong);
             case "CustomerIndicator" -> Optional.of(customerIndicator);
             case "ParticipantId" -> Optional.of(participantId);
             case "AuctionEndOffset" -> Optional.of(auctionEndOffset);

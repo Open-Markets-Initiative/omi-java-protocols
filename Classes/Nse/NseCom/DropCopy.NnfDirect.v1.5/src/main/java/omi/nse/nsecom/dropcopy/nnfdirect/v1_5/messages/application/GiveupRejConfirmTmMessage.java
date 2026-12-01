@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.BookTypeShortField;
+import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.BookTypeField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.BrokerIdField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.BuySellField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.CaLevelField;
@@ -15,7 +15,6 @@ import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.ExpiryDateField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.FillNumberField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.FillPriceField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.FillVolumeField;
-import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.FillerField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.GiveupFlagField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.InitiatedByControlField;
 import omi.nse.nsecom.dropcopy.nnfdirect.v1_5.fields.InstrumentNameField;
@@ -53,7 +52,7 @@ public final class GiveupRejConfirmTmMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 66, 1, 81, 1 };
+    private static final int[] PADDING = { 55, 1, 66, 1, 81, 1 };
 
     /**
      * Reason code for the give up packet
@@ -116,11 +115,6 @@ public final class GiveupRejConfirmTmMessage implements Message {
     private final BrokerIdField brokerId = new BrokerIdField();
 
     /**
-     * Filler
-     */
-    private final FillerField filler = new FillerField();
-
-    /**
      * Whether the order taking part is a buy or a sell
      */
     private final BuySellField buySell = new BuySellField();
@@ -128,7 +122,7 @@ public final class GiveupRejConfirmTmMessage implements Message {
     /**
      * Book the order belongs to
      */
-    private final BookTypeShortField bookTypeShort = new BookTypeShortField();
+    private final BookTypeField bookType = new BookTypeField();
 
     /**
      * Time the order was last modified
@@ -163,7 +157,7 @@ public final class GiveupRejConfirmTmMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reasonCode, orderNumber, fillNumber, instrumentName, symbol, expiryDate, strikePrice, optionType, caLevel, fillVolume, fillPrice, brokerId, filler, buySell, bookTypeShort, lastModifiedDateTime, initiatedByControl, openClose, participant, giveupFlag, deleted);
+    private final List<Field> fields = List.of(reasonCode, orderNumber, fillNumber, instrumentName, symbol, expiryDate, strikePrice, optionType, caLevel, fillVolume, fillPrice, brokerId, buySell, bookType, lastModifiedDateTime, initiatedByControl, openClose, participant, giveupFlag, deleted);
 
     private byte[] buffer;
 
@@ -278,15 +272,6 @@ public final class GiveupRejConfirmTmMessage implements Message {
     }
 
     /**
-     * Filler
-     *
-     * @return the Filler field
-     */
-    public FillerField filler() {
-        return filler;
-    }
-
-    /**
      * Whether the order taking part is a buy or a sell
      *
      * @return the BuySell field
@@ -298,10 +283,10 @@ public final class GiveupRejConfirmTmMessage implements Message {
     /**
      * Book the order belongs to
      *
-     * @return the BookTypeShort field
+     * @return the BookType field
      */
-    public BookTypeShortField bookTypeShort() {
-        return bookTypeShort;
+    public BookTypeField bookType() {
+        return bookType;
     }
 
     /**
@@ -453,18 +438,15 @@ public final class GiveupRejConfirmTmMessage implements Message {
             return false;
         }
         cursor += BrokerIdField.BYTE_LENGTH;
-        if (!filler.parse(data, cursor)) {
-            return false;
-        }
-        cursor += FillerField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!buySell.parse(data, cursor)) {
             return false;
         }
         cursor += BuySellField.BYTE_LENGTH;
-        if (!bookTypeShort.parse(data, cursor)) {
+        if (!bookType.parse(data, cursor)) {
             return false;
         }
-        cursor += BookTypeShortField.BYTE_LENGTH;
+        cursor += BookTypeField.BYTE_LENGTH;
         if (!lastModifiedDateTime.parse(data, cursor)) {
             return false;
         }
@@ -510,9 +492,14 @@ public final class GiveupRejConfirmTmMessage implements Message {
         cursor = fillVolume.encode(data, cursor);
         cursor = fillPrice.encode(data, cursor);
         cursor = brokerId.encode(data, cursor);
-        cursor = filler.encode(data, cursor);
+        if (buffer != null && buffer.length >= 56) {
+            System.arraycopy(buffer, 55, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = buySell.encode(data, cursor);
-        cursor = bookTypeShort.encode(data, cursor);
+        cursor = bookType.encode(data, cursor);
         cursor = lastModifiedDateTime.encode(data, cursor);
         cursor = initiatedByControl.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
@@ -623,9 +610,8 @@ public final class GiveupRejConfirmTmMessage implements Message {
             case "FillVolume" -> Optional.of(fillVolume);
             case "FillPrice" -> Optional.of(fillPrice);
             case "BrokerId" -> Optional.of(brokerId);
-            case "Filler" -> Optional.of(filler);
             case "BuySell" -> Optional.of(buySell);
-            case "BookTypeShort" -> Optional.of(bookTypeShort);
+            case "BookType" -> Optional.of(bookType);
             case "LastModifiedDateTime" -> Optional.of(lastModifiedDateTime);
             case "InitiatedByControl" -> Optional.of(initiatedByControl);
             case "OpenClose" -> Optional.of(openClose);

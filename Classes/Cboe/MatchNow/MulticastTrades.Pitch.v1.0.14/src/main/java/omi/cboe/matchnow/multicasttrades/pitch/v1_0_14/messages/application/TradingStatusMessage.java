@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.ListingExchangeField;
-import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.ReservedField3;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.SymbolField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.TimestampField;
 import omi.cboe.matchnow.multicasttrades.pitch.v1_0_14.fields.TradingStatusField;
@@ -33,6 +32,13 @@ public final class TradingStatusMessage implements Message {
     public static final String NAME = "Trading Status Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 27, 3 };
+
+    /**
      * Time the message was generated.
      */
     private final TimestampField timestampField = new TimestampField();
@@ -53,14 +59,9 @@ public final class TradingStatusMessage implements Message {
     private final TradingStatusField tradingStatus = new TradingStatusField();
 
     /**
-     * Reserved (undefined).
-     */
-    private final ReservedField3 reserved = new ReservedField3();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, symbol, listingExchange, tradingStatus, reserved);
+    private final List<Field> fields = List.of(timestampField, symbol, listingExchange, tradingStatus);
 
     private byte[] buffer;
 
@@ -102,15 +103,6 @@ public final class TradingStatusMessage implements Message {
         return tradingStatus;
     }
 
-    /**
-     * Reserved (undefined).
-     *
-     * @return the Reserved field
-     */
-    public ReservedField3 reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -129,7 +121,7 @@ public final class TradingStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -174,7 +166,8 @@ public final class TradingStatusMessage implements Message {
             return false;
         }
         cursor += TradingStatusField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -185,7 +178,12 @@ public final class TradingStatusMessage implements Message {
         cursor = symbol.encode(data, cursor);
         cursor = listingExchange.encode(data, cursor);
         cursor = tradingStatus.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 30) {
+            System.arraycopy(buffer, 27, data, cursor, 3); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 3, (byte) 0); // padding
+        }
+        cursor += 3;
         return cursor;
     }
 
@@ -270,7 +268,6 @@ public final class TradingStatusMessage implements Message {
             case "Symbol" -> Optional.of(symbol);
             case "ListingExchange" -> Optional.of(listingExchange);
             case "TradingStatus" -> Optional.of(tradingStatus);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

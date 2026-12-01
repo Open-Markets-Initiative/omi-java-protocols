@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.BasketTransactionCField2;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SingleIssueTransactionCField2;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.BasketTransactionCountField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SingleIssueTransactionCountField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -31,17 +31,17 @@ public final class NumberOfTransactions implements GroupEntry {
     /**
      * Indicates the number of single-issue transactions. Unit: transaction
      */
-    private final SingleIssueTransactionCField2 singleIssueTransactionC = new SingleIssueTransactionCField2();
+    private final SingleIssueTransactionCountField singleIssueTransactionCount = new SingleIssueTransactionCountField();
 
     /**
      * Indicates the number of basket transactions.
      */
-    private final BasketTransactionCField2 basketTransactionC = new BasketTransactionCField2();
+    private final BasketTransactionCountField basketTransactionCount = new BasketTransactionCountField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(singleIssueTransactionC, basketTransactionC);
+    private final List<Field> fields = List.of(singleIssueTransactionCount, basketTransactionCount);
 
     private byte[] buffer;
 
@@ -50,19 +50,19 @@ public final class NumberOfTransactions implements GroupEntry {
     /**
      * Indicates the number of single-issue transactions. Unit: transaction
      *
-     * @return the SingleIssueTransactionC field
+     * @return the SingleIssueTransactionCount field
      */
-    public SingleIssueTransactionCField2 singleIssueTransactionC() {
-        return singleIssueTransactionC;
+    public SingleIssueTransactionCountField singleIssueTransactionCount() {
+        return singleIssueTransactionCount;
     }
 
     /**
      * Indicates the number of basket transactions.
      *
-     * @return the BasketTransactionC field
+     * @return the BasketTransactionCount field
      */
-    public BasketTransactionCField2 basketTransactionC() {
-        return basketTransactionC;
+    public BasketTransactionCountField basketTransactionCount() {
+        return basketTransactionCount;
     }
 
     @Override
@@ -102,19 +102,19 @@ public final class NumberOfTransactions implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!singleIssueTransactionC.parse(data, cursor)) {
+        if (!singleIssueTransactionCount.parse(data, cursor)) {
             return false;
         }
-        cursor += SingleIssueTransactionCField2.BYTE_LENGTH;
-        return basketTransactionC.parse(data, cursor);
+        cursor += SingleIssueTransactionCountField.BYTE_LENGTH;
+        return basketTransactionCount.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = singleIssueTransactionC.encode(data, cursor);
-        cursor = basketTransactionC.encode(data, cursor);
+        cursor = singleIssueTransactionCount.encode(data, cursor);
+        cursor = basketTransactionCount.encode(data, cursor);
         return cursor;
     }
 
@@ -195,8 +195,8 @@ public final class NumberOfTransactions implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SingleIssueTransactionC" -> Optional.of(singleIssueTransactionC);
-            case "BasketTransactionC" -> Optional.of(basketTransactionC);
+            case "SingleIssueTransactionCount" -> Optional.of(singleIssueTransactionCount);
+            case "BasketTransactionCount" -> Optional.of(basketTransactionCount);
             default -> Optional.empty();
         };
     }

@@ -24,12 +24,19 @@ public final class SequenceNumberResetMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 10;
+    public static final int BYTE_LENGTH = 12;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Sequence Number Reset Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 10, 2 };
 
     /**
      * The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.
@@ -114,7 +121,7 @@ public final class SequenceNumberResetMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -155,7 +162,12 @@ public final class SequenceNumberResetMessage implements Message {
             return false;
         }
         cursor += ProductIdField.BYTE_LENGTH;
-        return channelId.parse(data, cursor);
+        if (!channelId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ChannelIdField.BYTE_LENGTH;
+
+        return true;
     }
 
     @Override
@@ -166,6 +178,12 @@ public final class SequenceNumberResetMessage implements Message {
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = productId.encode(data, cursor);
         cursor = channelId.encode(data, cursor);
+        if (buffer != null && buffer.length >= 12) {
+            System.arraycopy(buffer, 10, data, cursor, 2); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 2, (byte) 0); // padding
+        }
+        cursor += 2;
         return cursor;
     }
 

@@ -42,12 +42,12 @@ public enum Display {
     /**
      * Mid-Point Peg
      */
-    MID_POINT_M('M', "Mid-Point Peg"),
+    MID_POINT_PEG('M', "Mid-Point Peg"),
 
     /**
      * Mid-Point Peg Post Only
      */
-    MID_POINT_W('W', "Mid-Point Peg Post Only");
+    MID_POINT_PEG_POST_ONLY('W', "Mid-Point Peg Post Only");
 
     private final char wire;
 
@@ -90,8 +90,8 @@ public enum Display {
             case 'P' -> Optional.of(POST_ONLY);
             case 'Z' -> Optional.of(CHANGED_TO_NON_DISPLAYED);
             case 'I' -> Optional.of(IMBALANCE_ONLY);
-            case 'M' -> Optional.of(MID_POINT_M);
-            case 'W' -> Optional.of(MID_POINT_W);
+            case 'M' -> Optional.of(MID_POINT_PEG);
+            case 'W' -> Optional.of(MID_POINT_PEG_POST_ONLY);
             default -> Optional.empty();
         };
     }

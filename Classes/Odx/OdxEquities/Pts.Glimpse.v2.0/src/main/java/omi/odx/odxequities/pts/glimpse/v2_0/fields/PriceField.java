@@ -9,7 +9,7 @@ import omi.odx.odxequities.pts.glimpse.v2_0.types.FieldKind;
 import omi.odx.odxequities.pts.glimpse.v2_0.types.PrintOptions;
 
 /**
- * Price of the order For a reference price update, a value of 214,748,364.7 (7FFFFFFF hex) denotes no reference price available
+ * Price of the order
  *
  * <p>Fixed-point decimal: a raw 4-byte big-endian unsigned integer scaled by 10^-1.</p>
  */

@@ -92,7 +92,7 @@ public final class DefinitionFlagsField extends Field {
      *
      * @return bits 4 through 15 of the container
      */
-    public int reserved() {
+    public int reserved5To() {
         return (int) ((value >>> 4) & 0xFFFL);
     }
 

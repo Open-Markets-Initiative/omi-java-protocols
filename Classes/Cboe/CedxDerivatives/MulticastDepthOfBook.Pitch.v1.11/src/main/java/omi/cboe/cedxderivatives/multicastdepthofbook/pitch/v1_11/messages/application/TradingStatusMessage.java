@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ReservedField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.StatusField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.SymbolLongField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.TimeOffsetField;
@@ -32,6 +31,13 @@ public final class TradingStatusMessage implements Message {
     public static final String NAME = "Trading Status Message";
 
     /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 13, 3 };
+
+    /**
      * Nanosecond offset from last unit timestamp
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
@@ -47,14 +53,9 @@ public final class TradingStatusMessage implements Message {
     private final StatusField status = new StatusField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolLong, status, reserved);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, status);
 
     private byte[] buffer;
 
@@ -87,15 +88,6 @@ public final class TradingStatusMessage implements Message {
         return status;
     }
 
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -114,7 +106,7 @@ public final class TradingStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -155,7 +147,8 @@ public final class TradingStatusMessage implements Message {
             return false;
         }
         cursor += StatusField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -165,7 +158,12 @@ public final class TradingStatusMessage implements Message {
         cursor = timeOffset.encode(data, cursor);
         cursor = symbolLong.encode(data, cursor);
         cursor = status.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 16) {
+            System.arraycopy(buffer, 13, data, cursor, 3); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 3, (byte) 0); // padding
+        }
+        cursor += 3;
         return cursor;
     }
 
@@ -249,7 +247,6 @@ public final class TradingStatusMessage implements Message {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "SymbolLong" -> Optional.of(symbolLong);
             case "Status" -> Optional.of(status);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

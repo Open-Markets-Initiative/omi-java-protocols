@@ -46,7 +46,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `AddOrderLongMessage` | `messages.application` |  | 32 |
 | `AddOrderShortMessage` | `messages.application` |  | 24 |
 | `AuctionSummaryMessage` | `messages.application` |  | 25 |
-| `AuctionUpdateMessage` | `messages.application` |  | 41 |
+| `AuctionUpdateMessage` | `messages.application` |  | 45 |
 | `DeleteOrderMessage` | `messages.application` |  | 12 |
 | `EndOfSessionMessage` | `messages.application` |  | 4 |
 | `ModifyOrderLongMessage` | `messages.application` |  | 25 |

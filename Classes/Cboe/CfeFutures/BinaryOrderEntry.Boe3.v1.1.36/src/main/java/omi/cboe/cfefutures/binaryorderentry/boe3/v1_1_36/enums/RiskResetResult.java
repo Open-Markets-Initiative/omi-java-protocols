@@ -27,7 +27,7 @@ public enum RiskResetResult {
     /**
      * Rejected Exceeds Custom Group Id
      */
-    REJECTED_EXCEEDS_CUSTOM_GROUP_ID('C', "Rejected Exceeds Custom Group Id"),
+    REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT('C', "Rejected Exceeds Custom Group Id"),
 
     /**
      * Rejected Empty Reset Risk Field
@@ -42,7 +42,7 @@ public enum RiskResetResult {
     /**
      * Rejected Exceeds Product Level Reset
      */
-    REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET('S', "Rejected Exceeds Product Level Reset"),
+    REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT('S', "Rejected Exceeds Product Level Reset"),
 
     /**
      * Rejected Invalid Risk Root
@@ -57,12 +57,7 @@ public enum RiskResetResult {
     /**
      * Rejected In Replay
      */
-    REJECTED_IN_REPLAY('y', "Rejected In Replay"),
-
-    /**
-     * Custom Group Id Lockout Reset
-     */
-    CUSTOM_GROUP_ID_LOCKOUT_RESET('D', "Custom Group Id Lockout Reset");
+    REJECTED_IN_REPLAY('y', "Rejected In Replay");
 
     private final char wire;
 
@@ -102,14 +97,13 @@ public enum RiskResetResult {
             case ' ' -> Optional.of(IGNORED);
             case 'Y' -> Optional.of(SUCCESS);
             case 'F' -> Optional.of(REJECTED_EXCEEDS_FIRM_RESET_LIMIT);
-            case 'C' -> Optional.of(REJECTED_EXCEEDS_CUSTOM_GROUP_ID);
+            case 'C' -> Optional.of(REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT);
             case 'E' -> Optional.of(REJECTED_EMPTY_RESET_RISK_FIELD);
             case 'I' -> Optional.of(REJECTED_INCORRECT_DATA_CENTER);
-            case 'S' -> Optional.of(REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET);
+            case 'S' -> Optional.of(REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT);
             case 'U' -> Optional.of(REJECTED_INVALID_RISK_ROOT);
             case 'c' -> Optional.of(REJECTED_INVALID_EFID_CLEARING_FIRM);
             case 'y' -> Optional.of(REJECTED_IN_REPLAY);
-            case 'D' -> Optional.of(CUSTOM_GROUP_ID_LOCKOUT_RESET);
             default -> Optional.empty();
         };
     }

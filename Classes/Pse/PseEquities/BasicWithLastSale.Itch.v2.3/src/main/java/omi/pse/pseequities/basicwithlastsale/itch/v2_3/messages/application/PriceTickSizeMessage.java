@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.pse.pseequities.basicwithlastsale.itch.v2_3.fields.PriceStartField;
-import omi.pse.pseequities.basicwithlastsale.itch.v2_3.fields.TickSizeIntegerField;
+import omi.pse.pseequities.basicwithlastsale.itch.v2_3.fields.PriceTickSizeField;
 import omi.pse.pseequities.basicwithlastsale.itch.v2_3.fields.TickSizeTableIdField;
 import omi.pse.pseequities.basicwithlastsale.itch.v2_3.fields.TimestampField;
 import omi.pse.pseequities.basicwithlastsale.itch.v2_3.types.Field;
@@ -49,7 +49,7 @@ public final class PriceTickSizeMessage implements Message {
     /**
      * Price Tick Size.
      */
-    private final TickSizeIntegerField tickSizeInteger = new TickSizeIntegerField();
+    private final PriceTickSizeField priceTickSize = new PriceTickSizeField();
 
     /**
      * Start of Price for this Tick Size.
@@ -59,7 +59,7 @@ public final class PriceTickSizeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, tickSizeTableId, tickSizeInteger, priceStart);
+    private final List<Field> fields = List.of(timestampField, tickSizeTableId, priceTickSize, priceStart);
 
     private byte[] buffer;
 
@@ -86,10 +86,10 @@ public final class PriceTickSizeMessage implements Message {
     /**
      * Price Tick Size.
      *
-     * @return the TickSizeInteger field
+     * @return the PriceTickSize field
      */
-    public TickSizeIntegerField tickSizeInteger() {
-        return tickSizeInteger;
+    public PriceTickSizeField priceTickSize() {
+        return priceTickSize;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class PriceTickSizeMessage implements Message {
             return false;
         }
         cursor += TickSizeTableIdField.BYTE_LENGTH;
-        if (!tickSizeInteger.parse(data, cursor)) {
+        if (!priceTickSize.parse(data, cursor)) {
             return false;
         }
-        cursor += TickSizeIntegerField.BYTE_LENGTH;
+        cursor += PriceTickSizeField.BYTE_LENGTH;
         return priceStart.parse(data, cursor);
     }
 
@@ -169,7 +169,7 @@ public final class PriceTickSizeMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = tickSizeTableId.encode(data, cursor);
-        cursor = tickSizeInteger.encode(data, cursor);
+        cursor = priceTickSize.encode(data, cursor);
         cursor = priceStart.encode(data, cursor);
         return cursor;
     }
@@ -253,7 +253,7 @@ public final class PriceTickSizeMessage implements Message {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
             case "TickSizeTableId" -> Optional.of(tickSizeTableId);
-            case "TickSizeInteger" -> Optional.of(tickSizeInteger);
+            case "PriceTickSize" -> Optional.of(priceTickSize);
             case "PriceStart" -> Optional.of(priceStart);
             default -> Optional.empty();
         };

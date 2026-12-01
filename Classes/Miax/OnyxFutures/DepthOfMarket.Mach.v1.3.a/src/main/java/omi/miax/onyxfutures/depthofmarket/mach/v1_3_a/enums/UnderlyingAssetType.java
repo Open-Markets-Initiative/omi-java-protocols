@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum UnderlyingAssetType {
 
     /**
-     * Equity
+     * Equity Index
      */
-    EQUITY('E', "Equity"),
+    EQUITY_INDEX('E', "Equity Index"),
 
     /**
      * Commodity Agriculture
@@ -20,14 +20,14 @@ public enum UnderlyingAssetType {
     COMMODITY_AGRICULTURE('A', "Commodity Agriculture"),
 
     /**
-     * Futures
+     * Futures Contract
      */
-    FUTURES('F', "Futures"),
+    FUTURES_CONTRACT('F', "Futures Contract"),
 
     /**
-     * Not
+     * Not Applicable
      */
-    NOT('N', "Not");
+    NOT_APPLICABLE('N', "Not Applicable");
 
     private final char wire;
 
@@ -64,10 +64,10 @@ public enum UnderlyingAssetType {
      */
     public static Optional<UnderlyingAssetType> fromWire(char wire) {
         return switch (wire) {
-            case 'E' -> Optional.of(EQUITY);
+            case 'E' -> Optional.of(EQUITY_INDEX);
             case 'A' -> Optional.of(COMMODITY_AGRICULTURE);
-            case 'F' -> Optional.of(FUTURES);
-            case 'N' -> Optional.of(NOT);
+            case 'F' -> Optional.of(FUTURES_CONTRACT);
+            case 'N' -> Optional.of(NOT_APPLICABLE);
             default -> Optional.empty();
         };
     }

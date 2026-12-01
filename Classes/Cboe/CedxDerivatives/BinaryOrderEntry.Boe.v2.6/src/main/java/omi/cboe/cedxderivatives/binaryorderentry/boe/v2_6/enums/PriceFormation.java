@@ -17,7 +17,12 @@ public enum PriceFormation {
     /**
      * Price is Pending (PNDG)
      */
-    PRICE_IS_PENDING('N', "Price is Pending (PNDG)");
+    PRICE_IS_PENDING('N', "Price is Pending (PNDG)"),
+
+    /**
+     * Plain-Vanilla Trade
+     */
+    PLAINVANILLA_TRADE('P', "Plain-Vanilla Trade");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum PriceFormation {
         return switch (wire) {
             case 'J' -> Optional.of(TRADE_NOT_CONTRIBUTING_TO_THE_PRICE_DISCOVERY_PROCESS);
             case 'N' -> Optional.of(PRICE_IS_PENDING);
+            case 'P' -> Optional.of(PLAINVANILLA_TRADE);
             default -> Optional.empty();
         };
     }

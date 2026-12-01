@@ -50,7 +50,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `ComplexTradeMessage` | `messages.application` |  | 32 |
 | `RefreshComplexQuoteMessage` | `messages.application` |  | 36 |
 | `RefreshComplexTradeMessage` | `messages.application` |  | 32 |
-| `SequenceNumberResetMessage` | `messages.application` |  | 10 |
+| `SequenceNumberResetMessage` | `messages.application` |  | 12 |
 | `StreamIdMessage` | `messages.application` |  | 4 |
 
 ## Verification

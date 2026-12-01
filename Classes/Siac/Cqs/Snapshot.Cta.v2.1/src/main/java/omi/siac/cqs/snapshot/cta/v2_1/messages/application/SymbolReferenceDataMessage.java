@@ -8,7 +8,6 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.ConsolidatedClosingPriceField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.FinancialStatusIndicatorField;
-import omi.siac.cqs.snapshot.cta.v2_1.fields.FourthReservedField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.HaltReasonField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.InstrumentTypeField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.IpoField;
@@ -18,13 +17,10 @@ import omi.siac.cqs.snapshot.cta.v2_1.fields.ParticipantIdField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.PrimaryListingMarketParticipantIdField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.PrimaryListingMarketPreviousClosingPriceField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.PriorSecuritySymbolField;
-import omi.siac.cqs.snapshot.cta.v2_1.fields.ReservedField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.RoundLotSizeField;
-import omi.siac.cqs.snapshot.cta.v2_1.fields.SecondReservedField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.SecuritySymbolField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.ShortSaleRestrictionIndicatorField;
 import omi.siac.cqs.snapshot.cta.v2_1.fields.TestField;
-import omi.siac.cqs.snapshot.cta.v2_1.fields.ThirdReservedField;
 import omi.siac.cqs.snapshot.cta.v2_1.types.Field;
 import omi.siac.cqs.snapshot.cta.v2_1.types.Message;
 import omi.siac.cqs.snapshot.cta.v2_1.types.PrintOptions;
@@ -50,6 +46,13 @@ public final class SymbolReferenceDataMessage implements Message {
      * This message's declared name.
      */
     public static final String NAME = "Symbol Reference Data Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 42, 1, 54, 1, 55, 1, 56, 1 };
 
     /**
      * Identifies the Participant or Processor that generated the message
@@ -85,11 +88,6 @@ public final class SymbolReferenceDataMessage implements Message {
      * Round-lot size for a symbol can consist of 1, 10, 40 or 100 shares
      */
     private final RoundLotSizeField roundLotSize = new RoundLotSizeField();
-
-    /**
-     * Space-filled, reserved for future use
-     */
-    private final ReservedField reserved = new ReservedField();
 
     /**
      * Identifies the Limit Up Limit Down tier of the security symbol
@@ -132,24 +130,9 @@ public final class SymbolReferenceDataMessage implements Message {
     private final InstrumentTypeField instrumentType = new InstrumentTypeField();
 
     /**
-     * Space-filled, reserved for future use
-     */
-    private final SecondReservedField secondReserved = new SecondReservedField();
-
-    /**
-     * Space-filled, reserved for future use
-     */
-    private final ThirdReservedField thirdReserved = new ThirdReservedField();
-
-    /**
-     * Space-filled, reserved for future use
-     */
-    private final FourthReservedField fourthReserved = new FourthReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(participantId, securitySymbol, priorSecuritySymbol, primaryListingMarketParticipantId, primaryListingMarketPreviousClosingPrice, consolidatedClosingPrice, roundLotSize, reserved, luldTier, luldLeverageRatio, test, ipo, financialStatusIndicator, shortSaleRestrictionIndicator, haltReason, instrumentType, secondReserved, thirdReserved, fourthReserved);
+    private final List<Field> fields = List.of(participantId, securitySymbol, priorSecuritySymbol, primaryListingMarketParticipantId, primaryListingMarketPreviousClosingPrice, consolidatedClosingPrice, roundLotSize, luldTier, luldLeverageRatio, test, ipo, financialStatusIndicator, shortSaleRestrictionIndicator, haltReason, instrumentType);
 
     private byte[] buffer;
 
@@ -216,15 +199,6 @@ public final class SymbolReferenceDataMessage implements Message {
      */
     public RoundLotSizeField roundLotSize() {
         return roundLotSize;
-    }
-
-    /**
-     * Space-filled, reserved for future use
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     /**
@@ -299,33 +273,6 @@ public final class SymbolReferenceDataMessage implements Message {
         return instrumentType;
     }
 
-    /**
-     * Space-filled, reserved for future use
-     *
-     * @return the SecondReserved field
-     */
-    public SecondReservedField secondReserved() {
-        return secondReserved;
-    }
-
-    /**
-     * Space-filled, reserved for future use
-     *
-     * @return the ThirdReserved field
-     */
-    public ThirdReservedField thirdReserved() {
-        return thirdReserved;
-    }
-
-    /**
-     * Space-filled, reserved for future use
-     *
-     * @return the FourthReserved field
-     */
-    public FourthReservedField fourthReserved() {
-        return fourthReserved;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.of(MESSAGE_TYPE);
@@ -344,7 +291,7 @@ public final class SymbolReferenceDataMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -401,10 +348,7 @@ public final class SymbolReferenceDataMessage implements Message {
             return false;
         }
         cursor += RoundLotSizeField.BYTE_LENGTH;
-        if (!reserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ReservedField.BYTE_LENGTH;
+        cursor += 1; // padding
         if (!luldTier.parse(data, cursor)) {
             return false;
         }
@@ -437,15 +381,8 @@ public final class SymbolReferenceDataMessage implements Message {
             return false;
         }
         cursor += InstrumentTypeField.BYTE_LENGTH;
-        if (!secondReserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += SecondReservedField.BYTE_LENGTH;
-        if (!thirdReserved.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ThirdReservedField.BYTE_LENGTH;
-        return fourthReserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -459,7 +396,12 @@ public final class SymbolReferenceDataMessage implements Message {
         cursor = primaryListingMarketPreviousClosingPrice.encode(data, cursor);
         cursor = consolidatedClosingPrice.encode(data, cursor);
         cursor = roundLotSize.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 43) {
+            System.arraycopy(buffer, 42, data, cursor, 1); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
+        }
+        cursor += 1;
         cursor = luldTier.encode(data, cursor);
         cursor = luldLeverageRatio.encode(data, cursor);
         cursor = test.encode(data, cursor);
@@ -468,9 +410,12 @@ public final class SymbolReferenceDataMessage implements Message {
         cursor = shortSaleRestrictionIndicator.encode(data, cursor);
         cursor = haltReason.encode(data, cursor);
         cursor = instrumentType.encode(data, cursor);
-        cursor = secondReserved.encode(data, cursor);
-        cursor = thirdReserved.encode(data, cursor);
-        cursor = fourthReserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 57) {
+            System.arraycopy(buffer, 54, data, cursor, 3); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 3, (byte) 0); // padding
+        }
+        cursor += 3;
         return cursor;
     }
 
@@ -558,7 +503,6 @@ public final class SymbolReferenceDataMessage implements Message {
             case "PrimaryListingMarketPreviousClosingPrice" -> Optional.of(primaryListingMarketPreviousClosingPrice);
             case "ConsolidatedClosingPrice" -> Optional.of(consolidatedClosingPrice);
             case "RoundLotSize" -> Optional.of(roundLotSize);
-            case "Reserved" -> Optional.of(reserved);
             case "LuldTier" -> Optional.of(luldTier);
             case "LuldLeverageRatio" -> Optional.of(luldLeverageRatio);
             case "Test" -> Optional.of(test);
@@ -567,9 +511,6 @@ public final class SymbolReferenceDataMessage implements Message {
             case "ShortSaleRestrictionIndicator" -> Optional.of(shortSaleRestrictionIndicator);
             case "HaltReason" -> Optional.of(haltReason);
             case "InstrumentType" -> Optional.of(instrumentType);
-            case "SecondReserved" -> Optional.of(secondReserved);
-            case "ThirdReserved" -> Optional.of(thirdReserved);
-            case "FourthReserved" -> Optional.of(fourthReserved);
             default -> Optional.empty();
         };
     }

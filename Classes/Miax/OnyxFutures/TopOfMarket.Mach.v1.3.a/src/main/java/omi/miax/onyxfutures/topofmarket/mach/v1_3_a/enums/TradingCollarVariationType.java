@@ -10,19 +10,19 @@ import java.util.Optional;
 public enum TradingCollarVariationType {
 
     /**
-     * Product
+     * Product Dollar Collar Value
      */
-    PRODUCT_D('D', "Product"),
+    PRODUCT_DOLLAR_COLLAR_VALUE('D', "Product Dollar Collar Value"),
 
     /**
-     * Product
+     * Product Collar Percentage Value
      */
-    PRODUCT_P('P', "Product"),
+    PRODUCT_COLLAR_PERCENTAGE_VALUE('P', "Product Collar Percentage Value"),
 
     /**
-     * Not
+     * Not Applicable
      */
-    NOT('N', "Not");
+    NOT_APPLICABLE('N', "Not Applicable");
 
     private final char wire;
 
@@ -59,9 +59,9 @@ public enum TradingCollarVariationType {
      */
     public static Optional<TradingCollarVariationType> fromWire(char wire) {
         return switch (wire) {
-            case 'D' -> Optional.of(PRODUCT_D);
-            case 'P' -> Optional.of(PRODUCT_P);
-            case 'N' -> Optional.of(NOT);
+            case 'D' -> Optional.of(PRODUCT_DOLLAR_COLLAR_VALUE);
+            case 'P' -> Optional.of(PRODUCT_COLLAR_PERCENTAGE_VALUE);
+            case 'N' -> Optional.of(NOT_APPLICABLE);
             default -> Optional.empty();
         };
     }

@@ -11,8 +11,8 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.OfferPxField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OfferSzField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteEntryIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteSetIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.GroupEntry;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -47,7 +47,7 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     /**
      * underlyingSymbol
      */
-    private final UnderlyingSymbolIntField underlyingSymbolInt = new UnderlyingSymbolIntField();
+    private final UnderlyingSymbolField underlyingSymbol = new UnderlyingSymbolField();
 
     /**
      * quoteEntryID
@@ -57,7 +57,7 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * bidPx
@@ -82,7 +82,7 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(quoteSetId, underlyingSymbolInt, quoteEntryId, symbolInt, bidPx, offerPx, bidSz, offerSz);
+    private final List<Field> fields = List.of(quoteSetId, underlyingSymbol, quoteEntryId, symbol, bidPx, offerPx, bidSz, offerSz);
 
     private byte[] buffer;
 
@@ -100,10 +100,10 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     /**
      * underlyingSymbol
      *
-     * @return the UnderlyingSymbolInt field
+     * @return the UnderlyingSymbol field
      */
-    public UnderlyingSymbolIntField underlyingSymbolInt() {
-        return underlyingSymbolInt;
+    public UnderlyingSymbolField underlyingSymbol() {
+        return underlyingSymbol;
     }
 
     /**
@@ -118,10 +118,10 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
@@ -274,10 +274,10 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
             cursor += QuoteSetIdField.BYTE_LENGTH;
         }
         if (known >= 8) {
-            if (!underlyingSymbolInt.parse(data, cursor)) {
+            if (!underlyingSymbol.parse(data, cursor)) {
                 return false;
             }
-            cursor += UnderlyingSymbolIntField.BYTE_LENGTH;
+            cursor += UnderlyingSymbolField.BYTE_LENGTH;
         }
         if (known >= 12) {
             if (!quoteEntryId.parse(data, cursor)) {
@@ -286,10 +286,10 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
             cursor += QuoteEntryIdField.BYTE_LENGTH;
         }
         if (known >= 16) {
-            if (!symbolInt.parse(data, cursor)) {
+            if (!symbol.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolIntField.BYTE_LENGTH;
+            cursor += SymbolField.BYTE_LENGTH;
         }
         if (known >= 24) {
             if (!bidPx.parse(data, cursor)) {
@@ -332,13 +332,13 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
             cursor = quoteSetId.encode(data, cursor);
         }
         if (known >= 8) {
-            cursor = underlyingSymbolInt.encode(data, cursor);
+            cursor = underlyingSymbol.encode(data, cursor);
         }
         if (known >= 12) {
             cursor = quoteEntryId.encode(data, cursor);
         }
         if (known >= 16) {
-            cursor = symbolInt.encode(data, cursor);
+            cursor = symbol.encode(data, cursor);
         }
         if (known >= 24) {
             cursor = bidPx.encode(data, cursor);
@@ -438,9 +438,9 @@ public final class MassQuoteRequestMessageNoQuoteSetsGroupEntry implements Group
     public Optional<Field> field(String name) {
         return switch (name) {
             case "QuoteSetId" -> Optional.of(quoteSetId);
-            case "UnderlyingSymbolInt" -> Optional.of(underlyingSymbolInt);
+            case "UnderlyingSymbol" -> Optional.of(underlyingSymbol);
             case "QuoteEntryId" -> Optional.of(quoteEntryId);
-            case "SymbolInt" -> Optional.of(symbolInt);
+            case "Symbol" -> Optional.of(symbol);
             case "BidPx" -> Optional.of(bidPx);
             case "OfferPx" -> Optional.of(offerPx);
             case "BidSz" -> Optional.of(bidSz);

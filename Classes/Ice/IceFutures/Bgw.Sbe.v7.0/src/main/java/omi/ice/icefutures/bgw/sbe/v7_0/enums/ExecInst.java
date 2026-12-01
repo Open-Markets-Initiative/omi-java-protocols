@@ -22,7 +22,12 @@ public enum ExecInst {
     /**
      * Delayed publication
      */
-    DP('D', "Delayed publication");
+    DP('D', "Delayed publication"),
+
+    /**
+     * execInst
+     */
+    NO_VALUE('0', "execInst");
 
     private final char wire;
 
@@ -62,6 +67,7 @@ public enum ExecInst {
             case 'G' -> Optional.of(AON);
             case 'P' -> Optional.of(PNC);
             case 'D' -> Optional.of(DP);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

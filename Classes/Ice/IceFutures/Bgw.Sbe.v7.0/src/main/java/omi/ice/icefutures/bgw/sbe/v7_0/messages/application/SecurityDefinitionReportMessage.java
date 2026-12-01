@@ -34,23 +34,23 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.InitialMarginField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.IsDividendAdjustedField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ListSeqNoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LotSizeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.LotSizeMultiplierDecimalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.LotSizeMultiplierField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTransparencyTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaturityDateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaxPriceField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidRegulatedMarketBooleanEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidRegulatedMarketOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MinPriceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NoRptsField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NonCommoditizedMarketField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfCyclesIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfCyclesField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfDecimalPriceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfDecimalQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.NumOfDecimalStrikePriceField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OffExchangeIncrementPriceDecimalField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OffExchangeIncrementQtyDecimalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OffExchangeIncrementPriceField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OffExchangeIncrementQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OverrideBlockMinField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PutOrCallField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RefSprdProductIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ScreenLastTradeDateField;
@@ -58,7 +58,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.ScreenTickValueField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityResponseIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityResponseTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecuritySubTypeInt16NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecuritySubTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTradingStatusField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SettlMethodField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StartDateField;
@@ -66,10 +66,10 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.StrikeExerciseStyleField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StrikePriceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StripIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StripTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorBooleanEnumNullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TickValueField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ClearedAlias;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HomeExchange;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HubAlias;
@@ -123,12 +123,12 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDIntField marketTypeIDInt = new MarketTypeIDIntField();
+    private final MarketTypeIdField marketTypeId = new MarketTypeIdField();
 
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * exchangeSilo
@@ -148,7 +148,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * underlyingSymbol
      */
-    private final UnderlyingSymbolIntField underlyingSymbolInt = new UnderlyingSymbolIntField();
+    private final UnderlyingSymbolField underlyingSymbol = new UnderlyingSymbolField();
 
     /**
      * cfiCode
@@ -158,7 +158,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * securitySubType
      */
-    private final SecuritySubTypeInt16NullField securitySubTypeInt16Null = new SecuritySubTypeInt16NullField();
+    private final SecuritySubTypeOptionalField securitySubTypeOptional = new SecuritySubTypeOptionalField();
 
     /**
      * maturityDate
@@ -238,12 +238,12 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * offExchangeIncrementPrice
      */
-    private final OffExchangeIncrementPriceDecimalField offExchangeIncrementPriceDecimal = new OffExchangeIncrementPriceDecimalField();
+    private final OffExchangeIncrementPriceField offExchangeIncrementPrice = new OffExchangeIncrementPriceField();
 
     /**
      * offExchangeIncrementQty
      */
-    private final OffExchangeIncrementQtyDecimalField offExchangeIncrementQtyDecimal = new OffExchangeIncrementQtyDecimalField();
+    private final OffExchangeIncrementQtyField offExchangeIncrementQty = new OffExchangeIncrementQtyField();
 
     /**
      * screenTickValue
@@ -293,7 +293,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * productID
      */
-    private final ProductIDIntField productIDInt = new ProductIDIntField();
+    private final ProductIdField productId = new ProductIdField();
 
     /**
      * clearable
@@ -343,12 +343,12 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * numOfCycles
      */
-    private final NumOfCyclesIntField numOfCyclesInt = new NumOfCyclesIntField();
+    private final NumOfCyclesField numOfCycles = new NumOfCyclesField();
 
     /**
      * lotSizeMultiplier
      */
-    private final LotSizeMultiplierDecimalField lotSizeMultiplierDecimal = new LotSizeMultiplierDecimalField();
+    private final LotSizeMultiplierField lotSizeMultiplier = new LotSizeMultiplierField();
 
     /**
      * stripType
@@ -383,7 +383,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * mifidRegulatedMarket
      */
-    private final MifidRegulatedMarketBooleanEnumNullField mifidRegulatedMarketBooleanEnumNull = new MifidRegulatedMarketBooleanEnumNullField();
+    private final MifidRegulatedMarketOptionalField mifidRegulatedMarketOptional = new MifidRegulatedMarketOptionalField();
 
     /**
      * flexStrikeAllowed
@@ -403,7 +403,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * testMarketIndicator
      */
-    private final TestMarketIndicatorBooleanEnumNullField testMarketIndicatorBooleanEnumNull = new TestMarketIndicatorBooleanEnumNullField();
+    private final TestMarketIndicatorOptionalField testMarketIndicatorOptional = new TestMarketIndicatorOptionalField();
 
     /**
      * refSprdProductID
@@ -493,7 +493,7 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(securityReqId), List.<Field>of(securityResponseType), List.<Field>of(securityResponseId), List.<Field>of(marketTypeIDInt), List.<Field>of(symbolInt), List.<Field>of(exchangeSilo), List.<Field>of(noRpts), List.<Field>of(listSeqNo), List.<Field>of(underlyingSymbolInt), List.<Field>of(cfiCode), List.<Field>of(securitySubTypeInt16Null), List.<Field>of(maturityDate), List.<Field>of(screenLastTradeDate), List.<Field>of(contractMultiplier), List.<Field>of(startDate), List.<Field>of(endDate), List.<Field>of(putOrCall), List.<Field>of(strikePrice), List.<Field>of(securityTradingStatus), List.<Field>of(currency), List.<Field>of(settlMethod), List.<Field>of(strikeExerciseStyle), List.<Field>of(incrementQty), List.<Field>of(incrementPrice), List.<Field>of(minPrice), List.<Field>of(maxPrice), List.<Field>of(offExchangeIncrementPriceDecimal), List.<Field>of(offExchangeIncrementQtyDecimal), List.<Field>of(screenTickValue), List.<Field>of(blockTickValue), List.<Field>of(lotSize), List.<Field>of(contractSize), List.<Field>of(numOfDecimalPrice), List.<Field>of(numOfDecimalQty), List.<Field>of(granularity), List.<Field>of(baseNumLots), List.<Field>of(tickValue), List.<Field>of(productIDInt), List.<Field>of(clearable), List.<Field>of(hedgeProductId), List.<Field>of(hedgeMarketId), List.<Field>of(hedgeOnly), List.<Field>of(isDividendAdjusted), List.<Field>of(denominator), List.<Field>of(initialMargin), List.<Field>of(impliedType), List.<Field>of(numOfDecimalStrikePrice), List.<Field>of(numOfCyclesInt), List.<Field>of(lotSizeMultiplierDecimal), List.<Field>of(stripType), List.<Field>of(stripId), List.<Field>of(blockOnly), List.<Field>of(flexAllowed), List.<Field>of(gtAllowed), List.<Field>of(aonAllowed), List.<Field>of(mifidRegulatedMarketBooleanEnumNull), List.<Field>of(flexStrikeAllowed), List.<Field>of(hubId), List.<Field>of(overrideBlockMin), List.<Field>of(testMarketIndicatorBooleanEnumNull), List.<Field>of(refSprdProductId), List.<Field>of(marketTransparencyType), List.<Field>of(nonCommoditizedMarket), securityId.fields(), unitOfMeasure.fields(), priceDenomination.fields(), clearedAlias.fields(), securityDesc.fields(), priceUnit.fields(), stripName.fields(), hubName.fields(), hubAlias.fields(), securityExchange.fields(), physicalCode.fields(), homeExchange.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(securityReqId), List.<Field>of(securityResponseType), List.<Field>of(securityResponseId), List.<Field>of(marketTypeId), List.<Field>of(symbol), List.<Field>of(exchangeSilo), List.<Field>of(noRpts), List.<Field>of(listSeqNo), List.<Field>of(underlyingSymbol), List.<Field>of(cfiCode), List.<Field>of(securitySubTypeOptional), List.<Field>of(maturityDate), List.<Field>of(screenLastTradeDate), List.<Field>of(contractMultiplier), List.<Field>of(startDate), List.<Field>of(endDate), List.<Field>of(putOrCall), List.<Field>of(strikePrice), List.<Field>of(securityTradingStatus), List.<Field>of(currency), List.<Field>of(settlMethod), List.<Field>of(strikeExerciseStyle), List.<Field>of(incrementQty), List.<Field>of(incrementPrice), List.<Field>of(minPrice), List.<Field>of(maxPrice), List.<Field>of(offExchangeIncrementPrice), List.<Field>of(offExchangeIncrementQty), List.<Field>of(screenTickValue), List.<Field>of(blockTickValue), List.<Field>of(lotSize), List.<Field>of(contractSize), List.<Field>of(numOfDecimalPrice), List.<Field>of(numOfDecimalQty), List.<Field>of(granularity), List.<Field>of(baseNumLots), List.<Field>of(tickValue), List.<Field>of(productId), List.<Field>of(clearable), List.<Field>of(hedgeProductId), List.<Field>of(hedgeMarketId), List.<Field>of(hedgeOnly), List.<Field>of(isDividendAdjusted), List.<Field>of(denominator), List.<Field>of(initialMargin), List.<Field>of(impliedType), List.<Field>of(numOfDecimalStrikePrice), List.<Field>of(numOfCycles), List.<Field>of(lotSizeMultiplier), List.<Field>of(stripType), List.<Field>of(stripId), List.<Field>of(blockOnly), List.<Field>of(flexAllowed), List.<Field>of(gtAllowed), List.<Field>of(aonAllowed), List.<Field>of(mifidRegulatedMarketOptional), List.<Field>of(flexStrikeAllowed), List.<Field>of(hubId), List.<Field>of(overrideBlockMin), List.<Field>of(testMarketIndicatorOptional), List.<Field>of(refSprdProductId), List.<Field>of(marketTransparencyType), List.<Field>of(nonCommoditizedMarket), securityId.fields(), unitOfMeasure.fields(), priceDenomination.fields(), clearedAlias.fields(), securityDesc.fields(), priceUnit.fields(), stripName.fields(), hubName.fields(), hubAlias.fields(), securityExchange.fields(), physicalCode.fields(), homeExchange.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -529,19 +529,19 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDInt field
+     * @return the MarketTypeId field
      */
-    public MarketTypeIDIntField marketTypeIDInt() {
-        return marketTypeIDInt;
+    public MarketTypeIdField marketTypeId() {
+        return marketTypeId;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
@@ -574,10 +574,10 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * underlyingSymbol
      *
-     * @return the UnderlyingSymbolInt field
+     * @return the UnderlyingSymbol field
      */
-    public UnderlyingSymbolIntField underlyingSymbolInt() {
-        return underlyingSymbolInt;
+    public UnderlyingSymbolField underlyingSymbol() {
+        return underlyingSymbol;
     }
 
     /**
@@ -592,10 +592,10 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * securitySubType
      *
-     * @return the SecuritySubTypeInt16Null field
+     * @return the SecuritySubTypeOptional field
      */
-    public SecuritySubTypeInt16NullField securitySubTypeInt16Null() {
-        return securitySubTypeInt16Null;
+    public SecuritySubTypeOptionalField securitySubTypeOptional() {
+        return securitySubTypeOptional;
     }
 
     /**
@@ -736,19 +736,19 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * offExchangeIncrementPrice
      *
-     * @return the OffExchangeIncrementPriceDecimal field
+     * @return the OffExchangeIncrementPrice field
      */
-    public OffExchangeIncrementPriceDecimalField offExchangeIncrementPriceDecimal() {
-        return offExchangeIncrementPriceDecimal;
+    public OffExchangeIncrementPriceField offExchangeIncrementPrice() {
+        return offExchangeIncrementPrice;
     }
 
     /**
      * offExchangeIncrementQty
      *
-     * @return the OffExchangeIncrementQtyDecimal field
+     * @return the OffExchangeIncrementQty field
      */
-    public OffExchangeIncrementQtyDecimalField offExchangeIncrementQtyDecimal() {
-        return offExchangeIncrementQtyDecimal;
+    public OffExchangeIncrementQtyField offExchangeIncrementQty() {
+        return offExchangeIncrementQty;
     }
 
     /**
@@ -835,10 +835,10 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * productID
      *
-     * @return the ProductIDInt field
+     * @return the ProductId field
      */
-    public ProductIDIntField productIDInt() {
-        return productIDInt;
+    public ProductIdField productId() {
+        return productId;
     }
 
     /**
@@ -925,19 +925,19 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * numOfCycles
      *
-     * @return the NumOfCyclesInt field
+     * @return the NumOfCycles field
      */
-    public NumOfCyclesIntField numOfCyclesInt() {
-        return numOfCyclesInt;
+    public NumOfCyclesField numOfCycles() {
+        return numOfCycles;
     }
 
     /**
      * lotSizeMultiplier
      *
-     * @return the LotSizeMultiplierDecimal field
+     * @return the LotSizeMultiplier field
      */
-    public LotSizeMultiplierDecimalField lotSizeMultiplierDecimal() {
-        return lotSizeMultiplierDecimal;
+    public LotSizeMultiplierField lotSizeMultiplier() {
+        return lotSizeMultiplier;
     }
 
     /**
@@ -997,10 +997,10 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * mifidRegulatedMarket
      *
-     * @return the MifidRegulatedMarketBooleanEnumNull field
+     * @return the MifidRegulatedMarketOptional field
      */
-    public MifidRegulatedMarketBooleanEnumNullField mifidRegulatedMarketBooleanEnumNull() {
-        return mifidRegulatedMarketBooleanEnumNull;
+    public MifidRegulatedMarketOptionalField mifidRegulatedMarketOptional() {
+        return mifidRegulatedMarketOptional;
     }
 
     /**
@@ -1033,10 +1033,10 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * testMarketIndicator
      *
-     * @return the TestMarketIndicatorBooleanEnumNull field
+     * @return the TestMarketIndicatorOptional field
      */
-    public TestMarketIndicatorBooleanEnumNullField testMarketIndicatorBooleanEnumNull() {
-        return testMarketIndicatorBooleanEnumNull;
+    public TestMarketIndicatorOptionalField testMarketIndicatorOptional() {
+        return testMarketIndicatorOptional;
     }
 
     /**
@@ -1251,14 +1251,14 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += SecurityResponseIdField.BYTE_LENGTH;
-        if (!marketTypeIDInt.parse(data, cursor)) {
+        if (!marketTypeId.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDIntField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        cursor += MarketTypeIdField.BYTE_LENGTH;
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
+        cursor += SymbolField.BYTE_LENGTH;
         if (!exchangeSilo.parse(data, cursor)) {
             return false;
         }
@@ -1271,18 +1271,18 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += ListSeqNoField.BYTE_LENGTH;
-        if (!underlyingSymbolInt.parse(data, cursor)) {
+        if (!underlyingSymbol.parse(data, cursor)) {
             return false;
         }
-        cursor += UnderlyingSymbolIntField.BYTE_LENGTH;
+        cursor += UnderlyingSymbolField.BYTE_LENGTH;
         if (!cfiCode.parse(data, cursor)) {
             return false;
         }
         cursor += CfiCodeField.BYTE_LENGTH;
-        if (!securitySubTypeInt16Null.parse(data, cursor)) {
+        if (!securitySubTypeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SecuritySubTypeInt16NullField.BYTE_LENGTH;
+        cursor += SecuritySubTypeOptionalField.BYTE_LENGTH;
         if (!maturityDate.parse(data, cursor)) {
             return false;
         }
@@ -1343,14 +1343,14 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += MaxPriceField.BYTE_LENGTH;
-        if (!offExchangeIncrementPriceDecimal.parse(data, cursor)) {
+        if (!offExchangeIncrementPrice.parse(data, cursor)) {
             return false;
         }
-        cursor += OffExchangeIncrementPriceDecimalField.BYTE_LENGTH;
-        if (!offExchangeIncrementQtyDecimal.parse(data, cursor)) {
+        cursor += OffExchangeIncrementPriceField.BYTE_LENGTH;
+        if (!offExchangeIncrementQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OffExchangeIncrementQtyDecimalField.BYTE_LENGTH;
+        cursor += OffExchangeIncrementQtyField.BYTE_LENGTH;
         if (!screenTickValue.parse(data, cursor)) {
             return false;
         }
@@ -1387,10 +1387,10 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += TickValueField.BYTE_LENGTH;
-        if (!productIDInt.parse(data, cursor)) {
+        if (!productId.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDIntField.BYTE_LENGTH;
+        cursor += ProductIdField.BYTE_LENGTH;
         if (!clearable.parse(data, cursor)) {
             return false;
         }
@@ -1427,14 +1427,14 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += NumOfDecimalStrikePriceField.BYTE_LENGTH;
-        if (!numOfCyclesInt.parse(data, cursor)) {
+        if (!numOfCycles.parse(data, cursor)) {
             return false;
         }
-        cursor += NumOfCyclesIntField.BYTE_LENGTH;
-        if (!lotSizeMultiplierDecimal.parse(data, cursor)) {
+        cursor += NumOfCyclesField.BYTE_LENGTH;
+        if (!lotSizeMultiplier.parse(data, cursor)) {
             return false;
         }
-        cursor += LotSizeMultiplierDecimalField.BYTE_LENGTH;
+        cursor += LotSizeMultiplierField.BYTE_LENGTH;
         if (!stripType.parse(data, cursor)) {
             return false;
         }
@@ -1459,10 +1459,10 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += AonAllowedField.BYTE_LENGTH;
-        if (!mifidRegulatedMarketBooleanEnumNull.parse(data, cursor)) {
+        if (!mifidRegulatedMarketOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MifidRegulatedMarketBooleanEnumNullField.BYTE_LENGTH;
+        cursor += MifidRegulatedMarketOptionalField.BYTE_LENGTH;
         if (!flexStrikeAllowed.parse(data, cursor)) {
             return false;
         }
@@ -1475,10 +1475,10 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += OverrideBlockMinField.BYTE_LENGTH;
-        if (!testMarketIndicatorBooleanEnumNull.parse(data, cursor)) {
+        if (!testMarketIndicatorOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += TestMarketIndicatorBooleanEnumNullField.BYTE_LENGTH;
+        cursor += TestMarketIndicatorOptionalField.BYTE_LENGTH;
         if (!refSprdProductId.parse(data, cursor)) {
             return false;
         }
@@ -1597,14 +1597,14 @@ public final class SecurityDefinitionReportMessage implements Message {
         cursor = securityReqId.encode(data, cursor);
         cursor = securityResponseType.encode(data, cursor);
         cursor = securityResponseId.encode(data, cursor);
-        cursor = marketTypeIDInt.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
+        cursor = marketTypeId.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
         cursor = exchangeSilo.encode(data, cursor);
         cursor = noRpts.encode(data, cursor);
         cursor = listSeqNo.encode(data, cursor);
-        cursor = underlyingSymbolInt.encode(data, cursor);
+        cursor = underlyingSymbol.encode(data, cursor);
         cursor = cfiCode.encode(data, cursor);
-        cursor = securitySubTypeInt16Null.encode(data, cursor);
+        cursor = securitySubTypeOptional.encode(data, cursor);
         cursor = maturityDate.encode(data, cursor);
         cursor = screenLastTradeDate.encode(data, cursor);
         cursor = contractMultiplier.encode(data, cursor);
@@ -1620,8 +1620,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         cursor = incrementPrice.encode(data, cursor);
         cursor = minPrice.encode(data, cursor);
         cursor = maxPrice.encode(data, cursor);
-        cursor = offExchangeIncrementPriceDecimal.encode(data, cursor);
-        cursor = offExchangeIncrementQtyDecimal.encode(data, cursor);
+        cursor = offExchangeIncrementPrice.encode(data, cursor);
+        cursor = offExchangeIncrementQty.encode(data, cursor);
         cursor = screenTickValue.encode(data, cursor);
         cursor = blockTickValue.encode(data, cursor);
         cursor = lotSize.encode(data, cursor);
@@ -1631,7 +1631,7 @@ public final class SecurityDefinitionReportMessage implements Message {
         cursor = granularity.encode(data, cursor);
         cursor = baseNumLots.encode(data, cursor);
         cursor = tickValue.encode(data, cursor);
-        cursor = productIDInt.encode(data, cursor);
+        cursor = productId.encode(data, cursor);
         cursor = clearable.encode(data, cursor);
         cursor = hedgeProductId.encode(data, cursor);
         cursor = hedgeMarketId.encode(data, cursor);
@@ -1641,19 +1641,19 @@ public final class SecurityDefinitionReportMessage implements Message {
         cursor = initialMargin.encode(data, cursor);
         cursor = impliedType.encode(data, cursor);
         cursor = numOfDecimalStrikePrice.encode(data, cursor);
-        cursor = numOfCyclesInt.encode(data, cursor);
-        cursor = lotSizeMultiplierDecimal.encode(data, cursor);
+        cursor = numOfCycles.encode(data, cursor);
+        cursor = lotSizeMultiplier.encode(data, cursor);
         cursor = stripType.encode(data, cursor);
         cursor = stripId.encode(data, cursor);
         cursor = blockOnly.encode(data, cursor);
         cursor = flexAllowed.encode(data, cursor);
         cursor = gtAllowed.encode(data, cursor);
         cursor = aonAllowed.encode(data, cursor);
-        cursor = mifidRegulatedMarketBooleanEnumNull.encode(data, cursor);
+        cursor = mifidRegulatedMarketOptional.encode(data, cursor);
         cursor = flexStrikeAllowed.encode(data, cursor);
         cursor = hubId.encode(data, cursor);
         cursor = overrideBlockMin.encode(data, cursor);
-        cursor = testMarketIndicatorBooleanEnumNull.encode(data, cursor);
+        cursor = testMarketIndicatorOptional.encode(data, cursor);
         cursor = refSprdProductId.encode(data, cursor);
         cursor = marketTransparencyType.encode(data, cursor);
         cursor = nonCommoditizedMarket.encode(data, cursor);
@@ -1773,11 +1773,11 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!securityResponseId.isDecoded()) {
             return Optional.of(securityResponseId);
         }
-        if (!marketTypeIDInt.isDecoded()) {
-            return Optional.of(marketTypeIDInt);
+        if (!marketTypeId.isDecoded()) {
+            return Optional.of(marketTypeId);
         }
-        if (!symbolInt.isDecoded()) {
-            return Optional.of(symbolInt);
+        if (!symbol.isDecoded()) {
+            return Optional.of(symbol);
         }
         if (!exchangeSilo.isDecoded()) {
             return Optional.of(exchangeSilo);
@@ -1788,14 +1788,14 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!listSeqNo.isDecoded()) {
             return Optional.of(listSeqNo);
         }
-        if (!underlyingSymbolInt.isDecoded()) {
-            return Optional.of(underlyingSymbolInt);
+        if (!underlyingSymbol.isDecoded()) {
+            return Optional.of(underlyingSymbol);
         }
         if (!cfiCode.isDecoded()) {
             return Optional.of(cfiCode);
         }
-        if (!securitySubTypeInt16Null.isDecoded()) {
-            return Optional.of(securitySubTypeInt16Null);
+        if (!securitySubTypeOptional.isDecoded()) {
+            return Optional.of(securitySubTypeOptional);
         }
         if (!maturityDate.isDecoded()) {
             return Optional.of(maturityDate);
@@ -1842,11 +1842,11 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!maxPrice.isDecoded()) {
             return Optional.of(maxPrice);
         }
-        if (!offExchangeIncrementPriceDecimal.isDecoded()) {
-            return Optional.of(offExchangeIncrementPriceDecimal);
+        if (!offExchangeIncrementPrice.isDecoded()) {
+            return Optional.of(offExchangeIncrementPrice);
         }
-        if (!offExchangeIncrementQtyDecimal.isDecoded()) {
-            return Optional.of(offExchangeIncrementQtyDecimal);
+        if (!offExchangeIncrementQty.isDecoded()) {
+            return Optional.of(offExchangeIncrementQty);
         }
         if (!screenTickValue.isDecoded()) {
             return Optional.of(screenTickValue);
@@ -1875,8 +1875,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!tickValue.isDecoded()) {
             return Optional.of(tickValue);
         }
-        if (!productIDInt.isDecoded()) {
-            return Optional.of(productIDInt);
+        if (!productId.isDecoded()) {
+            return Optional.of(productId);
         }
         if (!clearable.isDecoded()) {
             return Optional.of(clearable);
@@ -1905,11 +1905,11 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!numOfDecimalStrikePrice.isDecoded()) {
             return Optional.of(numOfDecimalStrikePrice);
         }
-        if (!numOfCyclesInt.isDecoded()) {
-            return Optional.of(numOfCyclesInt);
+        if (!numOfCycles.isDecoded()) {
+            return Optional.of(numOfCycles);
         }
-        if (!lotSizeMultiplierDecimal.isDecoded()) {
-            return Optional.of(lotSizeMultiplierDecimal);
+        if (!lotSizeMultiplier.isDecoded()) {
+            return Optional.of(lotSizeMultiplier);
         }
         if (!stripType.isDecoded()) {
             return Optional.of(stripType);
@@ -1929,8 +1929,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!aonAllowed.isDecoded()) {
             return Optional.of(aonAllowed);
         }
-        if (!mifidRegulatedMarketBooleanEnumNull.isDecoded()) {
-            return Optional.of(mifidRegulatedMarketBooleanEnumNull);
+        if (!mifidRegulatedMarketOptional.isDecoded()) {
+            return Optional.of(mifidRegulatedMarketOptional);
         }
         if (!flexStrikeAllowed.isDecoded()) {
             return Optional.of(flexStrikeAllowed);
@@ -1941,8 +1941,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!overrideBlockMin.isDecoded()) {
             return Optional.of(overrideBlockMin);
         }
-        if (!testMarketIndicatorBooleanEnumNull.isDecoded()) {
-            return Optional.of(testMarketIndicatorBooleanEnumNull);
+        if (!testMarketIndicatorOptional.isDecoded()) {
+            return Optional.of(testMarketIndicatorOptional);
         }
         if (!refSprdProductId.isDecoded()) {
             return Optional.of(refSprdProductId);
@@ -2009,14 +2009,14 @@ public final class SecurityDefinitionReportMessage implements Message {
             case "SecurityReqId" -> Optional.of(securityReqId);
             case "SecurityResponseType" -> Optional.of(securityResponseType);
             case "SecurityResponseId" -> Optional.of(securityResponseId);
-            case "MarketTypeIDInt" -> Optional.of(marketTypeIDInt);
-            case "SymbolInt" -> Optional.of(symbolInt);
+            case "MarketTypeId" -> Optional.of(marketTypeId);
+            case "Symbol" -> Optional.of(symbol);
             case "ExchangeSilo" -> Optional.of(exchangeSilo);
             case "NoRpts" -> Optional.of(noRpts);
             case "ListSeqNo" -> Optional.of(listSeqNo);
-            case "UnderlyingSymbolInt" -> Optional.of(underlyingSymbolInt);
+            case "UnderlyingSymbol" -> Optional.of(underlyingSymbol);
             case "CfiCode" -> Optional.of(cfiCode);
-            case "SecuritySubTypeInt16Null" -> Optional.of(securitySubTypeInt16Null);
+            case "SecuritySubTypeOptional" -> Optional.of(securitySubTypeOptional);
             case "MaturityDate" -> Optional.of(maturityDate);
             case "ScreenLastTradeDate" -> Optional.of(screenLastTradeDate);
             case "ContractMultiplier" -> Optional.of(contractMultiplier);
@@ -2032,8 +2032,8 @@ public final class SecurityDefinitionReportMessage implements Message {
             case "IncrementPrice" -> Optional.of(incrementPrice);
             case "MinPrice" -> Optional.of(minPrice);
             case "MaxPrice" -> Optional.of(maxPrice);
-            case "OffExchangeIncrementPriceDecimal" -> Optional.of(offExchangeIncrementPriceDecimal);
-            case "OffExchangeIncrementQtyDecimal" -> Optional.of(offExchangeIncrementQtyDecimal);
+            case "OffExchangeIncrementPrice" -> Optional.of(offExchangeIncrementPrice);
+            case "OffExchangeIncrementQty" -> Optional.of(offExchangeIncrementQty);
             case "ScreenTickValue" -> Optional.of(screenTickValue);
             case "BlockTickValue" -> Optional.of(blockTickValue);
             case "LotSize" -> Optional.of(lotSize);
@@ -2043,7 +2043,7 @@ public final class SecurityDefinitionReportMessage implements Message {
             case "Granularity" -> Optional.of(granularity);
             case "BaseNumLots" -> Optional.of(baseNumLots);
             case "TickValue" -> Optional.of(tickValue);
-            case "ProductIDInt" -> Optional.of(productIDInt);
+            case "ProductId" -> Optional.of(productId);
             case "Clearable" -> Optional.of(clearable);
             case "HedgeProductId" -> Optional.of(hedgeProductId);
             case "HedgeMarketId" -> Optional.of(hedgeMarketId);
@@ -2053,19 +2053,19 @@ public final class SecurityDefinitionReportMessage implements Message {
             case "InitialMargin" -> Optional.of(initialMargin);
             case "ImpliedType" -> Optional.of(impliedType);
             case "NumOfDecimalStrikePrice" -> Optional.of(numOfDecimalStrikePrice);
-            case "NumOfCyclesInt" -> Optional.of(numOfCyclesInt);
-            case "LotSizeMultiplierDecimal" -> Optional.of(lotSizeMultiplierDecimal);
+            case "NumOfCycles" -> Optional.of(numOfCycles);
+            case "LotSizeMultiplier" -> Optional.of(lotSizeMultiplier);
             case "StripType" -> Optional.of(stripType);
             case "StripId" -> Optional.of(stripId);
             case "BlockOnly" -> Optional.of(blockOnly);
             case "FlexAllowed" -> Optional.of(flexAllowed);
             case "GtAllowed" -> Optional.of(gtAllowed);
             case "AonAllowed" -> Optional.of(aonAllowed);
-            case "MifidRegulatedMarketBooleanEnumNull" -> Optional.of(mifidRegulatedMarketBooleanEnumNull);
+            case "MifidRegulatedMarketOptional" -> Optional.of(mifidRegulatedMarketOptional);
             case "FlexStrikeAllowed" -> Optional.of(flexStrikeAllowed);
             case "HubId" -> Optional.of(hubId);
             case "OverrideBlockMin" -> Optional.of(overrideBlockMin);
-            case "TestMarketIndicatorBooleanEnumNull" -> Optional.of(testMarketIndicatorBooleanEnumNull);
+            case "TestMarketIndicatorOptional" -> Optional.of(testMarketIndicatorOptional);
             case "RefSprdProductId" -> Optional.of(refSprdProductId);
             case "MarketTransparencyType" -> Optional.of(marketTransparencyType);
             case "NonCommoditizedMarket" -> Optional.of(nonCommoditizedMarket);

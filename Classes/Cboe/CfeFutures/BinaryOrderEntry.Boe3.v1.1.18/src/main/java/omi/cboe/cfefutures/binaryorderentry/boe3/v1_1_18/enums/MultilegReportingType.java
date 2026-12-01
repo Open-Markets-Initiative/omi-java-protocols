@@ -17,7 +17,7 @@ public enum MultilegReportingType {
     /**
      * Part Of A Spread Execution
      */
-    PART_OF_A_SPREAD_EXECUTION('2', "Part Of A Spread Execution"),
+    SIMPLE_INSTRUMENT_EXECUTION_THAT_IS_PART_OF_A_SPREAD_EXECUTION('2', "Part Of A Spread Execution"),
 
     /**
      * Spread Instrument Execution
@@ -60,7 +60,7 @@ public enum MultilegReportingType {
     public static Optional<MultilegReportingType> fromWire(char wire) {
         return switch (wire) {
             case '1' -> Optional.of(SIMPLE_INSTRUMENT_EXECUTION);
-            case '2' -> Optional.of(PART_OF_A_SPREAD_EXECUTION);
+            case '2' -> Optional.of(SIMPLE_INSTRUMENT_EXECUTION_THAT_IS_PART_OF_A_SPREAD_EXECUTION);
             case '3' -> Optional.of(SPREAD_INSTRUMENT_EXECUTION);
             default -> Optional.empty();
         };

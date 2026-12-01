@@ -42,7 +42,7 @@ public enum SecurityType {
     /**
      * UNITS
      */
-    UNITS_I('I', "UNITS"),
+    UNITS('I', "UNITS"),
 
     /**
      * INDEX LINKED NOTES
@@ -82,7 +82,7 @@ public enum SecurityType {
     /**
      * UNITS
      */
-    UNITS_U('U', "UNITS"),
+    CLOSED_END_FUND('U', "UNITS"),
 
     /**
      * WARRANT
@@ -130,7 +130,7 @@ public enum SecurityType {
             case 'E' -> Optional.of(ETF);
             case 'F' -> Optional.of(FOREIGN);
             case 'H' -> Optional.of(US_DEPOSITARY_SHARES);
-            case 'I' -> Optional.of(UNITS_I);
+            case 'I' -> Optional.of(UNITS);
             case 'L' -> Optional.of(INDEX_LINKED_NOTES);
             case 'M' -> Optional.of(MISCLIQUID_TRUST);
             case 'O' -> Optional.of(ORDINARY_SHARES);
@@ -138,7 +138,7 @@ public enum SecurityType {
             case 'R' -> Optional.of(RIGHTS);
             case 'S' -> Optional.of(SHARES_OF_BENEFICIARY_INTEREST);
             case 'T' -> Optional.of(TEST);
-            case 'U' -> Optional.of(UNITS_U);
+            case 'U' -> Optional.of(CLOSED_END_FUND);
             case 'W' -> Optional.of(WARRANT);
             default -> Optional.empty();
         };

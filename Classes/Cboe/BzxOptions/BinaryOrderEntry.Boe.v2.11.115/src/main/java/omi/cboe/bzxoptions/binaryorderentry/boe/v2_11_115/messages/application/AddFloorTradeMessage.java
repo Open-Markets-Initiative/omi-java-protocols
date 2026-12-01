@@ -18,12 +18,12 @@ import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.FloorTraderAcro
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.MaturityDateField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.MultilegReportingTypeField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.OpenCloseField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.OrderQtyLongField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PutOrCallField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.SideField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.StrikePriceField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolLongField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.TransactionTimeField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.types.Message;
@@ -59,9 +59,9 @@ public final class AddFloorTradeMessage implements Message {
     private final ClOrdIdField clOrdId = new ClOrdIdField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Put Or Call
@@ -121,12 +121,12 @@ public final class AddFloorTradeMessage implements Message {
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      */
-    private final OrderQtyBinaryField orderQtyBinary = new OrderQtyBinaryField();
+    private final OrderQtyLongField orderQtyLong = new OrderQtyLongField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Report send time (for audit).
@@ -151,7 +151,7 @@ public final class AddFloorTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, symbolAlphanumeric, putOrCall, strikePrice, maturityDate, multilegReportingType, comboOrder, account, clearingOptionalData, clearingAccount, cmtaNumber, floorTraderAcronym, side, orderQtyBinary, priceBinaryPrice, transactionTime, openClose, floorTradeTime, contraTrader);
+    private final List<Field> fields = List.of(clOrdId, symbolLong, putOrCall, strikePrice, maturityDate, multilegReportingType, comboOrder, account, clearingOptionalData, clearingAccount, cmtaNumber, floorTraderAcronym, side, orderQtyLong, priceLong, transactionTime, openClose, floorTradeTime, contraTrader);
 
     private byte[] buffer;
 
@@ -167,12 +167,12 @@ public final class AddFloorTradeMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -277,19 +277,19 @@ public final class AddFloorTradeMessage implements Message {
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyLong field
      */
-    public OrderQtyBinaryField orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyLongField orderQtyLong() {
+        return orderQtyLong;
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
@@ -379,10 +379,10 @@ public final class AddFloorTradeMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!putOrCall.parse(data, cursor)) {
             return false;
         }
@@ -427,14 +427,14 @@ public final class AddFloorTradeMessage implements Message {
             return false;
         }
         cursor += SideField.BYTE_LENGTH;
-        if (!orderQtyBinary.parse(data, cursor)) {
+        if (!orderQtyLong.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyBinaryField.BYTE_LENGTH;
-        if (!priceBinaryPrice.parse(data, cursor)) {
+        cursor += OrderQtyLongField.BYTE_LENGTH;
+        if (!priceLong.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceBinaryPriceField.BYTE_LENGTH;
+        cursor += PriceLongField.BYTE_LENGTH;
         if (!transactionTime.parse(data, cursor)) {
             return false;
         }
@@ -460,7 +460,7 @@ public final class AddFloorTradeMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = clOrdId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = putOrCall.encode(data, cursor);
         cursor = strikePrice.encode(data, cursor);
         cursor = maturityDate.encode(data, cursor);
@@ -472,8 +472,8 @@ public final class AddFloorTradeMessage implements Message {
         cursor = cmtaNumber.encode(data, cursor);
         cursor = floorTraderAcronym.encode(data, cursor);
         cursor = side.encode(data, cursor);
-        cursor = orderQtyBinary.encode(data, cursor);
-        cursor = priceBinaryPrice.encode(data, cursor);
+        cursor = orderQtyLong.encode(data, cursor);
+        cursor = priceLong.encode(data, cursor);
         cursor = transactionTime.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
         cursor = floorTradeTime.encode(data, cursor);
@@ -565,7 +565,7 @@ public final class AddFloorTradeMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PutOrCall" -> Optional.of(putOrCall);
             case "StrikePrice" -> Optional.of(strikePrice);
             case "MaturityDate" -> Optional.of(maturityDate);
@@ -577,8 +577,8 @@ public final class AddFloorTradeMessage implements Message {
             case "CmtaNumber" -> Optional.of(cmtaNumber);
             case "FloorTraderAcronym" -> Optional.of(floorTraderAcronym);
             case "Side" -> Optional.of(side);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
+            case "OrderQtyLong" -> Optional.of(orderQtyLong);
+            case "PriceLong" -> Optional.of(priceLong);
             case "TransactionTime" -> Optional.of(transactionTime);
             case "OpenClose" -> Optional.of(openClose);
             case "FloorTradeTime" -> Optional.of(floorTradeTime);

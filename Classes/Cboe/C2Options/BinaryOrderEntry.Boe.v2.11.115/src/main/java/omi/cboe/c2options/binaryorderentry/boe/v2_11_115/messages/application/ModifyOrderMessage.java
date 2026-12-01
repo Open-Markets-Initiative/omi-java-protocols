@@ -15,9 +15,9 @@ import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.ModifyOrderBitfi
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.ModifyOrderBitfield2Field;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.NumberOfModifyOrderBitfieldsField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrdTypeField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrderQtyLongField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrigClOrdIdField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.RoutingFirmIdField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.StopPxField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.Field;
@@ -74,12 +74,12 @@ public final class ModifyOrderMessage implements Message {
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      */
-    private final OrderQtyBinaryField orderQtyBinary = new OrderQtyBinaryField();
+    private final OrderQtyLongField orderQtyLong = new OrderQtyLongField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Ord Type
@@ -114,7 +114,7 @@ public final class ModifyOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, origClOrdId, numberOfModifyOrderBitfields, modifyOrderBitfield1, modifyOrderBitfield2, clearingFirm, orderQtyBinary, priceBinaryPrice, ordType, cancelOrigOnReject, execInst, maxFloor, stopPx, routingFirmId);
+    private final List<Field> fields = List.of(clOrdId, origClOrdId, numberOfModifyOrderBitfields, modifyOrderBitfield1, modifyOrderBitfield2, clearingFirm, orderQtyLong, priceLong, ordType, cancelOrigOnReject, execInst, maxFloor, stopPx, routingFirmId);
 
     private byte[] buffer;
 
@@ -177,19 +177,19 @@ public final class ModifyOrderMessage implements Message {
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyLong field
      */
-    public OrderQtyBinaryField orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyLongField orderQtyLong() {
+        return orderQtyLong;
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
@@ -280,24 +280,24 @@ public final class ModifyOrderMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the OrderQtyBinary put it on the wire.
+     * Returns whether the fields before the OrderQtyLong put it on the wire.
      *
-     * <p>Decode reads the OrderQtyBinary where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the OrderQtyLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the OrderQtyBinary is on the wire
+     * @return true when the OrderQtyLong is on the wire
      */
-    public boolean orderQtyBinaryPresent() {
+    public boolean orderQtyLongPresent() {
         return (numberOfModifyOrderBitfields.value() >= 1L) && (modifyOrderBitfield1Present() && modifyOrderBitfield1.modifyOrderBitfield1OrderQty());
     }
 
     /**
-     * Returns whether the fields before the PriceBinaryPrice put it on the wire.
+     * Returns whether the fields before the PriceLong put it on the wire.
      *
-     * <p>Decode reads the PriceBinaryPrice where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the PriceLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the PriceBinaryPrice is on the wire
+     * @return true when the PriceLong is on the wire
      */
-    public boolean priceBinaryPricePresent() {
+    public boolean priceLongPresent() {
         return (numberOfModifyOrderBitfields.value() >= 1L) && (modifyOrderBitfield1Present() && modifyOrderBitfield1.modifyOrderBitfield1Price());
     }
 
@@ -368,7 +368,7 @@ public final class ModifyOrderMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != modifyOrderBitfield1 || modifyOrderBitfield1Present()) && (field != modifyOrderBitfield2 || modifyOrderBitfield2Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != orderQtyBinary || orderQtyBinaryPresent()) && (field != priceBinaryPrice || priceBinaryPricePresent()) && (field != ordType || ordTypePresent()) && (field != cancelOrigOnReject || cancelOrigOnRejectPresent()) && (field != execInst || execInstPresent()) && (field != maxFloor || maxFloorPresent()) && (field != stopPx || stopPxPresent()) && (field != routingFirmId || routingFirmIdPresent());
+        return (field != modifyOrderBitfield1 || modifyOrderBitfield1Present()) && (field != modifyOrderBitfield2 || modifyOrderBitfield2Present()) && (field != clearingFirm || clearingFirmPresent()) && (field != orderQtyLong || orderQtyLongPresent()) && (field != priceLong || priceLongPresent()) && (field != ordType || ordTypePresent()) && (field != cancelOrigOnReject || cancelOrigOnRejectPresent()) && (field != execInst || execInstPresent()) && (field != maxFloor || maxFloorPresent()) && (field != stopPx || stopPxPresent()) && (field != routingFirmId || routingFirmIdPresent());
     }
 
     @Override
@@ -378,7 +378,7 @@ public final class ModifyOrderMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (modifyOrderBitfield1Present() ? ModifyOrderBitfield1Field.BYTE_LENGTH : 0) + (modifyOrderBitfield2Present() ? ModifyOrderBitfield2Field.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (orderQtyBinaryPresent() ? OrderQtyBinaryField.BYTE_LENGTH : 0) + (priceBinaryPricePresent() ? PriceBinaryPriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (cancelOrigOnRejectPresent() ? CancelOrigOnRejectField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (maxFloorPresent() ? MaxFloorField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (modifyOrderBitfield1Present() ? ModifyOrderBitfield1Field.BYTE_LENGTH : 0) + (modifyOrderBitfield2Present() ? ModifyOrderBitfield2Field.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (orderQtyLongPresent() ? OrderQtyLongField.BYTE_LENGTH : 0) + (priceLongPresent() ? PriceLongField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (cancelOrigOnRejectPresent() ? CancelOrigOnRejectField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (maxFloorPresent() ? MaxFloorField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -457,20 +457,20 @@ public final class ModifyOrderMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (orderQtyBinaryPresent()) {
-            if (end - cursor < OrderQtyBinaryField.BYTE_LENGTH || !orderQtyBinary.parse(data, cursor)) {
+        if (orderQtyLongPresent()) {
+            if (end - cursor < OrderQtyLongField.BYTE_LENGTH || !orderQtyLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += OrderQtyBinaryField.BYTE_LENGTH;
+            cursor += OrderQtyLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
         }
-        if (priceBinaryPricePresent()) {
-            if (end - cursor < PriceBinaryPriceField.BYTE_LENGTH || !priceBinaryPrice.parse(data, cursor)) {
+        if (priceLongPresent()) {
+            if (end - cursor < PriceLongField.BYTE_LENGTH || !priceLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += PriceBinaryPriceField.BYTE_LENGTH;
+            cursor += PriceLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -542,11 +542,11 @@ public final class ModifyOrderMessage implements Message {
         if (clearingFirmPresent() != clearingFirm.hasValue()) {
             throw new IllegalStateException(clearingFirm.hasValue() ? "clearingFirm holds a value the fields before it leave off the wire" : "clearingFirm holds no value, though the fields before it put it on the wire");
         }
-        if (orderQtyBinaryPresent() != orderQtyBinary.hasValue()) {
-            throw new IllegalStateException(orderQtyBinary.hasValue() ? "orderQtyBinary holds a value the fields before it leave off the wire" : "orderQtyBinary holds no value, though the fields before it put it on the wire");
+        if (orderQtyLongPresent() != orderQtyLong.hasValue()) {
+            throw new IllegalStateException(orderQtyLong.hasValue() ? "orderQtyLong holds a value the fields before it leave off the wire" : "orderQtyLong holds no value, though the fields before it put it on the wire");
         }
-        if (priceBinaryPricePresent() != priceBinaryPrice.hasValue()) {
-            throw new IllegalStateException(priceBinaryPrice.hasValue() ? "priceBinaryPrice holds a value the fields before it leave off the wire" : "priceBinaryPrice holds no value, though the fields before it put it on the wire");
+        if (priceLongPresent() != priceLong.hasValue()) {
+            throw new IllegalStateException(priceLong.hasValue() ? "priceLong holds a value the fields before it leave off the wire" : "priceLong holds no value, though the fields before it put it on the wire");
         }
         if (ordTypePresent() != ordType.hasValue()) {
             throw new IllegalStateException(ordType.hasValue() ? "ordType holds a value the fields before it leave off the wire" : "ordType holds no value, though the fields before it put it on the wire");
@@ -579,11 +579,11 @@ public final class ModifyOrderMessage implements Message {
         if (clearingFirmPresent()) {
             cursor = clearingFirm.encode(data, cursor);
         }
-        if (orderQtyBinaryPresent()) {
-            cursor = orderQtyBinary.encode(data, cursor);
+        if (orderQtyLongPresent()) {
+            cursor = orderQtyLong.encode(data, cursor);
         }
-        if (priceBinaryPricePresent()) {
-            cursor = priceBinaryPrice.encode(data, cursor);
+        if (priceLongPresent()) {
+            cursor = priceLong.encode(data, cursor);
         }
         if (ordTypePresent()) {
             cursor = ordType.encode(data, cursor);
@@ -689,8 +689,8 @@ public final class ModifyOrderMessage implements Message {
             case "ModifyOrderBitfield1" -> Optional.of(modifyOrderBitfield1);
             case "ModifyOrderBitfield2" -> Optional.of(modifyOrderBitfield2);
             case "ClearingFirm" -> Optional.of(clearingFirm);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
+            case "OrderQtyLong" -> Optional.of(orderQtyLong);
+            case "PriceLong" -> Optional.of(priceLong);
             case "OrdType" -> Optional.of(ordType);
             case "CancelOrigOnReject" -> Optional.of(cancelOrigOnReject);
             case "ExecInst" -> Optional.of(execInst);

@@ -22,7 +22,12 @@ public enum QuoteEntryRejectReason {
     /**
      * RiskProtectionActiveForSellSide
      */
-    RISK_PROTECTION_ACTIVE_FOR_SELL_SIDE((short) 113, "RiskProtectionActiveForSellSide");
+    RISK_PROTECTION_ACTIVE_FOR_SELL_SIDE((short) 113, "RiskProtectionActiveForSellSide"),
+
+    /**
+     * quoteEntryRejectReason
+     */
+    NO_VALUE((short) 255, "quoteEntryRejectReason");
 
     private final short wire;
 
@@ -62,6 +67,7 @@ public enum QuoteEntryRejectReason {
             case 99 -> Optional.of(OTHER);
             case 102 -> Optional.of(RISK_PROTECTION_ACTIVE);
             case 113 -> Optional.of(RISK_PROTECTION_ACTIVE_FOR_SELL_SIDE);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

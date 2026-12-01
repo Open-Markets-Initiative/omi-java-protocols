@@ -7,7 +7,7 @@ A division of [New York Stock Exchange](..).
 
 | [Protocol][Omi.Nyse.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Nyse.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [DepthOfBook][Nyse.NyseBonds.DepthOfBook] | [Abp][Omi.Encoding.Abp] | [4.01.b][Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b.Parser] | 10/13/2015 | 13,391 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b.Url] |
+| [DepthOfBook][Nyse.NyseBonds.DepthOfBook] | [Abp][Omi.Encoding.Abp] | [4.01.b][Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b.Parser] | 10/13/2015 | 13,470 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b.Url] |
 | [Quote][Nyse.NyseBonds.Quote] | [Pdp][Omi.Encoding.Pdp] | [1.2.a][Nyse.NyseBonds.Quote.Pdp.v1.2.a.Parser] | 3/12/2015 | 6,687 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseBonds.Quote.Pdp.v1.2.a.Url] |
 | [Trades][Nyse.NyseBonds.Trades] | [Abp][Omi.Encoding.Abp] | [1.07.a][Nyse.NyseBonds.Trades.Abp.v1.07.a.Parser] | 9/4/2012 | 10,731 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseBonds.Trades.Abp.v1.07.a.Url] |
 

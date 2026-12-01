@@ -12,17 +12,17 @@ public enum MatchType {
     /**
      * Trade Reporting (Off-Exchange)
      */
-    TRADE_REPORTING_1((short) 1, "Trade Reporting (Off-Exchange)"),
+    TRADE_REPORTING_OFF_EXCHANGE((short) 1, "Trade Reporting (Off-Exchange)"),
 
     /**
      * Trade Reporting (On-Exchange)
      */
-    TRADE_REPORTING_3((short) 3, "Trade Reporting (On-Exchange)"),
+    TRADE_REPORTING_ON_EXCHANGE((short) 3, "Trade Reporting (On-Exchange)"),
 
     /**
      * Trade Reporting (Systematic Internalizer)
      */
-    TRADE_REPORTING_9((short) 9, "Trade Reporting (Systematic Internalizer)");
+    TRADE_REPORTING_SYSTEMATIC_INTERNALIZER((short) 9, "Trade Reporting (Systematic Internalizer)");
 
     private final short wire;
 
@@ -59,9 +59,9 @@ public enum MatchType {
      */
     public static Optional<MatchType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(TRADE_REPORTING_1);
-            case 3 -> Optional.of(TRADE_REPORTING_3);
-            case 9 -> Optional.of(TRADE_REPORTING_9);
+            case 1 -> Optional.of(TRADE_REPORTING_OFF_EXCHANGE);
+            case 3 -> Optional.of(TRADE_REPORTING_ON_EXCHANGE);
+            case 9 -> Optional.of(TRADE_REPORTING_SYSTEMATIC_INTERNALIZER);
             default -> Optional.empty();
         };
     }

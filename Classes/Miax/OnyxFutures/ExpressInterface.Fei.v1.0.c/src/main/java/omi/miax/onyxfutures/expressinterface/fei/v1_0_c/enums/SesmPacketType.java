@@ -45,9 +45,9 @@ public enum SesmPacketType {
     LOGOUT_REQUEST('X', "SesM Logout Request"),
 
     /**
-     * SesM Logout Request
+     * SesM GoodBye Packet
      */
-    GOODBYE_PACKET('G', "SesM Logout Request"),
+    GOODBYE_PACKET('G', "SesM GoodBye Packet"),
 
     /**
      * SesM End of Session

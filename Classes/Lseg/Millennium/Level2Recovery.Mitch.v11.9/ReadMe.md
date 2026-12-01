@@ -52,6 +52,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `SnapshotRequestMessage` | `messages.application` |  | 14 |
 | `SnapshotResponseMessage` | `messages.application` |  | 9 |
 | `SymbolStatusMessage` | `messages.application` |  | 26 |
+| `TimeMessage` | `messages.application` |  | 4 |
 | `LogoutRequestMessage` | `messages.application` |  | 0 |
 
 ## Verification

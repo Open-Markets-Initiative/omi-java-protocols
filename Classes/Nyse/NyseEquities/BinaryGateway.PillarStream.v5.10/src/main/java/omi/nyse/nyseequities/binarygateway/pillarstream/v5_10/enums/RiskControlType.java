@@ -47,7 +47,7 @@ public enum RiskControlType {
     /**
      * Reserved for future use
      */
-    RESERVED((short) 7, "Reserved for future use"),
+    RESERVED_FOR_FUTURE_USE_7((short) 7, "Reserved for future use"),
 
     /**
      * Activity-based – Rolling Transaction
@@ -87,12 +87,12 @@ public enum RiskControlType {
     /**
      * Not available
      */
-    NOT_AVAILABLE_15((short) 15, "Not available"),
+    RESERVED_FOR_FUTURE_USE_15((short) 15, "Not available"),
 
     /**
      * Not available
      */
-    NOT_AVAILABLE_16((short) 16, "Not available"),
+    RESERVED_FOR_FUTURE_USE_16((short) 16, "Not available"),
 
     /**
      * Reject Early Trading Session designation
@@ -196,7 +196,7 @@ public enum RiskControlType {
             case 4 -> Optional.of(GROSS_CREDIT_OPEN);
             case 5 -> Optional.of(GROSS_CREDIT_OPEN_PLUS_EXECUTED);
             case 6 -> Optional.of(MAXIMUM_DUPLICATIVE_ORDERS);
-            case 7 -> Optional.of(RESERVED);
+            case 7 -> Optional.of(RESERVED_FOR_FUTURE_USE_7);
             case 8 -> Optional.of(ACTIVITY_ROLLING_TRANSACTION);
             case 9 -> Optional.of(ACTIVITY_ROLLING_VOLUME);
             case 10 -> Optional.of(ACTIVITY_ROLLING_PERCENTAGE);
@@ -204,8 +204,8 @@ public enum RiskControlType {
             case 12 -> Optional.of(REJECT_ISO);
             case 13 -> Optional.of(REJECT_MARKET_ORDERS);
             case 14 -> Optional.of(REJECT_MOO_AND_MOC);
-            case 15 -> Optional.of(NOT_AVAILABLE_15);
-            case 16 -> Optional.of(NOT_AVAILABLE_16);
+            case 15 -> Optional.of(RESERVED_FOR_FUTURE_USE_15);
+            case 16 -> Optional.of(RESERVED_FOR_FUTURE_USE_16);
             case 17 -> Optional.of(REJECT_EARLY_TRADING_SESSION);
             case 18 -> Optional.of(REJECT_LATE_TRADING_SESSION);
             case 19 -> Optional.of(REJECT_RESTRICTED_SYMBOL);

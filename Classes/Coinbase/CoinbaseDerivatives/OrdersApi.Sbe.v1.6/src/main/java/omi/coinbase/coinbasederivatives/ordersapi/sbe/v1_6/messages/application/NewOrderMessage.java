@@ -8,10 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.ClientOrderIdField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.CorrelationIdField;
-import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.FlagsField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.GoodTilDateField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.InstrumentIdField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.LimitPriceField;
+import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.NewOrderPaddingField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.QuantityField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.fields.SideField;
 import omi.coinbase.coinbasederivatives.ordersapi.sbe.v1_6.types.Field;
@@ -66,9 +66,9 @@ public final class NewOrderMessage implements Message {
     private final SideField side = new SideField();
 
     /**
-     * NewOrderFlags bit set
+     * padding
      */
-    private final FlagsField flags = new FlagsField();
+    private final NewOrderPaddingField newOrderPadding = new NewOrderPaddingField();
 
     /**
      * goodTilDate
@@ -78,7 +78,7 @@ public final class NewOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clientOrderId, correlationId, limitPrice, quantity, instrumentId, side, flags, goodTilDate);
+    private final List<Field> fields = List.of(clientOrderId, correlationId, limitPrice, quantity, instrumentId, side, newOrderPadding, goodTilDate);
 
     private byte[] buffer;
 
@@ -139,12 +139,12 @@ public final class NewOrderMessage implements Message {
     }
 
     /**
-     * NewOrderFlags bit set
+     * padding
      *
-     * @return the Flags field
+     * @return the NewOrderPadding field
      */
-    public FlagsField flags() {
-        return flags;
+    public NewOrderPaddingField newOrderPadding() {
+        return newOrderPadding;
     }
 
     /**
@@ -227,10 +227,10 @@ public final class NewOrderMessage implements Message {
             return false;
         }
         cursor += SideField.BYTE_LENGTH;
-        if (!flags.parse(data, cursor)) {
+        if (!newOrderPadding.parse(data, cursor)) {
             return false;
         }
-        cursor += FlagsField.BYTE_LENGTH;
+        cursor += NewOrderPaddingField.BYTE_LENGTH;
         return goodTilDate.parse(data, cursor);
     }
 
@@ -244,7 +244,7 @@ public final class NewOrderMessage implements Message {
         cursor = quantity.encode(data, cursor);
         cursor = instrumentId.encode(data, cursor);
         cursor = side.encode(data, cursor);
-        cursor = flags.encode(data, cursor);
+        cursor = newOrderPadding.encode(data, cursor);
         cursor = goodTilDate.encode(data, cursor);
         return cursor;
     }
@@ -332,7 +332,7 @@ public final class NewOrderMessage implements Message {
             case "Quantity" -> Optional.of(quantity);
             case "InstrumentId" -> Optional.of(instrumentId);
             case "Side" -> Optional.of(side);
-            case "Flags" -> Optional.of(flags);
+            case "NewOrderPadding" -> Optional.of(newOrderPadding);
             case "GoodTilDate" -> Optional.of(goodTilDate);
             default -> Optional.empty();
         };

@@ -6,9 +6,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.EthEligibleField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.ExchangeCodeField;
+import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.LateCloseEligibleField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.LotSizeField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.MarketIdField;
+import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.MpvField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.PrevClosePriceField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.PrevCloseVolumeField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.PriceResolutionField;
@@ -18,6 +21,7 @@ import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.SecurityTypeField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.SymbolField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.SymbolIndexField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.SystemIdField;
+import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.fields.UnitOfTradeField;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.types.Field;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.types.Message;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.types.PrintOptions;
@@ -44,7 +48,7 @@ public final class SymbolIndexMappingMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 15, 1, 34, 2, 36, 2, 38, 2 };
+    private static final int[] PADDING = { 15, 1 };
 
     /**
      * The unique ID of this symbol for all products within this market.
@@ -107,9 +111,29 @@ public final class SymbolIndexMappingMessage implements Message {
     private final RoundLotField roundLot = new RoundLotField();
 
     /**
+     * The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
+     */
+    private final MpvField mpv = new MpvField();
+
+    /**
+     * The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed.
+     */
+    private final UnitOfTradeField unitOfTrade = new UnitOfTradeField();
+
+    /**
+     * The Outright series for the underlying symbol is eligible for a later Core session close. 0 - Not eligible, 1 - Eligible.
+     */
+    private final LateCloseEligibleField lateCloseEligible = new LateCloseEligibleField();
+
+    /**
+     * The Outright series for the underlying symbol is eligible for Extended Trading Sessions. 0 - Not eligible, 1 - Eligible.
+     */
+    private final EthEligibleField ethEligible = new EthEligibleField();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolIndex, symbol, marketId, systemId, exchangeCode, priceScaleCode, securityType, lotSize, prevClosePrice, prevCloseVolume, priceResolution, roundLot);
+    private final List<Field> fields = List.of(symbolIndex, symbol, marketId, systemId, exchangeCode, priceScaleCode, securityType, lotSize, prevClosePrice, prevCloseVolume, priceResolution, roundLot, mpv, unitOfTrade, lateCloseEligible, ethEligible);
 
     private byte[] buffer;
 
@@ -223,6 +247,42 @@ public final class SymbolIndexMappingMessage implements Message {
         return roundLot;
     }
 
+    /**
+     * The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
+     *
+     * @return the Mpv field
+     */
+    public MpvField mpv() {
+        return mpv;
+    }
+
+    /**
+     * The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed.
+     *
+     * @return the UnitOfTrade field
+     */
+    public UnitOfTradeField unitOfTrade() {
+        return unitOfTrade;
+    }
+
+    /**
+     * The Outright series for the underlying symbol is eligible for a later Core session close. 0 - Not eligible, 1 - Eligible.
+     *
+     * @return the LateCloseEligible field
+     */
+    public LateCloseEligibleField lateCloseEligible() {
+        return lateCloseEligible;
+    }
+
+    /**
+     * The Outright series for the underlying symbol is eligible for Extended Trading Sessions. 0 - Not eligible, 1 - Eligible.
+     *
+     * @return the EthEligible field
+     */
+    public EthEligibleField ethEligible() {
+        return ethEligible;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -319,8 +379,19 @@ public final class SymbolIndexMappingMessage implements Message {
             return false;
         }
         cursor += RoundLotField.BYTE_LENGTH;
-
-        return true;
+        if (!mpv.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MpvField.BYTE_LENGTH;
+        if (!unitOfTrade.parse(data, cursor)) {
+            return false;
+        }
+        cursor += UnitOfTradeField.BYTE_LENGTH;
+        if (!lateCloseEligible.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LateCloseEligibleField.BYTE_LENGTH;
+        return ethEligible.parse(data, cursor);
     }
 
     @Override
@@ -345,12 +416,10 @@ public final class SymbolIndexMappingMessage implements Message {
         cursor = prevCloseVolume.encode(data, cursor);
         cursor = priceResolution.encode(data, cursor);
         cursor = roundLot.encode(data, cursor);
-        if (buffer != null && buffer.length >= 40) {
-            System.arraycopy(buffer, 34, data, cursor, 6); // padding
-        } else {
-            Arrays.fill(data, cursor, cursor + 6, (byte) 0); // padding
-        }
-        cursor += 6;
+        cursor = mpv.encode(data, cursor);
+        cursor = unitOfTrade.encode(data, cursor);
+        cursor = lateCloseEligible.encode(data, cursor);
+        cursor = ethEligible.encode(data, cursor);
         return cursor;
     }
 
@@ -443,6 +512,10 @@ public final class SymbolIndexMappingMessage implements Message {
             case "PrevCloseVolume" -> Optional.of(prevCloseVolume);
             case "PriceResolution" -> Optional.of(priceResolution);
             case "RoundLot" -> Optional.of(roundLot);
+            case "Mpv" -> Optional.of(mpv);
+            case "UnitOfTrade" -> Optional.of(unitOfTrade);
+            case "LateCloseEligible" -> Optional.of(lateCloseEligible);
+            case "EthEligible" -> Optional.of(ethEligible);
             default -> Optional.empty();
         };
     }

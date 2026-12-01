@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.UnitFlagField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.WeightedStockPriceAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.WeightedStockPriceAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.PrintOptions;
@@ -37,7 +37,7 @@ public final class WeightedStockPriceAverage implements GroupEntry {
     /**
      * Indicates the weighted stock price average. The unit used for the computation is 1/100 yen (i.e., sen).
      */
-    private final WeightedStockPriceAverageCField weightedStockPriceAverageC = new WeightedStockPriceAverageCField();
+    private final WeightedStockPriceAverageValueField weightedStockPriceAverageValue = new WeightedStockPriceAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -47,7 +47,7 @@ public final class WeightedStockPriceAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, weightedStockPriceAverageC, sign);
+    private final List<Field> fields = List.of(unitFlag, weightedStockPriceAverageValue, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class WeightedStockPriceAverage implements GroupEntry {
     /**
      * Indicates the weighted stock price average. The unit used for the computation is 1/100 yen (i.e., sen).
      *
-     * @return the WeightedStockPriceAverageC field
+     * @return the WeightedStockPriceAverageValue field
      */
-    public WeightedStockPriceAverageCField weightedStockPriceAverageC() {
-        return weightedStockPriceAverageC;
+    public WeightedStockPriceAverageValueField weightedStockPriceAverageValue() {
+        return weightedStockPriceAverageValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class WeightedStockPriceAverage implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!weightedStockPriceAverageC.parse(data, cursor)) {
+        if (!weightedStockPriceAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += WeightedStockPriceAverageCField.BYTE_LENGTH;
+        cursor += WeightedStockPriceAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class WeightedStockPriceAverage implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = weightedStockPriceAverageC.encode(data, cursor);
+        cursor = weightedStockPriceAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class WeightedStockPriceAverage implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "WeightedStockPriceAverageC" -> Optional.of(weightedStockPriceAverageC);
+            case "WeightedStockPriceAverageValue" -> Optional.of(weightedStockPriceAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

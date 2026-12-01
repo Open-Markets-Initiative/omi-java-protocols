@@ -47,22 +47,22 @@ public enum Liquidity {
     /**
      * Open Cross
      */
-    OPEN_CROSS_O('O', "Open Cross"),
+    OPEN_CROSS('O', "Open Cross"),
 
     /**
      * Open Cross (imbalance-only)
      */
-    OPEN_CROSS_M('M', "Open Cross (imbalance-only)"),
+    OPEN_CROSS_IMBALANCE_ONLY('M', "Open Cross (imbalance-only)"),
 
     /**
      * Closing Cross
      */
-    CLOSING_CROSS_C('C', "Closing Cross"),
+    CLOSING_CROSS('C', "Closing Cross"),
 
     /**
      * Closing Cross (imbalance-only)
      */
-    CLOSING_CROSS_L('L', "Closing Cross (imbalance-only)"),
+    CLOSING_CROSS_IMBALANCE_ONLY('L', "Closing Cross (imbalance-only)"),
 
     /**
      * Halt/IPO Cross
@@ -176,10 +176,10 @@ public enum Liquidity {
             case 'D' -> Optional.of(DOT);
             case 'F' -> Optional.of(ADDED_OR_OPENING_TRADE);
             case 'G' -> Optional.of(ODD_LOT_OR_ON_CLOSE_ORDER);
-            case 'O' -> Optional.of(OPEN_CROSS_O);
-            case 'M' -> Optional.of(OPEN_CROSS_M);
-            case 'C' -> Optional.of(CLOSING_CROSS_C);
-            case 'L' -> Optional.of(CLOSING_CROSS_L);
+            case 'O' -> Optional.of(OPEN_CROSS);
+            case 'M' -> Optional.of(OPEN_CROSS_IMBALANCE_ONLY);
+            case 'C' -> Optional.of(CLOSING_CROSS);
+            case 'L' -> Optional.of(CLOSING_CROSS_IMBALANCE_ONLY);
             case 'H' -> Optional.of(HALT_IPO_CROSS);
             case 'K' -> Optional.of(HALT_CROSS);
             case 'Y' -> Optional.of(RE_ROUTED_BY_NYSE);

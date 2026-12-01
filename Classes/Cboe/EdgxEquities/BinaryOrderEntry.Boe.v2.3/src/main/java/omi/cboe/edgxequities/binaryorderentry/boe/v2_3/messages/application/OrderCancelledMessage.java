@@ -1681,7 +1681,7 @@ public final class OrderCancelledMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(expireTime.value());
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override

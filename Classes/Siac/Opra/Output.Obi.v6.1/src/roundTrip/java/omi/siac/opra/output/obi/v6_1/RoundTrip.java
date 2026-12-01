@@ -26,12 +26,12 @@ public final class RoundTrip {
 
     public static void main(String[] args) {
         checkGrouped(AdministrativeMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
-        checkGrouped(ControlMessage::new, RoundTrip::wire1, true, true, true, 1, 0);
+        check(ControlMessage::new);
         check(EquityAndIndexEndOfDaySummaryMessage::new);
         check(EquityAndIndexLastSaleMessage::new);
-        checkGrouped(LongEquityAndIndexQuoteMessage::new, RoundTrip::wire2, true, true, false, 1, 0);
+        checkGrouped(LongEquityAndIndexQuoteMessage::new, RoundTrip::wire1, true, true, false, 1, 0);
         check(OpenInterestMessage::new);
-        checkGrouped(ShortEquityAndIndexQuoteMessage::new, RoundTrip::wire3, true, true, false, 1, 0);
+        checkGrouped(ShortEquityAndIndexQuoteMessage::new, RoundTrip::wire2, true, true, false, 1, 0);
         check(UnderlyingValueBidAndOfferMessage::new);
         check(UnderlyingValueLastSaleMessage::new);
 
@@ -144,16 +144,6 @@ public final class RoundTrip {
 
     private static byte[] wire1(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        random(wire, random, 1);
-        random(wire, random, 4);
-        random(wire, random, 4);
-        count(wire, count, 2, false);
-        random(wire, random, entries);
-        return wire.toByteArray();
-    }
-
-    private static byte[] wire2(Random random, int entries, long count) {
-        ByteArrayOutputStream wire = new ByteArrayOutputStream();
         count(wire, entries > 0 ? 77L : 32L, 1, false);
         random(wire, random, 4);
         random(wire, random, 4);
@@ -178,7 +168,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire3(Random random, int entries, long count) {
+    private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         count(wire, entries > 0 ? 77L : 32L, 1, false);
         random(wire, random, 4);

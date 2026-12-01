@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.BaseContractIdIntField;
+import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.BaseContractIdField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.CfiCodeField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.ClearingSettlPriceField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.ContractMultiplierField;
@@ -16,7 +16,7 @@ import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.DerivativeContractMul
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.ExchangeTradingSessionIdInt32NullOptionalField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.FixedSpotDiscountField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.FlagsField;
-import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.GroupMaskIntField;
+import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.GroupMaskField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.HighLimitPxField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.HighLimitPxWeekendField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.InitialMarginOnBuyField;
@@ -36,7 +36,7 @@ import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.NegativePricesField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.ProjectedSpotDiscountField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.RiskFreeRate2Field;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.RiskFreeRateField;
-import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.SectionIdIntField;
+import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.SectionIdField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.SecurityAltIdField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.SecurityAltIdSourceField;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.fields.SecurityIdField;
@@ -61,7 +61,7 @@ import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.QuotationList;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoEventsGroups;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoInstrAttribGroups;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoLegsGroups;
-import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoMDFeedTypesGroups;
+import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoMdFeedTypesGroups;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDefinitionMessageNoUnderlyingsGroups;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.structs.SecurityDesc;
 import omi.moex.spectra.optinforeplay.simba.v9_12_0.types.Field;
@@ -303,17 +303,17 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * GroupMask
      */
-    private final GroupMaskIntField groupMaskInt = new GroupMaskIntField();
+    private final GroupMaskField groupMask = new GroupMaskField();
 
     /**
      * SectionID
      */
-    private final SectionIdIntField sectionIdInt = new SectionIdIntField();
+    private final SectionIdField sectionId = new SectionIdField();
 
     /**
      * BaseContractID
      */
-    private final BaseContractIdIntField baseContractIdInt = new BaseContractIdIntField();
+    private final BaseContractIdField baseContractId = new BaseContractIdField();
 
     /**
      * TradePeriodAccessSet bit set
@@ -338,7 +338,7 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * NoMDFeedTypes Block
      */
-    private final SecurityDefinitionMessageNoMDFeedTypesGroups securityDefinitionMessageNoMDFeedTypesGroups = new SecurityDefinitionMessageNoMDFeedTypesGroups();
+    private final SecurityDefinitionMessageNoMdFeedTypesGroups securityDefinitionMessageNoMdFeedTypesGroups = new SecurityDefinitionMessageNoMdFeedTypesGroups();
 
     /**
      * NoUnderlyings Block
@@ -373,7 +373,7 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(totNumReports), List.<Field>of(symbol), List.<Field>of(securityId), List.<Field>of(securityAltId), List.<Field>of(securityAltIdSource), List.<Field>of(securityType), List.<Field>of(cfiCode), List.<Field>of(strikePrice), List.<Field>of(contractMultiplier), List.<Field>of(securityTradingStatus), List.<Field>of(currency), List.<Field>of(marketSegmentId), List.<Field>of(tradingSessionId), List.<Field>of(exchangeTradingSessionIdInt32NullOptional), List.<Field>of(volatility), List.<Field>of(highLimitPx), List.<Field>of(lowLimitPx), List.<Field>of(minPriceIncrement), List.<Field>of(minPriceIncrementAmount), List.<Field>of(initialMarginOnBuy), List.<Field>of(initialMarginOnSell), List.<Field>of(initialMarginSyntetic), List.<Field>of(theorPrice), List.<Field>of(theorPriceLimit), List.<Field>of(underlyingQty), List.<Field>of(underlyingCurrency), List.<Field>of(flags), List.<Field>of(minPriceIncrementAmountCurr), List.<Field>of(settlPriceOpen), List.<Field>of(valuationMethod), List.<Field>of(riskFreeRate), List.<Field>of(fixedSpotDiscount), List.<Field>of(projectedSpotDiscount), List.<Field>of(settlCurrency), List.<Field>of(negativePrices), List.<Field>of(derivativeContractMultiplier), List.<Field>of(interestRateRiskUp), List.<Field>of(interestRateRiskDown), List.<Field>of(riskFreeRate2), List.<Field>of(interestRate2RiskUp), List.<Field>of(interestRate2RiskDown), List.<Field>of(settlPrice), List.<Field>of(tradeModeId), List.<Field>of(groupMaskInt), List.<Field>of(sectionIdInt), List.<Field>of(baseContractIdInt), List.<Field>of(tradePeriodAccess), List.<Field>of(highLimitPxWeekend), List.<Field>of(lowLimitPxWeekend), List.<Field>of(clearingSettlPrice), securityDesc.fields(), quotationList.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(totNumReports), List.<Field>of(symbol), List.<Field>of(securityId), List.<Field>of(securityAltId), List.<Field>of(securityAltIdSource), List.<Field>of(securityType), List.<Field>of(cfiCode), List.<Field>of(strikePrice), List.<Field>of(contractMultiplier), List.<Field>of(securityTradingStatus), List.<Field>of(currency), List.<Field>of(marketSegmentId), List.<Field>of(tradingSessionId), List.<Field>of(exchangeTradingSessionIdInt32NullOptional), List.<Field>of(volatility), List.<Field>of(highLimitPx), List.<Field>of(lowLimitPx), List.<Field>of(minPriceIncrement), List.<Field>of(minPriceIncrementAmount), List.<Field>of(initialMarginOnBuy), List.<Field>of(initialMarginOnSell), List.<Field>of(initialMarginSyntetic), List.<Field>of(theorPrice), List.<Field>of(theorPriceLimit), List.<Field>of(underlyingQty), List.<Field>of(underlyingCurrency), List.<Field>of(flags), List.<Field>of(minPriceIncrementAmountCurr), List.<Field>of(settlPriceOpen), List.<Field>of(valuationMethod), List.<Field>of(riskFreeRate), List.<Field>of(fixedSpotDiscount), List.<Field>of(projectedSpotDiscount), List.<Field>of(settlCurrency), List.<Field>of(negativePrices), List.<Field>of(derivativeContractMultiplier), List.<Field>of(interestRateRiskUp), List.<Field>of(interestRateRiskDown), List.<Field>of(riskFreeRate2), List.<Field>of(interestRate2RiskUp), List.<Field>of(interestRate2RiskDown), List.<Field>of(settlPrice), List.<Field>of(tradeModeId), List.<Field>of(groupMask), List.<Field>of(sectionId), List.<Field>of(baseContractId), List.<Field>of(tradePeriodAccess), List.<Field>of(highLimitPxWeekend), List.<Field>of(lowLimitPxWeekend), List.<Field>of(clearingSettlPrice), securityDesc.fields(), quotationList.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -769,28 +769,28 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * GroupMask
      *
-     * @return the GroupMaskInt field
+     * @return the GroupMask field
      */
-    public GroupMaskIntField groupMaskInt() {
-        return groupMaskInt;
+    public GroupMaskField groupMask() {
+        return groupMask;
     }
 
     /**
      * SectionID
      *
-     * @return the SectionIdInt field
+     * @return the SectionId field
      */
-    public SectionIdIntField sectionIdInt() {
-        return sectionIdInt;
+    public SectionIdField sectionId() {
+        return sectionId;
     }
 
     /**
      * BaseContractID
      *
-     * @return the BaseContractIdInt field
+     * @return the BaseContractId field
      */
-    public BaseContractIdIntField baseContractIdInt() {
-        return baseContractIdInt;
+    public BaseContractIdField baseContractId() {
+        return baseContractId;
     }
 
     /**
@@ -832,10 +832,10 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * NoMDFeedTypes Block
      *
-     * @return the SecurityDefinitionMessageNoMDFeedTypesGroups record
+     * @return the SecurityDefinitionMessageNoMdFeedTypesGroups record
      */
-    public SecurityDefinitionMessageNoMDFeedTypesGroups securityDefinitionMessageNoMDFeedTypesGroups() {
-        return securityDefinitionMessageNoMDFeedTypesGroups;
+    public SecurityDefinitionMessageNoMdFeedTypesGroups securityDefinitionMessageNoMdFeedTypesGroups() {
+        return securityDefinitionMessageNoMdFeedTypesGroups;
     }
 
     /**
@@ -899,7 +899,7 @@ public final class SecurityDefinitionMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoMDFeedTypesGroups.byteLength() - SecurityDefinitionMessageNoMDFeedTypesGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoUnderlyingsGroups.byteLength() - SecurityDefinitionMessageNoUnderlyingsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoLegsGroups.byteLength() - SecurityDefinitionMessageNoLegsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoInstrAttribGroups.byteLength() - SecurityDefinitionMessageNoInstrAttribGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoEventsGroups.byteLength() - SecurityDefinitionMessageNoEventsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + quotationList.byteLength() - QuotationList.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoMdFeedTypesGroups.byteLength() - SecurityDefinitionMessageNoMdFeedTypesGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoUnderlyingsGroups.byteLength() - SecurityDefinitionMessageNoUnderlyingsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoLegsGroups.byteLength() - SecurityDefinitionMessageNoLegsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoInstrAttribGroups.byteLength() - SecurityDefinitionMessageNoInstrAttribGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoEventsGroups.byteLength() - SecurityDefinitionMessageNoEventsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + quotationList.byteLength() - QuotationList.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1111,18 +1111,18 @@ public final class SecurityDefinitionMessage implements Message {
             return false;
         }
         cursor += TradeModeIdField.BYTE_LENGTH;
-        if (!groupMaskInt.parse(data, cursor)) {
+        if (!groupMask.parse(data, cursor)) {
             return false;
         }
-        cursor += GroupMaskIntField.BYTE_LENGTH;
-        if (!sectionIdInt.parse(data, cursor)) {
+        cursor += GroupMaskField.BYTE_LENGTH;
+        if (!sectionId.parse(data, cursor)) {
             return false;
         }
-        cursor += SectionIdIntField.BYTE_LENGTH;
-        if (!baseContractIdInt.parse(data, cursor)) {
+        cursor += SectionIdField.BYTE_LENGTH;
+        if (!baseContractId.parse(data, cursor)) {
             return false;
         }
-        cursor += BaseContractIdIntField.BYTE_LENGTH;
+        cursor += BaseContractIdField.BYTE_LENGTH;
         if (!tradePeriodAccess.parse(data, cursor)) {
             return false;
         }
@@ -1139,10 +1139,10 @@ public final class SecurityDefinitionMessage implements Message {
             return false;
         }
         cursor += ClearingSettlPriceField.BYTE_LENGTH;
-        if (!securityDefinitionMessageNoMDFeedTypesGroups.parseFrom(data, cursor, end - 16)) {
+        if (!securityDefinitionMessageNoMdFeedTypesGroups.parseFrom(data, cursor, end - 16)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoMDFeedTypesGroups.byteLength();
+        cursor += securityDefinitionMessageNoMdFeedTypesGroups.byteLength();
         if (end - cursor < 16) {
             return false;
         }
@@ -1236,14 +1236,14 @@ public final class SecurityDefinitionMessage implements Message {
         cursor = interestRate2RiskDown.encode(data, cursor);
         cursor = settlPrice.encode(data, cursor);
         cursor = tradeModeId.encode(data, cursor);
-        cursor = groupMaskInt.encode(data, cursor);
-        cursor = sectionIdInt.encode(data, cursor);
-        cursor = baseContractIdInt.encode(data, cursor);
+        cursor = groupMask.encode(data, cursor);
+        cursor = sectionId.encode(data, cursor);
+        cursor = baseContractId.encode(data, cursor);
         cursor = tradePeriodAccess.encode(data, cursor);
         cursor = highLimitPxWeekend.encode(data, cursor);
         cursor = lowLimitPxWeekend.encode(data, cursor);
         cursor = clearingSettlPrice.encode(data, cursor);
-        cursor = securityDefinitionMessageNoMDFeedTypesGroups.encode(data, cursor);
+        cursor = securityDefinitionMessageNoMdFeedTypesGroups.encode(data, cursor);
         cursor = securityDefinitionMessageNoUnderlyingsGroups.encode(data, cursor);
         cursor = securityDefinitionMessageNoLegsGroups.encode(data, cursor);
         cursor = securityDefinitionMessageNoInstrAttribGroups.encode(data, cursor);
@@ -1265,7 +1265,7 @@ public final class SecurityDefinitionMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionMessageNoMDFeedTypesGroups.clear();
+        securityDefinitionMessageNoMdFeedTypesGroups.clear();
         securityDefinitionMessageNoUnderlyingsGroups.clear();
         securityDefinitionMessageNoLegsGroups.clear();
         securityDefinitionMessageNoInstrAttribGroups.clear();
@@ -1291,7 +1291,7 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageNoMDFeedTypesGroups.isRecognized()) {
+        if (!securityDefinitionMessageNoMdFeedTypesGroups.isRecognized()) {
             return false;
         }
         if (!securityDefinitionMessageNoUnderlyingsGroups.isRecognized()) {
@@ -1316,7 +1316,7 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageNoMDFeedTypesGroups.isValid()) {
+        if (!securityDefinitionMessageNoMdFeedTypesGroups.isValid()) {
             return false;
         }
         if (!securityDefinitionMessageNoUnderlyingsGroups.isValid()) {
@@ -1483,14 +1483,14 @@ public final class SecurityDefinitionMessage implements Message {
         if (!tradeModeId.isDecoded()) {
             return Optional.of(tradeModeId);
         }
-        if (!groupMaskInt.isDecoded()) {
-            return Optional.of(groupMaskInt);
+        if (!groupMask.isDecoded()) {
+            return Optional.of(groupMask);
         }
-        if (!sectionIdInt.isDecoded()) {
-            return Optional.of(sectionIdInt);
+        if (!sectionId.isDecoded()) {
+            return Optional.of(sectionId);
         }
-        if (!baseContractIdInt.isDecoded()) {
-            return Optional.of(baseContractIdInt);
+        if (!baseContractId.isDecoded()) {
+            return Optional.of(baseContractId);
         }
         if (!tradePeriodAccess.isDecoded()) {
             return Optional.of(tradePeriodAccess);
@@ -1504,8 +1504,8 @@ public final class SecurityDefinitionMessage implements Message {
         if (!clearingSettlPrice.isDecoded()) {
             return Optional.of(clearingSettlPrice);
         }
-        if (!securityDefinitionMessageNoMDFeedTypesGroups.isDecoded()) {
-            return securityDefinitionMessageNoMDFeedTypesGroups.failedAt();
+        if (!securityDefinitionMessageNoMdFeedTypesGroups.isDecoded()) {
+            return securityDefinitionMessageNoMdFeedTypesGroups.failedAt();
         }
         if (!securityDefinitionMessageNoUnderlyingsGroups.isDecoded()) {
             return securityDefinitionMessageNoUnderlyingsGroups.failedAt();
@@ -1579,9 +1579,9 @@ public final class SecurityDefinitionMessage implements Message {
             case "InterestRate2RiskDown" -> Optional.of(interestRate2RiskDown);
             case "SettlPrice" -> Optional.of(settlPrice);
             case "TradeModeId" -> Optional.of(tradeModeId);
-            case "GroupMaskInt" -> Optional.of(groupMaskInt);
-            case "SectionIdInt" -> Optional.of(sectionIdInt);
-            case "BaseContractIdInt" -> Optional.of(baseContractIdInt);
+            case "GroupMask" -> Optional.of(groupMask);
+            case "SectionId" -> Optional.of(sectionId);
+            case "BaseContractId" -> Optional.of(baseContractId);
             case "TradePeriodAccess" -> Optional.of(tradePeriodAccess);
             case "HighLimitPxWeekend" -> Optional.of(highLimitPxWeekend);
             case "LowLimitPxWeekend" -> Optional.of(lowLimitPxWeekend);
@@ -1601,7 +1601,7 @@ public final class SecurityDefinitionMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionMessageNoMDFeedTypesGroups.diffFields(message.securityDefinitionMessageNoMDFeedTypesGroups));
+        changed.addAll(securityDefinitionMessageNoMdFeedTypesGroups.diffFields(message.securityDefinitionMessageNoMdFeedTypesGroups));
         changed.addAll(securityDefinitionMessageNoUnderlyingsGroups.diffFields(message.securityDefinitionMessageNoUnderlyingsGroups));
         changed.addAll(securityDefinitionMessageNoLegsGroups.diffFields(message.securityDefinitionMessageNoLegsGroups));
         changed.addAll(securityDefinitionMessageNoInstrAttribGroups.diffFields(message.securityDefinitionMessageNoInstrAttribGroups));
@@ -1640,7 +1640,7 @@ public final class SecurityDefinitionMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionMessageNoMDFeedTypesGroups.toFormattedString(builder, options);
+            securityDefinitionMessageNoMdFeedTypesGroups.toFormattedString(builder, options);
             builder.append(", ");
             securityDefinitionMessageNoUnderlyingsGroups.toFormattedString(builder, options);
             builder.append(", ");
@@ -1660,7 +1660,7 @@ public final class SecurityDefinitionMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionMessageNoMDFeedTypesGroups.toFormattedString(builder, nested);
+        securityDefinitionMessageNoMdFeedTypesGroups.toFormattedString(builder, nested);
         securityDefinitionMessageNoUnderlyingsGroups.toFormattedString(builder, nested);
         securityDefinitionMessageNoLegsGroups.toFormattedString(builder, nested);
         securityDefinitionMessageNoInstrAttribGroups.toFormattedString(builder, nested);
@@ -1680,11 +1680,11 @@ public final class SecurityDefinitionMessage implements Message {
         if (!(other instanceof SecurityDefinitionMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionMessageNoMDFeedTypesGroups.equals(message.securityDefinitionMessageNoMDFeedTypesGroups) && securityDefinitionMessageNoUnderlyingsGroups.equals(message.securityDefinitionMessageNoUnderlyingsGroups) && securityDefinitionMessageNoLegsGroups.equals(message.securityDefinitionMessageNoLegsGroups) && securityDefinitionMessageNoInstrAttribGroups.equals(message.securityDefinitionMessageNoInstrAttribGroups) && securityDefinitionMessageNoEventsGroups.equals(message.securityDefinitionMessageNoEventsGroups);
+        return fields.equals(message.fields) && securityDefinitionMessageNoMdFeedTypesGroups.equals(message.securityDefinitionMessageNoMdFeedTypesGroups) && securityDefinitionMessageNoUnderlyingsGroups.equals(message.securityDefinitionMessageNoUnderlyingsGroups) && securityDefinitionMessageNoLegsGroups.equals(message.securityDefinitionMessageNoLegsGroups) && securityDefinitionMessageNoInstrAttribGroups.equals(message.securityDefinitionMessageNoInstrAttribGroups) && securityDefinitionMessageNoEventsGroups.equals(message.securityDefinitionMessageNoEventsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionMessageNoMDFeedTypesGroups, securityDefinitionMessageNoUnderlyingsGroups, securityDefinitionMessageNoLegsGroups, securityDefinitionMessageNoInstrAttribGroups, securityDefinitionMessageNoEventsGroups);
+        return Objects.hash(fields, securityDefinitionMessageNoMdFeedTypesGroups, securityDefinitionMessageNoUnderlyingsGroups, securityDefinitionMessageNoLegsGroups, securityDefinitionMessageNoInstrAttribGroups, securityDefinitionMessageNoEventsGroups);
     }
 }

@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.moex.spectra.orderslogincremental.simba.v9_12_0.structs.BestPricesMessageNoMDEntriesGroups;
+import omi.moex.spectra.orderslogincremental.simba.v9_12_0.structs.BestPricesMessageNoMdEntriesGroups;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.Field;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.Message;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.PrintOptions;
@@ -31,7 +31,7 @@ public final class BestPricesMessage implements Message {
     /**
      * NoMDEntries Block
      */
-    private final BestPricesMessageNoMDEntriesGroups bestPricesMessageNoMDEntriesGroups = new BestPricesMessageNoMDEntriesGroups();
+    private final BestPricesMessageNoMdEntriesGroups bestPricesMessageNoMdEntriesGroups = new BestPricesMessageNoMdEntriesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -45,10 +45,10 @@ public final class BestPricesMessage implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the BestPricesMessageNoMDEntriesGroups record
+     * @return the BestPricesMessageNoMdEntriesGroups record
      */
-    public BestPricesMessageNoMDEntriesGroups bestPricesMessageNoMDEntriesGroups() {
-        return bestPricesMessageNoMDEntriesGroups;
+    public BestPricesMessageNoMdEntriesGroups bestPricesMessageNoMdEntriesGroups() {
+        return bestPricesMessageNoMdEntriesGroups;
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class BestPricesMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + bestPricesMessageNoMDEntriesGroups.byteLength() - BestPricesMessageNoMDEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + bestPricesMessageNoMdEntriesGroups.byteLength() - BestPricesMessageNoMdEntriesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -98,10 +98,10 @@ public final class BestPricesMessage implements Message {
         }
 
         int cursor = offset;
-        if (!bestPricesMessageNoMDEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!bestPricesMessageNoMdEntriesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += bestPricesMessageNoMDEntriesGroups.byteLength();
+        cursor += bestPricesMessageNoMdEntriesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -110,7 +110,7 @@ public final class BestPricesMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
-        cursor = bestPricesMessageNoMDEntriesGroups.encode(data, cursor);
+        cursor = bestPricesMessageNoMdEntriesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -126,7 +126,7 @@ public final class BestPricesMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        bestPricesMessageNoMDEntriesGroups.clear();
+        bestPricesMessageNoMdEntriesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -146,7 +146,7 @@ public final class BestPricesMessage implements Message {
                 return false;
             }
         }
-        return bestPricesMessageNoMDEntriesGroups.isRecognized();
+        return bestPricesMessageNoMdEntriesGroups.isRecognized();
     }
 
     @Override
@@ -159,7 +159,7 @@ public final class BestPricesMessage implements Message {
                 return false;
             }
         }
-        if (!bestPricesMessageNoMDEntriesGroups.isValid()) {
+        if (!bestPricesMessageNoMdEntriesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -185,8 +185,8 @@ public final class BestPricesMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        if (!bestPricesMessageNoMDEntriesGroups.isDecoded()) {
-            return bestPricesMessageNoMDEntriesGroups.failedAt();
+        if (!bestPricesMessageNoMdEntriesGroups.isDecoded()) {
+            return bestPricesMessageNoMdEntriesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -212,7 +212,7 @@ public final class BestPricesMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(bestPricesMessageNoMDEntriesGroups.diffFields(message.bestPricesMessageNoMDEntriesGroups));
+        changed.addAll(bestPricesMessageNoMdEntriesGroups.diffFields(message.bestPricesMessageNoMdEntriesGroups));
         return changed;
     }
 
@@ -247,7 +247,7 @@ public final class BestPricesMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            bestPricesMessageNoMDEntriesGroups.toFormattedString(builder, options);
+            bestPricesMessageNoMdEntriesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -259,7 +259,7 @@ public final class BestPricesMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        bestPricesMessageNoMDEntriesGroups.toFormattedString(builder, nested);
+        bestPricesMessageNoMdEntriesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -275,11 +275,11 @@ public final class BestPricesMessage implements Message {
         if (!(other instanceof BestPricesMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && bestPricesMessageNoMDEntriesGroups.equals(message.bestPricesMessageNoMDEntriesGroups);
+        return fields.equals(message.fields) && bestPricesMessageNoMdEntriesGroups.equals(message.bestPricesMessageNoMdEntriesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, bestPricesMessageNoMDEntriesGroups);
+        return Objects.hash(fields, bestPricesMessageNoMdEntriesGroups);
     }
 }

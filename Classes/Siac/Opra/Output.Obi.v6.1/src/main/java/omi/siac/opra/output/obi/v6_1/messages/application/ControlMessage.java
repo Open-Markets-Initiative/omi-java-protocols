@@ -6,14 +6,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.siac.opra.output.obi.v6_1.fields.MessageDataLengthField;
 import omi.siac.opra.output.obi.v6_1.fields.MessageIndicatorField;
 import omi.siac.opra.output.obi.v6_1.fields.ParticipantReferenceNumberField;
 import omi.siac.opra.output.obi.v6_1.fields.TransactionIdField;
 import omi.siac.opra.output.obi.v6_1.types.Field;
 import omi.siac.opra.output.obi.v6_1.types.Message;
 import omi.siac.opra.output.obi.v6_1.types.PrintOptions;
-import omi.siac.opra.output.obi.v6_1.types.SizedField;
 
 /**
  * Represents the ControlMessage message from the Output protocol.
@@ -23,9 +21,9 @@ import omi.siac.opra.output.obi.v6_1.types.SizedField;
 public final class ControlMessage implements Message {
 
     /**
-     * This message's width on the wire with every counted repeating group empty.
+     * This message's fixed width on the wire.
      */
-    public static final int MINIMUM_BYTE_LENGTH = 11;
+    public static final int BYTE_LENGTH = 9;
 
     /**
      * This message's declared name.
@@ -48,19 +46,9 @@ public final class ControlMessage implements Message {
     private final ParticipantReferenceNumberField participantReferenceNumber = new ParticipantReferenceNumberField();
 
     /**
-     * Represents the length of the Message Data field
-     */
-    private final MessageDataLengthField messageDataLength = new MessageDataLengthField();
-
-    /**
-     * Represents the Message Data field.
-     */
-    private final SizedField messageData = new SizedField("MessageData", true);
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(messageIndicator, transactionId, participantReferenceNumber, messageDataLength, messageData);
+    private final List<Field> fields = List.of(messageIndicator, transactionId, participantReferenceNumber);
 
     private byte[] buffer;
 
@@ -93,24 +81,6 @@ public final class ControlMessage implements Message {
         return participantReferenceNumber;
     }
 
-    /**
-     * Represents the length of the Message Data field
-     *
-     * @return the MessageDataLength field
-     */
-    public MessageDataLengthField messageDataLength() {
-        return messageDataLength;
-    }
-
-    /**
-     * Represents the Message Data field.
-     *
-     * @return the MessageData field
-     */
-    public SizedField messageData() {
-        return messageData;
-    }
-
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -118,17 +88,17 @@ public final class ControlMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + messageData.byteLength();
+        return BYTE_LENGTH;
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public int[] padding() {
+    public static int[] padding() {
         return new int[0];
     }
 
@@ -147,13 +117,13 @@ public final class ControlMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
+        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
             return false;
         }
 
@@ -166,41 +136,22 @@ public final class ControlMessage implements Message {
             return false;
         }
         cursor += TransactionIdField.BYTE_LENGTH;
-        if (!participantReferenceNumber.parse(data, cursor)) {
-            return false;
-        }
-        cursor += ParticipantReferenceNumberField.BYTE_LENGTH;
-        if (!messageDataLength.parse(data, cursor)) {
-            return false;
-        }
-        cursor += MessageDataLengthField.BYTE_LENGTH;
-        if (!messageData.parse(data, cursor, messageDataLength.value(), end)) {
-            return false;
-        }
-        cursor += messageData.byteLength();
-
-        return cursor <= end;
+        return participantReferenceNumber.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, byteLength(), data.length);
-        if (messageData.byteLength() > 65535) {
-            throw new IllegalStateException("messageData holds " + messageData.byteLength() + " bytes, more than its length field can state");
-        }
-        messageDataLength.value((messageData.byteLength()));
+        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = messageIndicator.encode(data, cursor);
         cursor = transactionId.encode(data, cursor);
         cursor = participantReferenceNumber.encode(data, cursor);
-        cursor = messageDataLength.encode(data, cursor);
-        cursor = messageData.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[byteLength()];
+        byte[] data = new byte[BYTE_LENGTH];
         encode(data, 0);
         return data;
     }
@@ -222,7 +173,7 @@ public final class ControlMessage implements Message {
     @Override
     public boolean isRecognized() {
         for (Field field : fields) {
-            if (field != messageDataLength && !field.isRecognized()) {
+            if (!field.isRecognized()) {
                 return false;
             }
         }
@@ -232,7 +183,7 @@ public final class ControlMessage implements Message {
     @Override
     public boolean isValid() {
         for (Field field : fields) {
-            if (field != messageDataLength && !field.isValid()) {
+            if (!field.isValid()) {
                 return false;
             }
         }
@@ -278,8 +229,6 @@ public final class ControlMessage implements Message {
             case "MessageIndicator" -> Optional.of(messageIndicator);
             case "TransactionId" -> Optional.of(transactionId);
             case "ParticipantReferenceNumber" -> Optional.of(participantReferenceNumber);
-            case "MessageDataLength" -> Optional.of(messageDataLength);
-            case "MessageData" -> Optional.of(messageData);
             default -> Optional.empty();
         };
     }

@@ -27,7 +27,12 @@ public enum SeverityLevel {
     /**
      * Fatal
      */
-    FATAL((short) 4, "Fatal");
+    FATAL((short) 4, "Fatal"),
+
+    /**
+     * severityLevel
+     */
+    NO_VALUE((short) 255, "severityLevel");
 
     private final short wire;
 
@@ -68,6 +73,7 @@ public enum SeverityLevel {
             case 2 -> Optional.of(WARNING);
             case 3 -> Optional.of(ERROR);
             case 4 -> Optional.of(FATAL);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

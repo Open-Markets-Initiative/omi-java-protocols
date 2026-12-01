@@ -12,122 +12,122 @@ public enum ExpirationMonth {
     /**
      * JANUARY
      */
-    JANUARY_A('A', "JANUARY"),
+    JANUARY_CALL('A', "JANUARY"),
 
     /**
      * JANUARY
      */
-    JANUARY_M('M', "JANUARY"),
+    JANUARY_PUT('M', "JANUARY"),
 
     /**
      * FEBRUARY
      */
-    FEBRUARY_B('B', "FEBRUARY"),
+    FEBRUARY_CALL('B', "FEBRUARY"),
 
     /**
      * FEBRUARY
      */
-    FEBRUARY_N('N', "FEBRUARY"),
+    FEBRUARY_PUT('N', "FEBRUARY"),
 
     /**
      * MARCH
      */
-    MARCH_C('C', "MARCH"),
+    MARCH_CALL('C', "MARCH"),
 
     /**
      * MARCH
      */
-    MARCH_O('O', "MARCH"),
+    MARCH_PUT('O', "MARCH"),
 
     /**
      * APRIL
      */
-    APRIL_D('D', "APRIL"),
+    APRIL_CALL('D', "APRIL"),
 
     /**
      * APRIL
      */
-    APRIL_P('P', "APRIL"),
+    APRIL_PUT('P', "APRIL"),
 
     /**
      * MAY
      */
-    MAY_E('E', "MAY"),
+    MAY_CALL('E', "MAY"),
 
     /**
      * MAY
      */
-    MAY_Q('Q', "MAY"),
+    MAY_PUT('Q', "MAY"),
 
     /**
      * JUNE
      */
-    JUNE_F('F', "JUNE"),
+    JUNE_CALL('F', "JUNE"),
 
     /**
      * JUNE
      */
-    JUNE_R('R', "JUNE"),
+    JUNE_PUT('R', "JUNE"),
 
     /**
      * JULY
      */
-    JULY_G('G', "JULY"),
+    JULY_CALL('G', "JULY"),
 
     /**
      * JULY
      */
-    JULY_S('S', "JULY"),
+    JULY_PUT('S', "JULY"),
 
     /**
      * AUGUST
      */
-    AUGUST_H('H', "AUGUST"),
+    AUGUST_CALL('H', "AUGUST"),
 
     /**
      * AUGUST
      */
-    AUGUST_T('T', "AUGUST"),
+    AUGUST_PUT('T', "AUGUST"),
 
     /**
      * SEPTEMBER
      */
-    SEPTEMBER_I('I', "SEPTEMBER"),
+    SEPTEMBER_CALL('I', "SEPTEMBER"),
 
     /**
      * SEPTEMBER
      */
-    SEPTEMBER_U('U', "SEPTEMBER"),
+    SEPTEMBER_PUT('U', "SEPTEMBER"),
 
     /**
      * OCTOBER
      */
-    OCTOBER_J('J', "OCTOBER"),
+    OCTOBER_CALL('J', "OCTOBER"),
 
     /**
      * OCTOBER
      */
-    OCTOBER_V('V', "OCTOBER"),
+    OCTOBER_PUT('V', "OCTOBER"),
 
     /**
      * NOVEMBER
      */
-    NOVEMBER_K('K', "NOVEMBER"),
+    NOVEMBER_CALL('K', "NOVEMBER"),
 
     /**
      * NOVEMBER
      */
-    NOVEMBER_W('W', "NOVEMBER"),
+    NOVEMBER_PUT('W', "NOVEMBER"),
 
     /**
      * DECEMBER
      */
-    DECEMBER_L('L', "DECEMBER"),
+    DECEMBER_CALL('L', "DECEMBER"),
 
     /**
      * DECEMBER
      */
-    DECEMBER_X('X', "DECEMBER");
+    DECEMBER_PUT('X', "DECEMBER");
 
     private final char wire;
 
@@ -164,30 +164,30 @@ public enum ExpirationMonth {
      */
     public static Optional<ExpirationMonth> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(JANUARY_A);
-            case 'M' -> Optional.of(JANUARY_M);
-            case 'B' -> Optional.of(FEBRUARY_B);
-            case 'N' -> Optional.of(FEBRUARY_N);
-            case 'C' -> Optional.of(MARCH_C);
-            case 'O' -> Optional.of(MARCH_O);
-            case 'D' -> Optional.of(APRIL_D);
-            case 'P' -> Optional.of(APRIL_P);
-            case 'E' -> Optional.of(MAY_E);
-            case 'Q' -> Optional.of(MAY_Q);
-            case 'F' -> Optional.of(JUNE_F);
-            case 'R' -> Optional.of(JUNE_R);
-            case 'G' -> Optional.of(JULY_G);
-            case 'S' -> Optional.of(JULY_S);
-            case 'H' -> Optional.of(AUGUST_H);
-            case 'T' -> Optional.of(AUGUST_T);
-            case 'I' -> Optional.of(SEPTEMBER_I);
-            case 'U' -> Optional.of(SEPTEMBER_U);
-            case 'J' -> Optional.of(OCTOBER_J);
-            case 'V' -> Optional.of(OCTOBER_V);
-            case 'K' -> Optional.of(NOVEMBER_K);
-            case 'W' -> Optional.of(NOVEMBER_W);
-            case 'L' -> Optional.of(DECEMBER_L);
-            case 'X' -> Optional.of(DECEMBER_X);
+            case 'A' -> Optional.of(JANUARY_CALL);
+            case 'M' -> Optional.of(JANUARY_PUT);
+            case 'B' -> Optional.of(FEBRUARY_CALL);
+            case 'N' -> Optional.of(FEBRUARY_PUT);
+            case 'C' -> Optional.of(MARCH_CALL);
+            case 'O' -> Optional.of(MARCH_PUT);
+            case 'D' -> Optional.of(APRIL_CALL);
+            case 'P' -> Optional.of(APRIL_PUT);
+            case 'E' -> Optional.of(MAY_CALL);
+            case 'Q' -> Optional.of(MAY_PUT);
+            case 'F' -> Optional.of(JUNE_CALL);
+            case 'R' -> Optional.of(JUNE_PUT);
+            case 'G' -> Optional.of(JULY_CALL);
+            case 'S' -> Optional.of(JULY_PUT);
+            case 'H' -> Optional.of(AUGUST_CALL);
+            case 'T' -> Optional.of(AUGUST_PUT);
+            case 'I' -> Optional.of(SEPTEMBER_CALL);
+            case 'U' -> Optional.of(SEPTEMBER_PUT);
+            case 'J' -> Optional.of(OCTOBER_CALL);
+            case 'V' -> Optional.of(OCTOBER_PUT);
+            case 'K' -> Optional.of(NOVEMBER_CALL);
+            case 'W' -> Optional.of(NOVEMBER_PUT);
+            case 'L' -> Optional.of(DECEMBER_CALL);
+            case 'X' -> Optional.of(DECEMBER_PUT);
             default -> Optional.empty();
         };
     }

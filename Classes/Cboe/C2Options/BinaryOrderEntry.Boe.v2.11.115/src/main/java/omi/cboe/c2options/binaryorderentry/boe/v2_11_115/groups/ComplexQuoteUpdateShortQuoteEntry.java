@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OpenCloseField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField2;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField2;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.OrderQtyShortField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceShortField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SideField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField2;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolShortField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.GroupEntry;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.PrintOptions;
@@ -41,7 +41,7 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     /**
      * Cboe native identifier
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell
@@ -56,17 +56,17 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     /**
      * Limit price. To cancel an existing quote, specify a size of 0.
      */
-    private final PriceBinaryPriceField2 priceBinaryPrice = new PriceBinaryPriceField2();
+    private final PriceShortField priceShort = new PriceShortField();
 
     /**
      * Order quantity. System limit is 999,999 contracts. To cancel an existing quote, specify a size of 0.
      */
-    private final OrderQtyBinaryField2 orderQtyBinary = new OrderQtyBinaryField2();
+    private final OrderQtyShortField orderQtyShort = new OrderQtyShortField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolAlphanumeric, side, openClose, priceBinaryPrice, orderQtyBinary);
+    private final List<Field> fields = List.of(symbolShort, side, openClose, priceShort, orderQtyShort);
 
     private byte[] buffer;
 
@@ -75,10 +75,10 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     /**
      * Cboe native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -102,19 +102,19 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     /**
      * Limit price. To cancel an existing quote, specify a size of 0.
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceShort field
      */
-    public PriceBinaryPriceField2 priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceShortField priceShort() {
+        return priceShort;
     }
 
     /**
      * Order quantity. System limit is 999,999 contracts. To cancel an existing quote, specify a size of 0.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyShort field
      */
-    public OrderQtyBinaryField2 orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyShortField orderQtyShort() {
+        return orderQtyShort;
     }
 
     @Override
@@ -154,10 +154,10 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -166,14 +166,14 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
             return false;
         }
         cursor += OpenCloseField.BYTE_LENGTH;
-        if (!priceBinaryPrice.parse(data, cursor)) {
+        if (!priceShort.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceBinaryPriceField2.BYTE_LENGTH;
-        if (!orderQtyBinary.parse(data, cursor)) {
+        cursor += PriceShortField.BYTE_LENGTH;
+        if (!orderQtyShort.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyBinaryField2.BYTE_LENGTH;
+        cursor += OrderQtyShortField.BYTE_LENGTH;
 
         return true;
     }
@@ -182,11 +182,11 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = openClose.encode(data, cursor);
-        cursor = priceBinaryPrice.encode(data, cursor);
-        cursor = orderQtyBinary.encode(data, cursor);
+        cursor = priceShort.encode(data, cursor);
+        cursor = orderQtyShort.encode(data, cursor);
         if (buffer != null && buffer.length >= 16) {
             System.arraycopy(buffer, 14, data, cursor, 2); // padding
         } else {
@@ -273,11 +273,11 @@ public final class ComplexQuoteUpdateShortQuoteEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "Side" -> Optional.of(side);
             case "OpenClose" -> Optional.of(openClose);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
+            case "PriceShort" -> Optional.of(priceShort);
+            case "OrderQtyShort" -> Optional.of(orderQtyShort);
             default -> Optional.empty();
         };
     }

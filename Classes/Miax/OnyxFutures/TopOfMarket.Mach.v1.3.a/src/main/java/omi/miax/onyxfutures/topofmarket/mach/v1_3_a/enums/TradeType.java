@@ -10,34 +10,34 @@ import java.util.Optional;
 public enum TradeType {
 
     /**
-     * Outright
+     * Outright Trade Between Two Simple Orders
      */
-    OUTRIGHT('O', "Outright"),
+    OUTRIGHT_TRADE_BETWEEN_TWO_SIMPLE_ORDERS('O', "Outright Trade Between Two Simple Orders"),
 
     /**
-     * Strategy
+     * Strategy Match Net Level Trade
      */
-    STRATEGY_S('S', "Strategy"),
+    STRATEGY_MATCH_NET_LEVEL_TRADE('S', "Strategy Match Net Level Trade"),
 
     /**
-     * Strategy
+     * Strategy Match Component Leg Trade
      */
-    STRATEGY_M('M', "Strategy"),
+    STRATEGY_MATCH_COMPONENT_LEG_TRADE('M', "Strategy Match Component Leg Trade"),
 
     /**
-     * Complex
+     * Complex Legging Derived Net Level Trade
      */
-    COMPLEX_C('C', "Complex"),
+    COMPLEX_LEGGING_DERIVED_NET_LEVEL_TRADE('C', "Complex Legging Derived Net Level Trade"),
 
     /**
-     * Complex
+     * Complex Legging Derived Component Leg Trade
      */
-    COMPLEX_L('L', "Complex"),
+    COMPLEX_LEGGING_DERIVED_COMPONENT_LEG_TRADE('L', "Complex Legging Derived Component Leg Trade"),
 
     /**
-     * Adjusted Late
+     * Adjusted Late Manual Trade
      */
-    ADJUSTED_LATE('A', "Adjusted Late");
+    ADJUSTED_LATE_MANUAL_TRADE('A', "Adjusted Late Manual Trade");
 
     private final char wire;
 
@@ -74,12 +74,12 @@ public enum TradeType {
      */
     public static Optional<TradeType> fromWire(char wire) {
         return switch (wire) {
-            case 'O' -> Optional.of(OUTRIGHT);
-            case 'S' -> Optional.of(STRATEGY_S);
-            case 'M' -> Optional.of(STRATEGY_M);
-            case 'C' -> Optional.of(COMPLEX_C);
-            case 'L' -> Optional.of(COMPLEX_L);
-            case 'A' -> Optional.of(ADJUSTED_LATE);
+            case 'O' -> Optional.of(OUTRIGHT_TRADE_BETWEEN_TWO_SIMPLE_ORDERS);
+            case 'S' -> Optional.of(STRATEGY_MATCH_NET_LEVEL_TRADE);
+            case 'M' -> Optional.of(STRATEGY_MATCH_COMPONENT_LEG_TRADE);
+            case 'C' -> Optional.of(COMPLEX_LEGGING_DERIVED_NET_LEVEL_TRADE);
+            case 'L' -> Optional.of(COMPLEX_LEGGING_DERIVED_COMPONENT_LEG_TRADE);
+            case 'A' -> Optional.of(ADJUSTED_LATE_MANUAL_TRADE);
             default -> Optional.empty();
         };
     }

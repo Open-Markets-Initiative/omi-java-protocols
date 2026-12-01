@@ -32,12 +32,12 @@ public enum TradingStatus {
     /**
      * Regular Trading Start Of Trqb Session
      */
-    REGULAR_TRADING_START_OF_TRQB_SESSION('T', "Regular Trading Start Of Trqb Session"),
+    REGULAR_TRADING('T', "Regular Trading Start Of Trqb Session"),
 
     /**
      * End Of Regular Trading End Of Trqb Session
      */
-    END_OF_REGULAR_TRADING_END_OF_TRQB_SESSION('t', "End Of Regular Trading End Of Trqb Session"),
+    END_OF_REGULAR_TRADING('t', "End Of Regular Trading End Of Trqb Session"),
 
     /**
      * Closed
@@ -93,8 +93,8 @@ public enum TradingStatus {
             case 'J' -> Optional.of(HALTED_MATCHING_PARTITION_SUSPENDED);
             case 'K' -> Optional.of(HALTED_SYSTEM_SUSPENDED);
             case 'P' -> Optional.of(HALTED_REGULATORY_HALT);
-            case 'T' -> Optional.of(REGULAR_TRADING_START_OF_TRQB_SESSION);
-            case 't' -> Optional.of(END_OF_REGULAR_TRADING_END_OF_TRQB_SESSION);
+            case 'T' -> Optional.of(REGULAR_TRADING);
+            case 't' -> Optional.of(END_OF_REGULAR_TRADING);
             case 'c' -> Optional.of(CLOSED);
             case '2' -> Optional.of(SUSPENDED);
             case 'w' -> Optional.of(NO_ACTIVE_SESSION);

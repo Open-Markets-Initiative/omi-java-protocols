@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.CurrentTradingStateField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.ReasonField;
-import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.StockAlphanumericField;
+import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.StockField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.fields.TrackingIdField;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.types.Field;
 import omi.nasdaq.nsmequities.noiview.asciiitch.v3_0_2013.types.Message;
@@ -39,7 +39,7 @@ public final class StockTradingActionMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      */
-    private final StockAlphanumericField stockAlphanumeric = new StockAlphanumericField();
+    private final StockField stock = new StockField();
 
     /**
      * Reflects the current trading state for the issue.
@@ -59,7 +59,7 @@ public final class StockTradingActionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(stockAlphanumeric, currentTradingState, reason, trackingId);
+    private final List<Field> fields = List.of(stock, currentTradingState, reason, trackingId);
 
     private byte[] buffer;
 
@@ -68,10 +68,10 @@ public final class StockTradingActionMessage implements Message {
     /**
      * Denotes the security symbol for the issue in the NASDAQ execution system.
      *
-     * @return the StockAlphanumeric field
+     * @return the Stock field
      */
-    public StockAlphanumericField stockAlphanumeric() {
-        return stockAlphanumeric;
+    public StockField stock() {
+        return stock;
     }
 
     /**
@@ -148,10 +148,10 @@ public final class StockTradingActionMessage implements Message {
         }
 
         int cursor = offset;
-        if (!stockAlphanumeric.parse(data, cursor)) {
+        if (!stock.parse(data, cursor)) {
             return false;
         }
-        cursor += StockAlphanumericField.BYTE_LENGTH;
+        cursor += StockField.BYTE_LENGTH;
         if (!currentTradingState.parse(data, cursor)) {
             return false;
         }
@@ -167,7 +167,7 @@ public final class StockTradingActionMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = stockAlphanumeric.encode(data, cursor);
+        cursor = stock.encode(data, cursor);
         cursor = currentTradingState.encode(data, cursor);
         cursor = reason.encode(data, cursor);
         cursor = trackingId.encode(data, cursor);
@@ -251,7 +251,7 @@ public final class StockTradingActionMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "StockAlphanumeric" -> Optional.of(stockAlphanumeric);
+            case "Stock" -> Optional.of(stock);
             case "CurrentTradingState" -> Optional.of(currentTradingState);
             case "Reason" -> Optional.of(reason);
             case "TrackingId" -> Optional.of(trackingId);

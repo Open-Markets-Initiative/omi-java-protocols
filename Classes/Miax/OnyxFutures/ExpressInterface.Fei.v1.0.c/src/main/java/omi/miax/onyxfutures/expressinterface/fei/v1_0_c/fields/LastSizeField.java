@@ -7,7 +7,7 @@ import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.FieldKind;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.types.PrintOptions;
 
 /**
- * Number of contracts that would have matched if the order had not been prevented from execution
+ * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

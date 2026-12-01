@@ -20,6 +20,7 @@ import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.applicatio
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ReduceSizeShortMessage;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.StatisticsMessage;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TimeMessage;
+import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeBreakMessage;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeExtendedMessage;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeLongMessage;
 import omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeShortMessage;
@@ -57,6 +58,7 @@ public final class RoundTrip {
         check(ReduceSizeShortMessage::new);
         check(StatisticsMessage::new);
         check(TimeMessage::new);
+        check(TradeBreakMessage::new);
         check(TradeExtendedMessage::new);
         check(TradeLongMessage::new);
         check(TradeShortMessage::new);

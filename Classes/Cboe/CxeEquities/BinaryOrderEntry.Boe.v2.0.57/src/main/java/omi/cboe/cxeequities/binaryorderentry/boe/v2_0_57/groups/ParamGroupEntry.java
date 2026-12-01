@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_57.branches.Paramgrouppayload;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_57.fields.ParamGroupLengthField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_57.fields.ParamGroupTypeField;
 import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_57.types.Field;
@@ -19,9 +20,9 @@ import omi.cboe.cxeequities.binaryorderentry.boe.v2_0_57.types.PrintOptions;
 public final class ParamGroupEntry implements GroupEntry {
 
     /**
-     * This entry's fixed width on the wire.
+     * This entry's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 3;
+    public static final int MINIMUM_BYTE_LENGTH = 5;
 
     /**
      * This entry's declared name.
@@ -34,9 +35,14 @@ public final class ParamGroupEntry implements GroupEntry {
     private final ParamGroupLengthField paramGroupLength = new ParamGroupLengthField();
 
     /**
-     * 0x80
+     * 0x80 = Unit Sequences, 0x81 = Return Bitfields
      */
     private final ParamGroupTypeField paramGroupType = new ParamGroupTypeField();
+
+    /**
+     * Raw parameter group bytes, read as the group its ParamGroupType names
+     */
+    private final Paramgrouppayload paramgrouppayload = new Paramgrouppayload();
 
     /**
      * This entry's fields, in wire order.
@@ -57,7 +63,7 @@ public final class ParamGroupEntry implements GroupEntry {
     }
 
     /**
-     * 0x80
+     * 0x80 = Unit Sequences, 0x81 = Return Bitfields
      *
      * @return the ParamGroupType field
      */
@@ -65,19 +71,28 @@ public final class ParamGroupEntry implements GroupEntry {
         return paramGroupType;
     }
 
+    /**
+     * Raw parameter group bytes, read as the group its ParamGroupType names
+     *
+     * @return the Paramgrouppayload record
+     */
+    public Paramgrouppayload paramgrouppayload() {
+        return paramgrouppayload;
+    }
+
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + paramgrouppayload.byteLength() - Paramgrouppayload.MINIMUM_BYTE_LENGTH;
     }
 
     /**
-     * Returns this entry's declared padding runs, as consecutive offset and length pairs relative to the start of the entry.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
-     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a entry assembled from values. Use this to check a received entry's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -91,13 +106,13 @@ public final class ParamGroupEntry implements GroupEntry {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -106,21 +121,32 @@ public final class ParamGroupEntry implements GroupEntry {
             return false;
         }
         cursor += ParamGroupLengthField.BYTE_LENGTH;
-        return paramGroupType.parse(data, cursor);
+        if (!paramGroupType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ParamGroupTypeField.BYTE_LENGTH;
+        if (!paramgrouppayload.parseFrom(paramGroupType, data, cursor, end)) {
+            return false;
+        }
+        cursor += paramgrouppayload.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        paramgrouppayload.writeKey(paramGroupType);
         int cursor = offset;
         cursor = paramGroupLength.encode(data, cursor);
         cursor = paramGroupType.encode(data, cursor);
+        cursor = paramgrouppayload.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -130,6 +156,7 @@ public final class ParamGroupEntry implements GroupEntry {
         for (Field field : fields) {
             field.reset();
         }
+        paramgrouppayload.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -142,19 +169,22 @@ public final class ParamGroupEntry implements GroupEntry {
     @Override
     public boolean isRecognized() {
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != paramGroupType && !field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return paramgrouppayload.isRecognized();
     }
 
     @Override
     public boolean isValid() {
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != paramGroupType && !field.isValid()) {
                 return false;
             }
+        }
+        if (!paramgrouppayload.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -212,6 +242,7 @@ public final class ParamGroupEntry implements GroupEntry {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(paramgrouppayload.diffFields(message.paramgrouppayload));
         return changed;
     }
 
@@ -245,6 +276,8 @@ public final class ParamGroupEntry implements GroupEntry {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            paramgrouppayload.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -256,6 +289,7 @@ public final class ParamGroupEntry implements GroupEntry {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        paramgrouppayload.toFormattedString(builder, nested);
     }
 
     @Override
@@ -271,11 +305,11 @@ public final class ParamGroupEntry implements GroupEntry {
         if (!(other instanceof ParamGroupEntry message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && paramgrouppayload.equals(message.paramgrouppayload);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, paramgrouppayload);
     }
 }

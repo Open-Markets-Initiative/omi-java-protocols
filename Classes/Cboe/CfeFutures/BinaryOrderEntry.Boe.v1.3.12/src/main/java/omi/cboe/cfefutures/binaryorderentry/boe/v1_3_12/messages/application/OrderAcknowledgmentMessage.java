@@ -56,7 +56,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PriceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.StopPxField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SubLiquidityIndicatorField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField2;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolLongField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TimeInForceField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TransactionTimeField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
@@ -216,9 +216,9 @@ public final class OrderAcknowledgmentMessage implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Capacity
@@ -343,7 +343,7 @@ public final class OrderAcknowledgmentMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, numberOfReturnBitfields, orderAcknowledgmentReturnBitfield1, orderAcknowledgmentReturnBitfield2, orderAcknowledgmentReturnBitfield3, orderAcknowledgmentReturnBitfield4, orderAcknowledgmentReturnBitfield5, orderAcknowledgmentReturnBitfield6, orderAcknowledgmentReturnBitfield7, orderAcknowledgmentReturnBitfield8, orderAcknowledgmentReturnBitfield9, orderAcknowledgmentReturnBitfield10, orderAcknowledgmentReturnBitfield11, orderAcknowledgmentReturnBitfield12, orderAcknowledgmentReturnBitfield13, orderAcknowledgmentReturnBitfield14, orderAcknowledgmentReturnBitfield15, orderAcknowledgmentReturnBitfield16, orderAcknowledgmentReturnBitfield17, orderAcknowledgmentReturnBitfield18, side, price, ordType, timeInForce, minQty, symbolAlphanumeric, capacity, account, clearingFirm, clearingAccount, orderQty, preventMatch, maturityDate, openClose, leavesQty, baseLiquidityIndicator, expireTime, subLiquidityIndicator, stopPx, cmtaNumber, ctiCode, manualOrderIndicator, oeoid, cumQty, dayOrderQty, dayCumQty, avgPx, dayAvgPx, frequentTraderId, custOrderHandlingInst);
+    private final List<Field> fields = List.of(transactionTime, clOrdId, orderId, numberOfReturnBitfields, orderAcknowledgmentReturnBitfield1, orderAcknowledgmentReturnBitfield2, orderAcknowledgmentReturnBitfield3, orderAcknowledgmentReturnBitfield4, orderAcknowledgmentReturnBitfield5, orderAcknowledgmentReturnBitfield6, orderAcknowledgmentReturnBitfield7, orderAcknowledgmentReturnBitfield8, orderAcknowledgmentReturnBitfield9, orderAcknowledgmentReturnBitfield10, orderAcknowledgmentReturnBitfield11, orderAcknowledgmentReturnBitfield12, orderAcknowledgmentReturnBitfield13, orderAcknowledgmentReturnBitfield14, orderAcknowledgmentReturnBitfield15, orderAcknowledgmentReturnBitfield16, orderAcknowledgmentReturnBitfield17, orderAcknowledgmentReturnBitfield18, side, price, ordType, timeInForce, minQty, symbolLong, capacity, account, clearingFirm, clearingAccount, orderQty, preventMatch, maturityDate, openClose, leavesQty, baseLiquidityIndicator, expireTime, subLiquidityIndicator, stopPx, cmtaNumber, ctiCode, manualOrderIndicator, oeoid, cumQty, dayOrderQty, dayCumQty, avgPx, dayAvgPx, frequentTraderId, custOrderHandlingInst);
 
     private byte[] buffer;
 
@@ -593,12 +593,12 @@ public final class OrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -1071,13 +1071,13 @@ public final class OrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (orderAcknowledgmentReturnBitfield2Present() && orderAcknowledgmentReturnBitfield2.orderAcknowledgmentReturnBitfield2Symbol());
     }
 
@@ -1346,7 +1346,7 @@ public final class OrderAcknowledgmentMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != orderAcknowledgmentReturnBitfield1 || orderAcknowledgmentReturnBitfield1Present()) && (field != orderAcknowledgmentReturnBitfield2 || orderAcknowledgmentReturnBitfield2Present()) && (field != orderAcknowledgmentReturnBitfield3 || orderAcknowledgmentReturnBitfield3Present()) && (field != orderAcknowledgmentReturnBitfield4 || orderAcknowledgmentReturnBitfield4Present()) && (field != orderAcknowledgmentReturnBitfield5 || orderAcknowledgmentReturnBitfield5Present()) && (field != orderAcknowledgmentReturnBitfield6 || orderAcknowledgmentReturnBitfield6Present()) && (field != orderAcknowledgmentReturnBitfield7 || orderAcknowledgmentReturnBitfield7Present()) && (field != orderAcknowledgmentReturnBitfield8 || orderAcknowledgmentReturnBitfield8Present()) && (field != orderAcknowledgmentReturnBitfield9 || orderAcknowledgmentReturnBitfield9Present()) && (field != orderAcknowledgmentReturnBitfield10 || orderAcknowledgmentReturnBitfield10Present()) && (field != orderAcknowledgmentReturnBitfield11 || orderAcknowledgmentReturnBitfield11Present()) && (field != orderAcknowledgmentReturnBitfield12 || orderAcknowledgmentReturnBitfield12Present()) && (field != orderAcknowledgmentReturnBitfield13 || orderAcknowledgmentReturnBitfield13Present()) && (field != orderAcknowledgmentReturnBitfield14 || orderAcknowledgmentReturnBitfield14Present()) && (field != orderAcknowledgmentReturnBitfield15 || orderAcknowledgmentReturnBitfield15Present()) && (field != orderAcknowledgmentReturnBitfield16 || orderAcknowledgmentReturnBitfield16Present()) && (field != orderAcknowledgmentReturnBitfield17 || orderAcknowledgmentReturnBitfield17Present()) && (field != orderAcknowledgmentReturnBitfield18 || orderAcknowledgmentReturnBitfield18Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != orderQty || orderQtyPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != leavesQty || leavesQtyPresent()) && (field != baseLiquidityIndicator || baseLiquidityIndicatorPresent()) && (field != expireTime || expireTimePresent()) && (field != subLiquidityIndicator || subLiquidityIndicatorPresent()) && (field != stopPx || stopPxPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != cumQty || cumQtyPresent()) && (field != dayOrderQty || dayOrderQtyPresent()) && (field != dayCumQty || dayCumQtyPresent()) && (field != avgPx || avgPxPresent()) && (field != dayAvgPx || dayAvgPxPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
+        return (field != orderAcknowledgmentReturnBitfield1 || orderAcknowledgmentReturnBitfield1Present()) && (field != orderAcknowledgmentReturnBitfield2 || orderAcknowledgmentReturnBitfield2Present()) && (field != orderAcknowledgmentReturnBitfield3 || orderAcknowledgmentReturnBitfield3Present()) && (field != orderAcknowledgmentReturnBitfield4 || orderAcknowledgmentReturnBitfield4Present()) && (field != orderAcknowledgmentReturnBitfield5 || orderAcknowledgmentReturnBitfield5Present()) && (field != orderAcknowledgmentReturnBitfield6 || orderAcknowledgmentReturnBitfield6Present()) && (field != orderAcknowledgmentReturnBitfield7 || orderAcknowledgmentReturnBitfield7Present()) && (field != orderAcknowledgmentReturnBitfield8 || orderAcknowledgmentReturnBitfield8Present()) && (field != orderAcknowledgmentReturnBitfield9 || orderAcknowledgmentReturnBitfield9Present()) && (field != orderAcknowledgmentReturnBitfield10 || orderAcknowledgmentReturnBitfield10Present()) && (field != orderAcknowledgmentReturnBitfield11 || orderAcknowledgmentReturnBitfield11Present()) && (field != orderAcknowledgmentReturnBitfield12 || orderAcknowledgmentReturnBitfield12Present()) && (field != orderAcknowledgmentReturnBitfield13 || orderAcknowledgmentReturnBitfield13Present()) && (field != orderAcknowledgmentReturnBitfield14 || orderAcknowledgmentReturnBitfield14Present()) && (field != orderAcknowledgmentReturnBitfield15 || orderAcknowledgmentReturnBitfield15Present()) && (field != orderAcknowledgmentReturnBitfield16 || orderAcknowledgmentReturnBitfield16Present()) && (field != orderAcknowledgmentReturnBitfield17 || orderAcknowledgmentReturnBitfield17Present()) && (field != orderAcknowledgmentReturnBitfield18 || orderAcknowledgmentReturnBitfield18Present()) && (field != side || sidePresent()) && (field != price || pricePresent()) && (field != ordType || ordTypePresent()) && (field != timeInForce || timeInForcePresent()) && (field != minQty || minQtyPresent()) && (field != symbolLong || symbolLongPresent()) && (field != capacity || capacityPresent()) && (field != account || accountPresent()) && (field != clearingFirm || clearingFirmPresent()) && (field != clearingAccount || clearingAccountPresent()) && (field != orderQty || orderQtyPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != openClose || openClosePresent()) && (field != leavesQty || leavesQtyPresent()) && (field != baseLiquidityIndicator || baseLiquidityIndicatorPresent()) && (field != expireTime || expireTimePresent()) && (field != subLiquidityIndicator || subLiquidityIndicatorPresent()) && (field != stopPx || stopPxPresent()) && (field != cmtaNumber || cmtaNumberPresent()) && (field != ctiCode || ctiCodePresent()) && (field != manualOrderIndicator || manualOrderIndicatorPresent()) && (field != oeoid || oeoidPresent()) && (field != cumQty || cumQtyPresent()) && (field != dayOrderQty || dayOrderQtyPresent()) && (field != dayCumQty || dayCumQtyPresent()) && (field != avgPx || avgPxPresent()) && (field != dayAvgPx || dayAvgPxPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != custOrderHandlingInst || custOrderHandlingInstPresent());
     }
 
     @Override
@@ -1356,7 +1356,7 @@ public final class OrderAcknowledgmentMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (orderAcknowledgmentReturnBitfield1Present() ? OrderAcknowledgmentReturnBitfield1Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield2Present() ? OrderAcknowledgmentReturnBitfield2Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield3Present() ? OrderAcknowledgmentReturnBitfield3Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield4Present() ? OrderAcknowledgmentReturnBitfield4Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield5Present() ? OrderAcknowledgmentReturnBitfield5Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield6Present() ? OrderAcknowledgmentReturnBitfield6Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield7Present() ? OrderAcknowledgmentReturnBitfield7Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield8Present() ? OrderAcknowledgmentReturnBitfield8Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield9Present() ? OrderAcknowledgmentReturnBitfield9Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield10Present() ? OrderAcknowledgmentReturnBitfield10Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield11Present() ? OrderAcknowledgmentReturnBitfield11Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield12Present() ? OrderAcknowledgmentReturnBitfield12Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield13Present() ? OrderAcknowledgmentReturnBitfield13Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield14Present() ? OrderAcknowledgmentReturnBitfield14Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield15Present() ? OrderAcknowledgmentReturnBitfield15Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield16Present() ? OrderAcknowledgmentReturnBitfield16Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield17Present() ? OrderAcknowledgmentReturnBitfield17Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield18Present() ? OrderAcknowledgmentReturnBitfield18Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField2.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (leavesQtyPresent() ? LeavesQtyField.BYTE_LENGTH : 0) + (baseLiquidityIndicatorPresent() ? BaseLiquidityIndicatorField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (subLiquidityIndicatorPresent() ? SubLiquidityIndicatorField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (cumQtyPresent() ? CumQtyField.BYTE_LENGTH : 0) + (dayOrderQtyPresent() ? DayOrderQtyField.BYTE_LENGTH : 0) + (dayCumQtyPresent() ? DayCumQtyField.BYTE_LENGTH : 0) + (avgPxPresent() ? AvgPxField.BYTE_LENGTH : 0) + (dayAvgPxPresent() ? DayAvgPxField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (orderAcknowledgmentReturnBitfield1Present() ? OrderAcknowledgmentReturnBitfield1Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield2Present() ? OrderAcknowledgmentReturnBitfield2Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield3Present() ? OrderAcknowledgmentReturnBitfield3Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield4Present() ? OrderAcknowledgmentReturnBitfield4Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield5Present() ? OrderAcknowledgmentReturnBitfield5Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield6Present() ? OrderAcknowledgmentReturnBitfield6Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield7Present() ? OrderAcknowledgmentReturnBitfield7Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield8Present() ? OrderAcknowledgmentReturnBitfield8Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield9Present() ? OrderAcknowledgmentReturnBitfield9Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield10Present() ? OrderAcknowledgmentReturnBitfield10Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield11Present() ? OrderAcknowledgmentReturnBitfield11Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield12Present() ? OrderAcknowledgmentReturnBitfield12Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield13Present() ? OrderAcknowledgmentReturnBitfield13Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield14Present() ? OrderAcknowledgmentReturnBitfield14Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield15Present() ? OrderAcknowledgmentReturnBitfield15Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield16Present() ? OrderAcknowledgmentReturnBitfield16Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield17Present() ? OrderAcknowledgmentReturnBitfield17Field.BYTE_LENGTH : 0) + (orderAcknowledgmentReturnBitfield18Present() ? OrderAcknowledgmentReturnBitfield18Field.BYTE_LENGTH : 0) + (sidePresent() ? SideField.BYTE_LENGTH : 0) + (pricePresent() ? PriceField.BYTE_LENGTH : 0) + (ordTypePresent() ? OrdTypeField.BYTE_LENGTH : 0) + (timeInForcePresent() ? TimeInForceField.BYTE_LENGTH : 0) + (minQtyPresent() ? MinQtyField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (capacityPresent() ? CapacityField.BYTE_LENGTH : 0) + (accountPresent() ? AccountField.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (clearingAccountPresent() ? ClearingAccountField.BYTE_LENGTH : 0) + (orderQtyPresent() ? OrderQtyField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (openClosePresent() ? OpenCloseField.BYTE_LENGTH : 0) + (leavesQtyPresent() ? LeavesQtyField.BYTE_LENGTH : 0) + (baseLiquidityIndicatorPresent() ? BaseLiquidityIndicatorField.BYTE_LENGTH : 0) + (expireTimePresent() ? ExpireTimeField.BYTE_LENGTH : 0) + (subLiquidityIndicatorPresent() ? SubLiquidityIndicatorField.BYTE_LENGTH : 0) + (stopPxPresent() ? StopPxField.BYTE_LENGTH : 0) + (cmtaNumberPresent() ? CmtaNumberField.BYTE_LENGTH : 0) + (ctiCodePresent() ? CtiCodeField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0) + (cumQtyPresent() ? CumQtyField.BYTE_LENGTH : 0) + (dayOrderQtyPresent() ? DayOrderQtyField.BYTE_LENGTH : 0) + (dayCumQtyPresent() ? DayCumQtyField.BYTE_LENGTH : 0) + (avgPxPresent() ? AvgPxField.BYTE_LENGTH : 0) + (dayAvgPxPresent() ? DayAvgPxField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (custOrderHandlingInstPresent() ? CustOrderHandlingInstField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1456,7 +1456,7 @@ public final class OrderAcknowledgmentMessage implements Message {
         if (minQtyPresent()) {
             cursor += 4;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
         if (capacityPresent()) {
@@ -1784,11 +1784,11 @@ public final class OrderAcknowledgmentMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField2.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -2082,8 +2082,8 @@ public final class OrderAcknowledgmentMessage implements Message {
         if (minQtyPresent() != minQty.hasValue()) {
             throw new IllegalStateException(minQty.hasValue() ? "minQty holds a value the fields before it leave off the wire" : "minQty holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (capacityPresent() != capacity.hasValue()) {
             throw new IllegalStateException(capacity.hasValue() ? "capacity holds a value the fields before it leave off the wire" : "capacity holds no value, though the fields before it put it on the wire");
@@ -2237,8 +2237,8 @@ public final class OrderAcknowledgmentMessage implements Message {
         if (minQtyPresent()) {
             cursor = minQty.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (capacityPresent()) {
             cursor = capacity.encode(data, cursor);
@@ -2419,7 +2419,7 @@ public final class OrderAcknowledgmentMessage implements Message {
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "Capacity" -> Optional.of(capacity);
             case "Account" -> Optional.of(account);
             case "ClearingFirm" -> Optional.of(clearingFirm);

@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ClientOrderIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.ComplexTradeIdField;
-import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdBinaryUField;
+import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.InstrumentIdField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastNetPriceField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.LastSizeField;
 import omi.miax.onyxfutures.expressinterface.fei.v1_0_c.fields.MatchingEngineTimeField;
@@ -56,7 +56,7 @@ public final class ComplexExecutionNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      */
-    private final InstrumentIdBinaryUField instrumentIdBinaryU = new InstrumentIdBinaryUField();
+    private final InstrumentIdField instrumentId = new InstrumentIdField();
 
     /**
      * Firm specified unique order ID
@@ -79,7 +79,7 @@ public final class ComplexExecutionNotification implements Message {
     private final LastNetPriceField lastNetPrice = new LastNetPriceField();
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      */
     private final LastSizeField lastSize = new LastSizeField();
 
@@ -91,7 +91,7 @@ public final class ComplexExecutionNotification implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(matchingEngineTime, mpId, instrumentIdBinaryU, clientOrderId, complexTradeId, tradeDate, lastNetPrice, lastSize, orderInstructions);
+    private final List<Field> fields = List.of(matchingEngineTime, mpId, instrumentId, clientOrderId, complexTradeId, tradeDate, lastNetPrice, lastSize, orderInstructions);
 
     private byte[] buffer;
 
@@ -118,10 +118,10 @@ public final class ComplexExecutionNotification implements Message {
     /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
-     * @return the InstrumentIdBinaryU field
+     * @return the InstrumentId field
      */
-    public InstrumentIdBinaryUField instrumentIdBinaryU() {
-        return instrumentIdBinaryU;
+    public InstrumentIdField instrumentId() {
+        return instrumentId;
     }
 
     /**
@@ -161,7 +161,7 @@ public final class ComplexExecutionNotification implements Message {
     }
 
     /**
-     * Number of contracts that would have matched if the order had not been prevented from execution
+     * Number of contracts that would have matched if the order had not been prevented from execution by Self Trade Protection.
      *
      * @return the LastSize field
      */
@@ -233,10 +233,10 @@ public final class ComplexExecutionNotification implements Message {
             return false;
         }
         cursor += MpIdField.BYTE_LENGTH;
-        if (!instrumentIdBinaryU.parse(data, cursor)) {
+        if (!instrumentId.parse(data, cursor)) {
             return false;
         }
-        cursor += InstrumentIdBinaryUField.BYTE_LENGTH;
+        cursor += InstrumentIdField.BYTE_LENGTH;
         if (!clientOrderId.parse(data, cursor)) {
             return false;
         }
@@ -271,7 +271,7 @@ public final class ComplexExecutionNotification implements Message {
         int cursor = offset;
         cursor = matchingEngineTime.encode(data, cursor);
         cursor = mpId.encode(data, cursor);
-        cursor = instrumentIdBinaryU.encode(data, cursor);
+        cursor = instrumentId.encode(data, cursor);
         cursor = clientOrderId.encode(data, cursor);
         cursor = complexTradeId.encode(data, cursor);
         cursor = tradeDate.encode(data, cursor);
@@ -366,7 +366,7 @@ public final class ComplexExecutionNotification implements Message {
         return switch (name) {
             case "MatchingEngineTime" -> Optional.of(matchingEngineTime);
             case "MpId" -> Optional.of(mpId);
-            case "InstrumentIdBinaryU" -> Optional.of(instrumentIdBinaryU);
+            case "InstrumentId" -> Optional.of(instrumentId);
             case "ClientOrderId" -> Optional.of(clientOrderId);
             case "ComplexTradeId" -> Optional.of(complexTradeId);
             case "TradeDate" -> Optional.of(tradeDate);

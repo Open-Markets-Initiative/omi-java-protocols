@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum State {
 
     /**
-     * Inactive
+     * Matching Inactive
      */
-    INACTIVE('I', "Inactive"),
+    MATCHING_INACTIVE('I', "Matching Inactive"),
 
     /**
-     * Active
+     * Matching Active
      */
-    ACTIVE('A', "Active"),
+    MATCHING_ACTIVE('A', "Matching Active"),
 
     /**
      * Disabled
@@ -64,8 +64,8 @@ public enum State {
      */
     public static Optional<State> fromWire(char wire) {
         return switch (wire) {
-            case 'I' -> Optional.of(INACTIVE);
-            case 'A' -> Optional.of(ACTIVE);
+            case 'I' -> Optional.of(MATCHING_INACTIVE);
+            case 'A' -> Optional.of(MATCHING_ACTIVE);
             case 'D' -> Optional.of(DISABLED);
             case 'E' -> Optional.of(ENABLED);
             default -> Optional.empty();

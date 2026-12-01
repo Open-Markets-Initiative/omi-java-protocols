@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationProductIdentificationField;
+import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.fields.ProductIdentificationTypeField;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.types.Field;
 import omi.gpw.wse.streambbo.wats.v1_7_6_20.types.GroupEntry;
@@ -31,7 +31,7 @@ public final class PublicProductIdentification implements GroupEntry {
     /**
      * Product identification
      */
-    private final ProductIdentificationProductIdentificationField productIdentificationProductIdentification = new ProductIdentificationProductIdentificationField();
+    private final ProductIdentificationField productIdentification = new ProductIdentificationField();
 
     /**
      * Product identification type
@@ -41,7 +41,7 @@ public final class PublicProductIdentification implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(productIdentificationProductIdentification, productIdentificationType);
+    private final List<Field> fields = List.of(productIdentification, productIdentificationType);
 
     private byte[] buffer;
 
@@ -50,10 +50,10 @@ public final class PublicProductIdentification implements GroupEntry {
     /**
      * Product identification
      *
-     * @return the ProductIdentificationProductIdentification field
+     * @return the ProductIdentification field
      */
-    public ProductIdentificationProductIdentificationField productIdentificationProductIdentification() {
-        return productIdentificationProductIdentification;
+    public ProductIdentificationField productIdentification() {
+        return productIdentification;
     }
 
     /**
@@ -102,10 +102,10 @@ public final class PublicProductIdentification implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!productIdentificationProductIdentification.parse(data, cursor)) {
+        if (!productIdentification.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIdentificationProductIdentificationField.BYTE_LENGTH;
+        cursor += ProductIdentificationField.BYTE_LENGTH;
         return productIdentificationType.parse(data, cursor);
     }
 
@@ -113,7 +113,7 @@ public final class PublicProductIdentification implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = productIdentificationProductIdentification.encode(data, cursor);
+        cursor = productIdentification.encode(data, cursor);
         cursor = productIdentificationType.encode(data, cursor);
         return cursor;
     }
@@ -195,7 +195,7 @@ public final class PublicProductIdentification implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "ProductIdentificationProductIdentification" -> Optional.of(productIdentificationProductIdentification);
+            case "ProductIdentification" -> Optional.of(productIdentification);
             case "ProductIdentificationType" -> Optional.of(productIdentificationType);
             default -> Optional.empty();
         };

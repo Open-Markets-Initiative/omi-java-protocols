@@ -13,9 +13,9 @@ Gradle project `:bruceats-bruceequities-depthofbook-itch-v1-0` builds package `o
 Decode one message. The offset is where the message starts, after any packet or message header:
 
 ```java
-import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.QuotationMessage;
+import omi.bruceats.bruceequities.depthofbook.itch.v1_0.messages.application.AddOrderMessage;
 
-QuotationMessage message = new QuotationMessage();
+AddOrderMessage message = new AddOrderMessage();
 if (message.parseFrom(data, offset)) {
     System.out.println(message);
     byte[] bytes = message.toBytes();
@@ -42,11 +42,17 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
-| `QuotationMessage` | `messages.application` | `'Q'` | 42 |
-| `RegShoShortSalePriceTestRestrictedIndicator` | `messages.application` | `'Y'` | 19 |
-| `StockDirectory` | `messages.application` | `'R'` | 24 |
-| `StockTradingAction` | `messages.application` | `'H'` | 19 |
+| `AddOrderMessage` | `messages.application` | `'A'` | 39 |
+| `OrderCancelMessage` | `messages.application` | `'X'` | 22 |
+| `OrderDeleteMessage` | `messages.application` | `'D'` | 18 |
+| `OrderExecutedMessage` | `messages.application` | `'E'` | 30 |
+| `OrderReplaceMessage` | `messages.application` | `'U'` | 38 |
+| `RegShoShortSalePriceTestRestrictedIndicatorMessage` | `messages.application` | `'Y'` | 19 |
+| `StockDirectoryMessage` | `messages.application` | `'R'` | 24 |
+| `StockTradingActionMessage` | `messages.application` | `'H'` | 19 |
 | `SystemEventMessage` | `messages.application` | `'S'` | 11 |
+| `TradeBreakMessage` | `messages.application` | `'B'` | 18 |
+| `TradeCorrectionMessage` | `messages.application` | `'C'` | 38 |
 
 ## Verification
 

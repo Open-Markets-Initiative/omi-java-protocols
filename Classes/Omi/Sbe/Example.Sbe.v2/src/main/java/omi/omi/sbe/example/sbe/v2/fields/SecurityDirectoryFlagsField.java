@@ -45,48 +45,12 @@ public final class SecurityDirectoryFlagsField extends Field {
     }
 
     /**
-     * Unused SecurityFlags 0
+     * 5 unused bits
      *
-     * @return bit 0 of the container
+     * @return bits 0 through 4 of the container
      */
-    public boolean unusedSecurityFlags0() {
-        return (value & 1L) != 0L;
-    }
-
-    /**
-     * Unused SecurityFlags 1
-     *
-     * @return bit 1 of the container
-     */
-    public boolean unusedSecurityFlags1() {
-        return ((value >>> 1) & 1L) != 0L;
-    }
-
-    /**
-     * Unused SecurityFlags 2
-     *
-     * @return bit 2 of the container
-     */
-    public boolean unusedSecurityFlags2() {
-        return ((value >>> 2) & 1L) != 0L;
-    }
-
-    /**
-     * Unused SecurityFlags 3
-     *
-     * @return bit 3 of the container
-     */
-    public boolean unusedSecurityFlags3() {
-        return ((value >>> 3) & 1L) != 0L;
-    }
-
-    /**
-     * Unused SecurityFlags 4
-     *
-     * @return bit 4 of the container
-     */
-    public boolean unusedSecurityFlags4() {
-        return ((value >>> 4) & 1L) != 0L;
+    public int unusedBits1To() {
+        return (int) (value & 0x1FL);
     }
 
     /**

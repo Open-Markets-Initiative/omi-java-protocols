@@ -132,7 +132,22 @@ public enum ParticipantId {
     /**
      * Saudi Exchange (Tadawul)
      */
-    XSAU(0x55415358L, "Saudi Exchange (Tadawul)");
+    XSAU(0x55415358L, "Saudi Exchange (Tadawul)"),
+
+    /**
+     * Hong Kong Stock Exchange
+     */
+    XHKG(0x474B4858L, "Hong Kong Stock Exchange"),
+
+    /**
+     * Hong Kong Futures Exchange
+     */
+    XHKF(0x464B4858L, "Hong Kong Futures Exchange"),
+
+    /**
+     * Korea Exchange
+     */
+    XKRX(0x58524B58L, "Korea Exchange");
 
     private final long wire;
 
@@ -242,6 +257,15 @@ public enum ParticipantId {
         }
         if (wire == 1430344536L) {
             return Optional.of(XSAU);
+        }
+        if (wire == 1196116056L) {
+            return Optional.of(XHKG);
+        }
+        if (wire == 1179338840L) {
+            return Optional.of(XHKF);
+        }
+        if (wire == 1481788248L) {
+            return Optional.of(XKRX);
         }
         return Optional.empty();
     }

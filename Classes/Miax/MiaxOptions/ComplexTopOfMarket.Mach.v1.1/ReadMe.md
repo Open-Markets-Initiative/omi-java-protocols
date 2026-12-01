@@ -43,7 +43,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `CompactComplexDoubleSidedTopOfMarketMessage` | `messages.application` | `'m'` | 22 |
-| `CompactComplexTopOfMarketBidMessage` | `messages.application` | `'b'` | 13 |
+| `CompactComplexTopOfMarketBidMessage` | `messages.application` | `'b'` | 15 |
 | `CompactComplexTopOfMarketOfferMessage` | `messages.application` | `'o'` | 15 |
 | `ComplexStrategyDefinitionMessage` | `messages.application` | `'C'` | 33 |
 | `SeriesUpdate` | `messages.application` | `'P'` | 72 |

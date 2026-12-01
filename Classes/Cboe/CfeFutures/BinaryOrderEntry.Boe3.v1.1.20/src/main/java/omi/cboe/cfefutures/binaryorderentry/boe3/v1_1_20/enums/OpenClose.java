@@ -22,12 +22,12 @@ public enum OpenClose {
     /**
      * None
      */
-    NONE_N('N', "None"),
+    NONE('N', "None"),
 
     /**
      * NULL (0x00), None
      */
-    NONE_0('0', "NULL (0x00), None");
+    NONE_NULL('0', "NULL (0x00), None");
 
     private final char wire;
 
@@ -66,8 +66,8 @@ public enum OpenClose {
         return switch (wire) {
             case 'O' -> Optional.of(OPEN);
             case 'C' -> Optional.of(CLOSE);
-            case 'N' -> Optional.of(NONE_N);
-            case '0' -> Optional.of(NONE_0);
+            case 'N' -> Optional.of(NONE);
+            case '0' -> Optional.of(NONE_NULL);
             default -> Optional.empty();
         };
     }

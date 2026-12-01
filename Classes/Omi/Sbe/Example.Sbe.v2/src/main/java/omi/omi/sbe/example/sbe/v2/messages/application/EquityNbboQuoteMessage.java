@@ -10,7 +10,6 @@ import omi.omi.sbe.example.sbe.v2.fields.AskPriceField;
 import omi.omi.sbe.example.sbe.v2.fields.AskSizeField;
 import omi.omi.sbe.example.sbe.v2.fields.BidPriceField;
 import omi.omi.sbe.example.sbe.v2.fields.BidSizeField;
-import omi.omi.sbe.example.sbe.v2.fields.CaptureTimestampField;
 import omi.omi.sbe.example.sbe.v2.fields.ExchangeIdField;
 import omi.omi.sbe.example.sbe.v2.fields.InstrumentIdField;
 import omi.omi.sbe.example.sbe.v2.fields.SourceTimestampField;
@@ -29,7 +28,7 @@ public final class EquityNbboQuoteMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 64;
+    public static final int BYTE_LENGTH = 60;
 
     /**
      * This message's declared name.
@@ -50,11 +49,6 @@ public final class EquityNbboQuoteMessage implements Message {
      * symbol
      */
     private final SymbolField symbol = new SymbolField();
-
-    /**
-     * captureTimestamp
-     */
-    private final CaptureTimestampField captureTimestamp = new CaptureTimestampField();
 
     /**
      * sourceTimestamp
@@ -84,7 +78,7 @@ public final class EquityNbboQuoteMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(instrumentId, exchangeId, symbol, captureTimestamp, sourceTimestamp, bidPrice, bidSize, askPrice, askSize);
+    private final List<Field> fields = List.of(instrumentId, exchangeId, symbol, sourceTimestamp, bidPrice, bidSize, askPrice, askSize);
 
     private byte[] buffer;
 
@@ -115,15 +109,6 @@ public final class EquityNbboQuoteMessage implements Message {
      */
     public SymbolField symbol() {
         return symbol;
-    }
-
-    /**
-     * captureTimestamp
-     *
-     * @return the CaptureTimestamp field
-     */
-    public CaptureTimestampField captureTimestamp() {
-        return captureTimestamp;
     }
 
     /**
@@ -194,7 +179,7 @@ public final class EquityNbboQuoteMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(sourceTimestamp.value());
     }
 
     @Override
@@ -230,10 +215,6 @@ public final class EquityNbboQuoteMessage implements Message {
             return false;
         }
         cursor += SymbolField.BYTE_LENGTH;
-        if (!captureTimestamp.parse(data, cursor)) {
-            return false;
-        }
-        cursor += CaptureTimestampField.BYTE_LENGTH;
         if (!sourceTimestamp.parse(data, cursor)) {
             return false;
         }
@@ -260,7 +241,6 @@ public final class EquityNbboQuoteMessage implements Message {
         cursor = instrumentId.encode(data, cursor);
         cursor = exchangeId.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
-        cursor = captureTimestamp.encode(data, cursor);
         cursor = sourceTimestamp.encode(data, cursor);
         cursor = bidPrice.encode(data, cursor);
         cursor = bidSize.encode(data, cursor);
@@ -349,7 +329,6 @@ public final class EquityNbboQuoteMessage implements Message {
             case "InstrumentId" -> Optional.of(instrumentId);
             case "ExchangeId" -> Optional.of(exchangeId);
             case "Symbol" -> Optional.of(symbol);
-            case "CaptureTimestamp" -> Optional.of(captureTimestamp);
             case "SourceTimestamp" -> Optional.of(sourceTimestamp);
             case "BidPrice" -> Optional.of(bidPrice);
             case "BidSize" -> Optional.of(bidSize);

@@ -7,8 +7,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.OrderIdField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.PriceField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.PrintableFlagField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SeriesIndexField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SeriesSeqNumField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.SourceTimeNsField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.TradeCondField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.TradeIdField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.fields.VolumeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.Field;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.Message;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_f.types.PrintOptions;
@@ -23,7 +29,7 @@ public final class OptionsOrderExecutionMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 17;
+    public static final int BYTE_LENGTH = 38;
 
     /**
      * This message's declared name.
@@ -35,7 +41,12 @@ public final class OptionsOrderExecutionMessage implements Message {
      *
      * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
      */
-    private static final int[] PADDING = { 16, 1 };
+    private static final int[] PADDING = { 33, 1, 35, 3 };
+
+    /**
+     * The nanosecond offset from the SourceTime
+     */
+    private final SourceTimeNsField sourceTimeNs = new SourceTimeNsField();
 
     /**
      * The unique ID of this series for all products within this market
@@ -53,13 +64,47 @@ public final class OptionsOrderExecutionMessage implements Message {
     private final OrderIdField orderId = new OrderIdField();
 
     /**
+     * Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
+     */
+    private final TradeIdField tradeId = new TradeIdField();
+
+    /**
+     * The order price. Use with the Price Scale from the series index mapping.
+     */
+    private final PriceField price = new PriceField();
+
+    /**
+     * The order quantity in contracts
+     */
+    private final VolumeField volume = new VolumeField();
+
+    /**
+     * PrintableFlag
+     */
+    private final PrintableFlagField printableFlag = new PrintableFlagField();
+
+    /**
+     * Valid values:
+     */
+    private final TradeCondField tradeCond = new TradeCondField();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(seriesIndex, seriesSeqNum, orderId);
+    private final List<Field> fields = List.of(sourceTimeNs, seriesIndex, seriesSeqNum, orderId, tradeId, price, volume, printableFlag, tradeCond);
 
     private byte[] buffer;
 
     private boolean decoded;
+
+    /**
+     * The nanosecond offset from the SourceTime
+     *
+     * @return the SourceTimeNs field
+     */
+    public SourceTimeNsField sourceTimeNs() {
+        return sourceTimeNs;
+    }
 
     /**
      * The unique ID of this series for all products within this market
@@ -86,6 +131,51 @@ public final class OptionsOrderExecutionMessage implements Message {
      */
     public OrderIdField orderId() {
         return orderId;
+    }
+
+    /**
+     * Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.
+     *
+     * @return the TradeId field
+     */
+    public TradeIdField tradeId() {
+        return tradeId;
+    }
+
+    /**
+     * The order price. Use with the Price Scale from the series index mapping.
+     *
+     * @return the Price field
+     */
+    public PriceField price() {
+        return price;
+    }
+
+    /**
+     * The order quantity in contracts
+     *
+     * @return the Volume field
+     */
+    public VolumeField volume() {
+        return volume;
+    }
+
+    /**
+     * PrintableFlag
+     *
+     * @return the PrintableFlag field
+     */
+    public PrintableFlagField printableFlag() {
+        return printableFlag;
+    }
+
+    /**
+     * Valid values:
+     *
+     * @return the TradeCond field
+     */
+    public TradeCondField tradeCond() {
+        return tradeCond;
     }
 
     @Override
@@ -135,6 +225,10 @@ public final class OptionsOrderExecutionMessage implements Message {
         }
 
         int cursor = offset;
+        if (!sourceTimeNs.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SourceTimeNsField.BYTE_LENGTH;
         if (!seriesIndex.parse(data, cursor)) {
             return false;
         }
@@ -147,6 +241,27 @@ public final class OptionsOrderExecutionMessage implements Message {
             return false;
         }
         cursor += OrderIdField.BYTE_LENGTH;
+        if (!tradeId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TradeIdField.BYTE_LENGTH;
+        if (!price.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PriceField.BYTE_LENGTH;
+        if (!volume.parse(data, cursor)) {
+            return false;
+        }
+        cursor += VolumeField.BYTE_LENGTH;
+        if (!printableFlag.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PrintableFlagField.BYTE_LENGTH;
+        cursor += 1; // padding
+        if (!tradeCond.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TradeCondField.BYTE_LENGTH;
 
         return true;
     }
@@ -155,15 +270,27 @@ public final class OptionsOrderExecutionMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
+        cursor = sourceTimeNs.encode(data, cursor);
         cursor = seriesIndex.encode(data, cursor);
         cursor = seriesSeqNum.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
-        if (buffer != null && buffer.length >= 17) {
-            System.arraycopy(buffer, 16, data, cursor, 1); // padding
+        cursor = tradeId.encode(data, cursor);
+        cursor = price.encode(data, cursor);
+        cursor = volume.encode(data, cursor);
+        cursor = printableFlag.encode(data, cursor);
+        if (buffer != null && buffer.length >= 34) {
+            System.arraycopy(buffer, 33, data, cursor, 1); // padding
         } else {
             Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
         }
         cursor += 1;
+        cursor = tradeCond.encode(data, cursor);
+        if (buffer != null && buffer.length >= 38) {
+            System.arraycopy(buffer, 35, data, cursor, 3); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 3, (byte) 0); // padding
+        }
+        cursor += 3;
         return cursor;
     }
 
@@ -244,9 +371,15 @@ public final class OptionsOrderExecutionMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
+            case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SeriesIndex" -> Optional.of(seriesIndex);
             case "SeriesSeqNum" -> Optional.of(seriesSeqNum);
             case "OrderId" -> Optional.of(orderId);
+            case "TradeId" -> Optional.of(tradeId);
+            case "Price" -> Optional.of(price);
+            case "Volume" -> Optional.of(volume);
+            case "PrintableFlag" -> Optional.of(printableFlag);
+            case "TradeCond" -> Optional.of(tradeCond);
             default -> Optional.empty();
         };
     }

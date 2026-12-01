@@ -8,16 +8,16 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.LastPxField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.LastQtyField;
-import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntryIdIntField;
-import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntryPxDecimal5NullOptionalField;
-import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntrySizeInt64NullOptionalField;
+import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntryIdField;
+import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntryPxOptionalField;
+import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntrySizeOptionalField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdEntryTypeField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdFlags2Field;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdFlagsField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.MdUpdateActionField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.RptSeqField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.SecurityIdField;
-import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.TradeIdIntField;
+import omi.moex.spectra.orderslogincremental.simba.v9_12_0.fields.TradeIdField;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.Field;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.Message;
 import omi.moex.spectra.orderslogincremental.simba.v9_12_0.types.PrintOptions;
@@ -42,17 +42,17 @@ public final class OrderExecutionMessage implements Message {
     /**
      * MDEntryID
      */
-    private final MdEntryIdIntField mdEntryIdInt = new MdEntryIdIntField();
+    private final MdEntryIdField mdEntryId = new MdEntryIdField();
 
     /**
      * MDEntryPx
      */
-    private final MdEntryPxDecimal5NullOptionalField mdEntryPxDecimal5NullOptional = new MdEntryPxDecimal5NullOptionalField();
+    private final MdEntryPxOptionalField mdEntryPxOptional = new MdEntryPxOptionalField();
 
     /**
      * MDEntrySize
      */
-    private final MdEntrySizeInt64NullOptionalField mdEntrySizeInt64NullOptional = new MdEntrySizeInt64NullOptionalField();
+    private final MdEntrySizeOptionalField mdEntrySizeOptional = new MdEntrySizeOptionalField();
 
     /**
      * LastPx
@@ -67,7 +67,7 @@ public final class OrderExecutionMessage implements Message {
     /**
      * TradeID
      */
-    private final TradeIdIntField tradeIdInt = new TradeIdIntField();
+    private final TradeIdField tradeId = new TradeIdField();
 
     /**
      * MDFlagsSet bit set
@@ -102,7 +102,7 @@ public final class OrderExecutionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(mdEntryIdInt, mdEntryPxDecimal5NullOptional, mdEntrySizeInt64NullOptional, lastPx, lastQty, tradeIdInt, mdFlags, mdFlags2, securityId, rptSeq, mdUpdateAction, mdEntryType);
+    private final List<Field> fields = List.of(mdEntryId, mdEntryPxOptional, mdEntrySizeOptional, lastPx, lastQty, tradeId, mdFlags, mdFlags2, securityId, rptSeq, mdUpdateAction, mdEntryType);
 
     private byte[] buffer;
 
@@ -111,28 +111,28 @@ public final class OrderExecutionMessage implements Message {
     /**
      * MDEntryID
      *
-     * @return the MdEntryIdInt field
+     * @return the MdEntryId field
      */
-    public MdEntryIdIntField mdEntryIdInt() {
-        return mdEntryIdInt;
+    public MdEntryIdField mdEntryId() {
+        return mdEntryId;
     }
 
     /**
      * MDEntryPx
      *
-     * @return the MdEntryPxDecimal5NullOptional field
+     * @return the MdEntryPxOptional field
      */
-    public MdEntryPxDecimal5NullOptionalField mdEntryPxDecimal5NullOptional() {
-        return mdEntryPxDecimal5NullOptional;
+    public MdEntryPxOptionalField mdEntryPxOptional() {
+        return mdEntryPxOptional;
     }
 
     /**
      * MDEntrySize
      *
-     * @return the MdEntrySizeInt64NullOptional field
+     * @return the MdEntrySizeOptional field
      */
-    public MdEntrySizeInt64NullOptionalField mdEntrySizeInt64NullOptional() {
-        return mdEntrySizeInt64NullOptional;
+    public MdEntrySizeOptionalField mdEntrySizeOptional() {
+        return mdEntrySizeOptional;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class OrderExecutionMessage implements Message {
     /**
      * TradeID
      *
-     * @return the TradeIdInt field
+     * @return the TradeId field
      */
-    public TradeIdIntField tradeIdInt() {
-        return tradeIdInt;
+    public TradeIdField tradeId() {
+        return tradeId;
     }
 
     /**
@@ -263,18 +263,18 @@ public final class OrderExecutionMessage implements Message {
         }
 
         int cursor = offset;
-        if (!mdEntryIdInt.parse(data, cursor)) {
+        if (!mdEntryId.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntryIdIntField.BYTE_LENGTH;
-        if (!mdEntryPxDecimal5NullOptional.parse(data, cursor)) {
+        cursor += MdEntryIdField.BYTE_LENGTH;
+        if (!mdEntryPxOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntryPxDecimal5NullOptionalField.BYTE_LENGTH;
-        if (!mdEntrySizeInt64NullOptional.parse(data, cursor)) {
+        cursor += MdEntryPxOptionalField.BYTE_LENGTH;
+        if (!mdEntrySizeOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MdEntrySizeInt64NullOptionalField.BYTE_LENGTH;
+        cursor += MdEntrySizeOptionalField.BYTE_LENGTH;
         if (!lastPx.parse(data, cursor)) {
             return false;
         }
@@ -283,10 +283,10 @@ public final class OrderExecutionMessage implements Message {
             return false;
         }
         cursor += LastQtyField.BYTE_LENGTH;
-        if (!tradeIdInt.parse(data, cursor)) {
+        if (!tradeId.parse(data, cursor)) {
             return false;
         }
-        cursor += TradeIdIntField.BYTE_LENGTH;
+        cursor += TradeIdField.BYTE_LENGTH;
         if (!mdFlags.parse(data, cursor)) {
             return false;
         }
@@ -314,12 +314,12 @@ public final class OrderExecutionMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = mdEntryIdInt.encode(data, cursor);
-        cursor = mdEntryPxDecimal5NullOptional.encode(data, cursor);
-        cursor = mdEntrySizeInt64NullOptional.encode(data, cursor);
+        cursor = mdEntryId.encode(data, cursor);
+        cursor = mdEntryPxOptional.encode(data, cursor);
+        cursor = mdEntrySizeOptional.encode(data, cursor);
         cursor = lastPx.encode(data, cursor);
         cursor = lastQty.encode(data, cursor);
-        cursor = tradeIdInt.encode(data, cursor);
+        cursor = tradeId.encode(data, cursor);
         cursor = mdFlags.encode(data, cursor);
         cursor = mdFlags2.encode(data, cursor);
         cursor = securityId.encode(data, cursor);
@@ -406,12 +406,12 @@ public final class OrderExecutionMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "MdEntryIdInt" -> Optional.of(mdEntryIdInt);
-            case "MdEntryPxDecimal5NullOptional" -> Optional.of(mdEntryPxDecimal5NullOptional);
-            case "MdEntrySizeInt64NullOptional" -> Optional.of(mdEntrySizeInt64NullOptional);
+            case "MdEntryId" -> Optional.of(mdEntryId);
+            case "MdEntryPxOptional" -> Optional.of(mdEntryPxOptional);
+            case "MdEntrySizeOptional" -> Optional.of(mdEntrySizeOptional);
             case "LastPx" -> Optional.of(lastPx);
             case "LastQty" -> Optional.of(lastQty);
-            case "TradeIdInt" -> Optional.of(tradeIdInt);
+            case "TradeId" -> Optional.of(tradeId);
             case "MdFlags" -> Optional.of(mdFlags);
             case "MdFlags2" -> Optional.of(mdFlags2);
             case "SecurityId" -> Optional.of(securityId);

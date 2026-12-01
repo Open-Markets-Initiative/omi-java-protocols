@@ -15,19 +15,19 @@ public enum InstrumentType {
     FUTURES('F', "Futures"),
 
     /**
-     * Options On
+     * Options On Futures
      */
-    OPTIONS_ON('O', "Options On"),
+    OPTIONS_ON_FUTURES('O', "Options On Futures"),
 
     /**
-     * Trade At
+     * Trade At Settlement Tas
      */
-    TRADE_AT('T', "Trade At"),
+    TRADE_AT_SETTLEMENT_TAS('T', "Trade At Settlement Tas"),
 
     /**
-     * Basis
+     * Basis Trade At Index Close Btic
      */
-    BASIS('B', "Basis");
+    BASIS_TRADE_AT_INDEX_CLOSE_BTIC('B', "Basis Trade At Index Close Btic");
 
     private final char wire;
 
@@ -65,9 +65,9 @@ public enum InstrumentType {
     public static Optional<InstrumentType> fromWire(char wire) {
         return switch (wire) {
             case 'F' -> Optional.of(FUTURES);
-            case 'O' -> Optional.of(OPTIONS_ON);
-            case 'T' -> Optional.of(TRADE_AT);
-            case 'B' -> Optional.of(BASIS);
+            case 'O' -> Optional.of(OPTIONS_ON_FUTURES);
+            case 'T' -> Optional.of(TRADE_AT_SETTLEMENT_TAS);
+            case 'B' -> Optional.of(BASIS_TRADE_AT_INDEX_CLOSE_BTIC);
             default -> Optional.empty();
         };
     }

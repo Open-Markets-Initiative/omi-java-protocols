@@ -22,7 +22,12 @@ public enum StrikeExerciseStyle {
     /**
      * Asian
      */
-    ASIAN((short) 3, "Asian");
+    ASIAN((short) 3, "Asian"),
+
+    /**
+     * strikeExerciseStyle
+     */
+    NO_VALUE((short) 255, "strikeExerciseStyle");
 
     private final short wire;
 
@@ -62,6 +67,7 @@ public enum StrikeExerciseStyle {
             case 0 -> Optional.of(EUROPEAN);
             case 1 -> Optional.of(AMERICAN);
             case 3 -> Optional.of(ASIAN);
+            case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

@@ -50,7 +50,7 @@ public final class InstrumentSummary implements Message {
     private static final int[] PADDING = { 46, 2, 62, 2, 78, 2, 94, 2, 110, 2, 126, 2, 142, 2, 158, 2, 174, 2, 190, 2, 206, 2, 222, 2, 238, 2, 254, 2, 270, 2 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -114,7 +114,7 @@ public final class InstrumentSummary implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */

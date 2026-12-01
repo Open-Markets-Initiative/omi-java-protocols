@@ -8,13 +8,15 @@ import omi.omi.sbe.example.sbe.v2.types.PrintOptions;
 
 /**
  * securityId
+ *
+ * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
  */
 public final class SecurityIdField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 4;
+    public static final int BYTE_LENGTH = 8;
 
     /**
      * This field's declared name.
@@ -26,14 +28,16 @@ public final class SecurityIdField extends Field {
      */
     public static final boolean LITTLE_ENDIAN = true;
 
-    private int value;
+    private long value;
 
     /**
      * Returns the decoded value.
      *
+     * <p>This field is 64 bits wide and unsigned, and Java has no wider type to widen into, so the returned {@code long} carries the raw bit pattern: a value above {@link Long#MAX_VALUE} reads as negative. Compare it with {@link Long#compareUnsigned} and format it with {@link Long#toUnsignedString}. Widths of one to seven bytes return the mathematical value and need none of this.</p>
+     *
      * @return the decoded value, zero when the field has not decoded
      */
-    public int value() {
+    public long value() {
         return value;
     }
 
@@ -42,7 +46,7 @@ public final class SecurityIdField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(int value) {
+    public void value(long value) {
         this.value = value;
         markSet(true);
     }
@@ -54,7 +58,7 @@ public final class SecurityIdField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.SIGNED_INTEGER;
+        return FieldKind.UNSIGNED_INTEGER;
     }
 
     @Override
@@ -68,7 +72,7 @@ public final class SecurityIdField extends Field {
             return false;
         }
 
-        this.value = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         markDecoded(data, offset);
         return true;
     }
@@ -83,7 +87,7 @@ public final class SecurityIdField extends Field {
     @Override
     public void reset() {
         super.reset();
-        this.value = 0;
+        this.value = 0L;
     }
 
     @Override
@@ -94,7 +98,7 @@ public final class SecurityIdField extends Field {
             return;
         }
 
-        builder.append(value);
+        builder.append(Long.toUnsignedString(value));
     }
 
     @Override

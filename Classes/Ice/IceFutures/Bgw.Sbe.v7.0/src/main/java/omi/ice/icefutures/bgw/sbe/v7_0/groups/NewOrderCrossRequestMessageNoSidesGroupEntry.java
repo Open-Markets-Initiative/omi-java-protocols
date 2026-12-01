@@ -8,8 +8,8 @@ import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.AllocHandlInstField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.AllocationAccountField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClientIdCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CommodityDerivIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CustOrderHandlingInstField;
@@ -23,12 +23,12 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.ManualOrderIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfCompIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIDStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDStringField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PositionEffectField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionInstructionField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradingCapacityField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.GroupEntry;
@@ -59,7 +59,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * side
      */
-    private final SideSideEnumField sideSideEnum = new SideSideEnumField();
+    private final SideField side = new SideField();
 
     /**
      * clOrdID
@@ -74,7 +74,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * clearingFirm
      */
-    private final ClearingFirmIntField clearingFirmInt = new ClearingFirmIntField();
+    private final ClearingFirmField clearingFirm = new ClearingFirmField();
 
     /**
      * directElectronicAccess
@@ -149,7 +149,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * clearingAccount
      */
-    private final ClearingAccountStringField clearingAccountString = new ClearingAccountStringField();
+    private final ClearingAccountField clearingAccount = new ClearingAccountField();
 
     /**
      * customerAccountRefID
@@ -174,17 +174,17 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDStringField onBehalfOfSubIDString = new OnBehalfOfSubIDStringField();
+    private final OnBehalfOfSubIdField onBehalfOfSubId = new OnBehalfOfSubIdField();
 
     /**
      * onBehalfOfLocationID
      */
-    private final OnBehalfOfLocationIDStringField onBehalfOfLocationIDString = new OnBehalfOfLocationIDStringField();
+    private final OnBehalfOfLocationIdField onBehalfOfLocationId = new OnBehalfOfLocationIdField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sideSideEnum, clOrdId, giveUpClearingFirm, clearingFirmInt, directElectronicAccess, tradingCapacity, liquidityProvision, commodityDerivIndicator, investmentDecision, executionDecision, clientIdCode, mifidId, selfMatchPreventionId, selfMatchPreventionInstruction, manualOrderIndicator, custOrderHandlingInst, positionEffect, allocHandlInst, clearingAccountString, customerAccountRefId, memo, allocationAccount, onBehalfOfCompId, onBehalfOfSubIDString, onBehalfOfLocationIDString);
+    private final List<Field> fields = List.of(side, clOrdId, giveUpClearingFirm, clearingFirm, directElectronicAccess, tradingCapacity, liquidityProvision, commodityDerivIndicator, investmentDecision, executionDecision, clientIdCode, mifidId, selfMatchPreventionId, selfMatchPreventionInstruction, manualOrderIndicator, custOrderHandlingInst, positionEffect, allocHandlInst, clearingAccount, customerAccountRefId, memo, allocationAccount, onBehalfOfCompId, onBehalfOfSubId, onBehalfOfLocationId);
 
     private byte[] buffer;
 
@@ -193,10 +193,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * side
      *
-     * @return the SideSideEnum field
+     * @return the Side field
      */
-    public SideSideEnumField sideSideEnum() {
-        return sideSideEnum;
+    public SideField side() {
+        return side;
     }
 
     /**
@@ -220,10 +220,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * clearingFirm
      *
-     * @return the ClearingFirmInt field
+     * @return the ClearingFirm field
      */
-    public ClearingFirmIntField clearingFirmInt() {
-        return clearingFirmInt;
+    public ClearingFirmField clearingFirm() {
+        return clearingFirm;
     }
 
     /**
@@ -355,10 +355,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * clearingAccount
      *
-     * @return the ClearingAccountString field
+     * @return the ClearingAccount field
      */
-    public ClearingAccountStringField clearingAccountString() {
-        return clearingAccountString;
+    public ClearingAccountField clearingAccount() {
+        return clearingAccount;
     }
 
     /**
@@ -400,19 +400,19 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDString field
+     * @return the OnBehalfOfSubId field
      */
-    public OnBehalfOfSubIDStringField onBehalfOfSubIDString() {
-        return onBehalfOfSubIDString;
+    public OnBehalfOfSubIdField onBehalfOfSubId() {
+        return onBehalfOfSubId;
     }
 
     /**
      * onBehalfOfLocationID
      *
-     * @return the OnBehalfOfLocationIDString field
+     * @return the OnBehalfOfLocationId field
      */
-    public OnBehalfOfLocationIDStringField onBehalfOfLocationIDString() {
-        return onBehalfOfLocationIDString;
+    public OnBehalfOfLocationIdField onBehalfOfLocationId() {
+        return onBehalfOfLocationId;
     }
 
     private int wireBlock = ROOT_BYTE_LENGTH;
@@ -574,10 +574,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            if (!sideSideEnum.parse(data, cursor)) {
+            if (!side.parse(data, cursor)) {
                 return false;
             }
-            cursor += SideSideEnumField.BYTE_LENGTH;
+            cursor += SideField.BYTE_LENGTH;
         }
         if (known >= 9) {
             if (!clOrdId.parse(data, cursor)) {
@@ -592,10 +592,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor += GiveUpClearingFirmField.BYTE_LENGTH;
         }
         if (known >= 17) {
-            if (!clearingFirmInt.parse(data, cursor)) {
+            if (!clearingFirm.parse(data, cursor)) {
                 return false;
             }
-            cursor += ClearingFirmIntField.BYTE_LENGTH;
+            cursor += ClearingFirmField.BYTE_LENGTH;
         }
         if (known >= 18) {
             if (!directElectronicAccess.parse(data, cursor)) {
@@ -682,10 +682,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor += AllocHandlInstField.BYTE_LENGTH;
         }
         if (known >= 80) {
-            if (!clearingAccountString.parse(data, cursor)) {
+            if (!clearingAccount.parse(data, cursor)) {
                 return false;
             }
-            cursor += ClearingAccountStringField.BYTE_LENGTH;
+            cursor += ClearingAccountField.BYTE_LENGTH;
         }
         if (known >= 92) {
             if (!customerAccountRefId.parse(data, cursor)) {
@@ -712,16 +712,16 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor += OnBehalfOfCompIdField.BYTE_LENGTH;
         }
         if (known >= 224) {
-            if (!onBehalfOfSubIDString.parse(data, cursor)) {
+            if (!onBehalfOfSubId.parse(data, cursor)) {
                 return false;
             }
-            cursor += OnBehalfOfSubIDStringField.BYTE_LENGTH;
+            cursor += OnBehalfOfSubIdField.BYTE_LENGTH;
         }
         if (known >= 265) {
-            if (!onBehalfOfLocationIDString.parse(data, cursor)) {
+            if (!onBehalfOfLocationId.parse(data, cursor)) {
                 return false;
             }
-            cursor += OnBehalfOfLocationIDStringField.BYTE_LENGTH;
+            cursor += OnBehalfOfLocationIdField.BYTE_LENGTH;
         }
         if (wireBlock > known) {
             this.blockTrailer = Arrays.copyOfRange(data, offset + known, offset + wireBlock);
@@ -737,7 +737,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
         int cursor = offset;
         int known = knownBytes();
         if (known >= 1) {
-            cursor = sideSideEnum.encode(data, cursor);
+            cursor = side.encode(data, cursor);
         }
         if (known >= 9) {
             cursor = clOrdId.encode(data, cursor);
@@ -746,7 +746,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor = giveUpClearingFirm.encode(data, cursor);
         }
         if (known >= 17) {
-            cursor = clearingFirmInt.encode(data, cursor);
+            cursor = clearingFirm.encode(data, cursor);
         }
         if (known >= 18) {
             cursor = directElectronicAccess.encode(data, cursor);
@@ -791,7 +791,7 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor = allocHandlInst.encode(data, cursor);
         }
         if (known >= 80) {
-            cursor = clearingAccountString.encode(data, cursor);
+            cursor = clearingAccount.encode(data, cursor);
         }
         if (known >= 92) {
             cursor = customerAccountRefId.encode(data, cursor);
@@ -806,10 +806,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             cursor = onBehalfOfCompId.encode(data, cursor);
         }
         if (known >= 224) {
-            cursor = onBehalfOfSubIDString.encode(data, cursor);
+            cursor = onBehalfOfSubId.encode(data, cursor);
         }
         if (known >= 265) {
-            cursor = onBehalfOfLocationIDString.encode(data, cursor);
+            cursor = onBehalfOfLocationId.encode(data, cursor);
         }
         int kept = Math.min(blockTrailer.length, wireBlock - known);
         System.arraycopy(blockTrailer, 0, data, offset + known, kept);
@@ -896,10 +896,10 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "SideSideEnum" -> Optional.of(sideSideEnum);
+            case "Side" -> Optional.of(side);
             case "ClOrdId" -> Optional.of(clOrdId);
             case "GiveUpClearingFirm" -> Optional.of(giveUpClearingFirm);
-            case "ClearingFirmInt" -> Optional.of(clearingFirmInt);
+            case "ClearingFirm" -> Optional.of(clearingFirm);
             case "DirectElectronicAccess" -> Optional.of(directElectronicAccess);
             case "TradingCapacity" -> Optional.of(tradingCapacity);
             case "LiquidityProvision" -> Optional.of(liquidityProvision);
@@ -914,13 +914,13 @@ public final class NewOrderCrossRequestMessageNoSidesGroupEntry implements Group
             case "CustOrderHandlingInst" -> Optional.of(custOrderHandlingInst);
             case "PositionEffect" -> Optional.of(positionEffect);
             case "AllocHandlInst" -> Optional.of(allocHandlInst);
-            case "ClearingAccountString" -> Optional.of(clearingAccountString);
+            case "ClearingAccount" -> Optional.of(clearingAccount);
             case "CustomerAccountRefId" -> Optional.of(customerAccountRefId);
             case "Memo" -> Optional.of(memo);
             case "AllocationAccount" -> Optional.of(allocationAccount);
             case "OnBehalfOfCompId" -> Optional.of(onBehalfOfCompId);
-            case "OnBehalfOfSubIDString" -> Optional.of(onBehalfOfSubIDString);
-            case "OnBehalfOfLocationIDString" -> Optional.of(onBehalfOfLocationIDString);
+            case "OnBehalfOfSubId" -> Optional.of(onBehalfOfSubId);
+            case "OnBehalfOfLocationId" -> Optional.of(onBehalfOfLocationId);
             default -> Optional.empty();
         };
     }

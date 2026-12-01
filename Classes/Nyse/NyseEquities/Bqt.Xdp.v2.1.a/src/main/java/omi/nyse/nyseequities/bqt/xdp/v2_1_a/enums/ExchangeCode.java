@@ -47,7 +47,12 @@ public enum ExchangeCode {
     /**
      * BATS
      */
-    BATS('Z', "BATS");
+    BATS('Z', "BATS"),
+
+    /**
+     * NYSE National
+     */
+    NYSE_NATIONAL('C', "NYSE National");
 
     private final char wire;
 
@@ -92,6 +97,7 @@ public enum ExchangeCode {
             case 'U' -> Optional.of(OTCBB);
             case 'V' -> Optional.of(OTHER_OTC);
             case 'Z' -> Optional.of(BATS);
+            case 'C' -> Optional.of(NYSE_NATIONAL);
             default -> Optional.empty();
         };
     }

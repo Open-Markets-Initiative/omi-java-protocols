@@ -10,19 +10,19 @@ import java.util.Optional;
 public enum OrderType {
 
     /**
-     * Simple
+     * Simple Order
      */
-    SIMPLE('S', "Simple"),
+    SIMPLE_ORDER('S', "Simple Order"),
 
     /**
-     * Complex
+     * Complex Order
      */
-    COMPLEX('C', "Complex"),
+    COMPLEX_ORDER('C', "Complex Order"),
 
     /**
-     * Derived
+     * Derived Order
      */
-    DERIVED('D', "Derived");
+    DERIVED_ORDER('D', "Derived Order");
 
     private final char wire;
 
@@ -59,9 +59,9 @@ public enum OrderType {
      */
     public static Optional<OrderType> fromWire(char wire) {
         return switch (wire) {
-            case 'S' -> Optional.of(SIMPLE);
-            case 'C' -> Optional.of(COMPLEX);
-            case 'D' -> Optional.of(DERIVED);
+            case 'S' -> Optional.of(SIMPLE_ORDER);
+            case 'C' -> Optional.of(COMPLEX_ORDER);
+            case 'D' -> Optional.of(DERIVED_ORDER);
             default -> Optional.empty();
         };
     }

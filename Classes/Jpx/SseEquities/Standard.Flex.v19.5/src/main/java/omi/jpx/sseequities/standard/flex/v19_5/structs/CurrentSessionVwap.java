@@ -5,12 +5,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.CurrentSessionVwapCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.CurrentSessionVwapValueField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.LotSizeUnitFlagField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.ReservedField2;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SecondReservedField;
 import omi.jpx.sseequities.standard.flex.v19_5.fields.SignField;
-import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.sseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.sseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.sseequities.standard.flex.v19_5.types.GroupEntry;
 import omi.jpx.sseequities.standard.flex.v19_5.types.PrintOptions;
@@ -45,7 +45,7 @@ public final class CurrentSessionVwap implements GroupEntry {
     /**
      * Indicates the Current-Session VWAP.
      */
-    private final CurrentSessionVwapCField currentSessionVwapC = new CurrentSessionVwapCField();
+    private final CurrentSessionVwapValueField currentSessionVwapValue = new CurrentSessionVwapValueField();
 
     /**
      * Indicates sign.
@@ -55,7 +55,7 @@ public final class CurrentSessionVwap implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -65,7 +65,7 @@ public final class CurrentSessionVwap implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(reserved, lotSizeUnitFlag, currentSessionVwapC, sign, timeC, secondReserved);
+    private final List<Field> fields = List.of(reserved, lotSizeUnitFlag, currentSessionVwapValue, sign, time, secondReserved);
 
     private byte[] buffer;
 
@@ -92,10 +92,10 @@ public final class CurrentSessionVwap implements GroupEntry {
     /**
      * Indicates the Current-Session VWAP.
      *
-     * @return the CurrentSessionVwapC field
+     * @return the CurrentSessionVwapValue field
      */
-    public CurrentSessionVwapCField currentSessionVwapC() {
-        return currentSessionVwapC;
+    public CurrentSessionVwapValueField currentSessionVwapValue() {
+        return currentSessionVwapValue;
     }
 
     /**
@@ -110,10 +110,10 @@ public final class CurrentSessionVwap implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -170,18 +170,18 @@ public final class CurrentSessionVwap implements GroupEntry {
             return false;
         }
         cursor += LotSizeUnitFlagField.BYTE_LENGTH;
-        if (!currentSessionVwapC.parse(data, cursor)) {
+        if (!currentSessionVwapValue.parse(data, cursor)) {
             return false;
         }
-        cursor += CurrentSessionVwapCField.BYTE_LENGTH;
+        cursor += CurrentSessionVwapValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
         cursor += SignField.BYTE_LENGTH;
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return secondReserved.parse(data, cursor);
     }
 
@@ -191,9 +191,9 @@ public final class CurrentSessionVwap implements GroupEntry {
         int cursor = offset;
         cursor = reserved.encode(data, cursor);
         cursor = lotSizeUnitFlag.encode(data, cursor);
-        cursor = currentSessionVwapC.encode(data, cursor);
+        cursor = currentSessionVwapValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = secondReserved.encode(data, cursor);
         return cursor;
     }
@@ -277,9 +277,9 @@ public final class CurrentSessionVwap implements GroupEntry {
         return switch (name) {
             case "Reserved" -> Optional.of(reserved);
             case "LotSizeUnitFlag" -> Optional.of(lotSizeUnitFlag);
-            case "CurrentSessionVwapC" -> Optional.of(currentSessionVwapC);
+            case "CurrentSessionVwapValue" -> Optional.of(currentSessionVwapValue);
             case "Sign" -> Optional.of(sign);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "SecondReserved" -> Optional.of(secondReserved);
             default -> Optional.empty();
         };

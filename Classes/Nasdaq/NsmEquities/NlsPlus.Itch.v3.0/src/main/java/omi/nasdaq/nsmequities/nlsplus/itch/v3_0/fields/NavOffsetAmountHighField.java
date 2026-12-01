@@ -11,7 +11,7 @@ import omi.nasdaq.nsmequities.nlsplus.itch.v3_0.types.PrintOptions;
 /**
  * The Nav offset that should be applied to the consolidated high proxy price
  *
- * <p>Fixed-point decimal: a raw 4-byte big-endian unsigned integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 4-byte big-endian signed integer scaled by 10^-4.</p>
  */
 public final class NavOffsetAmountHighField extends Field {
 
@@ -93,7 +93,7 @@ public final class NavOffsetAmountHighField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;

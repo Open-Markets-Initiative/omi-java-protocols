@@ -12,32 +12,32 @@ public enum MarketSide {
     /**
      * Buy
      */
-    BUY_B('B', "Buy"),
+    BUY('B', "Buy"),
 
     /**
      * Sell
      */
-    SELL_S('S', "Sell"),
+    SELL('S', "Sell"),
 
     /**
      * Buy AON
      */
-    BUY_X('X', "Buy AON"),
+    BUY_AON('X', "Buy AON"),
 
     /**
      * Sell AON
      */
-    SELL_Y('Y', "Sell AON"),
+    SELL_AON('Y', "Sell AON"),
 
     /**
      * Buy Implied
      */
-    BUY_M('M', "Buy Implied"),
+    BUY_IMPLIED('M', "Buy Implied"),
 
     /**
      * Sell Implied
      */
-    SELL_N('N', "Sell Implied");
+    SELL_IMPLIED('N', "Sell Implied");
 
     private final char wire;
 
@@ -74,12 +74,12 @@ public enum MarketSide {
      */
     public static Optional<MarketSide> fromWire(char wire) {
         return switch (wire) {
-            case 'B' -> Optional.of(BUY_B);
-            case 'S' -> Optional.of(SELL_S);
-            case 'X' -> Optional.of(BUY_X);
-            case 'Y' -> Optional.of(SELL_Y);
-            case 'M' -> Optional.of(BUY_M);
-            case 'N' -> Optional.of(SELL_N);
+            case 'B' -> Optional.of(BUY);
+            case 'S' -> Optional.of(SELL);
+            case 'X' -> Optional.of(BUY_AON);
+            case 'Y' -> Optional.of(SELL_AON);
+            case 'M' -> Optional.of(BUY_IMPLIED);
+            case 'N' -> Optional.of(SELL_IMPLIED);
             default -> Optional.empty();
         };
     }

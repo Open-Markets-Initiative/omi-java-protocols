@@ -119,7 +119,7 @@ public final class IncrementalMessageInstructionsField extends Field {
      *
      * @return bits 7 through 15 of the container
      */
-    public int reserved() {
+    public int reserved8To() {
         return (int) ((value >>> 7) & 0x1FFL);
     }
 

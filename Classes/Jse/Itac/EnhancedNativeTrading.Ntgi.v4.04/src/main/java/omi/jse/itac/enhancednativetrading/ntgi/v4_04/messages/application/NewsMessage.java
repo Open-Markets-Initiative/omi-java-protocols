@@ -53,7 +53,7 @@ public final class NewsMessage implements Message {
     private final SequenceNumberField sequenceNumber = new SequenceNumberField();
 
     /**
-     * Time the announcement was published
+     * Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.
      */
     private final OrigTimeField origTime = new OrigTimeField();
 
@@ -120,7 +120,7 @@ public final class NewsMessage implements Message {
     }
 
     /**
-     * Time the announcement was published
+     * Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.
      *
      * @return the OrigTime field
      */

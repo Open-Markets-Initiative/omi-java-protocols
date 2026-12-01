@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.ChangeFlagField;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.LimitUpFlagField;
-import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.tseequities.standard.flex.v19_5.structs.Price;
 import omi.jpx.tseequities.standard.flex.v19_5.types.Field;
 import omi.jpx.tseequities.standard.flex.v19_5.types.GroupEntry;
@@ -39,7 +39,7 @@ public final class High implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * For issue status, status flag or short selling regulation flag, indicates whether this has changed or not.
@@ -54,7 +54,7 @@ public final class High implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(limitUpFlag), price.fields(), List.<Field>of(timeC), List.<Field>of(changeFlag)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(limitUpFlag), price.fields(), List.<Field>of(time), List.<Field>of(changeFlag)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -72,10 +72,10 @@ public final class High implements GroupEntry {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -141,10 +141,10 @@ public final class High implements GroupEntry {
             return false;
         }
         cursor += price.byteLength();
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return changeFlag.parse(data, cursor);
     }
 
@@ -154,7 +154,7 @@ public final class High implements GroupEntry {
         int cursor = offset;
         cursor = limitUpFlag.encode(data, cursor);
         cursor = price.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = changeFlag.encode(data, cursor);
         return cursor;
     }
@@ -238,7 +238,7 @@ public final class High implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "LimitUpFlag" -> Optional.of(limitUpFlag);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "ChangeFlag" -> Optional.of(changeFlag);
             default -> Optional.empty();
         };

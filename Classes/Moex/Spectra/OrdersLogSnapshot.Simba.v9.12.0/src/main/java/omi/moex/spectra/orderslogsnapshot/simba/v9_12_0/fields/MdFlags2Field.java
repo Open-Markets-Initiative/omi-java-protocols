@@ -65,7 +65,7 @@ public final class MdFlags2Field extends Field {
      *
      * @return bits 1 through 63 of the container
      */
-    public long reserved() {
+    public long reserved2To() {
         return ((value >>> 1) & 0x7FFFFFFFFFFFFFFFL);
     }
 

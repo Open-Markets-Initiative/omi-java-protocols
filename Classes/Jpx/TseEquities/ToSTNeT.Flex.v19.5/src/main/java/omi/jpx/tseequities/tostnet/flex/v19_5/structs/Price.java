@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.LotSizeUnitFlagField;
-import omi.jpx.tseequities.tostnet.flex.v19_5.fields.PriceCField;
+import omi.jpx.tseequities.tostnet.flex.v19_5.fields.PreciseTimeField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.PriceCodeField;
+import omi.jpx.tseequities.tostnet.flex.v19_5.fields.PriceValueField;
 import omi.jpx.tseequities.tostnet.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.tostnet.flex.v19_5.fields.TimeCField2;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.Field;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.GroupEntry;
 import omi.jpx.tseequities.tostnet.flex.v19_5.types.PrintOptions;
@@ -44,7 +44,7 @@ public final class Price implements GroupEntry {
     /**
      * Indicates that this is the trade price.
      */
-    private final PriceCField priceC = new PriceCField();
+    private final PriceValueField priceValue = new PriceValueField();
 
     /**
      * Indicates Sign of Price.
@@ -54,12 +54,12 @@ public final class Price implements GroupEntry {
     /**
      * Indicates the time at which the trade was established.
      */
-    private final TimeCField2 timeC = new TimeCField2();
+    private final PreciseTimeField preciseTime = new PreciseTimeField();
 
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(priceCode, lotSizeUnitFlag, priceC, sign, timeC);
+    private final List<Field> fields = List.of(priceCode, lotSizeUnitFlag, priceValue, sign, preciseTime);
 
     private byte[] buffer;
 
@@ -86,10 +86,10 @@ public final class Price implements GroupEntry {
     /**
      * Indicates that this is the trade price.
      *
-     * @return the PriceC field
+     * @return the PriceValue field
      */
-    public PriceCField priceC() {
-        return priceC;
+    public PriceValueField priceValue() {
+        return priceValue;
     }
 
     /**
@@ -104,10 +104,10 @@ public final class Price implements GroupEntry {
     /**
      * Indicates the time at which the trade was established.
      *
-     * @return the TimeC field
+     * @return the PreciseTime field
      */
-    public TimeCField2 timeC() {
-        return timeC;
+    public PreciseTimeField preciseTime() {
+        return preciseTime;
     }
 
     @Override
@@ -155,15 +155,15 @@ public final class Price implements GroupEntry {
             return false;
         }
         cursor += LotSizeUnitFlagField.BYTE_LENGTH;
-        if (!priceC.parse(data, cursor)) {
+        if (!priceValue.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceCField.BYTE_LENGTH;
+        cursor += PriceValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
         cursor += SignField.BYTE_LENGTH;
-        return timeC.parse(data, cursor);
+        return preciseTime.parse(data, cursor);
     }
 
     @Override
@@ -172,9 +172,9 @@ public final class Price implements GroupEntry {
         int cursor = offset;
         cursor = priceCode.encode(data, cursor);
         cursor = lotSizeUnitFlag.encode(data, cursor);
-        cursor = priceC.encode(data, cursor);
+        cursor = priceValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = preciseTime.encode(data, cursor);
         return cursor;
     }
 
@@ -257,9 +257,9 @@ public final class Price implements GroupEntry {
         return switch (name) {
             case "PriceCode" -> Optional.of(priceCode);
             case "LotSizeUnitFlag" -> Optional.of(lotSizeUnitFlag);
-            case "PriceC" -> Optional.of(priceC);
+            case "PriceValue" -> Optional.of(priceValue);
             case "Sign" -> Optional.of(sign);
-            case "TimeC" -> Optional.of(timeC);
+            case "PreciseTime" -> Optional.of(preciseTime);
             default -> Optional.empty();
         };
     }

@@ -76,7 +76,7 @@ public final class FlagsField extends Field {
      *
      * @return bits 3 through 7 of the container
      */
-    public int reserved() {
+    public int reserved4To() {
         return (int) ((value >>> 3) & 0x1FL);
     }
 

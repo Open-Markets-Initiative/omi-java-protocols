@@ -92,7 +92,7 @@ public final class ParamGroupList extends AbstractList<ParamGroupEntry> {
                 return false;
             }
             entries.add(entry);
-            cursor += ParamGroupEntry.BYTE_LENGTH;
+            cursor += entry.byteLength();
         }
         decoded = true;
         return true;
@@ -121,7 +121,11 @@ public final class ParamGroupList extends AbstractList<ParamGroupEntry> {
      * @return the width in bytes
      */
     public int byteLength() {
-        return entries.size() * ParamGroupEntry.BYTE_LENGTH;
+        int length = 0;
+        for (ParamGroupEntry entry : entries) {
+            length += entry.byteLength();
+        }
+        return length;
     }
 
     /**

@@ -7,21 +7,29 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import omi.siac.cts.output.cta.v2_11_b.fields.FractionalTradeVolumeField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedFractionalTradeVolumeField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedSaleConditionField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedSellersSaleDaysField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedShortSaleRestrictionIndicatorField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedStopStockIndicatorField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedTradePriceField;
+import omi.siac.cts.output.cta.v2_11_b.fields.CorrectedTradeThroughExemptIndicatorField;
 import omi.siac.cts.output.cta.v2_11_b.fields.InstrumentTypeField;
 import omi.siac.cts.output.cta.v2_11_b.fields.MessageIdField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalFractionalTradeVolumeField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalSaleConditionField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalSellersSaleDaysField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalShortSaleRestrictionIndicatorField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalStopStockIndicatorField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalTradePriceField;
+import omi.siac.cts.output.cta.v2_11_b.fields.OriginalTradeThroughExemptIndicatorField;
 import omi.siac.cts.output.cta.v2_11_b.fields.ParticipantIdField;
 import omi.siac.cts.output.cta.v2_11_b.fields.ParticipantReferenceNumberField;
 import omi.siac.cts.output.cta.v2_11_b.fields.SecuritySymbolField;
-import omi.siac.cts.output.cta.v2_11_b.fields.SellersSaleDaysField;
-import omi.siac.cts.output.cta.v2_11_b.fields.ShortSaleRestrictionIndicatorField;
-import omi.siac.cts.output.cta.v2_11_b.fields.StopStockIndicatorField;
-import omi.siac.cts.output.cta.v2_11_b.fields.TradePriceField;
 import omi.siac.cts.output.cta.v2_11_b.fields.TradeReportingFacilityIdField;
-import omi.siac.cts.output.cta.v2_11_b.fields.TradeThroughExemptIndicatorField;
 import omi.siac.cts.output.cta.v2_11_b.fields.TransactionIdField;
-import omi.siac.cts.output.cta.v2_11_b.structs.PriorDayTradeDateAndTime;
-import omi.siac.cts.output.cta.v2_11_b.structs.SaleCondition;
+import omi.siac.cts.output.cta.v2_11_b.structs.CorrectedPriorDayTradeDateAndTime;
+import omi.siac.cts.output.cta.v2_11_b.structs.OriginalPriorDayTradeDateAndTime;
 import omi.siac.cts.output.cta.v2_11_b.structs.Timestamp;
 import omi.siac.cts.output.cta.v2_11_b.types.Field;
 import omi.siac.cts.output.cta.v2_11_b.types.Message;
@@ -42,7 +50,7 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 67;
+    public static final int BYTE_LENGTH = 99;
 
     /**
      * This message's declared name.
@@ -80,34 +88,39 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     private final InstrumentTypeField instrumentType = new InstrumentTypeField();
 
     /**
-     * Represents the monetary value of an individual share of security at the time of the trade. Has implied 6 decimal places
+     * Corrected sale condition associated with a trade
      */
-    private final TradePriceField tradePrice = new TradePriceField();
+    private final CorrectedSaleConditionField correctedSaleCondition = new CorrectedSaleConditionField();
 
     /**
-     * Contains the total number of shares which traded in a single transaction for an individual security. Has implied 6 decimal places
+     * Corrected monetary value of an individual share of security. Has implied 6 decimal places
      */
-    private final FractionalTradeVolumeField fractionalTradeVolume = new FractionalTradeVolumeField();
+    private final CorrectedTradePriceField correctedTradePrice = new CorrectedTradePriceField();
 
     /**
-     * Specifies the number of days that may elapse before delivery of the security. Allowed values 2 through 60 days
+     * Corrected total number of shares which traded in a single transaction. Has implied 6 decimal places
      */
-    private final SellersSaleDaysField sellersSaleDays = new SellersSaleDaysField();
+    private final CorrectedFractionalTradeVolumeField correctedFractionalTradeVolume = new CorrectedFractionalTradeVolumeField();
 
     /**
-     * Identifies whether the transaction constituted a stopped order
+     * Corrected number of days that may elapse before delivery of the security
      */
-    private final StopStockIndicatorField stopStockIndicator = new StopStockIndicatorField();
+    private final CorrectedSellersSaleDaysField correctedSellersSaleDays = new CorrectedSellersSaleDaysField();
 
     /**
-     * Denotes whether or not a trade is exempt (Rule 611)
+     * Corrected stop stock indicator
      */
-    private final TradeThroughExemptIndicatorField tradeThroughExemptIndicator = new TradeThroughExemptIndicatorField();
+    private final CorrectedStopStockIndicatorField correctedStopStockIndicator = new CorrectedStopStockIndicatorField();
 
     /**
-     * Identifies whether or not a Short Sale Restriction is in effect for a security
+     * Corrected trade through exempt indicator
      */
-    private final ShortSaleRestrictionIndicatorField shortSaleRestrictionIndicator = new ShortSaleRestrictionIndicatorField();
+    private final CorrectedTradeThroughExemptIndicatorField correctedTradeThroughExemptIndicator = new CorrectedTradeThroughExemptIndicatorField();
+
+    /**
+     * Corrected short sale restriction indicator
+     */
+    private final CorrectedShortSaleRestrictionIndicatorField correctedShortSaleRestrictionIndicator = new CorrectedShortSaleRestrictionIndicatorField();
 
     /**
      * Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled
@@ -115,24 +128,59 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     private final TradeReportingFacilityIdField tradeReportingFacilityId = new TradeReportingFacilityIdField();
 
     /**
+     * Original sale condition associated with a trade
+     */
+    private final OriginalSaleConditionField originalSaleCondition = new OriginalSaleConditionField();
+
+    /**
+     * Original monetary value of an individual share of security. Has implied 6 decimal places
+     */
+    private final OriginalTradePriceField originalTradePrice = new OriginalTradePriceField();
+
+    /**
+     * Original total number of shares which traded in a single transaction. Has implied 6 decimal places
+     */
+    private final OriginalFractionalTradeVolumeField originalFractionalTradeVolume = new OriginalFractionalTradeVolumeField();
+
+    /**
+     * Original number of days that may elapse before delivery of the security
+     */
+    private final OriginalSellersSaleDaysField originalSellersSaleDays = new OriginalSellersSaleDaysField();
+
+    /**
+     * Original stop stock indicator
+     */
+    private final OriginalStopStockIndicatorField originalStopStockIndicator = new OriginalStopStockIndicatorField();
+
+    /**
+     * Original trade through exempt indicator
+     */
+    private final OriginalTradeThroughExemptIndicatorField originalTradeThroughExemptIndicator = new OriginalTradeThroughExemptIndicatorField();
+
+    /**
+     * Original short sale restriction indicator
+     */
+    private final OriginalShortSaleRestrictionIndicatorField originalShortSaleRestrictionIndicator = new OriginalShortSaleRestrictionIndicatorField();
+
+    /**
      * Timestamp 1
      */
     private final Timestamp timestampField = new Timestamp();
 
     /**
-     * Sale Condition 4
+     * The corrected prior day trade date and time
      */
-    private final SaleCondition saleCondition = new SaleCondition();
+    private final CorrectedPriorDayTradeDateAndTime correctedPriorDayTradeDateAndTime = new CorrectedPriorDayTradeDateAndTime();
 
     /**
-     * The date and time the prior day trade was executed
+     * The original prior day trade date and time
      */
-    private final PriorDayTradeDateAndTime priorDayTradeDateAndTime = new PriorDayTradeDateAndTime();
+    private final OriginalPriorDayTradeDateAndTime originalPriorDayTradeDateAndTime = new OriginalPriorDayTradeDateAndTime();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(participantId), timestampField.fields(), List.<Field>of(messageId), List.<Field>of(transactionId), List.<Field>of(participantReferenceNumber), List.<Field>of(securitySymbol), List.<Field>of(instrumentType), saleCondition.fields(), List.<Field>of(tradePrice), List.<Field>of(fractionalTradeVolume), List.<Field>of(sellersSaleDays), List.<Field>of(stopStockIndicator), List.<Field>of(tradeThroughExemptIndicator), List.<Field>of(shortSaleRestrictionIndicator), List.<Field>of(tradeReportingFacilityId), priorDayTradeDateAndTime.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(participantId), timestampField.fields(), List.<Field>of(messageId), List.<Field>of(transactionId), List.<Field>of(participantReferenceNumber), List.<Field>of(securitySymbol), List.<Field>of(instrumentType), List.<Field>of(correctedSaleCondition), List.<Field>of(correctedTradePrice), List.<Field>of(correctedFractionalTradeVolume), List.<Field>of(correctedSellersSaleDays), List.<Field>of(correctedStopStockIndicator), List.<Field>of(correctedTradeThroughExemptIndicator), List.<Field>of(correctedShortSaleRestrictionIndicator), correctedPriorDayTradeDateAndTime.fields(), List.<Field>of(tradeReportingFacilityId), List.<Field>of(originalSaleCondition), List.<Field>of(originalTradePrice), List.<Field>of(originalFractionalTradeVolume), List.<Field>of(originalSellersSaleDays), List.<Field>of(originalStopStockIndicator), List.<Field>of(originalTradeThroughExemptIndicator), List.<Field>of(originalShortSaleRestrictionIndicator), originalPriorDayTradeDateAndTime.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -193,57 +241,66 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     }
 
     /**
-     * Represents the monetary value of an individual share of security at the time of the trade. Has implied 6 decimal places
+     * Corrected sale condition associated with a trade
      *
-     * @return the TradePrice field
+     * @return the CorrectedSaleCondition field
      */
-    public TradePriceField tradePrice() {
-        return tradePrice;
+    public CorrectedSaleConditionField correctedSaleCondition() {
+        return correctedSaleCondition;
     }
 
     /**
-     * Contains the total number of shares which traded in a single transaction for an individual security. Has implied 6 decimal places
+     * Corrected monetary value of an individual share of security. Has implied 6 decimal places
      *
-     * @return the FractionalTradeVolume field
+     * @return the CorrectedTradePrice field
      */
-    public FractionalTradeVolumeField fractionalTradeVolume() {
-        return fractionalTradeVolume;
+    public CorrectedTradePriceField correctedTradePrice() {
+        return correctedTradePrice;
     }
 
     /**
-     * Specifies the number of days that may elapse before delivery of the security. Allowed values 2 through 60 days
+     * Corrected total number of shares which traded in a single transaction. Has implied 6 decimal places
      *
-     * @return the SellersSaleDays field
+     * @return the CorrectedFractionalTradeVolume field
      */
-    public SellersSaleDaysField sellersSaleDays() {
-        return sellersSaleDays;
+    public CorrectedFractionalTradeVolumeField correctedFractionalTradeVolume() {
+        return correctedFractionalTradeVolume;
     }
 
     /**
-     * Identifies whether the transaction constituted a stopped order
+     * Corrected number of days that may elapse before delivery of the security
      *
-     * @return the StopStockIndicator field
+     * @return the CorrectedSellersSaleDays field
      */
-    public StopStockIndicatorField stopStockIndicator() {
-        return stopStockIndicator;
+    public CorrectedSellersSaleDaysField correctedSellersSaleDays() {
+        return correctedSellersSaleDays;
     }
 
     /**
-     * Denotes whether or not a trade is exempt (Rule 611)
+     * Corrected stop stock indicator
      *
-     * @return the TradeThroughExemptIndicator field
+     * @return the CorrectedStopStockIndicator field
      */
-    public TradeThroughExemptIndicatorField tradeThroughExemptIndicator() {
-        return tradeThroughExemptIndicator;
+    public CorrectedStopStockIndicatorField correctedStopStockIndicator() {
+        return correctedStopStockIndicator;
     }
 
     /**
-     * Identifies whether or not a Short Sale Restriction is in effect for a security
+     * Corrected trade through exempt indicator
      *
-     * @return the ShortSaleRestrictionIndicator field
+     * @return the CorrectedTradeThroughExemptIndicator field
      */
-    public ShortSaleRestrictionIndicatorField shortSaleRestrictionIndicator() {
-        return shortSaleRestrictionIndicator;
+    public CorrectedTradeThroughExemptIndicatorField correctedTradeThroughExemptIndicator() {
+        return correctedTradeThroughExemptIndicator;
+    }
+
+    /**
+     * Corrected short sale restriction indicator
+     *
+     * @return the CorrectedShortSaleRestrictionIndicator field
+     */
+    public CorrectedShortSaleRestrictionIndicatorField correctedShortSaleRestrictionIndicator() {
+        return correctedShortSaleRestrictionIndicator;
     }
 
     /**
@@ -256,6 +313,69 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     }
 
     /**
+     * Original sale condition associated with a trade
+     *
+     * @return the OriginalSaleCondition field
+     */
+    public OriginalSaleConditionField originalSaleCondition() {
+        return originalSaleCondition;
+    }
+
+    /**
+     * Original monetary value of an individual share of security. Has implied 6 decimal places
+     *
+     * @return the OriginalTradePrice field
+     */
+    public OriginalTradePriceField originalTradePrice() {
+        return originalTradePrice;
+    }
+
+    /**
+     * Original total number of shares which traded in a single transaction. Has implied 6 decimal places
+     *
+     * @return the OriginalFractionalTradeVolume field
+     */
+    public OriginalFractionalTradeVolumeField originalFractionalTradeVolume() {
+        return originalFractionalTradeVolume;
+    }
+
+    /**
+     * Original number of days that may elapse before delivery of the security
+     *
+     * @return the OriginalSellersSaleDays field
+     */
+    public OriginalSellersSaleDaysField originalSellersSaleDays() {
+        return originalSellersSaleDays;
+    }
+
+    /**
+     * Original stop stock indicator
+     *
+     * @return the OriginalStopStockIndicator field
+     */
+    public OriginalStopStockIndicatorField originalStopStockIndicator() {
+        return originalStopStockIndicator;
+    }
+
+    /**
+     * Original trade through exempt indicator
+     *
+     * @return the OriginalTradeThroughExemptIndicator field
+     */
+    public OriginalTradeThroughExemptIndicatorField originalTradeThroughExemptIndicator() {
+        return originalTradeThroughExemptIndicator;
+    }
+
+    /**
+     * Original short sale restriction indicator
+     *
+     * @return the OriginalShortSaleRestrictionIndicator field
+     */
+    public OriginalShortSaleRestrictionIndicatorField originalShortSaleRestrictionIndicator() {
+        return originalShortSaleRestrictionIndicator;
+    }
+
+    /**
      * Timestamp 1
      *
      * @return the Timestamp record
@@ -265,21 +385,21 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
     }
 
     /**
-     * Sale Condition 4
+     * The corrected prior day trade date and time
      *
-     * @return the SaleCondition record
+     * @return the CorrectedPriorDayTradeDateAndTime record
      */
-    public SaleCondition saleCondition() {
-        return saleCondition;
+    public CorrectedPriorDayTradeDateAndTime correctedPriorDayTradeDateAndTime() {
+        return correctedPriorDayTradeDateAndTime;
     }
 
     /**
-     * The date and time the prior day trade was executed
+     * The original prior day trade date and time
      *
-     * @return the PriorDayTradeDateAndTime record
+     * @return the OriginalPriorDayTradeDateAndTime record
      */
-    public PriorDayTradeDateAndTime priorDayTradeDateAndTime() {
-        return priorDayTradeDateAndTime;
+    public OriginalPriorDayTradeDateAndTime originalPriorDayTradeDateAndTime() {
+        return originalPriorDayTradeDateAndTime;
     }
 
     @Override
@@ -333,7 +453,7 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
             return false;
         }
         cursor += ParticipantIdField.BYTE_LENGTH;
-        if (!timestampField.parseFrom(data, cursor, end - 58)) {
+        if (!timestampField.parseFrom(data, cursor, end - 90)) {
             return false;
         }
         cursor += timestampField.byteLength();
@@ -357,39 +477,71 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
             return false;
         }
         cursor += InstrumentTypeField.BYTE_LENGTH;
-        if (!saleCondition.parseFrom(data, cursor, end - 29)) {
+        if (!correctedSaleCondition.parse(data, cursor)) {
             return false;
         }
-        cursor += saleCondition.byteLength();
-        if (!tradePrice.parse(data, cursor)) {
+        cursor += CorrectedSaleConditionField.BYTE_LENGTH;
+        if (!correctedTradePrice.parse(data, cursor)) {
             return false;
         }
-        cursor += TradePriceField.BYTE_LENGTH;
-        if (!fractionalTradeVolume.parse(data, cursor)) {
+        cursor += CorrectedTradePriceField.BYTE_LENGTH;
+        if (!correctedFractionalTradeVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += FractionalTradeVolumeField.BYTE_LENGTH;
-        if (!sellersSaleDays.parse(data, cursor)) {
+        cursor += CorrectedFractionalTradeVolumeField.BYTE_LENGTH;
+        if (!correctedSellersSaleDays.parse(data, cursor)) {
             return false;
         }
-        cursor += SellersSaleDaysField.BYTE_LENGTH;
-        if (!stopStockIndicator.parse(data, cursor)) {
+        cursor += CorrectedSellersSaleDaysField.BYTE_LENGTH;
+        if (!correctedStopStockIndicator.parse(data, cursor)) {
             return false;
         }
-        cursor += StopStockIndicatorField.BYTE_LENGTH;
-        if (!tradeThroughExemptIndicator.parse(data, cursor)) {
+        cursor += CorrectedStopStockIndicatorField.BYTE_LENGTH;
+        if (!correctedTradeThroughExemptIndicator.parse(data, cursor)) {
             return false;
         }
-        cursor += TradeThroughExemptIndicatorField.BYTE_LENGTH;
-        if (!shortSaleRestrictionIndicator.parse(data, cursor)) {
+        cursor += CorrectedTradeThroughExemptIndicatorField.BYTE_LENGTH;
+        if (!correctedShortSaleRestrictionIndicator.parse(data, cursor)) {
             return false;
         }
-        cursor += ShortSaleRestrictionIndicatorField.BYTE_LENGTH;
+        cursor += CorrectedShortSaleRestrictionIndicatorField.BYTE_LENGTH;
+        if (!correctedPriorDayTradeDateAndTime.parseFrom(data, cursor, end - 33)) {
+            return false;
+        }
+        cursor += correctedPriorDayTradeDateAndTime.byteLength();
         if (!tradeReportingFacilityId.parse(data, cursor)) {
             return false;
         }
         cursor += TradeReportingFacilityIdField.BYTE_LENGTH;
-        return priorDayTradeDateAndTime.parseFrom(data, cursor, end);
+        if (!originalSaleCondition.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalSaleConditionField.BYTE_LENGTH;
+        if (!originalTradePrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalTradePriceField.BYTE_LENGTH;
+        if (!originalFractionalTradeVolume.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalFractionalTradeVolumeField.BYTE_LENGTH;
+        if (!originalSellersSaleDays.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalSellersSaleDaysField.BYTE_LENGTH;
+        if (!originalStopStockIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalStopStockIndicatorField.BYTE_LENGTH;
+        if (!originalTradeThroughExemptIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalTradeThroughExemptIndicatorField.BYTE_LENGTH;
+        if (!originalShortSaleRestrictionIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OriginalShortSaleRestrictionIndicatorField.BYTE_LENGTH;
+        return originalPriorDayTradeDateAndTime.parseFrom(data, cursor, end);
     }
 
     @Override
@@ -403,15 +555,23 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
         cursor = participantReferenceNumber.encode(data, cursor);
         cursor = securitySymbol.encode(data, cursor);
         cursor = instrumentType.encode(data, cursor);
-        cursor = saleCondition.encode(data, cursor);
-        cursor = tradePrice.encode(data, cursor);
-        cursor = fractionalTradeVolume.encode(data, cursor);
-        cursor = sellersSaleDays.encode(data, cursor);
-        cursor = stopStockIndicator.encode(data, cursor);
-        cursor = tradeThroughExemptIndicator.encode(data, cursor);
-        cursor = shortSaleRestrictionIndicator.encode(data, cursor);
+        cursor = correctedSaleCondition.encode(data, cursor);
+        cursor = correctedTradePrice.encode(data, cursor);
+        cursor = correctedFractionalTradeVolume.encode(data, cursor);
+        cursor = correctedSellersSaleDays.encode(data, cursor);
+        cursor = correctedStopStockIndicator.encode(data, cursor);
+        cursor = correctedTradeThroughExemptIndicator.encode(data, cursor);
+        cursor = correctedShortSaleRestrictionIndicator.encode(data, cursor);
+        cursor = correctedPriorDayTradeDateAndTime.encode(data, cursor);
         cursor = tradeReportingFacilityId.encode(data, cursor);
-        cursor = priorDayTradeDateAndTime.encode(data, cursor);
+        cursor = originalSaleCondition.encode(data, cursor);
+        cursor = originalTradePrice.encode(data, cursor);
+        cursor = originalFractionalTradeVolume.encode(data, cursor);
+        cursor = originalSellersSaleDays.encode(data, cursor);
+        cursor = originalStopStockIndicator.encode(data, cursor);
+        cursor = originalTradeThroughExemptIndicator.encode(data, cursor);
+        cursor = originalShortSaleRestrictionIndicator.encode(data, cursor);
+        cursor = originalPriorDayTradeDateAndTime.encode(data, cursor);
         return cursor;
     }
 
@@ -428,8 +588,8 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
             field.reset();
         }
         timestampField.clear();
-        saleCondition.clear();
-        priorDayTradeDateAndTime.clear();
+        correctedPriorDayTradeDateAndTime.clear();
+        originalPriorDayTradeDateAndTime.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -501,13 +661,21 @@ public final class FractionalPriorDayTradeCorrectionMessage implements Message {
             case "ParticipantReferenceNumber" -> Optional.of(participantReferenceNumber);
             case "SecuritySymbol" -> Optional.of(securitySymbol);
             case "InstrumentType" -> Optional.of(instrumentType);
-            case "TradePrice" -> Optional.of(tradePrice);
-            case "FractionalTradeVolume" -> Optional.of(fractionalTradeVolume);
-            case "SellersSaleDays" -> Optional.of(sellersSaleDays);
-            case "StopStockIndicator" -> Optional.of(stopStockIndicator);
-            case "TradeThroughExemptIndicator" -> Optional.of(tradeThroughExemptIndicator);
-            case "ShortSaleRestrictionIndicator" -> Optional.of(shortSaleRestrictionIndicator);
+            case "CorrectedSaleCondition" -> Optional.of(correctedSaleCondition);
+            case "CorrectedTradePrice" -> Optional.of(correctedTradePrice);
+            case "CorrectedFractionalTradeVolume" -> Optional.of(correctedFractionalTradeVolume);
+            case "CorrectedSellersSaleDays" -> Optional.of(correctedSellersSaleDays);
+            case "CorrectedStopStockIndicator" -> Optional.of(correctedStopStockIndicator);
+            case "CorrectedTradeThroughExemptIndicator" -> Optional.of(correctedTradeThroughExemptIndicator);
+            case "CorrectedShortSaleRestrictionIndicator" -> Optional.of(correctedShortSaleRestrictionIndicator);
             case "TradeReportingFacilityId" -> Optional.of(tradeReportingFacilityId);
+            case "OriginalSaleCondition" -> Optional.of(originalSaleCondition);
+            case "OriginalTradePrice" -> Optional.of(originalTradePrice);
+            case "OriginalFractionalTradeVolume" -> Optional.of(originalFractionalTradeVolume);
+            case "OriginalSellersSaleDays" -> Optional.of(originalSellersSaleDays);
+            case "OriginalStopStockIndicator" -> Optional.of(originalStopStockIndicator);
+            case "OriginalTradeThroughExemptIndicator" -> Optional.of(originalTradeThroughExemptIndicator);
+            case "OriginalShortSaleRestrictionIndicator" -> Optional.of(originalShortSaleRestrictionIndicator);
             default -> Optional.empty();
         };
     }

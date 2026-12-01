@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.pse.pseequities.totalview.itch.v2_3.fields.QuantityStartField;
-import omi.pse.pseequities.totalview.itch.v2_3.fields.TickSizeIntegerField2;
+import omi.pse.pseequities.totalview.itch.v2_3.fields.QuantityTickSizeField;
 import omi.pse.pseequities.totalview.itch.v2_3.fields.TickSizeTableIdField;
 import omi.pse.pseequities.totalview.itch.v2_3.fields.TimestampField;
 import omi.pse.pseequities.totalview.itch.v2_3.types.Field;
@@ -49,7 +49,7 @@ public final class QuantityTickSizeMessage implements Message {
     /**
      * Quantity Tick Size.
      */
-    private final TickSizeIntegerField2 tickSizeInteger = new TickSizeIntegerField2();
+    private final QuantityTickSizeField quantityTickSize = new QuantityTickSizeField();
 
     /**
      * Start of Quantity for this Tick Size.
@@ -59,7 +59,7 @@ public final class QuantityTickSizeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timestampField, tickSizeTableId, tickSizeInteger, quantityStart);
+    private final List<Field> fields = List.of(timestampField, tickSizeTableId, quantityTickSize, quantityStart);
 
     private byte[] buffer;
 
@@ -86,10 +86,10 @@ public final class QuantityTickSizeMessage implements Message {
     /**
      * Quantity Tick Size.
      *
-     * @return the TickSizeInteger field
+     * @return the QuantityTickSize field
      */
-    public TickSizeIntegerField2 tickSizeInteger() {
-        return tickSizeInteger;
+    public QuantityTickSizeField quantityTickSize() {
+        return quantityTickSize;
     }
 
     /**
@@ -156,10 +156,10 @@ public final class QuantityTickSizeMessage implements Message {
             return false;
         }
         cursor += TickSizeTableIdField.BYTE_LENGTH;
-        if (!tickSizeInteger.parse(data, cursor)) {
+        if (!quantityTickSize.parse(data, cursor)) {
             return false;
         }
-        cursor += TickSizeIntegerField2.BYTE_LENGTH;
+        cursor += QuantityTickSizeField.BYTE_LENGTH;
         return quantityStart.parse(data, cursor);
     }
 
@@ -169,7 +169,7 @@ public final class QuantityTickSizeMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = tickSizeTableId.encode(data, cursor);
-        cursor = tickSizeInteger.encode(data, cursor);
+        cursor = quantityTickSize.encode(data, cursor);
         cursor = quantityStart.encode(data, cursor);
         return cursor;
     }
@@ -253,7 +253,7 @@ public final class QuantityTickSizeMessage implements Message {
         return switch (name) {
             case "Timestamp" -> Optional.of(timestampField);
             case "TickSizeTableId" -> Optional.of(tickSizeTableId);
-            case "TickSizeInteger" -> Optional.of(tickSizeInteger);
+            case "QuantityTickSize" -> Optional.of(quantityTickSize);
             case "QuantityStart" -> Optional.of(quantityStart);
             default -> Optional.empty();
         };

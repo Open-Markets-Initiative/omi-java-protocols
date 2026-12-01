@@ -30,9 +30,9 @@ public enum RiskResetResult {
     REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT('C', "Rejected Exceeds Custom Group Id Limit"),
 
     /**
-     * Rejected Empty Reset Risk Field
+     * Rejected Empty ResetRisk Field
      */
-    REJECTED_EMPTY_RESET_RISK_FIELD('E', "Rejected Empty Reset Risk Field"),
+    REJECTED_EMPTY_RESETRISK_FIELD('E', "Rejected Empty ResetRisk Field"),
 
     /**
      * Rejected Incorrect Data Center
@@ -45,14 +45,14 @@ public enum RiskResetResult {
     REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT('S', "Rejected Exceeds Product Level Reset Limit"),
 
     /**
-     * Rejected Invalid Risk Root
+     * Rejected Invalid RiskRoot
      */
-    REJECTED_INVALID_RISK_ROOT('U', "Rejected Invalid Risk Root"),
+    REJECTED_INVALID_RISKROOT('U', "Rejected Invalid RiskRoot"),
 
     /**
-     * Rejected Invalid Efid Or Clearing Firm
+     * Rejected Invalid Efid or ClearingFirm
      */
-    REJECTED_INVALID_EFID_OR_CLEARING_FIRM('c', "Rejected Invalid Efid Or Clearing Firm"),
+    REJECTED_INVALID_EFID_OR_CLEARINGFIRM('c', "Rejected Invalid Efid or ClearingFirm"),
 
     /**
      * Rejected In Replay
@@ -98,11 +98,11 @@ public enum RiskResetResult {
             case 'Y' -> Optional.of(SUCCESS);
             case 'F' -> Optional.of(REJECTED_EXCEEDS_FIRM_RESET_LIMIT);
             case 'C' -> Optional.of(REJECTED_EXCEEDS_CUSTOM_GROUP_ID_LIMIT);
-            case 'E' -> Optional.of(REJECTED_EMPTY_RESET_RISK_FIELD);
+            case 'E' -> Optional.of(REJECTED_EMPTY_RESETRISK_FIELD);
             case 'I' -> Optional.of(REJECTED_INCORRECT_DATA_CENTER);
             case 'S' -> Optional.of(REJECTED_EXCEEDS_PRODUCT_LEVEL_RESET_LIMIT);
-            case 'U' -> Optional.of(REJECTED_INVALID_RISK_ROOT);
-            case 'c' -> Optional.of(REJECTED_INVALID_EFID_OR_CLEARING_FIRM);
+            case 'U' -> Optional.of(REJECTED_INVALID_RISKROOT);
+            case 'c' -> Optional.of(REJECTED_INVALID_EFID_OR_CLEARINGFIRM);
             case 'y' -> Optional.of(REJECTED_IN_REPLAY);
             default -> Optional.empty();
         };

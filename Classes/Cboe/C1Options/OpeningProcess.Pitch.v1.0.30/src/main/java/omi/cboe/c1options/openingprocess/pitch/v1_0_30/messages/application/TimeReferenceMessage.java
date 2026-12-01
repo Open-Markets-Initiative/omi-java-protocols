@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.openingprocess.pitch.v1_0_30.fields.MidnightReferenceField;
+import omi.cboe.c1options.openingprocess.pitch.v1_0_30.fields.TimeField;
 import omi.cboe.c1options.openingprocess.pitch.v1_0_30.fields.TimeOffsetField;
-import omi.cboe.c1options.openingprocess.pitch.v1_0_30.fields.TimeReferenceField;
 import omi.cboe.c1options.openingprocess.pitch.v1_0_30.fields.TradeDateField;
 import omi.cboe.c1options.openingprocess.pitch.v1_0_30.types.Field;
 import omi.cboe.c1options.openingprocess.pitch.v1_0_30.types.Message;
@@ -39,7 +39,7 @@ public final class TimeReferenceMessage implements Message {
     /**
      * Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
      */
-    private final TimeReferenceField timeReference = new TimeReferenceField();
+    private final TimeField time = new TimeField();
 
     /**
      * Nanosecond offset from last unit timestamp.
@@ -54,7 +54,7 @@ public final class TimeReferenceMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(midnightReference, timeReference, timeOffset, tradeDate);
+    private final List<Field> fields = List.of(midnightReference, time, timeOffset, tradeDate);
 
     private byte[] buffer;
 
@@ -72,10 +72,10 @@ public final class TimeReferenceMessage implements Message {
     /**
      * Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
      *
-     * @return the TimeReference field
+     * @return the Time field
      */
-    public TimeReferenceField timeReference() {
-        return timeReference;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -147,10 +147,10 @@ public final class TimeReferenceMessage implements Message {
             return false;
         }
         cursor += MidnightReferenceField.BYTE_LENGTH;
-        if (!timeReference.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeReferenceField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         if (!timeOffset.parse(data, cursor)) {
             return false;
         }
@@ -163,7 +163,7 @@ public final class TimeReferenceMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = midnightReference.encode(data, cursor);
-        cursor = timeReference.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = timeOffset.encode(data, cursor);
         cursor = tradeDate.encode(data, cursor);
         return cursor;
@@ -247,7 +247,7 @@ public final class TimeReferenceMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MidnightReference" -> Optional.of(midnightReference);
-            case "TimeReference" -> Optional.of(timeReference);
+            case "Time" -> Optional.of(time);
             case "TimeOffset" -> Optional.of(timeOffset);
             case "TradeDate" -> Optional.of(tradeDate);
             default -> Optional.empty();

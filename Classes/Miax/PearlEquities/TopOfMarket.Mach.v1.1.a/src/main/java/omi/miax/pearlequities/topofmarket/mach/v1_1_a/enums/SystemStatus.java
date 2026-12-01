@@ -12,22 +12,22 @@ public enum SystemStatus {
     /**
      * Start Of System Hours
      */
-    START_S('S', "Start Of System Hours"),
+    START_OF_SYSTEM_HOURS('S', "Start Of System Hours"),
 
     /**
      * End Of System Hours
      */
-    END_C('C', "End Of System Hours"),
+    END_OF_SYSTEM_HOURS('C', "End Of System Hours"),
 
     /**
      * Start Of Test Session Sent Before Tests
      */
-    START_1('1', "Start Of Test Session Sent Before Tests"),
+    START_OF_TEST_SESSION('1', "Start Of Test Session Sent Before Tests"),
 
     /**
      * End Of Test Session
      */
-    END_2('2', "End Of Test Session");
+    END_OF_TEST_SESSION('2', "End Of Test Session");
 
     private final char wire;
 
@@ -64,10 +64,10 @@ public enum SystemStatus {
      */
     public static Optional<SystemStatus> fromWire(char wire) {
         return switch (wire) {
-            case 'S' -> Optional.of(START_S);
-            case 'C' -> Optional.of(END_C);
-            case '1' -> Optional.of(START_1);
-            case '2' -> Optional.of(END_2);
+            case 'S' -> Optional.of(START_OF_SYSTEM_HOURS);
+            case 'C' -> Optional.of(END_OF_SYSTEM_HOURS);
+            case '1' -> Optional.of(START_OF_TEST_SESSION);
+            case '2' -> Optional.of(END_OF_TEST_SESSION);
             default -> Optional.empty();
         };
     }

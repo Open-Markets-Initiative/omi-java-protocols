@@ -90,21 +90,12 @@ public final class SettlPriceTypeField extends Field {
     }
 
     /**
-     * ReservedBits
+     * 2 reserved bits
      *
-     * @return bit 5 of the container
+     * @return bits 5 through 6 of the container
      */
-    public boolean reservedBits() {
-        return ((value >>> 5) & 1L) != 0L;
-    }
-
-    /**
-     * Unused SettlPriceType 6
-     *
-     * @return bit 6 of the container
-     */
-    public boolean unusedSettlPriceType() {
-        return ((value >>> 6) & 1L) != 0L;
+    public int reserved6To() {
+        return (int) ((value >>> 5) & 0x3L);
     }
 
     /**

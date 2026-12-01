@@ -37,7 +37,7 @@ public enum LuldNationalBboIndicator {
     /**
      * National Best Bid equals Upper Limit Price Band
      */
-    NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_E('E', "National Best Bid equals Upper Limit Price Band"),
+    NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND('E', "National Best Bid equals Upper Limit Price Band"),
 
     /**
      * National Best Offer equals Lower Limit Price Band
@@ -47,12 +47,12 @@ public enum LuldNationalBboIndicator {
     /**
      * National Best Bid equals Upper Limit Price Band
      */
-    NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_G('G', "National Best Bid equals Upper Limit Price Band"),
+    NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_ASK_ABOVE_UPPER_LIMIT_PRICE_BAND('G', "National Best Bid equals Upper Limit Price Band"),
 
     /**
      * National Best Ask equals Lower Limit Price Band
      */
-    NATIONAL_BEST_ASK_EQUALS_LOWER_LIMIT_PRICE_BAND('H', "National Best Ask equals Lower Limit Price Band"),
+    NATIONAL_BEST_ASK_EQUALS_LOWER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_BID_BELOW_LOWER_LIMIT_PRICE_BAND('H', "National Best Ask equals Lower Limit Price Band"),
 
     /**
      * National Best Bid equals Upper Limit Price Band and National Best Ask equals Lower Limit Price Band
@@ -99,10 +99,10 @@ public enum LuldNationalBboIndicator {
             case 'B' -> Optional.of(NATIONAL_BEST_BID_BELOW_LOWER_LIMIT_PRICE_BAND);
             case 'C' -> Optional.of(NATIONAL_BEST_ASK_ABOVE_UPPER_LIMIT_PRICE_BAND);
             case 'D' -> Optional.of(NATIONAL_BEST_BID_BELOW_LOWER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_ASK_ABOVE_UPPER_LIMIT_PRICE_BAND);
-            case 'E' -> Optional.of(NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_E);
+            case 'E' -> Optional.of(NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND);
             case 'F' -> Optional.of(NATIONAL_BEST_OFFER_EQUALS_LOWER_LIMIT_PRICE_BAND);
-            case 'G' -> Optional.of(NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_G);
-            case 'H' -> Optional.of(NATIONAL_BEST_ASK_EQUALS_LOWER_LIMIT_PRICE_BAND);
+            case 'G' -> Optional.of(NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_ASK_ABOVE_UPPER_LIMIT_PRICE_BAND);
+            case 'H' -> Optional.of(NATIONAL_BEST_ASK_EQUALS_LOWER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_BID_BELOW_LOWER_LIMIT_PRICE_BAND);
             case 'I' -> Optional.of(NATIONAL_BEST_BID_EQUALS_UPPER_LIMIT_PRICE_BAND_AND_NATIONAL_BEST_ASK_EQUALS_LOWER_LIMIT_PRICE_BAND);
             default -> Optional.empty();
         };

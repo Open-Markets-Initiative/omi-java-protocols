@@ -22,7 +22,12 @@ public enum SelfMatchPreventionInstruction {
     /**
      * CancelBothOrders
      */
-    CANCEL_BOTH_ORDERS('B', "CancelBothOrders");
+    CANCEL_BOTH_ORDERS('B', "CancelBothOrders"),
+
+    /**
+     * selfMatchPreventionInstruction
+     */
+    NO_VALUE('0', "selfMatchPreventionInstruction");
 
     private final char wire;
 
@@ -62,6 +67,7 @@ public enum SelfMatchPreventionInstruction {
             case 'R' -> Optional.of(CANCEL_RESTING_ORDER);
             case 'T' -> Optional.of(CANCEL_TAKING_ORDER);
             case 'B' -> Optional.of(CANCEL_BOTH_ORDERS);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

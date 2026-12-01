@@ -12,7 +12,7 @@ import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.MaturityDateFiel
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PriceTypeField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.PutOrCallField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.StrikePriceField;
-import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField;
+import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.SymbolLongField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.fields.TransactionTimeField;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.c2options.binaryorderentry.boe.v2_11_115.types.Message;
@@ -53,9 +53,9 @@ public final class FloorTradeConfirmationMessage implements Message {
     private final ExecIdField execId = new ExecIdField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Put Or Call
@@ -85,7 +85,7 @@ public final class FloorTradeConfirmationMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, execId, symbolAlphanumeric, putOrCall, strikePrice, maturityDate, transactionTime, priceType);
+    private final List<Field> fields = List.of(clOrdId, execId, symbolLong, putOrCall, strikePrice, maturityDate, transactionTime, priceType);
 
     private byte[] buffer;
 
@@ -110,12 +110,12 @@ public final class FloorTradeConfirmationMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -218,10 +218,10 @@ public final class FloorTradeConfirmationMessage implements Message {
             return false;
         }
         cursor += ExecIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!putOrCall.parse(data, cursor)) {
             return false;
         }
@@ -252,7 +252,7 @@ public final class FloorTradeConfirmationMessage implements Message {
         int cursor = offset;
         cursor = clOrdId.encode(data, cursor);
         cursor = execId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = putOrCall.encode(data, cursor);
         cursor = strikePrice.encode(data, cursor);
         cursor = maturityDate.encode(data, cursor);
@@ -346,7 +346,7 @@ public final class FloorTradeConfirmationMessage implements Message {
         return switch (name) {
             case "ClOrdId" -> Optional.of(clOrdId);
             case "ExecId" -> Optional.of(execId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "PutOrCall" -> Optional.of(putOrCall);
             case "StrikePrice" -> Optional.of(strikePrice);
             case "MaturityDate" -> Optional.of(maturityDate);

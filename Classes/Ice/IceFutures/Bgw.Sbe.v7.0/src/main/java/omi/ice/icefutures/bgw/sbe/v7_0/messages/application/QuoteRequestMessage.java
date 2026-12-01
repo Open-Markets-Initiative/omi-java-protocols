@@ -6,16 +6,16 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountString14NullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmInt32NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfCompIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIDStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDStringField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyDecimal9NullField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RfqReqIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideSideEnumNullField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -45,12 +45,12 @@ public final class QuoteRequestMessage implements Message {
     /**
      * side
      */
-    private final SideSideEnumNullField sideSideEnumNull = new SideSideEnumNullField();
+    private final SideOptionalField sideOptional = new SideOptionalField();
 
     /**
      * orderQty
      */
-    private final OrderQtyDecimal9NullField orderQtyDecimal9Null = new OrderQtyDecimal9NullField();
+    private final OrderQtyOptionalField orderQtyOptional = new OrderQtyOptionalField();
 
     /**
      * rfqReqID
@@ -60,17 +60,17 @@ public final class QuoteRequestMessage implements Message {
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * clearingFirm
      */
-    private final ClearingFirmInt32NullField clearingFirmInt32Null = new ClearingFirmInt32NullField();
+    private final ClearingFirmOptionalField clearingFirmOptional = new ClearingFirmOptionalField();
 
     /**
      * clearingAccount
      */
-    private final ClearingAccountString14NullField clearingAccountString14Null = new ClearingAccountString14NullField();
+    private final ClearingAccountOptionalField clearingAccountOptional = new ClearingAccountOptionalField();
 
     /**
      * onBehalfOfCompId
@@ -80,17 +80,17 @@ public final class QuoteRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDStringField onBehalfOfSubIDString = new OnBehalfOfSubIDStringField();
+    private final OnBehalfOfSubIdField onBehalfOfSubId = new OnBehalfOfSubIdField();
 
     /**
      * onBehalfOfLocationID
      */
-    private final OnBehalfOfLocationIDStringField onBehalfOfLocationIDString = new OnBehalfOfLocationIDStringField();
+    private final OnBehalfOfLocationIdField onBehalfOfLocationId = new OnBehalfOfLocationIdField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, sideSideEnumNull, orderQtyDecimal9Null, rfqReqId, symbolInt, clearingFirmInt32Null, clearingAccountString14Null, onBehalfOfCompId, onBehalfOfSubIDString, onBehalfOfLocationIDString);
+    private final List<Field> fields = List.of(originatorUserId, sideOptional, orderQtyOptional, rfqReqId, symbol, clearingFirmOptional, clearingAccountOptional, onBehalfOfCompId, onBehalfOfSubId, onBehalfOfLocationId);
 
     private byte[] buffer;
 
@@ -108,19 +108,19 @@ public final class QuoteRequestMessage implements Message {
     /**
      * side
      *
-     * @return the SideSideEnumNull field
+     * @return the SideOptional field
      */
-    public SideSideEnumNullField sideSideEnumNull() {
-        return sideSideEnumNull;
+    public SideOptionalField sideOptional() {
+        return sideOptional;
     }
 
     /**
      * orderQty
      *
-     * @return the OrderQtyDecimal9Null field
+     * @return the OrderQtyOptional field
      */
-    public OrderQtyDecimal9NullField orderQtyDecimal9Null() {
-        return orderQtyDecimal9Null;
+    public OrderQtyOptionalField orderQtyOptional() {
+        return orderQtyOptional;
     }
 
     /**
@@ -135,28 +135,28 @@ public final class QuoteRequestMessage implements Message {
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
      * clearingFirm
      *
-     * @return the ClearingFirmInt32Null field
+     * @return the ClearingFirmOptional field
      */
-    public ClearingFirmInt32NullField clearingFirmInt32Null() {
-        return clearingFirmInt32Null;
+    public ClearingFirmOptionalField clearingFirmOptional() {
+        return clearingFirmOptional;
     }
 
     /**
      * clearingAccount
      *
-     * @return the ClearingAccountString14Null field
+     * @return the ClearingAccountOptional field
      */
-    public ClearingAccountString14NullField clearingAccountString14Null() {
-        return clearingAccountString14Null;
+    public ClearingAccountOptionalField clearingAccountOptional() {
+        return clearingAccountOptional;
     }
 
     /**
@@ -171,19 +171,19 @@ public final class QuoteRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDString field
+     * @return the OnBehalfOfSubId field
      */
-    public OnBehalfOfSubIDStringField onBehalfOfSubIDString() {
-        return onBehalfOfSubIDString;
+    public OnBehalfOfSubIdField onBehalfOfSubId() {
+        return onBehalfOfSubId;
     }
 
     /**
      * onBehalfOfLocationID
      *
-     * @return the OnBehalfOfLocationIDString field
+     * @return the OnBehalfOfLocationId field
      */
-    public OnBehalfOfLocationIDStringField onBehalfOfLocationIDString() {
-        return onBehalfOfLocationIDString;
+    public OnBehalfOfLocationIdField onBehalfOfLocationId() {
+        return onBehalfOfLocationId;
     }
 
     @Override
@@ -237,39 +237,39 @@ public final class QuoteRequestMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!sideSideEnumNull.parse(data, cursor)) {
+        if (!sideOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SideSideEnumNullField.BYTE_LENGTH;
-        if (!orderQtyDecimal9Null.parse(data, cursor)) {
+        cursor += SideOptionalField.BYTE_LENGTH;
+        if (!orderQtyOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyDecimal9NullField.BYTE_LENGTH;
+        cursor += OrderQtyOptionalField.BYTE_LENGTH;
         if (!rfqReqId.parse(data, cursor)) {
             return false;
         }
         cursor += RfqReqIdField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
-        if (!clearingFirmInt32Null.parse(data, cursor)) {
+        cursor += SymbolField.BYTE_LENGTH;
+        if (!clearingFirmOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingFirmInt32NullField.BYTE_LENGTH;
-        if (!clearingAccountString14Null.parse(data, cursor)) {
+        cursor += ClearingFirmOptionalField.BYTE_LENGTH;
+        if (!clearingAccountOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ClearingAccountString14NullField.BYTE_LENGTH;
+        cursor += ClearingAccountOptionalField.BYTE_LENGTH;
         if (!onBehalfOfCompId.parse(data, cursor)) {
             return false;
         }
         cursor += OnBehalfOfCompIdField.BYTE_LENGTH;
-        if (!onBehalfOfSubIDString.parse(data, cursor)) {
+        if (!onBehalfOfSubId.parse(data, cursor)) {
             return false;
         }
-        cursor += OnBehalfOfSubIDStringField.BYTE_LENGTH;
-        return onBehalfOfLocationIDString.parse(data, cursor);
+        cursor += OnBehalfOfSubIdField.BYTE_LENGTH;
+        return onBehalfOfLocationId.parse(data, cursor);
     }
 
     @Override
@@ -277,15 +277,15 @@ public final class QuoteRequestMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = sideSideEnumNull.encode(data, cursor);
-        cursor = orderQtyDecimal9Null.encode(data, cursor);
+        cursor = sideOptional.encode(data, cursor);
+        cursor = orderQtyOptional.encode(data, cursor);
         cursor = rfqReqId.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
-        cursor = clearingFirmInt32Null.encode(data, cursor);
-        cursor = clearingAccountString14Null.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
+        cursor = clearingFirmOptional.encode(data, cursor);
+        cursor = clearingAccountOptional.encode(data, cursor);
         cursor = onBehalfOfCompId.encode(data, cursor);
-        cursor = onBehalfOfSubIDString.encode(data, cursor);
-        cursor = onBehalfOfLocationIDString.encode(data, cursor);
+        cursor = onBehalfOfSubId.encode(data, cursor);
+        cursor = onBehalfOfLocationId.encode(data, cursor);
         return cursor;
     }
 
@@ -367,15 +367,15 @@ public final class QuoteRequestMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "SideSideEnumNull" -> Optional.of(sideSideEnumNull);
-            case "OrderQtyDecimal9Null" -> Optional.of(orderQtyDecimal9Null);
+            case "SideOptional" -> Optional.of(sideOptional);
+            case "OrderQtyOptional" -> Optional.of(orderQtyOptional);
             case "RfqReqId" -> Optional.of(rfqReqId);
-            case "SymbolInt" -> Optional.of(symbolInt);
-            case "ClearingFirmInt32Null" -> Optional.of(clearingFirmInt32Null);
-            case "ClearingAccountString14Null" -> Optional.of(clearingAccountString14Null);
+            case "Symbol" -> Optional.of(symbol);
+            case "ClearingFirmOptional" -> Optional.of(clearingFirmOptional);
+            case "ClearingAccountOptional" -> Optional.of(clearingAccountOptional);
             case "OnBehalfOfCompId" -> Optional.of(onBehalfOfCompId);
-            case "OnBehalfOfSubIDString" -> Optional.of(onBehalfOfSubIDString);
-            case "OnBehalfOfLocationIDString" -> Optional.of(onBehalfOfLocationIDString);
+            case "OnBehalfOfSubId" -> Optional.of(onBehalfOfSubId);
+            case "OnBehalfOfLocationId" -> Optional.of(onBehalfOfLocationId);
             default -> Optional.empty();
         };
     }

@@ -14,7 +14,6 @@ import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.Declar
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FillMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FundPriceInputAckMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FundPriceInputMessage;
-import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.HeartbeatMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.InstrumentSynchronizationListMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.KillMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.LiquidityProviderCommandMessage;
@@ -38,9 +37,10 @@ import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RfqMat
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RfqNotificationMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.SynchronizationTimeMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.TechnicalRejectMessage;
-import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.TestRequestMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.TradeBustNotificationMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.UserNotificationMessage;
+import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.session.HeartbeatMessage;
+import omi.euronext.optiq.orderentrygateway.sbe.v1_3.messages.session.TestRequestMessage;
 import omi.euronext.optiq.orderentrygateway.sbe.v1_3.types.Message;
 
 /**

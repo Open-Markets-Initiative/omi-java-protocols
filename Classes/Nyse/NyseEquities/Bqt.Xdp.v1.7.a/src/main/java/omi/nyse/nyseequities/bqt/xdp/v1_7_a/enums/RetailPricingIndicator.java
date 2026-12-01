@@ -27,7 +27,7 @@ public enum RetailPricingIndicator {
     /**
      * Combination of Retail Interest on Bid and Ask side
      */
-    COMBINATION_OF_RETAIL_INTEREST_ON_BID_AND_ASK_SIDE((short) 4, "Combination of Retail Interest on Bid and Ask side");
+    COMBINATION_OF_RETAIL_INTEREST_ON_BID_AND_ASK_SIDE((short) 3, "Combination of Retail Interest on Bid and Ask side");
 
     private final short wire;
 
@@ -67,7 +67,7 @@ public enum RetailPricingIndicator {
             case 0 -> Optional.of(NO_RETAIL_INTEREST);
             case 1 -> Optional.of(RETAIL_INTEREST_ON_THE_BID_SIDE);
             case 2 -> Optional.of(RETAIL_INTEREST_ON_THE_ASK_SIDE);
-            case 4 -> Optional.of(COMBINATION_OF_RETAIL_INTEREST_ON_BID_AND_ASK_SIDE);
+            case 3 -> Optional.of(COMBINATION_OF_RETAIL_INTEREST_ON_BID_AND_ASK_SIDE);
             default -> Optional.empty();
         };
     }

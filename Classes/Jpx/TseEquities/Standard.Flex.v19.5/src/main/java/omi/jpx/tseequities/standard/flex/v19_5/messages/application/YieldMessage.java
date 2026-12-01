@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.Reserved1Field;
 import omi.jpx.tseequities.standard.flex.v19_5.fields.Reserved2Field;
-import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeCField;
+import omi.jpx.tseequities.standard.flex.v19_5.fields.TimeField;
 import omi.jpx.tseequities.standard.flex.v19_5.structs.DirectYield;
 import omi.jpx.tseequities.standard.flex.v19_5.structs.FinalYield;
 import omi.jpx.tseequities.standard.flex.v19_5.types.Field;
@@ -41,7 +41,7 @@ public final class YieldMessage implements Message {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      */
-    private final TimeCField timeC = new TimeCField();
+    private final TimeField time = new TimeField();
 
     /**
      * This item is reserved.
@@ -61,7 +61,7 @@ public final class YieldMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(reserved2), directYield.fields(), finalYield.fields(), List.<Field>of(timeC), List.<Field>of(reserved1)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(reserved2), directYield.fields(), finalYield.fields(), List.<Field>of(time), List.<Field>of(reserved1)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -79,10 +79,10 @@ public final class YieldMessage implements Message {
     /**
      * Indicates the time at which the current price, Special Quote price or Sequential Trade Quote price of the relevant issue, which is subject to computation of Direct and Final yield, occurred or changed.
      *
-     * @return the TimeC field
+     * @return the Time field
      */
-    public TimeCField timeC() {
-        return timeC;
+    public TimeField time() {
+        return time;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class YieldMessage implements Message {
             return false;
         }
         cursor += finalYield.byteLength();
-        if (!timeC.parse(data, cursor)) {
+        if (!time.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeCField.BYTE_LENGTH;
+        cursor += TimeField.BYTE_LENGTH;
         return reserved1.parse(data, cursor);
     }
 
@@ -185,7 +185,7 @@ public final class YieldMessage implements Message {
         cursor = reserved2.encode(data, cursor);
         cursor = directYield.encode(data, cursor);
         cursor = finalYield.encode(data, cursor);
-        cursor = timeC.encode(data, cursor);
+        cursor = time.encode(data, cursor);
         cursor = reserved1.encode(data, cursor);
         return cursor;
     }
@@ -270,7 +270,7 @@ public final class YieldMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "Reserved2" -> Optional.of(reserved2);
-            case "TimeC" -> Optional.of(timeC);
+            case "Time" -> Optional.of(time);
             case "Reserved1" -> Optional.of(reserved1);
             default -> Optional.empty();
         };

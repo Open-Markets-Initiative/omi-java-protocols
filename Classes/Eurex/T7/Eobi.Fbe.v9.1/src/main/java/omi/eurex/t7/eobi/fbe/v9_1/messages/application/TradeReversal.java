@@ -48,7 +48,7 @@ public final class TradeReversal implements Message {
     private static final int[] PADDING = { 46, 2, 49, 7, 73, 7, 97, 7, 121, 7, 145, 7, 169, 7, 193, 7, 217, 7, 241, 7, 265, 7, 289, 7, 313, 7, 337, 7, 361, 7, 385, 7, 409, 7 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -58,7 +58,7 @@ public final class TradeReversal implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      */
     private final LastQtyField lastQty = new LastQtyField();
 
@@ -102,7 +102,7 @@ public final class TradeReversal implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */
@@ -120,7 +120,7 @@ public final class TradeReversal implements Message {
     }
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      *
      * @return the LastQty field
      */

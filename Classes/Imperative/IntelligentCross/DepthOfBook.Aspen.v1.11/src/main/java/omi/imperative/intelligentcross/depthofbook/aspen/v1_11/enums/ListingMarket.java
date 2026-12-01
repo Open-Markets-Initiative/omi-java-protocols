@@ -25,9 +25,9 @@ public enum ListingMarket {
     ARCA('P', "Arca"),
 
     /**
-     * Bats
+     * Bats Z
      */
-    BATS('Z', "Bats"),
+    BATS_Z('Z', "Bats Z"),
 
     /**
      * Amex
@@ -77,7 +77,7 @@ public enum ListingMarket {
             case 'N' -> Optional.of(NYSE);
             case 'Q' -> Optional.of(NASDAQ);
             case 'P' -> Optional.of(ARCA);
-            case 'Z' -> Optional.of(BATS);
+            case 'Z' -> Optional.of(BATS_Z);
             case 'A' -> Optional.of(AMEX);
             case 'V' -> Optional.of(IEX);
             default -> Optional.empty();

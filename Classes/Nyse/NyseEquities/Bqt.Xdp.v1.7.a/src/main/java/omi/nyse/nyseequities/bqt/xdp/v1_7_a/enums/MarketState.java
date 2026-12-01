@@ -15,19 +15,9 @@ public enum MarketState {
     PRE_OPENING('P', "Pre-opening"),
 
     /**
-     * Early session
-     */
-    EARLY_SESSION('E', "Early session"),
-
-    /**
      * Core session
      */
     CORE_SESSION('O', "Core session"),
-
-    /**
-     * Late session (Non-NYSE only)
-     */
-    LATE_SESSION('L', "Late session (Non-NYSE only)"),
 
     /**
      * Closed
@@ -75,9 +65,7 @@ public enum MarketState {
     public static Optional<MarketState> fromWire(char wire) {
         return switch (wire) {
             case 'P' -> Optional.of(PRE_OPENING);
-            case 'E' -> Optional.of(EARLY_SESSION);
             case 'O' -> Optional.of(CORE_SESSION);
-            case 'L' -> Optional.of(LATE_SESSION);
             case 'X' -> Optional.of(CLOSED);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();

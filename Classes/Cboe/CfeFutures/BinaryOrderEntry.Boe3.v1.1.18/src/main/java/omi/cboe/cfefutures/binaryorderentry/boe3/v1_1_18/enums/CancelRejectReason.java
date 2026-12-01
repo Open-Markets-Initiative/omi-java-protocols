@@ -102,7 +102,7 @@ public enum CancelRejectReason {
     /**
      * Risk Management Mpid Or Custom Group Id Level
      */
-    RISK_MANAGEMENT_MPID_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Mpid Or Custom Group Id Level"),
+    RISK_MANAGEMENT_EFID_LEVEL_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk Management Mpid Or Custom Group Id Level"),
 
     /**
      * Market Access Risk Limit Exceeded
@@ -187,7 +187,7 @@ public enum CancelRejectReason {
             case 'Z' -> Optional.of(UNFORESEEN_REASON);
             case 'c' -> Optional.of(ONLY_CLOSE_TRANSACTIONS_ACCEPTED);
             case 'h' -> Optional.of(ORDER_PERSISTED);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_MPID_OR_CUSTOM_GROUP_ID_LEVEL);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_EFID_LEVEL_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'm' -> Optional.of(MARKET_ACCESS_RISK_LIMIT_EXCEEDED);
             case 'n' -> Optional.of(RISK_MANAGEMENT_CONFIGURATION_IS_INSUFFICIENT);
             case 'o' -> Optional.of(MAX_OPEN_ORDERS_COUNT_EXCEEDED);

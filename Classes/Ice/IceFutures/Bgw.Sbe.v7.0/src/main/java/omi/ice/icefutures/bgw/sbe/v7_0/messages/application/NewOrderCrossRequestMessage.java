@@ -9,20 +9,20 @@ import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.BenchMarkPriceTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.BenchmarkPriceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.BypassMqrField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossTypeCrossTypeEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIdField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExecInstField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.HedgeOnlyField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOrderTypeEnumField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyDecimalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceDecimalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolIntField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceTimeInForceEnumField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradeTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactDetailsField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeUtcTimestampField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.NewOrderCrossRequestMessageNoLegsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.NewOrderCrossRequestMessageNoSidesGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
@@ -49,17 +49,17 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * price
      */
-    private final PriceDecimalField priceDecimal = new PriceDecimalField();
+    private final PriceField price = new PriceField();
 
     /**
      * orderQty
      */
-    private final OrderQtyDecimalField orderQtyDecimal = new OrderQtyDecimalField();
+    private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
      * symbol
      */
-    private final SymbolIntField symbolInt = new SymbolIntField();
+    private final SymbolField symbol = new SymbolField();
 
     /**
      * originatorUserID
@@ -69,17 +69,17 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * ordType
      */
-    private final OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum = new OrdTypeOrderTypeEnumField();
+    private final OrdTypeField ordType = new OrdTypeField();
 
     /**
      * crossID
      */
-    private final CrossIDIntField crossIDInt = new CrossIDIntField();
+    private final CrossIdField crossId = new CrossIdField();
 
     /**
      * crossType
      */
-    private final CrossTypeCrossTypeEnumField crossTypeCrossTypeEnum = new CrossTypeCrossTypeEnumField();
+    private final CrossTypeField crossType = new CrossTypeField();
 
     /**
      * tradeType
@@ -119,7 +119,7 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * timeInForce
      */
-    private final TimeInForceTimeInForceEnumField timeInForceTimeInForceEnum = new TimeInForceTimeInForceEnumField();
+    private final TimeInForceField timeInForce = new TimeInForceField();
 
     /**
      * transactDetails
@@ -129,7 +129,7 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * transactTime
      */
-    private final TransactTimeUtcTimestampField transactTimeUtcTimestamp = new TransactTimeUtcTimestampField();
+    private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
      * noSides Block
@@ -144,7 +144,7 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(priceDecimal, orderQtyDecimal, symbolInt, originatorUserId, ordTypeOrderTypeEnum, crossIDInt, crossTypeCrossTypeEnum, tradeType, execInst, priceType, bypassMqr, hedgeOnly, benchmarkPrice, benchMarkPriceType, timeInForceTimeInForceEnum, transactDetails, transactTimeUtcTimestamp);
+    private final List<Field> fields = List.of(price, orderQty, symbol, originatorUserId, ordType, crossId, crossType, tradeType, execInst, priceType, bypassMqr, hedgeOnly, benchmarkPrice, benchMarkPriceType, timeInForce, transactDetails, transactTime);
 
     private byte[] buffer;
 
@@ -153,28 +153,28 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * price
      *
-     * @return the PriceDecimal field
+     * @return the Price field
      */
-    public PriceDecimalField priceDecimal() {
-        return priceDecimal;
+    public PriceField price() {
+        return price;
     }
 
     /**
      * orderQty
      *
-     * @return the OrderQtyDecimal field
+     * @return the OrderQty field
      */
-    public OrderQtyDecimalField orderQtyDecimal() {
-        return orderQtyDecimal;
+    public OrderQtyField orderQty() {
+        return orderQty;
     }
 
     /**
      * symbol
      *
-     * @return the SymbolInt field
+     * @return the Symbol field
      */
-    public SymbolIntField symbolInt() {
-        return symbolInt;
+    public SymbolField symbol() {
+        return symbol;
     }
 
     /**
@@ -189,28 +189,28 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * ordType
      *
-     * @return the OrdTypeOrderTypeEnum field
+     * @return the OrdType field
      */
-    public OrdTypeOrderTypeEnumField ordTypeOrderTypeEnum() {
-        return ordTypeOrderTypeEnum;
+    public OrdTypeField ordType() {
+        return ordType;
     }
 
     /**
      * crossID
      *
-     * @return the CrossIDInt field
+     * @return the CrossId field
      */
-    public CrossIDIntField crossIDInt() {
-        return crossIDInt;
+    public CrossIdField crossId() {
+        return crossId;
     }
 
     /**
      * crossType
      *
-     * @return the CrossTypeCrossTypeEnum field
+     * @return the CrossType field
      */
-    public CrossTypeCrossTypeEnumField crossTypeCrossTypeEnum() {
-        return crossTypeCrossTypeEnum;
+    public CrossTypeField crossType() {
+        return crossType;
     }
 
     /**
@@ -279,10 +279,10 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * timeInForce
      *
-     * @return the TimeInForceTimeInForceEnum field
+     * @return the TimeInForce field
      */
-    public TimeInForceTimeInForceEnumField timeInForceTimeInForceEnum() {
-        return timeInForceTimeInForceEnum;
+    public TimeInForceField timeInForce() {
+        return timeInForce;
     }
 
     /**
@@ -297,10 +297,10 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * transactTime
      *
-     * @return the TransactTimeUtcTimestamp field
+     * @return the TransactTime field
      */
-    public TransactTimeUtcTimestampField transactTimeUtcTimestamp() {
-        return transactTimeUtcTimestamp;
+    public TransactTimeField transactTime() {
+        return transactTime;
     }
 
     /**
@@ -344,7 +344,7 @@ public final class NewOrderCrossRequestMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(transactTime.value());
     }
 
     @Override
@@ -368,34 +368,34 @@ public final class NewOrderCrossRequestMessage implements Message {
         }
 
         int cursor = offset;
-        if (!priceDecimal.parse(data, cursor)) {
+        if (!price.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceDecimalField.BYTE_LENGTH;
-        if (!orderQtyDecimal.parse(data, cursor)) {
+        cursor += PriceField.BYTE_LENGTH;
+        if (!orderQty.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyDecimalField.BYTE_LENGTH;
-        if (!symbolInt.parse(data, cursor)) {
+        cursor += OrderQtyField.BYTE_LENGTH;
+        if (!symbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolIntField.BYTE_LENGTH;
+        cursor += SymbolField.BYTE_LENGTH;
         if (!originatorUserId.parse(data, cursor)) {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!ordTypeOrderTypeEnum.parse(data, cursor)) {
+        if (!ordType.parse(data, cursor)) {
             return false;
         }
-        cursor += OrdTypeOrderTypeEnumField.BYTE_LENGTH;
-        if (!crossIDInt.parse(data, cursor)) {
+        cursor += OrdTypeField.BYTE_LENGTH;
+        if (!crossId.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDIntField.BYTE_LENGTH;
-        if (!crossTypeCrossTypeEnum.parse(data, cursor)) {
+        cursor += CrossIdField.BYTE_LENGTH;
+        if (!crossType.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossTypeCrossTypeEnumField.BYTE_LENGTH;
+        cursor += CrossTypeField.BYTE_LENGTH;
         if (!tradeType.parse(data, cursor)) {
             return false;
         }
@@ -424,18 +424,18 @@ public final class NewOrderCrossRequestMessage implements Message {
             return false;
         }
         cursor += BenchMarkPriceTypeField.BYTE_LENGTH;
-        if (!timeInForceTimeInForceEnum.parse(data, cursor)) {
+        if (!timeInForce.parse(data, cursor)) {
             return false;
         }
-        cursor += TimeInForceTimeInForceEnumField.BYTE_LENGTH;
+        cursor += TimeInForceField.BYTE_LENGTH;
         if (!transactDetails.parse(data, cursor)) {
             return false;
         }
         cursor += TransactDetailsField.BYTE_LENGTH;
-        if (!transactTimeUtcTimestamp.parse(data, cursor)) {
+        if (!transactTime.parse(data, cursor)) {
             return false;
         }
-        cursor += TransactTimeUtcTimestampField.BYTE_LENGTH;
+        cursor += TransactTimeField.BYTE_LENGTH;
         if (!newOrderCrossRequestMessageNoSidesGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
@@ -455,13 +455,13 @@ public final class NewOrderCrossRequestMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
-        cursor = priceDecimal.encode(data, cursor);
-        cursor = orderQtyDecimal.encode(data, cursor);
-        cursor = symbolInt.encode(data, cursor);
+        cursor = price.encode(data, cursor);
+        cursor = orderQty.encode(data, cursor);
+        cursor = symbol.encode(data, cursor);
         cursor = originatorUserId.encode(data, cursor);
-        cursor = ordTypeOrderTypeEnum.encode(data, cursor);
-        cursor = crossIDInt.encode(data, cursor);
-        cursor = crossTypeCrossTypeEnum.encode(data, cursor);
+        cursor = ordType.encode(data, cursor);
+        cursor = crossId.encode(data, cursor);
+        cursor = crossType.encode(data, cursor);
         cursor = tradeType.encode(data, cursor);
         cursor = execInst.encode(data, cursor);
         cursor = priceType.encode(data, cursor);
@@ -469,9 +469,9 @@ public final class NewOrderCrossRequestMessage implements Message {
         cursor = hedgeOnly.encode(data, cursor);
         cursor = benchmarkPrice.encode(data, cursor);
         cursor = benchMarkPriceType.encode(data, cursor);
-        cursor = timeInForceTimeInForceEnum.encode(data, cursor);
+        cursor = timeInForce.encode(data, cursor);
         cursor = transactDetails.encode(data, cursor);
-        cursor = transactTimeUtcTimestamp.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
         cursor = newOrderCrossRequestMessageNoSidesGroups.encode(data, cursor);
         cursor = newOrderCrossRequestMessageNoLegsGroups.encode(data, cursor);
         return cursor;
@@ -555,26 +555,26 @@ public final class NewOrderCrossRequestMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        if (!priceDecimal.isDecoded()) {
-            return Optional.of(priceDecimal);
+        if (!price.isDecoded()) {
+            return Optional.of(price);
         }
-        if (!orderQtyDecimal.isDecoded()) {
-            return Optional.of(orderQtyDecimal);
+        if (!orderQty.isDecoded()) {
+            return Optional.of(orderQty);
         }
-        if (!symbolInt.isDecoded()) {
-            return Optional.of(symbolInt);
+        if (!symbol.isDecoded()) {
+            return Optional.of(symbol);
         }
         if (!originatorUserId.isDecoded()) {
             return Optional.of(originatorUserId);
         }
-        if (!ordTypeOrderTypeEnum.isDecoded()) {
-            return Optional.of(ordTypeOrderTypeEnum);
+        if (!ordType.isDecoded()) {
+            return Optional.of(ordType);
         }
-        if (!crossIDInt.isDecoded()) {
-            return Optional.of(crossIDInt);
+        if (!crossId.isDecoded()) {
+            return Optional.of(crossId);
         }
-        if (!crossTypeCrossTypeEnum.isDecoded()) {
-            return Optional.of(crossTypeCrossTypeEnum);
+        if (!crossType.isDecoded()) {
+            return Optional.of(crossType);
         }
         if (!tradeType.isDecoded()) {
             return Optional.of(tradeType);
@@ -597,14 +597,14 @@ public final class NewOrderCrossRequestMessage implements Message {
         if (!benchMarkPriceType.isDecoded()) {
             return Optional.of(benchMarkPriceType);
         }
-        if (!timeInForceTimeInForceEnum.isDecoded()) {
-            return Optional.of(timeInForceTimeInForceEnum);
+        if (!timeInForce.isDecoded()) {
+            return Optional.of(timeInForce);
         }
         if (!transactDetails.isDecoded()) {
             return Optional.of(transactDetails);
         }
-        if (!transactTimeUtcTimestamp.isDecoded()) {
-            return Optional.of(transactTimeUtcTimestamp);
+        if (!transactTime.isDecoded()) {
+            return Optional.of(transactTime);
         }
         if (!newOrderCrossRequestMessageNoSidesGroups.isDecoded()) {
             return newOrderCrossRequestMessageNoSidesGroups.failedAt();
@@ -623,13 +623,13 @@ public final class NewOrderCrossRequestMessage implements Message {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "PriceDecimal" -> Optional.of(priceDecimal);
-            case "OrderQtyDecimal" -> Optional.of(orderQtyDecimal);
-            case "SymbolInt" -> Optional.of(symbolInt);
+            case "Price" -> Optional.of(price);
+            case "OrderQty" -> Optional.of(orderQty);
+            case "Symbol" -> Optional.of(symbol);
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "OrdTypeOrderTypeEnum" -> Optional.of(ordTypeOrderTypeEnum);
-            case "CrossIDInt" -> Optional.of(crossIDInt);
-            case "CrossTypeCrossTypeEnum" -> Optional.of(crossTypeCrossTypeEnum);
+            case "OrdType" -> Optional.of(ordType);
+            case "CrossId" -> Optional.of(crossId);
+            case "CrossType" -> Optional.of(crossType);
             case "TradeType" -> Optional.of(tradeType);
             case "ExecInst" -> Optional.of(execInst);
             case "PriceType" -> Optional.of(priceType);
@@ -637,9 +637,9 @@ public final class NewOrderCrossRequestMessage implements Message {
             case "HedgeOnly" -> Optional.of(hedgeOnly);
             case "BenchmarkPrice" -> Optional.of(benchmarkPrice);
             case "BenchMarkPriceType" -> Optional.of(benchMarkPriceType);
-            case "TimeInForceTimeInForceEnum" -> Optional.of(timeInForceTimeInForceEnum);
+            case "TimeInForce" -> Optional.of(timeInForce);
             case "TransactDetails" -> Optional.of(transactDetails);
-            case "TransactTimeUtcTimestamp" -> Optional.of(transactTimeUtcTimestamp);
+            case "TransactTime" -> Optional.of(transactTime);
             default -> Optional.empty();
         };
     }

@@ -44,13 +44,13 @@ import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.GroupCntField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.MaturityDateField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.NumberOfReturnBitfField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.NumberOfReturnBitfieldsField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.OrderQtyLongField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PreventMatchField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.PutOrCallField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.RoutingFirmIdField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.StrikePriceField;
-import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField;
+import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolLongField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.TargetPartyIdField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.fields.TransactionTimeField;
 import omi.cboe.bzxoptions.binaryorderentry.boe.v2_11_115.groups.CrossOrderAcknowledgmentOrderAllocationsEntry;
@@ -202,9 +202,9 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     private final GroupCntField groupCnt = new GroupCntField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Exec Inst
@@ -212,14 +212,14 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     private final ExecInstField execInst = new ExecInstField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      */
-    private final OrderQtyBinaryField orderQtyBinary = new OrderQtyBinaryField();
+    private final OrderQtyLongField orderQtyLong = new OrderQtyLongField();
 
     /**
      * Prevent Match
@@ -309,7 +309,7 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, crossId, auctionId, numberOfReturnBitf, numberOfReturnBitfields, crossOrderAcknowledgmentReturnBitfield1, crossOrderAcknowledgmentReturnBitfield2, crossOrderAcknowledgmentReturnBitfield3, crossOrderAcknowledgmentReturnBitfield4, crossOrderAcknowledgmentReturnBitfield5, crossOrderAcknowledgmentReturnBitfield6, crossOrderAcknowledgmentReturnBitfield7, crossOrderAcknowledgmentReturnBitfield8, crossOrderAcknowledgmentReturnBitfield9, crossOrderAcknowledgmentReturnBitfield10, crossOrderAcknowledgmentReturnBitfield11, crossOrderAcknowledgmentReturnBitfield12, crossOrderAcknowledgmentReturnBitfield13, crossOrderAcknowledgmentReturnBitfield14, crossOrderAcknowledgmentReturnBitfield15, crossOrderAcknowledgmentReturnBitfield16, crossOrderAcknowledgmentReturnBitfield17, crossOrderAcknowledgmentReturnBitfield18, crossOrderAcknowledgmentReturnBitfield19, groupCnt, priceBinaryPrice, execInst, symbolAlphanumeric, orderQtyBinary, preventMatch, maturityDate, strikePrice, putOrCall, attributedQuote, targetPartyId, crossType, crossPrioritization, routingFirmId, clearingOptionalData, equityPartyId, clientIdAttr, frequentTraderId, compression, crossInitiator, crossOnBehalfOfId);
+    private final List<Field> fields = List.of(transactionTime, crossId, auctionId, numberOfReturnBitf, numberOfReturnBitfields, crossOrderAcknowledgmentReturnBitfield1, crossOrderAcknowledgmentReturnBitfield2, crossOrderAcknowledgmentReturnBitfield3, crossOrderAcknowledgmentReturnBitfield4, crossOrderAcknowledgmentReturnBitfield5, crossOrderAcknowledgmentReturnBitfield6, crossOrderAcknowledgmentReturnBitfield7, crossOrderAcknowledgmentReturnBitfield8, crossOrderAcknowledgmentReturnBitfield9, crossOrderAcknowledgmentReturnBitfield10, crossOrderAcknowledgmentReturnBitfield11, crossOrderAcknowledgmentReturnBitfield12, crossOrderAcknowledgmentReturnBitfield13, crossOrderAcknowledgmentReturnBitfield14, crossOrderAcknowledgmentReturnBitfield15, crossOrderAcknowledgmentReturnBitfield16, crossOrderAcknowledgmentReturnBitfield17, crossOrderAcknowledgmentReturnBitfield18, crossOrderAcknowledgmentReturnBitfield19, groupCnt, priceLong, execInst, symbolLong, orderQtyLong, preventMatch, maturityDate, strikePrice, putOrCall, attributedQuote, targetPartyId, crossType, crossPrioritization, routingFirmId, clearingOptionalData, equityPartyId, clientIdAttr, frequentTraderId, compression, crossInitiator, crossOnBehalfOfId);
 
     private byte[] buffer;
 
@@ -541,12 +541,12 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
@@ -559,21 +559,21 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyLong field
      */
-    public OrderQtyBinaryField orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyLongField orderQtyLong() {
+        return orderQtyLong;
     }
 
     /**
@@ -941,13 +941,13 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the PriceBinaryPrice put it on the wire.
+     * Returns whether the fields before the PriceLong put it on the wire.
      *
-     * <p>Decode reads the PriceBinaryPrice where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the PriceLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the PriceBinaryPrice is on the wire
+     * @return true when the PriceLong is on the wire
      */
-    public boolean priceBinaryPricePresent() {
+    public boolean priceLongPresent() {
         return (numberOfReturnBitfields.value() >= 1L) && (crossOrderAcknowledgmentReturnBitfield1Present() && crossOrderAcknowledgmentReturnBitfield1.crossOrderAcknowledgmentReturnBitfield1Price());
     }
 
@@ -963,24 +963,24 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfReturnBitfields.value() >= 2L) && (crossOrderAcknowledgmentReturnBitfield2Present() && crossOrderAcknowledgmentReturnBitfield2.crossOrderAcknowledgmentReturnBitfield2Symbol());
     }
 
     /**
-     * Returns whether the fields before the OrderQtyBinary put it on the wire.
+     * Returns whether the fields before the OrderQtyLong put it on the wire.
      *
-     * <p>Decode reads the OrderQtyBinary where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the OrderQtyLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the OrderQtyBinary is on the wire
+     * @return true when the OrderQtyLong is on the wire
      */
-    public boolean orderQtyBinaryPresent() {
+    public boolean orderQtyLongPresent() {
         return (numberOfReturnBitfields.value() >= 3L) && (crossOrderAcknowledgmentReturnBitfield3Present() && crossOrderAcknowledgmentReturnBitfield3.crossOrderAcknowledgmentReturnBitfield3OrderQty());
     }
 
@@ -1161,7 +1161,7 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != crossOrderAcknowledgmentReturnBitfield1 || crossOrderAcknowledgmentReturnBitfield1Present()) && (field != crossOrderAcknowledgmentReturnBitfield2 || crossOrderAcknowledgmentReturnBitfield2Present()) && (field != crossOrderAcknowledgmentReturnBitfield3 || crossOrderAcknowledgmentReturnBitfield3Present()) && (field != crossOrderAcknowledgmentReturnBitfield4 || crossOrderAcknowledgmentReturnBitfield4Present()) && (field != crossOrderAcknowledgmentReturnBitfield5 || crossOrderAcknowledgmentReturnBitfield5Present()) && (field != crossOrderAcknowledgmentReturnBitfield6 || crossOrderAcknowledgmentReturnBitfield6Present()) && (field != crossOrderAcknowledgmentReturnBitfield7 || crossOrderAcknowledgmentReturnBitfield7Present()) && (field != crossOrderAcknowledgmentReturnBitfield8 || crossOrderAcknowledgmentReturnBitfield8Present()) && (field != crossOrderAcknowledgmentReturnBitfield9 || crossOrderAcknowledgmentReturnBitfield9Present()) && (field != crossOrderAcknowledgmentReturnBitfield10 || crossOrderAcknowledgmentReturnBitfield10Present()) && (field != crossOrderAcknowledgmentReturnBitfield11 || crossOrderAcknowledgmentReturnBitfield11Present()) && (field != crossOrderAcknowledgmentReturnBitfield12 || crossOrderAcknowledgmentReturnBitfield12Present()) && (field != crossOrderAcknowledgmentReturnBitfield13 || crossOrderAcknowledgmentReturnBitfield13Present()) && (field != crossOrderAcknowledgmentReturnBitfield14 || crossOrderAcknowledgmentReturnBitfield14Present()) && (field != crossOrderAcknowledgmentReturnBitfield15 || crossOrderAcknowledgmentReturnBitfield15Present()) && (field != crossOrderAcknowledgmentReturnBitfield16 || crossOrderAcknowledgmentReturnBitfield16Present()) && (field != crossOrderAcknowledgmentReturnBitfield17 || crossOrderAcknowledgmentReturnBitfield17Present()) && (field != crossOrderAcknowledgmentReturnBitfield18 || crossOrderAcknowledgmentReturnBitfield18Present()) && (field != crossOrderAcknowledgmentReturnBitfield19 || crossOrderAcknowledgmentReturnBitfield19Present()) && (field != priceBinaryPrice || priceBinaryPricePresent()) && (field != execInst || execInstPresent()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != orderQtyBinary || orderQtyBinaryPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != strikePrice || strikePricePresent()) && (field != putOrCall || putOrCallPresent()) && (field != attributedQuote || attributedQuotePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != crossType || crossTypePresent()) && (field != crossPrioritization || crossPrioritizationPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != clearingOptionalData || clearingOptionalDataPresent()) && (field != equityPartyId || equityPartyIdPresent()) && (field != clientIdAttr || clientIdAttrPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != compression || compressionPresent()) && (field != crossInitiator || crossInitiatorPresent()) && (field != crossOnBehalfOfId || crossOnBehalfOfIdPresent());
+        return (field != crossOrderAcknowledgmentReturnBitfield1 || crossOrderAcknowledgmentReturnBitfield1Present()) && (field != crossOrderAcknowledgmentReturnBitfield2 || crossOrderAcknowledgmentReturnBitfield2Present()) && (field != crossOrderAcknowledgmentReturnBitfield3 || crossOrderAcknowledgmentReturnBitfield3Present()) && (field != crossOrderAcknowledgmentReturnBitfield4 || crossOrderAcknowledgmentReturnBitfield4Present()) && (field != crossOrderAcknowledgmentReturnBitfield5 || crossOrderAcknowledgmentReturnBitfield5Present()) && (field != crossOrderAcknowledgmentReturnBitfield6 || crossOrderAcknowledgmentReturnBitfield6Present()) && (field != crossOrderAcknowledgmentReturnBitfield7 || crossOrderAcknowledgmentReturnBitfield7Present()) && (field != crossOrderAcknowledgmentReturnBitfield8 || crossOrderAcknowledgmentReturnBitfield8Present()) && (field != crossOrderAcknowledgmentReturnBitfield9 || crossOrderAcknowledgmentReturnBitfield9Present()) && (field != crossOrderAcknowledgmentReturnBitfield10 || crossOrderAcknowledgmentReturnBitfield10Present()) && (field != crossOrderAcknowledgmentReturnBitfield11 || crossOrderAcknowledgmentReturnBitfield11Present()) && (field != crossOrderAcknowledgmentReturnBitfield12 || crossOrderAcknowledgmentReturnBitfield12Present()) && (field != crossOrderAcknowledgmentReturnBitfield13 || crossOrderAcknowledgmentReturnBitfield13Present()) && (field != crossOrderAcknowledgmentReturnBitfield14 || crossOrderAcknowledgmentReturnBitfield14Present()) && (field != crossOrderAcknowledgmentReturnBitfield15 || crossOrderAcknowledgmentReturnBitfield15Present()) && (field != crossOrderAcknowledgmentReturnBitfield16 || crossOrderAcknowledgmentReturnBitfield16Present()) && (field != crossOrderAcknowledgmentReturnBitfield17 || crossOrderAcknowledgmentReturnBitfield17Present()) && (field != crossOrderAcknowledgmentReturnBitfield18 || crossOrderAcknowledgmentReturnBitfield18Present()) && (field != crossOrderAcknowledgmentReturnBitfield19 || crossOrderAcknowledgmentReturnBitfield19Present()) && (field != priceLong || priceLongPresent()) && (field != execInst || execInstPresent()) && (field != symbolLong || symbolLongPresent()) && (field != orderQtyLong || orderQtyLongPresent()) && (field != preventMatch || preventMatchPresent()) && (field != maturityDate || maturityDatePresent()) && (field != strikePrice || strikePricePresent()) && (field != putOrCall || putOrCallPresent()) && (field != attributedQuote || attributedQuotePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != crossType || crossTypePresent()) && (field != crossPrioritization || crossPrioritizationPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != clearingOptionalData || clearingOptionalDataPresent()) && (field != equityPartyId || equityPartyIdPresent()) && (field != clientIdAttr || clientIdAttrPresent()) && (field != frequentTraderId || frequentTraderIdPresent()) && (field != compression || compressionPresent()) && (field != crossInitiator || crossInitiatorPresent()) && (field != crossOnBehalfOfId || crossOnBehalfOfIdPresent());
     }
 
     /**
@@ -1179,7 +1179,7 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
     @Override
     public int byteLength() {
         giveEntryInputs();
-        return MINIMUM_BYTE_LENGTH + (crossOrderAcknowledgmentReturnBitfield1Present() ? CrossOrderAcknowledgmentReturnBitfield1Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield2Present() ? CrossOrderAcknowledgmentReturnBitfield2Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield3Present() ? CrossOrderAcknowledgmentReturnBitfield3Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield4Present() ? CrossOrderAcknowledgmentReturnBitfield4Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield5Present() ? CrossOrderAcknowledgmentReturnBitfield5Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield6Present() ? CrossOrderAcknowledgmentReturnBitfield6Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield7Present() ? CrossOrderAcknowledgmentReturnBitfield7Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield8Present() ? CrossOrderAcknowledgmentReturnBitfield8Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield9Present() ? CrossOrderAcknowledgmentReturnBitfield9Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield10Present() ? CrossOrderAcknowledgmentReturnBitfield10Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield11Present() ? CrossOrderAcknowledgmentReturnBitfield11Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield12Present() ? CrossOrderAcknowledgmentReturnBitfield12Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield13Present() ? CrossOrderAcknowledgmentReturnBitfield13Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield14Present() ? CrossOrderAcknowledgmentReturnBitfield14Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield15Present() ? CrossOrderAcknowledgmentReturnBitfield15Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield16Present() ? CrossOrderAcknowledgmentReturnBitfield16Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield17Present() ? CrossOrderAcknowledgmentReturnBitfield17Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield18Present() ? CrossOrderAcknowledgmentReturnBitfield18Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield19Present() ? CrossOrderAcknowledgmentReturnBitfield19Field.BYTE_LENGTH : 0) + crossOrderAcknowledgmentOrderAllocations.byteLength() + (priceBinaryPricePresent() ? PriceBinaryPriceField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (symbolAlphanumericPresent() ? SymbolAlphanumericField.BYTE_LENGTH : 0) + (orderQtyBinaryPresent() ? OrderQtyBinaryField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (strikePricePresent() ? StrikePriceField.BYTE_LENGTH : 0) + (putOrCallPresent() ? PutOrCallField.BYTE_LENGTH : 0) + (attributedQuotePresent() ? AttributedQuoteField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (crossTypePresent() ? CrossTypeField.BYTE_LENGTH : 0) + (crossPrioritizationPresent() ? CrossPrioritizationField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (clearingOptionalDataPresent() ? ClearingOptionalDataField.BYTE_LENGTH : 0) + (equityPartyIdPresent() ? EquityPartyIdField.BYTE_LENGTH : 0) + (clientIdAttrPresent() ? ClientIdAttrField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (compressionPresent() ? CompressionField.BYTE_LENGTH : 0) + (crossInitiatorPresent() ? CrossInitiatorField.BYTE_LENGTH : 0) + (crossOnBehalfOfIdPresent() ? CrossOnBehalfOfIdField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (crossOrderAcknowledgmentReturnBitfield1Present() ? CrossOrderAcknowledgmentReturnBitfield1Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield2Present() ? CrossOrderAcknowledgmentReturnBitfield2Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield3Present() ? CrossOrderAcknowledgmentReturnBitfield3Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield4Present() ? CrossOrderAcknowledgmentReturnBitfield4Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield5Present() ? CrossOrderAcknowledgmentReturnBitfield5Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield6Present() ? CrossOrderAcknowledgmentReturnBitfield6Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield7Present() ? CrossOrderAcknowledgmentReturnBitfield7Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield8Present() ? CrossOrderAcknowledgmentReturnBitfield8Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield9Present() ? CrossOrderAcknowledgmentReturnBitfield9Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield10Present() ? CrossOrderAcknowledgmentReturnBitfield10Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield11Present() ? CrossOrderAcknowledgmentReturnBitfield11Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield12Present() ? CrossOrderAcknowledgmentReturnBitfield12Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield13Present() ? CrossOrderAcknowledgmentReturnBitfield13Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield14Present() ? CrossOrderAcknowledgmentReturnBitfield14Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield15Present() ? CrossOrderAcknowledgmentReturnBitfield15Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield16Present() ? CrossOrderAcknowledgmentReturnBitfield16Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield17Present() ? CrossOrderAcknowledgmentReturnBitfield17Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield18Present() ? CrossOrderAcknowledgmentReturnBitfield18Field.BYTE_LENGTH : 0) + (crossOrderAcknowledgmentReturnBitfield19Present() ? CrossOrderAcknowledgmentReturnBitfield19Field.BYTE_LENGTH : 0) + crossOrderAcknowledgmentOrderAllocations.byteLength() + (priceLongPresent() ? PriceLongField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (orderQtyLongPresent() ? OrderQtyLongField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (maturityDatePresent() ? MaturityDateField.BYTE_LENGTH : 0) + (strikePricePresent() ? StrikePriceField.BYTE_LENGTH : 0) + (putOrCallPresent() ? PutOrCallField.BYTE_LENGTH : 0) + (attributedQuotePresent() ? AttributedQuoteField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (crossTypePresent() ? CrossTypeField.BYTE_LENGTH : 0) + (crossPrioritizationPresent() ? CrossPrioritizationField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (clearingOptionalDataPresent() ? ClearingOptionalDataField.BYTE_LENGTH : 0) + (equityPartyIdPresent() ? EquityPartyIdField.BYTE_LENGTH : 0) + (clientIdAttrPresent() ? ClientIdAttrField.BYTE_LENGTH : 0) + (frequentTraderIdPresent() ? FrequentTraderIdField.BYTE_LENGTH : 0) + (compressionPresent() ? CompressionField.BYTE_LENGTH : 0) + (crossInitiatorPresent() ? CrossInitiatorField.BYTE_LENGTH : 0) + (crossOnBehalfOfIdPresent() ? CrossOnBehalfOfIdField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -1270,16 +1270,16 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         }
         cursor += 2;
         cursor += crossOrderAcknowledgmentOrderAllocations.byteLength();
-        if (priceBinaryPricePresent()) {
+        if (priceLongPresent()) {
             cursor += 8;
         }
         if (execInstPresent()) {
             cursor += 1;
         }
-        if (symbolAlphanumericPresent()) {
+        if (symbolLongPresent()) {
             cursor += 8;
         }
-        if (orderQtyBinaryPresent()) {
+        if (orderQtyLongPresent()) {
             cursor += 4;
         }
         if (preventMatchPresent()) {
@@ -1563,11 +1563,11 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (priceBinaryPricePresent()) {
-            if (end - cursor < PriceBinaryPriceField.BYTE_LENGTH || !priceBinaryPrice.parse(data, cursor)) {
+        if (priceLongPresent()) {
+            if (end - cursor < PriceLongField.BYTE_LENGTH || !priceLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += PriceBinaryPriceField.BYTE_LENGTH;
+            cursor += PriceLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1581,20 +1581,20 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
         }
-        if (orderQtyBinaryPresent()) {
-            if (end - cursor < OrderQtyBinaryField.BYTE_LENGTH || !orderQtyBinary.parse(data, cursor)) {
+        if (orderQtyLongPresent()) {
+            if (end - cursor < OrderQtyLongField.BYTE_LENGTH || !orderQtyLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += OrderQtyBinaryField.BYTE_LENGTH;
+            cursor += OrderQtyLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1808,17 +1808,17 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         if (crossOrderAcknowledgmentReturnBitfield19Present() != crossOrderAcknowledgmentReturnBitfield19.hasValue()) {
             throw new IllegalStateException(crossOrderAcknowledgmentReturnBitfield19.hasValue() ? "crossOrderAcknowledgmentReturnBitfield19 holds a value the fields before it leave off the wire" : "crossOrderAcknowledgmentReturnBitfield19 holds no value, though the fields before it put it on the wire");
         }
-        if (priceBinaryPricePresent() != priceBinaryPrice.hasValue()) {
-            throw new IllegalStateException(priceBinaryPrice.hasValue() ? "priceBinaryPrice holds a value the fields before it leave off the wire" : "priceBinaryPrice holds no value, though the fields before it put it on the wire");
+        if (priceLongPresent() != priceLong.hasValue()) {
+            throw new IllegalStateException(priceLong.hasValue() ? "priceLong holds a value the fields before it leave off the wire" : "priceLong holds no value, though the fields before it put it on the wire");
         }
         if (execInstPresent() != execInst.hasValue()) {
             throw new IllegalStateException(execInst.hasValue() ? "execInst holds a value the fields before it leave off the wire" : "execInst holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
-        if (orderQtyBinaryPresent() != orderQtyBinary.hasValue()) {
-            throw new IllegalStateException(orderQtyBinary.hasValue() ? "orderQtyBinary holds a value the fields before it leave off the wire" : "orderQtyBinary holds no value, though the fields before it put it on the wire");
+        if (orderQtyLongPresent() != orderQtyLong.hasValue()) {
+            throw new IllegalStateException(orderQtyLong.hasValue() ? "orderQtyLong holds a value the fields before it leave off the wire" : "orderQtyLong holds no value, though the fields before it put it on the wire");
         }
         if (preventMatchPresent() != preventMatch.hasValue()) {
             throw new IllegalStateException(preventMatch.hasValue() ? "preventMatch holds a value the fields before it leave off the wire" : "preventMatch holds no value, though the fields before it put it on the wire");
@@ -1939,17 +1939,17 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         }
         cursor = groupCnt.encode(data, cursor);
         cursor = crossOrderAcknowledgmentOrderAllocations.encode(data, cursor);
-        if (priceBinaryPricePresent()) {
-            cursor = priceBinaryPrice.encode(data, cursor);
+        if (priceLongPresent()) {
+            cursor = priceLong.encode(data, cursor);
         }
         if (execInstPresent()) {
             cursor = execInst.encode(data, cursor);
         }
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
-        if (orderQtyBinaryPresent()) {
-            cursor = orderQtyBinary.encode(data, cursor);
+        if (orderQtyLongPresent()) {
+            cursor = orderQtyLong.encode(data, cursor);
         }
         if (preventMatchPresent()) {
             cursor = preventMatch.encode(data, cursor);
@@ -2151,17 +2151,17 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
         if (!crossOrderAcknowledgmentOrderAllocations.isDecoded()) {
             return Optional.of(crossOrderAcknowledgmentOrderAllocations.failedEntry().flatMap(CrossOrderAcknowledgmentOrderAllocationsEntry::failedAt).orElse(groupCnt));
         }
-        if (priceBinaryPricePresent() && !priceBinaryPrice.isDecoded()) {
-            return Optional.of(priceBinaryPrice);
+        if (priceLongPresent() && !priceLong.isDecoded()) {
+            return Optional.of(priceLong);
         }
         if (execInstPresent() && !execInst.isDecoded()) {
             return Optional.of(execInst);
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
-        if (orderQtyBinaryPresent() && !orderQtyBinary.isDecoded()) {
-            return Optional.of(orderQtyBinary);
+        if (orderQtyLongPresent() && !orderQtyLong.isDecoded()) {
+            return Optional.of(orderQtyLong);
         }
         if (preventMatchPresent() && !preventMatch.isDecoded()) {
             return Optional.of(preventMatch);
@@ -2247,10 +2247,10 @@ public final class CrossOrderAcknowledgmentMessage implements Message {
             case "CrossOrderAcknowledgmentReturnBitfield18" -> Optional.of(crossOrderAcknowledgmentReturnBitfield18);
             case "CrossOrderAcknowledgmentReturnBitfield19" -> Optional.of(crossOrderAcknowledgmentReturnBitfield19);
             case "GroupCnt" -> Optional.of(groupCnt);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
+            case "PriceLong" -> Optional.of(priceLong);
             case "ExecInst" -> Optional.of(execInst);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
+            case "SymbolLong" -> Optional.of(symbolLong);
+            case "OrderQtyLong" -> Optional.of(orderQtyLong);
             case "PreventMatch" -> Optional.of(preventMatch);
             case "MaturityDate" -> Optional.of(maturityDate);
             case "StrikePrice" -> Optional.of(strikePrice);

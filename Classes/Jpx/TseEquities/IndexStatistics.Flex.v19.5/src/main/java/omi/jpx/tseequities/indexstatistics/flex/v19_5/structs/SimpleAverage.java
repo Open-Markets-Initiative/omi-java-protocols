@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SimpleAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.UnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.Field;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.types.GroupEntry;
@@ -37,7 +37,7 @@ public final class SimpleAverage implements GroupEntry {
     /**
      * Indicates the simple average. The unit used for the computation is 1/100 yen (i.e., sen).
      */
-    private final SimpleAverageCField simpleAverageC = new SimpleAverageCField();
+    private final SimpleAverageValueField simpleAverageValue = new SimpleAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -47,7 +47,7 @@ public final class SimpleAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, simpleAverageC, sign);
+    private final List<Field> fields = List.of(unitFlag, simpleAverageValue, sign);
 
     private byte[] buffer;
 
@@ -65,10 +65,10 @@ public final class SimpleAverage implements GroupEntry {
     /**
      * Indicates the simple average. The unit used for the computation is 1/100 yen (i.e., sen).
      *
-     * @return the SimpleAverageC field
+     * @return the SimpleAverageValue field
      */
-    public SimpleAverageCField simpleAverageC() {
-        return simpleAverageC;
+    public SimpleAverageValueField simpleAverageValue() {
+        return simpleAverageValue;
     }
 
     /**
@@ -121,10 +121,10 @@ public final class SimpleAverage implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!simpleAverageC.parse(data, cursor)) {
+        if (!simpleAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += SimpleAverageCField.BYTE_LENGTH;
+        cursor += SimpleAverageValueField.BYTE_LENGTH;
         return sign.parse(data, cursor);
     }
 
@@ -133,7 +133,7 @@ public final class SimpleAverage implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = simpleAverageC.encode(data, cursor);
+        cursor = simpleAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         return cursor;
     }
@@ -216,7 +216,7 @@ public final class SimpleAverage implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "SimpleAverageC" -> Optional.of(simpleAverageC);
+            case "SimpleAverageValue" -> Optional.of(simpleAverageValue);
             case "Sign" -> Optional.of(sign);
             default -> Optional.empty();
         };

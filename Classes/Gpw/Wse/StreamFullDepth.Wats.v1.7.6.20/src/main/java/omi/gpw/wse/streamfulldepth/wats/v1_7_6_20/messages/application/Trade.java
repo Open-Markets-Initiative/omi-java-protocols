@@ -26,7 +26,6 @@ import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.MmtTradingModeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.MmtTransactionCategoryField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.NoTradesField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.NominalCurrencyField;
-import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.NominalValueValueField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.OpeningPriceField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.PctChangeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.PriceCurrencyField;
@@ -35,10 +34,11 @@ import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.PriceNotationField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.PublicationTimestampField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.QuantityField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.SettlementDateField;
-import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.SettlementValueValueField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TotalValueField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TotalVolumeField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradeIdField;
+import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradeNominalValueField;
+import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradeSettlementValueField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradeToBeClearedField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.TradingTimestampField;
 import omi.gpw.wse.streamfulldepth.wats.v1_7_6_20.fields.VwapField;
@@ -72,7 +72,7 @@ public final class Trade implements Message {
     /**
      * Settlement value
      */
-    private final SettlementValueValueField settlementValueValue = new SettlementValueValueField();
+    private final TradeSettlementValueField tradeSettlementValue = new TradeSettlementValueField();
 
     /**
      * Settlement date
@@ -107,7 +107,7 @@ public final class Trade implements Message {
     /**
      * Nominal value
      */
-    private final NominalValueValueField nominalValueValue = new NominalValueValueField();
+    private final TradeNominalValueField tradeNominalValue = new TradeNominalValueField();
 
     /**
      * Nominal currency
@@ -247,7 +247,7 @@ public final class Trade implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(instrumentId), List.<Field>of(settlementValueValue), List.<Field>of(settlementDate), List.<Field>of(tradingTimestamp), publicProductIdentification.fields(), List.<Field>of(price), List.<Field>of(priceCurrency), List.<Field>of(priceNotation), List.<Field>of(quantity), List.<Field>of(nominalValueValue), List.<Field>of(nominalCurrency), List.<Field>of(mic), List.<Field>of(publicationTimestamp), List.<Field>of(tradeId), List.<Field>of(tradeToBeCleared), List.<Field>of(pctChange), List.<Field>of(vwap), List.<Field>of(noTrades), List.<Field>of(totalVolume), List.<Field>of(totalValue), List.<Field>of(openingPrice), List.<Field>of(maxPrice), List.<Field>of(minPrice), List.<Field>of(mmtMarketMechanism), List.<Field>of(mmtTradingMode), List.<Field>of(mmtTransactionCategory), List.<Field>of(mmtNegotiationIndicator), List.<Field>of(mmtAgencyCrossTradeIndicator), List.<Field>of(mmtModificationIndicator), List.<Field>of(mmtBenchmarkReferencePriceIndicator), List.<Field>of(mmtSpecialDividendIndicator), List.<Field>of(mmtOffBookAutomatedIndicator), List.<Field>of(mmtOrdinaryTradeIndicator), List.<Field>of(mmtAlgorithmicIndicator), List.<Field>of(mmtPostTradeDeferralReason), List.<Field>of(mmtPostTradeDeferralType)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(instrumentId), List.<Field>of(tradeSettlementValue), List.<Field>of(settlementDate), List.<Field>of(tradingTimestamp), publicProductIdentification.fields(), List.<Field>of(price), List.<Field>of(priceCurrency), List.<Field>of(priceNotation), List.<Field>of(quantity), List.<Field>of(tradeNominalValue), List.<Field>of(nominalCurrency), List.<Field>of(mic), List.<Field>of(publicationTimestamp), List.<Field>of(tradeId), List.<Field>of(tradeToBeCleared), List.<Field>of(pctChange), List.<Field>of(vwap), List.<Field>of(noTrades), List.<Field>of(totalVolume), List.<Field>of(totalValue), List.<Field>of(openingPrice), List.<Field>of(maxPrice), List.<Field>of(minPrice), List.<Field>of(mmtMarketMechanism), List.<Field>of(mmtTradingMode), List.<Field>of(mmtTransactionCategory), List.<Field>of(mmtNegotiationIndicator), List.<Field>of(mmtAgencyCrossTradeIndicator), List.<Field>of(mmtModificationIndicator), List.<Field>of(mmtBenchmarkReferencePriceIndicator), List.<Field>of(mmtSpecialDividendIndicator), List.<Field>of(mmtOffBookAutomatedIndicator), List.<Field>of(mmtOrdinaryTradeIndicator), List.<Field>of(mmtAlgorithmicIndicator), List.<Field>of(mmtPostTradeDeferralReason), List.<Field>of(mmtPostTradeDeferralType)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -265,10 +265,10 @@ public final class Trade implements Message {
     /**
      * Settlement value
      *
-     * @return the SettlementValueValue field
+     * @return the TradeSettlementValue field
      */
-    public SettlementValueValueField settlementValueValue() {
-        return settlementValueValue;
+    public TradeSettlementValueField tradeSettlementValue() {
+        return tradeSettlementValue;
     }
 
     /**
@@ -328,10 +328,10 @@ public final class Trade implements Message {
     /**
      * Nominal value
      *
-     * @return the NominalValueValue field
+     * @return the TradeNominalValue field
      */
-    public NominalValueValueField nominalValueValue() {
-        return nominalValueValue;
+    public TradeNominalValueField tradeNominalValue() {
+        return tradeNominalValue;
     }
 
     /**
@@ -628,10 +628,10 @@ public final class Trade implements Message {
             return false;
         }
         cursor += InstrumentIdField.BYTE_LENGTH;
-        if (!settlementValueValue.parse(data, cursor)) {
+        if (!tradeSettlementValue.parse(data, cursor)) {
             return false;
         }
-        cursor += SettlementValueValueField.BYTE_LENGTH;
+        cursor += TradeSettlementValueField.BYTE_LENGTH;
         if (!settlementDate.parse(data, cursor)) {
             return false;
         }
@@ -660,10 +660,10 @@ public final class Trade implements Message {
             return false;
         }
         cursor += QuantityField.BYTE_LENGTH;
-        if (!nominalValueValue.parse(data, cursor)) {
+        if (!tradeNominalValue.parse(data, cursor)) {
             return false;
         }
-        cursor += NominalValueValueField.BYTE_LENGTH;
+        cursor += TradeNominalValueField.BYTE_LENGTH;
         if (!nominalCurrency.parse(data, cursor)) {
             return false;
         }
@@ -772,7 +772,7 @@ public final class Trade implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = instrumentId.encode(data, cursor);
-        cursor = settlementValueValue.encode(data, cursor);
+        cursor = tradeSettlementValue.encode(data, cursor);
         cursor = settlementDate.encode(data, cursor);
         cursor = tradingTimestamp.encode(data, cursor);
         cursor = publicProductIdentification.encode(data, cursor);
@@ -780,7 +780,7 @@ public final class Trade implements Message {
         cursor = priceCurrency.encode(data, cursor);
         cursor = priceNotation.encode(data, cursor);
         cursor = quantity.encode(data, cursor);
-        cursor = nominalValueValue.encode(data, cursor);
+        cursor = tradeNominalValue.encode(data, cursor);
         cursor = nominalCurrency.encode(data, cursor);
         cursor = mic.encode(data, cursor);
         cursor = publicationTimestamp.encode(data, cursor);
@@ -889,14 +889,14 @@ public final class Trade implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "InstrumentId" -> Optional.of(instrumentId);
-            case "SettlementValueValue" -> Optional.of(settlementValueValue);
+            case "TradeSettlementValue" -> Optional.of(tradeSettlementValue);
             case "SettlementDate" -> Optional.of(settlementDate);
             case "TradingTimestamp" -> Optional.of(tradingTimestamp);
             case "Price" -> Optional.of(price);
             case "PriceCurrency" -> Optional.of(priceCurrency);
             case "PriceNotation" -> Optional.of(priceNotation);
             case "Quantity" -> Optional.of(quantity);
-            case "NominalValueValue" -> Optional.of(nominalValueValue);
+            case "TradeNominalValue" -> Optional.of(tradeNominalValue);
             case "NominalCurrency" -> Optional.of(nominalCurrency);
             case "Mic" -> Optional.of(mic);
             case "PublicationTimestamp" -> Optional.of(publicationTimestamp);

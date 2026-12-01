@@ -42,7 +42,7 @@ public final class TradeReport implements Message {
     private static final int[] PADDING = { 36, 4 };
 
     /**
-     * Security Id
+     * Unique instrument identifier
      */
     private final SecurityIdField securityId = new SecurityIdField();
 
@@ -57,7 +57,7 @@ public final class TradeReport implements Message {
     private final TrdMatchIdField trdMatchId = new TrdMatchIdField();
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      */
     private final LastQtyField lastQty = new LastQtyField();
 
@@ -96,7 +96,7 @@ public final class TradeReport implements Message {
     private boolean decoded;
 
     /**
-     * Security Id
+     * Unique instrument identifier
      *
      * @return the SecurityId field
      */
@@ -123,7 +123,7 @@ public final class TradeReport implements Message {
     }
 
     /**
-     * Last Qty
+     * Total executed matched quantity of this match event
      *
      * @return the LastQty field
      */

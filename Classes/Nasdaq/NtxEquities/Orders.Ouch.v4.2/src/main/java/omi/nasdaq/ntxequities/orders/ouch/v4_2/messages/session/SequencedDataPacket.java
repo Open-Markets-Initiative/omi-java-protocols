@@ -10,7 +10,7 @@ import omi.nasdaq.ntxequities.orders.ouch.v4_2.dispatch.SequencedMessageDispatch
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.enums.SequencedMessageType;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.fields.SequencedMessageTypeField;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AcceptedMessage;
-import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCanceledMessage;
+import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.AiqCancelledMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.BrokenTradeMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelPendingMessage;
 import omi.nasdaq.ntxequities.orders.ouch.v4_2.messages.application.CancelRejectMessage;
@@ -181,8 +181,8 @@ public final class SequencedDataPacket implements Message {
             sequencedMessageType.value(SequencedMessageType.REPLACED_MESSAGE);
         } else if (sequencedMessage instanceof CanceledMessage) {
             sequencedMessageType.value(SequencedMessageType.CANCELED_MESSAGE);
-        } else if (sequencedMessage instanceof AiqCanceledMessage) {
-            sequencedMessageType.value(SequencedMessageType.AIQ_CANCELED_MESSAGE);
+        } else if (sequencedMessage instanceof AiqCancelledMessage) {
+            sequencedMessageType.value(SequencedMessageType.AIQ_CANCELLED_MESSAGE);
         } else if (sequencedMessage instanceof ExecutedMessage) {
             sequencedMessageType.value(SequencedMessageType.EXECUTED_MESSAGE);
         } else if (sequencedMessage instanceof BrokenTradeMessage) {

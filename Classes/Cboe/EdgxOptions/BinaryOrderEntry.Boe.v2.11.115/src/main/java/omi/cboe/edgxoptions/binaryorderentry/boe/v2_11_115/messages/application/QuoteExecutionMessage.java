@@ -20,7 +20,7 @@ import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.OrderIdField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.QuoteUpdateIdField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SideField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SubLiquidityIndicatoField;
-import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField2;
+import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.SymbolShortField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.fields.TransactionTimeField;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.types.Field;
 import omi.cboe.edgxoptions.binaryorderentry.boe.v2_11_115.types.Message;
@@ -66,7 +66,7 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * Cboe native identifier
      */
-    private final SymbolAlphanumericField2 symbolAlphanumeric = new SymbolAlphanumericField2();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Clearing Firm
@@ -126,7 +126,7 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, execId, symbolAlphanumeric, clearingFirm, lastShares, lastPx, leavesQty, contraTrader, contraCapacity, side, baseLiquidityIndicat, subLiquidityIndicato, feeCode, marketingFeeCode);
+    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, execId, symbolShort, clearingFirm, lastShares, lastPx, leavesQty, contraTrader, contraCapacity, side, baseLiquidityIndicat, subLiquidityIndicato, feeCode, marketingFeeCode);
 
     private byte[] buffer;
 
@@ -171,10 +171,10 @@ public final class QuoteExecutionMessage implements Message {
     /**
      * Cboe native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField2 symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -339,10 +339,10 @@ public final class QuoteExecutionMessage implements Message {
             return false;
         }
         cursor += ExecIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField2.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
@@ -394,7 +394,7 @@ public final class QuoteExecutionMessage implements Message {
         cursor = quoteUpdateId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
         cursor = execId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = clearingFirm.encode(data, cursor);
         cursor = lastShares.encode(data, cursor);
         cursor = lastPx.encode(data, cursor);
@@ -490,7 +490,7 @@ public final class QuoteExecutionMessage implements Message {
             case "QuoteUpdateId" -> Optional.of(quoteUpdateId);
             case "OrderId" -> Optional.of(orderId);
             case "ExecId" -> Optional.of(execId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "LastShares" -> Optional.of(lastShares);
             case "LastPx" -> Optional.of(lastPx);

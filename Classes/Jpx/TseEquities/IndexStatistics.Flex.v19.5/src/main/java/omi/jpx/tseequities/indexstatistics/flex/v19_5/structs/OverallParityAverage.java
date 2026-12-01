@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonCField;
-import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ParityAverageCField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.DayOnDayComparisonField;
+import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.ParityAverageValueField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondSignField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SecondUnitFlagField;
 import omi.jpx.tseequities.indexstatistics.flex.v19_5.fields.SignField;
@@ -40,7 +40,7 @@ public final class OverallParityAverage implements GroupEntry {
     /**
      * Indicates the parity average. The unit used for the computation is 1/100 points.
      */
-    private final ParityAverageCField parityAverageC = new ParityAverageCField();
+    private final ParityAverageValueField parityAverageValue = new ParityAverageValueField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -55,7 +55,7 @@ public final class OverallParityAverage implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      */
-    private final DayOnDayComparisonCField dayOnDayComparisonC = new DayOnDayComparisonCField();
+    private final DayOnDayComparisonField dayOnDayComparison = new DayOnDayComparisonField();
 
     /**
      * Indicates the sign of Day-on-day comparison.
@@ -65,7 +65,7 @@ public final class OverallParityAverage implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(unitFlag, parityAverageC, sign, secondUnitFlag, dayOnDayComparisonC, secondSign);
+    private final List<Field> fields = List.of(unitFlag, parityAverageValue, sign, secondUnitFlag, dayOnDayComparison, secondSign);
 
     private byte[] buffer;
 
@@ -83,10 +83,10 @@ public final class OverallParityAverage implements GroupEntry {
     /**
      * Indicates the parity average. The unit used for the computation is 1/100 points.
      *
-     * @return the ParityAverageC field
+     * @return the ParityAverageValue field
      */
-    public ParityAverageCField parityAverageC() {
-        return parityAverageC;
+    public ParityAverageValueField parityAverageValue() {
+        return parityAverageValue;
     }
 
     /**
@@ -110,10 +110,10 @@ public final class OverallParityAverage implements GroupEntry {
     /**
      * Indicates the change in the total market value (after adjustment) from the previous day.
      *
-     * @return the DayOnDayComparisonC field
+     * @return the DayOnDayComparison field
      */
-    public DayOnDayComparisonCField dayOnDayComparisonC() {
-        return dayOnDayComparisonC;
+    public DayOnDayComparisonField dayOnDayComparison() {
+        return dayOnDayComparison;
     }
 
     /**
@@ -166,10 +166,10 @@ public final class OverallParityAverage implements GroupEntry {
             return false;
         }
         cursor += UnitFlagField.BYTE_LENGTH;
-        if (!parityAverageC.parse(data, cursor)) {
+        if (!parityAverageValue.parse(data, cursor)) {
             return false;
         }
-        cursor += ParityAverageCField.BYTE_LENGTH;
+        cursor += ParityAverageValueField.BYTE_LENGTH;
         if (!sign.parse(data, cursor)) {
             return false;
         }
@@ -178,10 +178,10 @@ public final class OverallParityAverage implements GroupEntry {
             return false;
         }
         cursor += SecondUnitFlagField.BYTE_LENGTH;
-        if (!dayOnDayComparisonC.parse(data, cursor)) {
+        if (!dayOnDayComparison.parse(data, cursor)) {
             return false;
         }
-        cursor += DayOnDayComparisonCField.BYTE_LENGTH;
+        cursor += DayOnDayComparisonField.BYTE_LENGTH;
         return secondSign.parse(data, cursor);
     }
 
@@ -190,10 +190,10 @@ public final class OverallParityAverage implements GroupEntry {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = unitFlag.encode(data, cursor);
-        cursor = parityAverageC.encode(data, cursor);
+        cursor = parityAverageValue.encode(data, cursor);
         cursor = sign.encode(data, cursor);
         cursor = secondUnitFlag.encode(data, cursor);
-        cursor = dayOnDayComparisonC.encode(data, cursor);
+        cursor = dayOnDayComparison.encode(data, cursor);
         cursor = secondSign.encode(data, cursor);
         return cursor;
     }
@@ -276,10 +276,10 @@ public final class OverallParityAverage implements GroupEntry {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "UnitFlag" -> Optional.of(unitFlag);
-            case "ParityAverageC" -> Optional.of(parityAverageC);
+            case "ParityAverageValue" -> Optional.of(parityAverageValue);
             case "Sign" -> Optional.of(sign);
             case "SecondUnitFlag" -> Optional.of(secondUnitFlag);
-            case "DayOnDayComparisonC" -> Optional.of(dayOnDayComparisonC);
+            case "DayOnDayComparison" -> Optional.of(dayOnDayComparison);
             case "SecondSign" -> Optional.of(secondSign);
             default -> Optional.empty();
         };

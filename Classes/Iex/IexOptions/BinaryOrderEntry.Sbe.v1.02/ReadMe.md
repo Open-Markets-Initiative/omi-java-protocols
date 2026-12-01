@@ -80,8 +80,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `TradeBustCorrectMessage` | `messages.application` |  | 86 |
 | `UnderlyingRefDataMessage` | `messages.application` |  | 25 |
 | `UnsolicitedModifyAckMessage` | `messages.application` |  | 67 |
-| `ClientHeartbeatMessage` | `messages.application` |  | 0 |
-| `LogoutRequestMessage` | `messages.application` |  | 0 |
+| `ClientHeartbeatMessage` | `messages.session` |  | 0 |
+| `LogoutRequestMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

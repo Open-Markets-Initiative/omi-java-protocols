@@ -6,8 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.fields.ReservedField;
-import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolShortField;
+import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.fields.SymbolLongField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.fields.TimeOffsetField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.fields.TradingStatusField;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.types.Field;
@@ -24,12 +23,19 @@ public final class TradingStatusMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 14;
+    public static final int BYTE_LENGTH = 16;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Trading Status Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 13, 3 };
 
     /**
      * Nanosecond offset from last unit timestamp
@@ -39,7 +45,7 @@ public final class TradingStatusMessage implements Message {
     /**
      * Symbol
      */
-    private final SymbolShortField symbolShort = new SymbolShortField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Trading Status
@@ -47,14 +53,9 @@ public final class TradingStatusMessage implements Message {
     private final TradingStatusField tradingStatus = new TradingStatusField();
 
     /**
-     * Reserved
-     */
-    private final ReservedField reserved = new ReservedField();
-
-    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolShort, tradingStatus, reserved);
+    private final List<Field> fields = List.of(timeOffset, symbolLong, tradingStatus);
 
     private byte[] buffer;
 
@@ -72,10 +73,10 @@ public final class TradingStatusMessage implements Message {
     /**
      * Symbol
      *
-     * @return the SymbolShort field
+     * @return the SymbolLong field
      */
-    public SymbolShortField symbolShort() {
-        return symbolShort;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -85,15 +86,6 @@ public final class TradingStatusMessage implements Message {
      */
     public TradingStatusField tradingStatus() {
         return tradingStatus;
-    }
-
-    /**
-     * Reserved
-     *
-     * @return the Reserved field
-     */
-    public ReservedField reserved() {
-        return reserved;
     }
 
     @Override
@@ -114,7 +106,7 @@ public final class TradingStatusMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -147,15 +139,16 @@ public final class TradingStatusMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!symbolShort.parse(data, cursor)) {
+        if (!symbolLong.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolShortField.BYTE_LENGTH;
+        cursor += SymbolLongField.BYTE_LENGTH;
         if (!tradingStatus.parse(data, cursor)) {
             return false;
         }
         cursor += TradingStatusField.BYTE_LENGTH;
-        return reserved.parse(data, cursor);
+
+        return true;
     }
 
     @Override
@@ -163,9 +156,14 @@ public final class TradingStatusMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = symbolShort.encode(data, cursor);
+        cursor = symbolLong.encode(data, cursor);
         cursor = tradingStatus.encode(data, cursor);
-        cursor = reserved.encode(data, cursor);
+        if (buffer != null && buffer.length >= 16) {
+            System.arraycopy(buffer, 13, data, cursor, 3); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 3, (byte) 0); // padding
+        }
+        cursor += 3;
         return cursor;
     }
 
@@ -247,9 +245,8 @@ public final class TradingStatusMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "SymbolShort" -> Optional.of(symbolShort);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "TradingStatus" -> Optional.of(tradingStatus);
-            case "Reserved" -> Optional.of(reserved);
             default -> Optional.empty();
         };
     }

@@ -53,8 +53,8 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `SubsessionLeaveMessage` | `messages.application` |  | 8 |
 | `SubsessionLeaveResponseMessage` | `messages.application` |  | 9 |
 | `TerminateMessage` | `messages.application` |  | 1 |
-| `ClientHeartbeatMessage` | `messages.application` |  | 0 |
-| `LogoutRequestMessage` | `messages.application` |  | 0 |
+| `ClientHeartbeatMessage` | `messages.session` |  | 0 |
+| `LogoutRequestMessage` | `messages.session` |  | 0 |
 
 ## Verification
 

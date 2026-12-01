@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.CboeTradeFlagsField;
-import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsLongField;
+import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ContractsExtendedField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.CurrencyField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.ExecutionVenueField;
 import omi.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_11.fields.PriceField;
@@ -46,7 +46,7 @@ public final class TradeExtendedMessage implements Message {
     /**
      * Number of contracts executed
      */
-    private final ContractsLongField contractsLong = new ContractsLongField();
+    private final ContractsExtendedField contractsExtended = new ContractsExtendedField();
 
     /**
      * Symbol
@@ -91,7 +91,7 @@ public final class TradeExtendedMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(contractsLong), List.<Field>of(symbolLong), List.<Field>of(price), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), List.<Field>of(cboeTradeFlags), extendedTradeFlags.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(timeOffset), List.<Field>of(contractsExtended), List.<Field>of(symbolLong), List.<Field>of(price), List.<Field>of(tradeId), List.<Field>of(tradeTimestamp), List.<Field>of(executionVenue), List.<Field>of(currency), List.<Field>of(cboeTradeFlags), extendedTradeFlags.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -109,10 +109,10 @@ public final class TradeExtendedMessage implements Message {
     /**
      * Number of contracts executed
      *
-     * @return the ContractsLong field
+     * @return the ContractsExtended field
      */
-    public ContractsLongField contractsLong() {
-        return contractsLong;
+    public ContractsExtendedField contractsExtended() {
+        return contractsExtended;
     }
 
     /**
@@ -210,7 +210,7 @@ public final class TradeExtendedMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(tradeTimestamp.value());
     }
 
     @Override
@@ -238,10 +238,10 @@ public final class TradeExtendedMessage implements Message {
             return false;
         }
         cursor += TimeOffsetField.BYTE_LENGTH;
-        if (!contractsLong.parse(data, cursor)) {
+        if (!contractsExtended.parse(data, cursor)) {
             return false;
         }
-        cursor += ContractsLongField.BYTE_LENGTH;
+        cursor += ContractsExtendedField.BYTE_LENGTH;
         if (!symbolLong.parse(data, cursor)) {
             return false;
         }
@@ -278,7 +278,7 @@ public final class TradeExtendedMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
-        cursor = contractsLong.encode(data, cursor);
+        cursor = contractsExtended.encode(data, cursor);
         cursor = symbolLong.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
@@ -369,7 +369,7 @@ public final class TradeExtendedMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
-            case "ContractsLong" -> Optional.of(contractsLong);
+            case "ContractsExtended" -> Optional.of(contractsExtended);
             case "SymbolLong" -> Optional.of(symbolLong);
             case "Price" -> Optional.of(price);
             case "TradeId" -> Optional.of(tradeId);

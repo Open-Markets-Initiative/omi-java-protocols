@@ -4,8 +4,8 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
-import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.application.AdminHeartbeat;
 import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.application.MdIncrementalRefreshBtec;
+import omi.cme.brokertec.ustreasury.sbe.v10_1.messages.session.AdminHeartbeat;
 import omi.cme.brokertec.ustreasury.sbe.v10_1.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

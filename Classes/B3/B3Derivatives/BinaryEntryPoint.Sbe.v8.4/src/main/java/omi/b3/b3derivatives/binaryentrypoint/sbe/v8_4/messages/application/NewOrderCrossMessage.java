@@ -8,10 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.CrossIdField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.CrossPrioritizationField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.CrossTypeField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.CrossedIndicatorField;
-import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.CrossidField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.EnteringTraderField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.ExecutingTraderOptionalField;
 import omi.b3.b3derivatives.binaryentrypoint.sbe.v8_4.fields.MaxSweepQtyField;
@@ -53,7 +53,7 @@ public final class NewOrderCrossMessage implements Message {
     /**
      * crossID
      */
-    private final CrossidField crossid = new CrossidField();
+    private final CrossIdField crossId = new CrossIdField();
 
     /**
      * senderLocation
@@ -128,7 +128,7 @@ public final class NewOrderCrossMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(inboundBusinessHeader.fields(), List.<Field>of(ordTypeCrossOrdTypeOptional), List.<Field>of(crossid), List.<Field>of(senderLocation), List.<Field>of(enteringTrader), List.<Field>of(executingTraderOptional), List.<Field>of(securityId), List.<Field>of(orderQty), List.<Field>of(priceOptional), List.<Field>of(crossedIndicator), List.<Field>of(crossType), List.<Field>of(crossPrioritization), List.<Field>of(maxSweepQty), deskId.fields(), memo.fields()).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(inboundBusinessHeader.fields(), List.<Field>of(ordTypeCrossOrdTypeOptional), List.<Field>of(crossId), List.<Field>of(senderLocation), List.<Field>of(enteringTrader), List.<Field>of(executingTraderOptional), List.<Field>of(securityId), List.<Field>of(orderQty), List.<Field>of(priceOptional), List.<Field>of(crossedIndicator), List.<Field>of(crossType), List.<Field>of(crossPrioritization), List.<Field>of(maxSweepQty), deskId.fields(), memo.fields()).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -146,10 +146,10 @@ public final class NewOrderCrossMessage implements Message {
     /**
      * crossID
      *
-     * @return the Crossid field
+     * @return the CrossId field
      */
-    public CrossidField crossid() {
-        return crossid;
+    public CrossIdField crossId() {
+        return crossId;
     }
 
     /**
@@ -369,10 +369,10 @@ public final class NewOrderCrossMessage implements Message {
         }
         cursor += OrdTypeCrossOrdTypeOptionalField.BYTE_LENGTH;
         cursor += 1; // padding
-        if (!crossid.parse(data, cursor)) {
+        if (!crossId.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossidField.BYTE_LENGTH;
+        cursor += CrossIdField.BYTE_LENGTH;
         if (!senderLocation.parse(data, cursor)) {
             return false;
         }
@@ -447,7 +447,7 @@ public final class NewOrderCrossMessage implements Message {
             Arrays.fill(data, cursor, cursor + 1, (byte) 0); // padding
         }
         cursor += 1;
-        cursor = crossid.encode(data, cursor);
+        cursor = crossId.encode(data, cursor);
         cursor = senderLocation.encode(data, cursor);
         cursor = enteringTrader.encode(data, cursor);
         cursor = executingTraderOptional.encode(data, cursor);
@@ -544,8 +544,8 @@ public final class NewOrderCrossMessage implements Message {
         if (!ordTypeCrossOrdTypeOptional.isDecoded()) {
             return Optional.of(ordTypeCrossOrdTypeOptional);
         }
-        if (!crossid.isDecoded()) {
-            return Optional.of(crossid);
+        if (!crossId.isDecoded()) {
+            return Optional.of(crossId);
         }
         if (!senderLocation.isDecoded()) {
             return Optional.of(senderLocation);
@@ -598,7 +598,7 @@ public final class NewOrderCrossMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OrdTypeCrossOrdTypeOptional" -> Optional.of(ordTypeCrossOrdTypeOptional);
-            case "Crossid" -> Optional.of(crossid);
+            case "CrossId" -> Optional.of(crossId);
             case "SenderLocation" -> Optional.of(senderLocation);
             case "EnteringTrader" -> Optional.of(enteringTrader);
             case "ExecutingTraderOptional" -> Optional.of(executingTraderOptional);

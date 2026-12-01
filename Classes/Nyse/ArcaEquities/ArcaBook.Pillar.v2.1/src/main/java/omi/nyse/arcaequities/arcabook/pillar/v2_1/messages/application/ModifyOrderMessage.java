@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.ModifyReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.OrderIdgtcIndicatorField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.PriceField;
-import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.ReasonCodeField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SideField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SourceTimeNsField;
 import omi.nyse.arcaequities.arcabook.pillar.v2_1.fields.SymbolIndexField;
@@ -79,12 +79,12 @@ public final class ModifyOrderMessage implements Message {
     /**
      * Modify Reason
      */
-    private final ReasonCodeField reasonCode = new ReasonCodeField();
+    private final ModifyReasonCodeField modifyReasonCode = new ModifyReasonCodeField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, price, volume, side, orderIdgtcIndicator, reasonCode);
+    private final List<Field> fields = List.of(sourceTimeNs, symbolIndex, symbolSeqNum, orderId, price, volume, side, orderIdgtcIndicator, modifyReasonCode);
 
     private byte[] buffer;
 
@@ -165,10 +165,10 @@ public final class ModifyOrderMessage implements Message {
     /**
      * Modify Reason
      *
-     * @return the ReasonCode field
+     * @return the ModifyReasonCode field
      */
-    public ReasonCodeField reasonCode() {
-        return reasonCode;
+    public ModifyReasonCodeField modifyReasonCode() {
+        return modifyReasonCode;
     }
 
     @Override
@@ -250,7 +250,7 @@ public final class ModifyOrderMessage implements Message {
             return false;
         }
         cursor += OrderIdgtcIndicatorField.BYTE_LENGTH;
-        return reasonCode.parse(data, cursor);
+        return modifyReasonCode.parse(data, cursor);
     }
 
     @Override
@@ -265,7 +265,7 @@ public final class ModifyOrderMessage implements Message {
         cursor = volume.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = orderIdgtcIndicator.encode(data, cursor);
-        cursor = reasonCode.encode(data, cursor);
+        cursor = modifyReasonCode.encode(data, cursor);
         return cursor;
     }
 
@@ -354,7 +354,7 @@ public final class ModifyOrderMessage implements Message {
             case "Volume" -> Optional.of(volume);
             case "Side" -> Optional.of(side);
             case "OrderIdgtcIndicator" -> Optional.of(orderIdgtcIndicator);
-            case "ReasonCode" -> Optional.of(reasonCode);
+            case "ModifyReasonCode" -> Optional.of(modifyReasonCode);
             default -> Optional.empty();
         };
     }

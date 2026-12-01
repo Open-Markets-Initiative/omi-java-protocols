@@ -63,7 +63,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `ModifyOrderResponseMessage` | `messages.application` |  | 87 |
 | `NewOrderNotificationMessage` | `messages.application` |  | 137 |
 | `NewOrderRequestMessage` | `messages.application` |  | 129 |
-| `NewOrderResponseMessage` | `messages.application` |  | 76 |
+| `NewOrderResponseMessage` | `messages.application` |  | 67 |
 | `OrderPriceUpdateNotificationMessage` | `messages.application` |  | 58 |
 | `ReserveOrderReplenishmentNotificationMessage` | `messages.application` |  | 42 |
 | `RetransmissionRequest` | `messages.session` | `'a'` | 16 |

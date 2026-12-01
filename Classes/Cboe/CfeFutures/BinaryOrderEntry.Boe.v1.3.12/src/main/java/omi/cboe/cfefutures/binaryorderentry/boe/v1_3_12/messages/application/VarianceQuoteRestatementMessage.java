@@ -11,7 +11,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ClearingSizeField
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ClearingSymbolField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ExecIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.QuoteUpdateIdField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolShortField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TransactionTimeField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Message;
@@ -59,7 +59,7 @@ public final class VarianceQuoteRestatementMessage implements Message {
     /**
      * CFE native identifier
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Clearing Symbol
@@ -79,7 +79,7 @@ public final class VarianceQuoteRestatementMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, execId, symbolAlphanumeric, clearingSymbol, clearingPrice, clearingSize);
+    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, execId, symbolShort, clearingSymbol, clearingPrice, clearingSize);
 
     private byte[] buffer;
 
@@ -115,10 +115,10 @@ public final class VarianceQuoteRestatementMessage implements Message {
     /**
      * CFE native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -207,10 +207,10 @@ public final class VarianceQuoteRestatementMessage implements Message {
             return false;
         }
         cursor += ExecIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!clearingSymbol.parse(data, cursor)) {
             return false;
         }
@@ -234,7 +234,7 @@ public final class VarianceQuoteRestatementMessage implements Message {
         cursor = transactionTime.encode(data, cursor);
         cursor = quoteUpdateId.encode(data, cursor);
         cursor = execId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = clearingSymbol.encode(data, cursor);
         cursor = clearingPrice.encode(data, cursor);
         cursor = clearingSize.encode(data, cursor);
@@ -327,7 +327,7 @@ public final class VarianceQuoteRestatementMessage implements Message {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "QuoteUpdateId" -> Optional.of(quoteUpdateId);
             case "ExecId" -> Optional.of(execId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "ClearingSymbol" -> Optional.of(clearingSymbol);
             case "ClearingPrice" -> Optional.of(clearingPrice);
             case "ClearingSize" -> Optional.of(clearingSize);

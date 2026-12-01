@@ -25,14 +25,14 @@ public enum TimeInForce {
     FOK('F', "Fill or Kill"),
 
     /**
-     * Good until cancel
+     * Good ‘til Cancel
      */
-    GTC('C', "Good until cancel"),
+    GTC('C', "Good \u2018til Cancel"),
 
     /**
-     * Good until date
+     * Good ‘til Date
      */
-    GTD('X', "Good until date");
+    GTD('X', "Good \u2018til Date");
 
     private final char wire;
 

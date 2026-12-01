@@ -17,12 +17,7 @@ public enum Status {
     /**
      * Rejected due to an Invalid Source ID
      */
-    REJECTED('1', "Rejected due to an Invalid Source ID"),
-
-    /**
-     * Rejected due to invalid sequence range
-     */
-    INVALID_SEQUENCE_RANGE('2', "Rejected due to invalid sequence range"),
+    INVALID_SOURCE_ID('1', "Rejected due to an Invalid Source ID"),
 
     /**
      * Rejected due to maximum sequence range (see threshold limits)
@@ -95,8 +90,7 @@ public enum Status {
     public static Optional<Status> fromWire(char wire) {
         return switch (wire) {
             case '0' -> Optional.of(ACCEPTED);
-            case '1' -> Optional.of(REJECTED);
-            case '2' -> Optional.of(INVALID_SEQUENCE_RANGE);
+            case '1' -> Optional.of(INVALID_SOURCE_ID);
             case '3' -> Optional.of(MAXIMUM_SEQUENCE_RANGE);
             case '4' -> Optional.of(MAXIMUM_REQUEST_IN_A_DAY);
             case '5' -> Optional.of(MAXIMUM_REFRESH_REQUESTS_IN_A_DAY);

@@ -35,13 +35,13 @@ import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.NewOrderCrossMul
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.NewOrderCrossMultilegBitfield5Field;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.NewOrderCrossMultilegBitfield6Field;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.NumberOfNewOrderCrossMultilegBitfieldsField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OrderQtyBinaryField;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OrderQtyLongField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.OrsField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.PreventMatchField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.PriceBinaryPriceField;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.PriceLongField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.RoutingFirmIdField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SessionEligibilityField;
-import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SymbolAlphanumericField;
+import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.SymbolLongField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.fields.TargetPartyIdField;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.groups.NewOrderCrossMultilegOrderAllocationsEntry;
 import omi.cboe.c1options.binaryorderentry.boe.v2_11_115.groups.NewOrderCrossMultilegOrderAllocationsList;
@@ -82,14 +82,14 @@ public final class NewOrderCrossMultilegMessage implements Message {
     private final CrossPrioritizationField crossPrioritization = new CrossPrioritizationField();
 
     /**
-     * Price Binary Price
+     * Price Long
      */
-    private final PriceBinaryPriceField priceBinaryPrice = new PriceBinaryPriceField();
+    private final PriceLongField priceLong = new PriceLongField();
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      */
-    private final OrderQtyBinaryField orderQtyBinary = new OrderQtyBinaryField();
+    private final OrderQtyLongField orderQtyLong = new OrderQtyLongField();
 
     /**
      * Number of bitfields that follow; the fields they gate are appended.
@@ -132,9 +132,9 @@ public final class NewOrderCrossMultilegMessage implements Message {
     private final GroupCntField groupCnt = new GroupCntField();
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolLongField symbolLong = new SymbolLongField();
 
     /**
      * Exec Inst
@@ -254,7 +254,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, priceBinaryPrice, orderQtyBinary, numberOfNewOrderCrossMultilegBitfields, newOrderCrossMultilegBitfield1, newOrderCrossMultilegBitfield2, newOrderCrossMultilegBitfield3, newOrderCrossMultilegBitfield4, newOrderCrossMultilegBitfield5, newOrderCrossMultilegBitfield6, groupCnt, symbolAlphanumeric, execInst, attributedQuote, targetPartyId, preventMatch, autoMatch, autoMatchPrice, lastPriority, routingFirmId, clientIdAttr, equityTradePrice, equityTradeSize, equityTradeVenue, equityTransactTime, equityBuyClearingFirm, equitySellClearingFirm, sessionEligibility, drillThruProtection, equityExDestination, compression, ors, crossInitiator, crossOnBehalfOfId);
+    private final List<Field> fields = List.of(crossId, crossType, crossPrioritization, priceLong, orderQtyLong, numberOfNewOrderCrossMultilegBitfields, newOrderCrossMultilegBitfield1, newOrderCrossMultilegBitfield2, newOrderCrossMultilegBitfield3, newOrderCrossMultilegBitfield4, newOrderCrossMultilegBitfield5, newOrderCrossMultilegBitfield6, groupCnt, symbolLong, execInst, attributedQuote, targetPartyId, preventMatch, autoMatch, autoMatchPrice, lastPriority, routingFirmId, clientIdAttr, equityTradePrice, equityTradeSize, equityTradeVenue, equityTransactTime, equityBuyClearingFirm, equitySellClearingFirm, sessionEligibility, drillThruProtection, equityExDestination, compression, ors, crossInitiator, crossOnBehalfOfId);
 
     private byte[] buffer;
 
@@ -288,21 +288,21 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     /**
-     * Price Binary Price
+     * Price Long
      *
-     * @return the PriceBinaryPrice field
+     * @return the PriceLong field
      */
-    public PriceBinaryPriceField priceBinaryPrice() {
-        return priceBinaryPrice;
+    public PriceLongField priceLong() {
+        return priceLong;
     }
 
     /**
      * Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 999,999 contracts.
      *
-     * @return the OrderQtyBinary field
+     * @return the OrderQtyLong field
      */
-    public OrderQtyBinaryField orderQtyBinary() {
-        return orderQtyBinary;
+    public OrderQtyLongField orderQtyLong() {
+        return orderQtyLong;
     }
 
     /**
@@ -378,12 +378,12 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     /**
-     * Symbol Alphanumeric
+     * Symbol Long
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolLong field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolLongField symbolLong() {
+        return symbolLong;
     }
 
     /**
@@ -662,13 +662,13 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     /**
-     * Returns whether the fields before the SymbolAlphanumeric put it on the wire.
+     * Returns whether the fields before the SymbolLong put it on the wire.
      *
-     * <p>Decode reads the SymbolAlphanumeric where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
+     * <p>Decode reads the SymbolLong where this holds, and encode writes it where this holds, refusing a field holding a value this leaves off the wire, or none this puts on it.</p>
      *
-     * @return true when the SymbolAlphanumeric is on the wire
+     * @return true when the SymbolLong is on the wire
      */
-    public boolean symbolAlphanumericPresent() {
+    public boolean symbolLongPresent() {
         return (numberOfNewOrderCrossMultilegBitfields.value() >= 1L) && (newOrderCrossMultilegBitfield1Present() && newOrderCrossMultilegBitfield1.newOrderCrossMultilegBitfield1Symbol());
     }
 
@@ -915,7 +915,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     }
 
     private boolean onWire(Field field) {
-        return (field != newOrderCrossMultilegBitfield1 || newOrderCrossMultilegBitfield1Present()) && (field != newOrderCrossMultilegBitfield2 || newOrderCrossMultilegBitfield2Present()) && (field != newOrderCrossMultilegBitfield3 || newOrderCrossMultilegBitfield3Present()) && (field != newOrderCrossMultilegBitfield4 || newOrderCrossMultilegBitfield4Present()) && (field != newOrderCrossMultilegBitfield5 || newOrderCrossMultilegBitfield5Present()) && (field != newOrderCrossMultilegBitfield6 || newOrderCrossMultilegBitfield6Present()) && (field != symbolAlphanumeric || symbolAlphanumericPresent()) && (field != execInst || execInstPresent()) && (field != attributedQuote || attributedQuotePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != clientIdAttr || clientIdAttrPresent()) && (field != equityTradePrice || equityTradePricePresent()) && (field != equityTradeSize || equityTradeSizePresent()) && (field != equityTradeVenue || equityTradeVenuePresent()) && (field != equityTransactTime || equityTransactTimePresent()) && (field != equityBuyClearingFirm || equityBuyClearingFirmPresent()) && (field != equitySellClearingFirm || equitySellClearingFirmPresent()) && (field != sessionEligibility || sessionEligibilityPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != equityExDestination || equityExDestinationPresent()) && (field != compression || compressionPresent()) && (field != ors || orsPresent()) && (field != crossInitiator || crossInitiatorPresent()) && (field != crossOnBehalfOfId || crossOnBehalfOfIdPresent());
+        return (field != newOrderCrossMultilegBitfield1 || newOrderCrossMultilegBitfield1Present()) && (field != newOrderCrossMultilegBitfield2 || newOrderCrossMultilegBitfield2Present()) && (field != newOrderCrossMultilegBitfield3 || newOrderCrossMultilegBitfield3Present()) && (field != newOrderCrossMultilegBitfield4 || newOrderCrossMultilegBitfield4Present()) && (field != newOrderCrossMultilegBitfield5 || newOrderCrossMultilegBitfield5Present()) && (field != newOrderCrossMultilegBitfield6 || newOrderCrossMultilegBitfield6Present()) && (field != symbolLong || symbolLongPresent()) && (field != execInst || execInstPresent()) && (field != attributedQuote || attributedQuotePresent()) && (field != targetPartyId || targetPartyIdPresent()) && (field != preventMatch || preventMatchPresent()) && (field != autoMatch || autoMatchPresent()) && (field != autoMatchPrice || autoMatchPricePresent()) && (field != lastPriority || lastPriorityPresent()) && (field != routingFirmId || routingFirmIdPresent()) && (field != clientIdAttr || clientIdAttrPresent()) && (field != equityTradePrice || equityTradePricePresent()) && (field != equityTradeSize || equityTradeSizePresent()) && (field != equityTradeVenue || equityTradeVenuePresent()) && (field != equityTransactTime || equityTransactTimePresent()) && (field != equityBuyClearingFirm || equityBuyClearingFirmPresent()) && (field != equitySellClearingFirm || equitySellClearingFirmPresent()) && (field != sessionEligibility || sessionEligibilityPresent()) && (field != drillThruProtection || drillThruProtectionPresent()) && (field != equityExDestination || equityExDestinationPresent()) && (field != compression || compressionPresent()) && (field != ors || orsPresent()) && (field != crossInitiator || crossInitiatorPresent()) && (field != crossOnBehalfOfId || crossOnBehalfOfIdPresent());
     }
 
     /**
@@ -933,7 +933,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
     @Override
     public int byteLength() {
         giveEntryInputs();
-        return MINIMUM_BYTE_LENGTH + (newOrderCrossMultilegBitfield1Present() ? NewOrderCrossMultilegBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield2Present() ? NewOrderCrossMultilegBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield3Present() ? NewOrderCrossMultilegBitfield3Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield4Present() ? NewOrderCrossMultilegBitfield4Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield5Present() ? NewOrderCrossMultilegBitfield5Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield6Present() ? NewOrderCrossMultilegBitfield6Field.BYTE_LENGTH : 0) + newOrderCrossMultilegOrderAllocations.byteLength() + (symbolAlphanumericPresent() ? SymbolAlphanumericField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (attributedQuotePresent() ? AttributedQuoteField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (clientIdAttrPresent() ? ClientIdAttrField.BYTE_LENGTH : 0) + (equityTradePricePresent() ? EquityTradePriceField.BYTE_LENGTH : 0) + (equityTradeSizePresent() ? EquityTradeSizeField.BYTE_LENGTH : 0) + (equityTradeVenuePresent() ? EquityTradeVenueField.BYTE_LENGTH : 0) + (equityTransactTimePresent() ? EquityTransactTimeField.BYTE_LENGTH : 0) + (equityBuyClearingFirmPresent() ? EquityBuyClearingFirmField.BYTE_LENGTH : 0) + (equitySellClearingFirmPresent() ? EquitySellClearingFirmField.BYTE_LENGTH : 0) + (sessionEligibilityPresent() ? SessionEligibilityField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (equityExDestinationPresent() ? EquityExDestinationField.BYTE_LENGTH : 0) + (compressionPresent() ? CompressionField.BYTE_LENGTH : 0) + (orsPresent() ? OrsField.BYTE_LENGTH : 0) + (crossInitiatorPresent() ? CrossInitiatorField.BYTE_LENGTH : 0) + (crossOnBehalfOfIdPresent() ? CrossOnBehalfOfIdField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (newOrderCrossMultilegBitfield1Present() ? NewOrderCrossMultilegBitfield1Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield2Present() ? NewOrderCrossMultilegBitfield2Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield3Present() ? NewOrderCrossMultilegBitfield3Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield4Present() ? NewOrderCrossMultilegBitfield4Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield5Present() ? NewOrderCrossMultilegBitfield5Field.BYTE_LENGTH : 0) + (newOrderCrossMultilegBitfield6Present() ? NewOrderCrossMultilegBitfield6Field.BYTE_LENGTH : 0) + newOrderCrossMultilegOrderAllocations.byteLength() + (symbolLongPresent() ? SymbolLongField.BYTE_LENGTH : 0) + (execInstPresent() ? ExecInstField.BYTE_LENGTH : 0) + (attributedQuotePresent() ? AttributedQuoteField.BYTE_LENGTH : 0) + (targetPartyIdPresent() ? TargetPartyIdField.BYTE_LENGTH : 0) + (preventMatchPresent() ? PreventMatchField.BYTE_LENGTH : 0) + (autoMatchPresent() ? AutoMatchField.BYTE_LENGTH : 0) + (autoMatchPricePresent() ? AutoMatchPriceField.BYTE_LENGTH : 0) + (lastPriorityPresent() ? LastPriorityField.BYTE_LENGTH : 0) + (routingFirmIdPresent() ? RoutingFirmIdField.BYTE_LENGTH : 0) + (clientIdAttrPresent() ? ClientIdAttrField.BYTE_LENGTH : 0) + (equityTradePricePresent() ? EquityTradePriceField.BYTE_LENGTH : 0) + (equityTradeSizePresent() ? EquityTradeSizeField.BYTE_LENGTH : 0) + (equityTradeVenuePresent() ? EquityTradeVenueField.BYTE_LENGTH : 0) + (equityTransactTimePresent() ? EquityTransactTimeField.BYTE_LENGTH : 0) + (equityBuyClearingFirmPresent() ? EquityBuyClearingFirmField.BYTE_LENGTH : 0) + (equitySellClearingFirmPresent() ? EquitySellClearingFirmField.BYTE_LENGTH : 0) + (sessionEligibilityPresent() ? SessionEligibilityField.BYTE_LENGTH : 0) + (drillThruProtectionPresent() ? DrillThruProtectionField.BYTE_LENGTH : 0) + (equityExDestinationPresent() ? EquityExDestinationField.BYTE_LENGTH : 0) + (compressionPresent() ? CompressionField.BYTE_LENGTH : 0) + (orsPresent() ? OrsField.BYTE_LENGTH : 0) + (crossInitiatorPresent() ? CrossInitiatorField.BYTE_LENGTH : 0) + (crossOnBehalfOfIdPresent() ? CrossOnBehalfOfIdField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -985,14 +985,14 @@ public final class NewOrderCrossMultilegMessage implements Message {
             return false;
         }
         cursor += CrossPrioritizationField.BYTE_LENGTH;
-        if (!priceBinaryPrice.parse(data, cursor)) {
+        if (!priceLong.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceBinaryPriceField.BYTE_LENGTH;
-        if (!orderQtyBinary.parse(data, cursor)) {
+        cursor += PriceLongField.BYTE_LENGTH;
+        if (!orderQtyLong.parse(data, cursor)) {
             return false;
         }
-        cursor += OrderQtyBinaryField.BYTE_LENGTH;
+        cursor += OrderQtyLongField.BYTE_LENGTH;
         if (!numberOfNewOrderCrossMultilegBitfields.parse(data, cursor)) {
             return false;
         }
@@ -1063,11 +1063,11 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (end - cursor < 0) {
             return false;
         }
-        if (symbolAlphanumericPresent()) {
-            if (end - cursor < SymbolAlphanumericField.BYTE_LENGTH || !symbolAlphanumeric.parse(data, cursor)) {
+        if (symbolLongPresent()) {
+            if (end - cursor < SymbolLongField.BYTE_LENGTH || !symbolLong.parse(data, cursor)) {
                 return false;
             }
-            cursor += SymbolAlphanumericField.BYTE_LENGTH;
+            cursor += SymbolLongField.BYTE_LENGTH;
         }
         if (end - cursor < 0) {
             return false;
@@ -1296,8 +1296,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (newOrderCrossMultilegBitfield6Present() != newOrderCrossMultilegBitfield6.hasValue()) {
             throw new IllegalStateException(newOrderCrossMultilegBitfield6.hasValue() ? "newOrderCrossMultilegBitfield6 holds a value the fields before it leave off the wire" : "newOrderCrossMultilegBitfield6 holds no value, though the fields before it put it on the wire");
         }
-        if (symbolAlphanumericPresent() != symbolAlphanumeric.hasValue()) {
-            throw new IllegalStateException(symbolAlphanumeric.hasValue() ? "symbolAlphanumeric holds a value the fields before it leave off the wire" : "symbolAlphanumeric holds no value, though the fields before it put it on the wire");
+        if (symbolLongPresent() != symbolLong.hasValue()) {
+            throw new IllegalStateException(symbolLong.hasValue() ? "symbolLong holds a value the fields before it leave off the wire" : "symbolLong holds no value, though the fields before it put it on the wire");
         }
         if (execInstPresent() != execInst.hasValue()) {
             throw new IllegalStateException(execInst.hasValue() ? "execInst holds a value the fields before it leave off the wire" : "execInst holds no value, though the fields before it put it on the wire");
@@ -1369,8 +1369,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         cursor = crossId.encode(data, cursor);
         cursor = crossType.encode(data, cursor);
         cursor = crossPrioritization.encode(data, cursor);
-        cursor = priceBinaryPrice.encode(data, cursor);
-        cursor = orderQtyBinary.encode(data, cursor);
+        cursor = priceLong.encode(data, cursor);
+        cursor = orderQtyLong.encode(data, cursor);
         cursor = numberOfNewOrderCrossMultilegBitfields.encode(data, cursor);
         if (newOrderCrossMultilegBitfield1Present()) {
             cursor = newOrderCrossMultilegBitfield1.encode(data, cursor);
@@ -1392,8 +1392,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         }
         cursor = groupCnt.encode(data, cursor);
         cursor = newOrderCrossMultilegOrderAllocations.encode(data, cursor);
-        if (symbolAlphanumericPresent()) {
-            cursor = symbolAlphanumeric.encode(data, cursor);
+        if (symbolLongPresent()) {
+            cursor = symbolLong.encode(data, cursor);
         }
         if (execInstPresent()) {
             cursor = execInst.encode(data, cursor);
@@ -1544,11 +1544,11 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (!crossPrioritization.isDecoded()) {
             return Optional.of(crossPrioritization);
         }
-        if (!priceBinaryPrice.isDecoded()) {
-            return Optional.of(priceBinaryPrice);
+        if (!priceLong.isDecoded()) {
+            return Optional.of(priceLong);
         }
-        if (!orderQtyBinary.isDecoded()) {
-            return Optional.of(orderQtyBinary);
+        if (!orderQtyLong.isDecoded()) {
+            return Optional.of(orderQtyLong);
         }
         if (!numberOfNewOrderCrossMultilegBitfields.isDecoded()) {
             return Optional.of(numberOfNewOrderCrossMultilegBitfields);
@@ -1577,8 +1577,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
         if (!newOrderCrossMultilegOrderAllocations.isDecoded()) {
             return Optional.of(newOrderCrossMultilegOrderAllocations.failedEntry().flatMap(NewOrderCrossMultilegOrderAllocationsEntry::failedAt).orElse(groupCnt));
         }
-        if (symbolAlphanumericPresent() && !symbolAlphanumeric.isDecoded()) {
-            return Optional.of(symbolAlphanumeric);
+        if (symbolLongPresent() && !symbolLong.isDecoded()) {
+            return Optional.of(symbolLong);
         }
         if (execInstPresent() && !execInst.isDecoded()) {
             return Optional.of(execInst);
@@ -1660,8 +1660,8 @@ public final class NewOrderCrossMultilegMessage implements Message {
             case "CrossId" -> Optional.of(crossId);
             case "CrossType" -> Optional.of(crossType);
             case "CrossPrioritization" -> Optional.of(crossPrioritization);
-            case "PriceBinaryPrice" -> Optional.of(priceBinaryPrice);
-            case "OrderQtyBinary" -> Optional.of(orderQtyBinary);
+            case "PriceLong" -> Optional.of(priceLong);
+            case "OrderQtyLong" -> Optional.of(orderQtyLong);
             case "NumberOfNewOrderCrossMultilegBitfields" -> Optional.of(numberOfNewOrderCrossMultilegBitfields);
             case "NewOrderCrossMultilegBitfield1" -> Optional.of(newOrderCrossMultilegBitfield1);
             case "NewOrderCrossMultilegBitfield2" -> Optional.of(newOrderCrossMultilegBitfield2);
@@ -1670,7 +1670,7 @@ public final class NewOrderCrossMultilegMessage implements Message {
             case "NewOrderCrossMultilegBitfield5" -> Optional.of(newOrderCrossMultilegBitfield5);
             case "NewOrderCrossMultilegBitfield6" -> Optional.of(newOrderCrossMultilegBitfield6);
             case "GroupCnt" -> Optional.of(groupCnt);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolLong" -> Optional.of(symbolLong);
             case "ExecInst" -> Optional.of(execInst);
             case "AttributedQuote" -> Optional.of(attributedQuote);
             case "TargetPartyId" -> Optional.of(targetPartyId);

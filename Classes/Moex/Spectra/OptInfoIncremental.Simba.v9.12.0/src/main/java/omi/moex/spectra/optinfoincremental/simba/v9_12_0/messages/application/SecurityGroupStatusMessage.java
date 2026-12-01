@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.BaseContractIdInt32NullOptionalField;
-import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.GroupMaskInt64NullOptionalField;
+import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.BaseContractIdOptionalField;
+import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.GroupMaskOptionalField;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.HaltTypeField;
-import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.SectionIdInt32NullOptionalField;
+import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.SectionIdOptionalField;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.SecurityGroupIdField;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.SecurityTradingStatusField;
 import omi.moex.spectra.optinfoincremental.simba.v9_12_0.fields.StatusChangeTimeField;
@@ -53,17 +53,17 @@ public final class SecurityGroupStatusMessage implements Message {
     /**
      * GroupMask
      */
-    private final GroupMaskInt64NullOptionalField groupMaskInt64NullOptional = new GroupMaskInt64NullOptionalField();
+    private final GroupMaskOptionalField groupMaskOptional = new GroupMaskOptionalField();
 
     /**
      * SectionID
      */
-    private final SectionIdInt32NullOptionalField sectionIdInt32NullOptional = new SectionIdInt32NullOptionalField();
+    private final SectionIdOptionalField sectionIdOptional = new SectionIdOptionalField();
 
     /**
      * BaseContractID
      */
-    private final BaseContractIdInt32NullOptionalField baseContractIdInt32NullOptional = new BaseContractIdInt32NullOptionalField();
+    private final BaseContractIdOptionalField baseContractIdOptional = new BaseContractIdOptionalField();
 
     /**
      * SecurityTradingStatus
@@ -78,7 +78,7 @@ public final class SecurityGroupStatusMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityGroupId, haltType, tradeModeMask, groupMaskInt64NullOptional, sectionIdInt32NullOptional, baseContractIdInt32NullOptional, securityTradingStatus, statusChangeTime);
+    private final List<Field> fields = List.of(securityGroupId, haltType, tradeModeMask, groupMaskOptional, sectionIdOptional, baseContractIdOptional, securityTradingStatus, statusChangeTime);
 
     private byte[] buffer;
 
@@ -114,28 +114,28 @@ public final class SecurityGroupStatusMessage implements Message {
     /**
      * GroupMask
      *
-     * @return the GroupMaskInt64NullOptional field
+     * @return the GroupMaskOptional field
      */
-    public GroupMaskInt64NullOptionalField groupMaskInt64NullOptional() {
-        return groupMaskInt64NullOptional;
+    public GroupMaskOptionalField groupMaskOptional() {
+        return groupMaskOptional;
     }
 
     /**
      * SectionID
      *
-     * @return the SectionIdInt32NullOptional field
+     * @return the SectionIdOptional field
      */
-    public SectionIdInt32NullOptionalField sectionIdInt32NullOptional() {
-        return sectionIdInt32NullOptional;
+    public SectionIdOptionalField sectionIdOptional() {
+        return sectionIdOptional;
     }
 
     /**
      * BaseContractID
      *
-     * @return the BaseContractIdInt32NullOptional field
+     * @return the BaseContractIdOptional field
      */
-    public BaseContractIdInt32NullOptionalField baseContractIdInt32NullOptional() {
-        return baseContractIdInt32NullOptional;
+    public BaseContractIdOptionalField baseContractIdOptional() {
+        return baseContractIdOptional;
     }
 
     /**
@@ -179,7 +179,7 @@ public final class SecurityGroupStatusMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(statusChangeTime.value());
     }
 
     @Override
@@ -215,18 +215,18 @@ public final class SecurityGroupStatusMessage implements Message {
             return false;
         }
         cursor += TradeModeMaskField.BYTE_LENGTH;
-        if (!groupMaskInt64NullOptional.parse(data, cursor)) {
+        if (!groupMaskOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += GroupMaskInt64NullOptionalField.BYTE_LENGTH;
-        if (!sectionIdInt32NullOptional.parse(data, cursor)) {
+        cursor += GroupMaskOptionalField.BYTE_LENGTH;
+        if (!sectionIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += SectionIdInt32NullOptionalField.BYTE_LENGTH;
-        if (!baseContractIdInt32NullOptional.parse(data, cursor)) {
+        cursor += SectionIdOptionalField.BYTE_LENGTH;
+        if (!baseContractIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += BaseContractIdInt32NullOptionalField.BYTE_LENGTH;
+        cursor += BaseContractIdOptionalField.BYTE_LENGTH;
         if (!securityTradingStatus.parse(data, cursor)) {
             return false;
         }
@@ -241,9 +241,9 @@ public final class SecurityGroupStatusMessage implements Message {
         cursor = securityGroupId.encode(data, cursor);
         cursor = haltType.encode(data, cursor);
         cursor = tradeModeMask.encode(data, cursor);
-        cursor = groupMaskInt64NullOptional.encode(data, cursor);
-        cursor = sectionIdInt32NullOptional.encode(data, cursor);
-        cursor = baseContractIdInt32NullOptional.encode(data, cursor);
+        cursor = groupMaskOptional.encode(data, cursor);
+        cursor = sectionIdOptional.encode(data, cursor);
+        cursor = baseContractIdOptional.encode(data, cursor);
         cursor = securityTradingStatus.encode(data, cursor);
         cursor = statusChangeTime.encode(data, cursor);
         return cursor;
@@ -329,9 +329,9 @@ public final class SecurityGroupStatusMessage implements Message {
             case "SecurityGroupId" -> Optional.of(securityGroupId);
             case "HaltType" -> Optional.of(haltType);
             case "TradeModeMask" -> Optional.of(tradeModeMask);
-            case "GroupMaskInt64NullOptional" -> Optional.of(groupMaskInt64NullOptional);
-            case "SectionIdInt32NullOptional" -> Optional.of(sectionIdInt32NullOptional);
-            case "BaseContractIdInt32NullOptional" -> Optional.of(baseContractIdInt32NullOptional);
+            case "GroupMaskOptional" -> Optional.of(groupMaskOptional);
+            case "SectionIdOptional" -> Optional.of(sectionIdOptional);
+            case "BaseContractIdOptional" -> Optional.of(baseContractIdOptional);
             case "SecurityTradingStatus" -> Optional.of(securityTradingStatus);
             case "StatusChangeTime" -> Optional.of(statusChangeTime);
             default -> Optional.empty();

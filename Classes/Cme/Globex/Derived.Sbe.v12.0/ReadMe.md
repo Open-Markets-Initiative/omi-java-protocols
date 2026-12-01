@@ -63,7 +63,7 @@ Each message class carries its wire length as `BYTE_LENGTH`, and its type as `ME
 | `MdIncrementalRefreshTicker` | `messages.application` |  | 12 |
 | `MdSnapshotRefreshSpectrum` | `messages.application` |  | 79 |
 | `MdSnapshotRefreshTicker` | `messages.application` |  | 79 |
-| `AdminHeartbeat` | `messages.application` |  | 0 |
+| `AdminHeartbeat` | `messages.session` |  | 0 |
 
 ## Verification
 

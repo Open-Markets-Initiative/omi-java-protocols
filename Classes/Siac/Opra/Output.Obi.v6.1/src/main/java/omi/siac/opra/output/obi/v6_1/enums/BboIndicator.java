@@ -12,7 +12,7 @@ public enum BboIndicator {
     /**
      * No Best Bid Change Or Best Offer Change
      */
-    NO_BEST_BID_CHANGE_OR_BEST_OFFER_CHANGE('A', "No Best Bid Change Or Best Offer Change"),
+    NO_BEST_BID_CHANGE_NO_BEST_OFFER_CHANGE('A', "No Best Bid Change Or Best Offer Change"),
 
     /**
      * No Best Bid Change Quote Contains Best Offer
@@ -129,7 +129,7 @@ public enum BboIndicator {
      */
     public static Optional<BboIndicator> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(NO_BEST_BID_CHANGE_OR_BEST_OFFER_CHANGE);
+            case 'A' -> Optional.of(NO_BEST_BID_CHANGE_NO_BEST_OFFER_CHANGE);
             case 'B' -> Optional.of(NO_BEST_BID_CHANGE_QUOTE_CONTAINS_BEST_OFFER);
             case 'C' -> Optional.of(NO_BEST_BID_CHANGE_BEST_OFFER_APPENDAGE);
             case 'D' -> Optional.of(NO_BEST_BID_CHANGE_NO_BEST_OFFER);

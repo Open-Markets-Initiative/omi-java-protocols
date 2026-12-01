@@ -10,6 +10,8 @@ import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.fields.LastReceivedSeq
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.fields.LogoutReasonField;
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.fields.LogoutReasonTextField;
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.fields.NumberOfUnitsField;
+import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.groups.UnitSequencesEntry;
+import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.groups.UnitSequencesList;
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.types.Field;
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.types.Message;
 import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.types.PrintOptions;
@@ -22,9 +24,9 @@ import omi.cboe.edgxequities.binaryorderentry.boe.v2_4_55.types.PrintOptions;
 public final class LogoutMessage implements Message {
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 66;
+    public static final int MINIMUM_BYTE_LENGTH = 66;
 
     /**
      * This message's declared name.
@@ -50,6 +52,11 @@ public final class LogoutMessage implements Message {
      * A number, n, of unit/sequence pairs to follow, one per unit. A pair for every unit will be sent, even if no messages have been sent to this port today. For unsuccessful logins, this will be 0.
      */
     private final NumberOfUnitsField numberOfUnits = new NumberOfUnitsField();
+
+    /**
+     * Repeating unit/sequence pair appended after NumberOfUnits in Login Response and Logout messages. NumberOfUnits instances follow (count may be 0). Each instance gives the highest Cboe to Member sequence number available for the named matching unit.
+     */
+    private final UnitSequencesList unitSequences = new UnitSequencesList();
 
     /**
      * This message's fields, in wire order.
@@ -96,6 +103,17 @@ public final class LogoutMessage implements Message {
         return numberOfUnits;
     }
 
+    /**
+     * Repeating unit/sequence pair appended after NumberOfUnits in Login Response and Logout messages. NumberOfUnits instances follow (count may be 0). Each instance gives the highest Cboe to Member sequence number available for the named matching unit.
+     *
+     * <p>Encode writes this list's size to the NumberOfUnits field.</p>
+     *
+     * @return the UnitSequences entries
+     */
+    public UnitSequencesList unitSequences() {
+        return unitSequences;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -103,17 +121,17 @@ public final class LogoutMessage implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + unitSequences.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -132,13 +150,13 @@ public final class LogoutMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -155,23 +173,37 @@ public final class LogoutMessage implements Message {
             return false;
         }
         cursor += LastReceivedSequenceNumberField.BYTE_LENGTH;
-        return numberOfUnits.parse(data, cursor);
+        if (!numberOfUnits.parse(data, cursor)) {
+            return false;
+        }
+        cursor += NumberOfUnitsField.BYTE_LENGTH;
+        if (!unitSequences.parse(data, cursor, end, numberOfUnits.value())) {
+            return false;
+        }
+        cursor += unitSequences.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (unitSequences.size() > 255) {
+            throw new IllegalStateException("unitSequences holds " + unitSequences.size() + " entries, more than its count field can state");
+        }
+        numberOfUnits.value((short) unitSequences.size());
         int cursor = offset;
         cursor = logoutReason.encode(data, cursor);
         cursor = logoutReasonText.encode(data, cursor);
         cursor = lastReceivedSequenceNumber.encode(data, cursor);
         cursor = numberOfUnits.encode(data, cursor);
+        cursor = unitSequences.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -181,6 +213,7 @@ public final class LogoutMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        unitSequences.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -192,20 +225,29 @@ public final class LogoutMessage implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != numberOfUnits && !field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return unitSequences.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != numberOfUnits && !field.isValid()) {
                 return false;
             }
+        }
+        if (!unitSequences.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -230,10 +272,20 @@ public final class LogoutMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!logoutReason.isDecoded()) {
+            return Optional.of(logoutReason);
+        }
+        if (!logoutReasonText.isDecoded()) {
+            return Optional.of(logoutReasonText);
+        }
+        if (!lastReceivedSequenceNumber.isDecoded()) {
+            return Optional.of(lastReceivedSequenceNumber);
+        }
+        if (!numberOfUnits.isDecoded()) {
+            return Optional.of(numberOfUnits);
+        }
+        if (!unitSequences.isDecoded()) {
+            return Optional.of(unitSequences.failedEntry().flatMap(UnitSequencesEntry::failedAt).orElse(numberOfUnits));
         }
         return Optional.empty();
     }
@@ -265,6 +317,7 @@ public final class LogoutMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(unitSequences.diffFields(message.unitSequences));
         return changed;
     }
 
@@ -278,7 +331,7 @@ public final class LogoutMessage implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -298,6 +351,8 @@ public final class LogoutMessage implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            unitSequences.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -309,6 +364,7 @@ public final class LogoutMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        unitSequences.toFormattedString(builder, nested);
     }
 
     @Override
@@ -324,11 +380,11 @@ public final class LogoutMessage implements Message {
         if (!(other instanceof LogoutMessage message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && unitSequences.equals(message.unitSequences);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, unitSequences);
     }
 }

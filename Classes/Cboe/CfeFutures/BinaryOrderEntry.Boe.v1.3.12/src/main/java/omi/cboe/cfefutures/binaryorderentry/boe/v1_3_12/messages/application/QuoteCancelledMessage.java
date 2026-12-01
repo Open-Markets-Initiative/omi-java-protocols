@@ -10,7 +10,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.CancelReasonField
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OrderIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.QuoteUpdateIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SideField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolAlphanumericField;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.SymbolShortField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.TransactionTimeField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Message;
@@ -51,7 +51,7 @@ public final class QuoteCancelledMessage implements Message {
     /**
      * CFE native identifier
      */
-    private final SymbolAlphanumericField symbolAlphanumeric = new SymbolAlphanumericField();
+    private final SymbolShortField symbolShort = new SymbolShortField();
 
     /**
      * Corresponds to Side (54) in CFE FIX. 1 = Buy 2 = Sell
@@ -66,7 +66,7 @@ public final class QuoteCancelledMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, symbolAlphanumeric, side, cancelReason);
+    private final List<Field> fields = List.of(transactionTime, quoteUpdateId, orderId, symbolShort, side, cancelReason);
 
     private byte[] buffer;
 
@@ -102,10 +102,10 @@ public final class QuoteCancelledMessage implements Message {
     /**
      * CFE native identifier
      *
-     * @return the SymbolAlphanumeric field
+     * @return the SymbolShort field
      */
-    public SymbolAlphanumericField symbolAlphanumeric() {
-        return symbolAlphanumeric;
+    public SymbolShortField symbolShort() {
+        return symbolShort;
     }
 
     /**
@@ -185,10 +185,10 @@ public final class QuoteCancelledMessage implements Message {
             return false;
         }
         cursor += OrderIdField.BYTE_LENGTH;
-        if (!symbolAlphanumeric.parse(data, cursor)) {
+        if (!symbolShort.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolAlphanumericField.BYTE_LENGTH;
+        cursor += SymbolShortField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -203,7 +203,7 @@ public final class QuoteCancelledMessage implements Message {
         cursor = transactionTime.encode(data, cursor);
         cursor = quoteUpdateId.encode(data, cursor);
         cursor = orderId.encode(data, cursor);
-        cursor = symbolAlphanumeric.encode(data, cursor);
+        cursor = symbolShort.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = cancelReason.encode(data, cursor);
         return cursor;
@@ -289,7 +289,7 @@ public final class QuoteCancelledMessage implements Message {
             case "TransactionTime" -> Optional.of(transactionTime);
             case "QuoteUpdateId" -> Optional.of(quoteUpdateId);
             case "OrderId" -> Optional.of(orderId);
-            case "SymbolAlphanumeric" -> Optional.of(symbolAlphanumeric);
+            case "SymbolShort" -> Optional.of(symbolShort);
             case "Side" -> Optional.of(side);
             case "CancelReason" -> Optional.of(cancelReason);
             default -> Optional.empty();
