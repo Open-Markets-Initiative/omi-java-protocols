@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.nsmequities.orders.ouch.v4_2_2025.enums;
+
+/**
+ * Defines the OrderState values.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OrderState {
+
+    /**
+     * Order Live
+     */
+    ORDER_LIVE('L'),
+
+    /**
+     * Order Dead
+     */
+    ORDER_DEAD('D');
+
+    private static final OrderState[] BY_WIRE = new OrderState[256];
+
+    static {
+        for (OrderState value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OrderState(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OrderState get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

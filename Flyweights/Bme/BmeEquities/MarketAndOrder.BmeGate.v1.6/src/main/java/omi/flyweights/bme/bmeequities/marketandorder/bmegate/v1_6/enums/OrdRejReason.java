@@ -1,0 +1,244 @@
+package omi.flyweights.bme.bmeequities.marketandorder.bmegate.v1_6.enums;
+
+/**
+ * When OrdStatus = 4/8 it contains the reason for Cancellation/Reject. When OrdStatus # 4/8 it may contain additional information on the status of the order
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OrdRejReason {
+
+    /**
+     * By Trader
+     */
+    BY_TRADER('1'),
+
+    /**
+     * By Supervisor
+     */
+    BY_SUPERVISOR('3'),
+
+    /**
+     * Volume Modification Incorrect New Volume Total Volume Filled
+     */
+    VOLUME_MODIFICATION_INCORRECT_NEW_VOLUME_TOTAL_VOLUME_FILLED('4'),
+
+    /**
+     * Not Executed Immediately
+     */
+    NOT_EXECUTED_IMMEDIATELY('5'),
+
+    /**
+     * Security Not Current Or Not Tradeable For This Member
+     */
+    SECURITY_NOT_CURRENT_OR_NOT_TRADEABLE_FOR_THIS_MEMBER('6'),
+
+    /**
+     * By Limits
+     */
+    BY_LIMITS('7'),
+
+    /**
+     * Cancelled By Market Status
+     */
+    CANCELLED_BY_MARKET_STATUS('8'),
+
+    /**
+     * Invalid Data
+     */
+    INVALID_DATA('9'),
+
+    /**
+     * Disconnection Of The Client Application
+     */
+    DISCONNECTION_OF_THE_CLIENT_APPLICATION('E'),
+
+    /**
+     * Quote Parameters Missing
+     */
+    QUOTE_PARAMETERS_MISSING('F'),
+
+    /**
+     * By Permissions
+     */
+    BY_PERMISSIONS('G'),
+
+    /**
+     * Quote Or Cl Ord Id Incorrect
+     */
+    QUOTE_OR_CL_ORD_ID_INCORRECT('H'),
+
+    /**
+     * Quote Cancelled By Substitution
+     */
+    QUOTE_CANCELLED_BY_SUBSTITUTION('Q'),
+
+    /**
+     * Not Prices For Processing The Order
+     */
+    NOT_PRICES_FOR_PROCESSING_THE_ORDER('W'),
+
+    /**
+     * By End Of Validity Of The Order
+     */
+    BY_END_OF_VALIDITY_OF_THE_ORDER('X'),
+
+    /**
+     * Other
+     */
+    OTHER('Z'),
+
+    /**
+     * Not Authorized
+     */
+    NOT_AUTHORIZED('a'),
+
+    /**
+     * By Minimum Trading Volume
+     */
+    BY_MINIMUM_TRADING_VOLUME('b'),
+
+    /**
+     * Price Not According To The Size Typology
+     */
+    PRICE_NOT_ACCORDING_TO_THE_SIZE_TYPOLOGY('c'),
+
+    /**
+     * The Order Volumemust Be A Multiple Of The Trading Lot Size
+     */
+    THE_ORDER_VOLUMEMUST_BE_A_MULTIPLE_OF_THE_TRADING_LOT_SIZE('d'),
+
+    /**
+     * Order Rejected For Triggering Auction
+     */
+    ORDER_REJECTED_FOR_TRIGGERING_AUCTION('e'),
+
+    /**
+     * By Quantity To Be Displayed
+     */
+    BY_QUANTITY_TO_BE_DISPLAYED('f'),
+
+    /**
+     * Incorrect Price
+     */
+    INCORRECT_PRICE('g'),
+
+    /**
+     * Incorrect Volume
+     */
+    INCORRECT_VOLUME('h'),
+
+    /**
+     * Incorrect Date
+     */
+    INCORRECT_DATE('i'),
+
+    /**
+     * Ioc Order Fails The Authorized Trader Filter
+     */
+    IOC_ORDER_FAILS_THE_AUTHORIZED_TRADER_FILTER('j'),
+
+    /**
+     * By Contract Status
+     */
+    BY_CONTRACT_STATUS('k'),
+
+    /**
+     * Kill Button
+     */
+    KILL_BUTTON('m'),
+
+    /**
+     * Invalid Ork Fields
+     */
+    INVALID_ORK_FIELDS('x'),
+
+    /**
+     * Priority change due to change in price
+     */
+    PRIORITY_CHANGE_DUE_TO_CHANGE_IN_PRICE('L'),
+
+    /**
+     * Priority change due to volume increase
+     */
+    PRIORITY_CHANGE_DUE_TO_VOLUME_INCREASE('M'),
+
+    /**
+     * Priority change due to new Client/Account/Capacity
+     */
+    PRIORITY_CHANGE_DUE_TO_NEW_CLIENT_ACCOUNT_CAPACITY('N'),
+
+    /**
+     * Priority change due to both price change and volume increase
+     */
+    PRIORITY_CHANGE_DUE_TO_BOTH_PRICE_CHANGE_AND_VOLUME_INCREASE('P'),
+
+    /**
+     * Priority change due to both price and client/account
+     */
+    PRIORITY_CHANGE_DUE_TO_BOTH_PRICE_AND_CLIENT_ACCOUNT('R'),
+
+    /**
+     * Priority change due to both volume increase and client/account
+     */
+    PRIORITY_CHANGE_DUE_TO_BOTH_VOLUME_INCREASE_AND_CLIENT_ACCOUNT('S'),
+
+    /**
+     * Modification without priority change
+     */
+    MODIFICATION_WITHOUT_PRIORITY_CHANGE('T'),
+
+    /**
+     * Stop order triggered, at-the-close order activation
+     */
+    STOP_ORDER_TRIGGERED_AT_THE_CLOSE_ORDER_ACTIVATION('U'),
+
+    /**
+     * Not a member of pit
+     */
+    NOT_A_MEMBER_OF_PIT('V'),
+
+    /**
+     * New volume shown
+     */
+    NEW_VOLUME_SHOWN('Y'),
+
+    /**
+     * Not executed due to exceded Volume Cap
+     */
+    NOT_EXECUTED_DUE_TO_EXCEDED_VOLUME_CAP('q');
+
+    private static final OrdRejReason[] BY_WIRE = new OrdRejReason[256];
+
+    static {
+        for (OrdRejReason value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OrdRejReason(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OrdRejReason get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

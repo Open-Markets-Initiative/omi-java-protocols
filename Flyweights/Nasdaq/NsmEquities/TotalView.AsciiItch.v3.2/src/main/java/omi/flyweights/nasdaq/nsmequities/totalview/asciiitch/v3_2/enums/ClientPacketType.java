@@ -1,0 +1,69 @@
+package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_2.enums;
+
+/**
+ * Code identifying this packet type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ClientPacketType {
+
+    /**
+     * SoupTcp Debug Packet
+     */
+    DEBUG_PACKET('+'),
+
+    /**
+     * SoupTcp Login Request Packet
+     */
+    LOGIN_REQUEST_PACKET('L'),
+
+    /**
+     * SoupTcp Unsequenced Data Packet
+     */
+    UNSEQUENCED_DATA_PACKET('U'),
+
+    /**
+     * SoupTcp Client Heartbeat Packet
+     */
+    CLIENT_HEARTBEAT_PACKET('R'),
+
+    /**
+     * SoupTcp Logout Request Packet
+     */
+    LOGOUT_REQUEST_PACKET('O');
+
+    private static final ClientPacketType[] BY_WIRE = new ClientPacketType[256];
+
+    static {
+        for (ClientPacketType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ClientPacketType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ClientPacketType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

@@ -1,0 +1,136 @@
+package omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.messages.application;
+
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.enums.ExchangeId;
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.enums.GroupStatus;
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.types.Flyweight;
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.types.Message;
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_11.types.TextView;
+
+/**
+ * Represents the GroupStatusMessage message from the SolaMulticast protocol.
+ *
+ * <p>
+ * group Status message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class GroupStatusMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Group Status Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #exchangeId()} starts, from the message's start.
+     */
+    public static final int EXCHANGE_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #rootSymbolGroup()} starts, from the message's start.
+     */
+    public static final int ROOT_SYMBOL_GROUP_OFFSET = 1;
+
+    /**
+     * Where {@link #groupStatus()} starts, from the message's start.
+     */
+    public static final int GROUP_STATUS_OFFSET = 7;
+
+    private final TextView rootSymbolGroupView = new TextView(6, (byte) '0', true, false);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public GroupStatusMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Exchange on which the quote occurred Q = Montreal
+     *
+     * @return the value, or null when the protocol declares none for {@link #exchangeIdRaw()}
+     */
+    public ExchangeId exchangeId() {
+        return ExchangeId.get(exchangeIdRaw());
+    }
+
+    /**
+     * Exchange on which the quote occurred Q = Montreal
+     *
+     * @return the value as it was sent
+     */
+    public char exchangeIdRaw() {
+        return (char) (buffer.getByte(offset + EXCHANGE_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Root of the instrument group
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView rootSymbolGroup() {
+        return rootSymbolGroupView.wrap(buffer, offset + ROOT_SYMBOL_GROUP_OFFSET);
+    }
+
+    /**
+     * group status of the trading instrument
+     *
+     * @return the value, or null when the protocol declares none for {@link #groupStatusRaw()}
+     */
+    public GroupStatus groupStatus() {
+        return GroupStatus.get(groupStatusRaw());
+    }
+
+    /**
+     * group status of the trading instrument
+     *
+     * @return the value as it was sent
+     */
+    public char groupStatusRaw() {
+        return (char) (buffer.getByte(offset + GROUP_STATUS_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        ExchangeId exchangeId = exchangeId();
+        if (exchangeId == null) {
+            builder.append("exchangeId=").append(exchangeIdRaw());
+        }
+        else {
+            builder.append("exchangeId=").append(exchangeId.name());
+        }
+        builder.append(", rootSymbolGroup=").append(rootSymbolGroup());
+        GroupStatus groupStatus = groupStatus();
+        if (groupStatus == null) {
+            builder.append(", groupStatus=").append(groupStatusRaw());
+        }
+        else {
+            builder.append(", groupStatus=").append(groupStatus.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

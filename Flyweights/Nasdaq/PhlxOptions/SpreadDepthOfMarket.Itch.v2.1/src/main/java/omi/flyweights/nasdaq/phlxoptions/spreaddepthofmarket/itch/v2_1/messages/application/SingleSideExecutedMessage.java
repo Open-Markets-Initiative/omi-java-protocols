@@ -1,0 +1,190 @@
+package omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.messages.application;
+
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.Codec;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.Flyweight;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.Message;
+
+/**
+ * Represents the SingleSideExecutedMessage message from the SpreadDepthOfMarket protocol.
+ *
+ * <p>
+ * This message is sent whenever a Side order is executed in whole or in part.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SingleSideExecutedMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Single Side Executed Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 39;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 2;
+
+    /**
+     * Where {@link #strategyId()} starts, from the message's start.
+     */
+    public static final int STRATEGY_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #orderReferenceNumber()} starts, from the message's start.
+     */
+    public static final int ORDER_REFERENCE_NUMBER_OFFSET = 14;
+
+    /**
+     * Where {@link #executedVolume()} starts, from the message's start.
+     */
+    public static final int EXECUTED_VOLUME_OFFSET = 22;
+
+    /**
+     * Where {@link #tradeCondition()} starts, from the message's start.
+     */
+    public static final int TRADE_CONDITION_OFFSET = 26;
+
+    /**
+     * Where {@link #auctionId()} starts, from the message's start.
+     */
+    public static final int AUCTION_ID_OFFSET = 27;
+
+    /**
+     * Where {@link #crossNumber()} starts, from the message's start.
+     */
+    public static final int CROSS_NUMBER_OFFSET = 31;
+
+    /**
+     * Where {@link #matchNumber()} starts, from the message's start.
+     */
+    public static final int MATCH_NUMBER_OFFSET = 35;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SingleSideExecutedMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Internal system tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nanoseconds since midnight.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Option ID assigned daily. Valid for trading day
+     *
+     * @return the value
+     */
+    public long strategyId() {
+        return Codec.getIntBE(buffer, offset + STRATEGY_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The unique reference number assigned to the new order.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + ORDER_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The total quantity executed
+     *
+     * @return the value
+     */
+    public long executedVolume() {
+        return Codec.getIntBE(buffer, offset + EXECUTED_VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Trade Condition is the same as defined in the OPRA specification.
+     *
+     * @return the character
+     */
+    public char tradeCondition() {
+        return (char) (buffer.getByte(offset + TRADE_CONDITION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Uniquely identifies the Auction for the trading day.
+     *
+     * @return the value
+     */
+    public long auctionId() {
+        return Codec.getIntBE(buffer, offset + AUCTION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade Group Id. Ties together all trades of a given atomic transaction in the matching engine.
+     *
+     * @return the value
+     */
+    public long crossNumber() {
+        return Codec.getIntBE(buffer, offset + CROSS_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Execution Id. Identifies the component of an execution. Unique for a given day.
+     *
+     * @return the value
+     */
+    public long matchNumber() {
+        return Codec.getIntBE(buffer, offset + MATCH_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("trackingNumber=").append(trackingNumber());
+        builder.append(", timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", strategyId=").append(strategyId());
+        builder.append(", orderReferenceNumber=").append(Long.toUnsignedString(orderReferenceNumber()));
+        builder.append(", executedVolume=").append(executedVolume());
+        builder.append(", tradeCondition=").append(tradeCondition());
+        builder.append(", auctionId=").append(auctionId());
+        builder.append(", crossNumber=").append(crossNumber());
+        builder.append(", matchNumber=").append(matchNumber());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

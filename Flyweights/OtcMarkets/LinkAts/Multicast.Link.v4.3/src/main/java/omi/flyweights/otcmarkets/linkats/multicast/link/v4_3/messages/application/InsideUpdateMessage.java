@@ -1,0 +1,237 @@
+package omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.messages.application;
+
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Codec;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Flyweight;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Message;
+
+/**
+ * Represents the InsideUpdateMessage message from the Multicast protocol.
+ *
+ * <p>
+ * Quote update information for the Quote Inside channel and the Quote Inside with Global OTC data channel.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class InsideUpdateMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Inside Update Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 30;
+
+    /**
+     * Where {@link #channelSeqNum()} starts, from the message's start.
+     */
+    public static final int CHANNEL_SEQ_NUM_OFFSET = 0;
+
+    /**
+     * Where {@link #insideId()} starts, from the message's start.
+     */
+    public static final int INSIDE_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #quoteFlags()} starts, from the message's start.
+     */
+    public static final int QUOTE_FLAGS_OFFSET = 8;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 9;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #size()} starts, from the message's start.
+     */
+    public static final int SIZE_OFFSET = 17;
+
+    /**
+     * Where {@link #insideTimeMilli()} starts, from the message's start.
+     */
+    public static final int INSIDE_TIME_MILLI_OFFSET = 21;
+
+    /**
+     * Where {@link #numPricedMp()} starts, from the message's start.
+     */
+    public static final int NUM_PRICED_MP_OFFSET = 29;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public InsideUpdateMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Monotonically increasing message sequence number at the channel level.
+     *
+     * @return the value
+     */
+    public long channelSeqNum() {
+        return Codec.getIntBE(buffer, offset + CHANNEL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Unique Inside ID.
+     *
+     * @return the value
+     */
+    public long insideId() {
+        return Codec.getIntBE(buffer, offset + INSIDE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Quote Information
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte quoteFlags() {
+        return buffer.getByte(offset + QUOTE_FLAGS_OFFSET);
+    }
+
+    /**
+     * Ask or Bid
+     *
+     * @return bit 0 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsUpdateSide() {
+        return (quoteFlags() & 1L) != 0L;
+    }
+
+    /**
+     * Open or Closed
+     *
+     * @return bit 1 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsState() {
+        return ((quoteFlags() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Ask Unsolicited
+     *
+     * @return bit 2 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsAskUnsolicited() {
+        return ((quoteFlags() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * Ask Priced
+     *
+     * @return bit 3 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsAskPriced() {
+        return ((quoteFlags() >>> 3) & 1L) != 0L;
+    }
+
+    /**
+     * Ask Bid Wanted
+     *
+     * @return bit 4 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsAskBidWanted() {
+        return ((quoteFlags() >>> 4) & 1L) != 0L;
+    }
+
+    /**
+     * Bid Unsolicited
+     *
+     * @return bit 5 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsBidUnsolicited() {
+        return ((quoteFlags() >>> 5) & 1L) != 0L;
+    }
+
+    /**
+     * Bid Priced
+     *
+     * @return bit 6 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsBidPriced() {
+        return ((quoteFlags() >>> 6) & 1L) != 0L;
+    }
+
+    /**
+     * Bid Ask Wanted
+     *
+     * @return bit 7 of {@link #quoteFlags()}
+     */
+    public boolean quoteFlagsBidAskWanted() {
+        return ((quoteFlags() >>> 7) & 1L) != 0L;
+    }
+
+    /**
+     * Price with 6 decimal places assumed.
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongBE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Number of shares.
+     *
+     * @return the value
+     */
+    public long size() {
+        return Codec.getIntBE(buffer, offset + SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Inside timestamp in milliseconds from UTC epoch.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long insideTimeMilli() {
+        return Codec.getLongBE(buffer, offset + INSIDE_TIME_MILLI_OFFSET);
+    }
+
+    /**
+     * Number of market participants at the inside price level.
+     *
+     * @return the value
+     */
+    public short numPricedMp() {
+        return (short) (buffer.getByte(offset + NUM_PRICED_MP_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("channelSeqNum=").append(channelSeqNum());
+        builder.append(", insideId=").append(insideId());
+        builder.append(", quoteFlags=").append(quoteFlags());
+        builder.append(", price=").append(Long.toUnsignedString(price()));
+        builder.append(", size=").append(size());
+        builder.append(", insideTimeMilli=").append(Long.toUnsignedString(insideTimeMilli()));
+        builder.append(", numPricedMp=").append(numPricedMp());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

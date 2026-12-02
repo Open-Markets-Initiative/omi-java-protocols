@@ -1,0 +1,181 @@
+package omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.messages.application;
+
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.enums.AuctionType;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.Codec;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.Flyweight;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.Message;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.types.TextView;
+
+/**
+ * Represents the AuctionUpdateMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * Auction Update Message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class AuctionUpdateMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Auction Update Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 45;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 4;
+
+    /**
+     * Where {@link #auctionType()} starts, from the message's start.
+     */
+    public static final int AUCTION_TYPE_OFFSET = 12;
+
+    /**
+     * Where {@link #referencePrice()} starts, from the message's start.
+     */
+    public static final int REFERENCE_PRICE_OFFSET = 13;
+
+    /**
+     * Where {@link #buyShares()} starts, from the message's start.
+     */
+    public static final int BUY_SHARES_OFFSET = 21;
+
+    /**
+     * Where {@link #sellShares()} starts, from the message's start.
+     */
+    public static final int SELL_SHARES_OFFSET = 25;
+
+    /**
+     * Where {@link #indicativePrice()} starts, from the message's start.
+     */
+    public static final int INDICATIVE_PRICE_OFFSET = 29;
+
+    private final TextView symbolLongView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public AuctionUpdateMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Symbol right padded with spaces
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction
+     *
+     * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
+     */
+    public AuctionType auctionType() {
+        return AuctionType.get(auctionTypeRaw());
+    }
+
+    /**
+     * O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction
+     *
+     * @return the value as it was sent
+     */
+    public char auctionTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reference Price
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long referencePrice() {
+        return Codec.getLongLE(buffer, offset + REFERENCE_PRICE_OFFSET);
+    }
+
+    /**
+     * Number of shares on the buy side at the Indicative Price
+     *
+     * @return the value
+     */
+    public long buyShares() {
+        return Codec.getIntLE(buffer, offset + BUY_SHARES_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of shares on the sell side at the Indicative Price
+     *
+     * @return the value
+     */
+    public long sellShares() {
+        return Codec.getIntLE(buffer, offset + SELL_SHARES_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Price at which the auction would match if executed at the time of the message
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long indicativePrice() {
+        return Codec.getLongLE(buffer, offset + INDICATIVE_PRICE_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", symbolLong=").append(symbolLong());
+        AuctionType auctionType = auctionType();
+        if (auctionType == null) {
+            builder.append(", auctionType=").append(auctionTypeRaw());
+        }
+        else {
+            builder.append(", auctionType=").append(auctionType.name());
+        }
+        builder.append(", referencePrice=").append(Long.toUnsignedString(referencePrice()));
+        builder.append(", buyShares=").append(buyShares());
+        builder.append(", sellShares=").append(sellShares());
+        builder.append(", indicativePrice=").append(Long.toUnsignedString(indicativePrice()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

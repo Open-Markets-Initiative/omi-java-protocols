@@ -1,0 +1,321 @@
+package omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.messages.application;
+
+import omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.enums.LotType;
+import omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.enums.Side;
+import omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.types.Codec;
+import omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.types.Flyweight;
+import omi.flyweights.nasdaq.nordicderivatives.depthofbook.glimpse.v2_22_4.types.Message;
+
+/**
+ * Represents the AddOrderNoMpidAttribution message from the DepthOfBook protocol.
+ *
+ * <p>
+ * Add Order Message. Indicates that a new order has been accepted by the Genium INET Trading system and was added to the displayable book. Generated for unattributed orders
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class AddOrderNoMpidAttribution extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Add Order No Mpid Attribution";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 36;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #orderBookId()} starts, from the message's start.
+     */
+    public static final int ORDER_BOOK_ID_OFFSET = 12;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 16;
+
+    /**
+     * Where {@link #orderBookPosition()} starts, from the message's start.
+     */
+    public static final int ORDER_BOOK_POSITION_OFFSET = 17;
+
+    /**
+     * Where {@link #quantity()} starts, from the message's start.
+     */
+    public static final int QUANTITY_OFFSET = 21;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 29;
+
+    /**
+     * Where {@link #exchangeOrderType()} starts, from the message's start.
+     */
+    public static final int EXCHANGE_ORDER_TYPE_OFFSET = 33;
+
+    /**
+     * Where {@link #lotType()} starts, from the message's start.
+     */
+    public static final int LOT_TYPE_OFFSET = 35;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public AddOrderNoMpidAttribution() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Timestamp - Nanoseconds. Nanoseconds portion of the timestamp
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntBE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The identifier assigned to the new order. NOTE: The number is only unique per Order book and side
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongBE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may be reused for new instruments
+     *
+     * @return the value
+     */
+    public long orderBookId() {
+        return Codec.getIntBE(buffer, offset + ORDER_BOOK_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The type of order. Values: B = buy order, S = sell order
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * The type of order. Values: B = buy order, S = sell order
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Rank within order book. See Appendix A, How to Build an Order Book View
+     *
+     * @return the value
+     */
+    public long orderBookPosition() {
+        return Codec.getIntBE(buffer, offset + ORDER_BOOK_POSITION_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The visible quantity of the order. NOTE: Orders with an undisclosed quantity will have this field set to 0
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long quantity() {
+        return Codec.getLongBE(buffer, offset + QUANTITY_OFFSET);
+    }
+
+    /**
+     * The display price of the new order. See Data Types for field processing notes
+     *
+     * @return the value
+     */
+    public int price() {
+        return Codec.getIntBE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Additional order attributes. Applicable types may be defined by the marketplace. The field is a bit map, multiple values may be set simultaneously; 0 = Not applicable
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public short exchangeOrderType() {
+        return Codec.getShortBE(buffer, offset + EXCHANGE_ORDER_TYPE_OFFSET);
+    }
+
+    /**
+     * Force (value 1)
+     *
+     * @return bit 0 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeForce() {
+        return (exchangeOrderType() & 1L) != 0L;
+    }
+
+    /**
+     * Short Sell (value 2)
+     *
+     * @return bit 1 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeShortSell() {
+        return ((exchangeOrderType() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Market Bid (value 4)
+     *
+     * @return bit 2 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeMarketBid() {
+        return ((exchangeOrderType() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * Price Stabilization (value 8)
+     *
+     * @return bit 3 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypePriceStabilization() {
+        return ((exchangeOrderType() >>> 3) & 1L) != 0L;
+    }
+
+    /**
+     * Override Crossing (value 16)
+     *
+     * @return bit 4 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeOverrideCrossing() {
+        return ((exchangeOrderType() >>> 4) & 1L) != 0L;
+    }
+
+    /**
+     * Undisclosed (value 32)
+     *
+     * @return bit 5 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeUndisclosed() {
+        return ((exchangeOrderType() >>> 5) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved, values 64 through 512 are not stated
+     *
+     * @return bits 6 through 9 of {@link #exchangeOrderType()}
+     */
+    public int exchangeOrderTypeReservedBits7To() {
+        return (int) ((exchangeOrderType() >>> 6) & 0xFL);
+    }
+
+    /**
+     * Fill-and-kill immediately (value 1024)
+     *
+     * @return bit 10 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeFillAndKillImmediately() {
+        return ((exchangeOrderType() >>> 10) & 1L) != 0L;
+    }
+
+    /**
+     * Firm color disabled (value 2048)
+     *
+     * @return bit 11 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeFirmColorDisabled() {
+        return ((exchangeOrderType() >>> 11) & 1L) != 0L;
+    }
+
+    /**
+     * Convert to aggressive, if locked market (value 4096)
+     *
+     * @return bit 12 of {@link #exchangeOrderType()}
+     */
+    public boolean exchangeOrderTypeConvertToAggressive() {
+        return ((exchangeOrderType() >>> 12) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved, values 8192 and above are not stated
+     *
+     * @return bits 13 through 15 of {@link #exchangeOrderType()}
+     */
+    public int exchangeOrderTypeReservedBits14To() {
+        return (int) ((exchangeOrderType() >>> 13) & 0x7L);
+    }
+
+    /**
+     * Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or None Lot
+     *
+     * @return the value, or null when the protocol declares none for {@link #lotTypeRaw()}
+     */
+    public LotType lotType() {
+        return LotType.get(lotTypeRaw());
+    }
+
+    /**
+     * Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or None Lot
+     *
+     * @return the value as it was sent
+     */
+    public short lotTypeRaw() {
+        return (short) (buffer.getByte(offset + LOT_TYPE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanoseconds=").append(nanoseconds());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", orderBookId=").append(orderBookId());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", orderBookPosition=").append(orderBookPosition());
+        builder.append(", quantity=").append(Long.toUnsignedString(quantity()));
+        builder.append(", price=").append(price());
+        builder.append(", exchangeOrderType=").append(exchangeOrderType());
+        LotType lotType = lotType();
+        if (lotType == null) {
+            builder.append(", lotType=").append(lotTypeRaw());
+        }
+        else {
+            builder.append(", lotType=").append(lotType.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

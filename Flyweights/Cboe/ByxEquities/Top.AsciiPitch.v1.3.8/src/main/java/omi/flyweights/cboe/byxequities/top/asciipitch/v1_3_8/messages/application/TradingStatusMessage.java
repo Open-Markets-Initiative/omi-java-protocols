@@ -1,0 +1,166 @@
+package omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.messages.application;
+
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.enums.HaltStatus;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.enums.RegShoAction;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.Flyweight;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.Message;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.TextView;
+
+/**
+ * Represents the TradingStatusMessage message from the Top protocol.
+ *
+ * <p>
+ * The Trading Status Message is used to indicate the current trading status of a security.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradingStatusMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trading Status Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 12;
+
+    /**
+     * Where {@link #symbolExtended()} starts, from the message's start.
+     */
+    public static final int SYMBOL_EXTENDED_OFFSET = 0;
+
+    /**
+     * Where {@link #haltStatus()} starts, from the message's start.
+     */
+    public static final int HALT_STATUS_OFFSET = 8;
+
+    /**
+     * Where {@link #regShoAction()} starts, from the message's start.
+     */
+    public static final int REG_SHO_ACTION_OFFSET = 9;
+
+    /**
+     * Where {@link #reserved1()} starts, from the message's start.
+     */
+    public static final int RESERVED_1_OFFSET = 10;
+
+    /**
+     * Where {@link #reserved2()} starts, from the message's start.
+     */
+    public static final int RESERVED_2_OFFSET = 11;
+
+    private final TextView symbolExtendedView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradingStatusMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolExtended() {
+        return symbolExtendedView.wrap(buffer, offset + SYMBOL_EXTENDED_OFFSET);
+    }
+
+    /**
+     * Halt Status
+     *
+     * @return the value, or null when the protocol declares none for {@link #haltStatusRaw()}
+     */
+    public HaltStatus haltStatus() {
+        return HaltStatus.get(haltStatusRaw());
+    }
+
+    /**
+     * Halt Status
+     *
+     * @return the value as it was sent
+     */
+    public char haltStatusRaw() {
+        return (char) (buffer.getByte(offset + HALT_STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reg SHO Action
+     *
+     * @return the value, or null when the protocol declares none for {@link #regShoActionRaw()}
+     */
+    public RegShoAction regShoAction() {
+        return RegShoAction.get(regShoActionRaw());
+    }
+
+    /**
+     * Reg SHO Action
+     *
+     * @return the value as it was sent
+     */
+    public char regShoActionRaw() {
+        return (char) (buffer.getByte(offset + REG_SHO_ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reserved
+     *
+     * @return the character
+     */
+    public char reserved1() {
+        return (char) (buffer.getByte(offset + RESERVED_1_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reserved
+     *
+     * @return the character
+     */
+    public char reserved2() {
+        return (char) (buffer.getByte(offset + RESERVED_2_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbolExtended=").append(symbolExtended());
+        HaltStatus haltStatus = haltStatus();
+        if (haltStatus == null) {
+            builder.append(", haltStatus=").append(haltStatusRaw());
+        }
+        else {
+            builder.append(", haltStatus=").append(haltStatus.name());
+        }
+        RegShoAction regShoAction = regShoAction();
+        if (regShoAction == null) {
+            builder.append(", regShoAction=").append(regShoActionRaw());
+        }
+        else {
+            builder.append(", regShoAction=").append(regShoAction.name());
+        }
+        builder.append(", reserved1=").append(reserved1());
+        builder.append(", reserved2=").append(reserved2());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

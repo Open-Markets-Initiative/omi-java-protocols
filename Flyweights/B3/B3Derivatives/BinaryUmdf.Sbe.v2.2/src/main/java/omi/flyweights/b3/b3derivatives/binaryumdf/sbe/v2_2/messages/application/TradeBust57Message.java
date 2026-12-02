@@ -1,0 +1,256 @@
+package omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_2.messages.application;
+
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_2.enums.TradingSessionId;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_2.types.Codec;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_2.types.Flyweight;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_2.types.Message;
+
+/**
+ * Represents the TradeBust57Message message from the BinaryUmdf protocol.
+ *
+ * <p>
+ * TradeBust_57Message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeBust57Message extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Bust 57 Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 48;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #matchEventIndicator()} starts, from the message's start.
+     */
+    public static final int MATCH_EVENT_INDICATOR_OFFSET = 8;
+
+    /**
+     * Where {@link #tradingSessionId()} starts, from the message's start.
+     */
+    public static final int TRADING_SESSION_ID_OFFSET = 9;
+
+    /**
+     * Where {@link #mdFuturePrice()} starts, from the message's start.
+     */
+    public static final int MD_FUTURE_PRICE_OFFSET = 12;
+
+    /**
+     * The decimal places of {@link #mdFuturePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MD_FUTURE_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #mdEntrySize()} starts, from the message's start.
+     */
+    public static final int MD_ENTRY_SIZE_OFFSET = 20;
+
+    /**
+     * Where {@link #tradeId()} starts, from the message's start.
+     */
+    public static final int TRADE_ID_OFFSET = 28;
+
+    /**
+     * Where {@link #tradeDate()} starts, from the message's start.
+     */
+    public static final int TRADE_DATE_OFFSET = 32;
+
+    /**
+     * Where {@link #transactTime()} starts, from the message's start.
+     */
+    public static final int TRANSACT_TIME_OFFSET = 36;
+
+    /**
+     * Where {@link #rptSeq()} starts, from the message's start.
+     */
+    public static final int RPT_SEQ_OFFSET = 44;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeBust57Message() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * securityID
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long securityId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * MatchEventIndicator bit set
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte matchEventIndicator() {
+        return buffer.getByte(offset + MATCH_EVENT_INDICATOR_OFFSET);
+    }
+
+    /**
+     * 4 unused bits
+     *
+     * @return bits 0 through 3 of {@link #matchEventIndicator()}
+     */
+    public int matchEventIndicatorUnusedBits1To() {
+        return (int) (matchEventIndicator() & 0xFL);
+    }
+
+    /**
+     * Implied
+     *
+     * @return bit 4 of {@link #matchEventIndicator()}
+     */
+    public boolean matchEventIndicatorImplied() {
+        return ((matchEventIndicator() >>> 4) & 1L) != 0L;
+    }
+
+    /**
+     * RecoveryMsg
+     *
+     * @return bit 5 of {@link #matchEventIndicator()}
+     */
+    public boolean matchEventIndicatorRecoveryMsg() {
+        return ((matchEventIndicator() >>> 5) & 1L) != 0L;
+    }
+
+    /**
+     * 1 unused bit
+     *
+     * @return bit 6 of {@link #matchEventIndicator()}
+     */
+    public boolean matchEventIndicatorUnusedBit() {
+        return ((matchEventIndicator() >>> 6) & 1L) != 0L;
+    }
+
+    /**
+     * EndOfEvent
+     *
+     * @return bit 7 of {@link #matchEventIndicator()}
+     */
+    public boolean matchEventIndicatorEndOfEvent() {
+        return ((matchEventIndicator() >>> 7) & 1L) != 0L;
+    }
+
+    /**
+     * tradingSessionID
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingSessionIdRaw()}
+     */
+    public TradingSessionId tradingSessionId() {
+        return TradingSessionId.get(tradingSessionIdRaw());
+    }
+
+    /**
+     * tradingSessionID
+     *
+     * @return the value as it was sent
+     */
+    public short tradingSessionIdRaw() {
+        return (short) (buffer.getByte(offset + TRADING_SESSION_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * mDEntryPx
+     *
+     * @return the raw integer, the value times ten to the power of MD_FUTURE_PRICE_DECIMALS
+     */
+    public long mdFuturePrice() {
+        return Codec.getLongLE(buffer, offset + MD_FUTURE_PRICE_OFFSET);
+    }
+
+    /**
+     * mDEntrySize
+     *
+     * @return the value
+     */
+    public long mdEntrySize() {
+        return Codec.getLongLE(buffer, offset + MD_ENTRY_SIZE_OFFSET);
+    }
+
+    /**
+     * tradeID
+     *
+     * @return the value
+     */
+    public long tradeId() {
+        return Codec.getIntLE(buffer, offset + TRADE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * tradeDate
+     *
+     * @return the value
+     */
+    public int tradeDate() {
+        return Codec.getShortLE(buffer, offset + TRADE_DATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * transactTime
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long transactTime() {
+        return Codec.getLongLE(buffer, offset + TRANSACT_TIME_OFFSET);
+    }
+
+    /**
+     * rptSeq
+     *
+     * @return the value
+     */
+    public long rptSeq() {
+        return Codec.getIntLE(buffer, offset + RPT_SEQ_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("securityId=").append(Long.toUnsignedString(securityId()));
+        builder.append(", matchEventIndicator=").append(matchEventIndicator());
+        TradingSessionId tradingSessionId = tradingSessionId();
+        if (tradingSessionId == null) {
+            builder.append(", tradingSessionId=").append(tradingSessionIdRaw());
+        }
+        else {
+            builder.append(", tradingSessionId=").append(tradingSessionId.name());
+        }
+        builder.append(", mdFuturePrice=").append(mdFuturePrice());
+        builder.append(", mdEntrySize=").append(mdEntrySize());
+        builder.append(", tradeId=").append(tradeId());
+        builder.append(", tradeDate=").append(tradeDate());
+        builder.append(", transactTime=").append(transactTime());
+        builder.append(", rptSeq=").append(rptSeq());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

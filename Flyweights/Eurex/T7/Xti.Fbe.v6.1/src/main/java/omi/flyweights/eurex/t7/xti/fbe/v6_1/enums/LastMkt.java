@@ -1,0 +1,61 @@
+package omi.flyweights.eurex.t7.xti.fbe.v6_1.enums;
+
+/**
+ * Defines the LastMkt values.
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum LastMkt {
+
+    /**
+     * XETR
+     */
+    XETR(3),
+
+    /**
+     * XVIE
+     */
+    XVIE(4),
+
+    /**
+     * XDUB
+     */
+    XDUB(5),
+
+    /**
+     * No Value
+     */
+    NO_VALUE(65535);
+
+    private static final LastMkt[] VALUES = values();
+
+    private final int wire;
+
+    LastMkt(int wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static LastMkt get(int wire) {
+        for (LastMkt value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

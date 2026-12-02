@@ -1,0 +1,68 @@
+package omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.dispatch;
+
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.messages.application.EndOfSpinMessage;
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.messages.application.MarketCloseMessage;
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.messages.application.MarketOpenMessage;
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.messages.application.StartOfSpinMessage;
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.messages.application.TradeMessage;
+import omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final StartOfSpinMessage startOfSpinMessage = new StartOfSpinMessage();
+
+    private final EndOfSpinMessage endOfSpinMessage = new EndOfSpinMessage();
+
+    private final MarketOpenMessage marketOpenMessage = new MarketOpenMessage();
+
+    private final MarketCloseMessage marketCloseMessage = new MarketCloseMessage();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.otcmarkets.linkats.trade.link.v4_10_4.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 11L) {
+            startOfSpinMessage.wrap(buffer, offset, end);
+            return startOfSpinMessage;
+        }
+        if (messageType == 12L) {
+            endOfSpinMessage.wrap(buffer, offset, end);
+            return endOfSpinMessage;
+        }
+        if (messageType == 13L) {
+            marketOpenMessage.wrap(buffer, offset, end);
+            return marketOpenMessage;
+        }
+        if (messageType == 14L) {
+            marketCloseMessage.wrap(buffer, offset, end);
+            return marketCloseMessage;
+        }
+        if (messageType == 17L) {
+            tradeMessage.wrap(buffer, offset, end);
+            return tradeMessage;
+        }
+        return null;
+    }
+}

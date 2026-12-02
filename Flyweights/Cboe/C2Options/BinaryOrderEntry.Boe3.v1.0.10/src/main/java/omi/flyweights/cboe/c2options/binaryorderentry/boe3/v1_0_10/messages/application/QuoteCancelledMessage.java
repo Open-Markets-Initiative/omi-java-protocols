@@ -1,0 +1,200 @@
+package omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application;
+
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.Side;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Codec;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Flyweight;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Message;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.TextView;
+
+/**
+ * Represents the QuoteCancelledMessage message from the BinaryOrderEntry protocol.
+ *
+ * <p>
+ * A Quote Cancelled message will be sent to indicate an unsolicited cancellation of a quote entered with a Quote Update message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class QuoteCancelledMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Quote Cancelled Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 43;
+
+    /**
+     * Where {@link #inFlight()} starts, from the message's start.
+     */
+    public static final int IN_FLIGHT_OFFSET = 0;
+
+    /**
+     * Where {@link #transactionTime()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_TIME_OFFSET = 2;
+
+    /**
+     * Where {@link #quoteUpdateId()} starts, from the message's start.
+     */
+    public static final int QUOTE_UPDATE_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #quoteSymbol()} starts, from the message's start.
+     */
+    public static final int QUOTE_SYMBOL_OFFSET = 34;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 40;
+
+    /**
+     * Where {@link #cancelReason()} starts, from the message's start.
+     */
+    public static final int CANCEL_REASON_OFFSET = 41;
+
+    /**
+     * Where {@link #cancelSubReason()} starts, from the message's start.
+     */
+    public static final int CANCEL_SUB_REASON_OFFSET = 42;
+
+    private final TextView quoteUpdateIdView = new TextView(16, (byte) '\u0000', false, true);
+
+    private final TextView quoteSymbolView = new TextView(6, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public QuoteCancelledMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Total number of messages "in-flight" from the port
+     *
+     * @return the value
+     */
+    public int inFlight() {
+        return Codec.getShortLE(buffer, offset + IN_FLIGHT_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * The exchange timestamp of the transaction
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long transactionTime() {
+        return Codec.getLongLE(buffer, offset + TRANSACTION_TIME_OFFSET);
+    }
+
+    /**
+     * ID chosen by the member
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView quoteUpdateId() {
+        return quoteUpdateIdView.wrap(buffer, offset + QUOTE_UPDATE_ID_OFFSET);
+    }
+
+    /**
+     * Order identifier supplied by Cboe
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Entire Cboe format symbol for a quote update
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView quoteSymbol() {
+        return quoteSymbolView.wrap(buffer, offset + QUOTE_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Single character code for the cancellation reason
+     *
+     * @return the character
+     */
+    public char cancelReason() {
+        return (char) (buffer.getByte(offset + CANCEL_REASON_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Single character code for the cancellation sub-reason
+     *
+     * @return the character
+     */
+    public char cancelSubReason() {
+        return (char) (buffer.getByte(offset + CANCEL_SUB_REASON_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("inFlight=").append(inFlight());
+        builder.append(", transactionTime=").append(transactionTime());
+        builder.append(", quoteUpdateId=").append(quoteUpdateId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", quoteSymbol=").append(quoteSymbol());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", cancelReason=").append(cancelReason());
+        builder.append(", cancelSubReason=").append(cancelSubReason());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

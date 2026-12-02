@@ -1,0 +1,59 @@
+package omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_17.enums;
+
+/**
+ * CancelOnDisconnect enum
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum CancelOnDisconnect {
+
+    /**
+     * Cancel on Disconnect Disabled
+     */
+    DISABLED((short) 0),
+
+    /**
+     * Enable Cancel on Disconnect Day
+     */
+    ENABLE_DAY((short) 1),
+
+    /**
+     * Enable Cancel on Disconnect All*
+     */
+    ENABLE_ALL((short) 2);
+
+    private static final CancelOnDisconnect[] BY_WIRE = new CancelOnDisconnect[256];
+
+    static {
+        for (CancelOnDisconnect value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    CancelOnDisconnect(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static CancelOnDisconnect get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

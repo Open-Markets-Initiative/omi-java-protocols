@@ -1,0 +1,104 @@
+package omi.flyweights.miax.miaxoptions.topofmarket.mach.v1_9.enums;
+
+/**
+ * Code identifying this message type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum MessageType {
+
+    /**
+     * This is the message format that will be used to disseminate the “seconds” part of the timestamp that is applicable to all messages that are sent in the current second.
+     */
+    SYSTEM_TIME_MESSAGE('1'),
+
+    /**
+     * This is the message format that will be used to disseminate all Option series traded on MIAX for the current session. The product ID sent in this message is what will be disseminated in Top of Market BBO and Last Sale messages.
+     */
+    SERIES_UPDATE('P'),
+
+    /**
+     * This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.
+     */
+    SYSTEM_STATE_MESSAGE('S'),
+
+    /**
+     * This is the message format that will be used to disseminate each side of the MIAX Top of Market for options with low premiums and small aggregate MIAX Best Bid or Offer (MBBO) size
+     */
+    TOP_OF_MARKET_BID_COMPACT_MESSAGE('B'),
+
+    /**
+     * This is the message format that will be used to disseminate each side of the MIAX Top of Market for options with low premiums and small aggregate MIAX Best Bid or Offer (MBBO) size
+     */
+    TOP_OF_MARKET_OFFER_COMPACT_MESSAGE('O'),
+
+    /**
+     * This is the message format that will be used to disseminate MIAX Top of Market for options with high premiums or large aggregate MIAX Best Bid or Offer (MBBO) size.
+     */
+    WIDE_TOP_OF_MARKET_BID_MESSAGE('W'),
+
+    /**
+     * This is the message format that will be used to disseminate MIAX Top of Market for options with high premiums or large aggregate MIAX Best Bid or Offer (MBBO) size.
+     */
+    WIDE_TOP_OF_MARKET_OFFER_MESSAGE('A'),
+
+    /**
+     * This is the message format that will be used, in the refresh service only, to disseminate both sides of the MIAX Top of Market for options with low premiums and small aggregate MIAX Best Bid or Offer (MBBO) size.
+     */
+    DOUBLE_SIDED_TOP_OF_MARKET_COMPACT_MESSAGE('d'),
+
+    /**
+     * This is the message format that will be used, in the refresh service only, to disseminate both sides of the MIAX Top of Market for options with high premiums or large aggregate MIAX Best Bid or Offer (MBBO) sizes.
+     */
+    WIDE_DOUBLE_SIDED_TOP_OF_MARKET_MESSAGE('D'),
+
+    /**
+     * This is the message format that will be used to disseminate Trades that are resulting from executions on MIAX during the current trading session.
+     */
+    TRADE_MESSAGE('T'),
+
+    /**
+     * This is the message format that will be used to disseminate canceled Trades that are resulting from Trade cancellations or corrections on MIAX during the current trading session
+     */
+    TRADE_CANCEL_MESSAGE('X'),
+
+    /**
+     * This message format will be used to notify firms of changes to the trading status of all the options of an underlying
+     */
+    UNDERLYING_TRADING_STATUS_MESSAGE('H');
+
+    private static final MessageType[] BY_WIRE = new MessageType[256];
+
+    static {
+        for (MessageType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    MessageType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MessageType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

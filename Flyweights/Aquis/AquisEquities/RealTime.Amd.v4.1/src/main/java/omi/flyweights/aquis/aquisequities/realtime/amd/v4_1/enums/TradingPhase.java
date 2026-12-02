@@ -1,0 +1,54 @@
+package omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.enums;
+
+/**
+ * Trading phase of the security
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum TradingPhase {
+
+    /**
+     * Closed
+     */
+    CLOSED((short) 0),
+
+    /**
+     * Continuous
+     */
+    CONTINUOUS((short) 1);
+
+    private static final TradingPhase[] BY_WIRE = new TradingPhase[256];
+
+    static {
+        for (TradingPhase value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    TradingPhase(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static TradingPhase get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

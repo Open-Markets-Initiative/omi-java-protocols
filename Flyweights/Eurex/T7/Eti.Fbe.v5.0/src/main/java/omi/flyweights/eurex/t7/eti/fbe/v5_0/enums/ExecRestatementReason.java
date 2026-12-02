@@ -1,0 +1,121 @@
+package omi.flyweights.eurex.t7.eti.fbe.v5_0.enums;
+
+/**
+ * Defines the ExecRestatementReason values.
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum ExecRestatementReason {
+
+    /**
+     * Order book restatement
+     */
+    ORDER_BOOK_RESTATEMENT(1),
+
+    /**
+     * Order add accepted
+     */
+    ORDER_ADDED(101),
+
+    /**
+     * Order modify accepted
+     */
+    ORDER_MODIFIED(102),
+
+    /**
+     * Order delete accepted
+     */
+    ORDER_CANCELLED(103),
+
+    /**
+     * IOC Order accepted
+     */
+    IOC_ORDER_CANCELLED(105),
+
+    /**
+     * Book Order executed
+     */
+    BOOK_ORDER_EXECUTED(108),
+
+    /**
+     * Market Order triggered and executed
+     */
+    MARKET_ORDER_TRIGGERED(135),
+
+    /**
+     * Closing Auction Order has been activated
+     */
+    CAO_ORDER_ACTIVATED(149),
+
+    /**
+     * Closing Auction Order has been inactivated
+     */
+    CAO_ORDER_INACTIVATED(150),
+
+    /**
+     * One-cancels-the-other Order has been triggered
+     */
+    OCO_ORDER_TRIGGERED(164),
+
+    /**
+     * Stop Order has been triggered
+     */
+    STOP_ORDER_TRIGGERED(172),
+
+    /**
+     * Ownership Changed
+     */
+    OWNERSHIP_CHANGED(181),
+
+    /**
+     * Pending order deletion finally completed (end of FREEZE state)
+     */
+    ORDER_CANCELLATION_PENDING(197),
+
+    /**
+     * Pending order cancellation executed (end of FREEZE state)
+     */
+    PENDING_CANCELLATION_EXECUTED(199),
+
+    /**
+     * Book or Cancel Order accepted
+     */
+    BOC_ORDER_CANCELLED(212),
+
+    /**
+     * No Value
+     */
+    NO_VALUE(65535);
+
+    private static final ExecRestatementReason[] VALUES = values();
+
+    private final int wire;
+
+    ExecRestatementReason(int wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ExecRestatementReason get(int wire) {
+        for (ExecRestatementReason value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

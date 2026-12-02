@@ -1,0 +1,152 @@
+package omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.messages.application;
+
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.enums.RegShoAction;
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.enums.TradingStatus;
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.types.Codec;
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.types.Flyweight;
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.types.Message;
+import omi.flyweights.cboe.edgxequities.multicastdepthofbook.pitch.v2_41_64.types.TextView;
+
+/**
+ * Represents the EqTradingStatusMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * The Trading Status message is used to indicate the current trading status of a security
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class EqTradingStatusMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Eq Trading Status Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 16;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 4;
+
+    /**
+     * Where {@link #tradingStatus()} starts, from the message's start.
+     */
+    public static final int TRADING_STATUS_OFFSET = 12;
+
+    /**
+     * Where {@link #regShoAction()} starts, from the message's start.
+     */
+    public static final int REG_SHO_ACTION_OFFSET = 13;
+
+    private final TextView symbolLongView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public EqTradingStatusMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Symbol right padded with spaces
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Trading Status
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingStatusRaw()}
+     */
+    public TradingStatus tradingStatus() {
+        return TradingStatus.get(tradingStatusRaw());
+    }
+
+    /**
+     * Trading Status
+     *
+     * @return the value as it was sent
+     */
+    public char tradingStatusRaw() {
+        return (char) (buffer.getByte(offset + TRADING_STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reg SHO Action Values
+     *
+     * @return the value, or null when the protocol declares none for {@link #regShoActionRaw()}
+     */
+    public RegShoAction regShoAction() {
+        return RegShoAction.get(regShoActionRaw());
+    }
+
+    /**
+     * Reg SHO Action Values
+     *
+     * @return the value as it was sent
+     */
+    public char regShoActionRaw() {
+        return (char) (buffer.getByte(offset + REG_SHO_ACTION_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", symbolLong=").append(symbolLong());
+        TradingStatus tradingStatus = tradingStatus();
+        if (tradingStatus == null) {
+            builder.append(", tradingStatus=").append(tradingStatusRaw());
+        }
+        else {
+            builder.append(", tradingStatus=").append(tradingStatus.name());
+        }
+        RegShoAction regShoAction = regShoAction();
+        if (regShoAction == null) {
+            builder.append(", regShoAction=").append(regShoActionRaw());
+        }
+        else {
+            builder.append(", regShoAction=").append(regShoAction.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

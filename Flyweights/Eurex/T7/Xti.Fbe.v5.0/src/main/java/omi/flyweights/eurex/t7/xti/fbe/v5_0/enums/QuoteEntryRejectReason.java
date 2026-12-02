@@ -1,0 +1,141 @@
+package omi.flyweights.eurex.t7.xti.fbe.v5_0.enums;
+
+/**
+ * Defines the QuoteEntryRejectReason values.
+ *
+ * <p>Backed by long. Values correspond to the wire integer encoding.</p>
+ */
+public enum QuoteEntryRejectReason {
+
+    /**
+     * Unknown security
+     */
+    UNKNOWN_SECURITY(0x1L),
+
+    /**
+     * Duplicate quote
+     */
+    DUPLICATE_QUOTE(0x6L),
+
+    /**
+     * Invalid price
+     */
+    INVALID_PRICE(0x8L),
+
+    /**
+     * Reference price not available
+     */
+    NO_REFERENCE_PRICE_AVAILABLE(0x10L),
+
+    /**
+     * Single sided quotes not allowed
+     */
+    NO_SINGLE_SIDED_QUOTES(0x64L),
+
+    /**
+     * Invalid usage of quoting model
+     */
+    INVALID_QUOTING_MODEL(0x67L),
+
+    /**
+     * Invalid size
+     */
+    INVALID_SIZE(0x6AL),
+
+    /**
+     * Bid price not reasonable
+     */
+    BID_PRICE_NOT_REASONABLE(0x6CL),
+
+    /**
+     * Ask price not reasonable
+     */
+    ASK_PRICE_NOT_REASONABLE(0x6DL),
+
+    /**
+     * Bid price exceeds extended price range
+     */
+    BID_PRICE_EXCEEDS_RANGE(0x6EL),
+
+    /**
+     * Ask price exceeds extended price range
+     */
+    ASK_PRICE_EXCEEDS_RANGE(0x6FL),
+
+    /**
+     * Instrument state freeze
+     */
+    INSTRUMENT_STATE_FREEZE(0x73L),
+
+    /**
+     * Deletion already pending
+     */
+    DELETION_ALREADY_PENDING(0x74L),
+
+    /**
+     * Fuse Box violation on session level
+     */
+    PRE_TRADE_RISK_SESSION_LIMIT_EXCEEDED(0x75L),
+
+    /**
+     * Fuse Box violation on BU level
+     */
+    PRE_TRADE_RISK_BU_LIMIT_EXCEEDED(0x76L),
+
+    /**
+     * Bid value exceeds limit
+     */
+    BID_VALUE_EXCEEDS_LIMIT(0x78L),
+
+    /**
+     * Ask value exceeds limit
+     */
+    ASK_VALUE_EXCEEDS_LIMIT(0x79L),
+
+    /**
+     * Instrument cannot be traded by Business Unit
+     */
+    NOT_TRADEABLE_FOR_BUSINESS_UNIT(0x7AL),
+
+    /**
+     * Instrument state does not allow processing
+     */
+    CANT_PROC_IN_CURR_INSTR_STATE(0x83L),
+
+    /**
+     * No Value
+     */
+    NO_VALUE(0xFFFFFFFFL);
+
+    private static final QuoteEntryRejectReason[] VALUES = values();
+
+    private final long wire;
+
+    QuoteEntryRejectReason(long wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public long wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static QuoteEntryRejectReason get(long wire) {
+        for (QuoteEntryRejectReason value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

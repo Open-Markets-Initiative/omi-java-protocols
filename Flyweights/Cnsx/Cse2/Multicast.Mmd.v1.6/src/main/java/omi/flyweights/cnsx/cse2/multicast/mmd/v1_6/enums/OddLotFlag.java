@@ -1,0 +1,54 @@
+package omi.flyweights.cnsx.cse2.multicast.mmd.v1_6.enums;
+
+/**
+ * "Y" = Odd lot order, "N" = Not an odd lot.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OddLotFlag {
+
+    /**
+     * Odd Lot Order
+     */
+    ODD_LOT_ORDER('Y'),
+
+    /**
+     * Not An Odd Lot
+     */
+    NOT_AN_ODD_LOT('N');
+
+    private static final OddLotFlag[] BY_WIRE = new OddLotFlag[256];
+
+    static {
+        for (OddLotFlag value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OddLotFlag(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OddLotFlag get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

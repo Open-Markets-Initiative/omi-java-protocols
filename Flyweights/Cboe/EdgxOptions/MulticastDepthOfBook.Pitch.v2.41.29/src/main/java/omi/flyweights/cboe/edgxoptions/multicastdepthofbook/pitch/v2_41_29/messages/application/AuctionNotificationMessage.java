@@ -1,0 +1,270 @@
+package omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application;
+
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.enums.AuctionNotificationType;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.enums.CustomerIndicator;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.Codec;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.Flyweight;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.Message;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.TextView;
+
+/**
+ * Represents the AuctionNotificationMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * Auction Notification messages are used to disseminate order details of an auction. Auctions will be available for a defined period of time known as the exposure period.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class AuctionNotificationMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Auction Notification Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 45;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #symbol()} starts, from the message's start.
+     */
+    public static final int SYMBOL_OFFSET = 4;
+
+    /**
+     * Where {@link #auctionId()} starts, from the message's start.
+     */
+    public static final int AUCTION_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #auctionNotificationType()} starts, from the message's start.
+     */
+    public static final int AUCTION_NOTIFICATION_TYPE_OFFSET = 18;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 19;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 20;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #contracts()} starts, from the message's start.
+     */
+    public static final int CONTRACTS_OFFSET = 28;
+
+    /**
+     * Where {@link #customerIndicator()} starts, from the message's start.
+     */
+    public static final int CUSTOMER_INDICATOR_OFFSET = 32;
+
+    /**
+     * Where {@link #participantId()} starts, from the message's start.
+     */
+    public static final int PARTICIPANT_ID_OFFSET = 33;
+
+    /**
+     * Where {@link #auctionEndOffset()} starts, from the message's start.
+     */
+    public static final int AUCTION_END_OFFSET_OFFSET = 37;
+
+    /**
+     * Where {@link #clientId()} starts, from the message's start.
+     */
+    public static final int CLIENT_ID_OFFSET = 41;
+
+    private final TextView symbolView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView participantIdView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView clientIdView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public AuctionNotificationMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbol() {
+        return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Day specific identifier assigned to this auction.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long auctionId() {
+        return Codec.getLongLE(buffer, offset + AUCTION_ID_OFFSET);
+    }
+
+    /**
+     * Auction Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #auctionNotificationTypeRaw()}
+     */
+    public AuctionNotificationType auctionNotificationType() {
+        return AuctionNotificationType.get(auctionNotificationTypeRaw());
+    }
+
+    /**
+     * Auction Type
+     *
+     * @return the value as it was sent
+     */
+    public char auctionNotificationTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_NOTIFICATION_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the character
+     */
+    public char side() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The limit order price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Number of contracts available in the auction.
+     *
+     * @return the value
+     */
+    public long contracts() {
+        return Codec.getIntLE(buffer, offset + CONTRACTS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Customer Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #customerIndicatorRaw()}
+     */
+    public CustomerIndicator customerIndicator() {
+        return CustomerIndicator.get(customerIndicatorRaw());
+    }
+
+    /**
+     * Customer Indicator
+     *
+     * @return the value as it was sent
+     */
+    public char customerIndicatorRaw() {
+        return (char) (buffer.getByte(offset + CUSTOMER_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Optionally specified. If specified the Executing Broker of firm attributed to this quote.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView participantId() {
+        return participantIdView.wrap(buffer, offset + PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
+     * Nanosecond offset from last timestamp
+     *
+     * @return the value
+     */
+    public long auctionEndOffset() {
+        return Codec.getIntLE(buffer, offset + AUCTION_END_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Optional user specified value attributed to this quote. Space filled otherwise.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clientId() {
+        return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", symbol=").append(symbol());
+        builder.append(", auctionId=").append(Long.toUnsignedString(auctionId()));
+        AuctionNotificationType auctionNotificationType = auctionNotificationType();
+        if (auctionNotificationType == null) {
+            builder.append(", auctionNotificationType=").append(auctionNotificationTypeRaw());
+        }
+        else {
+            builder.append(", auctionNotificationType=").append(auctionNotificationType.name());
+        }
+        builder.append(", side=").append(side());
+        builder.append(", price=").append(Long.toUnsignedString(price()));
+        builder.append(", contracts=").append(contracts());
+        CustomerIndicator customerIndicator = customerIndicator();
+        if (customerIndicator == null) {
+            builder.append(", customerIndicator=").append(customerIndicatorRaw());
+        }
+        else {
+            builder.append(", customerIndicator=").append(customerIndicator.name());
+        }
+        builder.append(", participantId=").append(participantId());
+        builder.append(", auctionEndOffset=").append(auctionEndOffset());
+        builder.append(", clientId=").append(clientId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

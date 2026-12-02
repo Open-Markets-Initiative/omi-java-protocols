@@ -1,0 +1,114 @@
+package omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.dispatch;
+
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.BrokenTradeReportMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.LongBestAskUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.LongBestBidAndAskUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.LongBestBidUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.OptionsDirectoryMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.SecurityOpenClosedMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.ShortBestAskUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.ShortBestBidAndAskUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.ShortBestBidUpdateMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.TimestampMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.TradeReportMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.messages.application.TradingActionMessage;
+import omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final TimestampMessage timestampMessage = new TimestampMessage();
+
+    private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final OptionsDirectoryMessage optionsDirectoryMessage = new OptionsDirectoryMessage();
+
+    private final TradingActionMessage tradingActionMessage = new TradingActionMessage();
+
+    private final SecurityOpenClosedMessage securityOpenClosedMessage = new SecurityOpenClosedMessage();
+
+    private final ShortBestBidAndAskUpdateMessage shortBestBidAndAskUpdateMessage = new ShortBestBidAndAskUpdateMessage();
+
+    private final LongBestBidAndAskUpdateMessage longBestBidAndAskUpdateMessage = new LongBestBidAndAskUpdateMessage();
+
+    private final ShortBestAskUpdateMessage shortBestAskUpdateMessage = new ShortBestAskUpdateMessage();
+
+    private final ShortBestBidUpdateMessage shortBestBidUpdateMessage = new ShortBestBidUpdateMessage();
+
+    private final LongBestAskUpdateMessage longBestAskUpdateMessage = new LongBestAskUpdateMessage();
+
+    private final LongBestBidUpdateMessage longBestBidUpdateMessage = new LongBestBidUpdateMessage();
+
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
+
+    private final BrokenTradeReportMessage brokenTradeReportMessage = new BrokenTradeReportMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nasdaq.nomoptions.bono.itch.v3_3.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
+        switch (messageType) {
+            case 'T':
+                timestampMessage.wrap(buffer, offset, end);
+                return timestampMessage;
+            case 'S':
+                systemEventMessage.wrap(buffer, offset, end);
+                return systemEventMessage;
+            case 'D':
+                optionsDirectoryMessage.wrap(buffer, offset, end);
+                return optionsDirectoryMessage;
+            case 'H':
+                tradingActionMessage.wrap(buffer, offset, end);
+                return tradingActionMessage;
+            case 'O':
+                securityOpenClosedMessage.wrap(buffer, offset, end);
+                return securityOpenClosedMessage;
+            case 'q':
+                shortBestBidAndAskUpdateMessage.wrap(buffer, offset, end);
+                return shortBestBidAndAskUpdateMessage;
+            case 'Q':
+                longBestBidAndAskUpdateMessage.wrap(buffer, offset, end);
+                return longBestBidAndAskUpdateMessage;
+            case 'a':
+                shortBestAskUpdateMessage.wrap(buffer, offset, end);
+                return shortBestAskUpdateMessage;
+            case 'b':
+                shortBestBidUpdateMessage.wrap(buffer, offset, end);
+                return shortBestBidUpdateMessage;
+            case 'A':
+                longBestAskUpdateMessage.wrap(buffer, offset, end);
+                return longBestAskUpdateMessage;
+            case 'B':
+                longBestBidUpdateMessage.wrap(buffer, offset, end);
+                return longBestBidUpdateMessage;
+            case 'R':
+                tradeReportMessage.wrap(buffer, offset, end);
+                return tradeReportMessage;
+            case 'X':
+                brokenTradeReportMessage.wrap(buffer, offset, end);
+                return brokenTradeReportMessage;
+            default:
+                return null;
+        }
+    }
+}

@@ -1,0 +1,59 @@
+package omi.flyweights.cboe.bzxequities.binaryorderentry.boe.v2_4_57.enums;
+
+/**
+ * Defines the AttributedQuote values.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum AttributedQuote {
+
+    /**
+     * Do not attribute firm MPID to this order
+     */
+    DO_NOT_ATTRIBUTE_FIRM_MPID_TO_THIS_ORDER('N'),
+
+    /**
+     * Attribute firm MPID to this order
+     */
+    ATTRIBUTE_FIRM_MPID_TO_THIS_ORDER('Y'),
+
+    /**
+     * Attribute RTAL to this order
+     */
+    ATTRIBUTE_RTAL_TO_THIS_ORDER('R');
+
+    private static final AttributedQuote[] BY_WIRE = new AttributedQuote[256];
+
+    static {
+        for (AttributedQuote value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    AttributedQuote(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static AttributedQuote get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

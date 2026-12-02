@@ -1,0 +1,59 @@
+package omi.flyweights.nasdaq.phlxoptions.otto.ouch.v3_0_0.enums;
+
+/**
+ * E=Penny Everywhere, S=Scaled, P=Penny Pilot
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum Mpv {
+
+    /**
+     * Penny Everywhere
+     */
+    PENNY_EVERYWHERE('E'),
+
+    /**
+     * Scaled
+     */
+    SCALED('S'),
+
+    /**
+     * Penny Pilot
+     */
+    PENNY_PILOT('P');
+
+    private static final Mpv[] BY_WIRE = new Mpv[256];
+
+    static {
+        for (Mpv value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    Mpv(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Mpv get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

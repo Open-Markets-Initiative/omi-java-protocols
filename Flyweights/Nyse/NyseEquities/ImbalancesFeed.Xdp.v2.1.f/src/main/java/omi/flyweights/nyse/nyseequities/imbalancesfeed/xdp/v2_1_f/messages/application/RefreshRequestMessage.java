@@ -1,0 +1,120 @@
+package omi.flyweights.nyse.nyseequities.imbalancesfeed.xdp.v2_1_f.messages.application;
+
+import omi.flyweights.nyse.nyseequities.imbalancesfeed.xdp.v2_1_f.types.Codec;
+import omi.flyweights.nyse.nyseequities.imbalancesfeed.xdp.v2_1_f.types.Flyweight;
+import omi.flyweights.nyse.nyseequities.imbalancesfeed.xdp.v2_1_f.types.Message;
+import omi.flyweights.nyse.nyseequities.imbalancesfeed.xdp.v2_1_f.types.TextView;
+
+/**
+ * Represents the RefreshRequestMessage message from the ImbalancesFeed protocol.
+ *
+ * <p>
+ * Clients who have experienced a failure and need a refresh of the state of one or all symbols in a specific channel should send a Retransmission Request message via TCP to the Request Controller. A Request Response message will be sent over the TCP connection back to the client, and if the request was valid, the requested message(s) will be published over the relevant Refresh multicast channel.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RefreshRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Refresh Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 16;
+
+    /**
+     * Where {@link #symbolIndex()} starts, from the message's start.
+     */
+    public static final int SYMBOL_INDEX_OFFSET = 0;
+
+    /**
+     * Where {@link #sourceId()} starts, from the message's start.
+     */
+    public static final int SOURCE_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #productId()} starts, from the message's start.
+     */
+    public static final int PRODUCT_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #channelId()} starts, from the message's start.
+     */
+    public static final int CHANNEL_ID_OFFSET = 15;
+
+    private final TextView sourceIdView = new TextView(10, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RefreshRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets.
+     *
+     * @return the value
+     */
+    public long symbolIndex() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The ID of the client requesting this retransmission . This field is up to 9 characters, null terminated.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView sourceId() {
+        return sourceIdView.wrap(buffer, offset + SOURCE_ID_OFFSET);
+    }
+
+    /**
+     * The unique ID for this NYSE feed listed in the feed’s client specification.
+     *
+     * @return the value
+     */
+    public short productId() {
+        return (short) (buffer.getByte(offset + PRODUCT_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The ID of the multicast channel over which the packet was sent.
+     *
+     * @return the value
+     */
+    public short channelId() {
+        return (short) (buffer.getByte(offset + CHANNEL_ID_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbolIndex=").append(symbolIndex());
+        builder.append(", sourceId=").append(sourceId());
+        builder.append(", productId=").append(productId());
+        builder.append(", channelId=").append(channelId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

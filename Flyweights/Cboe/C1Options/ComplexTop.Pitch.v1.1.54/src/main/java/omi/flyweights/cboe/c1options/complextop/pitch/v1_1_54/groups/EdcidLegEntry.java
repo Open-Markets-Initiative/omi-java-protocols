@@ -1,0 +1,84 @@
+package omi.flyweights.cboe.c1options.complextop.pitch.v1_1_54.groups;
+
+import omi.flyweights.cboe.c1options.complextop.pitch.v1_1_54.types.Codec;
+import omi.flyweights.cboe.c1options.complextop.pitch.v1_1_54.types.Flyweight;
+import omi.flyweights.cboe.c1options.complextop.pitch.v1_1_54.types.TextView;
+
+/**
+ * One entry of Edcid Leg.
+ *
+ * <p>
+ * Repeating leg definition group inside the Exchange Designated Complex Instrument Definition message. Repeats Leg Count times.
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class EdcidLegEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 10;
+
+    /**
+     * Where {@link #legSymbolShort()} starts, from the entry's start.
+     */
+    public static final int LEG_SYMBOL_SHORT_OFFSET = 0;
+
+    /**
+     * Where {@link #legRatio()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_OFFSET = 6;
+
+    private final TextView legSymbolShortView = new TextView(6, (byte) ' ', false, true);
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public EdcidLegEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Option symbol of leg, right padded with spaces.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView legSymbolShort() {
+        return legSymbolShortView.wrap(buffer, offset + LEG_SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * Leg ratio (positive for buy-side, negative for sell-side). For options this is the number of contracts, for equities this is the number of shares.
+     *
+     * @return the value
+     */
+    public int legRatio() {
+        return Codec.getIntLE(buffer, offset + LEG_RATIO_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("legSymbolShort=").append(legSymbolShort());
+        builder.append(", legRatio=").append(legRatio());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

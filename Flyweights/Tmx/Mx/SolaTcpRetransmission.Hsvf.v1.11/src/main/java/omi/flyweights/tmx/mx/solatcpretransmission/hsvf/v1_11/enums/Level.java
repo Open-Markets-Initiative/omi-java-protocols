@@ -1,0 +1,74 @@
+package omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.enums;
+
+/**
+ * Level of market depth. 1 - 5 and A (Implied)
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum Level {
+
+    /**
+     * Level 1
+     */
+    LEVEL_1('1'),
+
+    /**
+     * Level 2
+     */
+    LEVEL_2('2'),
+
+    /**
+     * Level 3
+     */
+    LEVEL_3('3'),
+
+    /**
+     * Level 4
+     */
+    LEVEL_4('4'),
+
+    /**
+     * Level 5
+     */
+    LEVEL_5('5'),
+
+    /**
+     * Implied
+     */
+    IMPLIED('A');
+
+    private static final Level[] BY_WIRE = new Level[256];
+
+    static {
+        for (Level value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    Level(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Level get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

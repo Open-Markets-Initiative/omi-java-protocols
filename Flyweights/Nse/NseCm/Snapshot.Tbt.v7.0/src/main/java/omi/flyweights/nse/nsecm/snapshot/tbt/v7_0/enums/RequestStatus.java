@@ -1,0 +1,54 @@
+package omi.flyweights.nse.nsecm.snapshot.tbt.v7_0.enums;
+
+/**
+ * Request Status
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum RequestStatus {
+
+    /**
+     * Success
+     */
+    SUCCESS('S'),
+
+    /**
+     * Error
+     */
+    ERROR('E');
+
+    private static final RequestStatus[] BY_WIRE = new RequestStatus[256];
+
+    static {
+        for (RequestStatus value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    RequestStatus(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static RequestStatus get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

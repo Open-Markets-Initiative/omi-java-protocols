@@ -1,0 +1,143 @@
+package omi.flyweights.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_64.messages.application;
+
+import omi.flyweights.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_64.enums.SymbolCondition;
+import omi.flyweights.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_64.types.Flyweight;
+import omi.flyweights.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_64.types.Message;
+import omi.flyweights.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_64.types.TextView;
+
+/**
+ * Represents the OxSymbolMappingMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * A Symbol Mapping message is used to map the 6 character multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced and are sent continuously through the day at variable rates as bandwidth allows.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OxSymbolMappingMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Ox Symbol Mapping Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 36;
+
+    /**
+     * Where {@link #feedSymbol()} starts, from the message's start.
+     */
+    public static final int FEED_SYMBOL_OFFSET = 0;
+
+    /**
+     * Where {@link #osiSymbol()} starts, from the message's start.
+     */
+    public static final int OSI_SYMBOL_OFFSET = 6;
+
+    /**
+     * Where {@link #symbolCondition()} starts, from the message's start.
+     */
+    public static final int SYMBOL_CONDITION_OFFSET = 27;
+
+    /**
+     * Where {@link #underlying()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_OFFSET = 28;
+
+    private final TextView feedSymbolView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView osiSymbolView = new TextView(21, (byte) ' ', false, true);
+
+    private final TextView underlyingView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OxSymbolMappingMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Symbol right padded with spaces
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView feedSymbol() {
+        return feedSymbolView.wrap(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
+     * OSI Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView osiSymbol() {
+        return osiSymbolView.wrap(buffer, offset + OSI_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Symbol Condition
+     *
+     * @return the value, or null when the protocol declares none for {@link #symbolConditionRaw()}
+     */
+    public SymbolCondition symbolCondition() {
+        return SymbolCondition.get(symbolConditionRaw());
+    }
+
+    /**
+     * Symbol Condition
+     *
+     * @return the value as it was sent
+     */
+    public char symbolConditionRaw() {
+        return (char) (buffer.getByte(offset + SYMBOL_CONDITION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Underlying right padded with spaces.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlying() {
+        return underlyingView.wrap(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("feedSymbol=").append(feedSymbol());
+        builder.append(", osiSymbol=").append(osiSymbol());
+        SymbolCondition symbolCondition = symbolCondition();
+        if (symbolCondition == null) {
+            builder.append(", symbolCondition=").append(symbolConditionRaw());
+        }
+        else {
+            builder.append(", symbolCondition=").append(symbolCondition.name());
+        }
+        builder.append(", underlying=").append(underlying());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

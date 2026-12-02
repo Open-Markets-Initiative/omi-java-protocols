@@ -1,0 +1,150 @@
+package omi.flyweights.nasdaq.nsmequities.totalviewplus.itch.v1_0.messages.application;
+
+import omi.flyweights.nasdaq.nsmequities.totalviewplus.itch.v1_0.types.Codec;
+import omi.flyweights.nasdaq.nsmequities.totalviewplus.itch.v1_0.types.Flyweight;
+import omi.flyweights.nasdaq.nsmequities.totalviewplus.itch.v1_0.types.Message;
+
+/**
+ * Represents the OrderReplaceMessage message from the TotalViewPlus protocol.
+ *
+ * <p>
+ * This message is sent whenever an order on the book has been cancel-replaced
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderReplaceMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Replace Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 34;
+
+    /**
+     * Where {@link #stockLocate()} starts, from the message's start.
+     */
+    public static final int STOCK_LOCATE_OFFSET = 0;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 2;
+
+    /**
+     * Where {@link #originalOrderReferenceNumber()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_ORDER_REFERENCE_NUMBER_OFFSET = 10;
+
+    /**
+     * Where {@link #newOrderReferenceNumber()} starts, from the message's start.
+     */
+    public static final int NEW_ORDER_REFERENCE_NUMBER_OFFSET = 18;
+
+    /**
+     * Where {@link #shares()} starts, from the message's start.
+     */
+    public static final int SHARES_OFFSET = 26;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 30;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderReplaceMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Locate Code uniquely assigned to the security symbol for the day on each market center/session.
+     *
+     * @return the value
+     */
+    public int stockLocate() {
+        return Codec.getShortBE(buffer, offset + STOCK_LOCATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Timestamp represented in nanoseconds since Epoch 1/1/1970, 00:00:00 UTC.
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * The original reference number of the order being replaced
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long originalOrderReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + ORIGINAL_ORDER_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The new reference number for this order at time of replacement
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long newOrderReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + NEW_ORDER_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The total number of shares associated with the order being added to the book
+     *
+     * @return the value
+     */
+    public long shares() {
+        return Codec.getIntBE(buffer, offset + SHARES_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The display price of the new order
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getIntBE(buffer, offset + PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("stockLocate=").append(stockLocate());
+        builder.append(", timestamp=").append(timestamp());
+        builder.append(", originalOrderReferenceNumber=").append(Long.toUnsignedString(originalOrderReferenceNumber()));
+        builder.append(", newOrderReferenceNumber=").append(Long.toUnsignedString(newOrderReferenceNumber()));
+        builder.append(", shares=").append(shares());
+        builder.append(", price=").append(price());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

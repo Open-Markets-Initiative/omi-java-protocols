@@ -1,0 +1,54 @@
+package omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_4.enums;
+
+/**
+ * reason
+ *
+ * <p>Backed by byte. Values correspond to the wire integer encoding.</p>
+ */
+public enum MmpStatusRejectReason {
+
+    /**
+     * SYSTEM_ERROR
+     */
+    SYSTEM_ERROR((byte) 0),
+
+    /**
+     * INVALID_MMP_GROUP
+     */
+    INVALID_MMP_GROUP((byte) 1);
+
+    private static final MmpStatusRejectReason[] BY_WIRE = new MmpStatusRejectReason[256];
+
+    static {
+        for (MmpStatusRejectReason value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final byte wire;
+
+    MmpStatusRejectReason(byte wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public byte wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MmpStatusRejectReason get(byte wire) {
+        return BY_WIRE[wire & 0xFF];
+    }
+}

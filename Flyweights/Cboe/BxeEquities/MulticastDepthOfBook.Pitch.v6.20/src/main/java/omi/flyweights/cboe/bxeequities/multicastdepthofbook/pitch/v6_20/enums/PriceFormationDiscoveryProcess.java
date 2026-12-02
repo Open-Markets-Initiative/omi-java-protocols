@@ -1,0 +1,59 @@
+package omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_20.enums;
+
+/**
+ * MMT Level 3.8
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum PriceFormationDiscoveryProcess {
+
+    /**
+     * Standard Trade For The Specified Market Mechanism Or Trading Mode
+     */
+    STANDARD_TRADE_FOR_THE_SPECIFIED_MARKET_MECHANISM_OR_TRADING_MODE('P'),
+
+    /**
+     * Non Price Forming Trade Formerly Known As Technical Trade
+     */
+    NON_PRICE_FORMING_TRADE_FORMERLY_KNOWN_AS_TECHNICAL_TRADE('T'),
+
+    /**
+     * Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending
+     */
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE_N_PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('J');
+
+    private static final PriceFormationDiscoveryProcess[] BY_WIRE = new PriceFormationDiscoveryProcess[256];
+
+    static {
+        for (PriceFormationDiscoveryProcess value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    PriceFormationDiscoveryProcess(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static PriceFormationDiscoveryProcess get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

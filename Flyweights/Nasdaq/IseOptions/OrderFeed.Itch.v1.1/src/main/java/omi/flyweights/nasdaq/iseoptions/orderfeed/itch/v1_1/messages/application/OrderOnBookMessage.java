@@ -1,0 +1,302 @@
+package omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.messages.application;
+
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.enums.ExecFlag;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.enums.OrderCapacity;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.enums.OrderType;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.enums.Side;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.types.Codec;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.types.Flyweight;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.types.Message;
+import omi.flyweights.nasdaq.iseoptions.orderfeed.itch.v1_1.types.TextView;
+
+/**
+ * Represents the OrderOnBookMessage message from the OrderFeed protocol.
+ *
+ * <p>
+ * An Order on Book message is generated for all the following situations whenever an order free from any display restrictions is reported by the matching engine.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderOnBookMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order On Book Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 40;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #optionId()} starts, from the message's start.
+     */
+    public static final int OPTION_ID_OFFSET = 6;
+
+    /**
+     * Where {@link #orderType()} starts, from the message's start.
+     */
+    public static final int ORDER_TYPE_OFFSET = 10;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 11;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 12;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #size()} starts, from the message's start.
+     */
+    public static final int SIZE_OFFSET = 16;
+
+    /**
+     * Where {@link #execFlag()} starts, from the message's start.
+     */
+    public static final int EXEC_FLAG_OFFSET = 20;
+
+    /**
+     * Where {@link #orderCapacity()} starts, from the message's start.
+     */
+    public static final int ORDER_CAPACITY_OFFSET = 21;
+
+    /**
+     * Where {@link #ownerId()} starts, from the message's start.
+     */
+    public static final int OWNER_ID_OFFSET = 22;
+
+    /**
+     * Where {@link #giveup()} starts, from the message's start.
+     */
+    public static final int GIVEUP_OFFSET = 28;
+
+    /**
+     * Where {@link #cmta()} starts, from the message's start.
+     */
+    public static final int CMTA_OFFSET = 34;
+
+    private final TextView ownerIdView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView giveupView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView cmtaView = new TextView(6, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderOnBookMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The time, expressed as the number of nanoseconds after midnight.
+     *
+     * @return the value
+     */
+    public long timestamp() {
+        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+    }
+
+    /**
+     * Option ID for this option, assigned daily, valid for trading day.
+     *
+     * @return the value
+     */
+    public long optionId() {
+        return Codec.getIntBE(buffer, offset + OPTION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * ‘M’ = Market ‘L’ = Limit
+     *
+     * @return the value, or null when the protocol declares none for {@link #orderTypeRaw()}
+     */
+    public OrderType orderType() {
+        return OrderType.get(orderTypeRaw());
+    }
+
+    /**
+     * ‘M’ = Market ‘L’ = Limit
+     *
+     * @return the value as it was sent
+     */
+    public char orderTypeRaw() {
+        return (char) (buffer.getByte(offset + ORDER_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side value
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side value
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Price of the order in fixed point format with 6 whole number places followed by 4 decimal digits. For market orders, the price is zero. Hidden prices are set to zero.
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getIntBE(buffer, offset + PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Size of the order (zero if hidden)
+     *
+     * @return the value
+     */
+    public long size() {
+        return Codec.getIntBE(buffer, offset + SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Exec Flag value
+     *
+     * @return the value, or null when the protocol declares none for {@link #execFlagRaw()}
+     */
+    public ExecFlag execFlag() {
+        return ExecFlag.get(execFlagRaw());
+    }
+
+    /**
+     * Exec Flag value
+     *
+     * @return the value as it was sent
+     */
+    public char execFlagRaw() {
+        return (char) (buffer.getByte(offset + EXEC_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Order capacity value
+     *
+     * @return the value, or null when the protocol declares none for {@link #orderCapacityRaw()}
+     */
+    public OrderCapacity orderCapacity() {
+        return OrderCapacity.get(orderCapacityRaw());
+    }
+
+    /**
+     * Order capacity value
+     *
+     * @return the value as it was sent
+     */
+    public char orderCapacityRaw() {
+        return (char) (buffer.getByte(offset + ORDER_CAPACITY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Spaces when not set
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView ownerId() {
+        return ownerIdView.wrap(buffer, offset + OWNER_ID_OFFSET);
+    }
+
+    /**
+     * Spaces when not set
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView giveup() {
+        return giveupView.wrap(buffer, offset + GIVEUP_OFFSET);
+    }
+
+    /**
+     * Spaces when not set
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView cmta() {
+        return cmtaView.wrap(buffer, offset + CMTA_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(timestamp());
+        builder.append(", optionId=").append(optionId());
+        OrderType orderType = orderType();
+        if (orderType == null) {
+            builder.append(", orderType=").append(orderTypeRaw());
+        }
+        else {
+            builder.append(", orderType=").append(orderType.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", price=").append(price());
+        builder.append(", size=").append(size());
+        ExecFlag execFlag = execFlag();
+        if (execFlag == null) {
+            builder.append(", execFlag=").append(execFlagRaw());
+        }
+        else {
+            builder.append(", execFlag=").append(execFlag.name());
+        }
+        OrderCapacity orderCapacity = orderCapacity();
+        if (orderCapacity == null) {
+            builder.append(", orderCapacity=").append(orderCapacityRaw());
+        }
+        else {
+            builder.append(", orderCapacity=").append(orderCapacity.name());
+        }
+        builder.append(", ownerId=").append(ownerId());
+        builder.append(", giveup=").append(giveup());
+        builder.append(", cmta=").append(cmta());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

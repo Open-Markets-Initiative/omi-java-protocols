@@ -1,0 +1,131 @@
+package omi.flyweights.eurex.t7.eobi.fbe.v3_0.dispatch;
+
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.AuctionBbo;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.AuctionClearingPrice;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.CrossRequest;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.ExecutionSummary;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.FullOrderExecution;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.InstrumentStateChange;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.OrderMassDelete;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.PartialOrderExecution;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.ProductStateChange;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.ProductSummary;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.QuoteRequest;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.TopOfBook;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.messages.application.TradeReport;
+import omi.flyweights.eurex.t7.eobi.fbe.v3_0.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Template Id, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final AuctionBbo auctionBbo = new AuctionBbo();
+
+    private final AuctionClearingPrice auctionClearingPrice = new AuctionClearingPrice();
+
+    private final CrossRequest crossRequest = new CrossRequest();
+
+    private final ExecutionSummary executionSummary = new ExecutionSummary();
+
+    private final FullOrderExecution fullOrderExecution = new FullOrderExecution();
+
+    private final Heartbeat heartbeat = new Heartbeat();
+
+    private final InstrumentStateChange instrumentStateChange = new InstrumentStateChange();
+
+    private final OrderMassDelete orderMassDelete = new OrderMassDelete();
+
+    private final PartialOrderExecution partialOrderExecution = new PartialOrderExecution();
+
+    private final ProductStateChange productStateChange = new ProductStateChange();
+
+    private final ProductSummary productSummary = new ProductSummary();
+
+    private final QuoteRequest quoteRequest = new QuoteRequest();
+
+    private final TopOfBook topOfBook = new TopOfBook();
+
+    private final TradeReport tradeReport = new TradeReport();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param templateId the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.eurex.t7.eobi.fbe.v3_0.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 13500L) {
+            auctionBbo.wrap(buffer, offset, end);
+            return auctionBbo;
+        }
+        if (templateId == 13501L) {
+            auctionClearingPrice.wrap(buffer, offset, end);
+            return auctionClearingPrice;
+        }
+        if (templateId == 13502L) {
+            crossRequest.wrap(buffer, offset, end);
+            return crossRequest;
+        }
+        if (templateId == 13202L) {
+            executionSummary.wrap(buffer, offset, end);
+            return executionSummary;
+        }
+        if (templateId == 13104L) {
+            fullOrderExecution.wrap(buffer, offset, end);
+            return fullOrderExecution;
+        }
+        if (templateId == 13001L) {
+            heartbeat.wrap(buffer, offset, end);
+            return heartbeat;
+        }
+        if (templateId == 13301L) {
+            instrumentStateChange.wrap(buffer, offset, end);
+            return instrumentStateChange;
+        }
+        if (templateId == 13103L) {
+            orderMassDelete.wrap(buffer, offset, end);
+            return orderMassDelete;
+        }
+        if (templateId == 13105L) {
+            partialOrderExecution.wrap(buffer, offset, end);
+            return partialOrderExecution;
+        }
+        if (templateId == 13300L) {
+            productStateChange.wrap(buffer, offset, end);
+            return productStateChange;
+        }
+        if (templateId == 13600L) {
+            productSummary.wrap(buffer, offset, end);
+            return productSummary;
+        }
+        if (templateId == 13503L) {
+            quoteRequest.wrap(buffer, offset, end);
+            return quoteRequest;
+        }
+        if (templateId == 13504L) {
+            topOfBook.wrap(buffer, offset, end);
+            return topOfBook;
+        }
+        if (templateId == 13201L) {
+            tradeReport.wrap(buffer, offset, end);
+            return tradeReport;
+        }
+        return null;
+    }
+}

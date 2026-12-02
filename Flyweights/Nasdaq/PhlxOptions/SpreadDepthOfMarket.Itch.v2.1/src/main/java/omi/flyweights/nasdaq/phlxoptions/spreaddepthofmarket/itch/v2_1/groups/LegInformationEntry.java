@@ -1,0 +1,226 @@
+package omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.groups;
+
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.enums.OptionType;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.enums.Side;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.Codec;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.Flyweight;
+import omi.flyweights.nasdaq.phlxoptions.spreaddepthofmarket.itch.v2_1.types.TextView;
+
+/**
+ * One entry of Leg Information.
+ *
+ * <p>
+ * Leg information
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class LegInformationEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 25;
+
+    /**
+     * Where {@link #optionId()} starts, from the entry's start.
+     */
+    public static final int OPTION_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #securitySymbol()} starts, from the entry's start.
+     */
+    public static final int SECURITY_SYMBOL_OFFSET = 4;
+
+    /**
+     * Where {@link #expirationYear()} starts, from the entry's start.
+     */
+    public static final int EXPIRATION_YEAR_OFFSET = 12;
+
+    /**
+     * Where {@link #expirationMonth()} starts, from the entry's start.
+     */
+    public static final int EXPIRATION_MONTH_OFFSET = 13;
+
+    /**
+     * Where {@link #expirationDay()} starts, from the entry's start.
+     */
+    public static final int EXPIRATION_DAY_OFFSET = 14;
+
+    /**
+     * Where {@link #explicitStrikePrice()} starts, from the entry's start.
+     */
+    public static final int EXPLICIT_STRIKE_PRICE_OFFSET = 15;
+
+    /**
+     * The decimal places of {@link #explicitStrikePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int EXPLICIT_STRIKE_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #optionType()} starts, from the entry's start.
+     */
+    public static final int OPTION_TYPE_OFFSET = 19;
+
+    /**
+     * Where {@link #side()} starts, from the entry's start.
+     */
+    public static final int SIDE_OFFSET = 20;
+
+    /**
+     * Where {@link #legRatio()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_OFFSET = 21;
+
+    private final TextView securitySymbolView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public LegInformationEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Option ID for this leg, valid for the trading day.
+     *
+     * @return the value
+     */
+    public long optionId() {
+        return Codec.getIntBE(buffer, offset + OPTION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Denotes the option root symbol (security symbol)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securitySymbol() {
+        return securitySymbolView.wrap(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Last two digits of the year of the option expiration
+     *
+     * @return the value
+     */
+    public short expirationYear() {
+        return (short) (buffer.getByte(offset + EXPIRATION_YEAR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Expiration Month of the option (1-12)
+     *
+     * @return the value
+     */
+    public short expirationMonth() {
+        return (short) (buffer.getByte(offset + EXPIRATION_MONTH_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Day of the Month of expiration (1-31)
+     *
+     * @return the value
+     */
+    public short expirationDay() {
+        return (short) (buffer.getByte(offset + EXPIRATION_DAY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Explicit strike price. Refer to Data Types for field processing notes. Zero (0) for Stock Leg.
+     *
+     * @return the raw integer, the value times ten to the power of EXPLICIT_STRIKE_PRICE_DECIMALS
+     */
+    public int explicitStrikePrice() {
+        return Codec.getIntBE(buffer, offset + EXPLICIT_STRIKE_PRICE_OFFSET);
+    }
+
+    /**
+     * Option Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #optionTypeRaw()}
+     */
+    public OptionType optionType() {
+        return OptionType.get(optionTypeRaw());
+    }
+
+    /**
+     * Option Type
+     *
+     * @return the value as it was sent
+     */
+    public char optionTypeRaw() {
+        return (char) (buffer.getByte(offset + OPTION_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates the side of the order
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Indicates the side of the order
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Leg Ratio
+     *
+     * @return the value
+     */
+    public long legRatio() {
+        return Codec.getIntBE(buffer, offset + LEG_RATIO_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("optionId=").append(optionId());
+        builder.append(", securitySymbol=").append(securitySymbol());
+        builder.append(", expirationYear=").append(expirationYear());
+        builder.append(", expirationMonth=").append(expirationMonth());
+        builder.append(", expirationDay=").append(expirationDay());
+        builder.append(", explicitStrikePrice=").append(explicitStrikePrice());
+        OptionType optionType = optionType();
+        if (optionType == null) {
+            builder.append(", optionType=").append(optionTypeRaw());
+        }
+        else {
+            builder.append(", optionType=").append(optionType.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", legRatio=").append(legRatio());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

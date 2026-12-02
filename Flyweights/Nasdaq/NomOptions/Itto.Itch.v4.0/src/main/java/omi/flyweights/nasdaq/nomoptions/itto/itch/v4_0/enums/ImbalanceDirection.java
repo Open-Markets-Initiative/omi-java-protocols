@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.nomoptions.itto.itch.v4_0.enums;
+
+/**
+ * Indicates the market side of the imbalance
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ImbalanceDirection {
+
+    /**
+     * buy
+     */
+    BUY('B'),
+
+    /**
+     * sell
+     */
+    SELL('S');
+
+    private static final ImbalanceDirection[] BY_WIRE = new ImbalanceDirection[256];
+
+    static {
+        for (ImbalanceDirection value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ImbalanceDirection(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ImbalanceDirection get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

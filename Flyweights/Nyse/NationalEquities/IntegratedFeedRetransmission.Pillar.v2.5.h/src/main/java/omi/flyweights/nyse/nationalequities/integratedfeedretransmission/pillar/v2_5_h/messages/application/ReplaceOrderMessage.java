@@ -1,0 +1,191 @@
+package omi.flyweights.nyse.nationalequities.integratedfeedretransmission.pillar.v2_5_h.messages.application;
+
+import omi.flyweights.nyse.nationalequities.integratedfeedretransmission.pillar.v2_5_h.enums.Side;
+import omi.flyweights.nyse.nationalequities.integratedfeedretransmission.pillar.v2_5_h.types.Codec;
+import omi.flyweights.nyse.nationalequities.integratedfeedretransmission.pillar.v2_5_h.types.Flyweight;
+import omi.flyweights.nyse.nationalequities.integratedfeedretransmission.pillar.v2_5_h.types.Message;
+
+/**
+ * Represents the ReplaceOrderMessage message from the IntegratedFeedRetransmission protocol.
+ *
+ * <p>
+ * A Replace Order message is published when a cancel/replace order is received and executed.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ReplaceOrderMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Replace Order Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 38;
+
+    /**
+     * Where {@link #sourceTimeNs()} starts, from the message's start.
+     */
+    public static final int SOURCE_TIME_NS_OFFSET = 0;
+
+    /**
+     * Where {@link #symbolIndex()} starts, from the message's start.
+     */
+    public static final int SYMBOL_INDEX_OFFSET = 4;
+
+    /**
+     * Where {@link #symbolSeqNum()} starts, from the message's start.
+     */
+    public static final int SYMBOL_SEQ_NUM_OFFSET = 8;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 12;
+
+    /**
+     * Where {@link #newOrderId()} starts, from the message's start.
+     */
+    public static final int NEW_ORDER_ID_OFFSET = 20;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 28;
+
+    /**
+     * Where {@link #volume()} starts, from the message's start.
+     */
+    public static final int VOLUME_OFFSET = 32;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 36;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ReplaceOrderMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The nanosecond offset from the Time Reference second.
+     *
+     * @return the value
+     */
+    public long sourceTimeNs() {
+        return Codec.getIntLE(buffer, offset + SOURCE_TIME_NS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The ID of the symbol in the Symbol Index msg
+     *
+     * @return the value
+     */
+    public long symbolIndex() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The sequence number of this message in the set of all messages for this symbol
+     *
+     * @return the value
+     */
+    public long symbolSeqNum() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The unique ID assigned by the matching engine to this order.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * The new Order ID of the replacement order
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long newOrderId() {
+        return Codec.getLongLE(buffer, offset + NEW_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * The order price. Use with the Price Scale from the symbol-mapping index.
+     *
+     * @return the value
+     */
+    public int price() {
+        return Codec.getIntLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * The order quantity in shares
+     *
+     * @return the value
+     */
+    public long volume() {
+        return Codec.getIntLE(buffer, offset + VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The side of the order (Buy/Sell).
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * The side of the order (Buy/Sell).
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("sourceTimeNs=").append(sourceTimeNs());
+        builder.append(", symbolIndex=").append(symbolIndex());
+        builder.append(", symbolSeqNum=").append(symbolSeqNum());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", newOrderId=").append(Long.toUnsignedString(newOrderId()));
+        builder.append(", price=").append(price());
+        builder.append(", volume=").append(volume());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

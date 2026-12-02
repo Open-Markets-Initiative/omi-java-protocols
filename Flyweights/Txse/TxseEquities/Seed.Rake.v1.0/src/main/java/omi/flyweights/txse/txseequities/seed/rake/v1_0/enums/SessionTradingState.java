@@ -1,0 +1,59 @@
+package omi.flyweights.txse.txseequities.seed.rake.v1_0.enums;
+
+/**
+ * Enum SessionTradingState.
+ *
+ * <p>Backed by byte. Values correspond to the wire integer encoding.</p>
+ */
+public enum SessionTradingState {
+
+    /**
+     * Market session is closed, outside of trading hours or not yet opened.
+     */
+    CLOSED((byte) 0),
+
+    /**
+     * Market session is open and trading is active.
+     */
+    TRADING((byte) 1),
+
+    /**
+     * Market-wide trading halt.
+     */
+    HALTED((byte) 2);
+
+    private static final SessionTradingState[] BY_WIRE = new SessionTradingState[256];
+
+    static {
+        for (SessionTradingState value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final byte wire;
+
+    SessionTradingState(byte wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public byte wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static SessionTradingState get(byte wire) {
+        return BY_WIRE[wire & 0xFF];
+    }
+}

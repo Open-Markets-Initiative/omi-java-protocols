@@ -1,0 +1,104 @@
+package omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.enums;
+
+/**
+ * Sale Condition Modifier Level 4, used for special sale condition codes
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OriginalSpecialSaleCondition {
+
+    /**
+     * Acquisition
+     */
+    ACQUISITION('A'),
+
+    /**
+     * Bunched
+     */
+    BUNCHED('B'),
+
+    /**
+     * Distribution
+     */
+    DISTRIBUTION('D'),
+
+    /**
+     * Price Variation Transaction
+     */
+    PRICE_VARIATION_TRANSACTION('H'),
+
+    /**
+     * NASDAQ Official Close Price (NOCP)
+     */
+    OFFICIAL_CLOSE_PRICE('M'),
+
+    /**
+     * Prior Reference Price
+     */
+    PRIOR_REFERENCE_PRICE('P'),
+
+    /**
+     * NASDAQ Official Opening Price (NOOP)
+     */
+    OFFICIAL_OPENING_PRICE('Q'),
+
+    /**
+     * Split Trade
+     */
+    SPLIT_TRADE('S'),
+
+    /**
+     * Weighted Average Price
+     */
+    WEIGHTED_AVERAGE_PRICE('W'),
+
+    /**
+     * Cross Trade
+     */
+    CROSS_TRADE('X'),
+
+    /**
+     * Odd lot execution
+     */
+    ODD_LOT_EXECUTION('o'),
+
+    /**
+     * Not applicable
+     */
+    NOT_APPLICABLE(' ');
+
+    private static final OriginalSpecialSaleCondition[] BY_WIRE = new OriginalSpecialSaleCondition[256];
+
+    static {
+        for (OriginalSpecialSaleCondition value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OriginalSpecialSaleCondition(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OriginalSpecialSaleCondition get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

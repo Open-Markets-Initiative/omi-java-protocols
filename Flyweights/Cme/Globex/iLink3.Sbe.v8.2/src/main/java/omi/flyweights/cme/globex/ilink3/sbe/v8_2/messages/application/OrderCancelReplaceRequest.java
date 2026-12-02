@@ -1,0 +1,633 @@
+package omi.flyweights.cme.globex.ilink3.sbe.v8_2.messages.application;
+
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.ExecutionMode;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.LiquidityFlag;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.ManagedOrder;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.ManualOrderIndicator;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.OfmOverride;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.OrdType;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.ShortSaleType;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.Side;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.enums.TimeInForce;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.types.Codec;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.types.Flyweight;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.types.Message;
+import omi.flyweights.cme.globex.ilink3.sbe.v8_2.types.TextView;
+
+/**
+ * Represents the OrderCancelReplaceRequest message from the iLink3 protocol.
+ *
+ * <p>
+ * Sent by client system to replace an existing order.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderCancelReplaceRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Cancel Replace Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 125;
+
+    /**
+     * Where {@link #priceOptional()} starts, from the message's start.
+     */
+    public static final int PRICE_OPTIONAL_OFFSET = 0;
+
+    /**
+     * The decimal places of {@link #priceOptional()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_OPTIONAL_DECIMALS = 9;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 8;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 12;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 16;
+
+    /**
+     * Where {@link #seqNum()} starts, from the message's start.
+     */
+    public static final int SEQ_NUM_OFFSET = 17;
+
+    /**
+     * Where {@link #senderId()} starts, from the message's start.
+     */
+    public static final int SENDER_ID_OFFSET = 21;
+
+    /**
+     * Where {@link #clordid()} starts, from the message's start.
+     */
+    public static final int CLORDID_OFFSET = 41;
+
+    /**
+     * Where {@link #partyDetailsListReqId()} starts, from the message's start.
+     */
+    public static final int PARTY_DETAILS_LIST_REQ_ID_OFFSET = 61;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 69;
+
+    /**
+     * Where {@link #stopPx()} starts, from the message's start.
+     */
+    public static final int STOP_PX_OFFSET = 77;
+
+    /**
+     * The decimal places of {@link #stopPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int STOP_PX_DECIMALS = 9;
+
+    /**
+     * Where {@link #orderRequestId()} starts, from the message's start.
+     */
+    public static final int ORDER_REQUEST_ID_OFFSET = 85;
+
+    /**
+     * Where {@link #sendingTimeEpoch()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_EPOCH_OFFSET = 93;
+
+    /**
+     * Where {@link #location()} starts, from the message's start.
+     */
+    public static final int LOCATION_OFFSET = 101;
+
+    /**
+     * Where {@link #minQty()} starts, from the message's start.
+     */
+    public static final int MIN_QTY_OFFSET = 106;
+
+    /**
+     * Where {@link #displayQty()} starts, from the message's start.
+     */
+    public static final int DISPLAY_QTY_OFFSET = 110;
+
+    /**
+     * Where {@link #expireDate()} starts, from the message's start.
+     */
+    public static final int EXPIRE_DATE_OFFSET = 114;
+
+    /**
+     * Where {@link #ordType()} starts, from the message's start.
+     */
+    public static final int ORD_TYPE_OFFSET = 116;
+
+    /**
+     * Where {@link #timeInForce()} starts, from the message's start.
+     */
+    public static final int TIME_IN_FORCE_OFFSET = 117;
+
+    /**
+     * Where {@link #manualOrderIndicator()} starts, from the message's start.
+     */
+    public static final int MANUAL_ORDER_INDICATOR_OFFSET = 118;
+
+    /**
+     * Where {@link #ofmOverride()} starts, from the message's start.
+     */
+    public static final int OFM_OVERRIDE_OFFSET = 119;
+
+    /**
+     * Where {@link #execInst()} starts, from the message's start.
+     */
+    public static final int EXEC_INST_OFFSET = 120;
+
+    /**
+     * Where {@link #executionMode()} starts, from the message's start.
+     */
+    public static final int EXECUTION_MODE_OFFSET = 121;
+
+    /**
+     * Where {@link #liquidityFlag()} starts, from the message's start.
+     */
+    public static final int LIQUIDITY_FLAG_OFFSET = 122;
+
+    /**
+     * Where {@link #managedOrder()} starts, from the message's start.
+     */
+    public static final int MANAGED_ORDER_OFFSET = 123;
+
+    /**
+     * Where {@link #shortSaleType()} starts, from the message's start.
+     */
+    public static final int SHORT_SALE_TYPE_OFFSET = 124;
+
+    private final TextView senderIdView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView clordidView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView locationView = new TextView(5, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderCancelReplaceRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Price per share or contract. Conditionally required if the order type requires a price (not market orders)
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_OPTIONAL_DECIMALS
+     */
+    public long priceOptional() {
+        return Codec.getLongLE(buffer, offset + PRICE_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * Number of shares or contracts ordered
+     *
+     * @return the value
+     */
+    public long orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Security ID as defined by CME. For the security ID list, see the security definition messages
+     *
+     * @return the value
+     */
+    public int securityId() {
+        return Codec.getIntLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Side of order
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side of order
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sequence number as assigned to message
+     *
+     * @return the value
+     */
+    public long seqNum() {
+        return Codec.getIntLE(buffer, offset + SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Operator ID. Should be unique per Firm ID. Assigned value used to identify specific message originator. Represents last individual or team in charge of the system which modifies the order before submission to the Globex platform, or if not modified from initiator (party role=118), last individual or team in charge of the system, which submit the order to the Globex platform
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView senderId() {
+        return senderIdView.wrap(buffer, offset + SENDER_ID_OFFSET);
+    }
+
+    /**
+     * Unique identifier for Order as assigned by the buy-side (institution, broker, intermediary etc.). Uniqueness must be guaranteed within a single trading day. Firms, particularly those which electronically submit multi-day orders, trade globally or throughout market close periods, should ensure uniqueness across days, for example by embedding a date within the ClOrdID field
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clordid() {
+        return clordidView.wrap(buffer, offset + CLORDID_OFFSET);
+    }
+
+    /**
+     * Refers to the ID of the related PartyDetailsDefinitionRequest message which will logically be tied to this message
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long partyDetailsListReqId() {
+        return Codec.getLongLE(buffer, offset + PARTY_DETAILS_LIST_REQ_ID_OFFSET);
+    }
+
+    /**
+     * Unique identifier for order as assigned by the exchange. Uniqueness is guaranteed within a single trading day across all instruments.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * The stop price of a stop protect or stop limit order. (Conditionally required if OrdType = 3 or 4).
+     *
+     * @return the raw integer, the value times ten to the power of STOP_PX_DECIMALS
+     */
+    public long stopPx() {
+        return Codec.getLongLE(buffer, offset + STOP_PX_OFFSET);
+    }
+
+    /**
+     * Use OrderRequestID to identify a request to enter, modify or delete an order and echo the value on the ExecutionReport representing the response
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderRequestId() {
+        return Codec.getLongLE(buffer, offset + ORDER_REQUEST_ID_OFFSET);
+    }
+
+    /**
+     * Time when the message is sent. 64-bit integer expressing the number of nano seconds since midnight January 1, 1970.
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTimeEpoch() {
+        return Codec.getLongLE(buffer, offset + SENDING_TIME_EPOCH_OFFSET);
+    }
+
+    /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView location() {
+        return locationView.wrap(buffer, offset + LOCATION_OFFSET);
+    }
+
+    /**
+     * Minimum quantity of an order to be executed
+     *
+     * @return the value
+     */
+    public long minQty() {
+        return Codec.getIntLE(buffer, offset + MIN_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The quantity to be displayed . Required for iceberg orders. On orders specifies the qty to be displayed, on execution reports the currently displayed quantity
+     *
+     * @return the value
+     */
+    public long displayQty() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Date of order expiration (last day the order can trade), always expressed in terms of the local market date. Applicable only to GTD orders which expire at the end of the trading session specified. This has to be a future or current session date and cannot be in the past.
+     *
+     * @return the value
+     */
+    public int expireDate() {
+        return Codec.getShortLE(buffer, offset + EXPIRE_DATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Order type
+     *
+     * @return the value, or null when the protocol declares none for {@link #ordTypeRaw()}
+     */
+    public OrdType ordType() {
+        return OrdType.get(ordTypeRaw());
+    }
+
+    /**
+     * Order type
+     *
+     * @return the value as it was sent
+     */
+    public char ordTypeRaw() {
+        return (char) (buffer.getByte(offset + ORD_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Specifies how long the order remains in effect
+     *
+     * @return the value, or null when the protocol declares none for {@link #timeInForceRaw()}
+     */
+    public TimeInForce timeInForce() {
+        return TimeInForce.get(timeInForceRaw());
+    }
+
+    /**
+     * Specifies how long the order remains in effect
+     *
+     * @return the value as it was sent
+     */
+    public short timeInForceRaw() {
+        return (short) (buffer.getByte(offset + TIME_IN_FORCE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates if the order was initially received manually (as opposed to electronically)
+     *
+     * @return the value, or null when the protocol declares none for {@link #manualOrderIndicatorRaw()}
+     */
+    public ManualOrderIndicator manualOrderIndicator() {
+        return ManualOrderIndicator.get(manualOrderIndicatorRaw());
+    }
+
+    /**
+     * Indicates if the order was initially received manually (as opposed to electronically)
+     *
+     * @return the value as it was sent
+     */
+    public short manualOrderIndicatorRaw() {
+        return (short) (buffer.getByte(offset + MANUAL_ORDER_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Flag indicating whether the order quantity stipulated on replace request should be entered into the market as stated without reduction for any fills that have occurred. Also once enabled in the order chain it cannot be disabled
+     *
+     * @return the value, or null when the protocol declares none for {@link #ofmOverrideRaw()}
+     */
+    public OfmOverride ofmOverride() {
+        return OfmOverride.get(ofmOverrideRaw());
+    }
+
+    /**
+     * Flag indicating whether the order quantity stipulated on replace request should be entered into the market as stated without reduction for any fills that have occurred. Also once enabled in the order chain it cannot be disabled
+     *
+     * @return the value as it was sent
+     */
+    public short ofmOverrideRaw() {
+        return (short) (buffer.getByte(offset + OFM_OVERRIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * ExecInst bit set
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte execInst() {
+        return buffer.getByte(offset + EXEC_INST_OFFSET);
+    }
+
+    /**
+     * AON
+     *
+     * @return bit 0 of {@link #execInst()}
+     */
+    public boolean execInstAon() {
+        return (execInst() & 1L) != 0L;
+    }
+
+    /**
+     * OB
+     *
+     * @return bit 1 of {@link #execInst()}
+     */
+    public boolean execInstOb() {
+        return ((execInst() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * NH
+     *
+     * @return bit 2 of {@link #execInst()}
+     */
+    public boolean execInstNh() {
+        return ((execInst() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * 5 reserved bits
+     *
+     * @return bits 3 through 7 of {@link #execInst()}
+     */
+    public int execInstReserved4To() {
+        return (int) ((execInst() >>> 3) & 0x1FL);
+    }
+
+    /**
+     * Identifies whether the order should be treated as passive (will not match when entered) or aggressive (could match when entered); default behavior when absent is aggressive
+     *
+     * @return the value, or null when the protocol declares none for {@link #executionModeRaw()}
+     */
+    public ExecutionMode executionMode() {
+        return ExecutionMode.get(executionModeRaw());
+    }
+
+    /**
+     * Identifies whether the order should be treated as passive (will not match when entered) or aggressive (could match when entered); default behavior when absent is aggressive
+     *
+     * @return the value as it was sent
+     */
+    public char executionModeRaw() {
+        return (char) (buffer.getByte(offset + EXECUTION_MODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * New field added to capture if an order was submitted for market making obligation or not. Applicable only for EU fixed income markets
+     *
+     * @return the value, or null when the protocol declares none for {@link #liquidityFlagRaw()}
+     */
+    public LiquidityFlag liquidityFlag() {
+        return LiquidityFlag.get(liquidityFlagRaw());
+    }
+
+    /**
+     * New field added to capture if an order was submitted for market making obligation or not. Applicable only for EU fixed income markets
+     *
+     * @return the value as it was sent
+     */
+    public short liquidityFlagRaw() {
+        return (short) (buffer.getByte(offset + LIQUIDITY_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Boolean: flags a managed order
+     *
+     * @return the value, or null when the protocol declares none for {@link #managedOrderRaw()}
+     */
+    public ManagedOrder managedOrder() {
+        return ManagedOrder.get(managedOrderRaw());
+    }
+
+    /**
+     * Boolean: flags a managed order
+     *
+     * @return the value as it was sent
+     */
+    public short managedOrderRaw() {
+        return (short) (buffer.getByte(offset + MANAGED_ORDER_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates the type of short sale. Will not be used for Buy orders but Sell orders should have this tag populated for MiFID
+     *
+     * @return the value, or null when the protocol declares none for {@link #shortSaleTypeRaw()}
+     */
+    public ShortSaleType shortSaleType() {
+        return ShortSaleType.get(shortSaleTypeRaw());
+    }
+
+    /**
+     * Indicates the type of short sale. Will not be used for Buy orders but Sell orders should have this tag populated for MiFID
+     *
+     * @return the value as it was sent
+     */
+    public short shortSaleTypeRaw() {
+        return (short) (buffer.getByte(offset + SHORT_SALE_TYPE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("priceOptional=").append(priceOptional());
+        builder.append(", orderQty=").append(orderQty());
+        builder.append(", securityId=").append(securityId());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", seqNum=").append(seqNum());
+        builder.append(", senderId=").append(senderId());
+        builder.append(", clordid=").append(clordid());
+        builder.append(", partyDetailsListReqId=").append(Long.toUnsignedString(partyDetailsListReqId()));
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", stopPx=").append(stopPx());
+        builder.append(", orderRequestId=").append(Long.toUnsignedString(orderRequestId()));
+        builder.append(", sendingTimeEpoch=").append(sendingTimeEpoch());
+        builder.append(", location=").append(location());
+        builder.append(", minQty=").append(minQty());
+        builder.append(", displayQty=").append(displayQty());
+        builder.append(", expireDate=").append(expireDate());
+        OrdType ordType = ordType();
+        if (ordType == null) {
+            builder.append(", ordType=").append(ordTypeRaw());
+        }
+        else {
+            builder.append(", ordType=").append(ordType.name());
+        }
+        TimeInForce timeInForce = timeInForce();
+        if (timeInForce == null) {
+            builder.append(", timeInForce=").append(timeInForceRaw());
+        }
+        else {
+            builder.append(", timeInForce=").append(timeInForce.name());
+        }
+        ManualOrderIndicator manualOrderIndicator = manualOrderIndicator();
+        if (manualOrderIndicator == null) {
+            builder.append(", manualOrderIndicator=").append(manualOrderIndicatorRaw());
+        }
+        else {
+            builder.append(", manualOrderIndicator=").append(manualOrderIndicator.name());
+        }
+        OfmOverride ofmOverride = ofmOverride();
+        if (ofmOverride == null) {
+            builder.append(", ofmOverride=").append(ofmOverrideRaw());
+        }
+        else {
+            builder.append(", ofmOverride=").append(ofmOverride.name());
+        }
+        builder.append(", execInst=").append(execInst());
+        ExecutionMode executionMode = executionMode();
+        if (executionMode == null) {
+            builder.append(", executionMode=").append(executionModeRaw());
+        }
+        else {
+            builder.append(", executionMode=").append(executionMode.name());
+        }
+        LiquidityFlag liquidityFlag = liquidityFlag();
+        if (liquidityFlag == null) {
+            builder.append(", liquidityFlag=").append(liquidityFlagRaw());
+        }
+        else {
+            builder.append(", liquidityFlag=").append(liquidityFlag.name());
+        }
+        ManagedOrder managedOrder = managedOrder();
+        if (managedOrder == null) {
+            builder.append(", managedOrder=").append(managedOrderRaw());
+        }
+        else {
+            builder.append(", managedOrder=").append(managedOrder.name());
+        }
+        ShortSaleType shortSaleType = shortSaleType();
+        if (shortSaleType == null) {
+            builder.append(", shortSaleType=").append(shortSaleTypeRaw());
+        }
+        else {
+            builder.append(", shortSaleType=").append(shortSaleType.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

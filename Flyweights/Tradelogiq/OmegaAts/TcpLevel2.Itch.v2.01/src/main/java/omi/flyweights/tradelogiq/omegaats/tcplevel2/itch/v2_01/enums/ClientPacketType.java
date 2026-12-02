@@ -1,0 +1,64 @@
+package omi.flyweights.tradelogiq.omegaats.tcplevel2.itch.v2_01.enums;
+
+/**
+ * Code identifying the packet the client sends
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ClientPacketType {
+
+    /**
+     * Login Request Packet
+     */
+    LOGIN_REQUEST_PACKET('L'),
+
+    /**
+     * Unsequenced Data Packet
+     */
+    UNSEQUENCED_DATA_PACKET('U'),
+
+    /**
+     * Client Heartbeat Packet
+     */
+    CLIENT_HEARTBEAT_PACKET('R'),
+
+    /**
+     * Logout Request Packet
+     */
+    LOGOUT_REQUEST_PACKET('O');
+
+    private static final ClientPacketType[] BY_WIRE = new ClientPacketType[256];
+
+    static {
+        for (ClientPacketType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ClientPacketType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ClientPacketType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

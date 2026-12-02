@@ -1,0 +1,136 @@
+package omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.messages.application;
+
+import omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.enums.MarketCode;
+import omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.enums.OperationalHaltAction;
+import omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.types.Flyweight;
+import omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.types.Message;
+import omi.flyweights.nasdaq.nsmequities.nlsplus.itch.v3_0.types.TextView;
+
+/**
+ * Represents the OperationalHaltMessage message from the NlsPlus protocol.
+ *
+ * <p>
+ * Indicates the current operational status of a security to the trading community. An operational halt is specific to the market centre for which it is declared and does not interrupt trading of the instrument on any other market place.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OperationalHaltMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Operational Halt Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 10;
+
+    /**
+     * Where {@link #stock()} starts, from the message's start.
+     */
+    public static final int STOCK_OFFSET = 0;
+
+    /**
+     * Where {@link #marketCode()} starts, from the message's start.
+     */
+    public static final int MARKET_CODE_OFFSET = 8;
+
+    /**
+     * Where {@link #operationalHaltAction()} starts, from the message's start.
+     */
+    public static final int OPERATIONAL_HALT_ACTION_OFFSET = 9;
+
+    private final TextView stockView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OperationalHaltMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Denotes the security symbol for the issue in the Nasdaq execution system
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView stock() {
+        return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Denotes the market centre for which the operational halt is declared
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketCodeRaw()}
+     */
+    public MarketCode marketCode() {
+        return MarketCode.get(marketCodeRaw());
+    }
+
+    /**
+     * Denotes the market centre for which the operational halt is declared
+     *
+     * @return the value as it was sent
+     */
+    public char marketCodeRaw() {
+        return (char) (buffer.getByte(offset + MARKET_CODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Denotes whether the issue is operationally halted on the identified market or has resumed trading
+     *
+     * @return the value, or null when the protocol declares none for {@link #operationalHaltActionRaw()}
+     */
+    public OperationalHaltAction operationalHaltAction() {
+        return OperationalHaltAction.get(operationalHaltActionRaw());
+    }
+
+    /**
+     * Denotes whether the issue is operationally halted on the identified market or has resumed trading
+     *
+     * @return the value as it was sent
+     */
+    public char operationalHaltActionRaw() {
+        return (char) (buffer.getByte(offset + OPERATIONAL_HALT_ACTION_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("stock=").append(stock());
+        MarketCode marketCode = marketCode();
+        if (marketCode == null) {
+            builder.append(", marketCode=").append(marketCodeRaw());
+        }
+        else {
+            builder.append(", marketCode=").append(marketCode.name());
+        }
+        OperationalHaltAction operationalHaltAction = operationalHaltAction();
+        if (operationalHaltAction == null) {
+            builder.append(", operationalHaltAction=").append(operationalHaltActionRaw());
+        }
+        else {
+            builder.append(", operationalHaltAction=").append(operationalHaltAction.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

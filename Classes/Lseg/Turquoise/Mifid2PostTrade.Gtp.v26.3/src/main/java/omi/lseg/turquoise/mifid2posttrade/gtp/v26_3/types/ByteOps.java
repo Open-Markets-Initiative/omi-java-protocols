@@ -87,6 +87,39 @@ public final class ByteOps {
     }
 
     /**
+     * Reads {@code length} bytes as a sign and magnitude integer: the top bit of the value's
+     * own width is its sign, the bits below it its magnitude. A set sign over a zero
+     * magnitude reads as zero.
+     *
+     * @param data         the buffer to read from
+     * @param offset       the index of the first byte of the value
+     * @param length       the value width in bytes, from 1 to 8
+     * @param littleEndian whether the value is stored least significant byte first
+     * @return the decoded value
+     */
+    public static long signMagnitude(byte[] data, int offset, int length, boolean littleEndian) {
+        long value = unsigned(data, offset, length, littleEndian);
+        long sign = 1L << ((length << 3) - 1);
+        long magnitude = value & (sign - 1);
+        return (value & sign) == 0 ? magnitude : -magnitude;
+    }
+
+    /**
+     * Writes the low {@code length} bytes of a value as a sign and magnitude integer.
+     *
+     * @param data         the buffer to write into
+     * @param offset       the index of the first byte of the value
+     * @param length       the value width in bytes, from 1 to 8
+     * @param value        the value to write; a magnitude above the width's is truncated, and
+                    {@link Long#MIN_VALUE}, which has no 63-bit magnitude, writes a negative zero
+     * @param littleEndian whether the value is stored least significant byte first
+     */
+    public static void putSignMagnitude(byte[] data, int offset, int length, long value, boolean littleEndian) {
+        long sign = 1L << ((length << 3) - 1);
+        put(data, offset, length, value < 0 ? sign | (-value & (sign - 1)) : value & (sign - 1), littleEndian);
+    }
+
+    /**
      * Reads a fixed-length ASCII field, stripping trailing padding.
      *
      * <p>Decoded as ISO-8859-1 rather than US-ASCII. The two agree on every byte a

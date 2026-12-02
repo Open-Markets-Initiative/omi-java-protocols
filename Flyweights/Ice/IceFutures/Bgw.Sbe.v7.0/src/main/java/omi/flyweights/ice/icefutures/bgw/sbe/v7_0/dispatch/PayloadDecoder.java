@@ -1,0 +1,194 @@
+package omi.flyweights.ice.icefutures.bgw.sbe.v7_0.dispatch;
+
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.CancelReplaceRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.CancelRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderCrossReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.OrderMassCancelReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.OrderMassCancelRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRejectMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestCreateFlexMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.ErrorMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogonReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogonRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogoutReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogoutRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.ResendReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.ResendRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.SequenceResetMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.TraderLogonReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.TraderLogonRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.TraderLogoutReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.TraderLogoutRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Template Id, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final LogonRequestMessage logonRequestMessage = new LogonRequestMessage();
+
+    private final LogonReportMessage logonReportMessage = new LogonReportMessage();
+
+    private final LogoutRequestMessage logoutRequestMessage = new LogoutRequestMessage();
+
+    private final LogoutReportMessage logoutReportMessage = new LogoutReportMessage();
+
+    private final ErrorMessage errorMessage = new ErrorMessage();
+
+    private final SecurityDefinitionRejectMessage securityDefinitionRejectMessage = new SecurityDefinitionRejectMessage();
+
+    private final SecurityDefinitionRequestMessage securityDefinitionRequestMessage = new SecurityDefinitionRequestMessage();
+
+    private final TraderLogonRequestMessage traderLogonRequestMessage = new TraderLogonRequestMessage();
+
+    private final TraderLogonReportMessage traderLogonReportMessage = new TraderLogonReportMessage();
+
+    private final TraderLogoutRequestMessage traderLogoutRequestMessage = new TraderLogoutRequestMessage();
+
+    private final TraderLogoutReportMessage traderLogoutReportMessage = new TraderLogoutReportMessage();
+
+    private final NewOrderRequestMessage newOrderRequestMessage = new NewOrderRequestMessage();
+
+    private final CancelReplaceRequestMessage cancelReplaceRequestMessage = new CancelReplaceRequestMessage();
+
+    private final CancelRequestMessage cancelRequestMessage = new CancelRequestMessage();
+
+    private final QuoteRequestMessage quoteRequestMessage = new QuoteRequestMessage();
+
+    private final OrderMassCancelRequestMessage orderMassCancelRequestMessage = new OrderMassCancelRequestMessage();
+
+    private final SecurityDefinitionRequestCreateFlexMessage securityDefinitionRequestCreateFlexMessage = new SecurityDefinitionRequestCreateFlexMessage();
+
+    private final QuoteReportMessage quoteReportMessage = new QuoteReportMessage();
+
+    private final NewOrderCrossReportMessage newOrderCrossReportMessage = new NewOrderCrossReportMessage();
+
+    private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
+
+    private final ResendRequestMessage resendRequestMessage = new ResendRequestMessage();
+
+    private final ResendReportMessage resendReportMessage = new ResendReportMessage();
+
+    private final SequenceResetMessage sequenceResetMessage = new SequenceResetMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param templateId the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.ice.icefutures.bgw.sbe.v7_0.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 1L) {
+            logonRequestMessage.wrap(buffer, offset, end);
+            return logonRequestMessage;
+        }
+        if (templateId == 101L) {
+            logonReportMessage.wrap(buffer, offset, end);
+            return logonReportMessage;
+        }
+        if (templateId == 13L) {
+            logoutRequestMessage.wrap(buffer, offset, end);
+            return logoutRequestMessage;
+        }
+        if (templateId == 113L) {
+            logoutReportMessage.wrap(buffer, offset, end);
+            return logoutReportMessage;
+        }
+        if (templateId == 114L) {
+            errorMessage.wrap(buffer, offset, end);
+            return errorMessage;
+        }
+        if (templateId == 155L) {
+            securityDefinitionRejectMessage.wrap(buffer, offset, end);
+            return securityDefinitionRejectMessage;
+        }
+        if (templateId == 15L) {
+            securityDefinitionRequestMessage.wrap(buffer, offset, end);
+            return securityDefinitionRequestMessage;
+        }
+        if (templateId == 2L) {
+            traderLogonRequestMessage.wrap(buffer, offset, end);
+            return traderLogonRequestMessage;
+        }
+        if (templateId == 102L) {
+            traderLogonReportMessage.wrap(buffer, offset, end);
+            return traderLogonReportMessage;
+        }
+        if (templateId == 3L) {
+            traderLogoutRequestMessage.wrap(buffer, offset, end);
+            return traderLogoutRequestMessage;
+        }
+        if (templateId == 103L) {
+            traderLogoutReportMessage.wrap(buffer, offset, end);
+            return traderLogoutReportMessage;
+        }
+        if (templateId == 4L) {
+            newOrderRequestMessage.wrap(buffer, offset, end);
+            return newOrderRequestMessage;
+        }
+        if (templateId == 5L) {
+            cancelReplaceRequestMessage.wrap(buffer, offset, end);
+            return cancelReplaceRequestMessage;
+        }
+        if (templateId == 6L) {
+            cancelRequestMessage.wrap(buffer, offset, end);
+            return cancelRequestMessage;
+        }
+        if (templateId == 7L) {
+            quoteRequestMessage.wrap(buffer, offset, end);
+            return quoteRequestMessage;
+        }
+        if (templateId == 9L) {
+            orderMassCancelRequestMessage.wrap(buffer, offset, end);
+            return orderMassCancelRequestMessage;
+        }
+        if (templateId == 14L) {
+            securityDefinitionRequestCreateFlexMessage.wrap(buffer, offset, end);
+            return securityDefinitionRequestCreateFlexMessage;
+        }
+        if (templateId == 107L) {
+            quoteReportMessage.wrap(buffer, offset, end);
+            return quoteReportMessage;
+        }
+        if (templateId == 108L) {
+            newOrderCrossReportMessage.wrap(buffer, offset, end);
+            return newOrderCrossReportMessage;
+        }
+        if (templateId == 109L) {
+            orderMassCancelReportMessage.wrap(buffer, offset, end);
+            return orderMassCancelReportMessage;
+        }
+        if (templateId == 16L) {
+            resendRequestMessage.wrap(buffer, offset, end);
+            return resendRequestMessage;
+        }
+        if (templateId == 117L) {
+            resendReportMessage.wrap(buffer, offset, end);
+            return resendReportMessage;
+        }
+        if (templateId == 111L) {
+            sequenceResetMessage.wrap(buffer, offset, end);
+            return sequenceResetMessage;
+        }
+        return null;
+    }
+}

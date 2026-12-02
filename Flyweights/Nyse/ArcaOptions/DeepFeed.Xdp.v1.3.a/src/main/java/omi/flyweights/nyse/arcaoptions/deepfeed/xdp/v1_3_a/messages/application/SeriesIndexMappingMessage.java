@@ -1,0 +1,314 @@
+package omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.messages.application;
+
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.enums.MarketId;
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.enums.PutOrCall;
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.types.Codec;
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.types.Flyweight;
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.types.Message;
+import omi.flyweights.nyse.arcaoptions.deepfeed.xdp.v1_3_a.types.TextView;
+
+/**
+ * Represents the SeriesIndexMappingMessage message from the DeepFeed protocol.
+ *
+ * <p>
+ * On system startup, each multicast channel sends all the symbols on its channel. Underlying Index Mapping messages are published first, followed by all Series Index Mapping messages, and for the Complex feed, Complex Symbol Definitions last of all.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SeriesIndexMappingMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Series Index Mapping Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 56;
+
+    /**
+     * Where {@link #seriesIndex()} starts, from the message's start.
+     */
+    public static final int SERIES_INDEX_OFFSET = 0;
+
+    /**
+     * Where {@link #channelId()} starts, from the message's start.
+     */
+    public static final int CHANNEL_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #marketId()} starts, from the message's start.
+     */
+    public static final int MARKET_ID_OFFSET = 6;
+
+    /**
+     * Where {@link #systemId()} starts, from the message's start.
+     */
+    public static final int SYSTEM_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #streamId()} starts, from the message's start.
+     */
+    public static final int STREAM_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #underlyingIndex()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_INDEX_OFFSET = 12;
+
+    /**
+     * Where {@link #contractMultiplier()} starts, from the message's start.
+     */
+    public static final int CONTRACT_MULTIPLIER_OFFSET = 16;
+
+    /**
+     * Where {@link #maturityDate()} starts, from the message's start.
+     */
+    public static final int MATURITY_DATE_OFFSET = 18;
+
+    /**
+     * Where {@link #putOrCall()} starts, from the message's start.
+     */
+    public static final int PUT_OR_CALL_OFFSET = 24;
+
+    /**
+     * Where {@link #strikePrice()} starts, from the message's start.
+     */
+    public static final int STRIKE_PRICE_OFFSET = 25;
+
+    /**
+     * Where {@link #priceScaleCode()} starts, from the message's start.
+     */
+    public static final int PRICE_SCALE_CODE_OFFSET = 35;
+
+    /**
+     * Where {@link #underlyingSymbol()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_SYMBOL_OFFSET = 36;
+
+    /**
+     * Where {@link #optionSymbolRoot()} starts, from the message's start.
+     */
+    public static final int OPTION_SYMBOL_ROOT_OFFSET = 47;
+
+    /**
+     * Where {@link #groupId()} starts, from the message's start.
+     */
+    public static final int GROUP_ID_OFFSET = 52;
+
+    private final TextView maturityDateView = new TextView(6, (byte) '\u0000', false, true);
+
+    private final TextView strikePriceView = new TextView(10, (byte) '\u0000', false, true);
+
+    private final TextView underlyingSymbolView = new TextView(11, (byte) '\u0000', false, true);
+
+    private final TextView optionSymbolRootView = new TextView(5, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SeriesIndexMappingMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The unique ID of the symbol in the Series Index message
+     *
+     * @return the value
+     */
+    public long seriesIndex() {
+        return Codec.getIntLE(buffer, offset + SERIES_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Multicast channel ID of the symbols being provided.
+     *
+     * @return the value
+     */
+    public short channelId() {
+        return (short) (buffer.getByte(offset + CHANNEL_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies originating market
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketIdRaw()}
+     */
+    public MarketId marketId() {
+        return MarketId.get(marketIdRaw());
+    }
+
+    /**
+     * Identifies originating market
+     *
+     * @return the value as it was sent
+     */
+    public int marketIdRaw() {
+        return Codec.getShortLE(buffer, offset + MARKET_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * ID of the Originating System
+     *
+     * @return the value
+     */
+    public short systemId() {
+        return (short) (buffer.getByte(offset + SYSTEM_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies Stream on which this symbol will be updated
+     *
+     * @return the value
+     */
+    public int streamId() {
+        return Codec.getShortLE(buffer, offset + STREAM_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * The unique ID of the symbol in the Series Index message
+     *
+     * @return the value
+     */
+    public long underlyingIndex() {
+        return Codec.getIntLE(buffer, offset + UNDERLYING_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Contract quantity
+     *
+     * @return the value
+     */
+    public int contractMultiplier() {
+        return Codec.getShortLE(buffer, offset + CONTRACT_MULTIPLIER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * YY MM DD
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView maturityDate() {
+        return maturityDateView.wrap(buffer, offset + MATURITY_DATE_OFFSET);
+    }
+
+    /**
+     * Put or Call
+     *
+     * @return the value, or null when the protocol declares none for {@link #putOrCallRaw()}
+     */
+    public PutOrCall putOrCall() {
+        return PutOrCall.get(putOrCallRaw());
+    }
+
+    /**
+     * Put or Call
+     *
+     * @return the value as it was sent
+     */
+    public short putOrCallRaw() {
+        return (short) (buffer.getByte(offset + PUT_OR_CALL_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Strike price. ASCII 0-9 with optional decimal point. EG: 51.75, 123
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView strikePrice() {
+        return strikePriceView.wrap(buffer, offset + STRIKE_PRICE_OFFSET);
+    }
+
+    /**
+     * Price Scale Code for price conversion of the symbol. See Price Formats.
+     *
+     * @return the value
+     */
+    public short priceScaleCode() {
+        return (short) (buffer.getByte(offset + PRICE_SCALE_CODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Full symbol in NYSE Symbology.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlyingSymbol() {
+        return underlyingSymbolView.wrap(buffer, offset + UNDERLYING_SYMBOL_OFFSET);
+    }
+
+    /**
+     * OCC root of option symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView optionSymbolRoot() {
+        return optionSymbolRootView.wrap(buffer, offset + OPTION_SYMBOL_ROOT_OFFSET);
+    }
+
+    /**
+     * Used by Market Makers. Predefined group of series within a given underlying symbol.
+     *
+     * @return the value
+     */
+    public long groupId() {
+        return Codec.getIntLE(buffer, offset + GROUP_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("seriesIndex=").append(seriesIndex());
+        builder.append(", channelId=").append(channelId());
+        MarketId marketId = marketId();
+        if (marketId == null) {
+            builder.append(", marketId=").append(marketIdRaw());
+        }
+        else {
+            builder.append(", marketId=").append(marketId.name());
+        }
+        builder.append(", systemId=").append(systemId());
+        builder.append(", streamId=").append(streamId());
+        builder.append(", underlyingIndex=").append(underlyingIndex());
+        builder.append(", contractMultiplier=").append(contractMultiplier());
+        builder.append(", maturityDate=").append(maturityDate());
+        PutOrCall putOrCall = putOrCall();
+        if (putOrCall == null) {
+            builder.append(", putOrCall=").append(putOrCallRaw());
+        }
+        else {
+            builder.append(", putOrCall=").append(putOrCall.name());
+        }
+        builder.append(", strikePrice=").append(strikePrice());
+        builder.append(", priceScaleCode=").append(priceScaleCode());
+        builder.append(", underlyingSymbol=").append(underlyingSymbol());
+        builder.append(", optionSymbolRoot=").append(optionSymbolRoot());
+        builder.append(", groupId=").append(groupId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

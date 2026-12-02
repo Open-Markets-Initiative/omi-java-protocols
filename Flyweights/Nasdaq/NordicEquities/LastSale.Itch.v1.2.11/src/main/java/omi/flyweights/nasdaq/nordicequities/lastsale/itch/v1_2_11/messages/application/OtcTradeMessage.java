@@ -1,0 +1,507 @@
+package omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.messages.application;
+
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.enums.TradeType;
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.enums.TransactionToBeCleared;
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.types.Codec;
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.types.Flyweight;
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.types.Message;
+import omi.flyweights.nasdaq.nordicequities.lastsale.itch.v1_2_11.types.TextView;
+
+/**
+ * Represents the OtcTradeMessage message from the LastSale protocol.
+ *
+ * <p>
+ * Relays over the counter and systematic internaliser trade transactions
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OtcTradeMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Otc Trade Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 147;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 8;
+
+    /**
+     * Where {@link #instrumentIdentificationCodeType()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_IDENTIFICATION_CODE_TYPE_OFFSET = 10;
+
+    /**
+     * Where {@link #instrumentIdentificationCode()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_IDENTIFICATION_CODE_OFFSET = 14;
+
+    /**
+     * Where {@link #agreementDate()} starts, from the message's start.
+     */
+    public static final int AGREEMENT_DATE_OFFSET = 26;
+
+    /**
+     * Where {@link #agreementTime()} starts, from the message's start.
+     */
+    public static final int AGREEMENT_TIME_OFFSET = 30;
+
+    /**
+     * Where {@link #priceOtc()} starts, from the message's start.
+     */
+    public static final int PRICE_OTC_OFFSET = 38;
+
+    /**
+     * Where {@link #priceFraction()} starts, from the message's start.
+     */
+    public static final int PRICE_FRACTION_OFFSET = 46;
+
+    /**
+     * Where {@link #priceNotation()} starts, from the message's start.
+     */
+    public static final int PRICE_NOTATION_OFFSET = 47;
+
+    /**
+     * Where {@link #priceCurrency()} starts, from the message's start.
+     */
+    public static final int PRICE_CURRENCY_OFFSET = 51;
+
+    /**
+     * Where {@link #quantity()} starts, from the message's start.
+     */
+    public static final int QUANTITY_OFFSET = 54;
+
+    /**
+     * Where {@link #quantityFraction()} starts, from the message's start.
+     */
+    public static final int QUANTITY_FRACTION_OFFSET = 62;
+
+    /**
+     * Where {@link #notationOfTheQuantityInMeasurementUnit()} starts, from the message's start.
+     */
+    public static final int NOTATION_OF_THE_QUANTITY_IN_MEASUREMENT_UNIT_OFFSET = 63;
+
+    /**
+     * Where {@link #quantityInMeasurementUnit()} starts, from the message's start.
+     */
+    public static final int QUANTITY_IN_MEASUREMENT_UNIT_OFFSET = 88;
+
+    /**
+     * Where {@link #quantityInMeasurementUnitFraction()} starts, from the message's start.
+     */
+    public static final int QUANTITY_IN_MEASUREMENT_UNIT_FRACTION_OFFSET = 96;
+
+    /**
+     * Where {@link #venueOfExecution()} starts, from the message's start.
+     */
+    public static final int VENUE_OF_EXECUTION_OFFSET = 97;
+
+    /**
+     * Where {@link #notionalAmount()} starts, from the message's start.
+     */
+    public static final int NOTIONAL_AMOUNT_OFFSET = 101;
+
+    /**
+     * Where {@link #notionalAmountFraction()} starts, from the message's start.
+     */
+    public static final int NOTIONAL_AMOUNT_FRACTION_OFFSET = 109;
+
+    /**
+     * Where {@link #notionalCurrency()} starts, from the message's start.
+     */
+    public static final int NOTIONAL_CURRENCY_OFFSET = 110;
+
+    /**
+     * Where {@link #type()} starts, from the message's start.
+     */
+    public static final int TYPE_OFFSET = 113;
+
+    /**
+     * Where {@link #transactionIdentifierCode()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_IDENTIFIER_CODE_OFFSET = 117;
+
+    /**
+     * Where {@link #mmtTradeFlags()} starts, from the message's start.
+     */
+    public static final int MMT_TRADE_FLAGS_OFFSET = 127;
+
+    /**
+     * Where {@link #transactionToBeCleared()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_TO_BE_CLEARED_OFFSET = 141;
+
+    /**
+     * Where {@link #tradeType()} starts, from the message's start.
+     */
+    public static final int TRADE_TYPE_OFFSET = 142;
+
+    /**
+     * Where {@link #thirdCountryTradingVenueOfExecution()} starts, from the message's start.
+     */
+    public static final int THIRD_COUNTRY_TRADING_VENUE_OF_EXECUTION_OFFSET = 143;
+
+    private final TextView instrumentIdentificationCodeTypeView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView instrumentIdentificationCodeView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView priceNotationView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView priceCurrencyView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView notationOfTheQuantityInMeasurementUnitView = new TextView(25, (byte) ' ', false, true);
+
+    private final TextView venueOfExecutionView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView notionalCurrencyView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView typeView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView transactionIdentifierCodeView = new TextView(10, (byte) ' ', false, true);
+
+    private final TextView mmtTradeFlagsView = new TextView(14, (byte) ' ', false, true);
+
+    private final TextView thirdCountryTradingVenueOfExecutionView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OtcTradeMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds since midnight, the publication time
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Nasdaq Nordic internal tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Type of instrument identifier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView instrumentIdentificationCodeType() {
+        return instrumentIdentificationCodeTypeView.wrap(buffer, offset + INSTRUMENT_IDENTIFICATION_CODE_TYPE_OFFSET);
+    }
+
+    /**
+     * Isin code identifying the instrument
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView instrumentIdentificationCode() {
+        return instrumentIdentificationCodeView.wrap(buffer, offset + INSTRUMENT_IDENTIFICATION_CODE_OFFSET);
+    }
+
+    /**
+     * Date of agreement
+     *
+     * @return the value
+     */
+    public long agreementDate() {
+        return Codec.getIntBE(buffer, offset + AGREEMENT_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Time of agreement
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long agreementTime() {
+        return Codec.getLongBE(buffer, offset + AGREEMENT_TIME_OFFSET);
+    }
+
+    /**
+     * Execution price with runtime decimal places
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long priceOtc() {
+        return Codec.getLongBE(buffer, offset + PRICE_OTC_OFFSET);
+    }
+
+    /**
+     * Number of fractional digits in Price
+     *
+     * @return the value
+     */
+    public short priceFraction() {
+        return (short) (buffer.getByte(offset + PRICE_FRACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * How the price is expressed
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView priceNotation() {
+        return priceNotationView.wrap(buffer, offset + PRICE_NOTATION_OFFSET);
+    }
+
+    /**
+     * Iso currency code of the price
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView priceCurrency() {
+        return priceCurrencyView.wrap(buffer, offset + PRICE_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Execution quantity with runtime decimal places
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long quantity() {
+        return Codec.getLongBE(buffer, offset + QUANTITY_OFFSET);
+    }
+
+    /**
+     * Number of fractional digits in Quantity
+     *
+     * @return the value
+     */
+    public short quantityFraction() {
+        return (short) (buffer.getByte(offset + QUANTITY_FRACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Measurement units the quantity is expressed in
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView notationOfTheQuantityInMeasurementUnit() {
+        return notationOfTheQuantityInMeasurementUnitView.wrap(buffer, offset + NOTATION_OF_THE_QUANTITY_IN_MEASUREMENT_UNIT_OFFSET);
+    }
+
+    /**
+     * Quantity expressed in measurement units
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long quantityInMeasurementUnit() {
+        return Codec.getLongBE(buffer, offset + QUANTITY_IN_MEASUREMENT_UNIT_OFFSET);
+    }
+
+    /**
+     * Number of fractional digits in Quantity in measurement unit
+     *
+     * @return the value
+     */
+    public short quantityInMeasurementUnitFraction() {
+        return (short) (buffer.getByte(offset + QUANTITY_IN_MEASUREMENT_UNIT_FRACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Mic code of the execution venue
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView venueOfExecution() {
+        return venueOfExecutionView.wrap(buffer, offset + VENUE_OF_EXECUTION_OFFSET);
+    }
+
+    /**
+     * Notional amount with runtime decimal places
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long notionalAmount() {
+        return Codec.getLongBE(buffer, offset + NOTIONAL_AMOUNT_OFFSET);
+    }
+
+    /**
+     * Number of fractional digits in Notional amount
+     *
+     * @return the value
+     */
+    public short notionalAmountFraction() {
+        return (short) (buffer.getByte(offset + NOTIONAL_AMOUNT_FRACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Iso currency code of the notional amount
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView notionalCurrency() {
+        return notionalCurrencyView.wrap(buffer, offset + NOTIONAL_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Emission allowance type, for emission allowance derivatives only
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView type() {
+        return typeView.wrap(buffer, offset + TYPE_OFFSET);
+    }
+
+    /**
+     * Trade match id assigned to each trade
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView transactionIdentifierCode() {
+        return transactionIdentifierCodeView.wrap(buffer, offset + TRANSACTION_IDENTIFIER_CODE_OFFSET);
+    }
+
+    /**
+     * Market model typology trade flags
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mmtTradeFlags() {
+        return mmtTradeFlagsView.wrap(buffer, offset + MMT_TRADE_FLAGS_OFFSET);
+    }
+
+    /**
+     * Whether the transaction is to be cleared
+     *
+     * @return the value, or null when the protocol declares none for {@link #transactionToBeClearedRaw()}
+     */
+    public TransactionToBeCleared transactionToBeCleared() {
+        return TransactionToBeCleared.get(transactionToBeClearedRaw());
+    }
+
+    /**
+     * Whether the transaction is to be cleared
+     *
+     * @return the value as it was sent
+     */
+    public char transactionToBeClearedRaw() {
+        return (char) (buffer.getByte(offset + TRANSACTION_TO_BE_CLEARED_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Type of negotiated trade
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeTypeRaw()}
+     */
+    public TradeType tradeType() {
+        return TradeType.get(tradeTypeRaw());
+    }
+
+    /**
+     * Type of negotiated trade
+     *
+     * @return the value as it was sent
+     */
+    public char tradeTypeRaw() {
+        return (char) (buffer.getByte(offset + TRADE_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Mic code of a third country execution venue
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView thirdCountryTradingVenueOfExecution() {
+        return thirdCountryTradingVenueOfExecutionView.wrap(buffer, offset + THIRD_COUNTRY_TRADING_VENUE_OF_EXECUTION_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", trackingNumber=").append(trackingNumber());
+        builder.append(", instrumentIdentificationCodeType=").append(instrumentIdentificationCodeType());
+        builder.append(", instrumentIdentificationCode=").append(instrumentIdentificationCode());
+        builder.append(", agreementDate=").append(agreementDate());
+        builder.append(", agreementTime=").append(Long.toUnsignedString(agreementTime()));
+        builder.append(", priceOtc=").append(Long.toUnsignedString(priceOtc()));
+        builder.append(", priceFraction=").append(priceFraction());
+        builder.append(", priceNotation=").append(priceNotation());
+        builder.append(", priceCurrency=").append(priceCurrency());
+        builder.append(", quantity=").append(Long.toUnsignedString(quantity()));
+        builder.append(", quantityFraction=").append(quantityFraction());
+        builder.append(", notationOfTheQuantityInMeasurementUnit=").append(notationOfTheQuantityInMeasurementUnit());
+        builder.append(", quantityInMeasurementUnit=").append(Long.toUnsignedString(quantityInMeasurementUnit()));
+        builder.append(", quantityInMeasurementUnitFraction=").append(quantityInMeasurementUnitFraction());
+        builder.append(", venueOfExecution=").append(venueOfExecution());
+        builder.append(", notionalAmount=").append(Long.toUnsignedString(notionalAmount()));
+        builder.append(", notionalAmountFraction=").append(notionalAmountFraction());
+        builder.append(", notionalCurrency=").append(notionalCurrency());
+        builder.append(", type=").append(type());
+        builder.append(", transactionIdentifierCode=").append(transactionIdentifierCode());
+        builder.append(", mmtTradeFlags=").append(mmtTradeFlags());
+        TransactionToBeCleared transactionToBeCleared = transactionToBeCleared();
+        if (transactionToBeCleared == null) {
+            builder.append(", transactionToBeCleared=").append(transactionToBeClearedRaw());
+        }
+        else {
+            builder.append(", transactionToBeCleared=").append(transactionToBeCleared.name());
+        }
+        TradeType tradeType = tradeType();
+        if (tradeType == null) {
+            builder.append(", tradeType=").append(tradeTypeRaw());
+        }
+        else {
+            builder.append(", tradeType=").append(tradeType.name());
+        }
+        builder.append(", thirdCountryTradingVenueOfExecution=").append(thirdCountryTradingVenueOfExecution());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

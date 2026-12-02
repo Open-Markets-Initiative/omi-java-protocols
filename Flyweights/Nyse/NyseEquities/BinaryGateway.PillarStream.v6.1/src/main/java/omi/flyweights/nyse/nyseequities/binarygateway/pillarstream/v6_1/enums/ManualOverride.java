@@ -1,0 +1,59 @@
+package omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.enums;
+
+/**
+ * Indicates whether a DBK GUI manual override occurred.
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum ManualOverride {
+
+    /**
+     * Not applicable
+     */
+    NOT_APPLICABLE((short) 0),
+
+    /**
+     * Alert for DBK GUI Manual Override
+     */
+    ALERT((short) 1),
+
+    /**
+     * Position Marking for DMM Manual Override
+     */
+    POSITION_MARKING((short) 2);
+
+    private static final ManualOverride[] BY_WIRE = new ManualOverride[256];
+
+    static {
+        for (ManualOverride value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    ManualOverride(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ManualOverride get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

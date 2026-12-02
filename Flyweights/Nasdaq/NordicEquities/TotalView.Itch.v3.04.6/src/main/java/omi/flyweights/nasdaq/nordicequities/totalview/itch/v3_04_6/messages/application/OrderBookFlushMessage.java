@@ -1,0 +1,100 @@
+package omi.flyweights.nasdaq.nordicequities.totalview.itch.v3_04_6.messages.application;
+
+import omi.flyweights.nasdaq.nordicequities.totalview.itch.v3_04_6.types.Codec;
+import omi.flyweights.nasdaq.nordicequities.totalview.itch.v3_04_6.types.Flyweight;
+import omi.flyweights.nasdaq.nordicequities.totalview.itch.v3_04_6.types.Message;
+
+/**
+ * Represents the OrderBookFlushMessage message from the TotalView protocol.
+ *
+ * <p>
+ * An order book is flushed and all orders removed
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderBookFlushMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Book Flush Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 14;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 8;
+
+    /**
+     * Where {@link #orderBook()} starts, from the message's start.
+     */
+    public static final int ORDER_BOOK_OFFSET = 10;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderBookFlushMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds since midnight
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Nasdaq Nordic internal tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Order book id
+     *
+     * @return the value
+     */
+    public long orderBook() {
+        return Codec.getIntBE(buffer, offset + ORDER_BOOK_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", trackingNumber=").append(trackingNumber());
+        builder.append(", orderBook=").append(orderBook());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

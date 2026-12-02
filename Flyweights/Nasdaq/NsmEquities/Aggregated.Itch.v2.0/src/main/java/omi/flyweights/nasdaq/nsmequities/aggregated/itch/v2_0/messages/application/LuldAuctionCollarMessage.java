@@ -1,0 +1,180 @@
+package omi.flyweights.nasdaq.nsmequities.aggregated.itch.v2_0.messages.application;
+
+import omi.flyweights.nasdaq.nsmequities.aggregated.itch.v2_0.types.Codec;
+import omi.flyweights.nasdaq.nsmequities.aggregated.itch.v2_0.types.Flyweight;
+import omi.flyweights.nasdaq.nsmequities.aggregated.itch.v2_0.types.Message;
+import omi.flyweights.nasdaq.nsmequities.aggregated.itch.v2_0.types.TextView;
+
+/**
+ * Represents the LuldAuctionCollarMessage message from the Aggregated protocol.
+ *
+ * <p>
+ * Indicates the auction collar thresholds within which a paused security can reopen following a LULD Trading Pause
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class LuldAuctionCollarMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Luld Auction Collar Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 32;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 2;
+
+    /**
+     * Where {@link #stock()} starts, from the message's start.
+     */
+    public static final int STOCK_OFFSET = 8;
+
+    /**
+     * Where {@link #auctionCollarReferencePrice()} starts, from the message's start.
+     */
+    public static final int AUCTION_COLLAR_REFERENCE_PRICE_OFFSET = 16;
+
+    /**
+     * The decimal places of {@link #auctionCollarReferencePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int AUCTION_COLLAR_REFERENCE_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #upperAuctionCollarPrice()} starts, from the message's start.
+     */
+    public static final int UPPER_AUCTION_COLLAR_PRICE_OFFSET = 20;
+
+    /**
+     * The decimal places of {@link #upperAuctionCollarPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int UPPER_AUCTION_COLLAR_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #lowerAuctionCollarPrice()} starts, from the message's start.
+     */
+    public static final int LOWER_AUCTION_COLLAR_PRICE_OFFSET = 24;
+
+    /**
+     * The decimal places of {@link #lowerAuctionCollarPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LOWER_AUCTION_COLLAR_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #auctionCollarExtension()} starts, from the message's start.
+     */
+    public static final int AUCTION_COLLAR_EXTENSION_OFFSET = 28;
+
+    private final TextView stockView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public LuldAuctionCollarMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nasdaq internal tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nanoseconds since midnight
+     *
+     * @return the value
+     */
+    public long timestamp() {
+        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+    }
+
+    /**
+     * Denotes the security symbol for the issue in the Nasdaq execution system
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView stock() {
+        return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Reference price used to set the Auction Collars
+     *
+     * @return the raw integer, the value times ten to the power of AUCTION_COLLAR_REFERENCE_PRICE_DECIMALS
+     */
+    public long auctionCollarReferencePrice() {
+        return Codec.getIntBE(buffer, offset + AUCTION_COLLAR_REFERENCE_PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Indicates the price of the Upper Auction Collar Threshold
+     *
+     * @return the raw integer, the value times ten to the power of UPPER_AUCTION_COLLAR_PRICE_DECIMALS
+     */
+    public long upperAuctionCollarPrice() {
+        return Codec.getIntBE(buffer, offset + UPPER_AUCTION_COLLAR_PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Indicates the price of the Lower Auction Collar Threshold
+     *
+     * @return the raw integer, the value times ten to the power of LOWER_AUCTION_COLLAR_PRICE_DECIMALS
+     */
+    public long lowerAuctionCollarPrice() {
+        return Codec.getIntBE(buffer, offset + LOWER_AUCTION_COLLAR_PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Indicates the number of the extensions to the Reopening Auction
+     *
+     * @return the value
+     */
+    public long auctionCollarExtension() {
+        return Codec.getIntBE(buffer, offset + AUCTION_COLLAR_EXTENSION_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("trackingNumber=").append(trackingNumber());
+        builder.append(", timestamp=").append(timestamp());
+        builder.append(", stock=").append(stock());
+        builder.append(", auctionCollarReferencePrice=").append(auctionCollarReferencePrice());
+        builder.append(", upperAuctionCollarPrice=").append(upperAuctionCollarPrice());
+        builder.append(", lowerAuctionCollarPrice=").append(lowerAuctionCollarPrice());
+        builder.append(", auctionCollarExtension=").append(auctionCollarExtension());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,0 +1,450 @@
+package omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.messages.application;
+
+import omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.enums.ExpiryMonth;
+import omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.types.Codec;
+import omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.types.Flyweight;
+import omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.types.Message;
+import omi.flyweights.asx.asxderivatives.ntp.itch.v1_05.types.TextView;
+
+/**
+ * Represents the FutureSymbolDirectoryMessage message from the Ntp protocol.
+ *
+ * <p>
+ * The Future Symbol Directory message describes futures contract
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class FutureSymbolDirectoryMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Future Symbol Directory Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 179;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #tradeDate()} starts, from the message's start.
+     */
+    public static final int TRADE_DATE_OFFSET = 4;
+
+    /**
+     * Where {@link #tradeableInstrumentId()} starts, from the message's start.
+     */
+    public static final int TRADEABLE_INSTRUMENT_ID_OFFSET = 6;
+
+    /**
+     * Where {@link #symbolName()} starts, from the message's start.
+     */
+    public static final int SYMBOL_NAME_OFFSET = 10;
+
+    /**
+     * Where {@link #longName()} starts, from the message's start.
+     */
+    public static final int LONG_NAME_OFFSET = 42;
+
+    /**
+     * Where {@link #isin()} starts, from the message's start.
+     */
+    public static final int ISIN_OFFSET = 102;
+
+    /**
+     * Where {@link #exchange()} starts, from the message's start.
+     */
+    public static final int EXCHANGE_OFFSET = 114;
+
+    /**
+     * Where {@link #instrument()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_OFFSET = 120;
+
+    /**
+     * Where {@link #cfiCode()} starts, from the message's start.
+     */
+    public static final int CFI_CODE_OFFSET = 126;
+
+    /**
+     * Where {@link #expiryYear()} starts, from the message's start.
+     */
+    public static final int EXPIRY_YEAR_OFFSET = 132;
+
+    /**
+     * Where {@link #expiryMonth()} starts, from the message's start.
+     */
+    public static final int EXPIRY_MONTH_OFFSET = 134;
+
+    /**
+     * Where {@link #priceDisplayDecimals()} starts, from the message's start.
+     */
+    public static final int PRICE_DISPLAY_DECIMALS_OFFSET = 135;
+
+    /**
+     * Where {@link #priceFractionalDenominator()} starts, from the message's start.
+     */
+    public static final int PRICE_FRACTIONAL_DENOMINATOR_OFFSET = 136;
+
+    /**
+     * Where {@link #priceMinimumTick()} starts, from the message's start.
+     */
+    public static final int PRICE_MINIMUM_TICK_OFFSET = 140;
+
+    /**
+     * Where {@link #lastTradingDate()} starts, from the message's start.
+     */
+    public static final int LAST_TRADING_DATE_OFFSET = 144;
+
+    /**
+     * Where {@link #priorDaySettlement()} starts, from the message's start.
+     */
+    public static final int PRIOR_DAY_SETTLEMENT_OFFSET = 148;
+
+    /**
+     * The decimal places of {@link #priorDaySettlement()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRIOR_DAY_SETTLEMENT_DECIMALS = 2;
+
+    /**
+     * Where {@link #currency()} starts, from the message's start.
+     */
+    public static final int CURRENCY_OFFSET = 156;
+
+    /**
+     * Where {@link #lotSizeOrFaceValue()} starts, from the message's start.
+     */
+    public static final int LOT_SIZE_OR_FACE_VALUE_OFFSET = 159;
+
+    /**
+     * Where {@link #maturityValue()} starts, from the message's start.
+     */
+    public static final int MATURITY_VALUE_OFFSET = 167;
+
+    /**
+     * Where {@link #couponRate()} starts, from the message's start.
+     */
+    public static final int COUPON_RATE_OFFSET = 168;
+
+    /**
+     * Where {@link #paymentsPerYear()} starts, from the message's start.
+     */
+    public static final int PAYMENTS_PER_YEAR_OFFSET = 170;
+
+    /**
+     * Where {@link #blockLotSize()} starts, from the message's start.
+     */
+    public static final int BLOCK_LOT_SIZE_OFFSET = 171;
+
+    /**
+     * Where {@link #expiryDate()} starts, from the message's start.
+     */
+    public static final int EXPIRY_DATE_OFFSET = 175;
+
+    private final TextView symbolNameView = new TextView(32, (byte) ' ', false, true);
+
+    private final TextView longNameView = new TextView(60, (byte) ' ', false, true);
+
+    private final TextView isinView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView exchangeView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView instrumentView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView cfiCodeView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView currencyView = new TextView(3, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public FutureSymbolDirectoryMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds portion of the Nanoseconds, accurate to 1,000 nanoseconds.
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntBE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade Date. Represented as number of days since 1 January 1970.
+     *
+     * @return the value
+     */
+    public int tradeDate() {
+        return Codec.getShortBE(buffer, offset + TRADE_DATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Identifier of the Order Book.
+     *
+     * @return the value
+     */
+    public long tradeableInstrumentId() {
+        return Codec.getIntBE(buffer, offset + TRADEABLE_INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The unique tradable instrument name.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolName() {
+        return symbolNameView.wrap(buffer, offset + SYMBOL_NAME_OFFSET);
+    }
+
+    /**
+     * Additional instrument series information.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView longName() {
+        return longNameView.wrap(buffer, offset + LONG_NAME_OFFSET);
+    }
+
+    /**
+     * Reserved for future use.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView isin() {
+        return isinView.wrap(buffer, offset + ISIN_OFFSET);
+    }
+
+    /**
+     * Denotes the exchange identifier of the contract
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView exchange() {
+        return exchangeView.wrap(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
+     * Denotes the instrument identifier of the contract.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView instrument() {
+        return instrumentView.wrap(buffer, offset + INSTRUMENT_OFFSET);
+    }
+
+    /**
+     * Indicates the type of security using ISO 10962 standard, CFI code values.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView cfiCode() {
+        return cfiCodeView.wrap(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
+     * Year of expiry (YYYY) for futures contract types, zero otherwise.
+     *
+     * @return the value
+     */
+    public int expiryYear() {
+        return Codec.getShortBE(buffer, offset + EXPIRY_YEAR_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Month of expiry for futures contract types, zero otherwise.
+     *
+     * @return the value, or null when the protocol declares none for {@link #expiryMonthRaw()}
+     */
+    public ExpiryMonth expiryMonth() {
+        return ExpiryMonth.get(expiryMonthRaw());
+    }
+
+    /**
+     * Month of expiry for futures contract types, zero otherwise.
+     *
+     * @return the value as it was sent
+     */
+    public short expiryMonthRaw() {
+        return (short) (buffer.getByte(offset + EXPIRY_MONTH_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Suggested number of decimals to display the price at.
+     *
+     * @return the value
+     */
+    public short priceDisplayDecimals() {
+        return (short) (buffer.getByte(offset + PRICE_DISPLAY_DECIMALS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Denominator of the price to yield the floating point price.
+     *
+     * @return the value
+     */
+    public long priceFractionalDenominator() {
+        return Codec.getIntBE(buffer, offset + PRICE_FRACTIONAL_DENOMINATOR_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Minimum tick size. Divide by the Price Fractional Denominator to determine the floating point value.
+     *
+     * @return the value
+     */
+    public long priceMinimumTick() {
+        return Codec.getIntBE(buffer, offset + PRICE_MINIMUM_TICK_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Last Trading Day as specified in the ASX 24 Contract Specifications. Reported in Unix Time (number of seconds since 00:00 1 January 1970 GMT). Convert to AEST/ADST as appropriate to determine the date.
+     *
+     * @return the value
+     */
+    public long lastTradingDate() {
+        return Codec.getIntBE(buffer, offset + LAST_TRADING_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Prior Day Settlement price. Divide by the Price Fractional Denominator to determine the floating point value.
+     *
+     * @return the raw integer, the value times ten to the power of PRIOR_DAY_SETTLEMENT_DECIMALS
+     */
+    public long priorDaySettlement() {
+        return Codec.getLongBE(buffer, offset + PRIOR_DAY_SETTLEMENT_OFFSET);
+    }
+
+    /**
+     * Currency of contract.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView currency() {
+        return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * The Contract Unit as specified in the ASX 24 Contract Specifications.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long lotSizeOrFaceValue() {
+        return Codec.getLongBE(buffer, offset + LOT_SIZE_OR_FACE_VALUE_OFFSET);
+    }
+
+    /**
+     * The number of days or years to maturity for bills or bonds as specified in the ASX 24 Contract Specifications.
+     *
+     * @return the value
+     */
+    public short maturityValue() {
+        return (short) (buffer.getByte(offset + MATURITY_VALUE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The coupon percentage rate for bonds.
+     *
+     * @return the value
+     */
+    public int couponRate() {
+        return Codec.getShortBE(buffer, offset + COUPON_RATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Number of payments per year for bonds.
+     *
+     * @return the value
+     */
+    public short paymentsPerYear() {
+        return (short) (buffer.getByte(offset + PAYMENTS_PER_YEAR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates the number of lots that represent a block lot for the order book.
+     *
+     * @return the value
+     */
+    public long blockLotSize() {
+        return Codec.getIntBE(buffer, offset + BLOCK_LOT_SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Settlement Date as specified in the ASX 24 Contract Specifications. Reported in Unix Time (number of seconds since 00:00 1 January 1970 GMT). Convert to AEST/ADST as appropriate to determine the date.
+     *
+     * @return the value
+     */
+    public long expiryDate() {
+        return Codec.getIntBE(buffer, offset + EXPIRY_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanoseconds=").append(nanoseconds());
+        builder.append(", tradeDate=").append(tradeDate());
+        builder.append(", tradeableInstrumentId=").append(tradeableInstrumentId());
+        builder.append(", symbolName=").append(symbolName());
+        builder.append(", longName=").append(longName());
+        builder.append(", isin=").append(isin());
+        builder.append(", exchange=").append(exchange());
+        builder.append(", instrument=").append(instrument());
+        builder.append(", cfiCode=").append(cfiCode());
+        builder.append(", expiryYear=").append(expiryYear());
+        ExpiryMonth expiryMonth = expiryMonth();
+        if (expiryMonth == null) {
+            builder.append(", expiryMonth=").append(expiryMonthRaw());
+        }
+        else {
+            builder.append(", expiryMonth=").append(expiryMonth.name());
+        }
+        builder.append(", priceDisplayDecimals=").append(priceDisplayDecimals());
+        builder.append(", priceFractionalDenominator=").append(priceFractionalDenominator());
+        builder.append(", priceMinimumTick=").append(priceMinimumTick());
+        builder.append(", lastTradingDate=").append(lastTradingDate());
+        builder.append(", priorDaySettlement=").append(priorDaySettlement());
+        builder.append(", currency=").append(currency());
+        builder.append(", lotSizeOrFaceValue=").append(Long.toUnsignedString(lotSizeOrFaceValue()));
+        builder.append(", maturityValue=").append(maturityValue());
+        builder.append(", couponRate=").append(couponRate());
+        builder.append(", paymentsPerYear=").append(paymentsPerYear());
+        builder.append(", blockLotSize=").append(blockLotSize());
+        builder.append(", expiryDate=").append(expiryDate());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

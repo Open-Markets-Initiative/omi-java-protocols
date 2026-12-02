@@ -1,0 +1,54 @@
+package omi.flyweights.lseg.tradeecho.mifid2posttraderecovery.gtp.v27_2_2.enums;
+
+/**
+ * Only considered if the Request Level is 0. If specified, only data related to the specified order book type is provided. If not specified, data for all available book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set to '0' = All.
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum RequestOrderBookType {
+
+    /**
+     * All Books
+     */
+    ALL_BOOKS((short) 0),
+
+    /**
+     * Off Book
+     */
+    OFF_BOOK((short) 2);
+
+    private static final RequestOrderBookType[] BY_WIRE = new RequestOrderBookType[256];
+
+    static {
+        for (RequestOrderBookType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    RequestOrderBookType(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static RequestOrderBookType get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

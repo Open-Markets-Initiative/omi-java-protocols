@@ -1,0 +1,128 @@
+package omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.application;
+
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.types.Codec;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.types.Flyweight;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.types.Message;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.types.TextView;
+
+/**
+ * Represents the CancelOrderMessage message from the BinaryOrderEntry protocol.
+ *
+ * <p>
+ * Request to cancel a single order
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class CancelOrderMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Cancel Order Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 30;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #clearingFirm()} starts, from the message's start.
+     */
+    public static final int CLEARING_FIRM_OFFSET = 20;
+
+    /**
+     * Where {@link #routingFirmId()} starts, from the message's start.
+     */
+    public static final int ROUTING_FIRM_ID_OFFSET = 24;
+
+    /**
+     * Where {@link #scratchPad()} starts, from the message's start.
+     */
+    public static final int SCRATCH_PAD_OFFSET = 28;
+
+    private final TextView origClOrdIdView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView clearingFirmView = new TextView(4, (byte) '\u0000', false, true);
+
+    private final TextView routingFirmIdView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public CancelOrderMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * OrigClOrdID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView origClOrdId() {
+        return origClOrdIdView.wrap(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * EFID that will clear the trade
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clearingFirm() {
+        return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView routingFirmId() {
+        return routingFirmIdView.wrap(buffer, offset + ROUTING_FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Field ignored by Cboe (any value is accepted)
+     *
+     * @return the value
+     */
+    public int scratchPad() {
+        return Codec.getShortLE(buffer, offset + SCRATCH_PAD_OFFSET) & 0xFFFF;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("origClOrdId=").append(origClOrdId());
+        builder.append(", clearingFirm=").append(clearingFirm());
+        builder.append(", routingFirmId=").append(routingFirmId());
+        builder.append(", scratchPad=").append(scratchPad());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

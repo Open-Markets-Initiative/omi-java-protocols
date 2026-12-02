@@ -1,0 +1,122 @@
+package omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.groups;
+
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.QuoteResult;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.SubLiquidityIndicator;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Codec;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Flyweight;
+
+/**
+ * One entry of Quote Update Acknowledgement Group.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class QuoteUpdateAcknowledgementGroupEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 10;
+
+    /**
+     * Where {@link #orderId()} starts, from the entry's start.
+     */
+    public static final int ORDER_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #quoteResult()} starts, from the entry's start.
+     */
+    public static final int QUOTE_RESULT_OFFSET = 8;
+
+    /**
+     * Where {@link #subLiquidityIndicator()} starts, from the entry's start.
+     */
+    public static final int SUB_LIQUIDITY_INDICATOR_OFFSET = 9;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public QuoteUpdateAcknowledgementGroupEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Order identifier supplied by CFE
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Result of the quote request
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteResultRaw()}
+     */
+    public QuoteResult quoteResult() {
+        return QuoteResult.get(quoteResultRaw());
+    }
+
+    /**
+     * Result of the quote request
+     *
+     * @return the value as it was sent
+     */
+    public char quoteResultRaw() {
+        return (char) (buffer.getByte(offset + QUOTE_RESULT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Additional information about the liquidity of an order
+     *
+     * @return the value, or null when the protocol declares none for {@link #subLiquidityIndicatorRaw()}
+     */
+    public SubLiquidityIndicator subLiquidityIndicator() {
+        return SubLiquidityIndicator.get(subLiquidityIndicatorRaw());
+    }
+
+    /**
+     * Additional information about the liquidity of an order
+     *
+     * @return the value as it was sent
+     */
+    public char subLiquidityIndicatorRaw() {
+        return (char) (buffer.getByte(offset + SUB_LIQUIDITY_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("orderId=").append(Long.toUnsignedString(orderId()));
+        QuoteResult quoteResult = quoteResult();
+        if (quoteResult == null) {
+            builder.append(", quoteResult=").append(quoteResultRaw());
+        }
+        else {
+            builder.append(", quoteResult=").append(quoteResult.name());
+        }
+        SubLiquidityIndicator subLiquidityIndicator = subLiquidityIndicator();
+        if (subLiquidityIndicator == null) {
+            builder.append(", subLiquidityIndicator=").append(subLiquidityIndicatorRaw());
+        }
+        else {
+            builder.append(", subLiquidityIndicator=").append(subLiquidityIndicator.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

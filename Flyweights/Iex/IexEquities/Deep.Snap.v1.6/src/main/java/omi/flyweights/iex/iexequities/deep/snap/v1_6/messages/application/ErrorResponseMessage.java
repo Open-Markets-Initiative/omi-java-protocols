@@ -1,0 +1,85 @@
+package omi.flyweights.iex.iexequities.deep.snap.v1_6.messages.application;
+
+import omi.flyweights.iex.iexequities.deep.snap.v1_6.enums.RejectReasonCode;
+import omi.flyweights.iex.iexequities.deep.snap.v1_6.types.Flyweight;
+import omi.flyweights.iex.iexequities.deep.snap.v1_6.types.Message;
+
+/**
+ * Represents the ErrorResponseMessage message from the Deep protocol.
+ *
+ * <p>
+ * Sent by the Deep Snap server to the client when a Snapshot Request is rejected
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ErrorResponseMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Error Response Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 1;
+
+    /**
+     * Where {@link #rejectReasonCode()} starts, from the message's start.
+     */
+    public static final int REJECT_REASON_CODE_OFFSET = 0;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ErrorResponseMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Reason the Snapshot Request was rejected
+     *
+     * @return the value, or null when the protocol declares none for {@link #rejectReasonCodeRaw()}
+     */
+    public RejectReasonCode rejectReasonCode() {
+        return RejectReasonCode.get(rejectReasonCodeRaw());
+    }
+
+    /**
+     * Reason the Snapshot Request was rejected
+     *
+     * @return the value as it was sent
+     */
+    public char rejectReasonCodeRaw() {
+        return (char) (buffer.getByte(offset + REJECT_REASON_CODE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        RejectReasonCode rejectReasonCode = rejectReasonCode();
+        if (rejectReasonCode == null) {
+            builder.append("rejectReasonCode=").append(rejectReasonCodeRaw());
+        }
+        else {
+            builder.append("rejectReasonCode=").append(rejectReasonCode.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

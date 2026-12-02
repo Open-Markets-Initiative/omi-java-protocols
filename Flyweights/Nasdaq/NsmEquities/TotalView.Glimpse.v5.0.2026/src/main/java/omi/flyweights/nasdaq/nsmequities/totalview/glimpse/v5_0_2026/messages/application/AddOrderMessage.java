@@ -1,0 +1,201 @@
+package omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.messages.application;
+
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.enums.BuySellIndicator;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.types.Codec;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.types.Flyweight;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.types.Message;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v5_0_2026.types.TextView;
+
+/**
+ * Represents the AddOrderMessage message from the TotalView protocol.
+ *
+ * <p>
+ * Add Order - No MPID Attribution Message.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class AddOrderMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Add Order Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 35;
+
+    /**
+     * Where {@link #stockLocate()} starts, from the message's start.
+     */
+    public static final int STOCK_LOCATE_OFFSET = 0;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 2;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 4;
+
+    /**
+     * Where {@link #orderReferenceNumber()} starts, from the message's start.
+     */
+    public static final int ORDER_REFERENCE_NUMBER_OFFSET = 10;
+
+    /**
+     * Where {@link #buySellIndicator()} starts, from the message's start.
+     */
+    public static final int BUY_SELL_INDICATOR_OFFSET = 18;
+
+    /**
+     * Where {@link #shares()} starts, from the message's start.
+     */
+    public static final int SHARES_OFFSET = 19;
+
+    /**
+     * Where {@link #stock()} starts, from the message's start.
+     */
+    public static final int STOCK_OFFSET = 23;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 31;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    private final TextView stockView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public AddOrderMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Always 0
+     *
+     * @return the value
+     */
+    public int stockLocate() {
+        return Codec.getShortBE(buffer, offset + STOCK_LOCATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nasdaq internal tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nanoseconds since midnight
+     *
+     * @return the value
+     */
+    public long timestamp() {
+        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+    }
+
+    /**
+     * The unique reference number assigned to the new order at the time of receipt.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + ORDER_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The type of order being added.
+     *
+     * @return the value, or null when the protocol declares none for {@link #buySellIndicatorRaw()}
+     */
+    public BuySellIndicator buySellIndicator() {
+        return BuySellIndicator.get(buySellIndicatorRaw());
+    }
+
+    /**
+     * The type of order being added.
+     *
+     * @return the value as it was sent
+     */
+    public char buySellIndicatorRaw() {
+        return (char) (buffer.getByte(offset + BUY_SELL_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The total number of shares associated with the order being added to the book.
+     *
+     * @return the value
+     */
+    public long shares() {
+        return Codec.getIntBE(buffer, offset + SHARES_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Stock symbol, right padded with spaces
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView stock() {
+        return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * The display price of the new order. Refer to Data Types for field processing notes.
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getIntBE(buffer, offset + PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("stockLocate=").append(stockLocate());
+        builder.append(", trackingNumber=").append(trackingNumber());
+        builder.append(", timestamp=").append(timestamp());
+        builder.append(", orderReferenceNumber=").append(Long.toUnsignedString(orderReferenceNumber()));
+        BuySellIndicator buySellIndicator = buySellIndicator();
+        if (buySellIndicator == null) {
+            builder.append(", buySellIndicator=").append(buySellIndicatorRaw());
+        }
+        else {
+            builder.append(", buySellIndicator=").append(buySellIndicator.name());
+        }
+        builder.append(", shares=").append(shares());
+        builder.append(", stock=").append(stock());
+        builder.append(", price=").append(price());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

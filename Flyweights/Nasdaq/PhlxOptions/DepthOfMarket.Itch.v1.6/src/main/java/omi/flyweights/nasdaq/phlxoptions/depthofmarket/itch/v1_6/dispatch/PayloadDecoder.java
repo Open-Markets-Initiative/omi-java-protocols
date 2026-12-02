@@ -1,0 +1,198 @@
+package omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.dispatch;
+
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.AddOrderLongMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.AddOrderShortMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.AddQuoteLongMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.AddQuoteShortMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.AuctionNotificationMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.BaseReferenceMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.BlockDeleteMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.BrokenTradeOrderExecutedMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.NonAuctionOptionsTradeMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.OptionDirectoryMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.OptionsCrossTradeMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.OrderReplaceLongMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.OrderReplaceShortMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.QuoteDeleteMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.QuoteReplaceLongMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.QuoteReplaceShortMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SecondsMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SecurityOpenMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideCancelMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideDeleteMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideExecutedMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideExecutedWithPriceMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideReplaceLongMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideReplaceShortMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SingleSideUpdateMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.messages.application.TradingActionMessage;
+import omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final SecondsMessage secondsMessage = new SecondsMessage();
+
+    private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final BaseReferenceMessage baseReferenceMessage = new BaseReferenceMessage();
+
+    private final OptionDirectoryMessage optionDirectoryMessage = new OptionDirectoryMessage();
+
+    private final TradingActionMessage tradingActionMessage = new TradingActionMessage();
+
+    private final SecurityOpenMessage securityOpenMessage = new SecurityOpenMessage();
+
+    private final AddOrderShortMessage addOrderShortMessage = new AddOrderShortMessage();
+
+    private final AddOrderLongMessage addOrderLongMessage = new AddOrderLongMessage();
+
+    private final AddQuoteShortMessage addQuoteShortMessage = new AddQuoteShortMessage();
+
+    private final AddQuoteLongMessage addQuoteLongMessage = new AddQuoteLongMessage();
+
+    private final SingleSideExecutedMessage singleSideExecutedMessage = new SingleSideExecutedMessage();
+
+    private final SingleSideExecutedWithPriceMessage singleSideExecutedWithPriceMessage = new SingleSideExecutedWithPriceMessage();
+
+    private final SingleSideCancelMessage singleSideCancelMessage = new SingleSideCancelMessage();
+
+    private final SingleSideReplaceShortMessage singleSideReplaceShortMessage = new SingleSideReplaceShortMessage();
+
+    private final SingleSideReplaceLongMessage singleSideReplaceLongMessage = new SingleSideReplaceLongMessage();
+
+    private final OrderReplaceShortMessage orderReplaceShortMessage = new OrderReplaceShortMessage();
+
+    private final OrderReplaceLongMessage orderReplaceLongMessage = new OrderReplaceLongMessage();
+
+    private final SingleSideDeleteMessage singleSideDeleteMessage = new SingleSideDeleteMessage();
+
+    private final SingleSideUpdateMessage singleSideUpdateMessage = new SingleSideUpdateMessage();
+
+    private final QuoteReplaceShortMessage quoteReplaceShortMessage = new QuoteReplaceShortMessage();
+
+    private final QuoteReplaceLongMessage quoteReplaceLongMessage = new QuoteReplaceLongMessage();
+
+    private final QuoteDeleteMessage quoteDeleteMessage = new QuoteDeleteMessage();
+
+    private final BlockDeleteMessage blockDeleteMessage = new BlockDeleteMessage();
+
+    private final NonAuctionOptionsTradeMessage nonAuctionOptionsTradeMessage = new NonAuctionOptionsTradeMessage();
+
+    private final OptionsCrossTradeMessage optionsCrossTradeMessage = new OptionsCrossTradeMessage();
+
+    private final BrokenTradeOrderExecutedMessage brokenTradeOrderExecutedMessage = new BrokenTradeOrderExecutedMessage();
+
+    private final AuctionNotificationMessage auctionNotificationMessage = new AuctionNotificationMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nasdaq.phlxoptions.depthofmarket.itch.v1_6.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
+        switch (messageType) {
+            case 'T':
+                secondsMessage.wrap(buffer, offset, end);
+                return secondsMessage;
+            case 'S':
+                systemEventMessage.wrap(buffer, offset, end);
+                return systemEventMessage;
+            case 'L':
+                baseReferenceMessage.wrap(buffer, offset, end);
+                return baseReferenceMessage;
+            case 'R':
+                optionDirectoryMessage.wrap(buffer, offset, end);
+                return optionDirectoryMessage;
+            case 'H':
+                tradingActionMessage.wrap(buffer, offset, end);
+                return tradingActionMessage;
+            case 'O':
+                securityOpenMessage.wrap(buffer, offset, end);
+                return securityOpenMessage;
+            case 'a':
+                addOrderShortMessage.wrap(buffer, offset, end);
+                return addOrderShortMessage;
+            case 'A':
+                addOrderLongMessage.wrap(buffer, offset, end);
+                return addOrderLongMessage;
+            case 'j':
+                addQuoteShortMessage.wrap(buffer, offset, end);
+                return addQuoteShortMessage;
+            case 'J':
+                addQuoteLongMessage.wrap(buffer, offset, end);
+                return addQuoteLongMessage;
+            case 'E':
+                singleSideExecutedMessage.wrap(buffer, offset, end);
+                return singleSideExecutedMessage;
+            case 'C':
+                singleSideExecutedWithPriceMessage.wrap(buffer, offset, end);
+                return singleSideExecutedWithPriceMessage;
+            case 'X':
+                singleSideCancelMessage.wrap(buffer, offset, end);
+                return singleSideCancelMessage;
+            case 'u':
+                singleSideReplaceShortMessage.wrap(buffer, offset, end);
+                return singleSideReplaceShortMessage;
+            case 'U':
+                singleSideReplaceLongMessage.wrap(buffer, offset, end);
+                return singleSideReplaceLongMessage;
+            case 'v':
+                orderReplaceShortMessage.wrap(buffer, offset, end);
+                return orderReplaceShortMessage;
+            case 'V':
+                orderReplaceLongMessage.wrap(buffer, offset, end);
+                return orderReplaceLongMessage;
+            case 'D':
+                singleSideDeleteMessage.wrap(buffer, offset, end);
+                return singleSideDeleteMessage;
+            case 'G':
+                singleSideUpdateMessage.wrap(buffer, offset, end);
+                return singleSideUpdateMessage;
+            case 'k':
+                quoteReplaceShortMessage.wrap(buffer, offset, end);
+                return quoteReplaceShortMessage;
+            case 'K':
+                quoteReplaceLongMessage.wrap(buffer, offset, end);
+                return quoteReplaceLongMessage;
+            case 'Y':
+                quoteDeleteMessage.wrap(buffer, offset, end);
+                return quoteDeleteMessage;
+            case 'Z':
+                blockDeleteMessage.wrap(buffer, offset, end);
+                return blockDeleteMessage;
+            case 'P':
+                nonAuctionOptionsTradeMessage.wrap(buffer, offset, end);
+                return nonAuctionOptionsTradeMessage;
+            case 'Q':
+                optionsCrossTradeMessage.wrap(buffer, offset, end);
+                return optionsCrossTradeMessage;
+            case 'B':
+                brokenTradeOrderExecutedMessage.wrap(buffer, offset, end);
+                return brokenTradeOrderExecutedMessage;
+            case 'I':
+                auctionNotificationMessage.wrap(buffer, offset, end);
+                return auctionNotificationMessage;
+            default:
+                return null;
+        }
+    }
+}

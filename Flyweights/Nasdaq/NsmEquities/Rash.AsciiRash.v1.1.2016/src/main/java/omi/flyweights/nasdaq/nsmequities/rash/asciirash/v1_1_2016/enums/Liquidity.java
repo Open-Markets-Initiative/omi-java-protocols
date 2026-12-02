@@ -1,0 +1,229 @@
+package omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1_2016.enums;
+
+/**
+ * See Liquidity Flags.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum Liquidity {
+
+    /**
+     * Added
+     */
+    ADDED('A'),
+
+    /**
+     * Removed
+     */
+    REMOVED('R'),
+
+    /**
+     * Non-displayed adding liquidity
+     */
+    NON_DISPLAYED_ADDING_LIQUIDITY('J'),
+
+    /**
+     * Routed
+     */
+    ROUTED('X'),
+
+    /**
+     * DOT
+     */
+    DOT('D'),
+
+    /**
+     * Opening Trade (on NYSE)
+     */
+    OPENING_TRADE_ON_NYSE('F'),
+
+    /**
+     * On-Close order (on NYSE)
+     */
+    ON_CLOSE_ORDER_ON_NYSE('G'),
+
+    /**
+     * Opening Cross
+     */
+    OPENING_CROSS('O'),
+
+    /**
+     * Opening Cross (imbalance-only)
+     */
+    OPENING_CROSS_IMBALANCE_ONLY('M'),
+
+    /**
+     * Closing Cross
+     */
+    CLOSING_CROSS('C'),
+
+    /**
+     * Closing Cross (imbalance-only)
+     */
+    CLOSING_CROSS_IMBALANCE_ONLY('L'),
+
+    /**
+     * Halt/IPO Cross
+     */
+    HALT_IPO_CROSS('H'),
+
+    /**
+     * Halt Cross
+     */
+    HALT_CROSS('K'),
+
+    /**
+     * Re-Routed by NYSE
+     */
+    RE_ROUTED_BY_NYSE('Y'),
+
+    /**
+     * Odd Lot Execution (on NYSE)
+     */
+    ODD_LOT_EXECUTION('S'),
+
+    /**
+     * Added Liquidity (on NYSE)
+     */
+    ADDED_LIQUIDITY('U'),
+
+    /**
+     * Routed to BX
+     */
+    ROUTED_TO_BX('B'),
+
+    /**
+     * NYSE Other
+     */
+    NYSE_OTHER('E'),
+
+    /**
+     * Routed to PSX
+     */
+    ROUTED_TO_PSX('P'),
+
+    /**
+     * Opening Trade (on ARCA)
+     */
+    OPENING_TRADE_ON_ARCA('T'),
+
+    /**
+     * On-Close order (on ARCA)
+     */
+    ON_CLOSE_ORDER_ON_ARCA('Z'),
+
+    /**
+     * Added post-only (greyed out, not available)
+     */
+    ADDED_POST_ONLY('W'),
+
+    /**
+     * Removed liquidity at a midpoint
+     */
+    REMOVED_LIQUIDITY_AT_A_MIDPOINT('m'),
+
+    /**
+     * Added liquidity via a midpoint order
+     */
+    ADDED_LIQUIDITY_VIA_A_MIDPOINT_ORDER('k'),
+
+    /**
+     * Supplemental order execution
+     */
+    SUPPLEMENTAL_ORDER_EXECUTION('0'),
+
+    /**
+     * Displayed, liquidity-adding order improves the NBBO
+     */
+    DISPLAYED_LIQUIDITY_ADDING_ORDER_IMPROVES_THE_NBBO('7'),
+
+    /**
+     * Displayed, liquidity-adding order sets the QBBO while joining the NBBO
+     */
+    DISPLAYED_LIQUIDITY_ADDING_ORDER_SETS_THE_QBBO_WHILE_JOINING_THE_NBBO('8'),
+
+    /**
+     * Retail designated execution that removed liquidity (greyed out, not available)
+     */
+    RETAIL_DESIGNATED_EXECUTION_THAT_REMOVED_LIQUIDITY('d'),
+
+    /**
+     * Retail designated execution that added displayed liquidity
+     */
+    RETAIL_DESIGNATED_EXECUTION_THAT_ADDED_DISPLAYED_LIQUIDITY('e'),
+
+    /**
+     * Retail designated execution that added non-displayed liquidity (greyed out, not available)
+     */
+    RETAIL_DESIGNATED_EXECUTION_THAT_ADDED_NON_DISPLAYED_LIQUIDITY('f'),
+
+    /**
+     * RPI (Retail Price Improving) order provides liquidity
+     */
+    RPI_ORDER_PROVIDES_LIQUIDITY('j'),
+
+    /**
+     * Retail Order removes RPI liquidity
+     */
+    RETAIL_ORDER_REMOVES_RPI_LIQUIDITY('r'),
+
+    /**
+     * Retail Order removes price improving non-displayed liquidity other than RPI liquidity
+     */
+    RETAIL_ORDER_REMOVES_PRICE_IMPROVING_NON_DISPLAYED_LIQUIDITY_OTHER_THAN_RPI_LIQUIDITY('t'),
+
+    /**
+     * Added displayed liquidity in a Select Symbol
+     */
+    ADDED_DISPLAYED_LIQUIDITY_IN_A_SELECT_SYMBOL('4'),
+
+    /**
+     * Added non-displayed liquidity in a Select Symbol
+     */
+    ADDED_NON_DISPLAYED_LIQUIDITY_IN_A_SELECT_SYMBOL('5'),
+
+    /**
+     * Removed liquidity in a Select Symbol
+     */
+    REMOVED_LIQUIDITY_IN_A_SELECT_SYMBOL('6'),
+
+    /**
+     * Added non-displayed mid-point liquidity in a Select Symbol
+     */
+    ADDED_NON_DISPLAYED_MID_POINT_LIQUIDITY_IN_A_SELECT_SYMBOL('g');
+
+    private static final Liquidity[] BY_WIRE = new Liquidity[256];
+
+    static {
+        for (Liquidity value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    Liquidity(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Liquidity get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

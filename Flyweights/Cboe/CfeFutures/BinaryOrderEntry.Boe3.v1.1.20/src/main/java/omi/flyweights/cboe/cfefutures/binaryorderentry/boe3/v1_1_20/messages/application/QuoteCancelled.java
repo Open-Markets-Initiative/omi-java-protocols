@@ -1,0 +1,186 @@
+package omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application;
+
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.CancelReason;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.Side;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Codec;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Flyweight;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Message;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.TextView;
+
+/**
+ * Represents the QuoteCancelled message from the BinaryOrderEntry protocol.
+ *
+ * <p>
+ * A Quote Cancelled message will be sent to indicate an unsolicited cancellation of a quote entered with a Quote Update message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class QuoteCancelled extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Quote Cancelled";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 40;
+
+    /**
+     * Where {@link #transactionTime()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_TIME_OFFSET = 0;
+
+    /**
+     * Where {@link #quoteUpdateId()} starts, from the message's start.
+     */
+    public static final int QUOTE_UPDATE_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 24;
+
+    /**
+     * Where {@link #quoteSymbol()} starts, from the message's start.
+     */
+    public static final int QUOTE_SYMBOL_OFFSET = 32;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 38;
+
+    /**
+     * Where {@link #cancelReason()} starts, from the message's start.
+     */
+    public static final int CANCEL_REASON_OFFSET = 39;
+
+    private final TextView quoteUpdateIdView = new TextView(16, (byte) '\u0000', false, true);
+
+    private final TextView quoteSymbolView = new TextView(6, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public QuoteCancelled() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The time the event occurred in the CFE Matching Engine (not the time the message was sent)
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long transactionTime() {
+        return Codec.getLongLE(buffer, offset + TRANSACTION_TIME_OFFSET);
+    }
+
+    /**
+     * Id chosen by the client
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView quoteUpdateId() {
+        return quoteUpdateIdView.wrap(buffer, offset + QUOTE_UPDATE_ID_OFFSET);
+    }
+
+    /**
+     * Order identifier supplied by CFE
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * CFE native identifier of the instrument being quoted
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView quoteSymbol() {
+        return quoteSymbolView.wrap(buffer, offset + QUOTE_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Cancel reason
+     *
+     * @return the value, or null when the protocol declares none for {@link #cancelReasonRaw()}
+     */
+    public CancelReason cancelReason() {
+        return CancelReason.get(cancelReasonRaw());
+    }
+
+    /**
+     * Cancel reason
+     *
+     * @return the value as it was sent
+     */
+    public char cancelReasonRaw() {
+        return (char) (buffer.getByte(offset + CANCEL_REASON_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("transactionTime=").append(transactionTime());
+        builder.append(", quoteUpdateId=").append(quoteUpdateId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", quoteSymbol=").append(quoteSymbol());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        CancelReason cancelReason = cancelReason();
+        if (cancelReason == null) {
+            builder.append(", cancelReason=").append(cancelReasonRaw());
+        }
+        else {
+            builder.append(", cancelReason=").append(cancelReason.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

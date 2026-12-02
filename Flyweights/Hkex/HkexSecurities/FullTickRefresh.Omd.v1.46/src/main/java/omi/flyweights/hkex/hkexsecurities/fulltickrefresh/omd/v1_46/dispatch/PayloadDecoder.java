@@ -1,0 +1,110 @@
+package omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.dispatch;
+
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.AddOrderMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.CurrencyRateMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.IndicativeEquilibriumPriceMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.LiquidityProviderMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.MarketDefinitionMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.OrderImbalanceMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.ReferencePriceMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.RefreshCompleteMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.SecurityStatusMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.TradingSessionStatusMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.messages.application.VcmTriggerMessage;
+import omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Msg Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final IndicativeEquilibriumPriceMessage indicativeEquilibriumPriceMessage = new IndicativeEquilibriumPriceMessage();
+
+    private final OrderImbalanceMessage orderImbalanceMessage = new OrderImbalanceMessage();
+
+    private final MarketDefinitionMessage marketDefinitionMessage = new MarketDefinitionMessage();
+
+    private final LiquidityProviderMessage liquidityProviderMessage = new LiquidityProviderMessage();
+
+    private final CurrencyRateMessage currencyRateMessage = new CurrencyRateMessage();
+
+    private final ReferencePriceMessage referencePriceMessage = new ReferencePriceMessage();
+
+    private final RefreshCompleteMessage refreshCompleteMessage = new RefreshCompleteMessage();
+
+    private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
+
+    private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
+
+    private final VcmTriggerMessage vcmTriggerMessage = new VcmTriggerMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param msgType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.hkex.hkexsecurities.fulltickrefresh.omd.v1_46.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long msgType, DirectBuffer buffer, int offset, int end) {
+        if (msgType == 30L) {
+            addOrderMessage.wrap(buffer, offset, end);
+            return addOrderMessage;
+        }
+        if (msgType == 41L) {
+            indicativeEquilibriumPriceMessage.wrap(buffer, offset, end);
+            return indicativeEquilibriumPriceMessage;
+        }
+        if (msgType == 56L) {
+            orderImbalanceMessage.wrap(buffer, offset, end);
+            return orderImbalanceMessage;
+        }
+        if (msgType == 10L) {
+            marketDefinitionMessage.wrap(buffer, offset, end);
+            return marketDefinitionMessage;
+        }
+        if (msgType == 13L) {
+            liquidityProviderMessage.wrap(buffer, offset, end);
+            return liquidityProviderMessage;
+        }
+        if (msgType == 14L) {
+            currencyRateMessage.wrap(buffer, offset, end);
+            return currencyRateMessage;
+        }
+        if (msgType == 43L) {
+            referencePriceMessage.wrap(buffer, offset, end);
+            return referencePriceMessage;
+        }
+        if (msgType == 203L) {
+            refreshCompleteMessage.wrap(buffer, offset, end);
+            return refreshCompleteMessage;
+        }
+        if (msgType == 20L) {
+            tradingSessionStatusMessage.wrap(buffer, offset, end);
+            return tradingSessionStatusMessage;
+        }
+        if (msgType == 21L) {
+            securityStatusMessage.wrap(buffer, offset, end);
+            return securityStatusMessage;
+        }
+        if (msgType == 23L) {
+            vcmTriggerMessage.wrap(buffer, offset, end);
+            return vcmTriggerMessage;
+        }
+        return null;
+    }
+}

@@ -1,0 +1,66 @@
+package omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.dispatch;
+
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.messages.application.ComplexAddOrderMessage;
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.messages.application.ComplexStrategyAuctionMessage;
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.messages.application.ComplexStrategyDirectoryMessage;
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.messages.application.StrategyTradingActionMessage;
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Udp Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class UdpPayloadDecoder {
+
+    private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final ComplexStrategyDirectoryMessage complexStrategyDirectoryMessage = new ComplexStrategyDirectoryMessage();
+
+    private final StrategyTradingActionMessage strategyTradingActionMessage = new StrategyTradingActionMessage();
+
+    private final ComplexAddOrderMessage complexAddOrderMessage = new ComplexAddOrderMessage();
+
+    private final ComplexStrategyAuctionMessage complexStrategyAuctionMessage = new ComplexStrategyAuctionMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public UdpPayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nasdaq.phlxoptions.spreadorders.itch.v2_1.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
+        switch (messageType) {
+            case 'S':
+                systemEventMessage.wrap(buffer, offset, end);
+                return systemEventMessage;
+            case 's':
+                complexStrategyDirectoryMessage.wrap(buffer, offset, end);
+                return complexStrategyDirectoryMessage;
+            case 'H':
+                strategyTradingActionMessage.wrap(buffer, offset, end);
+                return strategyTradingActionMessage;
+            case 'C':
+                complexAddOrderMessage.wrap(buffer, offset, end);
+                return complexAddOrderMessage;
+            case 'a':
+                complexStrategyAuctionMessage.wrap(buffer, offset, end);
+                return complexStrategyAuctionMessage;
+            default:
+                return null;
+        }
+    }
+}

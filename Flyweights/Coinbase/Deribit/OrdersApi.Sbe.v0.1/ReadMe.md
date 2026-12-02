@@ -1,0 +1,65 @@
+# Coinbase Orders Api Sbe v0.1
+
+Generated Java Flyweights parser for Coinbase Orders Api Sbe v0.1.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [Deribit](..).
+
+## Usage
+
+Gradle project `:flyweights-coinbase-deribit-ordersapi-sbe-v0-1` builds package `omi.flyweights.coinbase.deribit.ordersapi.sbe.v0_1`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `CancelOrderRequestMessage` | `messages.application` |  | 24 |
+| `CancelOrderResponseMessage` | `messages.application` |  | 56 |
+| `GapFillMessage` | `messages.application` |  | 8 |
+| `HeartbeatMessage` | `messages.application` |  | 8 |
+| `LogonConfMessage` | `messages.application` |  | 4 |
+| `LogonMessage` | `messages.application` |  | 65 |
+| `MassCancelRequestMessage` | `messages.application` |  | 26 |
+| `MassCancelResponseMessage` | `messages.application` |  | 36 |
+| `MassQuoteCancelRequestMessage` | `messages.application` |  | 17 |
+| `MassQuoteMmpUnfrozenMessage` | `messages.application` |  | 32 |
+| `OrdersMmpUnfrozenMessage` | `messages.application` |  | 32 |
+| `ResendRequestMessage` | `messages.application` |  | 16 |
+| `TestRequestMessage` | `messages.application` |  | 8 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Amend Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+- Amend Order Request Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Amend Order Response Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Cancel Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+- Logged Out Message: 'Reason' is not a field of fixed width and position, which is all Flyweights reads yet
+- Logout Message: 'Reason' is not a field of fixed width and position, which is all Flyweights reads yet
+- Mass Cancel Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+- Mass Quote Mmp Triggered Message: 'Quantity Level' is a Float field, which Flyweights does not read yet
+- Mass Quote Orders Placed Message: 'Mass Quote Orders Placed Message Orders Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Mass Quote Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+- Mass Quote Request Message: 'Mass Quote Request Message Quotes Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Mass Quote Response Message: 'Mass Quote Response Message Quotes Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- New Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+- New Order Request Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- New Order Response Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Order Filled Message: 'Order Filled Message Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Order Placed Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Orders Canceled Message: 'Orders Canceled Message Orders Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Orders Mmp Triggered Message: 'Quantity Level' is a Float field, which Flyweights does not read yet
+- Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-coinbase-deribit-ordersapi-sbe-v0-1:build
+```
+

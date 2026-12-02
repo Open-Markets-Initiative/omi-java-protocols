@@ -1,0 +1,247 @@
+package omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.messages.application;
+
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.enums.BidCondition;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.enums.OfferCondition;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.types.Codec;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.types.Flyweight;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3.types.Message;
+
+/**
+ * Represents the ComplexDoubleSidedTopOfMarketCompactMessage message from the ComplexTopOfMarket protocol.
+ *
+ * <p>
+ * This is the message format that will be used to disseminate both sides of the MIAX top of market for strategies (cMBBO) with low net price and small aggregate size.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ComplexDoubleSidedTopOfMarketCompactMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Complex Double Sided Top Of Market Compact Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 22;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #strategyId()} starts, from the message's start.
+     */
+    public static final int STRATEGY_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #bidPrice()} starts, from the message's start.
+     */
+    public static final int BID_PRICE_OFFSET = 8;
+
+    /**
+     * The decimal places of {@link #bidPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int BID_PRICE_DECIMALS = 2;
+
+    /**
+     * Where {@link #bidSize()} starts, from the message's start.
+     */
+    public static final int BID_SIZE_OFFSET = 10;
+
+    /**
+     * Where {@link #bidPriorityCustomerSize()} starts, from the message's start.
+     */
+    public static final int BID_PRIORITY_CUSTOMER_SIZE_OFFSET = 12;
+
+    /**
+     * Where {@link #bidCondition()} starts, from the message's start.
+     */
+    public static final int BID_CONDITION_OFFSET = 14;
+
+    /**
+     * Where {@link #offerPrice()} starts, from the message's start.
+     */
+    public static final int OFFER_PRICE_OFFSET = 15;
+
+    /**
+     * The decimal places of {@link #offerPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int OFFER_PRICE_DECIMALS = 2;
+
+    /**
+     * Where {@link #offerSize()} starts, from the message's start.
+     */
+    public static final int OFFER_SIZE_OFFSET = 17;
+
+    /**
+     * Where {@link #offerPriorityCustomerSize()} starts, from the message's start.
+     */
+    public static final int OFFER_PRIORITY_CUSTOMER_SIZE_OFFSET = 19;
+
+    /**
+     * Where {@link #offerCondition()} starts, from the message's start.
+     */
+    public static final int OFFER_CONDITION_OFFSET = 21;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ComplexDoubleSidedTopOfMarketCompactMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Time at which this product is added/updated on MIAX system today.
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntLE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * MIAX Strategy ID is assigned per trading day and is valid only for that day.
+     *
+     * @return the value
+     */
+    public long strategyId() {
+        return Codec.getIntLE(buffer, offset + STRATEGY_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * MIAX Best Bid net price.
+     *
+     * @return the raw integer, the value times ten to the power of BID_PRICE_DECIMALS
+     */
+    public short bidPrice() {
+        return Codec.getShortLE(buffer, offset + BID_PRICE_OFFSET);
+    }
+
+    /**
+     * Aggregate size at MIAX Best Bid Net Price
+     *
+     * @return the value
+     */
+    public int bidSize() {
+        return Codec.getShortLE(buffer, offset + BID_SIZE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Aggregate size of Priority Customer contracts at MIAX Best Bid Price for the Complex Strategy
+     *
+     * @return the value
+     */
+    public int bidPriorityCustomerSize() {
+        return Codec.getShortLE(buffer, offset + BID_PRIORITY_CUSTOMER_SIZE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Top of Strategy Market Quote Conditions
+     *
+     * @return the value, or null when the protocol declares none for {@link #bidConditionRaw()}
+     */
+    public BidCondition bidCondition() {
+        return BidCondition.get(bidConditionRaw());
+    }
+
+    /**
+     * Top of Strategy Market Quote Conditions
+     *
+     * @return the value as it was sent
+     */
+    public char bidConditionRaw() {
+        return (char) (buffer.getByte(offset + BID_CONDITION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MIAX Best Offer net price
+     *
+     * @return the raw integer, the value times ten to the power of OFFER_PRICE_DECIMALS
+     */
+    public short offerPrice() {
+        return Codec.getShortLE(buffer, offset + OFFER_PRICE_OFFSET);
+    }
+
+    /**
+     * Aggregate size at MIAX Best Bid Net Price
+     *
+     * @return the value
+     */
+    public int offerSize() {
+        return Codec.getShortLE(buffer, offset + OFFER_SIZE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Aggregate size of Priority Customer contracts at MIAX Best Offer Price for the Complex Strategy
+     *
+     * @return the value
+     */
+    public int offerPriorityCustomerSize() {
+        return Codec.getShortLE(buffer, offset + OFFER_PRIORITY_CUSTOMER_SIZE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Top of Strategy Market Quote Conditions
+     *
+     * @return the value, or null when the protocol declares none for {@link #offerConditionRaw()}
+     */
+    public OfferCondition offerCondition() {
+        return OfferCondition.get(offerConditionRaw());
+    }
+
+    /**
+     * Top of Strategy Market Quote Conditions
+     *
+     * @return the value as it was sent
+     */
+    public char offerConditionRaw() {
+        return (char) (buffer.getByte(offset + OFFER_CONDITION_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanoseconds=").append(nanoseconds());
+        builder.append(", strategyId=").append(strategyId());
+        builder.append(", bidPrice=").append(bidPrice());
+        builder.append(", bidSize=").append(bidSize());
+        builder.append(", bidPriorityCustomerSize=").append(bidPriorityCustomerSize());
+        BidCondition bidCondition = bidCondition();
+        if (bidCondition == null) {
+            builder.append(", bidCondition=").append(bidConditionRaw());
+        }
+        else {
+            builder.append(", bidCondition=").append(bidCondition.name());
+        }
+        builder.append(", offerPrice=").append(offerPrice());
+        builder.append(", offerSize=").append(offerSize());
+        builder.append(", offerPriorityCustomerSize=").append(offerPriorityCustomerSize());
+        OfferCondition offerCondition = offerCondition();
+        if (offerCondition == null) {
+            builder.append(", offerCondition=").append(offerConditionRaw());
+        }
+        else {
+            builder.append(", offerCondition=").append(offerCondition.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

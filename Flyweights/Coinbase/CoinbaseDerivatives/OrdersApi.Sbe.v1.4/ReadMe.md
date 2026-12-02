@@ -1,0 +1,71 @@
+# Coinbase Orders Api Sbe v1.4
+
+Generated Java Flyweights parser for Coinbase Orders Api Sbe v1.4.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [Coinbase Derivatives](..).
+
+## Usage
+
+Gradle project `:flyweights-coinbase-coinbasederivatives-ordersapi-sbe-v1-4` builds package `omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_4`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `CancelOrderMessage` | `messages.application` |  | 20 |
+| `CancelOrderRejectMessage` | `messages.application` |  | 64 |
+| `EventResendCompleteMessage` | `messages.application` |  | 12 |
+| `EventResendRejectMessage` | `messages.application` |  | 32 |
+| `EventResendRequestMessage` | `messages.application` |  | 24 |
+| `GapFillMessage` | `messages.application` |  | 8 |
+| `HeartbeatMessage` | `messages.application` |  | 8 |
+| `InstrumentInfoMessage` | `messages.application` |  | 48 |
+| `InstrumentInfoRequestMessage` | `messages.application` |  | 8 |
+| `LastExecIdMessage` | `messages.application` |  | 24 |
+| `LastExecIdRequestMessage` | `messages.application` |  | 8 |
+| `LoggedOutMessage` | `messages.application` |  | 64 |
+| `LogonConfMessage` | `messages.application` |  | 4 |
+| `LogonMessage` | `messages.application` |  | 49 |
+| `LogoutMessage` | `messages.application` |  | 64 |
+| `MassCancelOrderAckMessage` | `messages.application` |  | 30 |
+| `MassCancelOrderMessage` | `messages.application` |  | 23 |
+| `MassCancelOrderRejectMessage` | `messages.application` |  | 48 |
+| `NewOrderMessage` | `messages.application` |  | 33 |
+| `OrderCanceledMessage` | `messages.application` |  | 57 |
+| `OrderEnteredMessage` | `messages.application` |  | 48 |
+| `OrderFilledMessage` | `messages.application` |  | 81 |
+| `OrderRejectMessage` | `messages.application` |  | 80 |
+| `OrderReplacedMessage` | `messages.application` |  | 60 |
+| `ReplaceOrderMessage` | `messages.application` |  | 32 |
+| `ResendRequestMessage` | `messages.application` |  | 8 |
+| `SetAccountMessage` | `messages.application` |  | 24 |
+| `SetAckMessage` | `messages.application` |  | 8 |
+| `SetTraderMessage` | `messages.application` |  | 24 |
+| `SpreadOrderFilledMessage` | `messages.application` |  | 97 |
+| `StreamOrderMessage` | `messages.application` |  | 41 |
+| `TestRequestMessage` | `messages.application` |  | 8 |
+| `UnlockTradingAckMessage` | `messages.application` |  | 20 |
+| `UnlockTradingMessage` | `messages.application` |  | 9 |
+| `UnlockTradingRejectMessage` | `messages.application` |  | 48 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Order Message: its layout is not one the Classes target can lay out either
+- Ping Message: 'Data' is not a field of fixed width and position, which is all Flyweights reads yet
+- Pong Message: 'Data' is not a field of fixed width and position, which is all Flyweights reads yet
+- Session Message: its layout is not one the Classes target can lay out either
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-coinbase-coinbasederivatives-ordersapi-sbe-v1-4:build
+```
+

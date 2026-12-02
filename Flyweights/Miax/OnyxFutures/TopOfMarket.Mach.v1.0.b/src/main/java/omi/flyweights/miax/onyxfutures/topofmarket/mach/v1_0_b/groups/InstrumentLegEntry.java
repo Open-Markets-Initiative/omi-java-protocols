@@ -1,0 +1,94 @@
+package omi.flyweights.miax.onyxfutures.topofmarket.mach.v1_0_b.groups;
+
+import omi.flyweights.miax.onyxfutures.topofmarket.mach.v1_0_b.types.Codec;
+import omi.flyweights.miax.onyxfutures.topofmarket.mach.v1_0_b.types.Flyweight;
+
+/**
+ * One entry of Instrument Leg.
+ *
+ * <p>
+ * Complex Strategy Number of Legs
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class InstrumentLegEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 20;
+
+    /**
+     * Where {@link #instrumentId()} starts, from the entry's start.
+     */
+    public static final int INSTRUMENT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #legRatioAndSide()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_AND_SIDE_OFFSET = 4;
+
+    /**
+     * Where {@link #maturityMonthYear()} starts, from the entry's start.
+     */
+    public static final int MATURITY_MONTH_YEAR_OFFSET = 8;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public InstrumentLegEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique ID assigned by MIAX Futures Onyx
+     *
+     * @return the value
+     */
+    public long instrumentId() {
+        return Codec.getIntLE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Leg ratio for the specified instrument
+     *
+     * @return the value
+     */
+    public int legRatioAndSide() {
+        return Codec.getIntLE(buffer, offset + LEG_RATIO_AND_SIDE_OFFSET);
+    }
+
+    /**
+     * Maturity Month-Year is the expiration date of a Simple Instrument
+     *
+     * @return the value
+     */
+    public long maturityMonthYear() {
+        return Codec.getIntLE(buffer, offset + MATURITY_MONTH_YEAR_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("instrumentId=").append(instrumentId());
+        builder.append(", legRatioAndSide=").append(legRatioAndSide());
+        builder.append(", maturityMonthYear=").append(maturityMonthYear());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

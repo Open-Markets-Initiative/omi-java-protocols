@@ -1,0 +1,100 @@
+package omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application;
+
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.types.Codec;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.types.Flyweight;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.types.Message;
+
+/**
+ * Represents the ReplayRequestMessage message from the Level2Replay protocol.
+ *
+ * <p>
+ * Used by the client to request the retransmission of messages published on the multicast channel.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ReplayRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Replay Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 7;
+
+    /**
+     * Where {@link #marketDataGroup()} starts, from the message's start.
+     */
+    public static final int MARKET_DATA_GROUP_OFFSET = 0;
+
+    /**
+     * Where {@link #firstMessage()} starts, from the message's start.
+     */
+    public static final int FIRST_MESSAGE_OFFSET = 1;
+
+    /**
+     * Where {@link #count()} starts, from the message's start.
+     */
+    public static final int COUNT_OFFSET = 5;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ReplayRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Identity of the market data group the replay request relates to.
+     *
+     * @return the character
+     */
+    public char marketDataGroup() {
+        return (char) (buffer.getByte(offset + MARKET_DATA_GROUP_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sequence number of the first message in range to be retransmitted.
+     *
+     * @return the value
+     */
+    public long firstMessage() {
+        return Codec.getIntLE(buffer, offset + FIRST_MESSAGE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of messages to be resent.
+     *
+     * @return the value
+     */
+    public int count() {
+        return Codec.getShortLE(buffer, offset + COUNT_OFFSET) & 0xFFFF;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("marketDataGroup=").append(marketDataGroup());
+        builder.append(", firstMessage=").append(firstMessage());
+        builder.append(", count=").append(count());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

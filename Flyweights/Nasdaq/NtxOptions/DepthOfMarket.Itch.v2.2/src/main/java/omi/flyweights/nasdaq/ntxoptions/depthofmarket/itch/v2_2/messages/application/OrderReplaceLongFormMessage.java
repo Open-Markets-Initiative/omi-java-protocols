@@ -1,0 +1,165 @@
+package omi.flyweights.nasdaq.ntxoptions.depthofmarket.itch.v2_2.messages.application;
+
+import omi.flyweights.nasdaq.ntxoptions.depthofmarket.itch.v2_2.types.Codec;
+import omi.flyweights.nasdaq.ntxoptions.depthofmarket.itch.v2_2.types.Flyweight;
+import omi.flyweights.nasdaq.ntxoptions.depthofmarket.itch.v2_2.types.Message;
+
+/**
+ * Represents the OrderReplaceLongFormMessage message from the DepthOfMarket protocol.
+ *
+ * <p>
+ * This message is sent whenever an order on the book is replaced.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderReplaceLongFormMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Replace Long Form Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 38;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 2;
+
+    /**
+     * Where {@link #instrumentId()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #originalReferenceNumber()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_REFERENCE_NUMBER_OFFSET = 14;
+
+    /**
+     * Where {@link #newReferenceNumber()} starts, from the message's start.
+     */
+    public static final int NEW_REFERENCE_NUMBER_OFFSET = 22;
+
+    /**
+     * Where {@link #priceLong()} starts, from the message's start.
+     */
+    public static final int PRICE_LONG_OFFSET = 30;
+
+    /**
+     * The decimal places of {@link #priceLong()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_LONG_DECIMALS = 4;
+
+    /**
+     * Where {@link #volumeLong()} starts, from the message's start.
+     */
+    public static final int VOLUME_LONG_OFFSET = 34;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderReplaceLongFormMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Internal system tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nanoseconds since midnight.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Integer ID of the option, as defined in the Derivative Directory Message.
+     *
+     * @return the value
+     */
+    public long instrumentId() {
+        return Codec.getIntBE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The original reference number associated with the order being replaced.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long originalReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + ORIGINAL_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The new reference number assigned to the replacement order.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long newReferenceNumber() {
+        return Codec.getLongBE(buffer, offset + NEW_REFERENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * The display price of the new order.
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_LONG_DECIMALS
+     */
+    public int priceLong() {
+        return Codec.getIntBE(buffer, offset + PRICE_LONG_OFFSET);
+    }
+
+    /**
+     * The display quantity of the new order.
+     *
+     * @return the value
+     */
+    public long volumeLong() {
+        return Codec.getIntBE(buffer, offset + VOLUME_LONG_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("trackingNumber=").append(trackingNumber());
+        builder.append(", timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", instrumentId=").append(instrumentId());
+        builder.append(", originalReferenceNumber=").append(Long.toUnsignedString(originalReferenceNumber()));
+        builder.append(", newReferenceNumber=").append(Long.toUnsignedString(newReferenceNumber()));
+        builder.append(", priceLong=").append(priceLong());
+        builder.append(", volumeLong=").append(volumeLong());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

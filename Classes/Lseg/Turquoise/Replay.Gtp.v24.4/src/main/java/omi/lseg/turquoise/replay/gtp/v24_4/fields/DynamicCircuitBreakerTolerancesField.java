@@ -93,7 +93,7 @@ public final class DynamicCircuitBreakerTolerancesField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.rawValue = ByteOps.signMagnitude(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         this.value = BigDecimal.valueOf(rawValue, SCALE);
         markDecoded(data, offset);
         return true;
@@ -102,7 +102,7 @@ public final class DynamicCircuitBreakerTolerancesField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, rawValue, LITTLE_ENDIAN);
+        ByteOps.putSignMagnitude(data, offset, BYTE_LENGTH, rawValue, LITTLE_ENDIAN);
         return offset + BYTE_LENGTH;
     }
 

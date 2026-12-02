@@ -1,0 +1,109 @@
+package omi.flyweights.eurex.t7.eobi.fbe.v2_5.enums;
+
+/**
+ * Defines the SecurityTradingStatus values.
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum SecurityTradingStatus {
+
+    /**
+     * Closed
+     */
+    CLOSED((short) 200),
+
+    /**
+     * Restricted
+     */
+    RESTRICTED((short) 201),
+
+    /**
+     * Book
+     */
+    BOOK((short) 202),
+
+    /**
+     * Continuous
+     */
+    CONTINUOUS((short) 203),
+
+    /**
+     * Opening Auction
+     */
+    OPENING_AUCTION((short) 204),
+
+    /**
+     * Opening Auction Freeze
+     */
+    OPENING_AUCTION_FREEZE((short) 205),
+
+    /**
+     * Intraday Auction
+     */
+    INTRADAY_AUCTION((short) 206),
+
+    /**
+     * Intraday Auction Freeze
+     */
+    INTRADAY_AUCTION_FREEZE((short) 207),
+
+    /**
+     * Circuit Breaker Auction
+     */
+    CIRCUIT_BREAKER_AUCTION((short) 208),
+
+    /**
+     * Circuit Breaker Auction Freeze
+     */
+    CIRCUIT_BREAKER_AUCTION_FREEZE((short) 209),
+
+    /**
+     * Closing Auction
+     */
+    CLOSING_AUCTION((short) 210),
+
+    /**
+     * Closing Auction Freeze
+     */
+    CLOSING_AUCTION_FREEZE((short) 211),
+
+    /**
+     * No Value
+     */
+    NO_VALUE((short) 255);
+
+    private static final SecurityTradingStatus[] BY_WIRE = new SecurityTradingStatus[256];
+
+    static {
+        for (SecurityTradingStatus value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    SecurityTradingStatus(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static SecurityTradingStatus get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.nsmequities.noiview.itch.v3_0_2026_2.enums;
+
+/**
+ * Indicates if system limits order entry to round lots
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum RoundLotsOnly {
+
+    /**
+     * System only accepts round lot orders
+     */
+    ROUND_LOTS_ONLY('Y'),
+
+    /**
+     * Odd and mixed lot orders allowed
+     */
+    NO_RESTRICTION('N');
+
+    private static final RoundLotsOnly[] BY_WIRE = new RoundLotsOnly[256];
+
+    static {
+        for (RoundLotsOnly value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    RoundLotsOnly(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static RoundLotsOnly get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

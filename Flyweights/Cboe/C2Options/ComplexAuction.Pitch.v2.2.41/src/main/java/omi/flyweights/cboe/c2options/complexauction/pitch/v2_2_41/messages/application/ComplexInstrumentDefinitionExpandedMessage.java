@@ -1,0 +1,183 @@
+package omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.messages.application;
+
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.groups.ComplexLegEntry;
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.groups.ComplexLegList;
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.types.Codec;
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.types.Flyweight;
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.types.Message;
+import omi.flyweights.cboe.c2options.complexauction.pitch.v2_2_41.types.TextView;
+
+/**
+ * Represents the ComplexInstrumentDefinitionExpandedMessage message from the ComplexAuction protocol.
+ *
+ * <p>
+ * A Complex Instrument Definition Expanded message represents a complex instrument that is available to place orders. This message is unsequenced (sequence = 0) and is sent just prior to every Auction Notification message. Complex Instrument Definition Expanded messages will also be sent in a continuous loop through the day at variable rates as bandwidth allows. The Time offset field should be ignored on Complex Instrument Definition Expanded messages. The Complex Instrument Definition Expanded message will contain two or more repeating groups of leg definitions. There is a limit of 16 leg definitions.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ComplexInstrumentDefinitionExpandedMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Complex Instrument Definition Expanded Message";
+
+    /**
+     * The least length of the message in bytes, with no Complex Leg entries.
+     */
+    public static final int MINIMUM_BYTE_LENGTH = 23;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #complexInstrumentIdShort()} starts, from the message's start.
+     */
+    public static final int COMPLEX_INSTRUMENT_ID_SHORT_OFFSET = 4;
+
+    /**
+     * Where {@link #complexInstrumentUnderlying()} starts, from the message's start.
+     */
+    public static final int COMPLEX_INSTRUMENT_UNDERLYING_OFFSET = 10;
+
+    /**
+     * Where {@link #complexInstrumentType()} starts, from the message's start.
+     */
+    public static final int COMPLEX_INSTRUMENT_TYPE_OFFSET = 18;
+
+    /**
+     * Where {@link #legCount()} starts, from the message's start.
+     */
+    public static final int LEG_COUNT_OFFSET = 22;
+
+    /**
+     * Where {@link #complexLeg()} starts, from the message's start.
+     */
+    public static final int COMPLEX_LEG_OFFSET = 23;
+
+    private final TextView complexInstrumentIdShortView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView complexInstrumentUnderlyingView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView complexInstrumentTypeView = new TextView(4, (byte) ' ', false, true);
+
+    private final ComplexLegList complexLegList = new ComplexLegList();
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ComplexInstrumentDefinitionExpandedMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    /**
+     * Gets the message's length: its fixed members and as many Complex Leg entries as {@link #legCount()} counts.
+     *
+     * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
+     */
+    @Override
+    public int byteLength() {
+        long length = COMPLEX_LEG_OFFSET + (long) legCount() * ComplexLegEntry.BYTE_LENGTH;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp.
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView complexInstrumentIdShort() {
+        return complexInstrumentIdShortView.wrap(buffer, offset + COMPLEX_INSTRUMENT_ID_SHORT_OFFSET);
+    }
+
+    /**
+     * Complex Instrument Underlying right padded with spaces.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView complexInstrumentUnderlying() {
+        return complexInstrumentUnderlyingView.wrap(buffer, offset + COMPLEX_INSTRUMENT_UNDERLYING_OFFSET);
+    }
+
+    /**
+     * 4 character field; each field describes a characteristic. Character 1: Complex Option Type. O = All legs are options, E = One leg is an equity leg. Characters 2-4: Reserved.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView complexInstrumentType() {
+        return complexInstrumentTypeView.wrap(buffer, offset + COMPLEX_INSTRUMENT_TYPE_OFFSET);
+    }
+
+    /**
+     * The number of legs in the complex instrument. The maximum number of legs is 16.
+     *
+     * @return the value
+     */
+    public short legCount() {
+        return (short) (buffer.getByte(offset + LEG_COUNT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Repeating leg definition group inside the Complex Instrument Definition Expanded message. Repeats Leg Count times.
+     *
+     * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
+     *
+     * @return the entries, as many as {@link #legCount()} counts
+     */
+    public ComplexLegList complexLeg() {
+        return complexLegList.wrap(buffer, offset + COMPLEX_LEG_OFFSET, (int) legCount());
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", complexInstrumentIdShort=").append(complexInstrumentIdShort());
+        builder.append(", complexInstrumentUnderlying=").append(complexInstrumentUnderlying());
+        builder.append(", complexInstrumentType=").append(complexInstrumentType());
+        builder.append(", legCount=").append(legCount());
+        builder.append(", complexLeg=[");
+        ComplexLegList entries = complexLeg();
+        for (int index = 0; index < entries.count(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            entries.get(index).dump(builder);
+        }
+        builder.append(']');
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

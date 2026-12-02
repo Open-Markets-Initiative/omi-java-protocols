@@ -1,0 +1,59 @@
+package omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_1.enums;
+
+/**
+ * impliedMarketIndicator
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum ImpliedMarketIndicator {
+
+    /**
+     * Not implied.
+     */
+    NOT_IMPLIED((short) 0),
+
+    /**
+     * Implied enabled.
+     */
+    IMPLIED((short) 1),
+
+    /**
+     * impliedMarketIndicator
+     */
+    NO_VALUE((short) 255);
+
+    private static final ImpliedMarketIndicator[] BY_WIRE = new ImpliedMarketIndicator[256];
+
+    static {
+        for (ImpliedMarketIndicator value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    ImpliedMarketIndicator(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ImpliedMarketIndicator get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

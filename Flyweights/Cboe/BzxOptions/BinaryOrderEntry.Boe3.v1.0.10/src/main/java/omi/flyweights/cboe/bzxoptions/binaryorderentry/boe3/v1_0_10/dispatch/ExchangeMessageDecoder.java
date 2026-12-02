@@ -1,0 +1,194 @@
+package omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.dispatch;
+
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.CancelRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.DoneForDayMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelAcknowledgmentMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.ModifyRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderAcknowledgementMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderCancelledMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderExecutionMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderModifiedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.OrderRestatedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.PurgeAcknowledgementMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.PurgeNotificationMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.PurgeRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteCancelledMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteExecutionMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteRestatedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteUpdateAcknowledgementMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteUpdateRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.ResetRiskAcknowledgementMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.TradeCancelCorrectMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.session.LoginResponseMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.session.LogoutResponseMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Exchange Message selects by Exchange Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ExchangeMessageDecoder {
+
+    private final LoginResponseMessage loginResponseMessage = new LoginResponseMessage();
+
+    private final LogoutResponseMessage logoutResponseMessage = new LogoutResponseMessage();
+
+    private final OrderAcknowledgementMessage orderAcknowledgementMessage = new OrderAcknowledgementMessage();
+
+    private final QuoteUpdateAcknowledgementMessage quoteUpdateAcknowledgementMessage = new QuoteUpdateAcknowledgementMessage();
+
+    private final OrderRejectedMessage orderRejectedMessage = new OrderRejectedMessage();
+
+    private final QuoteUpdateRejectedMessage quoteUpdateRejectedMessage = new QuoteUpdateRejectedMessage();
+
+    private final OrderModifiedMessage orderModifiedMessage = new OrderModifiedMessage();
+
+    private final OrderRestatedMessage orderRestatedMessage = new OrderRestatedMessage();
+
+    private final QuoteRestatedMessage quoteRestatedMessage = new QuoteRestatedMessage();
+
+    private final ModifyRejectedMessage modifyRejectedMessage = new ModifyRejectedMessage();
+
+    private final OrderCancelledMessage orderCancelledMessage = new OrderCancelledMessage();
+
+    private final QuoteCancelledMessage quoteCancelledMessage = new QuoteCancelledMessage();
+
+    private final CancelRejectedMessage cancelRejectedMessage = new CancelRejectedMessage();
+
+    private final OrderExecutionMessage orderExecutionMessage = new OrderExecutionMessage();
+
+    private final QuoteExecutionMessage quoteExecutionMessage = new QuoteExecutionMessage();
+
+    private final TradeCancelCorrectMessage tradeCancelCorrectMessage = new TradeCancelCorrectMessage();
+
+    private final PurgeRejectedMessage purgeRejectedMessage = new PurgeRejectedMessage();
+
+    private final ResetRiskAcknowledgementMessage resetRiskAcknowledgementMessage = new ResetRiskAcknowledgementMessage();
+
+    private final MassCancelAcknowledgmentMessage massCancelAcknowledgmentMessage = new MassCancelAcknowledgmentMessage();
+
+    private final MassCancelRejectedMessage massCancelRejectedMessage = new MassCancelRejectedMessage();
+
+    private final PurgeAcknowledgementMessage purgeAcknowledgementMessage = new PurgeAcknowledgementMessage();
+
+    private final PurgeNotificationMessage purgeNotificationMessage = new PurgeNotificationMessage();
+
+    private final DoneForDayMessage doneForDayMessage = new DoneForDayMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ExchangeMessageDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param exchangeMessageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long exchangeMessageType, DirectBuffer buffer, int offset, int end) {
+        if (exchangeMessageType == 501L) {
+            loginResponseMessage.wrap(buffer, offset, end);
+            return loginResponseMessage;
+        }
+        if (exchangeMessageType == 503L) {
+            logoutResponseMessage.wrap(buffer, offset, end);
+            return logoutResponseMessage;
+        }
+        if (exchangeMessageType == 2501L) {
+            orderAcknowledgementMessage.wrap(buffer, offset, end);
+            return orderAcknowledgementMessage;
+        }
+        if (exchangeMessageType == 2517L) {
+            quoteUpdateAcknowledgementMessage.wrap(buffer, offset, end);
+            return quoteUpdateAcknowledgementMessage;
+        }
+        if (exchangeMessageType == 2503L) {
+            orderRejectedMessage.wrap(buffer, offset, end);
+            return orderRejectedMessage;
+        }
+        if (exchangeMessageType == 2518L) {
+            quoteUpdateRejectedMessage.wrap(buffer, offset, end);
+            return quoteUpdateRejectedMessage;
+        }
+        if (exchangeMessageType == 2507L) {
+            orderModifiedMessage.wrap(buffer, offset, end);
+            return orderModifiedMessage;
+        }
+        if (exchangeMessageType == 2509L) {
+            orderRestatedMessage.wrap(buffer, offset, end);
+            return orderRestatedMessage;
+        }
+        if (exchangeMessageType == 2521L) {
+            quoteRestatedMessage.wrap(buffer, offset, end);
+            return quoteRestatedMessage;
+        }
+        if (exchangeMessageType == 2508L) {
+            modifyRejectedMessage.wrap(buffer, offset, end);
+            return modifyRejectedMessage;
+        }
+        if (exchangeMessageType == 2512L) {
+            orderCancelledMessage.wrap(buffer, offset, end);
+            return orderCancelledMessage;
+        }
+        if (exchangeMessageType == 2519L) {
+            quoteCancelledMessage.wrap(buffer, offset, end);
+            return quoteCancelledMessage;
+        }
+        if (exchangeMessageType == 2514L) {
+            cancelRejectedMessage.wrap(buffer, offset, end);
+            return cancelRejectedMessage;
+        }
+        if (exchangeMessageType == 2515L) {
+            orderExecutionMessage.wrap(buffer, offset, end);
+            return orderExecutionMessage;
+        }
+        if (exchangeMessageType == 2520L) {
+            quoteExecutionMessage.wrap(buffer, offset, end);
+            return quoteExecutionMessage;
+        }
+        if (exchangeMessageType == 2516L) {
+            tradeCancelCorrectMessage.wrap(buffer, offset, end);
+            return tradeCancelCorrectMessage;
+        }
+        if (exchangeMessageType == 2526L) {
+            purgeRejectedMessage.wrap(buffer, offset, end);
+            return purgeRejectedMessage;
+        }
+        if (exchangeMessageType == 2522L) {
+            resetRiskAcknowledgementMessage.wrap(buffer, offset, end);
+            return resetRiskAcknowledgementMessage;
+        }
+        if (exchangeMessageType == 2523L) {
+            massCancelAcknowledgmentMessage.wrap(buffer, offset, end);
+            return massCancelAcknowledgmentMessage;
+        }
+        if (exchangeMessageType == 2524L) {
+            massCancelRejectedMessage.wrap(buffer, offset, end);
+            return massCancelRejectedMessage;
+        }
+        if (exchangeMessageType == 2525L) {
+            purgeAcknowledgementMessage.wrap(buffer, offset, end);
+            return purgeAcknowledgementMessage;
+        }
+        if (exchangeMessageType == 2527L) {
+            purgeNotificationMessage.wrap(buffer, offset, end);
+            return purgeNotificationMessage;
+        }
+        if (exchangeMessageType == 2511L) {
+            doneForDayMessage.wrap(buffer, offset, end);
+            return doneForDayMessage;
+        }
+        return null;
+    }
+}

@@ -1,0 +1,75 @@
+package omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.dispatch;
+
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.SecurityStatusMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.SequenceNumberResetMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.SourceTimeReferenceMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.StockSummaryMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.SymbolClearMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.messages.application.SymbolIndexMappingMessage;
+import omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final SequenceNumberResetMessage sequenceNumberResetMessage = new SequenceNumberResetMessage();
+
+    private final SourceTimeReferenceMessage sourceTimeReferenceMessage = new SourceTimeReferenceMessage();
+
+    private final SymbolIndexMappingMessage symbolIndexMappingMessage = new SymbolIndexMappingMessage();
+
+    private final SymbolClearMessage symbolClearMessage = new SymbolClearMessage();
+
+    private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
+
+    private final StockSummaryMessage stockSummaryMessage = new StockSummaryMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nyse.nyseequities.integratedfeedstocksummary.pillar.v2_5_h.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 1L) {
+            sequenceNumberResetMessage.wrap(buffer, offset, end);
+            return sequenceNumberResetMessage;
+        }
+        if (messageType == 2L) {
+            sourceTimeReferenceMessage.wrap(buffer, offset, end);
+            return sourceTimeReferenceMessage;
+        }
+        if (messageType == 3L) {
+            symbolIndexMappingMessage.wrap(buffer, offset, end);
+            return symbolIndexMappingMessage;
+        }
+        if (messageType == 32L) {
+            symbolClearMessage.wrap(buffer, offset, end);
+            return symbolClearMessage;
+        }
+        if (messageType == 34L) {
+            securityStatusMessage.wrap(buffer, offset, end);
+            return securityStatusMessage;
+        }
+        if (messageType == 223L) {
+            stockSummaryMessage.wrap(buffer, offset, end);
+            return stockSummaryMessage;
+        }
+        return null;
+    }
+}

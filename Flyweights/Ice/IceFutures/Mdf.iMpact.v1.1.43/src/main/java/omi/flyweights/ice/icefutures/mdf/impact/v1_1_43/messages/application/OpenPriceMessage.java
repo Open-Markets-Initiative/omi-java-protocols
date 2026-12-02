@@ -1,0 +1,100 @@
+package omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application;
+
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.types.Codec;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.types.Flyweight;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.types.Message;
+
+/**
+ * Represents the OpenPriceMessage message from the Mdf protocol.
+ *
+ * <p>
+ * Open Price Message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OpenPriceMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Open Price Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 20;
+
+    /**
+     * Where {@link #marketId()} starts, from the message's start.
+     */
+    public static final int MARKET_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #openPrice()} starts, from the message's start.
+     */
+    public static final int OPEN_PRICE_OFFSET = 4;
+
+    /**
+     * Where {@link #messageDateTime()} starts, from the message's start.
+     */
+    public static final int MESSAGE_DATE_TIME_OFFSET = 12;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OpenPriceMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Market Id
+     *
+     * @return the value
+     */
+    public int marketId() {
+        return Codec.getIntBE(buffer, offset + MARKET_ID_OFFSET);
+    }
+
+    /**
+     * DealPriceDenominator for the market should be applied to get the real price.
+     *
+     * @return the value
+     */
+    public long openPrice() {
+        return Codec.getLongBE(buffer, offset + OPEN_PRICE_OFFSET);
+    }
+
+    /**
+     * Date time the trade was investigated
+     *
+     * @return the value
+     */
+    public long messageDateTime() {
+        return Codec.getLongBE(buffer, offset + MESSAGE_DATE_TIME_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("marketId=").append(marketId());
+        builder.append(", openPrice=").append(openPrice());
+        builder.append(", messageDateTime=").append(messageDateTime());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.enums;
+
+/**
+ * See System Event Codes.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum EventCode {
+
+    /**
+     * Start of Day. This is always the first message each day. It indicates that the system is open and ready to start accepting orders.
+     */
+    START_OF_DAY('S'),
+
+    /**
+     * End of Day. This indicates that the system is now closed and will not accept any new orders in this session. There will not be any more executions during this session, however, it is still possible to receive Broken Trade messages and Canceled Order Messages.
+     */
+    END_OF_DAY('E');
+
+    private static final EventCode[] BY_WIRE = new EventCode[256];
+
+    static {
+        for (EventCode value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    EventCode(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static EventCode get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

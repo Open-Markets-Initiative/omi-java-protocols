@@ -1,0 +1,249 @@
+package omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.messages.application;
+
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.enums.TradeAction;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Codec;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Flyweight;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.Message;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_3.types.TextView;
+
+/**
+ * Represents the TradeMessage message from the Multicast protocol.
+ *
+ * <p>
+ * A Trade Message is created for every trade that occurs on OTC Markets OTC Link ATS.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 43;
+
+    /**
+     * Where {@link #channelSeqNum()} starts, from the message's start.
+     */
+    public static final int CHANNEL_SEQ_NUM_OFFSET = 0;
+
+    /**
+     * Where {@link #tradeId()} starts, from the message's start.
+     */
+    public static final int TRADE_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #tradeAction()} starts, from the message's start.
+     */
+    public static final int TRADE_ACTION_OFFSET = 8;
+
+    /**
+     * Where {@link #tradeFlags()} starts, from the message's start.
+     */
+    public static final int TRADE_FLAGS_OFFSET = 9;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #tradeStatus()} starts, from the message's start.
+     */
+    public static final int TRADE_STATUS_OFFSET = 14;
+
+    /**
+     * Where {@link #deprecated()} starts, from the message's start.
+     */
+    public static final int DEPRECATED_OFFSET = 15;
+
+    /**
+     * Where {@link #tradePrice()} starts, from the message's start.
+     */
+    public static final int TRADE_PRICE_OFFSET = 23;
+
+    /**
+     * The decimal places of {@link #tradePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int TRADE_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #tradeSize()} starts, from the message's start.
+     */
+    public static final int TRADE_SIZE_OFFSET = 31;
+
+    /**
+     * Where {@link #tradeTimeMilli()} starts, from the message's start.
+     */
+    public static final int TRADE_TIME_MILLI_OFFSET = 35;
+
+    private final TextView deprecatedView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Monotonically increasing message sequence number at the channel level.
+     *
+     * @return the value
+     */
+    public long channelSeqNum() {
+        return Codec.getIntBE(buffer, offset + CHANNEL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Unique Trade ID.
+     *
+     * @return the value
+     */
+    public long tradeId() {
+        return Codec.getIntBE(buffer, offset + TRADE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade action indicator.
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeActionRaw()}
+     */
+    public TradeAction tradeAction() {
+        return TradeAction.get(tradeActionRaw());
+    }
+
+    /**
+     * Trade action indicator.
+     *
+     * @return the value as it was sent
+     */
+    public short tradeActionRaw() {
+        return (short) (buffer.getByte(offset + TRADE_ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trade flags bitmap.
+     *
+     * @return the value
+     */
+    public short tradeFlags() {
+        return (short) (buffer.getByte(offset + TRADE_FLAGS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Unique security ID issued by OTC Markets.
+     *
+     * @return the value
+     */
+    public long securityId() {
+        return Codec.getIntBE(buffer, offset + SECURITY_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade Status Information
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte tradeStatus() {
+        return buffer.getByte(offset + TRADE_STATUS_OFFSET);
+    }
+
+    /**
+     * Indicates an irregular trade
+     *
+     * @return bit 0 of {@link #tradeStatus()}
+     */
+    public boolean tradeStatusIrregular() {
+        return (tradeStatus() & 1L) != 0L;
+    }
+
+    /**
+     * Reserved Trade Status Bits
+     *
+     * @return bits 1 through 7 of {@link #tradeStatus()}
+     */
+    public int tradeStatusReserved() {
+        return (int) ((tradeStatus() >>> 1) & 0x7FL);
+    }
+
+    /**
+     * Deprecated field. Spaces will be sent in the message.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView deprecated() {
+        return deprecatedView.wrap(buffer, offset + DEPRECATED_OFFSET);
+    }
+
+    /**
+     * Trade price with 6 decimal places assumed.
+     *
+     * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS
+     */
+    public long tradePrice() {
+        return Codec.getLongBE(buffer, offset + TRADE_PRICE_OFFSET);
+    }
+
+    /**
+     * Number of shares traded.
+     *
+     * @return the value
+     */
+    public long tradeSize() {
+        return Codec.getIntBE(buffer, offset + TRADE_SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade timestamp in milliseconds from UTC epoch.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long tradeTimeMilli() {
+        return Codec.getLongBE(buffer, offset + TRADE_TIME_MILLI_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("channelSeqNum=").append(channelSeqNum());
+        builder.append(", tradeId=").append(tradeId());
+        TradeAction tradeAction = tradeAction();
+        if (tradeAction == null) {
+            builder.append(", tradeAction=").append(tradeActionRaw());
+        }
+        else {
+            builder.append(", tradeAction=").append(tradeAction.name());
+        }
+        builder.append(", tradeFlags=").append(tradeFlags());
+        builder.append(", securityId=").append(securityId());
+        builder.append(", tradeStatus=").append(tradeStatus());
+        builder.append(", deprecated=").append(deprecated());
+        builder.append(", tradePrice=").append(Long.toUnsignedString(tradePrice()));
+        builder.append(", tradeSize=").append(tradeSize());
+        builder.append(", tradeTimeMilli=").append(Long.toUnsignedString(tradeTimeMilli()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

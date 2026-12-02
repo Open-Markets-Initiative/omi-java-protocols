@@ -1,0 +1,120 @@
+package omi.flyweights.nyse.amexequities.binarygateway.pillarstream.v6_1.messages.application;
+
+import omi.flyweights.nyse.amexequities.binarygateway.pillarstream.v6_1.types.Codec;
+import omi.flyweights.nyse.amexequities.binarygateway.pillarstream.v6_1.types.Flyweight;
+import omi.flyweights.nyse.amexequities.binarygateway.pillarstream.v6_1.types.Message;
+import omi.flyweights.nyse.amexequities.binarygateway.pillarstream.v6_1.types.TextView;
+
+/**
+ * Represents the OrderCancelRequestMessage message from the BinaryGateway protocol.
+ *
+ * <p>
+ * This message is used to cancel a single targeted order. Populate the field OrigClOrdID with the ClOrdID of the order intended for cancellation.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderCancelRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Cancel Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 24;
+
+    /**
+     * Where {@link #symbolId()} starts, from the message's start.
+     */
+    public static final int SYMBOL_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mpid()} starts, from the message's start.
+     */
+    public static final int MPID_OFFSET = 4;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 16;
+
+    private final TextView mpidView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderCancelRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Identification number assigned to the security
+     *
+     * @return the value
+     */
+    public long symbolId() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mpid() {
+        return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Unique ID of the new Order, Cancel/Replace, Cancel, Modify, or Bulk Cancel request as assigned by the firm.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long clOrdId() {
+        return Codec.getLongLE(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Refers to the ClOrdID of a previously entered order.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long origClOrdId() {
+        return Codec.getLongLE(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbolId=").append(symbolId());
+        builder.append(", mpid=").append(mpid());
+        builder.append(", clOrdId=").append(Long.toUnsignedString(clOrdId()));
+        builder.append(", origClOrdId=").append(Long.toUnsignedString(origClOrdId()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

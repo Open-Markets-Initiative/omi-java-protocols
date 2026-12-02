@@ -1,0 +1,151 @@
+package omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.messages.application;
+
+import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.enums.InterestFlag;
+import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.types.Codec;
+import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.types.Flyweight;
+import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.types.Message;
+import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2018.types.TextView;
+
+/**
+ * Represents the RetailPriceImprovementIndicatorMessage message from the TotalView protocol.
+ *
+ * <p>
+ * Identifies a retail interest indication of the Bid, Ask or both the Bid and Ask for NASDAQ-listed securities.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RetailPriceImprovementIndicatorMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Retail Price Improvement Indicator Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 19;
+
+    /**
+     * Where {@link #stockLocate()} starts, from the message's start.
+     */
+    public static final int STOCK_LOCATE_OFFSET = 0;
+
+    /**
+     * Where {@link #trackingNumber()} starts, from the message's start.
+     */
+    public static final int TRACKING_NUMBER_OFFSET = 2;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 4;
+
+    /**
+     * Where {@link #stock()} starts, from the message's start.
+     */
+    public static final int STOCK_OFFSET = 10;
+
+    /**
+     * Where {@link #interestFlag()} starts, from the message's start.
+     */
+    public static final int INTEREST_FLAG_OFFSET = 18;
+
+    private final TextView stockView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RetailPriceImprovementIndicatorMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Locate Code uniquely assigned to the security symbol for the day
+     *
+     * @return the value
+     */
+    public int stockLocate() {
+        return Codec.getShortBE(buffer, offset + STOCK_LOCATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nasdaq internal tracking number
+     *
+     * @return the value
+     */
+    public int trackingNumber() {
+        return Codec.getShortBE(buffer, offset + TRACKING_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Nanoseconds since midnight
+     *
+     * @return the value
+     */
+    public long timestamp() {
+        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+    }
+
+    /**
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView stock() {
+        return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Interest Flag
+     *
+     * @return the value, or null when the protocol declares none for {@link #interestFlagRaw()}
+     */
+    public InterestFlag interestFlag() {
+        return InterestFlag.get(interestFlagRaw());
+    }
+
+    /**
+     * Interest Flag
+     *
+     * @return the value as it was sent
+     */
+    public char interestFlagRaw() {
+        return (char) (buffer.getByte(offset + INTEREST_FLAG_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("stockLocate=").append(stockLocate());
+        builder.append(", trackingNumber=").append(trackingNumber());
+        builder.append(", timestamp=").append(timestamp());
+        builder.append(", stock=").append(stock());
+        InterestFlag interestFlag = interestFlag();
+        if (interestFlag == null) {
+            builder.append(", interestFlag=").append(interestFlagRaw());
+        }
+        else {
+            builder.append(", interestFlag=").append(interestFlag.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}
