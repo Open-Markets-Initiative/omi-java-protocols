@@ -19,6 +19,12 @@ The repository is one Gradle build, with a subproject for each parser of each pr
 gradle build
 ```
 
+To build, or open in an IDE, only some of them, name their directories in the `omiProtocols` Gradle property, separated by commas: everything under each is included, and nothing else is configured, so a sync needs only the memory those take. Set it on the command line, or for an IDE in `~/.gradle/gradle.properties`:
+
+```
+gradle build -PomiProtocols=Flyweights/Iex,Classes/Nasdaq/NomOptions
+```
+
 A single one builds by its project name: its identifier in lower case with each dot replaced by a hyphen, after its parser's prefix, if any:
 
 ```

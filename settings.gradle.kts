@@ -5,9 +5,25 @@ rootProject.name = "omi-java-protocols"
 // Every protocol is a subproject, listed in projects.txt as its project name and directory. Gradle reads a
 // dot in a project name as a path separator, so a protocol is included under a flattened name and pointed at the
 // directory it actually occupies.
-file("projects.txt").readLines()
+val protocols = file("projects.txt").readLines()
     .filter { it.isNotBlank() && !it.startsWith("#") }
     .map { it.split(' ', limit = 2) }
+
+// -PomiProtocols=Flyweights/Iex,Classes/Nasdaq/NomOptions (or the same line in ~/.gradle/gradle.properties)
+// includes only the protocols under those directories, separated by commas or white space; unset includes all.
+val wanted = providers.gradleProperty("omiProtocols").orNull
+    ?.split(Regex("[\\s,]+")).orEmpty()
+    .map { it.trimEnd('/') }
+    .filter { it.isNotEmpty() }
+
+fun under(directory: String, prefix: String) = directory == prefix || directory.startsWith("$prefix/")
+
+wanted.filter { prefix -> protocols.none { (_, directory) -> under(directory, prefix) } }
+    .takeIf { it.isNotEmpty() }
+    ?.let { throw GradleException("omiProtocols names no published protocol: ${it.joinToString()}") }
+
+protocols
+    .filter { (_, directory) -> wanted.isEmpty() || wanted.any { under(directory, it) } }
     .forEach { (name, directory) ->
         include(name)
         project(":$name").projectDir = file(directory)
