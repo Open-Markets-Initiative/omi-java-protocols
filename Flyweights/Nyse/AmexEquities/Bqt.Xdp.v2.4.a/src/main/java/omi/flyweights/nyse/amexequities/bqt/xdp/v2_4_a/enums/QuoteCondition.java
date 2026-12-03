@@ -25,7 +25,12 @@ public enum QuoteCondition {
     /**
      * Slow On The Bid And Ask Due To Set Slow List
      */
-    SLOW_ON_THE_BID_AND_ASK_DUE_TO_SET_SLOW_LIST('W');
+    SLOW_ON_THE_BID_AND_ASK_DUE_TO_SET_SLOW_LIST('W'),
+
+    /**
+     * NULL (0x00), no BBO available for the given instrument
+     */
+    EMPTY_QUOTE('0');
 
     private static final QuoteCondition[] BY_WIRE = new QuoteCondition[256];
 

@@ -27,7 +27,12 @@ public enum QuoteCondition {
     /**
      * Slow On The Bid And Ask Due To Set Slow List
      */
-    SLOW_ON_THE_BID_AND_ASK_DUE_TO_SET_SLOW_LIST('W', "Slow On The Bid And Ask Due To Set Slow List");
+    SLOW_ON_THE_BID_AND_ASK_DUE_TO_SET_SLOW_LIST('W', "Slow On The Bid And Ask Due To Set Slow List"),
+
+    /**
+     * NULL (0x00), no BBO available for the given instrument
+     */
+    EMPTY_QUOTE('0', "NULL (0x00), no BBO available for the given instrument");
 
     private final char wire;
 
@@ -68,6 +73,7 @@ public enum QuoteCondition {
             case 'O' -> Optional.of(OPENING_QUOTE);
             case 'R' -> Optional.of(REGULAR_QUOTE);
             case 'W' -> Optional.of(SLOW_ON_THE_BID_AND_ASK_DUE_TO_SET_SLOW_LIST);
+            case '0' -> Optional.of(EMPTY_QUOTE);
             default -> Optional.empty();
         };
     }

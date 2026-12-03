@@ -49,6 +49,11 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     public static final int REFERENCE_PRICE_OFFSET = 13;
 
     /**
+     * The decimal places of {@link #referencePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int REFERENCE_PRICE_DECIMALS = 4;
+
+    /**
      * Where {@link #buyShares()} starts, from the message's start.
      */
     public static final int BUY_SHARES_OFFSET = 21;
@@ -64,9 +69,19 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     public static final int INDICATIVE_PRICE_OFFSET = 29;
 
     /**
+     * The decimal places of {@link #indicativePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int INDICATIVE_PRICE_DECIMALS = 4;
+
+    /**
      * Where {@link #auctionOnlyPrice()} starts, from the message's start.
      */
     public static final int AUCTION_ONLY_PRICE_OFFSET = 37;
+
+    /**
+     * The decimal places of {@link #auctionOnlyPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int AUCTION_ONLY_PRICE_DECIMALS = 4;
 
     private final TextView stockSymbolView = new TextView(8, (byte) ' ', false, true);
 
@@ -127,7 +142,7 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     /**
      * BBO Collared auction price (BZX). Collared price at which the periodic auction would trade (BYX).
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of REFERENCE_PRICE_DECIMALS
      */
     public long referencePrice() {
         return Codec.getLongLE(buffer, offset + REFERENCE_PRICE_OFFSET);
@@ -154,7 +169,7 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     /**
      * Price at which the auction book and the continuous book would match. For BYX, N/A. Populated with zero.
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of INDICATIVE_PRICE_DECIMALS
      */
     public long indicativePrice() {
         return Codec.getLongLE(buffer, offset + INDICATIVE_PRICE_OFFSET);
@@ -163,7 +178,7 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     /**
      * Price at which the auction book would match using only Eligible Auction Orders. For BYX, N/A. Populated with zero.
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of AUCTION_ONLY_PRICE_DECIMALS
      */
     public long auctionOnlyPrice() {
         return Codec.getLongLE(buffer, offset + AUCTION_ONLY_PRICE_OFFSET);

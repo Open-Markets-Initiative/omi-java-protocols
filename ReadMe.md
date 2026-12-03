@@ -8,8 +8,8 @@ Each top-level directory holds one kind of parser, with a directory for each org
 
 | Parser | Description | Protocols | Generated Lines |
 | --- | --- | ---: | ---: |
-| [Classes](Classes) | Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes. | 1,209 | 36,515,374 |
-| [Flyweights](Flyweights) | Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing. | 1,171 | 5,755,171 |
+| [Classes](Classes) | Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes. | 1,209 | 36,516,922 |
+| [Flyweights](Flyweights) | Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing. | 1,171 | 5,755,561 |
 
 ## Usage
 
