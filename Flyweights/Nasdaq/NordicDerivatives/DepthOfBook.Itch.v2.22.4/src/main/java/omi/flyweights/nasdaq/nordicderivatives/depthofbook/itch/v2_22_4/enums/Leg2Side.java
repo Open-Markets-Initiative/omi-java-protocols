@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.nordicderivatives.depthofbook.itch.v2_22_4.enums;
+
+/**
+ * Leg side. Values: B = As Defined, C = Opposite
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum Leg2Side {
+
+    /**
+     * As Defined
+     */
+    AS_DEFINED('B'),
+
+    /**
+     * Opposite
+     */
+    OPPOSITE('C');
+
+    private static final Leg2Side[] BY_WIRE = new Leg2Side[256];
+
+    static {
+        for (Leg2Side value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    Leg2Side(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Leg2Side get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

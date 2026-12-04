@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-1:
-    name: Build 1 of 33 (Classes/24X/24XEquities/Memo.Sbe.v1.13 to Classes/Bmv/BmvMarketData/Product17.Intra.v1.1)
+    name: Build 1 of 34 (Classes/24X/24XEquities/Memo.Sbe.v1.13 to Classes/Bme/Meff/TopOfBook5.BmeGate.v1.6)
     runs-on: ubuntu-latest
 
     env:
@@ -60,6 +60,13 @@ jobs:
         Classes/Asx/AsxDerivatives/Ntp.Itch.v1.05
         Classes/Asx/AsxDerivatives/T24.Itch.v1.13
         Classes/Asx/AsxDerivatives/T24.Itch.v1.14
+        Classes/Asx/AsxSecurities/Mdf.Itch.v1.0
+        Classes/Asx/AsxSecurities/Trade.Itch.v2.0
+        Classes/Asx/AsxSecurities/Trade.Itch.v3.1
+        Classes/Asx/AsxSecurities/Trade.Itch.v3.4
+        Classes/Asx/AsxSecurities/Trade.Ouch.v2.0
+        Classes/Asx/AsxSecurities/Trade.Ouch.v3.6
+        Classes/Asx/AsxSecurities/Trade.Ouch.v4.0
         Classes/Athex/AthexDerivatives/RealTime.Ids.v5.2
         Classes/Athex/AthexDerivatives/Relaxed.Ids.v5.2
         Classes/Athex/AthexSecurities/RealTime.Ids.v5.2
@@ -84,6 +91,8 @@ jobs:
         Classes/Binance/BinanceSpot/MarketData.Sbe.v1.0
         Classes/Bist/BorsaIstanbul/GeniumInet.Glimpse.v2.7
         Classes/Bist/BorsaIstanbul/GeniumInet.Itch.v21.12
+        Classes/Bist/BorsaIstanbul/GeniumInet.Ouch.v2025.0206
+        Classes/Bist/BorsaIstanbul/GeniumInet.Ouch.v2026.0917
         Classes/Biva/BivaEquities/Basic.Itch.v1.12
         Classes/Biva/BivaEquities/Index.Itch.v1.12
         Classes/Biva/BivaEquities/LastSale.Itch.v1.12
@@ -126,15 +135,6 @@ jobs:
         Classes/Bme/Meff/Retail5.BmeGate.v1.6
         Classes/Bme/Meff/TopOfBook.BmeGate.v1.6
         Classes/Bme/Meff/TopOfBook5.BmeGate.v1.6
-        Classes/Bmv/BmvMarketData/Product1.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product10.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product11.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product12.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product13.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product14.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product15.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product16.Intra.v1.1
-        Classes/Bmv/BmvMarketData/Product17.Intra.v1.1
 
     steps:
       - uses: actions/checkout@v5
@@ -177,11 +177,20 @@ jobs:
         run: gradle --quiet :blueoceanats-blueequities-memoirlastsale-sbe-v1-3:captureTest -Pcapture=omi-data-packets/BlueOceanAts/BlueEquities.MemoirLastSale.Sbe.v1.3 -Pstrict
 
   build-2:
-    name: Build 2 of 33 (Classes/Bmv/BmvMarketData/Product18.Intra.v1.1 to Classes/Cboe/BzxOptions/ComplexAuction.Pitch.v2.2.41)
+    name: Build 2 of 34 (Classes/Bmv/BmvMarketData/Product1.Intra.v1.1 to Classes/Cboe/BzxEquities/Top.AsciiPitch.v1.3.10)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Bmv/BmvMarketData/Product1.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product10.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product11.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product12.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product13.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product14.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product15.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product16.Intra.v1.1
+        Classes/Bmv/BmvMarketData/Product17.Intra.v1.1
         Classes/Bmv/BmvMarketData/Product18.Intra.v1.1
         Classes/Bmv/BmvMarketData/Product19.Intra.v1.1
         Classes/Bmv/BmvMarketData/Product2.Intra.v1.1
@@ -295,15 +304,6 @@ jobs:
         Classes/Cboe/BzxEquities/TcpDepthOfBook.AsciiPitch.v1.15.13
         Classes/Cboe/BzxEquities/TcpDepthOfBook.AsciiPitch.v1.15.16
         Classes/Cboe/BzxEquities/Top.AsciiPitch.v1.3.10
-        Classes/Cboe/BzxEquities/Top.AsciiPitch.v1.3.8
-        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe.v2.10
-        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe.v2.11.115
-        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.0.10
-        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.1.23
-        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.1.30
-        Classes/Cboe/BzxOptions/Complex.Pitch.v2.1.61
-        Classes/Cboe/BzxOptions/Complex.Spin.v2.1.61
-        Classes/Cboe/BzxOptions/ComplexAuction.Pitch.v2.2.41
 
     steps:
       - uses: actions/checkout@v5
@@ -346,11 +346,20 @@ jobs:
         run: gradle --quiet :cboe-bzxequities-multicastdepthofbook-spin-v2-20-4:captureTest -Pcapture=omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Spin.v2.20.4 -Pstrict
 
   build-3:
-    name: Build 3 of 33 (Classes/Cboe/BzxOptions/ComplexTop.Pitch.v1.1.54 to Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.49)
+    name: Build 3 of 34 (Classes/Cboe/BzxEquities/Top.AsciiPitch.v1.3.8 to Classes/Cboe/CxaEquities/BinaryOrderEntry.Boe3.v1.0.20)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Cboe/BzxEquities/Top.AsciiPitch.v1.3.8
+        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe.v2.10
+        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe.v2.11.115
+        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.0.10
+        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.1.23
+        Classes/Cboe/BzxOptions/BinaryOrderEntry.Boe3.v1.1.30
+        Classes/Cboe/BzxOptions/Complex.Pitch.v2.1.61
+        Classes/Cboe/BzxOptions/Complex.Spin.v2.1.61
+        Classes/Cboe/BzxOptions/ComplexAuction.Pitch.v2.2.41
         Classes/Cboe/BzxOptions/ComplexTop.Pitch.v1.1.54
         Classes/Cboe/BzxOptions/ComplexTop.Spin.v1.1.54
         Classes/Cboe/BzxOptions/MulticastDepthOfBook.Pitch.v2.41.29
@@ -464,15 +473,6 @@ jobs:
         Classes/Cboe/CfeFutures/OofMulticastTop.Pitch.v1.0.8
         Classes/Cboe/CfeFutures/OofMulticastTop.Spin.v1.0.8
         Classes/Cboe/CxaEquities/BinaryOrderEntry.Boe3.v1.0.20
-        Classes/Cboe/CxaEquities/MulticastDepthOfBook.Pitch.v1.0.12
-        Classes/Cboe/CxaEquities/MulticastDepthOfBook.Spin.v1.0.12
-        Classes/Cboe/CxaEquities/MulticastTopOfBook.Pitch.v1.0.10
-        Classes/Cboe/CxaEquities/MulticastTopOfBook.Spin.v1.0.10
-        Classes/Cboe/CxeEquities/AuctionFeed.AsciiPitch.v1.4
-        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.30
-        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.33
-        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.41
-        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.49
 
     steps:
       - uses: actions/checkout@v5
@@ -518,11 +518,20 @@ jobs:
         run: gradle --quiet :cboe-cfefutures-multicastdepthofbook-pitch-v1-1-6:captureTest -Pcapture=omi-data-packets/Cboe/CfeFutures.MulticastDepthOfBook.Pitch.v1.1.6 -Pstrict
 
   build-4:
-    name: Build 4 of 33 (Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.52 to Classes/Cme/BrokerTec/iLink3.Sbe.v8.4)
+    name: Build 4 of 34 (Classes/Cboe/CxaEquities/MulticastDepthOfBook.Pitch.v1.0.12 to Classes/Cboe/TitaniumConsolidated/OneOptions.Spin.v1.0.10)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Cboe/CxaEquities/MulticastDepthOfBook.Pitch.v1.0.12
+        Classes/Cboe/CxaEquities/MulticastDepthOfBook.Spin.v1.0.12
+        Classes/Cboe/CxaEquities/MulticastTopOfBook.Pitch.v1.0.10
+        Classes/Cboe/CxaEquities/MulticastTopOfBook.Spin.v1.0.10
+        Classes/Cboe/CxeEquities/AuctionFeed.AsciiPitch.v1.4
+        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.30
+        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.33
+        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.41
+        Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.49
         Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.52
         Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.56
         Classes/Cboe/CxeEquities/BinaryOrderEntry.Boe.v2.0.57
@@ -636,15 +645,6 @@ jobs:
         Classes/Cboe/TitaniumConsolidated/OneOptions.Pitch.v1.0.10
         Classes/Cboe/TitaniumConsolidated/OneOptions.Pitch.v1.1.19
         Classes/Cboe/TitaniumConsolidated/OneOptions.Spin.v1.0.10
-        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.13
-        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.15
-        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.16
-        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.19
-        Classes/CixAts/CixAspen/MarketDataFeed.Aspen.v1.4
-        Classes/Cme/BrokerTec/UsTreasury.Sbe.v10.1
-        Classes/Cme/BrokerTec/iLink3.Sbe.v8.2
-        Classes/Cme/BrokerTec/iLink3.Sbe.v8.3
-        Classes/Cme/BrokerTec/iLink3.Sbe.v8.4
 
     steps:
       - uses: actions/checkout@v5
@@ -678,11 +678,21 @@ jobs:
         run: gradle --quiet :cboe-titaniumconsolidated-indices-cgif-v1-4-13:captureTest -Pcapture=omi-data-packets/Cboe/TitaniumConsolidated.Indices.Cgif.v1.4.13 -Pstrict
 
   build-5:
-    name: Build 5 of 33 (Classes/Cme/BrokerTec/iLink3.Sbe.v8.5 to Classes/Eurex/T7/Xti.Fbe.v12.1)
+    name: Build 5 of 34 (Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.13 to Classes/Eurex/T7/Eti.Fbe.v6.1)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.13
+        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.15
+        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.16
+        Classes/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.19
+        Classes/CixAts/CixAspen/MarketDataFeed.Aspen.v1.4
+        Classes/CixAts/CixAspen/Snapshot.TcpOut.v1.1
+        Classes/Cme/BrokerTec/UsTreasury.Sbe.v10.1
+        Classes/Cme/BrokerTec/iLink3.Sbe.v8.2
+        Classes/Cme/BrokerTec/iLink3.Sbe.v8.3
+        Classes/Cme/BrokerTec/iLink3.Sbe.v8.4
         Classes/Cme/BrokerTec/iLink3.Sbe.v8.5
         Classes/Cme/BrokerTec/iLink3.Sbe.v8.6
         Classes/Cme/BrokerTec/iLink3.Sbe.v8.7
@@ -718,6 +728,8 @@ jobs:
         Classes/Cme/Globex/iLink3.Sbe.v8.7
         Classes/Cme/Globex/iLink3.Sbe.v8.8
         Classes/Cme/Globex/iLink3.Sbe.v8.9
+        Classes/Cnsx/Cse/Multicast.Mmd.v2.8
+        Classes/Cnsx/Cse/Retransmission.Mmd.v2.8
         Classes/Cnsx/Cse2/Multicast.Mmd.v1.6
         Classes/Cnsx/Cse2/Retransmission.Mmd.v1.6
         Classes/Coinbase/CoinbaseDerivatives/MarketDataApi.Sbe.v1.10
@@ -793,18 +805,6 @@ jobs:
         Classes/Eurex/T7/Eti.Fbe.v5.0
         Classes/Eurex/T7/Eti.Fbe.v6.0
         Classes/Eurex/T7/Eti.Fbe.v6.1
-        Classes/Eurex/T7/Eti.Fbe.v7.0
-        Classes/Eurex/T7/Eti.Fbe.v7.1
-        Classes/Eurex/T7/Eti.Fbe.v8.0
-        Classes/Eurex/T7/Eti.Fbe.v8.1
-        Classes/Eurex/T7/Eti.Fbe.v9.0
-        Classes/Eurex/T7/Eti.Fbe.v9.1
-        Classes/Eurex/T7/Xti.Fbe.v10.0
-        Classes/Eurex/T7/Xti.Fbe.v10.1
-        Classes/Eurex/T7/Xti.Fbe.v11.0
-        Classes/Eurex/T7/Xti.Fbe.v11.1
-        Classes/Eurex/T7/Xti.Fbe.v12.0
-        Classes/Eurex/T7/Xti.Fbe.v12.1
 
     steps:
       - uses: actions/checkout@v5
@@ -874,11 +874,23 @@ jobs:
         run: gradle --quiet :eurex-t7-eti-fbe-v6-1:captureTest -Pcapture=omi-data-packets/Eurex/T7.Eti.Fbe.v6.1 -Pstrict
 
   build-6:
-    name: Build 6 of 33 (Classes/Eurex/T7/Xti.Fbe.v13.0 to Classes/Gpw/Wse/OrderEntry.Wats.v1.7.6.20)
+    name: Build 6 of 34 (Classes/Eurex/T7/Eti.Fbe.v7.0 to Classes/Finra/FinraOrf/Tdds.Dfi.v2.1)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Eurex/T7/Eti.Fbe.v7.0
+        Classes/Eurex/T7/Eti.Fbe.v7.1
+        Classes/Eurex/T7/Eti.Fbe.v8.0
+        Classes/Eurex/T7/Eti.Fbe.v8.1
+        Classes/Eurex/T7/Eti.Fbe.v9.0
+        Classes/Eurex/T7/Eti.Fbe.v9.1
+        Classes/Eurex/T7/Xti.Fbe.v10.0
+        Classes/Eurex/T7/Xti.Fbe.v10.1
+        Classes/Eurex/T7/Xti.Fbe.v11.0
+        Classes/Eurex/T7/Xti.Fbe.v11.1
+        Classes/Eurex/T7/Xti.Fbe.v12.0
+        Classes/Eurex/T7/Xti.Fbe.v12.1
         Classes/Eurex/T7/Xti.Fbe.v13.0
         Classes/Eurex/T7/Xti.Fbe.v13.1
         Classes/Eurex/T7/Xti.Fbe.v14.0
@@ -989,18 +1001,6 @@ jobs:
         Classes/Euronext/Optiq/StreamProRegulatory.Sbe.v6.69
         Classes/Finra/FinraOrf/Tdds.Dfi.v2.0
         Classes/Finra/FinraOrf/Tdds.Dfi.v2.1
-        Classes/Finra/FinraOtc/Bbds.Dfi.v2018.1A
-        Classes/Gpw/BondSpot/Bonds.Xdp.v6.8
-        Classes/Gpw/BondSpot/Indices.Xdp.v6.8
-        Classes/Gpw/BondSpot/MarketInformation.Xdp.v6.8
-        Classes/Gpw/BondSpot/OrderBook.Xdp.v6.8
-        Classes/Gpw/BondSpot/PricesAndTrades.Xdp.v6.8
-        Classes/Gpw/BondSpot/Quotes.Xdp.v6.8
-        Classes/Gpw/Wse/Bonds.Xdp.v6.8
-        Classes/Gpw/Wse/Indices.Xdp.v6.8
-        Classes/Gpw/Wse/MarketInformation.Xdp.v6.8
-        Classes/Gpw/Wse/OrderBook.Xdp.v6.8
-        Classes/Gpw/Wse/OrderEntry.Wats.v1.7.6.20
 
     steps:
       - uses: actions/checkout@v5
@@ -1019,11 +1019,28 @@ jobs:
         run: gradle build
 
   build-7:
-    name: Build 7 of 33 (Classes/Gpw/Wse/PricesAndTrades.Xdp.v6.8 to Classes/Hkex/HkexSecurities/Premium.Omd.v1.45)
+    name: Build 7 of 34 (Classes/Finra/FinraOtc/Bbds.Dfi.v2018.1A to Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.45)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Finra/FinraOtc/Bbds.Dfi.v2018.1A
+        Classes/Finra/Trace/Atds.Dfi.v2.1
+        Classes/Finra/Trace/Btds.Dfi.v2.1
+        Classes/Finra/Trace/Btds144A.Dfi.v2.1
+        Classes/Finra/Trace/Spds.Dfi.v2.1
+        Classes/Finra/Trace/Spds144A.Dfi.v2.1
+        Classes/Gpw/BondSpot/Bonds.Xdp.v6.8
+        Classes/Gpw/BondSpot/Indices.Xdp.v6.8
+        Classes/Gpw/BondSpot/MarketInformation.Xdp.v6.8
+        Classes/Gpw/BondSpot/OrderBook.Xdp.v6.8
+        Classes/Gpw/BondSpot/PricesAndTrades.Xdp.v6.8
+        Classes/Gpw/BondSpot/Quotes.Xdp.v6.8
+        Classes/Gpw/Wse/Bonds.Xdp.v6.8
+        Classes/Gpw/Wse/Indices.Xdp.v6.8
+        Classes/Gpw/Wse/MarketInformation.Xdp.v6.8
+        Classes/Gpw/Wse/OrderBook.Xdp.v6.8
+        Classes/Gpw/Wse/OrderEntry.Wats.v1.7.6.20
         Classes/Gpw/Wse/PricesAndTrades.Xdp.v6.8
         Classes/Gpw/Wse/Quotes.Xdp.v6.8
         Classes/Gpw/Wse/ReplayBbo.Wats.v1.7.6.20
@@ -1129,23 +1146,6 @@ jobs:
         Classes/Hkex/HkexSecurities/FullTickRefresh.Omd.v1.47
         Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.44
         Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.45
-        Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.46
-        Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.47
-        Classes/Hkex/HkexSecurities/Index.Omd.v1.44
-        Classes/Hkex/HkexSecurities/Index.Omd.v1.45
-        Classes/Hkex/HkexSecurities/Index.Omd.v1.46
-        Classes/Hkex/HkexSecurities/Index.Omd.v1.47
-        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.44
-        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.45
-        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.46
-        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.47
-        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.44
-        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.45
-        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.46
-        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.47
-        Classes/Hkex/HkexSecurities/Mmdh.Omd.v2.1
-        Classes/Hkex/HkexSecurities/Premium.Omd.v1.44
-        Classes/Hkex/HkexSecurities/Premium.Omd.v1.45
 
     steps:
       - uses: actions/checkout@v5
@@ -1170,11 +1170,28 @@ jobs:
         run: gradle --quiet :hkex-hkexsecurities-fulltick-omd-v1-46:captureTest -Pcapture=omi-data-packets/Hkex/HkexSecurities.FullTick.Omd.v1.46 -Pstrict
 
   build-8:
-    name: Build 8 of 33 (Classes/Hkex/HkexSecurities/Premium.Omd.v1.46 to Classes/Lseg/Lse/Level1Recovery.Gtp.v26.2)
+    name: Build 8 of 34 (Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.46 to Classes/Koscom/MdcsRealtime/ReferenceInfoInvestorActivities.Exture.v2.020)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.46
+        Classes/Hkex/HkexSecurities/FullTickRetrans.Omd.v1.47
+        Classes/Hkex/HkexSecurities/Index.Omd.v1.44
+        Classes/Hkex/HkexSecurities/Index.Omd.v1.45
+        Classes/Hkex/HkexSecurities/Index.Omd.v1.46
+        Classes/Hkex/HkexSecurities/Index.Omd.v1.47
+        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.44
+        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.45
+        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.46
+        Classes/Hkex/HkexSecurities/IndexRefresh.Omd.v1.47
+        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.44
+        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.45
+        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.46
+        Classes/Hkex/HkexSecurities/IndexRetrans.Omd.v1.47
+        Classes/Hkex/HkexSecurities/Mmdh.Omd.v2.1
+        Classes/Hkex/HkexSecurities/Premium.Omd.v1.44
+        Classes/Hkex/HkexSecurities/Premium.Omd.v1.45
         Classes/Hkex/HkexSecurities/Premium.Omd.v1.46
         Classes/Hkex/HkexSecurities/Premium.Omd.v1.47
         Classes/Hkex/HkexSecurities/PremiumRefresh.Omd.v1.44
@@ -1227,6 +1244,7 @@ jobs:
         Classes/Imperative/IntelligentCross/DepthOfBook.Aspen.v1.11
         Classes/Imperative/IntelligentCross/DepthOfBook.Aspen.v1.13
         Classes/Imperative/IntelligentCross/Rerequest.Aspen.v1.08
+        Classes/Imperative/IntelligentCross/Snapshot.Aspen.v1.08
         Classes/Jnx/JnxBonds/Pts.Glimpse.v2.01
         Classes/Jnx/JnxBonds/Pts.Itch.v1.2
         Classes/Jnx/JnxBonds/Pts.Itch.v2.02
@@ -1263,40 +1281,22 @@ jobs:
         Classes/Jse/Itac/EnhancedNativeTrading.Ntgi.v4.04
         Classes/Jse/Itac/EnhancedNativeTradingRecovery.Ntgi.v4.04
         Classes/Jse/Itac/MarketData.Mitch.v4.07
+        Classes/Koscom/MdcsRealtime/BondA.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/BondA.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/Commodities.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/Commodities.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/DerivativesA.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/DerivativesA.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/EquityDerivatives.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/EquityDerivatives.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/IndexProduct1.Exture.v1.39
+        Classes/Koscom/MdcsRealtime/IndexProduct2.Exture.v1.39
+        Classes/Koscom/MdcsRealtime/IndexProduct3.Exture.v1.39
         Classes/Koscom/MdcsRealtime/Koscom.Exture.v1.20
-        Classes/Lme/LmeSelect/DailySummaries.LmeSource.v4.18
-        Classes/Lme/LmeSelect/DailySummariesSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/DrSignal.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level1.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level1Retransmission.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level1Snapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level2.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level2Retransmission.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level2Snapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level3.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level3Retransmission.LmeSource.v4.18
-        Classes/Lme/LmeSelect/Level3Snapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/NonElectronicRefData.LmeSource.v4.18
-        Classes/Lme/LmeSelect/NonElectronicRefDataSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/ReferenceData.LmeSource.v4.18
-        Classes/Lme/LmeSelect/ReferenceDataSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/ReferencePrices.LmeSource.v4.18
-        Classes/Lme/LmeSelect/ReferencePricesSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/RingData.LmeSource.v4.18
-        Classes/Lme/LmeSelect/RingDataSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/TradeReplaySnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/TradeStatistics.LmeSource.v4.18
-        Classes/Lme/LmeSelect/TradeStatisticsSnapshot.LmeSource.v4.18
-        Classes/Lme/LmeSelect/WarehouseStock.LmeSource.v4.18
-        Classes/Lme/LmeSelect/WarehouseStockSnapshot.LmeSource.v4.18
-        Classes/Lseg/FxMatching/MarketData.Sbe.v1.12
-        Classes/Lseg/Lse/Analytics.Gtp.v26.2
-        Classes/Lseg/Lse/Analytics.Gtp.v27.3
-        Classes/Lseg/Lse/AnalyticsReplay.Gtp.v26.2
-        Classes/Lseg/Lse/AnalyticsReplay.Gtp.v27.3
-        Classes/Lseg/Lse/Level1.Gtp.v26.2
-        Classes/Lseg/Lse/Level1.Gtp.v27.3
-        Classes/Lseg/Lse/Level1Recovery.Gtp.v26.2
+        Classes/Koscom/MdcsRealtime/NightDerivatives.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/NightDerivatives.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/ReferenceInfoInvestorActivities.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/ReferenceInfoInvestorActivities.Exture.v2.020
 
     steps:
       - uses: actions/checkout@v5
@@ -1363,11 +1363,51 @@ jobs:
         run: gradle --quiet :jpx-osederivatives-geniuminet-itch-v5-0-6:captureTest -Pcapture=omi-data-packets/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6 -Pstrict
 
   build-9:
-    name: Build 9 of 33 (Classes/Lseg/Lse/Level1Recovery.Gtp.v27.3 to Classes/Memx/MemxOptions/MemoirTop.Sbe.v1.3)
+    name: Build 9 of 34 (Classes/Koscom/MdcsRealtime/SecuritiesA.Exture.v2.009 to Classes/Lseg/Turquoise/Recovery.Gtp.v26.3)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
+        Classes/Koscom/MdcsRealtime/SecuritiesA.Exture.v2.009
+        Classes/Koscom/MdcsRealtime/SecuritiesA.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/SecuritiesA.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/SecuritiesB.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/SecuritiesB.Exture.v2.020
+        Classes/Koscom/MdcsRealtime/SecuritiesC.Exture.v2.018
+        Classes/Koscom/MdcsRealtime/SecuritiesC.Exture.v2.020
+        Classes/Lme/LmeSelect/DailySummaries.LmeSource.v4.18
+        Classes/Lme/LmeSelect/DailySummariesSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/DrSignal.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level1.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level1Retransmission.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level1Snapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level2.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level2Retransmission.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level2Snapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level3.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level3Retransmission.LmeSource.v4.18
+        Classes/Lme/LmeSelect/Level3Snapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/NonElectronicRefData.LmeSource.v4.18
+        Classes/Lme/LmeSelect/NonElectronicRefDataSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/ReferenceData.LmeSource.v4.18
+        Classes/Lme/LmeSelect/ReferenceDataSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/ReferencePrices.LmeSource.v4.18
+        Classes/Lme/LmeSelect/ReferencePricesSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/RingData.LmeSource.v4.18
+        Classes/Lme/LmeSelect/RingDataSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/TradeReplaySnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/TradeStatistics.LmeSource.v4.18
+        Classes/Lme/LmeSelect/TradeStatisticsSnapshot.LmeSource.v4.18
+        Classes/Lme/LmeSelect/WarehouseStock.LmeSource.v4.18
+        Classes/Lme/LmeSelect/WarehouseStockSnapshot.LmeSource.v4.18
+        Classes/Lseg/FxMatching/MarketData.Sbe.v1.12
+        Classes/Lseg/Lse/Analytics.Gtp.v26.2
+        Classes/Lseg/Lse/Analytics.Gtp.v27.3
+        Classes/Lseg/Lse/AnalyticsReplay.Gtp.v26.2
+        Classes/Lseg/Lse/AnalyticsReplay.Gtp.v27.3
+        Classes/Lseg/Lse/Level1.Gtp.v26.2
+        Classes/Lseg/Lse/Level1.Gtp.v27.3
+        Classes/Lseg/Lse/Level1Recovery.Gtp.v26.2
         Classes/Lseg/Lse/Level1Recovery.Gtp.v27.3
         Classes/Lseg/Lse/Level1Replay.Gtp.v26.2
         Classes/Lseg/Lse/Level1Replay.Gtp.v27.3
@@ -1421,6 +1461,7 @@ jobs:
         Classes/Lseg/Millennium/NativeTradingGateway.Ntgi.v21.3
         Classes/Lseg/Millennium/NativeTradingGatewayRecovery.Ntgi.v21.2
         Classes/Lseg/Millennium/NativeTradingGatewayRecovery.Ntgi.v21.3
+        Classes/Lseg/NdfMatching/MarketData.Sbe.v1.6
         Classes/Lseg/TradeEcho/Level2Incremental.Gtp.v24.4
         Classes/Lseg/TradeEcho/Level2Incremental.Gtp.v26.1.2
         Classes/Lseg/TradeEcho/Level2IncrementalRecovery.Gtp.v24.4
@@ -1449,6 +1490,29 @@ jobs:
         Classes/Lseg/Turquoise/NativeTradingGatewayRecovery.Ntgi.v6.1.2
         Classes/Lseg/Turquoise/Recovery.Gtp.v24.4
         Classes/Lseg/Turquoise/Recovery.Gtp.v26.3
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-10:
+    name: Build 10 of 34 (Classes/Lseg/Turquoise/Replay.Gtp.v24.4 to Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.3.a)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Lseg/Turquoise/Replay.Gtp.v24.4
         Classes/Lseg/Turquoise/Replay.Gtp.v26.3
         Classes/Ltse/CommonHeader.Tcp.v1.2
@@ -1490,35 +1554,6 @@ jobs:
         Classes/Memx/MemxOptions/MemoirDepth.Sbe.v1.3
         Classes/Memx/MemxOptions/MemoirDepth.Sbe.v1.6.a
         Classes/Memx/MemxOptions/MemoirTop.Sbe.v1.3
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Memx/MemxEquities/MemoirDepthFeed.Sbe.v1.3
-        run: gradle --quiet :memx-memxequities-memoirdepthfeed-sbe-v1-3:captureTest -Pcapture=omi-data-packets/Memx/MemxEquities.MemoirDepthFeed.Sbe.v1.3 -Pstrict
-
-  build-10:
-    name: Build 10 of 33 (Classes/Memx/MemxOptions/MemoirTop.Sbe.v1.6.a to Classes/Miax/PearlEquities/HeaderOnly.ESesM.v1.0.a)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Memx/MemxOptions/MemoirTop.Sbe.v1.6.a
         Classes/Memx/MemxOptions/RiskControl.Sbe.v1.3
         Classes/Memx/MemxOptions/RiskControl.Sbe.v1.6
@@ -1600,6 +1635,38 @@ jobs:
         Classes/Miax/MiaxOptions/OrderFeed.Mach.v2.5.c
         Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.3
         Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.3.a
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Memx/MemxEquities/MemoirDepthFeed.Sbe.v1.3
+        run: gradle --quiet :memx-memxequities-memoirdepthfeed-sbe-v1-3:captureTest -Pcapture=omi-data-packets/Memx/MemxEquities.MemoirDepthFeed.Sbe.v1.3 -Pstrict
+
+      - name: Test Classes/Miax/MiaxOptions/ComplexTopOfMarket.Mach.v1.1
+        run: gradle --quiet :miax-miaxoptions-complextopofmarket-mach-v1-1:captureTest -Pcapture=omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1 -Pstrict
+
+  build-11:
+    name: Build 11 of 34 (Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.8 to Classes/Moex/Spectra/OrdersLogIncremental.Simba.v8.0.0)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.8
         Classes/Miax/MiaxOptions/TopOfMarket.Mach.v1.9
         Classes/Miax/MiaxOptions/TopOfMarket.Mach.v2.0.c
@@ -1641,44 +1708,6 @@ jobs:
         Classes/Miax/PearlEquities/ExpressOrders.Meo.v2.7.a
         Classes/Miax/PearlEquities/ExpressOrders.Meo.v2.7.b
         Classes/Miax/PearlEquities/HeaderOnly.ESesM.v1.0.a
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Miax/MiaxOptions/ComplexTopOfMarket.Mach.v1.1
-        run: gradle --quiet :miax-miaxoptions-complextopofmarket-mach-v1-1:captureTest -Pcapture=omi-data-packets/Miax/MiaxOptions.ComplexTopOfMarket.Mach.v1.1 -Pstrict
-
-      - name: Test Classes/Miax/OnyxFutures/TopOfMarket.Mach.v1.0.b
-        run: gradle --quiet :miax-onyxfutures-topofmarket-mach-v1-0-b:captureTest -Pcapture=omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b -Pstrict
-
-      - name: Test Classes/Miax/PearlEquities/DepthOfMarket.Mach.v1.3.d
-        run: gradle --quiet :miax-pearlequities-depthofmarket-mach-v1-3-d:captureTest -Pcapture=omi-data-packets/Miax/PearlEquities.DepthOfMarket.Mach.v1.3.d -Pstrict
-
-      - name: Test Classes/Miax/PearlEquities/ExpressOrders.Meo.v2.6
-        run: gradle --quiet :miax-pearlequities-expressorders-meo-v2-6:captureTest -Pcapture=omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6 -Pstrict
-
-  build-11:
-    name: Build 11 of 33 (Classes/Miax/PearlEquities/TopOfMarket.Mach.v1.1.a to Classes/Nasdaq/IseOptions/DepthOfMarket.Itch.v2.1.2026)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Miax/PearlEquities/TopOfMarket.Mach.v1.1.a
         Classes/Miax/PearlEquities/TopOfMarket.Mach.v1.1.b
         Classes/Miax/PearlEquities/TopOfMarket.Mach.v1.1.c
@@ -1760,6 +1789,41 @@ jobs:
         Classes/Moex/Spectra/OrdersLogIncremental.Simba.v5.0.0
         Classes/Moex/Spectra/OrdersLogIncremental.Simba.v6.0.0
         Classes/Moex/Spectra/OrdersLogIncremental.Simba.v8.0.0
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Miax/OnyxFutures/TopOfMarket.Mach.v1.0.b
+        run: gradle --quiet :miax-onyxfutures-topofmarket-mach-v1-0-b:captureTest -Pcapture=omi-data-packets/Miax/OnyxFutures.TopOfMarket.Mach.v1.0.b -Pstrict
+
+      - name: Test Classes/Miax/PearlEquities/DepthOfMarket.Mach.v1.3.d
+        run: gradle --quiet :miax-pearlequities-depthofmarket-mach-v1-3-d:captureTest -Pcapture=omi-data-packets/Miax/PearlEquities.DepthOfMarket.Mach.v1.3.d -Pstrict
+
+      - name: Test Classes/Miax/PearlEquities/ExpressOrders.Meo.v2.6
+        run: gradle --quiet :miax-pearlequities-expressorders-meo-v2-6:captureTest -Pcapture=omi-data-packets/Miax/PearlEquities.ExpressOrders.Meo.v2.6 -Pstrict
+
+  build-12:
+    name: Build 12 of 34 (Classes/Moex/Spectra/OrdersLogIncremental.Simba.v9.12.0 to Classes/Nasdaq/NsmEquities/Aggregated.Itch.v2.0.2026)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Moex/Spectra/OrdersLogIncremental.Simba.v9.12.0
         Classes/Moex/Spectra/OrdersLogIncremental.Simba.v9.9.0
         Classes/Moex/Spectra/OrdersLogReplay.Simba.v1.0.4
@@ -1782,6 +1846,7 @@ jobs:
         Classes/Moex/Spectra/OrdersLogSnapshot.Simba.v9.9.0
         Classes/Nasdaq/Common/SoupBin.Tcp.v3.0
         Classes/Nasdaq/Common/SoupBin.Tcp.v3.1
+        Classes/Nasdaq/Common/Xmp.Tcp.v1.0
         Classes/Nasdaq/GemxOptions/Cti.Itch.v3.0
         Classes/Nasdaq/GemxOptions/DepthOfMarket.Glimpse.v2.1
         Classes/Nasdaq/GemxOptions/DepthOfMarket.Itch.v2.1
@@ -1801,29 +1866,6 @@ jobs:
         Classes/Nasdaq/IseOptions/DepthOfMarket.Glimpse.v2.1
         Classes/Nasdaq/IseOptions/DepthOfMarket.Itch.v2.1
         Classes/Nasdaq/IseOptions/DepthOfMarket.Itch.v2.1.2026
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-12:
-    name: Build 12 of 33 (Classes/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1 to Classes/Nasdaq/NsmEquities/NoiView.Itch.v3.0.2026.2)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1
         Classes/Nasdaq/IseOptions/OrderFeed.Itch.v1.1
         Classes/Nasdaq/IseOptions/OrderFeed.Itch.v2.1
@@ -1889,6 +1931,8 @@ jobs:
         Classes/Nasdaq/NomOptions/TopOfMarket.Itch.v2.1
         Classes/Nasdaq/NomOptions/TradeFeed.Itch.v2.1
         Classes/Nasdaq/NordicDerivatives/DepthOfBook.Glimpse.v2.22.4
+        Classes/Nasdaq/NordicDerivatives/DepthOfBook.Itch.v1.06
+        Classes/Nasdaq/NordicDerivatives/DepthOfBook.Itch.v2.22.4
         Classes/Nasdaq/NordicDerivatives/MarketData.GeniumAmd.v2.28.7
         Classes/Nasdaq/NordicEquities/LastSale.Itch.v1.2.11
         Classes/Nasdaq/NordicEquities/LastSale.Itch.v1.2.9
@@ -1896,11 +1940,44 @@ jobs:
         Classes/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.11
         Classes/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.6
         Classes/Nasdaq/NordicEquities/RiskControl.Prm.v1.00.1
+        Classes/Nasdaq/NordicEquities/TotalView.Glimpse.v3.00.1
         Classes/Nasdaq/NordicEquities/TotalView.Itch.v3.04.5
         Classes/Nasdaq/NordicEquities/TotalView.Itch.v3.04.6
         Classes/Nasdaq/NordicEquities/TotalView.Itch.v3.04.X
         Classes/Nasdaq/NsmEquities/Aggregated.Itch.v2.0
         Classes/Nasdaq/NsmEquities/Aggregated.Itch.v2.0.2026
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1
+        run: gradle --quiet :nasdaq-iseoptions-ordercombofeed-itch-v1-1:captureTest -Pcapture=omi-data-packets/Nasdaq/IseOptions.OrderComboFeed.Itch.v1.1 -Pstrict
+
+      - name: Test Classes/Nasdaq/IseOptions/TopComboQuoteFeed.Itch.v1.0
+        run: gradle --quiet :nasdaq-iseoptions-topcomboquotefeed-itch-v1-0:captureTest -Pcapture=omi-data-packets/Nasdaq/IseOptions.TopComboQuoteFeed.Itch.v1.0 -Pstrict
+
+  build-13:
+    name: Build 13 of 34 (Classes/Nasdaq/NsmEquities/BasicPlus.Itch.v1.0 to Classes/Nasdaq/PhlxOptions/Orders.Itch.v2.1)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nasdaq/NsmEquities/BasicPlus.Itch.v1.0
         Classes/Nasdaq/NsmEquities/Drop.AsciiDrop.v1.0
         Classes/Nasdaq/NsmEquities/Drop.AsciiDrop.v2.0
@@ -1946,41 +2023,6 @@ jobs:
         Classes/Nasdaq/NsmEquities/NoiView.Itch.v3.0.2023
         Classes/Nasdaq/NsmEquities/NoiView.Itch.v3.0.2026
         Classes/Nasdaq/NsmEquities/NoiView.Itch.v3.0.2026.2
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Nasdaq/IseOptions/OrderComboFeed.Itch.v1.1
-        run: gradle --quiet :nasdaq-iseoptions-ordercombofeed-itch-v1-1:captureTest -Pcapture=omi-data-packets/Nasdaq/IseOptions.OrderComboFeed.Itch.v1.1 -Pstrict
-
-      - name: Test Classes/Nasdaq/IseOptions/TopComboQuoteFeed.Itch.v1.0
-        run: gradle --quiet :nasdaq-iseoptions-topcomboquotefeed-itch-v1-0:captureTest -Pcapture=omi-data-packets/Nasdaq/IseOptions.TopComboQuoteFeed.Itch.v1.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/NlsPlus.Itch.v3.0
-        run: gradle --quiet :nasdaq-nsmequities-nlsplus-itch-v3-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.NlsPlus.Itch.v3.0 -Pstrict
-
-  build-13:
-    name: Build 13 of 33 (Classes/Nasdaq/NsmEquities/Nois.Itch.v2.2 to Classes/Nasdaq/Utp/Input.Utp.v4.0.a)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nasdaq/NsmEquities/Nois.Itch.v2.2
         Classes/Nasdaq/NsmEquities/Nois.Itch.v2.2.2022
         Classes/Nasdaq/NsmEquities/Nois.Itch.v2.2.2026
@@ -2058,6 +2100,62 @@ jobs:
         Classes/Nasdaq/PhlxOptions/Orders.Itch.v1.91
         Classes/Nasdaq/PhlxOptions/Orders.Itch.v1.92
         Classes/Nasdaq/PhlxOptions/Orders.Itch.v2.1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nasdaq/NsmEquities/NlsPlus.Itch.v3.0
+        run: gradle --quiet :nasdaq-nsmequities-nlsplus-itch-v3-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.NlsPlus.Itch.v3.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/Orders.Ouch.v5.0
+        run: gradle --quiet :nasdaq-nsmequities-orders-ouch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.Orders.Ouch.v5.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/Qbbo.Itch.v2.1
+        run: gradle --quiet :nasdaq-nsmequities-qbbo-itch-v2-1:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.AsciiItch.v2.0
+        run: gradle --quiet :nasdaq-nsmequities-totalview-asciiitch-v2-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v2.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.AsciiItch.v3.0
+        run: gradle --quiet :nasdaq-nsmequities-totalview-asciiitch-v3-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v4.0
+        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v4-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v4.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2017
+        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2017:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2017 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2023
+        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2023:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2023 -Pstrict
+
+      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2026
+        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2026:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2026 -Pstrict
+
+      - name: Test Classes/Nasdaq/NtxEquities/TotalView.Itch.v5.0
+        run: gradle --quiet :nasdaq-ntxequities-totalview-itch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NtxEquities.TotalView.Itch.v5.0 -Pstrict
+
+  build-14:
+    name: Build 14 of 34 (Classes/Nasdaq/PhlxOptions/Otto.Ouch.v3.0.0 to Classes/Nse/NseFo/Broadcast.NnfBcast.v9.50)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nasdaq/PhlxOptions/Otto.Ouch.v3.0.0
         Classes/Nasdaq/PhlxOptions/Quoting.Sqf.v9.0
         Classes/Nasdaq/PhlxOptions/SpreadDepthOfMarket.Glimpse.v2.1
@@ -2103,65 +2201,6 @@ jobs:
         Classes/Nasdaq/Utdf/Output.Utp.v4.1.a
         Classes/Nasdaq/Utp/Input.Utp.v4.0
         Classes/Nasdaq/Utp/Input.Utp.v4.0.a
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Nasdaq/NsmEquities/Orders.Ouch.v5.0
-        run: gradle --quiet :nasdaq-nsmequities-orders-ouch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.Orders.Ouch.v5.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/Qbbo.Itch.v2.1
-        run: gradle --quiet :nasdaq-nsmequities-qbbo-itch-v2-1:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.Qbbo.Itch.v2.1 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.AsciiItch.v2.0
-        run: gradle --quiet :nasdaq-nsmequities-totalview-asciiitch-v2-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v2.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.AsciiItch.v3.0
-        run: gradle --quiet :nasdaq-nsmequities-totalview-asciiitch-v3-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.AsciiItch.v3.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v4.0
-        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v4-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v4.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2017
-        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2017:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2017 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2023
-        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2023:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2023 -Pstrict
-
-      - name: Test Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2026
-        run: gradle --quiet :nasdaq-nsmequities-totalview-itch-v5-0-2026:captureTest -Pcapture=omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2026 -Pstrict
-
-      - name: Test Classes/Nasdaq/NtxEquities/TotalView.Itch.v5.0
-        run: gradle --quiet :nasdaq-ntxequities-totalview-itch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/NtxEquities.TotalView.Itch.v5.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/PsxEquities/TotalView.Itch.v5.0
-        run: gradle --quiet :nasdaq-psxequities-totalview-itch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/PsxEquities.TotalView.Itch.v5.0 -Pstrict
-
-      - name: Test Classes/Nasdaq/Uqdf/Output.Utp.v1.5
-        run: gradle --quiet :nasdaq-uqdf-output-utp-v1-5:captureTest -Pcapture=omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5 -Pstrict
-
-  build-14:
-    name: Build 14 of 33 (Classes/Nasdaq/Utp/Input.Utp.v4.0.b to Classes/Nyse/AmexEquities/IntegratedFeed.Pillar.v2.5.h)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nasdaq/Utp/Input.Utp.v4.0.b
         Classes/Nasdaq/Utp/Input.Utp.v4.0.c
         Classes/Nasdaq/Utp/Snapshot.Utp.v3.0
@@ -2169,6 +2208,22 @@ jobs:
         Classes/Neeq/NeeqSecurities/MulticastMarketData.BjseBinary.v1.1
         Classes/Neeq/NeeqSecurities/OrderEntry.BjseBinary.v1.1
         Classes/Neeq/NeeqSecurities/TcpMarketData.BjseBinary.v1.1
+        Classes/Nextrade/Nextrade/Etp10Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Etp10Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/Etp3Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Etp3Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/Etp5Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Etp5Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/EtpCommon.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/EtpCommon.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/Stock10Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Stock10Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/Stock3Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Stock3Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/Stock5Level.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/Stock5Level.NxtBinary.v2.12
+        Classes/Nextrade/Nextrade/StockCommon.NxtAscii.v2.12
+        Classes/Nextrade/Nextrade/StockCommon.NxtBinary.v2.12
         Classes/Nse/NseCd/DropCopy.NnfDirect.v1.7
         Classes/Nse/NseCd/Mtbt.Tbt.v6.8
         Classes/Nse/NseCd/Mtbt.Tbt.v6.9
@@ -2223,6 +2278,38 @@ jobs:
         Classes/Nse/NseCom/Snapshot.Tbt.v7.0
         Classes/Nse/NseCom/Snapshot.Tbt.v7.1
         Classes/Nse/NseFo/Broadcast.NnfBcast.v9.50
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nasdaq/PsxEquities/TotalView.Itch.v5.0
+        run: gradle --quiet :nasdaq-psxequities-totalview-itch-v5-0:captureTest -Pcapture=omi-data-packets/Nasdaq/PsxEquities.TotalView.Itch.v5.0 -Pstrict
+
+      - name: Test Classes/Nasdaq/Uqdf/Output.Utp.v1.5
+        run: gradle --quiet :nasdaq-uqdf-output-utp-v1-5:captureTest -Pcapture=omi-data-packets/Nasdaq/Uqdf.Output.Utp.v1.5 -Pstrict
+
+  build-15:
+    name: Build 15 of 34 (Classes/Nse/NseFo/Broadcast.NnfBcast.v9.51 to Classes/Nyse/ArcaEquities/IntegratedFeedRequest.Pillar.v2.5.h)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nse/NseFo/Broadcast.NnfBcast.v9.51
         Classes/Nse/NseFo/DropCopy.NnfDc.v3.0
         Classes/Nse/NseFo/Mtbt.Tbt.v6.8
@@ -2284,35 +2371,6 @@ jobs:
         Classes/Nyse/AmexEquities/ImbalancesFeed.Xdp.v2.2.a
         Classes/Nyse/AmexEquities/IntegratedFeed.Pillar.v2.5.g
         Classes/Nyse/AmexEquities/IntegratedFeed.Pillar.v2.5.h
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Nyse/AmexEquities/IntegratedFeed.Pillar.v2.5.g
-        run: gradle --quiet :nyse-amexequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
-
-  build-15:
-    name: Build 15 of 33 (Classes/Nyse/AmexEquities/IntegratedFeed.Xdp.v2.1.g to Classes/Nyse/NyseEquities/Bqt.Xdp.v1.7.a)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nyse/AmexEquities/IntegratedFeed.Xdp.v2.1.g
         Classes/Nyse/AmexEquities/IntegratedFeedRefresh.Pillar.v2.5.g
         Classes/Nyse/AmexEquities/IntegratedFeedRefresh.Pillar.v2.5.h
@@ -2329,6 +2387,10 @@ jobs:
         Classes/Nyse/AmexEquities/Trades.Pillar.v2.6
         Classes/Nyse/AmexEquities/Trades.Pillar.v2.6.a
         Classes/Nyse/AmexEquities/Trades.Xdp.v2.5.e
+        Classes/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.25
+        Classes/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.26
+        Classes/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.27
+        Classes/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.28
         Classes/Nyse/AmexOptions/ComplexFeed.Pillar.v1.0.h
         Classes/Nyse/AmexOptions/ComplexFeed.Xdp.v1.3.a
         Classes/Nyse/AmexOptions/DeepFeed.Pillar.v1.2.l
@@ -2370,6 +2432,71 @@ jobs:
         Classes/Nyse/ArcaEquities/IntegratedFeedRefresh.Pillar.v2.5.h
         Classes/Nyse/ArcaEquities/IntegratedFeedRequest.Pillar.v2.5.g
         Classes/Nyse/ArcaEquities/IntegratedFeedRequest.Pillar.v2.5.h
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nyse/AmexEquities/IntegratedFeed.Pillar.v2.5.g
+        run: gradle --quiet :nyse-amexequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/AmexEquities/IntegratedFeed.Xdp.v2.1.g
+        run: gradle --quiet :nyse-amexequities-integratedfeed-xdp-v2-1-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeed.Xdp.v2.1.g -Pstrict
+
+      - name: Test Classes/Nyse/AmexEquities/IntegratedFeedRefresh.Pillar.v2.5.g
+        run: gradle --quiet :nyse-amexequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/AmexEquities/OpenBook.Aggregated.Xdp.v2.1.d
+        run: gradle --quiet :nyse-amexequities-openbook-aggregated-xdp-v2-1-d:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d -Pstrict
+
+      - name: Test Classes/Nyse/AmexEquities/OpenBook.Ultra.v2.1.b
+        run: gradle --quiet :nyse-amexequities-openbook-ultra-v2-1-b:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.OpenBook.Ultra.v2.1.b -Pstrict
+
+      - name: Test Classes/Nyse/AmexOptions/ComplexFeed.Xdp.v1.3.a
+        run: gradle --quiet :nyse-amexoptions-complexfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.ComplexFeed.Xdp.v1.3.a -Pstrict
+
+      - name: Test Classes/Nyse/AmexOptions/DeepFeed.Pillar.v1.2.m
+        run: gradle --quiet :nyse-amexoptions-deepfeed-pillar-v1-2-m:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.DeepFeed.Pillar.v1.2.m -Pstrict
+
+      - name: Test Classes/Nyse/AmexOptions/DeepFeed.Xdp.v1.3.a
+        run: gradle --quiet :nyse-amexoptions-deepfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.DeepFeed.Xdp.v1.3.a -Pstrict
+
+      - name: Test Classes/Nyse/AmexOptions/TopFeed.Pillar.v1.2.k
+        run: gradle --quiet :nyse-amexoptions-topfeed-pillar-v1-2-k:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k -Pstrict
+
+      - name: Test Classes/Nyse/AmexOptions/TopFeed.Xdp.v1.3.a
+        run: gradle --quiet :nyse-amexoptions-topfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.TopFeed.Xdp.v1.3.a -Pstrict
+
+      - name: Test Classes/Nyse/ArcaEquities/Bbo.Xdp.v2.4.c
+        run: gradle --quiet :nyse-arcaequities-bbo-xdp-v2-4-c:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.Bbo.Xdp.v2.4.c -Pstrict
+
+      - name: Test Classes/Nyse/ArcaEquities/IntegratedFeed.Pillar.v2.5.g
+        run: gradle --quiet :nyse-arcaequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/ArcaEquities/IntegratedFeedRefresh.Pillar.v2.5.g
+        run: gradle --quiet :nyse-arcaequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
+
+  build-16:
+    name: Build 16 of 34 (Classes/Nyse/ArcaEquities/IntegratedFeedRetransmission.Pillar.v2.5.g to Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.1)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nyse/ArcaEquities/IntegratedFeedRetransmission.Pillar.v2.5.g
         Classes/Nyse/ArcaEquities/IntegratedFeedRetransmission.Pillar.v2.5.h
         Classes/Nyse/ArcaEquities/IntegratedFeedStockSummary.Pillar.v2.5.g
@@ -2377,6 +2504,10 @@ jobs:
         Classes/Nyse/ArcaEquities/Trades.Pillar.v2.6
         Classes/Nyse/ArcaEquities/Trades.Pillar.v2.6.a
         Classes/Nyse/ArcaEquities/Trades.Xdp.v2.5.e
+        Classes/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.25
+        Classes/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.26
+        Classes/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.27
+        Classes/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.28
         Classes/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.d
         Classes/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.h
         Classes/Nyse/ArcaOptions/ComplexFeed.Xdp.v1.3.a
@@ -2435,104 +2566,6 @@ jobs:
         Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v6.0
         Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v6.1
         Classes/Nyse/NyseEquities/Bqt.Xdp.v1.7.a
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Nyse/AmexEquities/IntegratedFeed.Xdp.v2.1.g
-        run: gradle --quiet :nyse-amexequities-integratedfeed-xdp-v2-1-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeed.Xdp.v2.1.g -Pstrict
-
-      - name: Test Classes/Nyse/AmexEquities/IntegratedFeedRefresh.Pillar.v2.5.g
-        run: gradle --quiet :nyse-amexequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/AmexEquities/OpenBook.Aggregated.Xdp.v2.1.d
-        run: gradle --quiet :nyse-amexequities-openbook-aggregated-xdp-v2-1-d:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d -Pstrict
-
-      - name: Test Classes/Nyse/AmexEquities/OpenBook.Ultra.v2.1.b
-        run: gradle --quiet :nyse-amexequities-openbook-ultra-v2-1-b:captureTest -Pcapture=omi-data-packets/Nyse/AmexEquities.OpenBook.Ultra.v2.1.b -Pstrict
-
-      - name: Test Classes/Nyse/AmexOptions/ComplexFeed.Xdp.v1.3.a
-        run: gradle --quiet :nyse-amexoptions-complexfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.ComplexFeed.Xdp.v1.3.a -Pstrict
-
-      - name: Test Classes/Nyse/AmexOptions/DeepFeed.Pillar.v1.2.m
-        run: gradle --quiet :nyse-amexoptions-deepfeed-pillar-v1-2-m:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.DeepFeed.Pillar.v1.2.m -Pstrict
-
-      - name: Test Classes/Nyse/AmexOptions/DeepFeed.Xdp.v1.3.a
-        run: gradle --quiet :nyse-amexoptions-deepfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.DeepFeed.Xdp.v1.3.a -Pstrict
-
-      - name: Test Classes/Nyse/AmexOptions/TopFeed.Pillar.v1.2.k
-        run: gradle --quiet :nyse-amexoptions-topfeed-pillar-v1-2-k:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k -Pstrict
-
-      - name: Test Classes/Nyse/AmexOptions/TopFeed.Xdp.v1.3.a
-        run: gradle --quiet :nyse-amexoptions-topfeed-xdp-v1-3-a:captureTest -Pcapture=omi-data-packets/Nyse/AmexOptions.TopFeed.Xdp.v1.3.a -Pstrict
-
-      - name: Test Classes/Nyse/ArcaEquities/Bbo.Xdp.v2.4.c
-        run: gradle --quiet :nyse-arcaequities-bbo-xdp-v2-4-c:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.Bbo.Xdp.v2.4.c -Pstrict
-
-      - name: Test Classes/Nyse/ArcaEquities/IntegratedFeed.Pillar.v2.5.g
-        run: gradle --quiet :nyse-arcaequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/ArcaEquities/IntegratedFeedRefresh.Pillar.v2.5.g
-        run: gradle --quiet :nyse-arcaequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/ArcaEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.h
-        run: gradle --quiet :nyse-arcaoptions-complexfeed-pillar-v1-0-h:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.ComplexFeed.Pillar.v1.0.h -Pstrict
-
-      - name: Test Classes/Nyse/ArcaOptions/DeepFeed.Pillar.v1.2.m
-        run: gradle --quiet :nyse-arcaoptions-deepfeed-pillar-v1-2-m:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m -Pstrict
-
-      - name: Test Classes/Nyse/ArcaOptions/TopFeed.Pillar.v1.2.c
-        run: gradle --quiet :nyse-arcaoptions-topfeed-pillar-v1-2-c:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.TopFeed.Pillar.v1.2.c -Pstrict
-
-      - name: Test Classes/Nyse/NationalEquities/Bbo.Pillar.v2.5.d
-        run: gradle --quiet :nyse-nationalequities-bbo-pillar-v2-5-d:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d -Pstrict
-
-      - name: Test Classes/Nyse/NationalEquities/IntegratedFeed.Pillar.v2.5.g
-        run: gradle --quiet :nyse-nationalequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/NationalEquities/IntegratedFeedStockSummary.Pillar.v2.5.g
-        run: gradle --quiet :nyse-nationalequities-integratedfeedstocksummary-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.IntegratedFeedStockSummary.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/NationalEquities/Trades.Pillar.v2.6
-        run: gradle --quiet :nyse-nationalequities-trades-pillar-v2-6:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6 -Pstrict
-
-      - name: Test Classes/Nyse/NyseBonds/DepthOfBook.Abp.v4.01.b
-        run: gradle --quiet :nyse-nysebonds-depthofbook-abp-v4-01-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/Bbo.Pillar.v2.5.b
-        run: gradle --quiet :nyse-nyseequities-bbo-pillar-v2-5-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/Bbo.Xdp.v2.4.g
-        run: gradle --quiet :nyse-nyseequities-bbo-xdp-v2-4-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v5.17
-        run: gradle --quiet :nyse-nyseequities-binarygateway-pillarstream-v5-17:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v5.17 -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v6.0
-        run: gradle --quiet :nyse-nyseequities-binarygateway-pillarstream-v6-0:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0 -Pstrict
-
-  build-16:
-    name: Build 16 of 33 (Classes/Nyse/NyseEquities/Bqt.Xdp.v2.1.a to Classes/OtcMarkets/Overnight/Retransmission.Link.v1.0)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nyse/NyseEquities/Bqt.Xdp.v2.1.a
         Classes/Nyse/NyseEquities/Bqt.Xdp.v2.4.a
         Classes/Nyse/NyseEquities/Bqt.Xdp.v2.4.b
@@ -2586,6 +2619,101 @@ jobs:
         Classes/Nyse/TexasEquities/Bqt.Xdp.v2.4.b
         Classes/Nyse/TexasEquities/Bqt.Xdp.v2.4.c
         Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.h
+        run: gradle --quiet :nyse-arcaoptions-complexfeed-pillar-v1-0-h:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.ComplexFeed.Pillar.v1.0.h -Pstrict
+
+      - name: Test Classes/Nyse/ArcaOptions/DeepFeed.Pillar.v1.2.m
+        run: gradle --quiet :nyse-arcaoptions-deepfeed-pillar-v1-2-m:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m -Pstrict
+
+      - name: Test Classes/Nyse/ArcaOptions/TopFeed.Pillar.v1.2.c
+        run: gradle --quiet :nyse-arcaoptions-topfeed-pillar-v1-2-c:captureTest -Pcapture=omi-data-packets/Nyse/ArcaOptions.TopFeed.Pillar.v1.2.c -Pstrict
+
+      - name: Test Classes/Nyse/NationalEquities/Bbo.Pillar.v2.5.d
+        run: gradle --quiet :nyse-nationalequities-bbo-pillar-v2-5-d:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.Bbo.Pillar.v2.5.d -Pstrict
+
+      - name: Test Classes/Nyse/NationalEquities/IntegratedFeed.Pillar.v2.5.g
+        run: gradle --quiet :nyse-nationalequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/NationalEquities/IntegratedFeedStockSummary.Pillar.v2.5.g
+        run: gradle --quiet :nyse-nationalequities-integratedfeedstocksummary-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.IntegratedFeedStockSummary.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/NationalEquities/Trades.Pillar.v2.6
+        run: gradle --quiet :nyse-nationalequities-trades-pillar-v2-6:captureTest -Pcapture=omi-data-packets/Nyse/NationalEquities.Trades.Pillar.v2.6 -Pstrict
+
+      - name: Test Classes/Nyse/NyseBonds/DepthOfBook.Abp.v4.01.b
+        run: gradle --quiet :nyse-nysebonds-depthofbook-abp-v4-01-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseBonds.DepthOfBook.Abp.v4.01.b -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/Bbo.Pillar.v2.5.b
+        run: gradle --quiet :nyse-nyseequities-bbo-pillar-v2-5-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bbo.Pillar.v2.5.b -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/Bbo.Xdp.v2.4.g
+        run: gradle --quiet :nyse-nyseequities-bbo-xdp-v2-4-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bbo.Xdp.v2.4.g -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v5.17
+        run: gradle --quiet :nyse-nyseequities-binarygateway-pillarstream-v5-17:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v5.17 -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/BinaryGateway.PillarStream.v6.0
+        run: gradle --quiet :nyse-nyseequities-binarygateway-pillarstream-v6-0:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.BinaryGateway.PillarStream.v6.0 -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/Bqt.Xdp.v2.1.a
+        run: gradle --quiet :nyse-nyseequities-bqt-xdp-v2-1-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/DepthFeed.Pillar.v1.1
+        run: gradle --quiet :nyse-nyseequities-depthfeed-pillar-v1-1:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1 -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/ImbalancesFeed.Xdp.v2.1.f
+        run: gradle --quiet :nyse-nyseequities-imbalancesfeed-xdp-v2-1-f:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.1.f -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/ImbalancesFeed.Xdp.v2.2.a
+        run: gradle --quiet :nyse-nyseequities-imbalancesfeed-xdp-v2-2-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Pillar.v2.5.g
+        run: gradle --quiet :nyse-nyseequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Xdp.v2.1.g
+        run: gradle --quiet :nyse-nyseequities-integratedfeed-xdp-v2-1-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Xdp.v2.3.a
+        run: gradle --quiet :nyse-nyseequities-integratedfeed-xdp-v2-3-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/IntegratedFeedRefresh.Pillar.v2.5.g
+        run: gradle --quiet :nyse-nyseequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/IntegratedFeedRetransmission.Pillar.v2.5.g
+        run: gradle --quiet :nyse-nyseequities-integratedfeedretransmission-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeedRetransmission.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/OpenBook.Aggregated.Xdp.v2.1.d
+        run: gradle --quiet :nyse-nyseequities-openbook-aggregated-xdp-v2-1-d:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.OpenBook.Aggregated.Xdp.v2.1.d -Pstrict
+
+      - name: Test Classes/Nyse/NyseEquities/OpenBook.Ultra.v2.1.b
+        run: gradle --quiet :nyse-nyseequities-openbook-ultra-v2-1-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.OpenBook.Ultra.v2.1.b -Pstrict
+
+  build-17:
+    name: Build 17 of 34 (Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.6 to Classes/Taifex/TaifexDerivatives/DropCopy.Tmp.v2.18.7)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.6
         Classes/Nyse/TexasEquities/DepthFeed.Pillar.v1.7
         Classes/Nyse/TexasEquities/DepthFeedRefresh.Pillar.v1.1
@@ -2655,74 +2783,6 @@ jobs:
         Classes/OtcMarkets/MoonAts/TopOfBook.Link.v1.3
         Classes/OtcMarkets/Overnight/DepthOfBook.Link.v1.0
         Classes/OtcMarkets/Overnight/Retransmission.Link.v1.0
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Nyse/NyseEquities/Bqt.Xdp.v2.1.a
-        run: gradle --quiet :nyse-nyseequities-bqt-xdp-v2-1-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.Bqt.Xdp.v2.1.a -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/DepthFeed.Pillar.v1.1
-        run: gradle --quiet :nyse-nyseequities-depthfeed-pillar-v1-1:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.DepthFeed.Pillar.v1.1 -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/ImbalancesFeed.Xdp.v2.1.f
-        run: gradle --quiet :nyse-nyseequities-imbalancesfeed-xdp-v2-1-f:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.1.f -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/ImbalancesFeed.Xdp.v2.2.a
-        run: gradle --quiet :nyse-nyseequities-imbalancesfeed-xdp-v2-2-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.ImbalancesFeed.Xdp.v2.2.a -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Pillar.v2.5.g
-        run: gradle --quiet :nyse-nyseequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Xdp.v2.1.g
-        run: gradle --quiet :nyse-nyseequities-integratedfeed-xdp-v2-1-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.1.g -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/IntegratedFeed.Xdp.v2.3.a
-        run: gradle --quiet :nyse-nyseequities-integratedfeed-xdp-v2-3-a:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeed.Xdp.v2.3.a -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/IntegratedFeedRefresh.Pillar.v2.5.g
-        run: gradle --quiet :nyse-nyseequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/IntegratedFeedRetransmission.Pillar.v2.5.g
-        run: gradle --quiet :nyse-nyseequities-integratedfeedretransmission-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.IntegratedFeedRetransmission.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/OpenBook.Aggregated.Xdp.v2.1.d
-        run: gradle --quiet :nyse-nyseequities-openbook-aggregated-xdp-v2-1-d:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.OpenBook.Aggregated.Xdp.v2.1.d -Pstrict
-
-      - name: Test Classes/Nyse/NyseEquities/OpenBook.Ultra.v2.1.b
-        run: gradle --quiet :nyse-nyseequities-openbook-ultra-v2-1-b:captureTest -Pcapture=omi-data-packets/Nyse/NyseEquities.OpenBook.Ultra.v2.1.b -Pstrict
-
-      - name: Test Classes/Nyse/TexasEquities/IntegratedFeed.Pillar.v2.5.g
-        run: gradle --quiet :nyse-texasequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/Nyse/TexasEquities/IntegratedFeedRefresh.Pillar.v2.5.g
-        run: gradle --quiet :nyse-texasequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/TexasEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
-
-      - name: Test Classes/OtcMarkets/LinkAts/Multicast.Link.v4.3
-        run: gradle --quiet :otcmarkets-linkats-multicast-link-v4-3:captureTest -Pcapture=omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3 -Pstrict
-
-  build-17:
-    name: Build 17 of 33 (Classes/OtcMarkets/Overnight/TopOfBook.Link.v1.0 to Flyweights/Aquis/AquisEquities/Replay.Amd.v2.4.2)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/OtcMarkets/Overnight/TopOfBook.Link.v1.0
         Classes/Pse/PseEquities/BasicWithLastSale.Itch.v2.3
         Classes/Pse/PseEquities/Index.Itch.v2.3
@@ -2759,6 +2819,7 @@ jobs:
         Classes/Siac/Opra/Output.Obi.v4.0
         Classes/Siac/Opra/Output.Obi.v6.1
         Classes/Siac/Opra/Output.Obi.v6.2
+        Classes/Siac/Opra/Output.Obi.v6.3.Hft
         Classes/Siac/Opra/Output.Obi.v6.3.a
         Classes/Siac/Opra/Output.Obi.v6.4.c
         Classes/Six/SixSwissExchange/Snapshot.Glimpse.v1.24.0
@@ -2775,6 +2836,62 @@ jobs:
         Classes/Taifex/TaifexDerivatives/ClearingMember.Tmp.v2.18.7
         Classes/Taifex/TaifexDerivatives/ClearingMember.Tmp.v2.18.8
         Classes/Taifex/TaifexDerivatives/DropCopy.Tmp.v2.18.7
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Nyse/TexasEquities/IntegratedFeed.Pillar.v2.5.g
+        run: gradle --quiet :nyse-texasequities-integratedfeed-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/TexasEquities.IntegratedFeed.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/Nyse/TexasEquities/IntegratedFeedRefresh.Pillar.v2.5.g
+        run: gradle --quiet :nyse-texasequities-integratedfeedrefresh-pillar-v2-5-g:captureTest -Pcapture=omi-data-packets/Nyse/TexasEquities.IntegratedFeedRefresh.Pillar.v2.5.g -Pstrict
+
+      - name: Test Classes/OtcMarkets/LinkAts/Multicast.Link.v4.3
+        run: gradle --quiet :otcmarkets-linkats-multicast-link-v4-3:captureTest -Pcapture=omi-data-packets/OtcMarkets/LinkAts.Multicast.Link.v4.3 -Pstrict
+
+      - name: Test Classes/Siac/Cqs/Output.Cta.v1.91
+        run: gradle --quiet :siac-cqs-output-cta-v1-91:captureTest -Pcapture=omi-data-packets/Siac/Cqs.Output.Cta.v1.91 -Pstrict
+
+      - name: Test Classes/Siac/Cqs/Output.Cta.v2.10.a
+        run: gradle --quiet :siac-cqs-output-cta-v2-10-a:captureTest -Pcapture=omi-data-packets/Siac/Cqs.Output.Cta.v2.10.a -Pstrict
+
+      - name: Test Classes/Siac/Cts/Output.Cta.v1.91
+        run: gradle --quiet :siac-cts-output-cta-v1-91:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v1.91 -Pstrict
+
+      - name: Test Classes/Siac/Cts/Output.Cta.v2.10
+        run: gradle --quiet :siac-cts-output-cta-v2-10:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.10 -Pstrict
+
+      - name: Test Classes/Siac/Cts/Output.Cta.v2.11.b
+        run: gradle --quiet :siac-cts-output-cta-v2-11-b:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.11.b -Pstrict
+
+      - name: Test Classes/Siac/Cts/Output.Cta.v2.9
+        run: gradle --quiet :siac-cts-output-cta-v2-9:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.9 -Pstrict
+
+      - name: Test Classes/Siac/Opra/Output.Obi.v6.2
+        run: gradle --quiet :siac-opra-output-obi-v6-2:captureTest -Pcapture=omi-data-packets/Siac/Opra.Output.Obi.v6.2 -Pstrict
+
+  build-18:
+    name: Build 18 of 34 (Classes/Taifex/TaifexDerivatives/DropCopy.Tmp.v2.18.8 to Flyweights/Biva/BivaEquities/Basic.Itch.v1.12)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Classes/Taifex/TaifexDerivatives/DropCopy.Tmp.v2.18.8
         Classes/Taifex/TaifexDerivatives/OrderEntry.Tmp.v2.18.7
         Classes/Taifex/TaifexDerivatives/OrderEntry.Tmp.v2.18.8
@@ -2845,59 +2962,6 @@ jobs:
         Flyweights/Aquis/AquisEquities/RealTime.Amd.v4.1
         Flyweights/Aquis/AquisEquities/RealTime.Amd.v4.2
         Flyweights/Aquis/AquisEquities/Replay.Amd.v2.4.2
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-      - name: Clone Omi Data
-        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
-
-      - name: Test Classes/Siac/Cqs/Output.Cta.v1.91
-        run: gradle --quiet :siac-cqs-output-cta-v1-91:captureTest -Pcapture=omi-data-packets/Siac/Cqs.Output.Cta.v1.91 -Pstrict
-
-      - name: Test Classes/Siac/Cqs/Output.Cta.v2.10.a
-        run: gradle --quiet :siac-cqs-output-cta-v2-10-a:captureTest -Pcapture=omi-data-packets/Siac/Cqs.Output.Cta.v2.10.a -Pstrict
-
-      - name: Test Classes/Siac/Cts/Output.Cta.v1.91
-        run: gradle --quiet :siac-cts-output-cta-v1-91:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v1.91 -Pstrict
-
-      - name: Test Classes/Siac/Cts/Output.Cta.v2.10
-        run: gradle --quiet :siac-cts-output-cta-v2-10:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.10 -Pstrict
-
-      - name: Test Classes/Siac/Cts/Output.Cta.v2.11.b
-        run: gradle --quiet :siac-cts-output-cta-v2-11-b:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.11.b -Pstrict
-
-      - name: Test Classes/Siac/Cts/Output.Cta.v2.9
-        run: gradle --quiet :siac-cts-output-cta-v2-9:captureTest -Pcapture=omi-data-packets/Siac/Cts.Output.Cta.v2.9 -Pstrict
-
-      - name: Test Classes/Siac/Opra/Output.Obi.v6.2
-        run: gradle --quiet :siac-opra-output-obi-v6-2:captureTest -Pcapture=omi-data-packets/Siac/Opra.Output.Obi.v6.2 -Pstrict
-
-      - name: Test Classes/Tmx/Mx/SolaMulticast.Hsvf.v1.14.1
-        run: gradle --quiet :tmx-mx-solamulticast-hsvf-v1-14-1:captureTest -Pcapture=omi-data-packets/Tmx/Mx.SolaMulticast.Hsvf.v1.14.1 -Pstrict
-
-      - name: Test Classes/Txse/TxseEquities/Seed.Rake.v1.0
-        run: gradle --quiet :txse-txseequities-seed-rake-v1-0:captureTest -Pcapture=omi-data-packets/Txse/TxseEquities.Seed.Rake.v1.0 -Pstrict
-
-  build-18:
-    name: Build 18 of 33 (Flyweights/Aquis/AquisEquities/Replay.Amd.v2.5 to Flyweights/Bmv/BmvMarketData/Snapshot.Intra.v1.1)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Aquis/AquisEquities/Replay.Amd.v2.5
         Flyweights/Aquis/AquisEquities/Replay.Amd.v4.0
         Flyweights/Aquis/AquisEquities/Replay.Amd.v4.1
@@ -2921,6 +2985,13 @@ jobs:
         Flyweights/Asx/AsxDerivatives/Ntp.Itch.v1.05
         Flyweights/Asx/AsxDerivatives/T24.Itch.v1.13
         Flyweights/Asx/AsxDerivatives/T24.Itch.v1.14
+        Flyweights/Asx/AsxSecurities/Mdf.Itch.v1.0
+        Flyweights/Asx/AsxSecurities/Trade.Itch.v2.0
+        Flyweights/Asx/AsxSecurities/Trade.Itch.v3.1
+        Flyweights/Asx/AsxSecurities/Trade.Itch.v3.4
+        Flyweights/Asx/AsxSecurities/Trade.Ouch.v2.0
+        Flyweights/Asx/AsxSecurities/Trade.Ouch.v3.6
+        Flyweights/Asx/AsxSecurities/Trade.Ouch.v4.0
         Flyweights/Athex/AthexDerivatives/RealTime.Ids.v5.2
         Flyweights/Athex/AthexSecurities/RealTime.Ids.v5.2
         Flyweights/Athex/Oasis/ControlChannel.Iocp.v5.1
@@ -2940,7 +3011,41 @@ jobs:
         Flyweights/B3/B3Derivatives/BinaryUmdf.Sbe.v2.3
         Flyweights/Bist/BorsaIstanbul/GeniumInet.Glimpse.v2.7
         Flyweights/Bist/BorsaIstanbul/GeniumInet.Itch.v21.12
+        Flyweights/Bist/BorsaIstanbul/GeniumInet.Ouch.v2025.0206
+        Flyweights/Bist/BorsaIstanbul/GeniumInet.Ouch.v2026.0917
         Flyweights/Biva/BivaEquities/Basic.Itch.v1.12
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+      - name: Clone Omi Data
+        run: git clone --depth=1 https://github.com/Open-Markets-Initiative/omi-data-packets.git
+
+      - name: Test Classes/Tmx/Mx/SolaMulticast.Hsvf.v1.14.1
+        run: gradle --quiet :tmx-mx-solamulticast-hsvf-v1-14-1:captureTest -Pcapture=omi-data-packets/Tmx/Mx.SolaMulticast.Hsvf.v1.14.1 -Pstrict
+
+      - name: Test Classes/Txse/TxseEquities/Seed.Rake.v1.0
+        run: gradle --quiet :txse-txseequities-seed-rake-v1-0:captureTest -Pcapture=omi-data-packets/Txse/TxseEquities.Seed.Rake.v1.0 -Pstrict
+
+  build-19:
+    name: Build 19 of 34 (Flyweights/Biva/BivaEquities/Index.Itch.v1.12 to Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Pitch.v2.41.87)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Biva/BivaEquities/Index.Itch.v1.12
         Flyweights/Biva/BivaEquities/LastSale.Itch.v1.12
         Flyweights/Biva/BivaEquities/News.Itch.v1.12
@@ -3020,29 +3125,6 @@ jobs:
         Flyweights/Bmv/BmvMarketData/Product9.Intra.v1.1
         Flyweights/Bmv/BmvMarketData/Replay.Intra.v1.1
         Flyweights/Bmv/BmvMarketData/Snapshot.Intra.v1.1
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-19:
-    name: Build 19 of 33 (Flyweights/Box/BoxOptions/BinaryMulticast.BoxBinary.v1.0 to Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.64)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Box/BoxOptions/BinaryMulticast.BoxBinary.v1.0
         Flyweights/Box/BoxOptions/BinaryRetransmission.BoxBinary.v1.0
         Flyweights/Box/BoxOptions/SolaMulticast.Hsvf.v1.5
@@ -3086,6 +3168,29 @@ jobs:
         Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Pitch.v2.41.64
         Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Pitch.v2.41.66
         Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Pitch.v2.41.87
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-20:
+    name: Build 20 of 34 (Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Spin.v2.41.66 to Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.18)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Spin.v2.41.66
         Flyweights/Cboe/ByxEquities/MulticastDepthOfBook.Spin.v2.41.87
         Flyweights/Cboe/ByxEquities/SummaryDepth.Csdp.v1.0.10
@@ -3165,29 +3270,6 @@ jobs:
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.39.4
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.29
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.64
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-20:
-    name: Build 20 of 33 (Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.66 to Flyweights/Cboe/EdgxEquities/BinaryOrderEntry.Boe3.v1.0.18)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.66
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.76
         Flyweights/Cboe/C1Options/MulticastDepthOfBook.Pitch.v2.41.80
@@ -3231,6 +3313,29 @@ jobs:
         Flyweights/Cboe/CboeEurope/TradeReporting.Boe.v2.0.24
         Flyweights/Cboe/CboeEurope/TradeReporting.Boe.v2.0.40
         Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.18
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-21:
+    name: Build 21 of 34 (Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.30 to Flyweights/Cboe/GapRequestProxy.Pitch.v1)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.30
         Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.32
         Flyweights/Cboe/CedxDerivatives/BinaryOrderEntry.Boe.v2.6
@@ -3310,29 +3415,6 @@ jobs:
         Flyweights/Cboe/EdgxEquities/BinaryOrderEntry.Boe.v2.4.57
         Flyweights/Cboe/EdgxEquities/BinaryOrderEntry.Boe3.v1.0.14
         Flyweights/Cboe/EdgxEquities/BinaryOrderEntry.Boe3.v1.0.18
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-21:
-    name: Build 21 of 33 (Flyweights/Cboe/EdgxEquities/LastSale.AsciiPitch.v1.2.4 to Flyweights/Coinbase/CoinbaseDerivatives/OrdersApi.Sbe.v1.9)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Cboe/EdgxEquities/LastSale.AsciiPitch.v1.2.4
         Flyweights/Cboe/EdgxEquities/MulticastDepthOfBook.Pitch.v2.41.29
         Flyweights/Cboe/EdgxEquities/MulticastDepthOfBook.Pitch.v2.41.64
@@ -3375,6 +3457,29 @@ jobs:
         Flyweights/Cboe/EdgxOptions/MulticastTop.Spin.v1.2.54
         Flyweights/Cboe/EdgxOptions/MulticastTop.Spin.v1.2.64
         Flyweights/Cboe/GapRequestProxy.Pitch.v1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-22:
+    name: Build 22 of 34 (Flyweights/Cboe/MatchNow/GapRequestProxy.Pitch.v1.0.13 to Flyweights/Eurex/T7/Eobi.Fbe.v5.0)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Cboe/MatchNow/GapRequestProxy.Pitch.v1.0.13
         Flyweights/Cboe/MatchNow/GapRequestProxy.Pitch.v1.0.14
         Flyweights/Cboe/MatchNow/MulticastTrades.Pitch.v1.0.13
@@ -3404,6 +3509,7 @@ jobs:
         Flyweights/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.16
         Flyweights/Cboe/TitaniumConsolidated/TcpOneEquities.CboeOne.v1.4.19
         Flyweights/CixAts/CixAspen/MarketDataFeed.Aspen.v1.4
+        Flyweights/CixAts/CixAspen/Snapshot.TcpOut.v1.1
         Flyweights/Cme/BrokerTec/iLink3.Sbe.v8.2
         Flyweights/Cme/BrokerTec/iLink3.Sbe.v8.3
         Flyweights/Cme/BrokerTec/iLink3.Sbe.v8.4
@@ -3441,6 +3547,8 @@ jobs:
         Flyweights/Cme/Globex/iLink3.Sbe.v8.7
         Flyweights/Cme/Globex/iLink3.Sbe.v8.8
         Flyweights/Cme/Globex/iLink3.Sbe.v8.9
+        Flyweights/Cnsx/Cse/Multicast.Mmd.v2.8
+        Flyweights/Cnsx/Cse/Retransmission.Mmd.v2.8
         Flyweights/Cnsx/Cse2/Multicast.Mmd.v1.6
         Flyweights/Cnsx/Cse2/Retransmission.Mmd.v1.6
         Flyweights/Coinbase/CoinbaseDerivatives/MarketDataApi.Sbe.v1.10
@@ -3455,29 +3563,6 @@ jobs:
         Flyweights/Coinbase/CoinbaseDerivatives/OrdersApi.Sbe.v1.7
         Flyweights/Coinbase/CoinbaseDerivatives/OrdersApi.Sbe.v1.8
         Flyweights/Coinbase/CoinbaseDerivatives/OrdersApi.Sbe.v1.9
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-22:
-    name: Build 22 of 33 (Flyweights/Coinbase/CoinbaseDerivatives/Session.Tcp.v1.2 to Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.31)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Coinbase/CoinbaseDerivatives/Session.Tcp.v1.2
         Flyweights/Coinbase/Deribit/MarketDataApi.Sbe.v0.1
         Flyweights/Coinbase/Deribit/MarketDataApi.Sbe.v1.0
@@ -3516,6 +3601,29 @@ jobs:
         Flyweights/Eurex/T7/Eobi.Fbe.v3.0
         Flyweights/Eurex/T7/Eobi.Fbe.v4.0
         Flyweights/Eurex/T7/Eobi.Fbe.v5.0
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-23:
+    name: Build 23 of 34 (Flyweights/Eurex/T7/Eobi.Fbe.v6.0 to Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.25)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Eurex/T7/Eobi.Fbe.v6.0
         Flyweights/Eurex/T7/Eobi.Fbe.v6.1
         Flyweights/Eurex/T7/Eobi.Fbe.v7.0
@@ -3600,29 +3708,6 @@ jobs:
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.29
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.30
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.31
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-23:
-    name: Build 23 of 33 (Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.33 to Flyweights/Hkex/HkexDerivatives/Premium.Omd.v1.49)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.33
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.35
         Flyweights/Euronext/Optiq/MarketDataGateway.Sbe.v5.36
@@ -3660,6 +3745,29 @@ jobs:
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.23
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.24
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.25
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-24:
+    name: Build 24 of 34 (Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.28 to Flyweights/Hkex/HkexSecurities/CombinedRefresh.Omd.v1.47)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.28
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.29
         Flyweights/Euronext/Optiq/OrderEntryGateway.Sbe.v5.30
@@ -3745,29 +3853,6 @@ jobs:
         Flyweights/Hkex/HkexDerivatives/LiteRetrans.Omd.v2.3
         Flyweights/Hkex/HkexDerivatives/Premium.Omd.v1.47
         Flyweights/Hkex/HkexDerivatives/Premium.Omd.v1.49
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-24:
-    name: Build 24 of 33 (Flyweights/Hkex/HkexDerivatives/Premium.Omd.v2.0 to Flyweights/Jnx/JnxBonds/Pts.Ouch.v1.4)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Hkex/HkexDerivatives/Premium.Omd.v2.0
         Flyweights/Hkex/HkexDerivatives/Premium.Omd.v2.2
         Flyweights/Hkex/HkexDerivatives/Premium.Omd.v2.3
@@ -3804,6 +3889,29 @@ jobs:
         Flyweights/Hkex/HkexSecurities/CombinedRefresh.Omd.v1.45
         Flyweights/Hkex/HkexSecurities/CombinedRefresh.Omd.v1.46
         Flyweights/Hkex/HkexSecurities/CombinedRefresh.Omd.v1.47
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-25:
+    name: Build 25 of 34 (Flyweights/Hkex/HkexSecurities/CombinedRetrans.Omd.v1.44 to Flyweights/Lme/LmeSelect/Level1Retransmission.LmeSource.v4.18)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Hkex/HkexSecurities/CombinedRetrans.Omd.v1.44
         Flyweights/Hkex/HkexSecurities/CombinedRetrans.Omd.v1.45
         Flyweights/Hkex/HkexSecurities/CombinedRetrans.Omd.v1.46
@@ -3886,33 +3994,11 @@ jobs:
         Flyweights/Iex/IexOptions/Session.Sbe.v1.01
         Flyweights/Imperative/IntelligentCross/DepthOfBook.Aspen.v1.11
         Flyweights/Imperative/IntelligentCross/DepthOfBook.Aspen.v1.13
+        Flyweights/Imperative/IntelligentCross/Snapshot.Aspen.v1.08
         Flyweights/Jnx/JnxBonds/Pts.Glimpse.v2.01
         Flyweights/Jnx/JnxBonds/Pts.Itch.v1.2
         Flyweights/Jnx/JnxBonds/Pts.Itch.v2.02
         Flyweights/Jnx/JnxBonds/Pts.Ouch.v1.4
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-25:
-    name: Build 25 of 33 (Flyweights/Jnx/JnxBonds/Pts.Ouch.v2.01 to Flyweights/Lseg/TradeEcho/Mifid2PostTrade.Gtp.v27.2.2)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Jnx/JnxBonds/Pts.Ouch.v2.01
         Flyweights/Jnx/JnxEquities/Pts.Glimpse.v1.3
         Flyweights/Jnx/JnxEquities/Pts.Glimpse.v2.01
@@ -3947,6 +4033,29 @@ jobs:
         Flyweights/Lme/LmeSelect/DrSignal.LmeSource.v4.18
         Flyweights/Lme/LmeSelect/Level1.LmeSource.v4.18
         Flyweights/Lme/LmeSelect/Level1Retransmission.LmeSource.v4.18
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-26:
+    name: Build 26 of 34 (Flyweights/Lme/LmeSelect/Level1Snapshot.LmeSource.v4.18 to Flyweights/Ltse/LtseEquities/MemoirTopOfBook.Sbe.v1.3)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Lme/LmeSelect/Level1Snapshot.LmeSource.v4.18
         Flyweights/Lme/LmeSelect/Level2.LmeSource.v4.18
         Flyweights/Lme/LmeSelect/Level2Retransmission.LmeSource.v4.18
@@ -4027,6 +4136,7 @@ jobs:
         Flyweights/Lseg/Millennium/NativeTradingGateway.Ntgi.v21.3
         Flyweights/Lseg/Millennium/NativeTradingGatewayRecovery.Ntgi.v21.2
         Flyweights/Lseg/Millennium/NativeTradingGatewayRecovery.Ntgi.v21.3
+        Flyweights/Lseg/NdfMatching/MarketData.Sbe.v1.6
         Flyweights/Lseg/TradeEcho/Level2Incremental.Gtp.v24.4
         Flyweights/Lseg/TradeEcho/Level2Incremental.Gtp.v26.1.2
         Flyweights/Lseg/TradeEcho/Level2IncrementalRecovery.Gtp.v24.4
@@ -4035,29 +4145,6 @@ jobs:
         Flyweights/Lseg/TradeEcho/Level2IncrementalReplay.Gtp.v26.1.2
         Flyweights/Lseg/TradeEcho/Mifid2PostTrade.Gtp.v24.4
         Flyweights/Lseg/TradeEcho/Mifid2PostTrade.Gtp.v27.2.2
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-26:
-    name: Build 26 of 33 (Flyweights/Lseg/TradeEcho/Mifid2PostTrade.Gtp.v28.2.1 to Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.10.a)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Lseg/TradeEcho/Mifid2PostTrade.Gtp.v28.2.1
         Flyweights/Lseg/TradeEcho/Mifid2PostTradeRecovery.Gtp.v24.4
         Flyweights/Lseg/TradeEcho/Mifid2PostTradeRecovery.Gtp.v27.2.2
@@ -4090,6 +4177,29 @@ jobs:
         Flyweights/Ltse/LtseEquities/MemoirLastSale.Sbe.v2.0
         Flyweights/Ltse/LtseEquities/MemoirLastSale.Sbe.v2.0.a
         Flyweights/Ltse/LtseEquities/MemoirTopOfBook.Sbe.v1.3
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-27:
+    name: Build 27 of 34 (Flyweights/Ltse/LtseEquities/MemoirTopOfBook.Sbe.v2.0 to Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.1)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Ltse/LtseEquities/MemoirTopOfBook.Sbe.v2.0
         Flyweights/Ltse/LtseEquities/MemoirTopOfBook.Sbe.v2.0.a
         Flyweights/Memx/MemxEquities/CommonHeader.Tcp.v1.2
@@ -4180,29 +4290,6 @@ jobs:
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v1.8
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.10
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.10.a
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-27:
-    name: Build 27 of 33 (Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.11 to Flyweights/Moex/Spectra/OptInfoReplay.Simba.v1.0.4)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.11
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.12
         Flyweights/Miax/MiaxOptions/ExpressInterface.Mei.v2.2.b
@@ -4234,6 +4321,29 @@ jobs:
         Flyweights/Miax/MiaxOptions/TopOfMarket.Mach.v2.5.a
         Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.0.b
         Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-28:
+    name: Build 28 of 34 (Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.1.a to Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v3.1.0)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.1.a
         Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.1.b
         Flyweights/Miax/OnyxFutures/DepthOfMarket.Mach.v1.3.a
@@ -4325,29 +4435,6 @@ jobs:
         Flyweights/Moex/Spectra/OptInfoIncremental.Simba.v9.12.0
         Flyweights/Moex/Spectra/OptInfoIncremental.Simba.v9.9.0
         Flyweights/Moex/Spectra/OptInfoReplay.Simba.v1.0.4
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-28:
-    name: Build 28 of 33 (Flyweights/Moex/Spectra/OptInfoReplay.Simba.v2.2.0 to Flyweights/Nasdaq/NordicDerivatives/DepthOfBook.Glimpse.v2.22.4)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Moex/Spectra/OptInfoReplay.Simba.v2.2.0
         Flyweights/Moex/Spectra/OptInfoReplay.Simba.v3.1.0
         Flyweights/Moex/Spectra/OptInfoReplay.Simba.v4.3.0
@@ -4378,6 +4465,29 @@ jobs:
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v1.0.4
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v2.2.0
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v3.1.0
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-29:
+    name: Build 29 of 34 (Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v4.3.0 to Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.Itch.v4.0.2026)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v4.3.0
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v5.0.0
         Flyweights/Moex/Spectra/OrdersLogSnapshot.Simba.v6.0.0
@@ -4470,29 +4580,8 @@ jobs:
         Flyweights/Nasdaq/NomOptions/TopOfMarket.Itch.v2.1
         Flyweights/Nasdaq/NomOptions/TradeFeed.Itch.v2.1
         Flyweights/Nasdaq/NordicDerivatives/DepthOfBook.Glimpse.v2.22.4
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-29:
-    name: Build 29 of 33 (Flyweights/Nasdaq/NordicDerivatives/MarketData.GeniumAmd.v2.28.7 to Flyweights/Nasdaq/PhlxOptions/DepthOfMarket.Itch.v2.1.2026)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
+        Flyweights/Nasdaq/NordicDerivatives/DepthOfBook.Itch.v1.06
+        Flyweights/Nasdaq/NordicDerivatives/DepthOfBook.Itch.v2.22.4
         Flyweights/Nasdaq/NordicDerivatives/MarketData.GeniumAmd.v2.28.7
         Flyweights/Nasdaq/NordicEquities/LastSale.Itch.v1.2.11
         Flyweights/Nasdaq/NordicEquities/LastSale.Itch.v1.2.9
@@ -4500,6 +4589,7 @@ jobs:
         Flyweights/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.11
         Flyweights/Nasdaq/NordicEquities/OrderEntry.Ouch.v5.02.6
         Flyweights/Nasdaq/NordicEquities/RiskControl.Prm.v1.00.1
+        Flyweights/Nasdaq/NordicEquities/TotalView.Glimpse.v3.00.1
         Flyweights/Nasdaq/NordicEquities/TotalView.Itch.v3.04.5
         Flyweights/Nasdaq/NordicEquities/TotalView.Itch.v3.04.6
         Flyweights/Nasdaq/NordicEquities/TotalView.Itch.v3.04.X
@@ -4519,6 +4609,29 @@ jobs:
         Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v2.0.2013
         Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.Itch.v2.1.2025
         Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.Itch.v4.0.2026
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-30:
+    name: Build 30 of 34 (Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.AsciiItch.v1.0.2010 to Flyweights/Nasdaq/PsxEquities/LastSale.Itch.v2.1.2018)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.AsciiItch.v1.0.2010
         Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.AsciiItch.v2.0.2013
         Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v3.0.2024
@@ -4615,29 +4728,6 @@ jobs:
         Flyweights/Nasdaq/PhlxOptions/DepthOfMarket.Itch.v1.7
         Flyweights/Nasdaq/PhlxOptions/DepthOfMarket.Itch.v2.1
         Flyweights/Nasdaq/PhlxOptions/DepthOfMarket.Itch.v2.1.2026
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 9.8.2
-
-      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
-      - name: Build
-        run: gradle build
-
-  build-30:
-    name: Build 30 of 33 (Flyweights/Nasdaq/PhlxOptions/Orders.Itch.v1.92 to Flyweights/Nse/NseFo/Snapshot.Tbt.v7.1)
-    runs-on: ubuntu-latest
-
-    env:
-      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Nasdaq/PhlxOptions/Orders.Itch.v1.92
         Flyweights/Nasdaq/PhlxOptions/Orders.Itch.v2.1
         Flyweights/Nasdaq/PhlxOptions/Otto.Ouch.v3.0.0
@@ -4663,6 +4753,29 @@ jobs:
         Flyweights/Nasdaq/PsxEquities/Drop.AsciiDrop.v2.1
         Flyweights/Nasdaq/PsxEquities/Drop.AsciiDrop.v2.2
         Flyweights/Nasdaq/PsxEquities/LastSale.Itch.v2.1.2018
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.8.2
+
+      # Compiles this job's protocols, the only ones it includes, and runs each one's round trip.
+      - name: Build
+        run: gradle build
+
+  build-31:
+    name: Build 31 of 34 (Flyweights/Nasdaq/PsxEquities/LastSale.Itch.v2.1.2026 to Flyweights/Nse/NseSlbm/Broadcast.NnfBcast.v2.7)
+    runs-on: ubuntu-latest
+
+    env:
+      ORG_GRADLE_PROJECT_omiProtocols: >-
         Flyweights/Nasdaq/PsxEquities/LastSale.Itch.v2.1.2026
         Flyweights/Nasdaq/PsxEquities/LastSale.Itch.v4.0.2026
         Flyweights/Nasdaq/PsxEquities/Orders.Ouch.v4.2
@@ -4689,6 +4802,22 @@ jobs:
         Flyweights/Neeq/NeeqSecurities/MulticastMarketData.BjseBinary.v1.1
         Flyweights/Neeq/NeeqSecurities/OrderEntry.BjseBinary.v1.1
         Flyweights/Neeq/NeeqSecurities/TcpMarketData.BjseBinary.v1.1
+        Flyweights/Nextrade/Nextrade/Etp10Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Etp10Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/Etp3Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Etp3Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/Etp5Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Etp5Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/EtpCommon.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/EtpCommon.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/Stock10Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Stock10Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/Stock3Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Stock3Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/Stock5Level.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/Stock5Level.NxtBinary.v2.12
+        Flyweights/Nextrade/Nextrade/StockCommon.NxtAscii.v2.12
+        Flyweights/Nextrade/Nextrade/StockCommon.NxtBinary.v2.12
         Flyweights/Nse/NseCd/DropCopy.NnfDirect.v1.7
         Flyweights/Nse/NseCd/Mtbt.Tbt.v6.8
         Flyweights/Nse/NseCd/Mtbt.Tbt.v6.9
@@ -4759,6 +4888,15 @@ jobs:
         Flyweights/Nse/NseFo/Snapshot.Tbt.v6.9
         Flyweights/Nse/NseFo/Snapshot.Tbt.v7.0
         Flyweights/Nse/NseFo/Snapshot.Tbt.v7.1
+        Flyweights/Nse/NseIx/Broadcast.NnfBcast.v1.12
+        Flyweights/Nse/NseIx/DropCopy.NnfDirect.v1.6
+        Flyweights/Nse/NseIx/Mtbt.Tbt.v1.4
+        Flyweights/Nse/NseIx/MtbtNdal.Tbt.v1.5
+        Flyweights/Nse/NseIx/OrderEntry.Nnf.v1.12
+        Flyweights/Nse/NseIx/OrderEntry.NnfDirect.v1.12
+        Flyweights/Nse/NseIx/Recovery.Tbt.v1.4
+        Flyweights/Nse/NseIx/Snapshot.Tbt.v1.4
+        Flyweights/Nse/NseSlbm/Broadcast.NnfBcast.v2.7
 
     steps:
       - uses: actions/checkout@v5
@@ -4776,21 +4914,12 @@ jobs:
       - name: Build
         run: gradle build
 
-  build-31:
-    name: Build 31 of 33 (Flyweights/Nse/NseIx/Broadcast.NnfBcast.v1.12 to Flyweights/Nyse/NationalEquities/BinaryGateway.PillarStream.v6.1)
+  build-32:
+    name: Build 32 of 34 (Flyweights/Nse/NseSlbm/OrderEntry.NnfDirect.v2.7 to Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.a)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
-        Flyweights/Nse/NseIx/Broadcast.NnfBcast.v1.12
-        Flyweights/Nse/NseIx/DropCopy.NnfDirect.v1.6
-        Flyweights/Nse/NseIx/Mtbt.Tbt.v1.4
-        Flyweights/Nse/NseIx/MtbtNdal.Tbt.v1.5
-        Flyweights/Nse/NseIx/OrderEntry.Nnf.v1.12
-        Flyweights/Nse/NseIx/OrderEntry.NnfDirect.v1.12
-        Flyweights/Nse/NseIx/Recovery.Tbt.v1.4
-        Flyweights/Nse/NseIx/Snapshot.Tbt.v1.4
-        Flyweights/Nse/NseSlbm/Broadcast.NnfBcast.v2.7
         Flyweights/Nse/NseSlbm/OrderEntry.NnfDirect.v2.7
         Flyweights/NseKenya/NairobiBonds/MarketData.Mits.v2.14
         Flyweights/NseKenya/NairobiDerivatives/MarketData.Mits.v2.14
@@ -4839,6 +4968,10 @@ jobs:
         Flyweights/Nyse/AmexEquities/Trades.Pillar.v2.6
         Flyweights/Nyse/AmexEquities/Trades.Pillar.v2.6.a
         Flyweights/Nyse/AmexEquities/Trades.Xdp.v2.5.e
+        Flyweights/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.25
+        Flyweights/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.26
+        Flyweights/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.27
+        Flyweights/Nyse/AmexOptions/BinaryGateway.PillarStream.v3.28
         Flyweights/Nyse/AmexOptions/ComplexFeed.Pillar.v1.0.h
         Flyweights/Nyse/AmexOptions/ComplexFeed.Xdp.v1.3.a
         Flyweights/Nyse/AmexOptions/DeepFeed.Pillar.v1.2.l
@@ -4887,6 +5020,10 @@ jobs:
         Flyweights/Nyse/ArcaEquities/Trades.Pillar.v2.6
         Flyweights/Nyse/ArcaEquities/Trades.Pillar.v2.6.a
         Flyweights/Nyse/ArcaEquities/Trades.Xdp.v2.5.e
+        Flyweights/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.25
+        Flyweights/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.26
+        Flyweights/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.27
+        Flyweights/Nyse/ArcaOptions/BinaryGateway.PillarStream.v3.28
         Flyweights/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.d
         Flyweights/Nyse/ArcaOptions/ComplexFeed.Pillar.v1.0.h
         Flyweights/Nyse/ArcaOptions/ComplexFeed.Xdp.v1.3.a
@@ -4903,6 +5040,7 @@ jobs:
         Flyweights/Nyse/NationalEquities/BinaryGateway.PillarStream.v5.17
         Flyweights/Nyse/NationalEquities/BinaryGateway.PillarStream.v6.0
         Flyweights/Nyse/NationalEquities/BinaryGateway.PillarStream.v6.1
+        Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.a
 
     steps:
       - uses: actions/checkout@v5
@@ -4920,13 +5058,12 @@ jobs:
       - name: Build
         run: gradle build
 
-  build-32:
-    name: Build 32 of 33 (Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.a to Flyweights/Odx/OdxEquities/Pts.Glimpse.v2.0)
+  build-33:
+    name: Build 33 of 34 (Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.b to Flyweights/Odx/OdxEquities/Pts.Itch.v1.0)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
-        Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.a
         Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.b
         Flyweights/Nyse/NationalEquities/Bqt.Xdp.v2.4.c
         Flyweights/Nyse/NationalEquities/DepthFeed.Pillar.v1.1
@@ -5047,6 +5184,7 @@ jobs:
         Flyweights/Nyse/TexasEquities/Trades.Xdp.v2.5.e
         Flyweights/Odx/OdxEquities/Pts.Glimpse.v1.0
         Flyweights/Odx/OdxEquities/Pts.Glimpse.v2.0
+        Flyweights/Odx/OdxEquities/Pts.Itch.v1.0
 
     steps:
       - uses: actions/checkout@v5
@@ -5064,13 +5202,12 @@ jobs:
       - name: Build
         run: gradle build
 
-  build-33:
-    name: Build 33 of 33 (Flyweights/Odx/OdxEquities/Pts.Itch.v1.0 to Flyweights/Txse/TxseEquities/Seed.Rake.v1.0)
+  build-34:
+    name: Build 34 of 34 (Flyweights/Odx/OdxEquities/Pts.Itch.v2.2 to Flyweights/Txse/TxseEquities/Seed.Rake.v1.0)
     runs-on: ubuntu-latest
 
     env:
       ORG_GRADLE_PROJECT_omiProtocols: >-
-        Flyweights/Odx/OdxEquities/Pts.Itch.v1.0
         Flyweights/Odx/OdxEquities/Pts.Itch.v2.2
         Flyweights/Odx/OdxEquities/Pts.Ouch.v1.0
         Flyweights/Odx/OdxEquities/Pts.Ouch.v2.0
@@ -5136,6 +5273,7 @@ jobs:
         Flyweights/Siac/Opra/Output.Obi.v4.0
         Flyweights/Siac/Opra/Output.Obi.v6.1
         Flyweights/Siac/Opra/Output.Obi.v6.2
+        Flyweights/Siac/Opra/Output.Obi.v6.3.Hft
         Flyweights/Siac/Opra/Output.Obi.v6.3.a
         Flyweights/Siac/Opra/Output.Obi.v6.4.c
         Flyweights/Six/SixSwissExchange/Snapshot.Glimpse.v1.24.0

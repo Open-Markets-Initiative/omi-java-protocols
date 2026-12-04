@@ -1,0 +1,70 @@
+package omi.flyweights.cixats.cixaspen.snapshot.tcpout.v1_1.messages.application;
+
+import omi.flyweights.cixats.cixaspen.snapshot.tcpout.v1_1.types.Codec;
+import omi.flyweights.cixats.cixaspen.snapshot.tcpout.v1_1.types.Flyweight;
+import omi.flyweights.cixats.cixaspen.snapshot.tcpout.v1_1.types.Message;
+
+/**
+ * Represents the EndOfSnapshotMessage message from the Snapshot protocol.
+ *
+ * <p>
+ * Sent once the snapshot has completed
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class EndOfSnapshotMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "End Of Snapshot Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #sequence()} starts, from the message's start.
+     */
+    public static final int SEQUENCE_OFFSET = 0;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public EndOfSnapshotMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Multicast output feed sequence number of the previous message, where this snapshot ends
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long sequence() {
+        return Codec.getLongLE(buffer, offset + SEQUENCE_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("sequence=").append(Long.toUnsignedString(sequence()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

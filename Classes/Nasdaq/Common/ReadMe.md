@@ -9,6 +9,7 @@ A division of [National Association of Securities Dealers Automated Quotations (
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [SoupBin][Nasdaq.Common.SoupBin] | [Tcp][Omi.Encoding.Tcp] | [3.0][Nasdaq.Common.SoupBin.Tcp.v3.0.Parser] | 2/22/2017 | 6,892 | [Header][Omi.Glossary.Deployment.Header] | [Verified][Omi.Glossary.Testing.Verified] | [url][Nasdaq.Common.SoupBin.Tcp.v3.0.Url] - [pdf][Nasdaq.Common.SoupBin.Tcp.v3.0.Pdf] |
 | [SoupBin][Nasdaq.Common.SoupBin] | [Tcp][Omi.Encoding.Tcp] | [3.1][Nasdaq.Common.SoupBin.Tcp.v3.1.Parser] | 2/22/2017 | 6,892 | [Header][Omi.Glossary.Deployment.Header] | [Verified][Omi.Glossary.Testing.Verified] | [url][Nasdaq.Common.SoupBin.Tcp.v3.1.Url] - [pdf][Nasdaq.Common.SoupBin.Tcp.v3.1.Pdf] |
+| [Xmp][Nasdaq.Common.Xmp] | [Tcp][Omi.Encoding.Tcp] | [1.0][Nasdaq.Common.Xmp.Tcp.v1.0.Parser] | 8/20/2026 | 1,939 | [Header][Omi.Glossary.Deployment.Header] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.Common.Xmp.Tcp.v1.0.Pdf] |
 
 
 <p align="center"><a href="https://www.nasdaq.com" title="National Association of Securities Dealers Automated Quotations (Nasdaq) Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/nasdaq" title="National Association of Securities Dealers Automated Quotations (Nasdaq) on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Nasdaq" title="National Association of Securities Dealers Automated Quotations (Nasdaq) on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>
@@ -33,6 +34,7 @@ A division of [National Association of Securities Dealers Automated Quotations (
 [Omi.Encoding.Tcp]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Tcp.md "Tcp Encoding"
 [Common.Common]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/Common "Common"
 [Nasdaq.Common.SoupBin]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/Common/SoupBin.md "SoupBin"
+[Nasdaq.Common.Xmp]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/Common/Xmp.md "Xmp"
 
 [Nasdaq.Common.SoupBin.Tcp.v3.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/Common/SoupBin.Tcp.v3.0 "Nasdaq Common SoupBin Tcp v3.0 Java Parser"
 [Nasdaq.Common.SoupBin.Tcp.v3.0.Url]: https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/soupbintcp.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.0 Url"
@@ -40,3 +42,5 @@ A division of [National Association of Securities Dealers Automated Quotations (
 [Nasdaq.Common.SoupBin.Tcp.v3.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/Common/SoupBin.Tcp.v3.1 "Nasdaq Common SoupBin Tcp v3.1 Java Parser"
 [Nasdaq.Common.SoupBin.Tcp.v3.1.Url]: https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/soupbintcp.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.1 Url"
 [Nasdaq.Common.SoupBin.Tcp.v3.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/Common/Headers/SoupBinTcp/Nasdaq.Common.SoupBin.Tcp.v3.0.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.1 Pdf"
+[Nasdaq.Common.Xmp.Tcp.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/Common/Xmp.Tcp.v1.0 "Nasdaq Common Xmp Tcp v1.0 Java Parser"
+[Nasdaq.Common.Xmp.Tcp.v1.0.Pdf]: https://www.saudiexchange.sa/wps/portal/tadawul/markets/technology "National Association of Securities Dealers Automated Quotations (Nasdaq) 1.0 Pdf"

@@ -1,0 +1,463 @@
+package omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.messages.application;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.ClOrdIdField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.GroupIdField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.MarketMakerField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.MmSentTimeField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.MpidField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.SelfTradeTypeUField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.fields.SubIdField;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.groups.QuoteRequestGroupEntry;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.groups.QuoteRequestGroupList;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.types.Field;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.types.Message;
+import omi.nyse.amexoptions.binarygateway.pillarstream.v3_27.types.PrintOptions;
+
+/**
+ * Represents the NewBulkQuoteType243Message message from the BinaryGateway protocol.
+ *
+ * <p>Allows a market maker to submit up to 20 single-sided quotes for the same underlying in a single message</p>
+ */
+public final class NewBulkQuoteType243Message implements Message {
+
+    /**
+     * This message's width on the wire with every counted repeating group empty.
+     */
+    public static final int MINIMUM_BYTE_LENGTH = 39;
+
+    /**
+     * This message takes the rest of the bytes it is given, so where those bytes end is its own end.
+     */
+    public static final boolean RUNS_TO_END = true;
+
+    /**
+     * This message's declared name.
+     */
+    public static final String NAME = "New Bulk Quote Type 243 Message";
+
+    /**
+     * Firm identifier; must match original order on cancel/replace
+     */
+    private final MpidField mpid = new MpidField();
+
+    /**
+     * Market maker identifier required for market maker capacity
+     */
+    private final MarketMakerField marketMaker = new MarketMakerField();
+
+    /**
+     * Customer-defined sub-identifier applied to all repeating group entries for STP
+     */
+    private final SubIdField subId = new SubIdField();
+
+    /**
+     * Client order identifier unique per Username and MPID
+     */
+    private final ClOrdIdField clOrdId = new ClOrdIdField();
+
+    /**
+     * Self-trade prevention setting applied to all quotes in the message
+     */
+    private final SelfTradeTypeUField selfTradeTypeU = new SelfTradeTypeUField();
+
+    /**
+     * User-defined takedown group applied to all quotes in the message
+     */
+    private final GroupIdField groupId = new GroupIdField();
+
+    /**
+     * Customer-provided sending time in nanoseconds since epoch
+     */
+    private final MmSentTimeField mmSentTime = new MmSentTimeField();
+
+    /**
+     * Repeating group containing one to twenty single-sided market maker quotes
+     */
+    private final QuoteRequestGroupList quoteRequestGroup = new QuoteRequestGroupList();
+
+    /**
+     * This message's fields, in wire order.
+     */
+    private final List<Field> fields = List.of(mpid, marketMaker, subId, clOrdId, selfTradeTypeU, groupId, mmSentTime);
+
+    private byte[] buffer;
+
+    private boolean decoded;
+
+    /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * @return the Mpid field
+     */
+    public MpidField mpid() {
+        return mpid;
+    }
+
+    /**
+     * Market maker identifier required for market maker capacity
+     *
+     * @return the MarketMaker field
+     */
+    public MarketMakerField marketMaker() {
+        return marketMaker;
+    }
+
+    /**
+     * Customer-defined sub-identifier applied to all repeating group entries for STP
+     *
+     * @return the SubId field
+     */
+    public SubIdField subId() {
+        return subId;
+    }
+
+    /**
+     * Client order identifier unique per Username and MPID
+     *
+     * @return the ClOrdId field
+     */
+    public ClOrdIdField clOrdId() {
+        return clOrdId;
+    }
+
+    /**
+     * Self-trade prevention setting applied to all quotes in the message
+     *
+     * @return the SelfTradeTypeU field
+     */
+    public SelfTradeTypeUField selfTradeTypeU() {
+        return selfTradeTypeU;
+    }
+
+    /**
+     * User-defined takedown group applied to all quotes in the message
+     *
+     * @return the GroupId field
+     */
+    public GroupIdField groupId() {
+        return groupId;
+    }
+
+    /**
+     * Customer-provided sending time in nanoseconds since epoch
+     *
+     * @return the MmSentTime field
+     */
+    public MmSentTimeField mmSentTime() {
+        return mmSentTime;
+    }
+
+    /**
+     * Repeating group containing one to twenty single-sided market maker quotes
+     *
+     * <p>This list takes the rest of the bytes its record was given.</p>
+     *
+     * @return the QuoteRequestGroup entries
+     */
+    public QuoteRequestGroupList quoteRequestGroup() {
+        return quoteRequestGroup;
+    }
+
+    @Override
+    public Optional<Character> type() {
+        return Optional.empty();
+    }
+
+    @Override
+    public int byteLength() {
+        return MINIMUM_BYTE_LENGTH + quoteRequestGroup.byteLength();
+    }
+
+    /**
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
+     *
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     *
+     * @return the padding runs, empty when the layout has none
+     */
+    public int[] padding() {
+        return new int[0];
+    }
+
+    @Override
+    public Optional<Instant> timestamp() {
+        return Optional.ofNullable(mmSentTime.value());
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset) {
+        return parseFrom(data, offset, data.length);
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset, int end) {
+        clear();
+        this.decoded = read(data, offset, end);
+
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
+        this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
+        return decoded;
+    }
+
+    private boolean read(byte[] data, int offset, int end) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
+            return false;
+        }
+
+        int cursor = offset;
+        if (!mpid.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MpidField.BYTE_LENGTH;
+        if (!marketMaker.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MarketMakerField.BYTE_LENGTH;
+        if (!subId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SubIdField.BYTE_LENGTH;
+        if (!clOrdId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ClOrdIdField.BYTE_LENGTH;
+        if (!selfTradeTypeU.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SelfTradeTypeUField.BYTE_LENGTH;
+        if (!groupId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += GroupIdField.BYTE_LENGTH;
+        if (!mmSentTime.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MmSentTimeField.BYTE_LENGTH;
+        if (!quoteRequestGroup.parse(data, cursor, end)) {
+            return false;
+        }
+        cursor += quoteRequestGroup.byteLength();
+
+        return cursor <= end;
+    }
+
+    @Override
+    public int encode(byte[] data, int offset) {
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        int cursor = offset;
+        cursor = mpid.encode(data, cursor);
+        cursor = marketMaker.encode(data, cursor);
+        cursor = subId.encode(data, cursor);
+        cursor = clOrdId.encode(data, cursor);
+        cursor = selfTradeTypeU.encode(data, cursor);
+        cursor = groupId.encode(data, cursor);
+        cursor = mmSentTime.encode(data, cursor);
+        cursor = quoteRequestGroup.encode(data, cursor);
+        return cursor;
+    }
+
+    @Override
+    public byte[] toBytes() {
+        byte[] data = new byte[byteLength()];
+        encode(data, 0);
+        return data;
+    }
+
+    @Override
+    public void clear() {
+        for (Field field : fields) {
+            field.reset();
+        }
+        quoteRequestGroup.clear();
+        this.buffer = null;
+        this.decoded = false;
+    }
+
+    @Override
+    public boolean isDecoded() {
+        return decoded;
+    }
+
+    @Override
+    public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
+        for (Field field : fields) {
+            if (!field.isRecognized()) {
+                return false;
+            }
+        }
+        return quoteRequestGroup.isRecognized();
+    }
+
+    @Override
+    public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
+        for (Field field : fields) {
+            if (!field.isValid()) {
+                return false;
+            }
+        }
+        if (!quoteRequestGroup.isValid()) {
+            return false;
+        }
+        return isRecognized();
+    }
+
+    /**
+     * Returns a copy of the bytes this message was decoded from.
+     *
+     * <p>A failed decode leaves behind the partial range that was available, which is what a diagnostic needs to see.</p>
+     *
+     * @return the message bytes, or empty when no decode has been attempted
+     */
+    @Override
+    public Optional<byte[]> raw() {
+        if (buffer == null) {
+            return Optional.empty();
+        }
+        return Optional.of(buffer.clone());
+    }
+
+    @Override
+    public Optional<Field> failedAt() {
+        if (buffer == null || decoded) {
+            return Optional.empty();
+        }
+        if (!mpid.isDecoded()) {
+            return Optional.of(mpid);
+        }
+        if (!marketMaker.isDecoded()) {
+            return Optional.of(marketMaker);
+        }
+        if (!subId.isDecoded()) {
+            return Optional.of(subId);
+        }
+        if (!clOrdId.isDecoded()) {
+            return Optional.of(clOrdId);
+        }
+        if (!selfTradeTypeU.isDecoded()) {
+            return Optional.of(selfTradeTypeU);
+        }
+        if (!groupId.isDecoded()) {
+            return Optional.of(groupId);
+        }
+        if (!mmSentTime.isDecoded()) {
+            return Optional.of(mmSentTime);
+        }
+        if (!quoteRequestGroup.isDecoded()) {
+            return quoteRequestGroup.failedEntry().flatMap(QuoteRequestGroupEntry::failedAt);
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Field> fields() {
+        return fields;
+    }
+
+    @Override
+    public Optional<Field> field(String name) {
+        return switch (name) {
+            case "Mpid" -> Optional.of(mpid);
+            case "MarketMaker" -> Optional.of(marketMaker);
+            case "SubId" -> Optional.of(subId);
+            case "ClOrdId" -> Optional.of(clOrdId);
+            case "SelfTradeTypeU" -> Optional.of(selfTradeTypeU);
+            case "GroupId" -> Optional.of(groupId);
+            case "MmSentTime" -> Optional.of(mmSentTime);
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public List<Field> diffFields(Message other) {
+        if (!(other instanceof NewBulkQuoteType243Message message)) {
+            return List.of();
+        }
+        List<Field> changed = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            if (!fields.get(index).equals(message.fields.get(index))) {
+                changed.add(fields.get(index));
+            }
+        }
+        changed.addAll(quoteRequestGroup.diffFields(message.quoteRequestGroup));
+        return changed;
+    }
+
+    @Override
+    public String toFormattedString(PrintOptions options) {
+        StringBuilder builder = new StringBuilder();
+        toFormattedString(builder, options);
+        return builder.toString();
+    }
+
+    /**
+     * Appends this message's formatted representation.
+     *
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
+     *
+     * @param builder the destination
+     * @param options the display options
+     */
+    @Override
+    public void toFormattedString(StringBuilder builder, PrintOptions options) {
+        if (options.identifier()) {
+            builder.append(NAME);
+            return;
+        }
+
+        if (options.compact()) {
+            builder.append(NAME).append(" { ");
+            for (int index = 0; index < fields.size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                fields.get(index).toFormattedString(builder, options);
+            }
+            builder.append(", ");
+            quoteRequestGroup.toFormattedString(builder, options);
+            builder.append(" }");
+            return;
+        }
+
+        builder.append(options.prefix()).append(NAME).append(System.lineSeparator());
+        PrintOptions nested = options.nested();
+        for (Field field : fields) {
+            builder.append(nested.prefix());
+            field.toFormattedString(builder, nested);
+            builder.append(System.lineSeparator());
+        }
+        quoteRequestGroup.toFormattedString(builder, nested);
+    }
+
+    @Override
+    public String toString() {
+        return toFormattedString(PrintOptions.DEFAULT);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof NewBulkQuoteType243Message message)) {
+            return false;
+        }
+        return fields.equals(message.fields) && quoteRequestGroup.equals(message.quoteRequestGroup);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(fields, quoteRequestGroup);
+    }
+}

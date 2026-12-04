@@ -1,0 +1,340 @@
+package omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.messages.application;
+
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Codec;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Flyweight;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Message;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.TextView;
+
+/**
+ * Represents the MarketOperationScheduleMessage message from the StockCommon protocol.
+ *
+ * <p>
+ * The data is provided when a Market Operation Schedule event is disclosed.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class MarketOperationScheduleMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Market Operation Schedule Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 82;
+
+    /**
+     * Where {@link #marketOperationProductId()} starts, from the message's start.
+     */
+    public static final int MARKET_OPERATION_PRODUCT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #boardId()} starts, from the message's start.
+     */
+    public static final int BOARD_ID_OFFSET = 3;
+
+    /**
+     * Where {@link #boardEventId()} starts, from the message's start.
+     */
+    public static final int BOARD_EVENT_ID_OFFSET = 5;
+
+    /**
+     * Where {@link #startTimeOfABoardEvent()} starts, from the message's start.
+     */
+    public static final int START_TIME_OF_A_BOARD_EVENT_OFFSET = 8;
+
+    /**
+     * Where {@link #boardEventGroupCode()} starts, from the message's start.
+     */
+    public static final int BOARD_EVENT_GROUP_CODE_OFFSET = 17;
+
+    /**
+     * Where {@link #sessionStartEndCode()} starts, from the message's start.
+     */
+    public static final int SESSION_START_END_CODE_OFFSET = 21;
+
+    /**
+     * Where {@link #sessionId()} starts, from the message's start.
+     */
+    public static final int SESSION_ID_OFFSET = 23;
+
+    /**
+     * Where {@link #isinCode()} starts, from the message's start.
+     */
+    public static final int ISIN_CODE_OFFSET = 25;
+
+    /**
+     * Where {@link #isinCodeOfACommonStock()} starts, from the message's start.
+     */
+    public static final int ISIN_CODE_OF_A_COMMON_STOCK_OFFSET = 37;
+
+    /**
+     * Where {@link #productId()} starts, from the message's start.
+     */
+    public static final int PRODUCT_ID_OFFSET = 49;
+
+    /**
+     * Where {@link #tradingHaltReasonCode()} starts, from the message's start.
+     */
+    public static final int TRADING_HALT_REASON_CODE_OFFSET = 60;
+
+    /**
+     * Where {@link #tradingHaltTypeCode()} starts, from the message's start.
+     */
+    public static final int TRADING_HALT_TYPE_CODE_OFFSET = 63;
+
+    /**
+     * Where {@link #stepApplied()} starts, from the message's start.
+     */
+    public static final int STEP_APPLIED_OFFSET = 64;
+
+    /**
+     * Where {@link #priceLimitRangeExpansionForBaseIssueTypeCode()} starts, from the message's start.
+     */
+    public static final int PRICE_LIMIT_RANGE_EXPANSION_FOR_BASE_ISSUE_TYPE_CODE_OFFSET = 68;
+
+    /**
+     * Where {@link #expectedTimeOfExpandingPriceLimitRange()} starts, from the message's start.
+     */
+    public static final int EXPECTED_TIME_OF_EXPANDING_PRICE_LIMIT_RANGE_OFFSET = 69;
+
+    /**
+     * Where {@link #endKeyword()} starts, from the message's start.
+     */
+    public static final int END_KEYWORD_OFFSET = 78;
+
+    private final TextView marketOperationProductIdView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView boardIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView boardEventIdView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView startTimeOfABoardEventView = new TextView(9, (byte) ' ', false, true);
+
+    private final TextView sessionStartEndCodeView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView sessionIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView isinCodeView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView isinCodeOfACommonStockView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView productIdView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView tradingHaltReasonCodeView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView expectedTimeOfExpandingPriceLimitRangeView = new TextView(9, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public MarketOperationScheduleMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * The ID refers to a group of products that are traded with the same trading schedule control.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView marketOperationProductId() {
+        return marketOperationProductIdView.wrap(buffer, offset + MARKET_OPERATION_PRODUCT_ID_OFFSET);
+    }
+
+    /**
+     * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView boardId() {
+        return boardIdView.wrap(buffer, offset + BOARD_ID_OFFSET);
+    }
+
+    /**
+     * An ID indicates an event that occurs on a Board in a designated time.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView boardEventId() {
+        return boardEventIdView.wrap(buffer, offset + BOARD_EVENT_ID_OFFSET);
+    }
+
+    /**
+     * The time when a Board Event occurs.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView startTimeOfABoardEvent() {
+        return startTimeOfABoardEventView.wrap(buffer, offset + START_TIME_OF_A_BOARD_EVENT_OFFSET);
+    }
+
+    /**
+     * Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue (not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue (not a unit trading issue) 8: Uni.
+     *
+     * @return the value
+     */
+    public int boardEventGroupCode() {
+        return Codec.getIntLE(buffer, offset + BOARD_EVENT_GROUP_CODE_OFFSET);
+    }
+
+    /**
+     * A code refers to the start/end of session. Board will end when the last session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt SR: Session Resumption.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView sessionStartEndCode() {
+        return sessionStartEndCodeView.wrap(buffer, offset + SESSION_START_END_CODE_OFFSET);
+    }
+
+    /**
+     * A Session is a subordinate concept of a Board and each session follows different trading methods and rules.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView sessionId() {
+        return sessionIdView.wrap(buffer, offset + SESSION_ID_OFFSET);
+    }
+
+    /**
+     * ISIN Code.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView isinCode() {
+        return isinCodeView.wrap(buffer, offset + ISIN_CODE_OFFSET);
+    }
+
+    /**
+     * ISIN code of a Common Stock.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView isinCodeOfACommonStock() {
+        return isinCodeOfACommonStockView.wrap(buffer, offset + ISIN_CODE_OF_A_COMMON_STOCK_OFFSET);
+    }
+
+    /**
+     * Product ID.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView productId() {
+        return productIdView.wrap(buffer, offset + PRODUCT_ID_OFFSET);
+    }
+
+    /**
+     * Trading Halt Reason Code X01: Market Administrative from NXT X99: Request from KRX 1XX~301: KOSPI 6XX: KOSDAQ.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView tradingHaltReasonCode() {
+        return tradingHaltReasonCodeView.wrap(buffer, offset + TRADING_HALT_REASON_CODE_OFFSET);
+    }
+
+    /**
+     * 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN.
+     *
+     * @return the character
+     */
+    public char tradingHaltTypeCode() {
+        return (char) (buffer.getByte(offset + TRADING_HALT_TYPE_CODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Managing steps to be applied.
+     *
+     * @return the value
+     */
+    public int stepApplied() {
+        return Codec.getIntLE(buffer, offset + STEP_APPLIED_OFFSET);
+    }
+
+    /**
+     * A code to expand price limit range for Base Issue D: descending U: Up X: N/A.
+     *
+     * @return the character
+     */
+    public char priceLimitRangeExpansionForBaseIssueTypeCode() {
+        return (char) (buffer.getByte(offset + PRICE_LIMIT_RANGE_EXPANSION_FOR_BASE_ISSUE_TYPE_CODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Expected Time of Expanding Price Limit Range.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView expectedTimeOfExpandingPriceLimitRange() {
+        return expectedTimeOfExpandingPriceLimitRangeView.wrap(buffer, offset + EXPECTED_TIME_OF_EXPANDING_PRICE_LIMIT_RANGE_OFFSET);
+    }
+
+    /**
+     * A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
+     *
+     * @return the value
+     */
+    public int endKeyword() {
+        return Codec.getIntLE(buffer, offset + END_KEYWORD_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("marketOperationProductId=").append(marketOperationProductId());
+        builder.append(", boardId=").append(boardId());
+        builder.append(", boardEventId=").append(boardEventId());
+        builder.append(", startTimeOfABoardEvent=").append(startTimeOfABoardEvent());
+        builder.append(", boardEventGroupCode=").append(boardEventGroupCode());
+        builder.append(", sessionStartEndCode=").append(sessionStartEndCode());
+        builder.append(", sessionId=").append(sessionId());
+        builder.append(", isinCode=").append(isinCode());
+        builder.append(", isinCodeOfACommonStock=").append(isinCodeOfACommonStock());
+        builder.append(", productId=").append(productId());
+        builder.append(", tradingHaltReasonCode=").append(tradingHaltReasonCode());
+        builder.append(", tradingHaltTypeCode=").append(tradingHaltTypeCode());
+        builder.append(", stepApplied=").append(stepApplied());
+        builder.append(", priceLimitRangeExpansionForBaseIssueTypeCode=").append(priceLimitRangeExpansionForBaseIssueTypeCode());
+        builder.append(", expectedTimeOfExpandingPriceLimitRange=").append(expectedTimeOfExpandingPriceLimitRange());
+        builder.append(", endKeyword=").append(endKeyword());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

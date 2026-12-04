@@ -5,6 +5,8 @@
 
 | Division | [Protocol][Omi.Cnsx.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Cnsx.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [Cse][Cse.Exchange] | [Multicast][Cnsx.Cse.Multicast] | [Mmd][Omi.Encoding.Mmd] | [2.8][Cnsx.Cse.Multicast.Mmd.v2.8.Parser] | 11/7/2025 | 5,103 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cnsx.Cse.Multicast.Mmd.v2.8.Url] |
+| [Cse][Cse.Exchange] | [Retransmission][Cnsx.Cse.Retransmission] | [Mmd][Omi.Encoding.Mmd] | [2.8][Cnsx.Cse.Retransmission.Mmd.v2.8.Parser] | 11/7/2025 | 5,847 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cnsx.Cse.Retransmission.Mmd.v2.8.Url] |
 | [Cse2][Cse2.Exchange] | [Multicast][Cnsx.Cse2.Multicast] | [Mmd][Omi.Encoding.Mmd] | [1.6][Cnsx.Cse2.Multicast.Mmd.v1.6.Parser] | 11/7/2025 | 4,517 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cnsx.Cse2.Multicast.Mmd.v1.6.Url] |
 | [Cse2][Cse2.Exchange] | [Retransmission][Cnsx.Cse2.Retransmission] | [Mmd][Omi.Encoding.Mmd] | [1.6][Cnsx.Cse2.Retransmission.Mmd.v1.6.Parser] | 11/7/2025 | 5,261 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cnsx.Cse2.Retransmission.Mmd.v1.6.Url] |
 
@@ -29,10 +31,17 @@
 [Omi.Cnsx.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Cnsx/Protocols "Cnsx Protocol Directory"
 [Omi.Cnsx.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Cnsx/Specifications "Cnsx Specifications Directory"
 [Omi.Encoding.Mmd]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Mmd.md "Mmd Encoding"
+[Cse.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse "CSE"
 [Cse2.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse2 "CSE2"
+[Cnsx.Cse.Multicast]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cnsx/Protocols/Cse/Multicast.md "CSE Multicast Market Data Feed"
+[Cnsx.Cse.Retransmission]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cnsx/Protocols/Cse/Retransmission.md "CSE Multicast Market Data Retransmission"
 [Cnsx.Cse2.Multicast]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cnsx/Protocols/Cse2/Multicast.md "CSE2 Multicast Market Data Feed"
 [Cnsx.Cse2.Retransmission]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cnsx/Protocols/Cse2/Retransmission.md "CSE2 Multicast Market Data Retransmission"
 
+[Cnsx.Cse.Multicast.Mmd.v2.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse/Multicast.Mmd.v2.8 "Cnsx Cse Multicast Mmd v2.8 Java Parser"
+[Cnsx.Cse.Multicast.Mmd.v2.8.Url]: https://thecse.com/trading/market-data/ "Canadian Securities Exchange 2.8 Url"
+[Cnsx.Cse.Retransmission.Mmd.v2.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse/Retransmission.Mmd.v2.8 "Cnsx Cse Retransmission Mmd v2.8 Java Parser"
+[Cnsx.Cse.Retransmission.Mmd.v2.8.Url]: https://thecse.com/trading/market-data/ "Canadian Securities Exchange 2.8 Url"
 [Cnsx.Cse2.Multicast.Mmd.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse2/Multicast.Mmd.v1.6 "Cnsx Cse2 Multicast Mmd v1.6 Java Parser"
 [Cnsx.Cse2.Multicast.Mmd.v1.6.Url]: https://thecse.com/trading/market-data/ "Canadian Securities Exchange 1.6 Url"
 [Cnsx.Cse2.Retransmission.Mmd.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cnsx/Cse2/Retransmission.Mmd.v1.6 "Cnsx Cse2 Retransmission Mmd v1.6 Java Parser"

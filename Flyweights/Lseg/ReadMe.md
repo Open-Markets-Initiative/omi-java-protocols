@@ -65,6 +65,7 @@
 | [Millennium][Millennium.Platform] | [NativeTradingGateway][Lseg.Millennium.NativeTradingGateway] | [Ntgi][Omi.Encoding.Ntgi] | [21.3][Lseg.Millennium.NativeTradingGateway.Ntgi.v21.3.Parser] | 8/4/2026 | 10,205 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Millennium.NativeTradingGateway.Ntgi.v21.3.Url] |
 | [Millennium][Millennium.Platform] | [NativeTradingGatewayRecovery][Lseg.Millennium.NativeTradingGatewayRecovery] | [Ntgi][Omi.Encoding.Ntgi] | [21.2][Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2.Parser] | 1/5/2024 | 7,433 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2.Url] - [pdf][Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2.Pdf] |
 | [Millennium][Millennium.Platform] | [NativeTradingGatewayRecovery][Lseg.Millennium.NativeTradingGatewayRecovery] | [Ntgi][Omi.Encoding.Ntgi] | [21.3][Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.3.Parser] | 8/4/2026 | 7,433 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.3.Url] |
+| [NdfMatching][NdfMatching.Exchange] | [MarketData][Lseg.NdfMatching.MarketData] | [Sbe][Omi.Encoding.Sbe] | [1.6][Lseg.NdfMatching.MarketData.Sbe.v1.6.Parser] | 2/5/2025 | 4,065 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.NdfMatching.MarketData.Sbe.v1.6.Url] |
 | [TradeEcho][TradeEcho.Exchange] | [Level2Incremental][Lseg.TradeEcho.Level2Incremental] | [Gtp][Omi.Encoding.Gtp] | [24.4][Lseg.TradeEcho.Level2Incremental.Gtp.v24.4.Parser] | 4/24/2024 | 2,318 | [Active][Omi.Glossary.Deployment.Active] | [Beta][Omi.Glossary.Testing.Beta] | [url][Lseg.TradeEcho.Level2Incremental.Gtp.v24.4.Url] |
 | [TradeEcho][TradeEcho.Exchange] | [Level2Incremental][Lseg.TradeEcho.Level2Incremental] | [Gtp][Omi.Encoding.Gtp] | [26.1.2][Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2.Parser] | 1/27/2026 | 2,328 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2.Url] - [pdf][Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2.Pdf] |
 | [TradeEcho][TradeEcho.Exchange] | [Level2IncrementalRecovery][Lseg.TradeEcho.Level2IncrementalRecovery] | [Gtp][Omi.Encoding.Gtp] | [24.4][Lseg.TradeEcho.Level2IncrementalRecovery.Gtp.v24.4.Parser] | 4/24/2024 | 2,978 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.TradeEcho.Level2IncrementalRecovery.Gtp.v24.4.Url] |
@@ -119,9 +120,11 @@
 [Omi.Encoding.Gtp]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Gtp.md "Gtp Encoding"
 [Omi.Encoding.Ntgi]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ntgi.md "Ntgi Encoding"
 [Omi.Encoding.Mitch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Mitch.md "Mitch Encoding"
+[Omi.Encoding.Sbe]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Sbe.md "Sbe Encoding"
 [Lse.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Lse "London Stock Exchange"
 [Lse24.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Lse24 "London Stock Exchange 24"
 [Millennium.Platform]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Millennium "Millennium Exchange"
+[NdfMatching.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/NdfMatching "LSEG NDF Matching"
 [TradeEcho.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/TradeEcho "TRADEcho"
 [Turquoise.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise "Turquoise"
 [Lseg.Lse.Analytics]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Lse/Analytics.md "Analytics"
@@ -165,6 +168,7 @@
 [Lseg.Millennium.Level2Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Millennium/Level2Replay.md ""
 [Lseg.Millennium.NativeTradingGateway]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Millennium/NativeTradingGateway.md "Native Trading Gateway"
 [Lseg.Millennium.NativeTradingGatewayRecovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Millennium/NativeTradingGatewayRecovery.md "Native Trading Gateway Recovery"
+[Lseg.NdfMatching.MarketData]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/NdfMatching/MarketData.md "Market Data"
 [Lseg.TradeEcho.Level2Incremental]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/TradeEcho/Level2Incremental.md "Level 2 Incremental"
 [Lseg.TradeEcho.Level2IncrementalRecovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/TradeEcho/Level2IncrementalRecovery.md "Level 2 Incremental Recovery"
 [Lseg.TradeEcho.Level2IncrementalReplay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/TradeEcho/Level2IncrementalReplay.md "Level 2 Incremental Replay"
@@ -340,6 +344,8 @@
 [Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2.Pdf]: https://docs.londonstockexchange.com/sites/default/files/documents/mit203-native-trading-gateway-specification-issue-21-2.pdf "London Stock Exchange 21.2 Pdf"
 [Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Millennium/NativeTradingGatewayRecovery.Ntgi.v21.3 "Lseg Millennium NativeTradingGatewayRecovery Ntgi v21.3 Java Parser"
 [Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.3.Url]: https://www.londonstockexchange.com/resources/equities-trading-resources?tab=technical-library "London Stock Exchange 21.3 Url"
+[Lseg.NdfMatching.MarketData.Sbe.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/NdfMatching/MarketData.Sbe.v1.6 "Lseg NdfMatching MarketData Sbe v1.6 Java Parser"
+[Lseg.NdfMatching.MarketData.Sbe.v1.6.Url]: https://developers.lseg.com/en/api-catalog/fx-venues/fx-market-data/documentation "London Stock Exchange 1.6 Url"
 [Lseg.TradeEcho.Level2Incremental.Gtp.v24.4.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/TradeEcho/Level2Incremental.Gtp.v24.4 "Lseg TradeEcho Level2Incremental Gtp v24.4 Java Parser"
 [Lseg.TradeEcho.Level2Incremental.Gtp.v24.4.Url]: https://www.londonstockexchange.com/resources/equities-trading-resources/gtp-technical-specifications "London Stock Exchange 24.4 Url"
 [Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/TradeEcho/Level2Incremental.Gtp.v26.1.2 "Lseg TradeEcho Level2Incremental Gtp v26.1.2 Java Parser"

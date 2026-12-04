@@ -1,0 +1,197 @@
+package omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.messages.application;
+
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.enums.LocateReqd;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.enums.Side;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.types.Codec;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.types.Flyweight;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.types.Message;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_26.types.TextView;
+
+/**
+ * Represents the OrderModifyRequestMessage message from the BinaryGateway protocol.
+ *
+ * <p>
+ * Request to reduce order quantity while preserving order ranking and original OrderID
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderModifyRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Modify Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 30;
+
+    /**
+     * Where {@link #symbolId()} starts, from the message's start.
+     */
+    public static final int SYMBOL_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mpid()} starts, from the message's start.
+     */
+    public static final int MPID_OFFSET = 4;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 16;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 24;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 28;
+
+    /**
+     * Where {@link #locateReqd()} starts, from the message's start.
+     */
+    public static final int LOCATE_REQD_OFFSET = 29;
+
+    private final TextView mpidView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderModifyRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Identifier of the security; both sides of a cross must match
+     *
+     * @return the value
+     */
+    public long symbolId() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mpid() {
+        return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Client order identifier unique per Username and MPID
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long clOrdId() {
+        return Codec.getLongLE(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Original client order ID for cancel/replace; zero for new orders
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long origClOrdId() {
+        return Codec.getLongLE(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Total order quantity
+     *
+     * @return the value
+     */
+    public long orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Optional side change; zero indicates no change
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Optional side change; zero indicates no change
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Locate requirement indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #locateReqdRaw()}
+     */
+    public LocateReqd locateReqd() {
+        return LocateReqd.get(locateReqdRaw());
+    }
+
+    /**
+     * Locate requirement indicator
+     *
+     * @return the value as it was sent
+     */
+    public short locateReqdRaw() {
+        return (short) (buffer.getByte(offset + LOCATE_REQD_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbolId=").append(symbolId());
+        builder.append(", mpid=").append(mpid());
+        builder.append(", clOrdId=").append(Long.toUnsignedString(clOrdId()));
+        builder.append(", origClOrdId=").append(Long.toUnsignedString(origClOrdId()));
+        builder.append(", orderQty=").append(orderQty());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        LocateReqd locateReqd = locateReqd();
+        if (locateReqd == null) {
+            builder.append(", locateReqd=").append(locateReqdRaw());
+        }
+        else {
+            builder.append(", locateReqd=").append(locateReqd.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

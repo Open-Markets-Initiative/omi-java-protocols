@@ -1,0 +1,181 @@
+package omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.messages.application;
+
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Codec;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Flyweight;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.Message;
+import omi.flyweights.nextrade.nextrade.stockcommon.nxtbinary.v2_12.types.TextView;
+
+/**
+ * Represents the IssueEventMessage message from the StockCommon protocol.
+ *
+ * <p>
+ * Details.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class IssueEventMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Issue Event Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 42;
+
+    /**
+     * Where {@link #messageSequenceNumber()} starts, from the message's start.
+     */
+    public static final int MESSAGE_SEQUENCE_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #isinCode()} starts, from the message's start.
+     */
+    public static final int ISIN_CODE_OFFSET = 4;
+
+    /**
+     * Where {@link #eventTypeCode()} starts, from the message's start.
+     */
+    public static final int EVENT_TYPE_CODE_OFFSET = 16;
+
+    /**
+     * Where {@link #eventReasonCode()} starts, from the message's start.
+     */
+    public static final int EVENT_REASON_CODE_OFFSET = 18;
+
+    /**
+     * Where {@link #eventStartDate()} starts, from the message's start.
+     */
+    public static final int EVENT_START_DATE_OFFSET = 22;
+
+    /**
+     * Where {@link #eventEndDate()} starts, from the message's start.
+     */
+    public static final int EVENT_END_DATE_OFFSET = 30;
+
+    /**
+     * Where {@link #endKeyword()} starts, from the message's start.
+     */
+    public static final int END_KEYWORD_OFFSET = 38;
+
+    private final TextView isinCodeView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView eventTypeCodeView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView eventReasonCodeView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView eventStartDateView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView eventEndDateView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public IssueEventMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca.
+     *
+     * @return the value
+     */
+    public int messageSequenceNumber() {
+        return Codec.getIntLE(buffer, offset + MESSAGE_SEQUENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * ISIN Code.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView isinCode() {
+        return isinCodeView.wrap(buffer, offset + ISIN_CODE_OFFSET);
+    }
+
+    /**
+     * Event Type Code 01: Trading Halt 02: Oversight Issues 03: Unfaithful Disclosure 04: Liquidation Trade 05: Backdoor Listing 06: Abeyance of Collateralized Security 07: Superior Corporate Governance 08:.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView eventTypeCode() {
+        return eventTypeCodeView.wrap(buffer, offset + EVENT_TYPE_CODE_OFFSET);
+    }
+
+    /**
+     * Event Reason Code.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView eventReasonCode() {
+        return eventReasonCodeView.wrap(buffer, offset + EVENT_REASON_CODE_OFFSET);
+    }
+
+    /**
+     * Event Start Date.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView eventStartDate() {
+        return eventStartDateView.wrap(buffer, offset + EVENT_START_DATE_OFFSET);
+    }
+
+    /**
+     * Event End Date.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView eventEndDate() {
+        return eventEndDateView.wrap(buffer, offset + EVENT_END_DATE_OFFSET);
+    }
+
+    /**
+     * A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
+     *
+     * @return the value
+     */
+    public int endKeyword() {
+        return Codec.getIntLE(buffer, offset + END_KEYWORD_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("messageSequenceNumber=").append(messageSequenceNumber());
+        builder.append(", isinCode=").append(isinCode());
+        builder.append(", eventTypeCode=").append(eventTypeCode());
+        builder.append(", eventReasonCode=").append(eventReasonCode());
+        builder.append(", eventStartDate=").append(eventStartDate());
+        builder.append(", eventEndDate=").append(eventEndDate());
+        builder.append(", endKeyword=").append(endKeyword());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

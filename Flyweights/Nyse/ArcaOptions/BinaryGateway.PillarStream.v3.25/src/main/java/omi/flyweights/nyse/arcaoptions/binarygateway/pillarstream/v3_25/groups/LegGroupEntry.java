@@ -1,0 +1,110 @@
+package omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_25.groups;
+
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_25.enums.LegSide;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_25.types.Codec;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_25.types.Flyweight;
+
+/**
+ * One entry of Leg Group.
+ *
+ * <p>
+ * Complex Series Request Acknowledgement repeating groups
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class LegGroupEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 7;
+
+    /**
+     * Where {@link #legSymbolId()} starts, from the entry's start.
+     */
+    public static final int LEG_SYMBOL_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #legRatioQty()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_QTY_OFFSET = 4;
+
+    /**
+     * Where {@link #legSide()} starts, from the entry's start.
+     */
+    public static final int LEG_SIDE_OFFSET = 6;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public LegGroupEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Identifier of the leg security
+     *
+     * @return the value
+     */
+    public long legSymbolId() {
+        return Codec.getIntLE(buffer, offset + LEG_SYMBOL_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Quantity ratio for the leg used to derive leg order quantity
+     *
+     * @return the value
+     */
+    public int legRatioQty() {
+        return Codec.getShortLE(buffer, offset + LEG_RATIO_QTY_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Side of the leg
+     *
+     * @return the value, or null when the protocol declares none for {@link #legSideRaw()}
+     */
+    public LegSide legSide() {
+        return LegSide.get(legSideRaw());
+    }
+
+    /**
+     * Side of the leg
+     *
+     * @return the value as it was sent
+     */
+    public short legSideRaw() {
+        return (short) (buffer.getByte(offset + LEG_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("legSymbolId=").append(legSymbolId());
+        builder.append(", legRatioQty=").append(legRatioQty());
+        LegSide legSide = legSide();
+        if (legSide == null) {
+            builder.append(", legSide=").append(legSideRaw());
+        }
+        else {
+            builder.append(", legSide=").append(legSide.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

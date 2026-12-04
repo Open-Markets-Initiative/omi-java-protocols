@@ -1,0 +1,181 @@
+package omi.flyweights.nextrade.nextrade.etpcommon.nxtbinary.v2_12.messages.application;
+
+import omi.flyweights.nextrade.nextrade.etpcommon.nxtbinary.v2_12.types.Codec;
+import omi.flyweights.nextrade.nextrade.etpcommon.nxtbinary.v2_12.types.Flyweight;
+import omi.flyweights.nextrade.nextrade.etpcommon.nxtbinary.v2_12.types.Message;
+import omi.flyweights.nextrade.nextrade.etpcommon.nxtbinary.v2_12.types.TextView;
+
+/**
+ * Represents the MemberInformationMessage message from the EtpCommon protocol.
+ *
+ * <p>
+ * Details.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class MemberInformationMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Member Information Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 201;
+
+    /**
+     * Where {@link #messageSequenceNumber()} starts, from the message's start.
+     */
+    public static final int MESSAGE_SEQUENCE_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #businessDate()} starts, from the message's start.
+     */
+    public static final int BUSINESS_DATE_OFFSET = 4;
+
+    /**
+     * Where {@link #marketParticipantNumber()} starts, from the message's start.
+     */
+    public static final int MARKET_PARTICIPANT_NUMBER_OFFSET = 12;
+
+    /**
+     * Where {@link #nameOfAMarketParticipantInKr()} starts, from the message's start.
+     */
+    public static final int NAME_OF_A_MARKET_PARTICIPANT_IN_KR_OFFSET = 17;
+
+    /**
+     * Where {@link #nameOfAMarketParticipantInEn()} starts, from the message's start.
+     */
+    public static final int NAME_OF_A_MARKET_PARTICIPANT_IN_EN_OFFSET = 97;
+
+    /**
+     * Where {@link #anAbbreviatedNameOfAMarketParticipantInKr()} starts, from the message's start.
+     */
+    public static final int AN_ABBREVIATED_NAME_OF_A_MARKET_PARTICIPANT_IN_KR_OFFSET = 177;
+
+    /**
+     * Where {@link #endKeyword()} starts, from the message's start.
+     */
+    public static final int END_KEYWORD_OFFSET = 197;
+
+    private final TextView businessDateView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView marketParticipantNumberView = new TextView(5, (byte) ' ', false, true);
+
+    private final TextView nameOfAMarketParticipantInKrView = new TextView(80, (byte) ' ', false, true);
+
+    private final TextView nameOfAMarketParticipantInEnView = new TextView(80, (byte) ' ', false, true);
+
+    private final TextView anAbbreviatedNameOfAMarketParticipantInKrView = new TextView(20, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public MemberInformationMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca.
+     *
+     * @return the value
+     */
+    public int messageSequenceNumber() {
+        return Codec.getIntLE(buffer, offset + MESSAGE_SEQUENCE_NUMBER_OFFSET);
+    }
+
+    /**
+     * Business Date.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView businessDate() {
+        return businessDateView.wrap(buffer, offset + BUSINESS_DATE_OFFSET);
+    }
+
+    /**
+     * Market Participant Number.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView marketParticipantNumber() {
+        return marketParticipantNumberView.wrap(buffer, offset + MARKET_PARTICIPANT_NUMBER_OFFSET);
+    }
+
+    /**
+     * Name of a Market Participant in KR.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView nameOfAMarketParticipantInKr() {
+        return nameOfAMarketParticipantInKrView.wrap(buffer, offset + NAME_OF_A_MARKET_PARTICIPANT_IN_KR_OFFSET);
+    }
+
+    /**
+     * Name of a Market Participant in EN.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView nameOfAMarketParticipantInEn() {
+        return nameOfAMarketParticipantInEnView.wrap(buffer, offset + NAME_OF_A_MARKET_PARTICIPANT_IN_EN_OFFSET);
+    }
+
+    /**
+     * An Abbreviated Name of a Market Participant in KR.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView anAbbreviatedNameOfAMarketParticipantInKr() {
+        return anAbbreviatedNameOfAMarketParticipantInKrView.wrap(buffer, offset + AN_ABBREVIATED_NAME_OF_A_MARKET_PARTICIPANT_IN_KR_OFFSET);
+    }
+
+    /**
+     * A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
+     *
+     * @return the value
+     */
+    public int endKeyword() {
+        return Codec.getIntLE(buffer, offset + END_KEYWORD_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("messageSequenceNumber=").append(messageSequenceNumber());
+        builder.append(", businessDate=").append(businessDate());
+        builder.append(", marketParticipantNumber=").append(marketParticipantNumber());
+        builder.append(", nameOfAMarketParticipantInKr=").append(nameOfAMarketParticipantInKr());
+        builder.append(", nameOfAMarketParticipantInEn=").append(nameOfAMarketParticipantInEn());
+        builder.append(", anAbbreviatedNameOfAMarketParticipantInKr=").append(anAbbreviatedNameOfAMarketParticipantInKr());
+        builder.append(", endKeyword=").append(endKeyword());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}
