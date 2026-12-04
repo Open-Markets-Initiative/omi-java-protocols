@@ -1,0 +1,776 @@
+package omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application;
+
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.ApplSeqIndicator;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.ExecInst;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.OrdType;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.OwnershipIndicator;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.PriceValidityCheckType;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.ProductComplex;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.Side;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.TimeInForce;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.enums.TradingCapacity;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.groups.LegOrdGrpCompEntry;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.groups.LegOrdGrpCompList;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.types.Flyweight;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.types.Message;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.types.TextView;
+
+/**
+ * Represents the ModifyOrderComplexRequest message from the Eti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ModifyOrderComplexRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Modify Order Complex Request";
+
+    /**
+     * The least length of the message in bytes, with no Leg Ord Grp Comp entries.
+     */
+    public static final int MINIMUM_BYTE_LENGTH = 194;
+
+    /**
+     * Where {@link #networkMsgId()} starts, from the message's start.
+     */
+    public static final int NETWORK_MSG_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #senderSubId()} starts, from the message's start.
+     */
+    public static final int SENDER_SUB_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 18;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 34;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 42;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 50;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 8;
+
+    /**
+     * Where {@link #complianceId()} starts, from the message's start.
+     */
+    public static final int COMPLIANCE_ID_OFFSET = 58;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 66;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 70;
+
+    /**
+     * Where {@link #expireDate()} starts, from the message's start.
+     */
+    public static final int EXPIRE_DATE_OFFSET = 74;
+
+    /**
+     * Where {@link #targetPartyIdSessionId()} starts, from the message's start.
+     */
+    public static final int TARGET_PARTY_ID_SESSION_ID_OFFSET = 78;
+
+    /**
+     * Where {@link #partyIdTakeUpTradingFirm()} starts, from the message's start.
+     */
+    public static final int PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET = 82;
+
+    /**
+     * Where {@link #partyIdOrderOriginationFirm()} starts, from the message's start.
+     */
+    public static final int PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET = 87;
+
+    /**
+     * Where {@link #partyIdBeneficiary()} starts, from the message's start.
+     */
+    public static final int PARTY_ID_BENEFICIARY_OFFSET = 94;
+
+    /**
+     * Where {@link #applSeqIndicator()} starts, from the message's start.
+     */
+    public static final int APPL_SEQ_INDICATOR_OFFSET = 103;
+
+    /**
+     * Where {@link #productComplex()} starts, from the message's start.
+     */
+    public static final int PRODUCT_COMPLEX_OFFSET = 104;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 105;
+
+    /**
+     * Where {@link #ordType()} starts, from the message's start.
+     */
+    public static final int ORD_TYPE_OFFSET = 106;
+
+    /**
+     * Where {@link #priceValidityCheckType()} starts, from the message's start.
+     */
+    public static final int PRICE_VALIDITY_CHECK_TYPE_OFFSET = 107;
+
+    /**
+     * Where {@link #execInst()} starts, from the message's start.
+     */
+    public static final int EXEC_INST_OFFSET = 108;
+
+    /**
+     * Where {@link #timeInForce()} starts, from the message's start.
+     */
+    public static final int TIME_IN_FORCE_OFFSET = 109;
+
+    /**
+     * Where {@link #tradingCapacity()} starts, from the message's start.
+     */
+    public static final int TRADING_CAPACITY_OFFSET = 110;
+
+    /**
+     * Where {@link #ownershipIndicator()} starts, from the message's start.
+     */
+    public static final int OWNERSHIP_INDICATOR_OFFSET = 111;
+
+    /**
+     * Where {@link #partyIdLocationId()} starts, from the message's start.
+     */
+    public static final int PARTY_ID_LOCATION_ID_OFFSET = 112;
+
+    /**
+     * Where {@link #custOrderHandlingInst()} starts, from the message's start.
+     */
+    public static final int CUST_ORDER_HANDLING_INST_OFFSET = 114;
+
+    /**
+     * Where {@link #complianceText()} starts, from the message's start.
+     */
+    public static final int COMPLIANCE_TEXT_OFFSET = 115;
+
+    /**
+     * Where {@link #partyIdPositionAccount()} starts, from the message's start.
+     */
+    public static final int PARTY_ID_POSITION_ACCOUNT_OFFSET = 135;
+
+    /**
+     * Where {@link #freeText1()} starts, from the message's start.
+     */
+    public static final int FREE_TEXT_1_OFFSET = 155;
+
+    /**
+     * Where {@link #freeText2()} starts, from the message's start.
+     */
+    public static final int FREE_TEXT_2_OFFSET = 167;
+
+    /**
+     * Where {@link #freeText3()} starts, from the message's start.
+     */
+    public static final int FREE_TEXT_3_OFFSET = 179;
+
+    /**
+     * Where {@link #noLegs()} starts, from the message's start.
+     */
+    public static final int NO_LEGS_OFFSET = 191;
+
+    /**
+     * Where {@link #legOrdGrpComp()} starts, from the message's start.
+     */
+    public static final int LEG_ORD_GRP_COMP_OFFSET = 194;
+
+    private final TextView networkMsgIdView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView partyIdTakeUpTradingFirmView = new TextView(5, (byte) ' ', false, true);
+
+    private final TextView partyIdOrderOriginationFirmView = new TextView(7, (byte) ' ', false, true);
+
+    private final TextView partyIdBeneficiaryView = new TextView(9, (byte) ' ', false, true);
+
+    private final TextView partyIdLocationIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView complianceTextView = new TextView(20, (byte) ' ', false, true);
+
+    private final TextView partyIdPositionAccountView = new TextView(20, (byte) ' ', false, true);
+
+    private final TextView freeText1View = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView freeText2View = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView freeText3View = new TextView(12, (byte) ' ', false, true);
+
+    private final LegOrdGrpCompList legOrdGrpCompList = new LegOrdGrpCompList();
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ModifyOrderComplexRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    /**
+     * Gets the message's length: its fixed members and as many Leg Ord Grp Comp entries as {@link #noLegs()} counts.
+     *
+     * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
+     */
+    @Override
+    public int byteLength() {
+        long length = LEG_ORD_GRP_COMP_OFFSET + (long) noLegs() * LegOrdGrpCompEntry.BYTE_LENGTH;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView networkMsgId() {
+        return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Msg Seq Num
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sender Sub Id
+     *
+     * @return the value
+     */
+    public long senderSubId() {
+        return Codec.getIntLE(buffer, offset + SENDER_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Order Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Cl Ord Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long clOrdId() {
+        return Codec.getLongLE(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Orig Cl Ord Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long origClOrdId() {
+        return Codec.getLongLE(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Security Id
+     *
+     * @return the value
+     */
+    public long securityId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Compliance Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long complianceId() {
+        return Codec.getLongLE(buffer, offset + COMPLIANCE_ID_OFFSET);
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Order Qty
+     *
+     * @return the value
+     */
+    public int orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    /**
+     * Expire Date
+     *
+     * @return the value
+     */
+    public long expireDate() {
+        return Codec.getIntLE(buffer, offset + EXPIRE_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Target Party Id Session Id
+     *
+     * @return the value
+     */
+    public long targetPartyIdSessionId() {
+        return Codec.getIntLE(buffer, offset + TARGET_PARTY_ID_SESSION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Party Id Take Up Trading Firm
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyIdTakeUpTradingFirm() {
+        return partyIdTakeUpTradingFirmView.wrap(buffer, offset + PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Id Order Origination Firm
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyIdOrderOriginationFirm() {
+        return partyIdOrderOriginationFirmView.wrap(buffer, offset + PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Id Beneficiary
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyIdBeneficiary() {
+        return partyIdBeneficiaryView.wrap(buffer, offset + PARTY_ID_BENEFICIARY_OFFSET);
+    }
+
+    /**
+     * Appl Seq Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #applSeqIndicatorRaw()}
+     */
+    public ApplSeqIndicator applSeqIndicator() {
+        return ApplSeqIndicator.get(applSeqIndicatorRaw());
+    }
+
+    /**
+     * Appl Seq Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short applSeqIndicatorRaw() {
+        return (short) (buffer.getByte(offset + APPL_SEQ_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Product Complex
+     *
+     * @return the value, or null when the protocol declares none for {@link #productComplexRaw()}
+     */
+    public ProductComplex productComplex() {
+        return ProductComplex.get(productComplexRaw());
+    }
+
+    /**
+     * Product Complex
+     *
+     * @return the value as it was sent
+     */
+    public short productComplexRaw() {
+        return (short) (buffer.getByte(offset + PRODUCT_COMPLEX_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Ord Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #ordTypeRaw()}
+     */
+    public OrdType ordType() {
+        return OrdType.get(ordTypeRaw());
+    }
+
+    /**
+     * Ord Type
+     *
+     * @return the value as it was sent
+     */
+    public short ordTypeRaw() {
+        return (short) (buffer.getByte(offset + ORD_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Price Validity Check Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #priceValidityCheckTypeRaw()}
+     */
+    public PriceValidityCheckType priceValidityCheckType() {
+        return PriceValidityCheckType.get(priceValidityCheckTypeRaw());
+    }
+
+    /**
+     * Price Validity Check Type
+     *
+     * @return the value as it was sent
+     */
+    public short priceValidityCheckTypeRaw() {
+        return (short) (buffer.getByte(offset + PRICE_VALIDITY_CHECK_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Exec Inst
+     *
+     * @return the value, or null when the protocol declares none for {@link #execInstRaw()}
+     */
+    public ExecInst execInst() {
+        return ExecInst.get(execInstRaw());
+    }
+
+    /**
+     * Exec Inst
+     *
+     * @return the value as it was sent
+     */
+    public short execInstRaw() {
+        return (short) (buffer.getByte(offset + EXEC_INST_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Time In Force
+     *
+     * @return the value, or null when the protocol declares none for {@link #timeInForceRaw()}
+     */
+    public TimeInForce timeInForce() {
+        return TimeInForce.get(timeInForceRaw());
+    }
+
+    /**
+     * Time In Force
+     *
+     * @return the value as it was sent
+     */
+    public short timeInForceRaw() {
+        return (short) (buffer.getByte(offset + TIME_IN_FORCE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trading Capacity
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingCapacityRaw()}
+     */
+    public TradingCapacity tradingCapacity() {
+        return TradingCapacity.get(tradingCapacityRaw());
+    }
+
+    /**
+     * Trading Capacity
+     *
+     * @return the value as it was sent
+     */
+    public short tradingCapacityRaw() {
+        return (short) (buffer.getByte(offset + TRADING_CAPACITY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Ownership Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #ownershipIndicatorRaw()}
+     */
+    public OwnershipIndicator ownershipIndicator() {
+        return OwnershipIndicator.get(ownershipIndicatorRaw());
+    }
+
+    /**
+     * Ownership Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short ownershipIndicatorRaw() {
+        return (short) (buffer.getByte(offset + OWNERSHIP_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Party Id Location Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyIdLocationId() {
+        return partyIdLocationIdView.wrap(buffer, offset + PARTY_ID_LOCATION_ID_OFFSET);
+    }
+
+    /**
+     * Cust Order Handling Inst
+     *
+     * @return the character
+     */
+    public char custOrderHandlingInst() {
+        return (char) (buffer.getByte(offset + CUST_ORDER_HANDLING_INST_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Compliance Text
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView complianceText() {
+        return complianceTextView.wrap(buffer, offset + COMPLIANCE_TEXT_OFFSET);
+    }
+
+    /**
+     * Party Id Position Account
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyIdPositionAccount() {
+        return partyIdPositionAccountView.wrap(buffer, offset + PARTY_ID_POSITION_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Free Text 1
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView freeText1() {
+        return freeText1View.wrap(buffer, offset + FREE_TEXT_1_OFFSET);
+    }
+
+    /**
+     * Free Text 2
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView freeText2() {
+        return freeText2View.wrap(buffer, offset + FREE_TEXT_2_OFFSET);
+    }
+
+    /**
+     * Free Text 3
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView freeText3() {
+        return freeText3View.wrap(buffer, offset + FREE_TEXT_3_OFFSET);
+    }
+
+    /**
+     * No Legs
+     *
+     * @return the value
+     */
+    public short noLegs() {
+        return (short) (buffer.getByte(offset + NO_LEGS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Leg Ord Grp Comp
+     *
+     * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
+     *
+     * @return the entries, as many as {@link #noLegs()} counts
+     */
+    public LegOrdGrpCompList legOrdGrpComp() {
+        return legOrdGrpCompList.wrap(buffer, offset + LEG_ORD_GRP_COMP_OFFSET, (int) noLegs());
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("networkMsgId=").append(networkMsgId());
+        builder.append(", msgSeqNum=").append(msgSeqNum());
+        builder.append(", senderSubId=").append(senderSubId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", clOrdId=").append(Long.toUnsignedString(clOrdId()));
+        builder.append(", origClOrdId=").append(Long.toUnsignedString(origClOrdId()));
+        builder.append(", securityId=").append(securityId());
+        builder.append(", price=").append(price());
+        builder.append(", complianceId=").append(Long.toUnsignedString(complianceId()));
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        builder.append(", orderQty=").append(orderQty());
+        builder.append(", expireDate=").append(expireDate());
+        builder.append(", targetPartyIdSessionId=").append(targetPartyIdSessionId());
+        builder.append(", partyIdTakeUpTradingFirm=").append(partyIdTakeUpTradingFirm());
+        builder.append(", partyIdOrderOriginationFirm=").append(partyIdOrderOriginationFirm());
+        builder.append(", partyIdBeneficiary=").append(partyIdBeneficiary());
+        ApplSeqIndicator applSeqIndicator = applSeqIndicator();
+        if (applSeqIndicator == null) {
+            builder.append(", applSeqIndicator=").append(applSeqIndicatorRaw());
+        }
+        else {
+            builder.append(", applSeqIndicator=").append(applSeqIndicator.name());
+        }
+        ProductComplex productComplex = productComplex();
+        if (productComplex == null) {
+            builder.append(", productComplex=").append(productComplexRaw());
+        }
+        else {
+            builder.append(", productComplex=").append(productComplex.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        OrdType ordType = ordType();
+        if (ordType == null) {
+            builder.append(", ordType=").append(ordTypeRaw());
+        }
+        else {
+            builder.append(", ordType=").append(ordType.name());
+        }
+        PriceValidityCheckType priceValidityCheckType = priceValidityCheckType();
+        if (priceValidityCheckType == null) {
+            builder.append(", priceValidityCheckType=").append(priceValidityCheckTypeRaw());
+        }
+        else {
+            builder.append(", priceValidityCheckType=").append(priceValidityCheckType.name());
+        }
+        ExecInst execInst = execInst();
+        if (execInst == null) {
+            builder.append(", execInst=").append(execInstRaw());
+        }
+        else {
+            builder.append(", execInst=").append(execInst.name());
+        }
+        TimeInForce timeInForce = timeInForce();
+        if (timeInForce == null) {
+            builder.append(", timeInForce=").append(timeInForceRaw());
+        }
+        else {
+            builder.append(", timeInForce=").append(timeInForce.name());
+        }
+        TradingCapacity tradingCapacity = tradingCapacity();
+        if (tradingCapacity == null) {
+            builder.append(", tradingCapacity=").append(tradingCapacityRaw());
+        }
+        else {
+            builder.append(", tradingCapacity=").append(tradingCapacity.name());
+        }
+        OwnershipIndicator ownershipIndicator = ownershipIndicator();
+        if (ownershipIndicator == null) {
+            builder.append(", ownershipIndicator=").append(ownershipIndicatorRaw());
+        }
+        else {
+            builder.append(", ownershipIndicator=").append(ownershipIndicator.name());
+        }
+        builder.append(", partyIdLocationId=").append(partyIdLocationId());
+        builder.append(", custOrderHandlingInst=").append(custOrderHandlingInst());
+        builder.append(", complianceText=").append(complianceText());
+        builder.append(", partyIdPositionAccount=").append(partyIdPositionAccount());
+        builder.append(", freeText1=").append(freeText1());
+        builder.append(", freeText2=").append(freeText2());
+        builder.append(", freeText3=").append(freeText3());
+        builder.append(", noLegs=").append(noLegs());
+        builder.append(", legOrdGrpComp=[");
+        LegOrdGrpCompList entries = legOrdGrpComp();
+        for (int index = 0; index < entries.count(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            entries.get(index).dump(builder);
+        }
+        builder.append(']');
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -2,6 +2,12 @@ package omi.flyweights.ice.icefutures.bgw.sbe.v7_0.dispatch;
 
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.CancelReplaceRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.CancelRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportCancelMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportModifyMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportNewMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportRejectMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportSnapshotMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportTradeMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderCrossReportMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.OrderMassCancelReportMessage;
@@ -11,6 +17,7 @@ import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteRequ
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRejectMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestCreateFlexMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SimpleOpenFramingHeaderMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.ErrorMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogonReportMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.LogonRequestMessage;
@@ -33,6 +40,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final SimpleOpenFramingHeaderMessage simpleOpenFramingHeaderMessage = new SimpleOpenFramingHeaderMessage();
 
     private final LogonRequestMessage logonRequestMessage = new LogonRequestMessage();
 
@@ -68,6 +77,18 @@ public final class PayloadDecoder {
 
     private final SecurityDefinitionRequestCreateFlexMessage securityDefinitionRequestCreateFlexMessage = new SecurityDefinitionRequestCreateFlexMessage();
 
+    private final ExecutionReportNewMessage executionReportNewMessage = new ExecutionReportNewMessage();
+
+    private final ExecutionReportModifyMessage executionReportModifyMessage = new ExecutionReportModifyMessage();
+
+    private final ExecutionReportCancelMessage executionReportCancelMessage = new ExecutionReportCancelMessage();
+
+    private final ExecutionReportRejectMessage executionReportRejectMessage = new ExecutionReportRejectMessage();
+
+    private final ExecutionReportSnapshotMessage executionReportSnapshotMessage = new ExecutionReportSnapshotMessage();
+
+    private final ExecutionReportTradeMessage executionReportTradeMessage = new ExecutionReportTradeMessage();
+
     private final QuoteReportMessage quoteReportMessage = new QuoteReportMessage();
 
     private final NewOrderCrossReportMessage newOrderCrossReportMessage = new NewOrderCrossReportMessage();
@@ -97,6 +118,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.ice.icefutures.bgw.sbe.v7_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 0L) {
+            simpleOpenFramingHeaderMessage.wrap(buffer, offset, end);
+            return simpleOpenFramingHeaderMessage;
+        }
         if (templateId == 1L) {
             logonRequestMessage.wrap(buffer, offset, end);
             return logonRequestMessage;
@@ -164,6 +189,30 @@ public final class PayloadDecoder {
         if (templateId == 14L) {
             securityDefinitionRequestCreateFlexMessage.wrap(buffer, offset, end);
             return securityDefinitionRequestCreateFlexMessage;
+        }
+        if (templateId == 104L) {
+            executionReportNewMessage.wrap(buffer, offset, end);
+            return executionReportNewMessage;
+        }
+        if (templateId == 105L) {
+            executionReportModifyMessage.wrap(buffer, offset, end);
+            return executionReportModifyMessage;
+        }
+        if (templateId == 106L) {
+            executionReportCancelMessage.wrap(buffer, offset, end);
+            return executionReportCancelMessage;
+        }
+        if (templateId == 151L) {
+            executionReportRejectMessage.wrap(buffer, offset, end);
+            return executionReportRejectMessage;
+        }
+        if (templateId == 152L) {
+            executionReportSnapshotMessage.wrap(buffer, offset, end);
+            return executionReportSnapshotMessage;
+        }
+        if (templateId == 153L) {
+            executionReportTradeMessage.wrap(buffer, offset, end);
+            return executionReportTradeMessage;
         }
         if (templateId == 107L) {
             quoteReportMessage.wrap(buffer, offset, end);

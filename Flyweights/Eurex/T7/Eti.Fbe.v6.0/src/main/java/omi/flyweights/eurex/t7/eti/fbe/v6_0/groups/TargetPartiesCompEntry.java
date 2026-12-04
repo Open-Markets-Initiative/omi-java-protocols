@@ -1,0 +1,207 @@
+package omi.flyweights.eurex.t7.eti.fbe.v6_0.groups;
+
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.enums.LeavesQtyDisclosureInstruction;
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.enums.PriceDisclosureInstruction;
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.enums.QuoteInstruction;
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.enums.SideDisclosureInstruction;
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.types.Flyweight;
+import omi.flyweights.eurex.t7.eti.fbe.v6_0.types.TextView;
+
+/**
+ * One entry of Target Parties Comp.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class TargetPartiesCompEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 16;
+
+    /**
+     * Where {@link #sideDisclosureInstruction()} starts, from the entry's start.
+     */
+    public static final int SIDE_DISCLOSURE_INSTRUCTION_OFFSET = 0;
+
+    /**
+     * Where {@link #priceDisclosureInstruction()} starts, from the entry's start.
+     */
+    public static final int PRICE_DISCLOSURE_INSTRUCTION_OFFSET = 1;
+
+    /**
+     * Where {@link #leavesQtyDisclosureInstruction()} starts, from the entry's start.
+     */
+    public static final int LEAVES_QTY_DISCLOSURE_INSTRUCTION_OFFSET = 2;
+
+    /**
+     * Where {@link #quoteInstruction()} starts, from the entry's start.
+     */
+    public static final int QUOTE_INSTRUCTION_OFFSET = 3;
+
+    /**
+     * Where {@link #targetPartyExecutingFirm()} starts, from the entry's start.
+     */
+    public static final int TARGET_PARTY_EXECUTING_FIRM_OFFSET = 4;
+
+    /**
+     * Where {@link #targetPartyExecutingTrader()} starts, from the entry's start.
+     */
+    public static final int TARGET_PARTY_EXECUTING_TRADER_OFFSET = 9;
+
+    private final TextView targetPartyExecutingFirmView = new TextView(5, (byte) ' ', false, true);
+
+    private final TextView targetPartyExecutingTraderView = new TextView(6, (byte) ' ', false, true);
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public TargetPartiesCompEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Side Disclosure Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideDisclosureInstructionRaw()}
+     */
+    public SideDisclosureInstruction sideDisclosureInstruction() {
+        return SideDisclosureInstruction.get(sideDisclosureInstructionRaw());
+    }
+
+    /**
+     * Side Disclosure Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short sideDisclosureInstructionRaw() {
+        return (short) (buffer.getByte(offset + SIDE_DISCLOSURE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Price Disclosure Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #priceDisclosureInstructionRaw()}
+     */
+    public PriceDisclosureInstruction priceDisclosureInstruction() {
+        return PriceDisclosureInstruction.get(priceDisclosureInstructionRaw());
+    }
+
+    /**
+     * Price Disclosure Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short priceDisclosureInstructionRaw() {
+        return (short) (buffer.getByte(offset + PRICE_DISCLOSURE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Leaves Qty Disclosure Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #leavesQtyDisclosureInstructionRaw()}
+     */
+    public LeavesQtyDisclosureInstruction leavesQtyDisclosureInstruction() {
+        return LeavesQtyDisclosureInstruction.get(leavesQtyDisclosureInstructionRaw());
+    }
+
+    /**
+     * Leaves Qty Disclosure Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short leavesQtyDisclosureInstructionRaw() {
+        return (short) (buffer.getByte(offset + LEAVES_QTY_DISCLOSURE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Quote Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteInstructionRaw()}
+     */
+    public QuoteInstruction quoteInstruction() {
+        return QuoteInstruction.get(quoteInstructionRaw());
+    }
+
+    /**
+     * Quote Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short quoteInstructionRaw() {
+        return (short) (buffer.getByte(offset + QUOTE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Target Party Executing Firm
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView targetPartyExecutingFirm() {
+        return targetPartyExecutingFirmView.wrap(buffer, offset + TARGET_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
+     * Target Party Executing Trader
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView targetPartyExecutingTrader() {
+        return targetPartyExecutingTraderView.wrap(buffer, offset + TARGET_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        SideDisclosureInstruction sideDisclosureInstruction = sideDisclosureInstruction();
+        if (sideDisclosureInstruction == null) {
+            builder.append("sideDisclosureInstruction=").append(sideDisclosureInstructionRaw());
+        }
+        else {
+            builder.append("sideDisclosureInstruction=").append(sideDisclosureInstruction.name());
+        }
+        PriceDisclosureInstruction priceDisclosureInstruction = priceDisclosureInstruction();
+        if (priceDisclosureInstruction == null) {
+            builder.append(", priceDisclosureInstruction=").append(priceDisclosureInstructionRaw());
+        }
+        else {
+            builder.append(", priceDisclosureInstruction=").append(priceDisclosureInstruction.name());
+        }
+        LeavesQtyDisclosureInstruction leavesQtyDisclosureInstruction = leavesQtyDisclosureInstruction();
+        if (leavesQtyDisclosureInstruction == null) {
+            builder.append(", leavesQtyDisclosureInstruction=").append(leavesQtyDisclosureInstructionRaw());
+        }
+        else {
+            builder.append(", leavesQtyDisclosureInstruction=").append(leavesQtyDisclosureInstruction.name());
+        }
+        QuoteInstruction quoteInstruction = quoteInstruction();
+        if (quoteInstruction == null) {
+            builder.append(", quoteInstruction=").append(quoteInstructionRaw());
+        }
+        else {
+            builder.append(", quoteInstruction=").append(quoteInstruction.name());
+        }
+        builder.append(", targetPartyExecutingFirm=").append(targetPartyExecutingFirm());
+        builder.append(", targetPartyExecutingTrader=").append(targetPartyExecutingTrader());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

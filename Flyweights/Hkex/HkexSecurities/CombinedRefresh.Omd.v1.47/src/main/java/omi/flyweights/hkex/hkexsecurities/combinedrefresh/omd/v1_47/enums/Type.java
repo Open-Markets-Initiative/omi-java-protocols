@@ -1,0 +1,54 @@
+package omi.flyweights.hkex.hkexsecurities.combinedrefresh.omd.v1_47.enums;
+
+/**
+ * Indicates the type of information contained in the item.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum Type {
+
+    /**
+     * Broker Number
+     */
+    BROKER_NUMBER('B'),
+
+    /**
+     * Number Of Spread
+     */
+    NUMBER_OF_SPREAD('S');
+
+    private static final Type[] BY_WIRE = new Type[256];
+
+    static {
+        for (Type value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    Type(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Type get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

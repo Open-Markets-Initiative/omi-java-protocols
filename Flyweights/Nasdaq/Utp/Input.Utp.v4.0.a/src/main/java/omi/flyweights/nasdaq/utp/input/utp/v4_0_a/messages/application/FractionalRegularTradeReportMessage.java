@@ -1,0 +1,305 @@
+package omi.flyweights.nasdaq.utp.input.utp.v4_0_a.messages.application;
+
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.enums.Side;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.enums.TtExempt;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.types.Codec;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.types.Flyweight;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.types.Message;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_a.types.TextView;
+
+/**
+ * Represents the FractionalRegularTradeReportMessage message from the Input protocol.
+ *
+ * <p>
+ * Fractional Regular Trade Report Message (TK). Last sale report with implied 6-decimal fractional volume.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class FractionalRegularTradeReportMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Fractional Regular Trade Report Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 73;
+
+    /**
+     * Where {@link #orig()} starts, from the message's start.
+     */
+    public static final int ORIG_OFFSET = 0;
+
+    /**
+     * Where {@link #timestamp1()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_1_OFFSET = 2;
+
+    /**
+     * Where {@link #feedSequence()} starts, from the message's start.
+     */
+    public static final int FEED_SEQUENCE_OFFSET = 10;
+
+    /**
+     * Where {@link #partToken()} starts, from the message's start.
+     */
+    public static final int PART_TOKEN_OFFSET = 18;
+
+    /**
+     * Where {@link #timestamp2()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_2_OFFSET = 26;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 34;
+
+    /**
+     * Where {@link #tradeId()} starts, from the message's start.
+     */
+    public static final int TRADE_ID_OFFSET = 45;
+
+    /**
+     * Where {@link #ttExempt()} starts, from the message's start.
+     */
+    public static final int TT_EXEMPT_OFFSET = 49;
+
+    /**
+     * Where {@link #trcond()} starts, from the message's start.
+     */
+    public static final int TRCOND_OFFSET = 50;
+
+    /**
+     * Where {@link #ssday()} starts, from the message's start.
+     */
+    public static final int SSDAY_OFFSET = 54;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 56;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 57;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #volumeFractional()} starts, from the message's start.
+     */
+    public static final int VOLUME_FRACTIONAL_OFFSET = 65;
+
+    /**
+     * The decimal places of {@link #volumeFractional()}: its raw integer is the value times ten to this power.
+     */
+    public static final int VOLUME_FRACTIONAL_DECIMALS = 6;
+
+    private final TextView origView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView symbolLongView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView trcondView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public FractionalRegularTradeReportMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Originating Participant
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView orig() {
+        return origView.wrap(buffer, offset + ORIG_OFFSET);
+    }
+
+    /**
+     * Participant-provided timestamp, nanoseconds since Epoch
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long timestamp1() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_1_OFFSET);
+    }
+
+    /**
+     * Message Sequence Number, consecutive positive integers starting at 1
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long feedSequence() {
+        return Codec.getLongBE(buffer, offset + FEED_SEQUENCE_OFFSET);
+    }
+
+    /**
+     * Participant Token, pass-through value
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long partToken() {
+        return Codec.getLongBE(buffer, offset + PART_TOKEN_OFFSET);
+    }
+
+    /**
+     * FINRA-provided timestamp
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long timestamp2() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_2_OFFSET);
+    }
+
+    /**
+     * Security Identifier (long form)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Trade Identifier — per-symbol sequence starting at 1
+     *
+     * @return the value
+     */
+    public long tradeId() {
+        return Codec.getIntBE(buffer, offset + TRADE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade Through Exempt Flag
+     *
+     * @return the value, or null when the protocol declares none for {@link #ttExemptRaw()}
+     */
+    public TtExempt ttExempt() {
+        return TtExempt.get(ttExemptRaw());
+    }
+
+    /**
+     * Trade Through Exempt Flag
+     *
+     * @return the value as it was sent
+     */
+    public char ttExemptRaw() {
+        return (char) (buffer.getByte(offset + TT_EXEMPT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sale Condition (4-byte positional)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView trcond() {
+        return trcondView.wrap(buffer, offset + TRCOND_OFFSET);
+    }
+
+    /**
+     * Seller Sales Day
+     *
+     * @return the value
+     */
+    public int ssday() {
+        return Codec.getShortBE(buffer, offset + SSDAY_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Side of execution
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side of execution
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trade Price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongBE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Trade Volume (implied 6 decimals)
+     *
+     * @return the raw integer, the value times ten to the power of VOLUME_FRACTIONAL_DECIMALS
+     */
+    public long volumeFractional() {
+        return Codec.getLongBE(buffer, offset + VOLUME_FRACTIONAL_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("orig=").append(orig());
+        builder.append(", timestamp1=").append(timestamp1());
+        builder.append(", feedSequence=").append(Long.toUnsignedString(feedSequence()));
+        builder.append(", partToken=").append(Long.toUnsignedString(partToken()));
+        builder.append(", timestamp2=").append(timestamp2());
+        builder.append(", symbolLong=").append(symbolLong());
+        builder.append(", tradeId=").append(tradeId());
+        TtExempt ttExempt = ttExempt();
+        if (ttExempt == null) {
+            builder.append(", ttExempt=").append(ttExemptRaw());
+        }
+        else {
+            builder.append(", ttExempt=").append(ttExempt.name());
+        }
+        builder.append(", trcond=").append(trcond());
+        builder.append(", ssday=").append(ssday());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", price=").append(Long.toUnsignedString(price()));
+        builder.append(", volumeFractional=").append(Long.toUnsignedString(volumeFractional()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

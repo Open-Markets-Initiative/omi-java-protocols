@@ -42,9 +42,9 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Incremental Refresh Message: an entry of 'Incremental Refresh Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
+- Incremental Refresh Message: an entry of 'Incremental Refresh Md Entry' holds a member Flyweights does not read: 'Md Volume Entry' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Message: 'Security Type' is not a field of fixed width and position, which is all Flyweights reads yet
-- Snapshot Full Refresh Message: an entry of 'Snapshot Full Refresh Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
+- Snapshot Full Refresh Message: an entry of 'Snapshot Full Refresh Md Entry' holds a member Flyweights does not read: 'Md Volume Entry' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

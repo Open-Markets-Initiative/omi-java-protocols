@@ -1,0 +1,41 @@
+# Miami International Holdings Clearing Trade Drop Ctd v1.2.b
+
+Generated Java Flyweights parser for Miax Clearing Trade Drop Ctd v1.2.b.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [MIAX Pearl Options](..).
+
+## Usage
+
+Gradle project `:flyweights-miax-pearloptions-clearingtradedrop-ctd-v1-2-b` builds package `omi.flyweights.miax.pearloptions.clearingtradedrop.ctd.v1_2_b`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `LoginRequest` | `messages.session` | `'L'` | 35 |
+| `LoginResponse` | `messages.session` | `'R'` | 10 |
+| `RetransmissionRequest` | `messages.session` | `'A'` | 16 |
+| `RiskNotificationMessage` | `messages.application` | `'R'` | 160 |
+| `SystemState` | `messages.application` | `'S'` | 21 |
+| `TradeMessage` | `messages.application` | `'T'` | 318 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Goodbye Packet: 'Logout Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Logout Request: 'Logout Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Test Packet: 'Test Text' is not a field of fixed width and position, which is all Flyweights reads yet
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-miax-pearloptions-clearingtradedrop-ctd-v1-2-b:build
+```
+

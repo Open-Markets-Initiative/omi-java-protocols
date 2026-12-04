@@ -7,6 +7,7 @@ import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.message
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.EquitiesSymbolReferenceDataMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.GtBeginMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.GtEndMessage;
+import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.ManualActionRequestMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.MinimumPriceVariantClassReferenceDataMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.MmidConfigurationMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.MpidConfigurationMessage;
@@ -16,6 +17,7 @@ import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.message
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.RiskControlAlertMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.SessionConfigurationAcknowledgementMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.SymbolSubscriptionAcknowledgementMessage;
+import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.messages.application.TradeBustCorrectMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v5_10.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -43,6 +45,8 @@ public final class ServerSequencedMessageDecoder {
 
     private final OrderPriorityUpdateAcknowledgmentMessage orderPriorityUpdateAcknowledgmentMessage = new OrderPriorityUpdateAcknowledgmentMessage();
 
+    private final TradeBustCorrectMessage tradeBustCorrectMessage = new TradeBustCorrectMessage();
+
     private final ApplicationLayerRejectMessage applicationLayerRejectMessage = new ApplicationLayerRejectMessage();
 
     private final SymbolSubscriptionAcknowledgementMessage symbolSubscriptionAcknowledgementMessage = new SymbolSubscriptionAcknowledgementMessage();
@@ -54,6 +58,8 @@ public final class ServerSequencedMessageDecoder {
     private final AuctionPriceDataMessage auctionPriceDataMessage = new AuctionPriceDataMessage();
 
     private final AuctionRequestMessage auctionRequestMessage = new AuctionRequestMessage();
+
+    private final ManualActionRequestMessage manualActionRequestMessage = new ManualActionRequestMessage();
 
     private final RiskControlAcknowledgementMessage riskControlAcknowledgementMessage = new RiskControlAcknowledgementMessage();
 
@@ -108,6 +114,10 @@ public final class ServerSequencedMessageDecoder {
             orderPriorityUpdateAcknowledgmentMessage.wrap(buffer, offset, end);
             return orderPriorityUpdateAcknowledgmentMessage;
         }
+        if (seqMsgType == 658L) {
+            tradeBustCorrectMessage.wrap(buffer, offset, end);
+            return tradeBustCorrectMessage;
+        }
         if (seqMsgType == 611L) {
             applicationLayerRejectMessage.wrap(buffer, offset, end);
             return applicationLayerRejectMessage;
@@ -131,6 +141,10 @@ public final class ServerSequencedMessageDecoder {
         if (seqMsgType == 840L) {
             auctionRequestMessage.wrap(buffer, offset, end);
             return auctionRequestMessage;
+        }
+        if (seqMsgType == 851L) {
+            manualActionRequestMessage.wrap(buffer, offset, end);
+            return manualActionRequestMessage;
         }
         if (seqMsgType == 818L) {
             riskControlAcknowledgementMessage.wrap(buffer, offset, end);

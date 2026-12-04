@@ -1,0 +1,94 @@
+package omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_1.enums;
+
+/**
+ * FIX Liquidity Role
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum FixLiquidityRole {
+
+    /**
+     * Single Order
+     */
+    SINGLE_ORDER('R'),
+
+    /**
+     * C 2 C Order
+     */
+    C2C_ORDER('X'),
+
+    /**
+     * Qcc Agency Order
+     */
+    QCC_AGENCY_ORDER('Q'),
+
+    /**
+     * Qcc Contra Order
+     */
+    QCC_CONTRA_ORDER('Z'),
+
+    /**
+     * Multileg Order
+     */
+    MULTILEG_ORDER('@'),
+
+    /**
+     * C C 2 C Order
+     */
+    CC2C_ORDER('E'),
+
+    /**
+     * C Qcc Agency Order
+     */
+    C_QCC_AGENCY_ORDER('F'),
+
+    /**
+     * C Qcc Contra Order
+     */
+    C_QCC_CONTRA_ORDER('G'),
+
+    /**
+     * ‘ ‘ (space) – Not Applicable
+     */
+    NOT_APPLICABLE(' '),
+
+    /**
+     * ‘*’ (asterisk) = downgraded for older version
+     */
+    DOWNGRADED_FOR_OLDER_VERSION('*');
+
+    private static final FixLiquidityRole[] BY_WIRE = new FixLiquidityRole[256];
+
+    static {
+        for (FixLiquidityRole value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    FixLiquidityRole(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static FixLiquidityRole get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

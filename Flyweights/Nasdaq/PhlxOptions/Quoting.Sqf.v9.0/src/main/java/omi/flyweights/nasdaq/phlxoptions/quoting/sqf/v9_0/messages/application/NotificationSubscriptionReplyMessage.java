@@ -1,0 +1,121 @@
+package omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.messages.application;
+
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.enums.StatusCode;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.Flyweight;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.Message;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.TextView;
+
+/**
+ * Represents the NotificationSubscriptionReplyMessage message from the Quoting protocol.
+ *
+ * <p>
+ * Reply to a Notification Subscription Request. Unsequenced.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class NotificationSubscriptionReplyMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Notification Subscription Reply Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 13;
+
+    /**
+     * Where {@link #badge()} starts, from the message's start.
+     */
+    public static final int BADGE_OFFSET = 0;
+
+    /**
+     * Where {@link #messageId()} starts, from the message's start.
+     */
+    public static final int MESSAGE_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #statusCode()} starts, from the message's start.
+     */
+    public static final int STATUS_CODE_OFFSET = 12;
+
+    private final TextView badgeView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public NotificationSubscriptionReplyMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Participant identifier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView badge() {
+        return badgeView.wrap(buffer, offset + BADGE_OFFSET);
+    }
+
+    /**
+     * Message ID. Binary data type: any combination of bits.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long messageId() {
+        return Codec.getLongBE(buffer, offset + MESSAGE_ID_OFFSET);
+    }
+
+    /**
+     * See Status Code Appendix
+     *
+     * @return the value, or null when the protocol declares none for {@link #statusCodeRaw()}
+     */
+    public StatusCode statusCode() {
+        return StatusCode.get(statusCodeRaw());
+    }
+
+    /**
+     * See Status Code Appendix
+     *
+     * @return the value as it was sent
+     */
+    public char statusCodeRaw() {
+        return (char) (buffer.getByte(offset + STATUS_CODE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("badge=").append(badge());
+        builder.append(", messageId=").append(Long.toUnsignedString(messageId()));
+        StatusCode statusCode = statusCode();
+        if (statusCode == null) {
+            builder.append(", statusCode=").append(statusCodeRaw());
+        }
+        else {
+            builder.append(", statusCode=").append(statusCode.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

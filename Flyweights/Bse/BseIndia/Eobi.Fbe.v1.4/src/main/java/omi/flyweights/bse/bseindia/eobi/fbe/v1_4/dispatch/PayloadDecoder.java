@@ -8,10 +8,15 @@ import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.HeartbeatM
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.InstrumentInfoMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.InstrumentStateChangeMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.LppRangeMessage;
+import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.OrderAddMessage;
+import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.OrderDeleteMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.OrderMassDeleteMessage;
+import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.OrderModifyMessage;
+import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.OrderModifySamePriorityMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.PartialOrderExecutionMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.ProductStateChangeMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.ProductSummaryMessage;
+import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.SnapshotOrderMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.messages.application.TopOfBookMessage;
 import omi.flyweights.bse.bseindia.eobi.fbe.v1_4.types.Message;
 import org.agrona.DirectBuffer;
@@ -28,11 +33,21 @@ public final class PayloadDecoder {
 
     private final ProductSummaryMessage productSummaryMessage = new ProductSummaryMessage();
 
+    private final SnapshotOrderMessage snapshotOrderMessage = new SnapshotOrderMessage();
+
     private final AuctionBestBidOfferMessage auctionBestBidOfferMessage = new AuctionBestBidOfferMessage();
 
     private final AuctionClearingPriceMessage auctionClearingPriceMessage = new AuctionClearingPriceMessage();
 
     private final TopOfBookMessage topOfBookMessage = new TopOfBookMessage();
+
+    private final OrderAddMessage orderAddMessage = new OrderAddMessage();
+
+    private final OrderModifyMessage orderModifyMessage = new OrderModifyMessage();
+
+    private final OrderModifySamePriorityMessage orderModifySamePriorityMessage = new OrderModifySamePriorityMessage();
+
+    private final OrderDeleteMessage orderDeleteMessage = new OrderDeleteMessage();
 
     private final OrderMassDeleteMessage orderMassDeleteMessage = new OrderMassDeleteMessage();
 
@@ -75,6 +90,10 @@ public final class PayloadDecoder {
             productSummaryMessage.wrap(buffer, offset, end);
             return productSummaryMessage;
         }
+        if (templateId == 13602L) {
+            snapshotOrderMessage.wrap(buffer, offset, end);
+            return snapshotOrderMessage;
+        }
         if (templateId == 13500L) {
             auctionBestBidOfferMessage.wrap(buffer, offset, end);
             return auctionBestBidOfferMessage;
@@ -86,6 +105,22 @@ public final class PayloadDecoder {
         if (templateId == 13504L) {
             topOfBookMessage.wrap(buffer, offset, end);
             return topOfBookMessage;
+        }
+        if (templateId == 13100L) {
+            orderAddMessage.wrap(buffer, offset, end);
+            return orderAddMessage;
+        }
+        if (templateId == 13101L) {
+            orderModifyMessage.wrap(buffer, offset, end);
+            return orderModifyMessage;
+        }
+        if (templateId == 13106L) {
+            orderModifySamePriorityMessage.wrap(buffer, offset, end);
+            return orderModifySamePriorityMessage;
+        }
+        if (templateId == 13102L) {
+            orderDeleteMessage.wrap(buffer, offset, end);
+            return orderDeleteMessage;
         }
         if (templateId == 13103L) {
             orderMassDeleteMessage.wrap(buffer, offset, end);

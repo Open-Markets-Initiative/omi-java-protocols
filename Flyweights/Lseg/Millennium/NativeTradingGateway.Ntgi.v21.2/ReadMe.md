@@ -16,13 +16,17 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `BusinessRejectMessage` | `messages.application` | `'j'` | 59 |
+| `ExecutionReportMessage` | `messages.application` | `'8'` | 151 |
 | `LogonMessage` | `messages.application` | `'A'` | 76 |
 | `LogonReplyMessage` | `messages.application` | `'B'` | 34 |
 | `LogoutMessage` | `messages.application` | `'5'` | 20 |
 | `NewOrderMessage` | `messages.application` | `'D'` | 121 |
 | `NewQuoteMessage` | `messages.application` | `'S'` | 77 |
+| `OrderCancelRejectMessage` | `messages.application` | `'9'` | 59 |
 | `OrderCancelReplaceRequestMessage` | `messages.application` | `'G'` | 112 |
 | `OrderCancelRequestMessage` | `messages.application` | `'F'` | 69 |
+| `OrderMassCancelReportMessage` | `messages.application` | `'r'` | 52 |
 | `OrderMassCancelRequestMessage` | `messages.application` | `'q'` | 42 |
 | `QuoteAckMessage` | `messages.application` | `'e'` | 65 |
 | `QuoteRequestMessage` | `messages.application` | `'a'` | 157 |
@@ -30,18 +34,9 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `QuoteResponseMessage` | `messages.application` | `'f'` | 88 |
 | `QuoteStatusReportMessage` | `messages.application` | `'c'` | 143 |
 | `RejectMessage` | `messages.application` | `'3'` | 55 |
+| `RfqExecutionReportMessage` | `messages.application` | `'g'` | 153 |
 | `RfqQuoteMessage` | `messages.application` | `'d'` | 126 |
 | `SystemStatusMessage` | `messages.application` | `'n'` | 2 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Business Reject Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Cancel Reject Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mass Cancel Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Execution Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

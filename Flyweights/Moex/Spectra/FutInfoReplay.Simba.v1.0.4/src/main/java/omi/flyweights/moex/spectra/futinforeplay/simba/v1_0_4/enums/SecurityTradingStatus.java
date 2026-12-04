@@ -1,0 +1,69 @@
+package omi.flyweights.moex.spectra.futinforeplay.simba.v1_0_4.enums;
+
+/**
+ * SecurityTradingStatus
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum SecurityTradingStatus {
+
+    /**
+     * Trading halt
+     */
+    TRADING_HALT((short) 2),
+
+    /**
+     * Ready to trade
+     */
+    READY_TO_TRADE((short) 17),
+
+    /**
+     * Not available for trading
+     */
+    NOT_AVAILABLE_FOR_TRADING((short) 18),
+
+    /**
+     * Not traded on this market
+     */
+    NOT_TRADED_ON_THIS_MARKET((short) 19),
+
+    /**
+     * Pre-open
+     */
+    PRE_OPEN((short) 21);
+
+    private static final SecurityTradingStatus[] BY_WIRE = new SecurityTradingStatus[256];
+
+    static {
+        for (SecurityTradingStatus value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    SecurityTradingStatus(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static SecurityTradingStatus get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

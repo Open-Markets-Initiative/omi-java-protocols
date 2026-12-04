@@ -1,0 +1,156 @@
+package omi.flyweights.siac.cts.input.cta.v2_8_b.messages.application;
+
+import omi.flyweights.siac.cts.input.cta.v2_8_b.enums.SaleConditionCategory;
+import omi.flyweights.siac.cts.input.cta.v2_8_b.types.Codec;
+import omi.flyweights.siac.cts.input.cta.v2_8_b.types.Flyweight;
+import omi.flyweights.siac.cts.input.cta.v2_8_b.types.Message;
+import omi.flyweights.siac.cts.input.cta.v2_8_b.types.TextView;
+
+/**
+ * Represents the ShortTradeMessage message from the Input protocol.
+ *
+ * <p>
+ * Reports trade information for CTA eligible Equity, Local Issues or Bonds when the trade meets all criteria for the compact Short format; otherwise the Long Trade message is used.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ShortTradeMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Short Trade Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 14;
+
+    /**
+     * Where {@link #securitySymbolShort()} starts, from the message's start.
+     */
+    public static final int SECURITY_SYMBOL_SHORT_OFFSET = 0;
+
+    /**
+     * Where {@link #saleConditionShort()} starts, from the message's start.
+     */
+    public static final int SALE_CONDITION_SHORT_OFFSET = 5;
+
+    /**
+     * Where {@link #saleConditionCategory()} starts, from the message's start.
+     */
+    public static final int SALE_CONDITION_CATEGORY_OFFSET = 6;
+
+    /**
+     * Where {@link #tradePriceShort()} starts, from the message's start.
+     */
+    public static final int TRADE_PRICE_SHORT_OFFSET = 7;
+
+    /**
+     * The decimal places of {@link #tradePriceShort()}: its raw integer is the value times ten to this power.
+     */
+    public static final int TRADE_PRICE_SHORT_DECIMALS = 2;
+
+    /**
+     * Where {@link #tradeVolumeShort()} starts, from the message's start.
+     */
+    public static final int TRADE_VOLUME_SHORT_OFFSET = 9;
+
+    private final TextView securitySymbolShortView = new TextView(5, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ShortTradeMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Left justified, space-filled. Short form security symbol used in Short Trade messages
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securitySymbolShort() {
+        return securitySymbolShortView.wrap(buffer, offset + SECURITY_SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * Sale Condition for Short-form messages. Must belong to the Sale Condition Category given in the message
+     *
+     * @return the character
+     */
+    public char saleConditionShort() {
+        return (char) (buffer.getByte(offset + SALE_CONDITION_SHORT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies the Sale Condition Category level associated with a Short Trade
+     *
+     * @return the value, or null when the protocol declares none for {@link #saleConditionCategoryRaw()}
+     */
+    public SaleConditionCategory saleConditionCategory() {
+        return SaleConditionCategory.get(saleConditionCategoryRaw());
+    }
+
+    /**
+     * Identifies the Sale Condition Category level associated with a Short Trade
+     *
+     * @return the value as it was sent
+     */
+    public char saleConditionCategoryRaw() {
+        return (char) (buffer.getByte(offset + SALE_CONDITION_CATEGORY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Monetary value of an individual share at the time of the trade (short form). Implied 2 decimal places
+     *
+     * @return the raw integer, the value times ten to the power of TRADE_PRICE_SHORT_DECIMALS
+     */
+    public int tradePriceShort() {
+        return Codec.getShortBE(buffer, offset + TRADE_PRICE_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Total number of shares traded in a single transaction for an individual security (short form)
+     *
+     * @return the value
+     */
+    public int tradeVolumeShort() {
+        return Codec.getShortBE(buffer, offset + TRADE_VOLUME_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("securitySymbolShort=").append(securitySymbolShort());
+        builder.append(", saleConditionShort=").append(saleConditionShort());
+        SaleConditionCategory saleConditionCategory = saleConditionCategory();
+        if (saleConditionCategory == null) {
+            builder.append(", saleConditionCategory=").append(saleConditionCategoryRaw());
+        }
+        else {
+            builder.append(", saleConditionCategory=").append(saleConditionCategory.name());
+        }
+        builder.append(", tradePriceShort=").append(tradePriceShort());
+        builder.append(", tradeVolumeShort=").append(tradeVolumeShort());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

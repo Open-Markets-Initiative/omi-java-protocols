@@ -1,0 +1,88 @@
+package omi.nse.nsecm.dropcopy.nnfdc.v3_0.dispatch;
+
+import java.util.Optional;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.BatchOrderCancelMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.DcErrorResponseOrderMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.DcErrorResponseTradeMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.DcSignonOutMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.FreezeToControlMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OnStopNotificationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderCancelConfirmationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderCancelRejectMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderConfirmationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderErrorMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderModConfirmationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.OrderModRejectMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.PriceConfirmationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.TradeCancelConfirmMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.TradeCancelRejectMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.TradeConfirmationMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.application.TradeModifyConfirmMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.messages.session.GrSecureUserRegistrationResponseMessage;
+import omi.nse.nsecm.dropcopy.nnfdc.v3_0.types.Message;
+
+/**
+ * Selects the message a Server Message Payload branch holds by its Transaction Code.
+ *
+ * <p>Messages it may select that this library does not decode: GrResponseMessage.</p>
+ */
+public final class ServerMessagePayloadDispatch {
+
+    private ServerMessagePayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Transaction Code selects.
+     *
+     * @param transactionCode the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(long transactionCode, byte[] data, int offset, int end) {
+        Message message;
+        if (transactionCode == 23009L) {
+            message = new GrSecureUserRegistrationResponseMessage();
+        } else if (transactionCode == 2501L) {
+            message = new DcSignonOutMessage();
+        } else if (transactionCode == 8006L) {
+            message = new DcErrorResponseTradeMessage();
+        } else if (transactionCode == 9006L) {
+            message = new DcErrorResponseOrderMessage();
+        } else if (transactionCode == 2222L) {
+            message = new TradeConfirmationMessage();
+        } else if (transactionCode == 2282L) {
+            message = new TradeCancelConfirmMessage();
+        } else if (transactionCode == 2286L) {
+            message = new TradeCancelRejectMessage();
+        } else if (transactionCode == 2287L) {
+            message = new TradeModifyConfirmMessage();
+        } else if (transactionCode == 2012L) {
+            message = new PriceConfirmationMessage();
+        } else if (transactionCode == 2042L) {
+            message = new OrderModRejectMessage();
+        } else if (transactionCode == 2072L) {
+            message = new OrderCancelRejectMessage();
+        } else if (transactionCode == 2073L) {
+            message = new OrderConfirmationMessage();
+        } else if (transactionCode == 2074L) {
+            message = new OrderModConfirmationMessage();
+        } else if (transactionCode == 2075L) {
+            message = new OrderCancelConfirmationMessage();
+        } else if (transactionCode == 2170L) {
+            message = new FreezeToControlMessage();
+        } else if (transactionCode == 2212L) {
+            message = new OnStopNotificationMessage();
+        } else if (transactionCode == 2231L) {
+            message = new OrderErrorMessage();
+        } else if (transactionCode == 9002L) {
+            message = new BatchOrderCancelMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

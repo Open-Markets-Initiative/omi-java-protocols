@@ -16,28 +16,23 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `ExecutionReportMessage` | `messages.application` | `'8'` | 151 |
 | `LogonMessage` | `messages.application` | `'A'` | 76 |
 | `LogonReplyMessage` | `messages.application` | `'B'` | 34 |
 | `LogoutMessage` | `messages.application` | `'5'` | 20 |
 | `MissedMessageReportMessage` | `messages.application` | `'P'` | 1 |
 | `MissedMessageRequestAckMessage` | `messages.application` | `'N'` | 1 |
 | `MissedMessageRequestMessage` | `messages.application` | `'M'` | 5 |
+| `OrderMassCancelReportMessage` | `messages.application` | `'r'` | 52 |
 | `QuoteAckMessage` | `messages.application` | `'e'` | 65 |
 | `QuoteRequestMessage` | `messages.application` | `'a'` | 157 |
 | `QuoteRequestRejectMessage` | `messages.application` | `'b'` | 110 |
 | `QuoteResponseMessage` | `messages.application` | `'f'` | 88 |
 | `QuoteStatusReportMessage` | `messages.application` | `'c'` | 143 |
 | `RejectMessage` | `messages.application` | `'3'` | 55 |
+| `RfqExecutionReportMessage` | `messages.application` | `'g'` | 153 |
 | `RfqQuoteMessage` | `messages.application` | `'d'` | 126 |
 | `SystemStatusMessage` | `messages.application` | `'n'` | 2 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Execution Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mass Cancel Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Execution Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

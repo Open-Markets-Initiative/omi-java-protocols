@@ -1,0 +1,617 @@
+package omi.flyweights.eurex.t7.xti.fbe.v5_0.messages.application;
+
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.ApplSeqIndicator;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.ExecInst;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.OrdType;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.PriceValidityCheckType;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.Side;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.TimeInForce;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.TradingCapacity;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.enums.TradingSessionSubId;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.types.Codec;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.types.Flyweight;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.types.Message;
+import omi.flyweights.eurex.t7.xti.fbe.v5_0.types.TextView;
+
+/**
+ * Represents the NewOrderSingleRequest message from the Xti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class NewOrderSingleRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "New Order Single Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 138;
+
+    /**
+     * Where {@link #networkMsgId()} starts, from the message's start.
+     */
+    public static final int NETWORK_MSG_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #senderSubId()} starts, from the message's start.
+     */
+    public static final int SENDER_SUB_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 18;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 8;
+
+    /**
+     * Where {@link #stopPx()} starts, from the message's start.
+     */
+    public static final int STOP_PX_OFFSET = 26;
+
+    /**
+     * The decimal places of {@link #stopPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int STOP_PX_DECIMALS = 8;
+
+    /**
+     * Where {@link #pegOffsetValueAbs()} starts, from the message's start.
+     */
+    public static final int PEG_OFFSET_VALUE_ABS_OFFSET = 34;
+
+    /**
+     * The decimal places of {@link #pegOffsetValueAbs()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PEG_OFFSET_VALUE_ABS_DECIMALS = 8;
+
+    /**
+     * Where {@link #pegOffsetValuePct()} starts, from the message's start.
+     */
+    public static final int PEG_OFFSET_VALUE_PCT_OFFSET = 42;
+
+    /**
+     * The decimal places of {@link #pegOffsetValuePct()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PEG_OFFSET_VALUE_PCT_DECIMALS = 4;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 50;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 58;
+
+    /**
+     * Where {@link #complianceId()} starts, from the message's start.
+     */
+    public static final int COMPLIANCE_ID_OFFSET = 66;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 74;
+
+    /**
+     * Where {@link #displayQty()} starts, from the message's start.
+     */
+    public static final int DISPLAY_QTY_OFFSET = 78;
+
+    /**
+     * Where {@link #displayLowQty()} starts, from the message's start.
+     */
+    public static final int DISPLAY_LOW_QTY_OFFSET = 82;
+
+    /**
+     * Where {@link #displayHighQty()} starts, from the message's start.
+     */
+    public static final int DISPLAY_HIGH_QTY_OFFSET = 86;
+
+    /**
+     * Where {@link #expireDate()} starts, from the message's start.
+     */
+    public static final int EXPIRE_DATE_OFFSET = 90;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 94;
+
+    /**
+     * Where {@link #matchInstCrossId()} starts, from the message's start.
+     */
+    public static final int MATCH_INST_CROSS_ID_OFFSET = 98;
+
+    /**
+     * Where {@link #applSeqIndicator()} starts, from the message's start.
+     */
+    public static final int APPL_SEQ_INDICATOR_OFFSET = 102;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 103;
+
+    /**
+     * Where {@link #ordType()} starts, from the message's start.
+     */
+    public static final int ORD_TYPE_OFFSET = 104;
+
+    /**
+     * Where {@link #priceValidityCheckType()} starts, from the message's start.
+     */
+    public static final int PRICE_VALIDITY_CHECK_TYPE_OFFSET = 105;
+
+    /**
+     * Where {@link #timeInForce()} starts, from the message's start.
+     */
+    public static final int TIME_IN_FORCE_OFFSET = 106;
+
+    /**
+     * Where {@link #execInst()} starts, from the message's start.
+     */
+    public static final int EXEC_INST_OFFSET = 107;
+
+    /**
+     * Where {@link #tradingSessionSubId()} starts, from the message's start.
+     */
+    public static final int TRADING_SESSION_SUB_ID_OFFSET = 108;
+
+    /**
+     * Where {@link #tradingCapacity()} starts, from the message's start.
+     */
+    public static final int TRADING_CAPACITY_OFFSET = 109;
+
+    /**
+     * Where {@link #freeText1()} starts, from the message's start.
+     */
+    public static final int FREE_TEXT_1_OFFSET = 110;
+
+    /**
+     * Where {@link #freeText4()} starts, from the message's start.
+     */
+    public static final int FREE_TEXT_4_OFFSET = 122;
+
+    private final TextView networkMsgIdView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView freeText1View = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView freeText4View = new TextView(16, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public NewOrderSingleRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView networkMsgId() {
+        return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Msg Seq Num
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sender Sub Id
+     *
+     * @return the value
+     */
+    public long senderSubId() {
+        return Codec.getIntLE(buffer, offset + SENDER_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Stop Px
+     *
+     * @return the raw integer, the value times ten to the power of STOP_PX_DECIMALS
+     */
+    public long stopPx() {
+        return Codec.getLongLE(buffer, offset + STOP_PX_OFFSET);
+    }
+
+    /**
+     * Peg Offset Value Abs
+     *
+     * @return the raw integer, the value times ten to the power of PEG_OFFSET_VALUE_ABS_DECIMALS
+     */
+    public long pegOffsetValueAbs() {
+        return Codec.getLongLE(buffer, offset + PEG_OFFSET_VALUE_ABS_OFFSET);
+    }
+
+    /**
+     * Peg Offset Value Pct
+     *
+     * @return the raw integer, the value times ten to the power of PEG_OFFSET_VALUE_PCT_DECIMALS
+     */
+    public long pegOffsetValuePct() {
+        return Codec.getLongLE(buffer, offset + PEG_OFFSET_VALUE_PCT_OFFSET);
+    }
+
+    /**
+     * Cl Ord Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long clOrdId() {
+        return Codec.getLongLE(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Security Id
+     *
+     * @return the value
+     */
+    public long securityId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Compliance Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long complianceId() {
+        return Codec.getLongLE(buffer, offset + COMPLIANCE_ID_OFFSET);
+    }
+
+    /**
+     * Order Qty
+     *
+     * @return the value
+     */
+    public int orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    /**
+     * Display Qty
+     *
+     * @return the value
+     */
+    public int displayQty() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_QTY_OFFSET);
+    }
+
+    /**
+     * Display Low Qty
+     *
+     * @return the value
+     */
+    public int displayLowQty() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_LOW_QTY_OFFSET);
+    }
+
+    /**
+     * Display High Qty
+     *
+     * @return the value
+     */
+    public int displayHighQty() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_HIGH_QTY_OFFSET);
+    }
+
+    /**
+     * Expire Date
+     *
+     * @return the value
+     */
+    public long expireDate() {
+        return Codec.getIntLE(buffer, offset + EXPIRE_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Match Inst Cross Id
+     *
+     * @return the value
+     */
+    public long matchInstCrossId() {
+        return Codec.getIntLE(buffer, offset + MATCH_INST_CROSS_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Appl Seq Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #applSeqIndicatorRaw()}
+     */
+    public ApplSeqIndicator applSeqIndicator() {
+        return ApplSeqIndicator.get(applSeqIndicatorRaw());
+    }
+
+    /**
+     * Appl Seq Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short applSeqIndicatorRaw() {
+        return (short) (buffer.getByte(offset + APPL_SEQ_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Ord Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #ordTypeRaw()}
+     */
+    public OrdType ordType() {
+        return OrdType.get(ordTypeRaw());
+    }
+
+    /**
+     * Ord Type
+     *
+     * @return the value as it was sent
+     */
+    public short ordTypeRaw() {
+        return (short) (buffer.getByte(offset + ORD_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Price Validity Check Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #priceValidityCheckTypeRaw()}
+     */
+    public PriceValidityCheckType priceValidityCheckType() {
+        return PriceValidityCheckType.get(priceValidityCheckTypeRaw());
+    }
+
+    /**
+     * Price Validity Check Type
+     *
+     * @return the value as it was sent
+     */
+    public short priceValidityCheckTypeRaw() {
+        return (short) (buffer.getByte(offset + PRICE_VALIDITY_CHECK_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Time In Force
+     *
+     * @return the value, or null when the protocol declares none for {@link #timeInForceRaw()}
+     */
+    public TimeInForce timeInForce() {
+        return TimeInForce.get(timeInForceRaw());
+    }
+
+    /**
+     * Time In Force
+     *
+     * @return the value as it was sent
+     */
+    public short timeInForceRaw() {
+        return (short) (buffer.getByte(offset + TIME_IN_FORCE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Exec Inst
+     *
+     * @return the value, or null when the protocol declares none for {@link #execInstRaw()}
+     */
+    public ExecInst execInst() {
+        return ExecInst.get(execInstRaw());
+    }
+
+    /**
+     * Exec Inst
+     *
+     * @return the value as it was sent
+     */
+    public short execInstRaw() {
+        return (short) (buffer.getByte(offset + EXEC_INST_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trading Session Sub Id
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingSessionSubIdRaw()}
+     */
+    public TradingSessionSubId tradingSessionSubId() {
+        return TradingSessionSubId.get(tradingSessionSubIdRaw());
+    }
+
+    /**
+     * Trading Session Sub Id
+     *
+     * @return the value as it was sent
+     */
+    public short tradingSessionSubIdRaw() {
+        return (short) (buffer.getByte(offset + TRADING_SESSION_SUB_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trading Capacity
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingCapacityRaw()}
+     */
+    public TradingCapacity tradingCapacity() {
+        return TradingCapacity.get(tradingCapacityRaw());
+    }
+
+    /**
+     * Trading Capacity
+     *
+     * @return the value as it was sent
+     */
+    public short tradingCapacityRaw() {
+        return (short) (buffer.getByte(offset + TRADING_CAPACITY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Free Text 1
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView freeText1() {
+        return freeText1View.wrap(buffer, offset + FREE_TEXT_1_OFFSET);
+    }
+
+    /**
+     * Free Text 4
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView freeText4() {
+        return freeText4View.wrap(buffer, offset + FREE_TEXT_4_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("networkMsgId=").append(networkMsgId());
+        builder.append(", msgSeqNum=").append(msgSeqNum());
+        builder.append(", senderSubId=").append(senderSubId());
+        builder.append(", price=").append(price());
+        builder.append(", stopPx=").append(stopPx());
+        builder.append(", pegOffsetValueAbs=").append(pegOffsetValueAbs());
+        builder.append(", pegOffsetValuePct=").append(pegOffsetValuePct());
+        builder.append(", clOrdId=").append(Long.toUnsignedString(clOrdId()));
+        builder.append(", securityId=").append(securityId());
+        builder.append(", complianceId=").append(Long.toUnsignedString(complianceId()));
+        builder.append(", orderQty=").append(orderQty());
+        builder.append(", displayQty=").append(displayQty());
+        builder.append(", displayLowQty=").append(displayLowQty());
+        builder.append(", displayHighQty=").append(displayHighQty());
+        builder.append(", expireDate=").append(expireDate());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        builder.append(", matchInstCrossId=").append(matchInstCrossId());
+        ApplSeqIndicator applSeqIndicator = applSeqIndicator();
+        if (applSeqIndicator == null) {
+            builder.append(", applSeqIndicator=").append(applSeqIndicatorRaw());
+        }
+        else {
+            builder.append(", applSeqIndicator=").append(applSeqIndicator.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        OrdType ordType = ordType();
+        if (ordType == null) {
+            builder.append(", ordType=").append(ordTypeRaw());
+        }
+        else {
+            builder.append(", ordType=").append(ordType.name());
+        }
+        PriceValidityCheckType priceValidityCheckType = priceValidityCheckType();
+        if (priceValidityCheckType == null) {
+            builder.append(", priceValidityCheckType=").append(priceValidityCheckTypeRaw());
+        }
+        else {
+            builder.append(", priceValidityCheckType=").append(priceValidityCheckType.name());
+        }
+        TimeInForce timeInForce = timeInForce();
+        if (timeInForce == null) {
+            builder.append(", timeInForce=").append(timeInForceRaw());
+        }
+        else {
+            builder.append(", timeInForce=").append(timeInForce.name());
+        }
+        ExecInst execInst = execInst();
+        if (execInst == null) {
+            builder.append(", execInst=").append(execInstRaw());
+        }
+        else {
+            builder.append(", execInst=").append(execInst.name());
+        }
+        TradingSessionSubId tradingSessionSubId = tradingSessionSubId();
+        if (tradingSessionSubId == null) {
+            builder.append(", tradingSessionSubId=").append(tradingSessionSubIdRaw());
+        }
+        else {
+            builder.append(", tradingSessionSubId=").append(tradingSessionSubId.name());
+        }
+        TradingCapacity tradingCapacity = tradingCapacity();
+        if (tradingCapacity == null) {
+            builder.append(", tradingCapacity=").append(tradingCapacityRaw());
+        }
+        else {
+            builder.append(", tradingCapacity=").append(tradingCapacity.name());
+        }
+        builder.append(", freeText1=").append(freeText1());
+        builder.append(", freeText4=").append(freeText4());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

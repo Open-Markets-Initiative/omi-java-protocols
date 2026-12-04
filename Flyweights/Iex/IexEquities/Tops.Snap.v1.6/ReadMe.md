@@ -36,7 +36,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Snapshot Data Message: 'Iextp Header' is not a field of fixed width and position, which is all Flyweights reads yet
+- Snapshot Data Message: 'Iex Tp Message Data' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

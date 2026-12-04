@@ -16,6 +16,8 @@ A division of [London Stock Exchange](..).
 | [Mifid2PostTrade][Lseg.Turquoise.Mifid2PostTrade] | [Gtp][Omi.Encoding.Gtp] | [24.4][Lseg.Turquoise.Mifid2PostTrade.Gtp.v24.4.Parser] | 4/24/2024 | 2,431 | [Active][Omi.Glossary.Deployment.Active] | [Beta][Omi.Glossary.Testing.Beta] | [url][Lseg.Turquoise.Mifid2PostTrade.Gtp.v24.4.Url] |
 | [Mifid2PostTrade][Lseg.Turquoise.Mifid2PostTrade] | [Gtp][Omi.Encoding.Gtp] | [26.3][Lseg.Turquoise.Mifid2PostTrade.Gtp.v26.3.Parser] | 3/3/2026 | 2,494 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.Mifid2PostTrade.Gtp.v26.3.Url] - [pdf][Lseg.Turquoise.Mifid2PostTrade.Gtp.v26.3.Pdf] |
 | [Mifid2PreTrade][Lseg.Turquoise.Mifid2PreTrade] | [Gtp][Omi.Encoding.Gtp] | [26.3][Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Parser] | 3/3/2026 | 1,745 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Url] - [pdf][Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Pdf] |
+| [NativeTradingGateway][Lseg.Turquoise.NativeTradingGateway] | [Ntgi][Omi.Encoding.Ntgi] | [6.1.2][Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2.Parser] | 10/7/2026 | 7,189 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2.Pdf] |
+| [NativeTradingGatewayRecovery][Lseg.Turquoise.NativeTradingGatewayRecovery] | [Ntgi][Omi.Encoding.Ntgi] | [6.1.2][Lseg.Turquoise.NativeTradingGatewayRecovery.Ntgi.v6.1.2.Parser] | 10/7/2026 | 3,737 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.NativeTradingGatewayRecovery.Ntgi.v6.1.2.Pdf] |
 | [Recovery][Lseg.Turquoise.Recovery] | [Gtp][Omi.Encoding.Gtp] | [24.4][Lseg.Turquoise.Recovery.Gtp.v24.4.Parser] | 4/24/2024 | 5,291 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.Recovery.Gtp.v24.4.Url] |
 | [Recovery][Lseg.Turquoise.Recovery] | [Gtp][Omi.Encoding.Gtp] | [26.3][Lseg.Turquoise.Recovery.Gtp.v26.3.Parser] | 3/3/2026 | 5,360 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.Recovery.Gtp.v26.3.Url] - [pdf][Lseg.Turquoise.Recovery.Gtp.v26.3.Pdf] |
 | [Replay][Lseg.Turquoise.Replay] | [Gtp][Omi.Encoding.Gtp] | [24.4][Lseg.Turquoise.Replay.Gtp.v24.4.Parser] | 4/24/2024 | 6,444 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Turquoise.Replay.Gtp.v24.4.Url] |
@@ -42,6 +44,7 @@ A division of [London Stock Exchange](..).
 [Omi.Lseg.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols "Lseg Protocol Directory"
 [Omi.Lseg.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Specifications "Lseg Specifications Directory"
 [Omi.Encoding.Gtp]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Gtp.md "Gtp Encoding"
+[Omi.Encoding.Ntgi]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ntgi.md "Ntgi Encoding"
 [Turquoise.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise "Turquoise"
 [Lseg.Turquoise.Analytics]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Analytics.md "Analytics"
 [Lseg.Turquoise.Level1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Level1.md "Level 1"
@@ -49,6 +52,8 @@ A division of [London Stock Exchange](..).
 [Lseg.Turquoise.Level2Incremental]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Level2Incremental.md "Level 2 Incremental"
 [Lseg.Turquoise.Mifid2PostTrade]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Mifid2PostTrade.md "MiFID II Post Trade"
 [Lseg.Turquoise.Mifid2PreTrade]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Mifid2PreTrade.md "MiFID II Pre Trade"
+[Lseg.Turquoise.NativeTradingGateway]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/NativeTradingGateway.md "Native Trading Gateway"
+[Lseg.Turquoise.NativeTradingGatewayRecovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/NativeTradingGatewayRecovery.md "Native Trading Gateway Recovery"
 [Lseg.Turquoise.Recovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Recovery.md "Recovery"
 [Lseg.Turquoise.Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Replay.md "Replay"
 
@@ -75,6 +80,10 @@ A division of [London Stock Exchange](..).
 [Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise/Mifid2PreTrade.Gtp.v26.3 "Lseg Turquoise Mifid2PreTrade Gtp v26.3 Java Parser"
 [Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Url]: https://www.londonstockexchange.com/resources/equities-trading-resources/gtp-technical-specifications "London Stock Exchange 26.3 Url"
 [Lseg.Turquoise.Mifid2PreTrade.Gtp.v26.3.Pdf]: https://docs.londonstockexchange.com/sites/default/files/documents/gtp-002-technical-guide-turquoise-issue-26-3.pdf "London Stock Exchange 26.3 Pdf"
+[Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise/NativeTradingGateway.Ntgi.v6.1.2 "Lseg Turquoise NativeTradingGateway Ntgi v6.1.2 Java Parser"
+[Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2.Pdf]: https://www.lseg.com/en/equities/turquoise "London Stock Exchange 6.1.2 Pdf"
+[Lseg.Turquoise.NativeTradingGatewayRecovery.Ntgi.v6.1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise/NativeTradingGatewayRecovery.Ntgi.v6.1.2 "Lseg Turquoise NativeTradingGatewayRecovery Ntgi v6.1.2 Java Parser"
+[Lseg.Turquoise.NativeTradingGatewayRecovery.Ntgi.v6.1.2.Pdf]: https://www.lseg.com/en/equities/turquoise "London Stock Exchange 6.1.2 Pdf"
 [Lseg.Turquoise.Recovery.Gtp.v24.4.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise/Recovery.Gtp.v24.4 "Lseg Turquoise Recovery Gtp v24.4 Java Parser"
 [Lseg.Turquoise.Recovery.Gtp.v24.4.Url]: https://www.londonstockexchange.com/resources/equities-trading-resources/gtp-technical-specifications "London Stock Exchange 24.4 Url"
 [Lseg.Turquoise.Recovery.Gtp.v26.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Lseg/Turquoise/Recovery.Gtp.v26.3 "Lseg Turquoise Recovery Gtp v26.3 Java Parser"

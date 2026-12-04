@@ -9,11 +9,16 @@ import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.EndOfSessionMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.ModifyOrderLongMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.ModifyOrderShortMessage;
+import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.OrderExecutedAtPriceSizeMessage;
+import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.OrderExecutedMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.ReduceSizeLongMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.ReduceSizeShortMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.StatisticsMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TimeMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TradeBreakMessage;
+import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TradeLongMessage;
+import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TradeReportMessage;
+import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TradeShortMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.messages.application.UnitClearMessage;
 import omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_2.types.Message;
@@ -37,6 +42,10 @@ public final class PayloadDecoder {
 
     private final AddOrderExpandedMessage addOrderExpandedMessage = new AddOrderExpandedMessage();
 
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderExecutedAtPriceSizeMessage orderExecutedAtPriceSizeMessage = new OrderExecutedAtPriceSizeMessage();
+
     private final ReduceSizeLongMessage reduceSizeLongMessage = new ReduceSizeLongMessage();
 
     private final ReduceSizeShortMessage reduceSizeShortMessage = new ReduceSizeShortMessage();
@@ -47,7 +56,13 @@ public final class PayloadDecoder {
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
 
+    private final TradeLongMessage tradeLongMessage = new TradeLongMessage();
+
+    private final TradeShortMessage tradeShortMessage = new TradeShortMessage();
+
     private final TradeBreakMessage tradeBreakMessage = new TradeBreakMessage();
+
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
 
     private final EndOfSessionMessage endOfSessionMessage = new EndOfSessionMessage();
 
@@ -96,6 +111,14 @@ public final class PayloadDecoder {
             addOrderExpandedMessage.wrap(buffer, offset, end);
             return addOrderExpandedMessage;
         }
+        if (messageType == 35L) {
+            orderExecutedMessage.wrap(buffer, offset, end);
+            return orderExecutedMessage;
+        }
+        if (messageType == 36L) {
+            orderExecutedAtPriceSizeMessage.wrap(buffer, offset, end);
+            return orderExecutedAtPriceSizeMessage;
+        }
         if (messageType == 37L) {
             reduceSizeLongMessage.wrap(buffer, offset, end);
             return reduceSizeLongMessage;
@@ -116,9 +139,21 @@ public final class PayloadDecoder {
             deleteOrderMessage.wrap(buffer, offset, end);
             return deleteOrderMessage;
         }
+        if (messageType == 65L) {
+            tradeLongMessage.wrap(buffer, offset, end);
+            return tradeLongMessage;
+        }
+        if (messageType == 43L) {
+            tradeShortMessage.wrap(buffer, offset, end);
+            return tradeShortMessage;
+        }
         if (messageType == 44L) {
             tradeBreakMessage.wrap(buffer, offset, end);
             return tradeBreakMessage;
+        }
+        if (messageType == 50L) {
+            tradeReportMessage.wrap(buffer, offset, end);
+            return tradeReportMessage;
         }
         if (messageType == 45L) {
             endOfSessionMessage.wrap(buffer, offset, end);

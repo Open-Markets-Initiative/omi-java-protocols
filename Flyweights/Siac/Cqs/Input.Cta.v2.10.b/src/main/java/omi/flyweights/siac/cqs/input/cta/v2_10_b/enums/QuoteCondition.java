@@ -1,0 +1,109 @@
+package omi.flyweights.siac.cqs.input.cta.v2_10_b.enums;
+
+/**
+ * Denotes a particular condition applicable to the quote. Used to determine whether a quote qualifies for the Best Bid and Best Offer calculation
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum QuoteCondition {
+
+    /**
+     * Slow Quote On Offer Side
+     */
+    SLOW_QUOTE_ON_OFFER_SIDE('A'),
+
+    /**
+     * Slow Quote On Bid Side
+     */
+    SLOW_QUOTE_ON_BID_SIDE('B'),
+
+    /**
+     * Closing
+     */
+    CLOSING('C'),
+
+    /**
+     * Slow Quote Due To Lrp Or Gap Quote On The Bid Side
+     */
+    SLOW_QUOTE_DUE_TO_LRP_OR_GAP_QUOTE_ON_THE_BID_SIDE('E'),
+
+    /**
+     * Slow Quote Due To Lrp Or Gap Quote On The Offer Side
+     */
+    SLOW_QUOTE_DUE_TO_LRP_OR_GAP_QUOTE_ON_THE_OFFER_SIDE('F'),
+
+    /**
+     * Slow Quote On The Bid And Offer Sides
+     */
+    SLOW_QUOTE_ON_THE_BID_AND_OFFER_SIDES('H'),
+
+    /**
+     * Closed Market Maker Finra
+     */
+    CLOSED_MARKET_MAKER_FINRA('L'),
+
+    /**
+     * Non Firm Quote
+     */
+    NON_FIRM_QUOTE('N'),
+
+    /**
+     * Opening Quote
+     */
+    OPENING_QUOTE('O'),
+
+    /**
+     * Regular
+     */
+    REGULAR('R'),
+
+    /**
+     * Slow Quote Due To Lrp Or Gap Quote On Both Sides
+     */
+    SLOW_QUOTE_DUE_TO_LRP_OR_GAP_QUOTE_ON_BOTH_SIDES('U'),
+
+    /**
+     * Slow Quote Due To Set Slow List On Both Sides
+     */
+    SLOW_QUOTE_DUE_TO_SET_SLOW_LIST_ON_BOTH_SIDES('W'),
+
+    /**
+     * On Demand Intra Day Auction
+     */
+    ON_DEMAND_INTRA_DAY_AUCTION('4');
+
+    private static final QuoteCondition[] BY_WIRE = new QuoteCondition[256];
+
+    static {
+        for (QuoteCondition value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    QuoteCondition(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static QuoteCondition get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

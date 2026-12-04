@@ -17,29 +17,29 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `BookOrderMessage` | `messages.application` |  | 76 |
+| `BookTopMessage` | `messages.application` |  | 170 |
+| `BookTradeMessage` | `messages.application` |  | 158 |
 | `EquityNbboQuoteMessage` | `messages.application` |  | 60 |
 | `EquityTradeMessage` | `messages.application` |  | 152 |
+| `IndexValueMessage` | `messages.application` |  | 73 |
 | `MarketStateMessage` | `messages.application` |  | 13 |
+| `OpraAdministrativeMessage` | `messages.application` |  | 14 |
 | `OpraControlMessage` | `messages.application` |  | 9 |
+| `OpraEndOfDaySummaryMessage` | `messages.application` |  | 134 |
+| `OpraLastSaleMessage` | `messages.application` |  | 111 |
+| `OpraNbboQuoteMessage` | `messages.application` |  | 134 |
+| `OpraOpenInterestMessage` | `messages.application` |  | 66 |
+| `OpraUnderlyingValueMessage` | `messages.application` |  | 57 |
 | `OrderMessage` | `messages.application` |  | 75 |
 | `SecurityGroupStatusMessage` | `messages.application` |  | 23 |
+| `SymbolUniverseMessage` | `messages.application` |  | 49 |
 | `TradingDayMessage` | `messages.application` |  | 25 |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Book Top Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Book Trade Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Index Value Message: 'Ticker Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Instrument Definition Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra Administrative Message: 'Var Ascii Encoding' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra End Of Day Summary Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra Last Sale Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra Nbbo Quote Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra Open Interest Message: 'Option Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Opra Underlying Value Message: 'Ticker Key' is not a field of fixed width and position, which is all Flyweights reads yet
-- Symbol Universe Message: 'Ticker Key' is not a field of fixed width and position, which is all Flyweights reads yet
+- Instrument Definition Message: 'Instrument Definition Message No Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

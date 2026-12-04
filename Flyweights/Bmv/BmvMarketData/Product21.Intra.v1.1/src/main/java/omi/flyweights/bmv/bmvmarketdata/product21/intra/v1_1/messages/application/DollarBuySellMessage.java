@@ -1,0 +1,165 @@
+package omi.flyweights.bmv.bmvmarketdata.product21.intra.v1_1.messages.application;
+
+import omi.flyweights.bmv.bmvmarketdata.product21.intra.v1_1.types.Codec;
+import omi.flyweights.bmv.bmvmarketdata.product21.intra.v1_1.types.Flyweight;
+import omi.flyweights.bmv.bmvmarketdata.product21.intra.v1_1.types.Message;
+import omi.flyweights.bmv.bmvmarketdata.product21.intra.v1_1.types.TextView;
+
+/**
+ * Represents the DollarBuySellMessage message from the Product21 protocol.
+ *
+ * <p>
+ * Dollar Buy/Sell
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class DollarBuySellMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Dollar Buy Sell Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 38;
+
+    /**
+     * Where {@link #postureDate()} starts, from the message's start.
+     */
+    public static final int POSTURE_DATE_OFFSET = 0;
+
+    /**
+     * Where {@link #currency()} starts, from the message's start.
+     */
+    public static final int CURRENCY_OFFSET = 8;
+
+    /**
+     * Where {@link #dollarSide()} starts, from the message's start.
+     */
+    public static final int DOLLAR_SIDE_OFFSET = 13;
+
+    /**
+     * Where {@link #buy()} starts, from the message's start.
+     */
+    public static final int BUY_OFFSET = 14;
+
+    /**
+     * The decimal places of {@link #buy()}: its raw integer is the value times ten to this power.
+     */
+    public static final int BUY_DECIMALS = 8;
+
+    /**
+     * Where {@link #sell()} starts, from the message's start.
+     */
+    public static final int SELL_OFFSET = 22;
+
+    /**
+     * The decimal places of {@link #sell()}: its raw integer is the value times ten to this power.
+     */
+    public static final int SELL_DECIMALS = 8;
+
+    /**
+     * Where {@link #lastDeal()} starts, from the message's start.
+     */
+    public static final int LAST_DEAL_OFFSET = 30;
+
+    /**
+     * The decimal places of {@link #lastDeal()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_DEAL_DECIMALS = 8;
+
+    private final TextView currencyView = new TextView(5, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public DollarBuySellMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Posture Date
+     *
+     * @return the value
+     */
+    public long postureDate() {
+        return Codec.getLongBE(buffer, offset + POSTURE_DATE_OFFSET);
+    }
+
+    /**
+     * Currency
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView currency() {
+        return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Side (Document label: Side)
+     *
+     * @return the character
+     */
+    public char dollarSide() {
+        return (char) (buffer.getByte(offset + DOLLAR_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Buy
+     *
+     * @return the raw integer, the value times ten to the power of BUY_DECIMALS
+     */
+    public long buy() {
+        return Codec.getLongBE(buffer, offset + BUY_OFFSET);
+    }
+
+    /**
+     * Sell
+     *
+     * @return the raw integer, the value times ten to the power of SELL_DECIMALS
+     */
+    public long sell() {
+        return Codec.getLongBE(buffer, offset + SELL_OFFSET);
+    }
+
+    /**
+     * Last Deal
+     *
+     * @return the raw integer, the value times ten to the power of LAST_DEAL_DECIMALS
+     */
+    public long lastDeal() {
+        return Codec.getLongBE(buffer, offset + LAST_DEAL_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("postureDate=").append(postureDate());
+        builder.append(", currency=").append(currency());
+        builder.append(", dollarSide=").append(dollarSide());
+        builder.append(", buy=").append(buy());
+        builder.append(", sell=").append(sell());
+        builder.append(", lastDeal=").append(lastDeal());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

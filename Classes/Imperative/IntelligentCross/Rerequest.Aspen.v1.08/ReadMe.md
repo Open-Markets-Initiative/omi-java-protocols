@@ -1,0 +1,52 @@
+# Imperative Execution Intelligent Cross Udp Rerequest Aspen v1.08
+
+Generated Java parser for Imperative Intelligent Cross Udp Rerequest Aspen v1.08.
+
+Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes.
+
+A protocol of [Intelligent Cross](..).
+
+## Usage
+
+Gradle project `:imperative-intelligentcross-rerequest-aspen-v1-08` builds package `omi.imperative.intelligentcross.rerequest.aspen.v1_08`. Each protocol version has its own package, so a program can use two versions together.
+
+Decode one message. The offset is where the message starts, after any packet or message header:
+
+```java
+import omi.imperative.intelligentcross.rerequest.aspen.v1_08.messages.session.RerequestPacket;
+
+RerequestPacket message = new RerequestPacket();
+if (message.parseFrom(data, offset)) {
+    System.out.println(message);
+    byte[] bytes = message.toBytes();
+}
+```
+
+## Messages
+
+Each message class carries its wire length as `BYTE_LENGTH`, and its type as `MESSAGE_TYPE` where the protocol selects messages by a type code.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `RerequestPacket` | `messages.session` |  | 20 |
+
+## Verification
+
+| Task | Reads | Description |
+| --- | --- | --- |
+| `roundTrip` |  | Program that decodes deterministic bytes into each message at a non-zero offset and requires it to encode back to the same bytes, decode again to an equal message, clear, and refuse a buffer too short to hold it. Runs as part of `check`. |
+
+## Build
+
+Requires JDK 17 and Gradle. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :imperative-intelligentcross-rerequest-aspen-v1-08:build
+```
+
+Run the round trip alone:
+
+```
+gradle :imperative-intelligentcross-rerequest-aspen-v1-08:roundTrip
+```
+

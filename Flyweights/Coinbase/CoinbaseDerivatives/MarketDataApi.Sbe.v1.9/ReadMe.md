@@ -18,33 +18,28 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | --- | --- | --- | ---: |
 | `EndOfCycleMessage` | `messages.application` |  | 4 |
 | `EndOfSnapshotMessage` | `messages.application` |  | 216 |
+| `FundingRateMessage` | `messages.application` |  | 71 |
+| `ImpliedOrderUpdateMessage` | `messages.application` |  | 46 |
+| `MarketStatMessage` | `messages.application` |  | 31 |
+| `OpenInterestMessage` | `messages.application` |  | 26 |
+| `OptionInstrumentDefinitionMessage` | `messages.application` |  | 167 |
+| `OrderDeleteMessage` | `messages.application` |  | 30 |
+| `OrderPutMessage` | `messages.application` |  | 42 |
 | `OrderSnapshotMessage` | `messages.application` |  | 30 |
+| `OutrightInstrumentDefinitionMessage` | `messages.application` |  | 182 |
 | `RetransmitRejectMessage` | `messages.application` |  | 49 |
 | `RetransmitRequestMessage` | `messages.application` |  | 9 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Funding Rate Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Implied Order Update Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Market Stat Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Open Interest Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Instrument Definition Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Delete Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Put Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Outright Instrument Definition Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Spread Instrument Definition Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Spread Trade Amend Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Start Of Option Instrument Snapshot Message: 'Logical Expiry' is not a field of fixed width and position, which is all Flyweights reads yet
-- Start Of Outright Instrument Snapshot Message: 'Logical Expiry' is not a field of fixed width and position, which is all Flyweights reads yet
-- Start Of Spread Instrument Snapshot Message: 'Logical Expiry' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Amend Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Bust Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Session Volume Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Summary Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trading Status Update Message: 'Instr Header' is not a field of fixed width and position, which is all Flyweights reads yet
+| `SpreadInstrumentDefinitionMessage` | `messages.application` |  | 175 |
+| `SpreadTradeAmendMessage` | `messages.application` |  | 94 |
+| `StartOfOptionInstrumentSnapshotMessage` | `messages.application` |  | 141 |
+| `StartOfOutrightInstrumentSnapshotMessage` | `messages.application` |  | 138 |
+| `StartOfSpreadInstrumentSnapshotMessage` | `messages.application` |  | 131 |
+| `TradeAmendMessage` | `messages.application` |  | 62 |
+| `TradeBustMessage` | `messages.application` |  | 46 |
+| `TradeMessage` | `messages.application` |  | 58 |
+| `TradeSessionVolumeMessage` | `messages.application` |  | 34 |
+| `TradeSummaryMessage` | `messages.application` |  | 58 |
+| `TradingStatusUpdateMessage` | `messages.application` |  | 39 |
 
 ## Build
 

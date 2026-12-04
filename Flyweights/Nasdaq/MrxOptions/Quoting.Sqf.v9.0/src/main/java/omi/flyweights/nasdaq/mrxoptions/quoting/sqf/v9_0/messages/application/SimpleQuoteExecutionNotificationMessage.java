@@ -1,0 +1,277 @@
+package omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.messages.application;
+
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.enums.LiquidityIndicator;
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.enums.Side;
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.types.Flyweight;
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.types.Message;
+import omi.flyweights.nasdaq.mrxoptions.quoting.sqf.v9_0.types.TextView;
+
+/**
+ * Represents the SimpleQuoteExecutionNotificationMessage message from the Quoting protocol.
+ *
+ * <p>
+ * Informs the firm that its quote for a given simple instrument has been executed. Only sent if subscribed. Sequenced.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SimpleQuoteExecutionNotificationMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Simple Quote Execution Notification Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 46;
+
+    /**
+     * Where {@link #seconds()} starts, from the message's start.
+     */
+    public static final int SECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 4;
+
+    /**
+     * Where {@link #badge()} starts, from the message's start.
+     */
+    public static final int BADGE_OFFSET = 8;
+
+    /**
+     * Where {@link #instrumentId()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_ID_OFFSET = 12;
+
+    /**
+     * Where {@link #messageId()} starts, from the message's start.
+     */
+    public static final int MESSAGE_ID_OFFSET = 16;
+
+    /**
+     * Where {@link #auctionId()} starts, from the message's start.
+     */
+    public static final int AUCTION_ID_OFFSET = 24;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 28;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 32;
+
+    /**
+     * Where {@link #contracts()} starts, from the message's start.
+     */
+    public static final int CONTRACTS_OFFSET = 33;
+
+    /**
+     * Where {@link #liquidityIndicator()} starts, from the message's start.
+     */
+    public static final int LIQUIDITY_INDICATOR_OFFSET = 37;
+
+    /**
+     * Where {@link #crossId()} starts, from the message's start.
+     */
+    public static final int CROSS_ID_OFFSET = 38;
+
+    /**
+     * Where {@link #matchId()} starts, from the message's start.
+     */
+    public static final int MATCH_ID_OFFSET = 42;
+
+    private final TextView badgeView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SimpleQuoteExecutionNotificationMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to 86399)
+     *
+     * @return the value
+     */
+    public long seconds() {
+        return Codec.getIntBE(buffer, offset + SECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Nanoseconds portion of the timestamp (0 to 999999999)
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntBE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Participant identifier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView badge() {
+        return badgeView.wrap(buffer, offset + BADGE_OFFSET);
+    }
+
+    /**
+     * Simple Instrument ID
+     *
+     * @return the value
+     */
+    public long instrumentId() {
+        return Codec.getIntBE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Message ID. Binary data type: any combination of bits.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long messageId() {
+        return Codec.getLongBE(buffer, offset + MESSAGE_ID_OFFSET);
+    }
+
+    /**
+     * The exchange assigned Auction ID as provided in the Auction Notification message if applicable.
+     *
+     * @return the value
+     */
+    public long auctionId() {
+        return Codec.getIntBE(buffer, offset + AUCTION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Price at which to sweep
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public int price() {
+        return Codec.getIntBE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * B=Buy side sweep, S=Sell side sweep
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * B=Buy side sweep, S=Sell side sweep
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Volume of contracts to sweep
+     *
+     * @return the value
+     */
+    public long contracts() {
+        return Codec.getIntBE(buffer, offset + CONTRACTS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Liquidity Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #liquidityIndicatorRaw()}
+     */
+    public LiquidityIndicator liquidityIndicator() {
+        return LiquidityIndicator.get(liquidityIndicatorRaw());
+    }
+
+    /**
+     * Liquidity Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short liquidityIndicatorRaw() {
+        return (short) (buffer.getByte(offset + LIQUIDITY_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies the execution. Can be matched with the Cross Id in the Clearing Trade Interface (CTI) messages
+     *
+     * @return the value
+     */
+    public long crossId() {
+        return Codec.getIntBE(buffer, offset + CROSS_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Identifies the component of an execution
+     *
+     * @return the value
+     */
+    public long matchId() {
+        return Codec.getIntBE(buffer, offset + MATCH_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("seconds=").append(seconds());
+        builder.append(", nanoseconds=").append(nanoseconds());
+        builder.append(", badge=").append(badge());
+        builder.append(", instrumentId=").append(instrumentId());
+        builder.append(", messageId=").append(Long.toUnsignedString(messageId()));
+        builder.append(", auctionId=").append(auctionId());
+        builder.append(", price=").append(price());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", contracts=").append(contracts());
+        LiquidityIndicator liquidityIndicator = liquidityIndicator();
+        if (liquidityIndicator == null) {
+            builder.append(", liquidityIndicator=").append(liquidityIndicatorRaw());
+        }
+        else {
+            builder.append(", liquidityIndicator=").append(liquidityIndicator.name());
+        }
+        builder.append(", crossId=").append(crossId());
+        builder.append(", matchId=").append(matchId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

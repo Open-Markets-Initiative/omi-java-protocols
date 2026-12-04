@@ -1,0 +1,110 @@
+package omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.groups;
+
+import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.enums.MdEntryType;
+import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.types.Codec;
+import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.types.Flyweight;
+
+/**
+ * One entry of Summary Md Entry.
+ *
+ * <p>
+ * Summary market data
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class SummaryMdEntryEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 6;
+
+    /**
+     * Where {@link #mdEntryType()} starts, from the entry's start.
+     */
+    public static final int MD_ENTRY_TYPE_OFFSET = 0;
+
+    /**
+     * Where {@link #mdEntryPxExponent()} starts, from the entry's start.
+     */
+    public static final int MD_ENTRY_PX_EXPONENT_OFFSET = 1;
+
+    /**
+     * Where {@link #mdEntryPxMantissa()} starts, from the entry's start.
+     */
+    public static final int MD_ENTRY_PX_MANTISSA_OFFSET = 2;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public SummaryMdEntryEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Side of book for this entry.
+     *
+     * @return the value, or null when the protocol declares none for {@link #mdEntryTypeRaw()}
+     */
+    public MdEntryType mdEntryType() {
+        return MdEntryType.get(mdEntryTypeRaw());
+    }
+
+    /**
+     * Side of book for this entry.
+     *
+     * @return the value as it was sent
+     */
+    public char mdEntryTypeRaw() {
+        return (char) (buffer.getByte(offset + MD_ENTRY_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Price at this level and side of book.
+     *
+     * @return the value
+     */
+    public byte mdEntryPxExponent() {
+        return buffer.getByte(offset + MD_ENTRY_PX_EXPONENT_OFFSET);
+    }
+
+    /**
+     * Price at this level and side of book.
+     *
+     * @return the value
+     */
+    public int mdEntryPxMantissa() {
+        return Codec.getIntBE(buffer, offset + MD_ENTRY_PX_MANTISSA_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        MdEntryType mdEntryType = mdEntryType();
+        if (mdEntryType == null) {
+            builder.append("mdEntryType=").append(mdEntryTypeRaw());
+        }
+        else {
+            builder.append("mdEntryType=").append(mdEntryType.name());
+        }
+        builder.append(", mdEntryPxExponent=").append(mdEntryPxExponent());
+        builder.append(", mdEntryPxMantissa=").append(mdEntryPxMantissa());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

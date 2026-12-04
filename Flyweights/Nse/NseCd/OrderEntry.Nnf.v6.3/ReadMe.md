@@ -16,6 +16,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `BcastAssetMstrChgMessage` | `messages.application` |  | 392 |
 | `BoxSignOffMessage` | `messages.application` |  | 2 |
 | `BoxSignOnRequestInMessage` | `messages.application` |  | 20 |
 | `BoxSignOnRequestOutMessage` | `messages.application` |  | 12 |
@@ -31,6 +32,10 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `SpreadOrderLogReportMessage` | `messages.application` |  | 68 |
 | `SpreadTradeReportMessage` | `messages.application` |  | 68 |
 | `SystemInformationInMessage` | `messages.application` |  | 4 |
+| `TradeCancelInMessage` | `messages.application` |  | 194 |
+| `TradeCancelOutMessage` | `messages.application` |  | 194 |
+| `TradeErrorMessage` | `messages.application` |  | 194 |
+| `TradeModInMessage` | `messages.application` |  | 194 |
 | `UpdateLocaldbHeaderMessage` | `messages.application` |  | 2 |
 | `UpdateLocaldbTrailerMessage` | `messages.application` |  | 2 |
 | `UserAddrUnlockApproveOutMessage` | `messages.application` |  | 40 |
@@ -42,73 +47,68 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Batch Order Cancel Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Bcast Asset Mstr Chg Message: 'Asset Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Board Lot In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Board Lot Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Branch Ord Val Limit Upda Message: 'Branch Limits 1' is not a field of fixed width and position, which is all Flyweights reads yet
-- Branch Ord Val Limit Update In Message: 'Branch Limits 1' is not a field of fixed width and position, which is all Flyweights reads yet
-- Cancel Neg Order Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
+- Batch Order Cancel Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Board Lot In Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Board Lot Out Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Branch Ord Val Limit Upda Message: 'Branch Buy Value Limit' is a Float field, which Flyweights does not read yet
+- Branch Ord Val Limit Update In Message: 'Branch Buy Value Limit' is a Float field, which Flyweights does not read yet
+- Cancel Neg Order Message: 'Order Number' is a Float field, which Flyweights does not read yet
 - Dealer Limit Update Out Message: 'Ord Qty Buff' is a Float field, which Flyweights does not read yet
 - Download Request Message: 'Sequence Number' is a Float field, which Flyweights does not read yet
-- Freeze To Control Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Giveup App Confirm Tm Message: 'Giveup' is not a field of fixed width and position, which is all Flyweights reads yet
-- Giveup Rej Confirm Tm Message: 'Giveup' is not a field of fixed width and position, which is all Flyweights reads yet
-- Neg Order To Bl Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
+- Freeze To Control Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Giveup App Confirm Tm Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Giveup Rej Confirm Tm Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Neg Order To Bl Message: 'Order Number' is a Float field, which Flyweights does not read yet
 - Normal Ord Limit Update In Message: 'Order Qty Limit' is a Float field, which Flyweights does not read yet
 - On Stop Notification Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
-- Order Cancel Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Cancel In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Cancel Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Cancel Reject Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Error Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mod Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mod In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mod Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mod Reject Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Partial System Information Message: 'St Market Status' is not a field of fixed width and position, which is all Flyweights reads yet
+- Order Cancel Confirmation Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Cancel In Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Cancel Out Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Cancel Reject Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Confirmation Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Error Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Mod Confirmation Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Mod In Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Mod Out Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Order Mod Reject Message: 'Order Number' is a Float field, which Flyweights does not read yet
+- Partial System Information Message: two of its fields would both be read as 'normal()' once its nested records are read in place
 - Price Mod In Message: 'Order Number' is a Float field, which Flyweights does not read yet
 - Sign Off Trader In Message: 'Sequence Number' is a Float field, which Flyweights does not read yet
 - Sign Off Trader Out Message: 'Sequence Number' is a Float field, which Flyweights does not read yet
 - Sign On Request In Message: 'Sequence Number' is a Float field, which Flyweights does not read yet
 - Sign On Request Out Message: 'Sequence Number' is a Float field, which Flyweights does not read yet
-- Sp Board Lot In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Board Lot Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Cancel In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Cancel Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Cxl Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Cxl Rej Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Mod Con Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Mod In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Mod Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Sp Order Mod Rej Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
+- Sp Board Lot In Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Board Lot Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Cancel In Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Cancel Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Confirmation Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Cxl Confirmation Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Cxl Rej Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Mod Con Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Mod In Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Mod Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Sp Order Mod Rej Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
 - Spd Ord Limit Update Out Message: 'Spd Ord Qty Buff' is a Float field, which Flyweights does not read yet
 - Spread Ord Limit Update In Message: 'Order Qty Limit' is a Float field, which Flyweights does not read yet
-- System Information Out Message: 'St Market Status' is not a field of fixed width and position, which is all Flyweights reads yet
-- Thrl Board Lot In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Thrl Board Lot Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Thrl Order Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Thrl Order Cxl Confirmati Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Thrl Order Error Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
+- System Information Out Message: two of its fields would both be read as 'normal()' once its nested records are read in place
+- Thrl Board Lot In Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Thrl Board Lot Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Thrl Order Confirmation Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Thrl Order Cxl Confirmati Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Thrl Order Error Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
 - Trade Cancel Confirm Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
-- Trade Cancel In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Cancel Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
 - Trade Cancel Reject Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
 - Trade Confirmation Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
-- Trade Error Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Mod In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
 - Trade Modify Confirm Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
 - Trade Modify Reject Message: 'Response Order Number' is a Float field, which Flyweights does not read yet
-- Twol Board Lot In Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Twol Board Lot Out Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Twol Order Confirmation Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Twol Order Cxl Confirmati Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Twol Order Error Message: 'Contract Desc' is not a field of fixed width and position, which is all Flyweights reads yet
-- Update Localdb In Message: 'St Market Status' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Ord Val Limit Update In Message: 'User Limits 1' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Order Limit Update Out Message: 'Instrument User' is not a field of fixed width and position, which is all Flyweights reads yet
+- Twol Board Lot In Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Twol Board Lot Out Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Twol Order Confirmation Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Twol Order Cxl Confirmati Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Twol Order Error Message: 'Order Number 1' is a Float field, which Flyweights does not read yet
+- Update Localdb In Message: two of its fields would both be read as 'normal()' once its nested records are read in place
+- User Ord Val Limit Update In Message: 'User Order Buy Value Limit' is a Float field, which Flyweights does not read yet
+- User Order Limit Update Out Message: 'Branch Buy Value Limit' is a Float field, which Flyweights does not read yet
 
 ## Build
 

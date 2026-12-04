@@ -1,0 +1,51 @@
+package omi.flyweights.gpw.bondspot.pricesandtrades.xdp.v6_8.enums;
+
+/**
+ * The type of this message
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum MessageType {
+
+    /**
+     * Trade full information message is sent each time a trade or a cancellation of a trade has occurred
+     */
+    TRADE_FULL_INFORMATION_MESSAGE(240),
+
+    /**
+     * The Price update message contains a bid price or an ask price in case of alternative indicative price (AIP), or the modification of the last reference price on a given instrument
+     */
+    PRICE_UPDATE_MESSAGE(241);
+
+    private static final MessageType[] VALUES = values();
+
+    private final int wire;
+
+    MessageType(int wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MessageType get(int wire) {
+        for (MessageType value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

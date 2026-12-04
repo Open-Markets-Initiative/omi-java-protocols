@@ -1,0 +1,46 @@
+package omi.moex.spectra.futinfoincremental.simba.v3_1_0.dispatch;
+
+import java.util.Optional;
+import omi.moex.spectra.futinfoincremental.simba.v3_1_0.messages.application.SecurityStatusMessage;
+import omi.moex.spectra.futinfoincremental.simba.v3_1_0.messages.application.SequenceResetMessage;
+import omi.moex.spectra.futinfoincremental.simba.v3_1_0.messages.application.TradingSessionStatusMessage;
+import omi.moex.spectra.futinfoincremental.simba.v3_1_0.messages.session.HeartbeatMessage;
+import omi.moex.spectra.futinfoincremental.simba.v3_1_0.types.Message;
+
+/**
+ * Selects the message a Payload branch holds by its Template Id.
+ *
+ * <p>Messages it may select that this library does not decode: DiscreteAuctionMessage.</p>
+ */
+public final class PayloadDispatch {
+
+    private PayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Template Id selects.
+     *
+     * @param templateId the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(long templateId, byte[] data, int offset, int end) {
+        Message message;
+        if (templateId == 1L) {
+            message = new HeartbeatMessage();
+        } else if (templateId == 2L) {
+            message = new SequenceResetMessage();
+        } else if (templateId == 9L) {
+            message = new SecurityStatusMessage();
+        } else if (templateId == 11L) {
+            message = new TradingSessionStatusMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

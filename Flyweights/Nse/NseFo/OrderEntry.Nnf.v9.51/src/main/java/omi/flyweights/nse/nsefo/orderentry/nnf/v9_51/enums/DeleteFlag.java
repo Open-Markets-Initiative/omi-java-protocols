@@ -1,0 +1,54 @@
+package omi.flyweights.nse.nsefo.orderentry.nnf.v9_51.enums;
+
+/**
+ * Y if the portfolio is deleted, N if not
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum DeleteFlag {
+
+    /**
+     * Deleted
+     */
+    DELETED('Y'),
+
+    /**
+     * Not Deleted
+     */
+    NOT_DELETED('N');
+
+    private static final DeleteFlag[] BY_WIRE = new DeleteFlag[256];
+
+    static {
+        for (DeleteFlag value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    DeleteFlag(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static DeleteFlag get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

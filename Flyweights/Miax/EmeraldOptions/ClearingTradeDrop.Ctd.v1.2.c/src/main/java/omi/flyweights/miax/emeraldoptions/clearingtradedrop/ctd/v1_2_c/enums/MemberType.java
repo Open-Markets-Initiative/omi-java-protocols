@@ -1,0 +1,64 @@
+package omi.flyweights.miax.emeraldoptions.clearingtradedrop.ctd.v1_2_c.enums;
+
+/**
+ * Member Type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum MemberType {
+
+    /**
+     * Option leg: Electronic Exchange Member (EEM)
+     */
+    ELECTRONIC_EXCHANGE_MEMBER('E'),
+
+    /**
+     * Option leg: Market Maker
+     */
+    MARKET_MAKER('M'),
+
+    /**
+     * Option leg: Routing Broker
+     */
+    ROUTING_BROKER('R'),
+
+    /**
+     * Stock leg: ‘ ‘ (space) = Not applicable
+     */
+    NOT_APPLICABLE(' ');
+
+    private static final MemberType[] BY_WIRE = new MemberType[256];
+
+    static {
+        for (MemberType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    MemberType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MemberType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

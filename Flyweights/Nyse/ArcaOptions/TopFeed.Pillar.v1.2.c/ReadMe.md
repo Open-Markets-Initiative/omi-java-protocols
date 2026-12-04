@@ -42,6 +42,8 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `OptionsQuoteMessage` | `messages.application` |  | 38 |
 | `OptionsStatusMessage` | `messages.application` |  | 19 |
 | `OptionsTradeCancelMessage` | `messages.application` |  | 20 |
+| `OptionsTradeCorrectionMessage` | `messages.application` |  | 36 |
+| `OptionsTradeMessage` | `messages.application` |  | 32 |
 | `OutrightSeriesSummaryMessage` | `messages.application` |  | 32 |
 | `RefreshRequestMessage` | `messages.application` |  | 16 |
 | `RequestResponseMessage` | `messages.application` |  | 25 |
@@ -58,8 +60,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Options Trade Correction Message: 'Correction Condition' is not a field of fixed width and position, which is all Flyweights reads yet
-- Options Trade Message: 'Trade Condition' is not a field of fixed width and position, which is all Flyweights reads yet
 - Outright Series Index Mapping Message: 'Maturity Date' is a TextClock field, which Flyweights does not read yet
 - Refresh Header Message: 'Full Refresh Header' is not a field of fixed width and position, which is all Flyweights reads yet
 

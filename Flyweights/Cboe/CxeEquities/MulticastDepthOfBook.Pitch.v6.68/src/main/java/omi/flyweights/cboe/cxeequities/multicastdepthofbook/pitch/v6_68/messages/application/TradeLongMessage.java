@@ -1,0 +1,325 @@
+package omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application;
+
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.enums.AlgorithmicTrade;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.enums.MarketMechanism;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.enums.SideIndicator;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.enums.TradingMode;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.enums.TransactionCategory;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.types.Codec;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.types.Flyweight;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.types.Message;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.types.TextView;
+
+/**
+ * Represents the TradeLongMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * The Trade message provides information about executions of complex order auctions on the Cboe complex book.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeLongMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Long Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 46;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #sideIndicator()} starts, from the message's start.
+     */
+    public static final int SIDE_INDICATOR_OFFSET = 12;
+
+    /**
+     * Where {@link #sharesLong()} starts, from the message's start.
+     */
+    public static final int SHARES_LONG_OFFSET = 13;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 17;
+
+    /**
+     * Where {@link #priceLong()} starts, from the message's start.
+     */
+    public static final int PRICE_LONG_OFFSET = 25;
+
+    /**
+     * The decimal places of {@link #priceLong()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_LONG_DECIMALS = 4;
+
+    /**
+     * Where {@link #executionId()} starts, from the message's start.
+     */
+    public static final int EXECUTION_ID_OFFSET = 33;
+
+    /**
+     * Where {@link #marketMechanism()} starts, from the message's start.
+     */
+    public static final int MARKET_MECHANISM_OFFSET = 41;
+
+    /**
+     * Where {@link #tradingMode()} starts, from the message's start.
+     */
+    public static final int TRADING_MODE_OFFSET = 42;
+
+    /**
+     * Where {@link #transactionCategory()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_CATEGORY_OFFSET = 43;
+
+    /**
+     * Where {@link #tradeTypes()} starts, from the message's start.
+     */
+    public static final int TRADE_TYPES_OFFSET = 44;
+
+    /**
+     * Where {@link #algorithmicTrade()} starts, from the message's start.
+     */
+    public static final int ALGORITHMIC_TRADE_OFFSET = 45;
+
+    private final TextView symbolLongView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeLongMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Day-specific identifier assigned to this order
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Order Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideIndicatorRaw()}
+     */
+    public SideIndicator sideIndicator() {
+        return SideIndicator.get(sideIndicatorRaw());
+    }
+
+    /**
+     * Order Side
+     *
+     * @return the value as it was sent
+     */
+    public char sideIndicatorRaw() {
+        return (char) (buffer.getByte(offset + SIDE_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Number of shares associated with this order after this modify
+     *
+     * @return the value
+     */
+    public long sharesLong() {
+        return Codec.getIntLE(buffer, offset + SHARES_LONG_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * The limit order price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_LONG_DECIMALS
+     */
+    public long priceLong() {
+        return Codec.getLongLE(buffer, offset + PRICE_LONG_OFFSET);
+    }
+
+    /**
+     * Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break message
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long executionId() {
+        return Codec.getLongLE(buffer, offset + EXECUTION_ID_OFFSET);
+    }
+
+    /**
+     * MMT Level level 1
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketMechanismRaw()}
+     */
+    public MarketMechanism marketMechanism() {
+        return MarketMechanism.get(marketMechanismRaw());
+    }
+
+    /**
+     * MMT Level level 1
+     *
+     * @return the value as it was sent
+     */
+    public char marketMechanismRaw() {
+        return (char) (buffer.getByte(offset + MARKET_MECHANISM_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MMT Level level 2
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingModeRaw()}
+     */
+    public TradingMode tradingMode() {
+        return TradingMode.get(tradingModeRaw());
+    }
+
+    /**
+     * MMT Level level 2
+     *
+     * @return the value as it was sent
+     */
+    public char tradingModeRaw() {
+        return (char) (buffer.getByte(offset + TRADING_MODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MMT Level 3.1 and 3.13
+     *
+     * @return the value, or null when the protocol declares none for {@link #transactionCategoryRaw()}
+     */
+    public TransactionCategory transactionCategory() {
+        return TransactionCategory.get(transactionCategoryRaw());
+    }
+
+    /**
+     * MMT Level 3.1 and 3.13
+     *
+     * @return the value as it was sent
+     */
+    public char transactionCategoryRaw() {
+        return (char) (buffer.getByte(offset + TRANSACTION_CATEGORY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MMT Levels 3.5, 3.11, and 3.12
+     *
+     * @return the character
+     */
+    public char tradeTypes() {
+        return (char) (buffer.getByte(offset + TRADE_TYPES_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MMT Level 3.9
+     *
+     * @return the value, or null when the protocol declares none for {@link #algorithmicTradeRaw()}
+     */
+    public AlgorithmicTrade algorithmicTrade() {
+        return AlgorithmicTrade.get(algorithmicTradeRaw());
+    }
+
+    /**
+     * MMT Level 3.9
+     *
+     * @return the value as it was sent
+     */
+    public char algorithmicTradeRaw() {
+        return (char) (buffer.getByte(offset + ALGORITHMIC_TRADE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        SideIndicator sideIndicator = sideIndicator();
+        if (sideIndicator == null) {
+            builder.append(", sideIndicator=").append(sideIndicatorRaw());
+        }
+        else {
+            builder.append(", sideIndicator=").append(sideIndicator.name());
+        }
+        builder.append(", sharesLong=").append(sharesLong());
+        builder.append(", symbolLong=").append(symbolLong());
+        builder.append(", priceLong=").append(Long.toUnsignedString(priceLong()));
+        builder.append(", executionId=").append(Long.toUnsignedString(executionId()));
+        MarketMechanism marketMechanism = marketMechanism();
+        if (marketMechanism == null) {
+            builder.append(", marketMechanism=").append(marketMechanismRaw());
+        }
+        else {
+            builder.append(", marketMechanism=").append(marketMechanism.name());
+        }
+        TradingMode tradingMode = tradingMode();
+        if (tradingMode == null) {
+            builder.append(", tradingMode=").append(tradingModeRaw());
+        }
+        else {
+            builder.append(", tradingMode=").append(tradingMode.name());
+        }
+        TransactionCategory transactionCategory = transactionCategory();
+        if (transactionCategory == null) {
+            builder.append(", transactionCategory=").append(transactionCategoryRaw());
+        }
+        else {
+            builder.append(", transactionCategory=").append(transactionCategory.name());
+        }
+        builder.append(", tradeTypes=").append(tradeTypes());
+        AlgorithmicTrade algorithmicTrade = algorithmicTrade();
+        if (algorithmicTrade == null) {
+            builder.append(", algorithmicTrade=").append(algorithmicTradeRaw());
+        }
+        else {
+            builder.append(", algorithmicTrade=").append(algorithmicTrade.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -24,11 +24,16 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `FullOrderExecution` | `messages.application` |  | 48 |
 | `Heartbeat` | `messages.application` |  | 8 |
 | `InstrumentStateChange` | `messages.application` |  | 48 |
+| `OrderAdd` | `messages.application` |  | 48 |
+| `OrderDelete` | `messages.application` |  | 56 |
 | `OrderMassDelete` | `messages.application` |  | 16 |
+| `OrderModify` | `messages.application` |  | 80 |
+| `OrderModifySamePrio` | `messages.application` |  | 64 |
 | `PartialOrderExecution` | `messages.application` |  | 48 |
 | `ProductStateChange` | `messages.application` |  | 16 |
 | `ProductSummary` | `messages.application` |  | 16 |
 | `QuoteRequest` | `messages.application` |  | 32 |
+| `SnapshotOrder` | `messages.application` |  | 32 |
 | `TesTradeReport` | `messages.application` |  | 56 |
 | `TopOfBook` | `messages.application` |  | 56 |
 | `TradeReport` | `messages.application` |  | 48 |
@@ -40,11 +45,6 @@ These messages have no flyweight yet; a decoder steps over them:
 - Add Complex Instrument: 'Instrmt Leg Grp Comp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 - Instrument Summary: 'Md Instrument Entry Grp Comp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 - Mass Instrument State Change: 'Sec Mass Stat Grp Comp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
-- Order Add: 'Order Details Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Delete: 'Order Details Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Modify: 'Order Details Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Modify Same Prio: 'Order Details Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Snapshot Order: 'Order Details Comp' is not a field of fixed width and position, which is all Flyweights reads yet
 - Trade Reversal: 'Md Trade Entry Grp Comp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 
 ## Build

@@ -39,27 +39,22 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `AdjustedClosingPriceMessage` | `messages.application` | `'G'` | 13 |
 | `IpoQuotingPeriodUpdateMessage` | `messages.application` | `'K'` | 17 |
 | `LongFormAdjustedClosingPriceMessage` | `messages.application` | `'g'` | 17 |
+| `LongFormTradeCancelErrorMessage` | `messages.application` | `'x'` | 36 |
+| `LongFormTradeCorrectionMessage` | `messages.application` | `'c'` | 62 |
+| `LongFormTradeReportMessage` | `messages.application` | `'t'` | 36 |
 | `MwcbDeclineLevelMessage` | `messages.application` | `'V'` | 24 |
 | `MwcbStatusMessage` | `messages.application` | `'W'` | 1 |
+| `NextSharesTradeCancelErrorMessage` | `messages.application` | `'O'` | 36 |
+| `NextSharesTradeCorrectionMessage` | `messages.application` | `'Z'` | 62 |
+| `NextSharesTradeReportMessage` | `messages.application` | `'M'` | 36 |
 | `OperationalHaltMessage` | `messages.application` | `'h'` | 10 |
 | `RegShoShortSalePriceTestRestrictedIndicatorMessage` | `messages.application` | `'Y'` | 9 |
 | `StockDirectoryMessage` | `messages.application` | `'R'` | 28 |
 | `StockTradingActionMessage` | `messages.application` | `'H'` | 14 |
 | `SystemEventMessage` | `messages.application` | `'S'` | 1 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Long Form Trade Cancel Error Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Long Form Trade Correction Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Long Form Trade Report Message: 'Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Next Shares Trade Cancel Error Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Next Shares Trade Correction Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Next Shares Trade Report Message: 'Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Cancel Error Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Correction Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Report Message: 'Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
+| `TradeCancelErrorMessage` | `messages.application` | `'X'` | 32 |
+| `TradeCorrectionMessage` | `messages.application` | `'C'` | 54 |
+| `TradeReportMessage` | `messages.application` | `'T'` | 32 |
 
 ## Build
 

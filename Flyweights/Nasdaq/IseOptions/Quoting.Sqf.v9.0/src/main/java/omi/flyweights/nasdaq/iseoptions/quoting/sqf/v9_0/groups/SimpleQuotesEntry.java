@@ -1,0 +1,165 @@
+package omi.flyweights.nasdaq.iseoptions.quoting.sqf.v9_0.groups;
+
+import omi.flyweights.nasdaq.iseoptions.quoting.sqf.v9_0.enums.ReentryIndicator;
+import omi.flyweights.nasdaq.iseoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.iseoptions.quoting.sqf.v9_0.types.Flyweight;
+
+/**
+ * One entry of Simple Quotes.
+ *
+ * <p>
+ * Quotes of a Simple Quote Block (short form)
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class SimpleQuotesEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 21;
+
+    /**
+     * Where {@link #instrumentId()} starts, from the entry's start.
+     */
+    public static final int INSTRUMENT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #bidPrice()} starts, from the entry's start.
+     */
+    public static final int BID_PRICE_OFFSET = 4;
+
+    /**
+     * The decimal places of {@link #bidPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int BID_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #bidSize()} starts, from the entry's start.
+     */
+    public static final int BID_SIZE_OFFSET = 8;
+
+    /**
+     * Where {@link #askPrice()} starts, from the entry's start.
+     */
+    public static final int ASK_PRICE_OFFSET = 12;
+
+    /**
+     * The decimal places of {@link #askPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int ASK_PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #askSize()} starts, from the entry's start.
+     */
+    public static final int ASK_SIZE_OFFSET = 16;
+
+    /**
+     * Where {@link #reentryIndicator()} starts, from the entry's start.
+     */
+    public static final int REENTRY_INDICATOR_OFFSET = 20;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public SimpleQuotesEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Simple Instrument ID
+     *
+     * @return the value
+     */
+    public long instrumentId() {
+        return Codec.getIntBE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Bid price
+     *
+     * @return the raw integer, the value times ten to the power of BID_PRICE_DECIMALS
+     */
+    public int bidPrice() {
+        return Codec.getIntBE(buffer, offset + BID_PRICE_OFFSET);
+    }
+
+    /**
+     * Bid size
+     *
+     * @return the value
+     */
+    public long bidSize() {
+        return Codec.getIntBE(buffer, offset + BID_SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Ask price
+     *
+     * @return the raw integer, the value times ten to the power of ASK_PRICE_DECIMALS
+     */
+    public int askPrice() {
+        return Codec.getIntBE(buffer, offset + ASK_PRICE_OFFSET);
+    }
+
+    /**
+     * Ask size
+     *
+     * @return the value
+     */
+    public long askSize() {
+        return Codec.getIntBE(buffer, offset + ASK_SIZE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * N=Normal, R=Re-entry
+     *
+     * @return the value, or null when the protocol declares none for {@link #reentryIndicatorRaw()}
+     */
+    public ReentryIndicator reentryIndicator() {
+        return ReentryIndicator.get(reentryIndicatorRaw());
+    }
+
+    /**
+     * N=Normal, R=Re-entry
+     *
+     * @return the value as it was sent
+     */
+    public char reentryIndicatorRaw() {
+        return (char) (buffer.getByte(offset + REENTRY_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("instrumentId=").append(instrumentId());
+        builder.append(", bidPrice=").append(bidPrice());
+        builder.append(", bidSize=").append(bidSize());
+        builder.append(", askPrice=").append(askPrice());
+        builder.append(", askSize=").append(askSize());
+        ReentryIndicator reentryIndicator = reentryIndicator();
+        if (reentryIndicator == null) {
+            builder.append(", reentryIndicator=").append(reentryIndicatorRaw());
+        }
+        else {
+            builder.append(", reentryIndicator=").append(reentryIndicator.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

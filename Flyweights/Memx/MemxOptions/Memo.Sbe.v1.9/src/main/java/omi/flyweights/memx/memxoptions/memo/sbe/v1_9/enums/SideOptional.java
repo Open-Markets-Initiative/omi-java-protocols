@@ -1,0 +1,64 @@
+package omi.flyweights.memx.memxoptions.memo.sbe.v1_9.enums;
+
+/**
+ * Side of the quote.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum SideOptional {
+
+    /**
+     * Buy
+     */
+    BUY('1'),
+
+    /**
+     * Sell
+     */
+    SELL('2'),
+
+    /**
+     * AsDefined
+     */
+    AS_DEFINED('B'),
+
+    /**
+     * Side
+     */
+    NO_VALUE('0');
+
+    private static final SideOptional[] BY_WIRE = new SideOptional[256];
+
+    static {
+        for (SideOptional value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    SideOptional(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static SideOptional get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

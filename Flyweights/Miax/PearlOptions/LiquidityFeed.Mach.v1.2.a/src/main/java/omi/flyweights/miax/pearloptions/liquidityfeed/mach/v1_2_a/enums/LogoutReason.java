@@ -1,0 +1,64 @@
+package omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_2_a.enums;
+
+/**
+ * Logout Request Reason
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum LogoutReason {
+
+    /**
+     * Graceful Logout
+     */
+    GRACEFUL_LOGOUT(' '),
+
+    /**
+     * Bad SesM packet
+     */
+    BAD_PACKET('B'),
+
+    /**
+     * Timed out waiting for Login Packet
+     */
+    TIMED_OUT('L'),
+
+    /**
+     * Application terminating connection
+     */
+    APPLICATION_TERMINATING_CONNECTION('A');
+
+    private static final LogoutReason[] BY_WIRE = new LogoutReason[256];
+
+    static {
+        for (LogoutReason value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    LogoutReason(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static LogoutReason get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

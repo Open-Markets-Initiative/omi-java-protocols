@@ -1,6 +1,9 @@
 package omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.dispatch;
 
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.AdjustedClosingPriceMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.EtmfTradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.EtmfTradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.EtmfTradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.IpoQuotingPeriodUpdateMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.MwcbDeclineLevelMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.MwcbStatusMessage;
@@ -8,6 +11,9 @@ import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.applic
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.StockTradingActionMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.TradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.TradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.messages.application.TradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v2_1_2015.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -20,6 +26,18 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
+
+    private final EtmfTradeReportMessage etmfTradeReportMessage = new EtmfTradeReportMessage();
+
+    private final TradeCancelErrorMessage tradeCancelErrorMessage = new TradeCancelErrorMessage();
+
+    private final EtmfTradeCancelErrorMessage etmfTradeCancelErrorMessage = new EtmfTradeCancelErrorMessage();
+
+    private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
+
+    private final EtmfTradeCorrectionMessage etmfTradeCorrectionMessage = new EtmfTradeCorrectionMessage();
 
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
@@ -56,6 +74,24 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'T':
+                tradeReportMessage.wrap(buffer, offset, end);
+                return tradeReportMessage;
+            case 'M':
+                etmfTradeReportMessage.wrap(buffer, offset, end);
+                return etmfTradeReportMessage;
+            case 'X':
+                tradeCancelErrorMessage.wrap(buffer, offset, end);
+                return tradeCancelErrorMessage;
+            case 'O':
+                etmfTradeCancelErrorMessage.wrap(buffer, offset, end);
+                return etmfTradeCancelErrorMessage;
+            case 'C':
+                tradeCorrectionMessage.wrap(buffer, offset, end);
+                return tradeCorrectionMessage;
+            case 'Z':
+                etmfTradeCorrectionMessage.wrap(buffer, offset, end);
+                return etmfTradeCorrectionMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;

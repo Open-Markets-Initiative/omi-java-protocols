@@ -1,0 +1,404 @@
+package omi.flyweights.eurex.t7.xti.fbe.v14_1.dispatch;
+
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.CrossRequestResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.DeleteAllOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.DeleteAllQuoteResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.DeleteOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.HeartbeatNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.InquireSessionListResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.IssuerSecurityStateChangeResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.LogoutResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.MassQuoteResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.ModifyOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.NewOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.OtcResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.OtcUploadBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.PartyActionReport;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.PartyEntitlementsUpdateReport;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.PingResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.PreTradeRiskLimitResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.QuoteActivationResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.RetransmitResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.RfqReplyResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.RfqResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.ServiceAvailabilityBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.ServiceAvailabilityMarketBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.SpecialistSecurityStateChangeResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.StatusBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.SubscribeResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesDeleteBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesExecutionBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesReversalBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesTradeBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TesTradingSessionStatusBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.ThrottleUpdateNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TmTradingSessionStatusBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.TradeBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.UnsubscribeResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.UserLoginResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.UserLogoutResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightCreateDealNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightDealResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightDealStatusNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightDeleteAllQuoteNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightNegotiationNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightNegotiationRequesterNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightNegotiationStatusNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightOpenNegotiationNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightOpenNegotiationRequesterNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightQuoteNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightQuoteRequesterNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightQuoteResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightQuoteSnapshotNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.messages.application.XetraEnLightStatusBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v14_1.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Server Payload selects by Template Id, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ServerPayloadDecoder {
+
+    private final CrossRequestResponse crossRequestResponse = new CrossRequestResponse();
+
+    private final DeleteAllOrderNrResponse deleteAllOrderNrResponse = new DeleteAllOrderNrResponse();
+
+    private final DeleteAllQuoteResponse deleteAllQuoteResponse = new DeleteAllQuoteResponse();
+
+    private final DeleteOrderNrResponse deleteOrderNrResponse = new DeleteOrderNrResponse();
+
+    private final HeartbeatNotification heartbeatNotification = new HeartbeatNotification();
+
+    private final InquireSessionListResponse inquireSessionListResponse = new InquireSessionListResponse();
+
+    private final IssuerSecurityStateChangeResponse issuerSecurityStateChangeResponse = new IssuerSecurityStateChangeResponse();
+
+    private final LogoutResponse logoutResponse = new LogoutResponse();
+
+    private final MassQuoteResponse massQuoteResponse = new MassQuoteResponse();
+
+    private final ModifyOrderNrResponse modifyOrderNrResponse = new ModifyOrderNrResponse();
+
+    private final NewOrderNrResponse newOrderNrResponse = new NewOrderNrResponse();
+
+    private final OtcResponse otcResponse = new OtcResponse();
+
+    private final OtcUploadBroadcast otcUploadBroadcast = new OtcUploadBroadcast();
+
+    private final PartyActionReport partyActionReport = new PartyActionReport();
+
+    private final PartyEntitlementsUpdateReport partyEntitlementsUpdateReport = new PartyEntitlementsUpdateReport();
+
+    private final PingResponse pingResponse = new PingResponse();
+
+    private final PreTradeRiskLimitResponse preTradeRiskLimitResponse = new PreTradeRiskLimitResponse();
+
+    private final QuoteActivationResponse quoteActivationResponse = new QuoteActivationResponse();
+
+    private final RfqReplyResponse rfqReplyResponse = new RfqReplyResponse();
+
+    private final RfqResponse rfqResponse = new RfqResponse();
+
+    private final RetransmitResponse retransmitResponse = new RetransmitResponse();
+
+    private final ServiceAvailabilityBroadcast serviceAvailabilityBroadcast = new ServiceAvailabilityBroadcast();
+
+    private final ServiceAvailabilityMarketBroadcast serviceAvailabilityMarketBroadcast = new ServiceAvailabilityMarketBroadcast();
+
+    private final SpecialistSecurityStateChangeResponse specialistSecurityStateChangeResponse = new SpecialistSecurityStateChangeResponse();
+
+    private final StatusBroadcast statusBroadcast = new StatusBroadcast();
+
+    private final SubscribeResponse subscribeResponse = new SubscribeResponse();
+
+    private final TesDeleteBroadcast tesDeleteBroadcast = new TesDeleteBroadcast();
+
+    private final TesExecutionBroadcast tesExecutionBroadcast = new TesExecutionBroadcast();
+
+    private final TesResponse tesResponse = new TesResponse();
+
+    private final TesReversalBroadcast tesReversalBroadcast = new TesReversalBroadcast();
+
+    private final TesTradeBroadcast tesTradeBroadcast = new TesTradeBroadcast();
+
+    private final TesTradingSessionStatusBroadcast tesTradingSessionStatusBroadcast = new TesTradingSessionStatusBroadcast();
+
+    private final TmTradingSessionStatusBroadcast tmTradingSessionStatusBroadcast = new TmTradingSessionStatusBroadcast();
+
+    private final ThrottleUpdateNotification throttleUpdateNotification = new ThrottleUpdateNotification();
+
+    private final TradeBroadcast tradeBroadcast = new TradeBroadcast();
+
+    private final UnsubscribeResponse unsubscribeResponse = new UnsubscribeResponse();
+
+    private final UserLoginResponse userLoginResponse = new UserLoginResponse();
+
+    private final UserLogoutResponse userLogoutResponse = new UserLogoutResponse();
+
+    private final XetraEnLightCreateDealNotification xetraEnLightCreateDealNotification = new XetraEnLightCreateDealNotification();
+
+    private final XetraEnLightDealResponse xetraEnLightDealResponse = new XetraEnLightDealResponse();
+
+    private final XetraEnLightDealStatusNotification xetraEnLightDealStatusNotification = new XetraEnLightDealStatusNotification();
+
+    private final XetraEnLightDeleteAllQuoteNotification xetraEnLightDeleteAllQuoteNotification = new XetraEnLightDeleteAllQuoteNotification();
+
+    private final XetraEnLightNegotiationNotification xetraEnLightNegotiationNotification = new XetraEnLightNegotiationNotification();
+
+    private final XetraEnLightNegotiationRequesterNotification xetraEnLightNegotiationRequesterNotification = new XetraEnLightNegotiationRequesterNotification();
+
+    private final XetraEnLightNegotiationStatusNotification xetraEnLightNegotiationStatusNotification = new XetraEnLightNegotiationStatusNotification();
+
+    private final XetraEnLightOpenNegotiationNotification xetraEnLightOpenNegotiationNotification = new XetraEnLightOpenNegotiationNotification();
+
+    private final XetraEnLightOpenNegotiationRequesterNotification xetraEnLightOpenNegotiationRequesterNotification = new XetraEnLightOpenNegotiationRequesterNotification();
+
+    private final XetraEnLightQuoteNotification xetraEnLightQuoteNotification = new XetraEnLightQuoteNotification();
+
+    private final XetraEnLightQuoteRequesterNotification xetraEnLightQuoteRequesterNotification = new XetraEnLightQuoteRequesterNotification();
+
+    private final XetraEnLightQuoteResponse xetraEnLightQuoteResponse = new XetraEnLightQuoteResponse();
+
+    private final XetraEnLightQuoteSnapshotNotification xetraEnLightQuoteSnapshotNotification = new XetraEnLightQuoteSnapshotNotification();
+
+    private final XetraEnLightResponse xetraEnLightResponse = new XetraEnLightResponse();
+
+    private final XetraEnLightStatusBroadcast xetraEnLightStatusBroadcast = new XetraEnLightStatusBroadcast();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ServerPayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param templateId the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.eurex.t7.xti.fbe.v14_1.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10119L) {
+            crossRequestResponse.wrap(buffer, offset, end);
+            return crossRequestResponse;
+        }
+        if (templateId == 10124L) {
+            deleteAllOrderNrResponse.wrap(buffer, offset, end);
+            return deleteAllOrderNrResponse;
+        }
+        if (templateId == 10409L) {
+            deleteAllQuoteResponse.wrap(buffer, offset, end);
+            return deleteAllQuoteResponse;
+        }
+        if (templateId == 10111L) {
+            deleteOrderNrResponse.wrap(buffer, offset, end);
+            return deleteOrderNrResponse;
+        }
+        if (templateId == 10023L) {
+            heartbeatNotification.wrap(buffer, offset, end);
+            return heartbeatNotification;
+        }
+        if (templateId == 10036L) {
+            inquireSessionListResponse.wrap(buffer, offset, end);
+            return inquireSessionListResponse;
+        }
+        if (templateId == 10315L) {
+            issuerSecurityStateChangeResponse.wrap(buffer, offset, end);
+            return issuerSecurityStateChangeResponse;
+        }
+        if (templateId == 10003L) {
+            logoutResponse.wrap(buffer, offset, end);
+            return logoutResponse;
+        }
+        if (templateId == 10406L) {
+            massQuoteResponse.wrap(buffer, offset, end);
+            return massQuoteResponse;
+        }
+        if (templateId == 10108L) {
+            modifyOrderNrResponse.wrap(buffer, offset, end);
+            return modifyOrderNrResponse;
+        }
+        if (templateId == 10102L) {
+            newOrderNrResponse.wrap(buffer, offset, end);
+            return newOrderNrResponse;
+        }
+        if (templateId == 10617L) {
+            otcResponse.wrap(buffer, offset, end);
+            return otcResponse;
+        }
+        if (templateId == 10618L) {
+            otcUploadBroadcast.wrap(buffer, offset, end);
+            return otcUploadBroadcast;
+        }
+        if (templateId == 10042L) {
+            partyActionReport.wrap(buffer, offset, end);
+            return partyActionReport;
+        }
+        if (templateId == 10034L) {
+            partyEntitlementsUpdateReport.wrap(buffer, offset, end);
+            return partyEntitlementsUpdateReport;
+        }
+        if (templateId == 10321L) {
+            pingResponse.wrap(buffer, offset, end);
+            return pingResponse;
+        }
+        if (templateId == 10313L) {
+            preTradeRiskLimitResponse.wrap(buffer, offset, end);
+            return preTradeRiskLimitResponse;
+        }
+        if (templateId == 10404L) {
+            quoteActivationResponse.wrap(buffer, offset, end);
+            return quoteActivationResponse;
+        }
+        if (templateId == 10423L) {
+            rfqReplyResponse.wrap(buffer, offset, end);
+            return rfqReplyResponse;
+        }
+        if (templateId == 10402L) {
+            rfqResponse.wrap(buffer, offset, end);
+            return rfqResponse;
+        }
+        if (templateId == 10009L) {
+            retransmitResponse.wrap(buffer, offset, end);
+            return retransmitResponse;
+        }
+        if (templateId == 10030L) {
+            serviceAvailabilityBroadcast.wrap(buffer, offset, end);
+            return serviceAvailabilityBroadcast;
+        }
+        if (templateId == 10044L) {
+            serviceAvailabilityMarketBroadcast.wrap(buffer, offset, end);
+            return serviceAvailabilityMarketBroadcast;
+        }
+        if (templateId == 10318L) {
+            specialistSecurityStateChangeResponse.wrap(buffer, offset, end);
+            return specialistSecurityStateChangeResponse;
+        }
+        if (templateId == 10045L) {
+            statusBroadcast.wrap(buffer, offset, end);
+            return statusBroadcast;
+        }
+        if (templateId == 10005L) {
+            subscribeResponse.wrap(buffer, offset, end);
+            return subscribeResponse;
+        }
+        if (templateId == 10606L) {
+            tesDeleteBroadcast.wrap(buffer, offset, end);
+            return tesDeleteBroadcast;
+        }
+        if (templateId == 10610L) {
+            tesExecutionBroadcast.wrap(buffer, offset, end);
+            return tesExecutionBroadcast;
+        }
+        if (templateId == 10611L) {
+            tesResponse.wrap(buffer, offset, end);
+            return tesResponse;
+        }
+        if (templateId == 10632L) {
+            tesReversalBroadcast.wrap(buffer, offset, end);
+            return tesReversalBroadcast;
+        }
+        if (templateId == 10614L) {
+            tesTradeBroadcast.wrap(buffer, offset, end);
+            return tesTradeBroadcast;
+        }
+        if (templateId == 10615L) {
+            tesTradingSessionStatusBroadcast.wrap(buffer, offset, end);
+            return tesTradingSessionStatusBroadcast;
+        }
+        if (templateId == 10501L) {
+            tmTradingSessionStatusBroadcast.wrap(buffer, offset, end);
+            return tmTradingSessionStatusBroadcast;
+        }
+        if (templateId == 10028L) {
+            throttleUpdateNotification.wrap(buffer, offset, end);
+            return throttleUpdateNotification;
+        }
+        if (templateId == 10500L) {
+            tradeBroadcast.wrap(buffer, offset, end);
+            return tradeBroadcast;
+        }
+        if (templateId == 10007L) {
+            unsubscribeResponse.wrap(buffer, offset, end);
+            return unsubscribeResponse;
+        }
+        if (templateId == 10019L) {
+            userLoginResponse.wrap(buffer, offset, end);
+            return userLoginResponse;
+        }
+        if (templateId == 10024L) {
+            userLogoutResponse.wrap(buffer, offset, end);
+            return userLogoutResponse;
+        }
+        if (templateId == 10808L) {
+            xetraEnLightCreateDealNotification.wrap(buffer, offset, end);
+            return xetraEnLightCreateDealNotification;
+        }
+        if (templateId == 10805L) {
+            xetraEnLightDealResponse.wrap(buffer, offset, end);
+            return xetraEnLightDealResponse;
+        }
+        if (templateId == 10825L) {
+            xetraEnLightDealStatusNotification.wrap(buffer, offset, end);
+            return xetraEnLightDealStatusNotification;
+        }
+        if (templateId == 10824L) {
+            xetraEnLightDeleteAllQuoteNotification.wrap(buffer, offset, end);
+            return xetraEnLightDeleteAllQuoteNotification;
+        }
+        if (templateId == 10813L) {
+            xetraEnLightNegotiationNotification.wrap(buffer, offset, end);
+            return xetraEnLightNegotiationNotification;
+        }
+        if (templateId == 10812L) {
+            xetraEnLightNegotiationRequesterNotification.wrap(buffer, offset, end);
+            return xetraEnLightNegotiationRequesterNotification;
+        }
+        if (templateId == 10815L) {
+            xetraEnLightNegotiationStatusNotification.wrap(buffer, offset, end);
+            return xetraEnLightNegotiationStatusNotification;
+        }
+        if (templateId == 10811L) {
+            xetraEnLightOpenNegotiationNotification.wrap(buffer, offset, end);
+            return xetraEnLightOpenNegotiationNotification;
+        }
+        if (templateId == 10810L) {
+            xetraEnLightOpenNegotiationRequesterNotification.wrap(buffer, offset, end);
+            return xetraEnLightOpenNegotiationRequesterNotification;
+        }
+        if (templateId == 10807L) {
+            xetraEnLightQuoteNotification.wrap(buffer, offset, end);
+            return xetraEnLightQuoteNotification;
+        }
+        if (templateId == 10816L) {
+            xetraEnLightQuoteRequesterNotification.wrap(buffer, offset, end);
+            return xetraEnLightQuoteRequesterNotification;
+        }
+        if (templateId == 10803L) {
+            xetraEnLightQuoteResponse.wrap(buffer, offset, end);
+            return xetraEnLightQuoteResponse;
+        }
+        if (templateId == 10823L) {
+            xetraEnLightQuoteSnapshotNotification.wrap(buffer, offset, end);
+            return xetraEnLightQuoteSnapshotNotification;
+        }
+        if (templateId == 10822L) {
+            xetraEnLightResponse.wrap(buffer, offset, end);
+            return xetraEnLightResponse;
+        }
+        if (templateId == 10814L) {
+            xetraEnLightStatusBroadcast.wrap(buffer, offset, end);
+            return xetraEnLightStatusBroadcast;
+        }
+        return null;
+    }
+}

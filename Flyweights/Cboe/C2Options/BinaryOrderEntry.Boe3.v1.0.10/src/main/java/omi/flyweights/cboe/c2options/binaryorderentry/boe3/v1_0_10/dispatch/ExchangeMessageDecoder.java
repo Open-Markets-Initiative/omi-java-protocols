@@ -1,6 +1,7 @@
 package omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.dispatch;
 
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application.CancelRejectedMessage;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application.CarriedRestatementMessage;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application.DoneForDayMessage;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelAcknowledgmentMessage;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelRejectedMessage;
@@ -83,6 +84,8 @@ public final class ExchangeMessageDecoder {
     private final NewComplexInstrumentAcceptedMessage newComplexInstrumentAcceptedMessage = new NewComplexInstrumentAcceptedMessage();
 
     private final NewComplexInstrumentRejectedMessage newComplexInstrumentRejectedMessage = new NewComplexInstrumentRejectedMessage();
+
+    private final CarriedRestatementMessage carriedRestatementMessage = new CarriedRestatementMessage();
 
     private final DoneForDayMessage doneForDayMessage = new DoneForDayMessage();
 
@@ -198,6 +201,10 @@ public final class ExchangeMessageDecoder {
         if (exchangeMessageType == 2506L) {
             newComplexInstrumentRejectedMessage.wrap(buffer, offset, end);
             return newComplexInstrumentRejectedMessage;
+        }
+        if (exchangeMessageType == 2510L) {
+            carriedRestatementMessage.wrap(buffer, offset, end);
+            return carriedRestatementMessage;
         }
         if (exchangeMessageType == 2511L) {
             doneForDayMessage.wrap(buffer, offset, end);

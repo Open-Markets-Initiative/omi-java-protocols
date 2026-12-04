@@ -1,0 +1,54 @@
+package omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_2_b.enums;
+
+/**
+ * Restricted Option value
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum RestrictedOption {
+
+    /**
+     * Miax Will Accept Position Closing Orders Only
+     */
+    YES('Y'),
+
+    /**
+     * Miax Will Accept Open And Close Positions
+     */
+    NO('N');
+
+    private static final RestrictedOption[] BY_WIRE = new RestrictedOption[256];
+
+    static {
+        for (RestrictedOption value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    RestrictedOption(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static RestrictedOption get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

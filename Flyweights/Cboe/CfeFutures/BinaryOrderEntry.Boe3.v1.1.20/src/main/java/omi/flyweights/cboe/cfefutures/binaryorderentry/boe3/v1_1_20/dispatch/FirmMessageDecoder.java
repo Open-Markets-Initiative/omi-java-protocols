@@ -1,8 +1,11 @@
 package omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.dispatch;
 
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.CancelOrder;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.MassCancelOrder;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.ModifyOrder;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.NewComplexInstrumentOption;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.NewOrder;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.PurgeOrders;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.QuoteUpdate;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.QuoteUpdateOption;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.messages.application.ResetRisk;
@@ -20,9 +23,15 @@ public final class FirmMessageDecoder {
 
     private final LoginRequestMessage loginRequestMessage = new LoginRequestMessage();
 
+    private final NewOrder newOrder = new NewOrder();
+
     private final ModifyOrder modifyOrder = new ModifyOrder();
 
     private final CancelOrder cancelOrder = new CancelOrder();
+
+    private final MassCancelOrder massCancelOrder = new MassCancelOrder();
+
+    private final PurgeOrders purgeOrders = new PurgeOrders();
 
     private final QuoteUpdate quoteUpdate = new QuoteUpdate();
 
@@ -53,6 +62,10 @@ public final class FirmMessageDecoder {
             loginRequestMessage.wrap(buffer, offset, end);
             return loginRequestMessage;
         }
+        if (firmMessageType == 1008L) {
+            newOrder.wrap(buffer, offset, end);
+            return newOrder;
+        }
         if (firmMessageType == 1002L) {
             modifyOrder.wrap(buffer, offset, end);
             return modifyOrder;
@@ -60,6 +73,14 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 1003L) {
             cancelOrder.wrap(buffer, offset, end);
             return cancelOrder;
+        }
+        if (firmMessageType == 1004L) {
+            massCancelOrder.wrap(buffer, offset, end);
+            return massCancelOrder;
+        }
+        if (firmMessageType == 1005L) {
+            purgeOrders.wrap(buffer, offset, end);
+            return purgeOrders;
         }
         if (firmMessageType == 1006L) {
             quoteUpdate.wrap(buffer, offset, end);

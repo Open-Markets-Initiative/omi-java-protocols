@@ -1,0 +1,696 @@
+package omi.flyweights.eurex.t7.eti.fbe.v6_1.messages.application;
+
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.ApplId;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.ApplResendFlag;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.LastFragment;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.NumberOfRespDisclosureInstruction;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.QuoteRefPriceSource;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.QuoteStatus;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.QuoteType;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.enums.Side;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.groups.TargetPartiesCompEntry;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.groups.TargetPartiesCompList;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.types.Flyweight;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.types.Message;
+import omi.flyweights.eurex.t7.eti.fbe.v6_1.types.TextView;
+
+/**
+ * Represents the SrqsNegotiationRequesterNotification message from the Eti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SrqsNegotiationRequesterNotification extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Srqs Negotiation Requester Notification";
+
+    /**
+     * The least length of the message in bytes, with no Target Parties Comp entries.
+     */
+    public static final int MINIMUM_BYTE_LENGTH = 154;
+
+    /**
+     * Where {@link #sendingTime()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OFFSET = 2;
+
+    /**
+     * Where {@link #applSeqNum()} starts, from the message's start.
+     */
+    public static final int APPL_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #applSubId()} starts, from the message's start.
+     */
+    public static final int APPL_SUB_ID_OFFSET = 18;
+
+    /**
+     * Where {@link #partitionId()} starts, from the message's start.
+     */
+    public static final int PARTITION_ID_OFFSET = 22;
+
+    /**
+     * Where {@link #applResendFlag()} starts, from the message's start.
+     */
+    public static final int APPL_RESEND_FLAG_OFFSET = 24;
+
+    /**
+     * Where {@link #applId()} starts, from the message's start.
+     */
+    public static final int APPL_ID_OFFSET = 25;
+
+    /**
+     * Where {@link #lastFragment()} starts, from the message's start.
+     */
+    public static final int LAST_FRAGMENT_OFFSET = 26;
+
+    /**
+     * Where {@link #transactTime()} starts, from the message's start.
+     */
+    public static final int TRANSACT_TIME_OFFSET = 34;
+
+    /**
+     * Where {@link #trdRegTsExecutionTime()} starts, from the message's start.
+     */
+    public static final int TRD_REG_TS_EXECUTION_TIME_OFFSET = 42;
+
+    /**
+     * Where {@link #quoteRefPrice()} starts, from the message's start.
+     */
+    public static final int QUOTE_REF_PRICE_OFFSET = 50;
+
+    /**
+     * The decimal places of {@link #quoteRefPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int QUOTE_REF_PRICE_DECIMALS = 8;
+
+    /**
+     * Where {@link #underlyingDeltaPercentage()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_DELTA_PERCENTAGE_OFFSET = 58;
+
+    /**
+     * The decimal places of {@link #underlyingDeltaPercentage()}: its raw integer is the value times ten to this power.
+     */
+    public static final int UNDERLYING_DELTA_PERCENTAGE_DECIMALS = 4;
+
+    /**
+     * Where {@link #bidPx()} starts, from the message's start.
+     */
+    public static final int BID_PX_OFFSET = 66;
+
+    /**
+     * The decimal places of {@link #bidPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int BID_PX_DECIMALS = 8;
+
+    /**
+     * Where {@link #offerPx()} starts, from the message's start.
+     */
+    public static final int OFFER_PX_OFFSET = 74;
+
+    /**
+     * The decimal places of {@link #offerPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int OFFER_PX_DECIMALS = 8;
+
+    /**
+     * Where {@link #lastPx()} starts, from the message's start.
+     */
+    public static final int LAST_PX_OFFSET = 82;
+
+    /**
+     * The decimal places of {@link #lastPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_PX_DECIMALS = 8;
+
+    /**
+     * Where {@link #negotiationId()} starts, from the message's start.
+     */
+    public static final int NEGOTIATION_ID_OFFSET = 90;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 94;
+
+    /**
+     * Where {@link #leavesQty()} starts, from the message's start.
+     */
+    public static final int LEAVES_QTY_OFFSET = 98;
+
+    /**
+     * Where {@link #lastQty()} starts, from the message's start.
+     */
+    public static final int LAST_QTY_OFFSET = 102;
+
+    /**
+     * Where {@link #numberOfRespondents()} starts, from the message's start.
+     */
+    public static final int NUMBER_OF_RESPONDENTS_OFFSET = 106;
+
+    /**
+     * Where {@link #quoteType()} starts, from the message's start.
+     */
+    public static final int QUOTE_TYPE_OFFSET = 110;
+
+    /**
+     * Where {@link #quoteStatus()} starts, from the message's start.
+     */
+    public static final int QUOTE_STATUS_OFFSET = 111;
+
+    /**
+     * Where {@link #noTargetPartyIDs()} starts, from the message's start.
+     */
+    public static final int NO_TARGET_PARTY_I_DS_OFFSET = 112;
+
+    /**
+     * Where {@link #numberOfRespDisclosureInstruction()} starts, from the message's start.
+     */
+    public static final int NUMBER_OF_RESP_DISCLOSURE_INSTRUCTION_OFFSET = 113;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 114;
+
+    /**
+     * Where {@link #quoteRefPriceSource()} starts, from the message's start.
+     */
+    public static final int QUOTE_REF_PRICE_SOURCE_OFFSET = 115;
+
+    /**
+     * Where {@link #partyExecutingFirm()} starts, from the message's start.
+     */
+    public static final int PARTY_EXECUTING_FIRM_OFFSET = 116;
+
+    /**
+     * Where {@link #partyExecutingTrader()} starts, from the message's start.
+     */
+    public static final int PARTY_EXECUTING_TRADER_OFFSET = 121;
+
+    /**
+     * Where {@link #partyEnteringTrader()} starts, from the message's start.
+     */
+    public static final int PARTY_ENTERING_TRADER_OFFSET = 127;
+
+    /**
+     * Where {@link #firmNegotiationId()} starts, from the message's start.
+     */
+    public static final int FIRM_NEGOTIATION_ID_OFFSET = 133;
+
+    /**
+     * Where {@link #targetPartiesComp()} starts, from the message's start.
+     */
+    public static final int TARGET_PARTIES_COMP_OFFSET = 154;
+
+    private final TextView partyExecutingFirmView = new TextView(5, (byte) ' ', false, true);
+
+    private final TextView partyExecutingTraderView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView partyEnteringTraderView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView firmNegotiationIdView = new TextView(20, (byte) ' ', false, true);
+
+    private final TargetPartiesCompList targetPartiesCompList = new TargetPartiesCompList();
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SrqsNegotiationRequesterNotification() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    /**
+     * Gets the message's length: its fixed members and as many Target Parties Comp entries as {@link #noTargetPartyIDs()} counts.
+     *
+     * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
+     */
+    @Override
+    public int byteLength() {
+        long length = TARGET_PARTIES_COMP_OFFSET + (long) noTargetPartyIDs() * TargetPartiesCompEntry.BYTE_LENGTH;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
+    }
+
+    /**
+     * Sending Time
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTime() {
+        return Codec.getLongLE(buffer, offset + SENDING_TIME_OFFSET);
+    }
+
+    /**
+     * Appl Seq Num
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long applSeqNum() {
+        return Codec.getLongLE(buffer, offset + APPL_SEQ_NUM_OFFSET);
+    }
+
+    /**
+     * Appl Sub Id
+     *
+     * @return the value
+     */
+    public long applSubId() {
+        return Codec.getIntLE(buffer, offset + APPL_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Partition Id
+     *
+     * @return the value
+     */
+    public int partitionId() {
+        return Codec.getShortLE(buffer, offset + PARTITION_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Appl Resend Flag
+     *
+     * @return the value, or null when the protocol declares none for {@link #applResendFlagRaw()}
+     */
+    public ApplResendFlag applResendFlag() {
+        return ApplResendFlag.get(applResendFlagRaw());
+    }
+
+    /**
+     * Appl Resend Flag
+     *
+     * @return the value as it was sent
+     */
+    public short applResendFlagRaw() {
+        return (short) (buffer.getByte(offset + APPL_RESEND_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appl Id
+     *
+     * @return the value, or null when the protocol declares none for {@link #applIdRaw()}
+     */
+    public ApplId applId() {
+        return ApplId.get(applIdRaw());
+    }
+
+    /**
+     * Appl Id
+     *
+     * @return the value as it was sent
+     */
+    public short applIdRaw() {
+        return (short) (buffer.getByte(offset + APPL_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Last Fragment
+     *
+     * @return the value, or null when the protocol declares none for {@link #lastFragmentRaw()}
+     */
+    public LastFragment lastFragment() {
+        return LastFragment.get(lastFragmentRaw());
+    }
+
+    /**
+     * Last Fragment
+     *
+     * @return the value as it was sent
+     */
+    public short lastFragmentRaw() {
+        return (short) (buffer.getByte(offset + LAST_FRAGMENT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Transact Time
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long transactTime() {
+        return Codec.getLongLE(buffer, offset + TRANSACT_TIME_OFFSET);
+    }
+
+    /**
+     * Trd Reg Ts Execution Time
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long trdRegTsExecutionTime() {
+        return Codec.getLongLE(buffer, offset + TRD_REG_TS_EXECUTION_TIME_OFFSET);
+    }
+
+    /**
+     * Quote Ref Price
+     *
+     * @return the raw integer, the value times ten to the power of QUOTE_REF_PRICE_DECIMALS
+     */
+    public long quoteRefPrice() {
+        return Codec.getLongLE(buffer, offset + QUOTE_REF_PRICE_OFFSET);
+    }
+
+    /**
+     * Underlying Delta Percentage
+     *
+     * @return the raw integer, the value times ten to the power of UNDERLYING_DELTA_PERCENTAGE_DECIMALS
+     */
+    public long underlyingDeltaPercentage() {
+        return Codec.getLongLE(buffer, offset + UNDERLYING_DELTA_PERCENTAGE_OFFSET);
+    }
+
+    /**
+     * Bid Px
+     *
+     * @return the raw integer, the value times ten to the power of BID_PX_DECIMALS
+     */
+    public long bidPx() {
+        return Codec.getLongLE(buffer, offset + BID_PX_OFFSET);
+    }
+
+    /**
+     * Offer Px
+     *
+     * @return the raw integer, the value times ten to the power of OFFER_PX_DECIMALS
+     */
+    public long offerPx() {
+        return Codec.getLongLE(buffer, offset + OFFER_PX_OFFSET);
+    }
+
+    /**
+     * Last Px
+     *
+     * @return the raw integer, the value times ten to the power of LAST_PX_DECIMALS
+     */
+    public long lastPx() {
+        return Codec.getLongLE(buffer, offset + LAST_PX_OFFSET);
+    }
+
+    /**
+     * Negotiation Id
+     *
+     * @return the value
+     */
+    public long negotiationId() {
+        return Codec.getIntLE(buffer, offset + NEGOTIATION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Order Qty
+     *
+     * @return the value
+     */
+    public int orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    /**
+     * Leaves Qty
+     *
+     * @return the value
+     */
+    public int leavesQty() {
+        return Codec.getIntLE(buffer, offset + LEAVES_QTY_OFFSET);
+    }
+
+    /**
+     * Last Qty
+     *
+     * @return the value
+     */
+    public int lastQty() {
+        return Codec.getIntLE(buffer, offset + LAST_QTY_OFFSET);
+    }
+
+    /**
+     * Number Of Respondents
+     *
+     * @return the value
+     */
+    public long numberOfRespondents() {
+        return Codec.getIntLE(buffer, offset + NUMBER_OF_RESPONDENTS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Quote Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteTypeRaw()}
+     */
+    public QuoteType quoteType() {
+        return QuoteType.get(quoteTypeRaw());
+    }
+
+    /**
+     * Quote Type
+     *
+     * @return the value as it was sent
+     */
+    public short quoteTypeRaw() {
+        return (short) (buffer.getByte(offset + QUOTE_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Quote Status
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteStatusRaw()}
+     */
+    public QuoteStatus quoteStatus() {
+        return QuoteStatus.get(quoteStatusRaw());
+    }
+
+    /**
+     * Quote Status
+     *
+     * @return the value as it was sent
+     */
+    public short quoteStatusRaw() {
+        return (short) (buffer.getByte(offset + QUOTE_STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * No Target Party I Ds
+     *
+     * @return the value
+     */
+    public short noTargetPartyIDs() {
+        return (short) (buffer.getByte(offset + NO_TARGET_PARTY_I_DS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Number Of Resp Disclosure Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #numberOfRespDisclosureInstructionRaw()}
+     */
+    public NumberOfRespDisclosureInstruction numberOfRespDisclosureInstruction() {
+        return NumberOfRespDisclosureInstruction.get(numberOfRespDisclosureInstructionRaw());
+    }
+
+    /**
+     * Number Of Resp Disclosure Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short numberOfRespDisclosureInstructionRaw() {
+        return (short) (buffer.getByte(offset + NUMBER_OF_RESP_DISCLOSURE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Quote Ref Price Source
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteRefPriceSourceRaw()}
+     */
+    public QuoteRefPriceSource quoteRefPriceSource() {
+        return QuoteRefPriceSource.get(quoteRefPriceSourceRaw());
+    }
+
+    /**
+     * Quote Ref Price Source
+     *
+     * @return the value as it was sent
+     */
+    public short quoteRefPriceSourceRaw() {
+        return (short) (buffer.getByte(offset + QUOTE_REF_PRICE_SOURCE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Party Executing Firm
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyExecutingFirm() {
+        return partyExecutingFirmView.wrap(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Executing Trader
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyExecutingTrader() {
+        return partyExecutingTraderView.wrap(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Party Entering Trader
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyEnteringTrader() {
+        return partyEnteringTraderView.wrap(buffer, offset + PARTY_ENTERING_TRADER_OFFSET);
+    }
+
+    /**
+     * Firm Negotiation Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView firmNegotiationId() {
+        return firmNegotiationIdView.wrap(buffer, offset + FIRM_NEGOTIATION_ID_OFFSET);
+    }
+
+    /**
+     * Target Parties Comp
+     *
+     * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
+     *
+     * @return the entries, as many as {@link #noTargetPartyIDs()} counts
+     */
+    public TargetPartiesCompList targetPartiesComp() {
+        return targetPartiesCompList.wrap(buffer, offset + TARGET_PARTIES_COMP_OFFSET, (int) noTargetPartyIDs());
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("sendingTime=").append(sendingTime());
+        builder.append(", applSeqNum=").append(Long.toUnsignedString(applSeqNum()));
+        builder.append(", applSubId=").append(applSubId());
+        builder.append(", partitionId=").append(partitionId());
+        ApplResendFlag applResendFlag = applResendFlag();
+        if (applResendFlag == null) {
+            builder.append(", applResendFlag=").append(applResendFlagRaw());
+        }
+        else {
+            builder.append(", applResendFlag=").append(applResendFlag.name());
+        }
+        ApplId applId = applId();
+        if (applId == null) {
+            builder.append(", applId=").append(applIdRaw());
+        }
+        else {
+            builder.append(", applId=").append(applId.name());
+        }
+        LastFragment lastFragment = lastFragment();
+        if (lastFragment == null) {
+            builder.append(", lastFragment=").append(lastFragmentRaw());
+        }
+        else {
+            builder.append(", lastFragment=").append(lastFragment.name());
+        }
+        builder.append(", transactTime=").append(transactTime());
+        builder.append(", trdRegTsExecutionTime=").append(trdRegTsExecutionTime());
+        builder.append(", quoteRefPrice=").append(quoteRefPrice());
+        builder.append(", underlyingDeltaPercentage=").append(underlyingDeltaPercentage());
+        builder.append(", bidPx=").append(bidPx());
+        builder.append(", offerPx=").append(offerPx());
+        builder.append(", lastPx=").append(lastPx());
+        builder.append(", negotiationId=").append(negotiationId());
+        builder.append(", orderQty=").append(orderQty());
+        builder.append(", leavesQty=").append(leavesQty());
+        builder.append(", lastQty=").append(lastQty());
+        builder.append(", numberOfRespondents=").append(numberOfRespondents());
+        QuoteType quoteType = quoteType();
+        if (quoteType == null) {
+            builder.append(", quoteType=").append(quoteTypeRaw());
+        }
+        else {
+            builder.append(", quoteType=").append(quoteType.name());
+        }
+        QuoteStatus quoteStatus = quoteStatus();
+        if (quoteStatus == null) {
+            builder.append(", quoteStatus=").append(quoteStatusRaw());
+        }
+        else {
+            builder.append(", quoteStatus=").append(quoteStatus.name());
+        }
+        builder.append(", noTargetPartyIDs=").append(noTargetPartyIDs());
+        NumberOfRespDisclosureInstruction numberOfRespDisclosureInstruction = numberOfRespDisclosureInstruction();
+        if (numberOfRespDisclosureInstruction == null) {
+            builder.append(", numberOfRespDisclosureInstruction=").append(numberOfRespDisclosureInstructionRaw());
+        }
+        else {
+            builder.append(", numberOfRespDisclosureInstruction=").append(numberOfRespDisclosureInstruction.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        QuoteRefPriceSource quoteRefPriceSource = quoteRefPriceSource();
+        if (quoteRefPriceSource == null) {
+            builder.append(", quoteRefPriceSource=").append(quoteRefPriceSourceRaw());
+        }
+        else {
+            builder.append(", quoteRefPriceSource=").append(quoteRefPriceSource.name());
+        }
+        builder.append(", partyExecutingFirm=").append(partyExecutingFirm());
+        builder.append(", partyExecutingTrader=").append(partyExecutingTrader());
+        builder.append(", partyEnteringTrader=").append(partyEnteringTrader());
+        builder.append(", firmNegotiationId=").append(firmNegotiationId());
+        builder.append(", targetPartiesComp=[");
+        TargetPartiesCompList entries = targetPartiesComp();
+        for (int index = 0; index < entries.count(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            entries.get(index).dump(builder);
+        }
+        builder.append(']');
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

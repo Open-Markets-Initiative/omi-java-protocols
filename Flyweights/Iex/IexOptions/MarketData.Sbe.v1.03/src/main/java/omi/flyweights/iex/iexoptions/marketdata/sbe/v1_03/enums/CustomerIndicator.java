@@ -1,0 +1,54 @@
+package omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.enums;
+
+/**
+ * customerIndicator
+ *
+ * <p>Backed by byte. Values correspond to the wire integer encoding.</p>
+ */
+public enum CustomerIndicator {
+
+    /**
+     * Customer
+     */
+    CUSTOMER((byte) 0),
+
+    /**
+     * NonCustomer
+     */
+    NON_CUSTOMER((byte) 1);
+
+    private static final CustomerIndicator[] BY_WIRE = new CustomerIndicator[256];
+
+    static {
+        for (CustomerIndicator value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final byte wire;
+
+    CustomerIndicator(byte wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public byte wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static CustomerIndicator get(byte wire) {
+        return BY_WIRE[wire & 0xFF];
+    }
+}

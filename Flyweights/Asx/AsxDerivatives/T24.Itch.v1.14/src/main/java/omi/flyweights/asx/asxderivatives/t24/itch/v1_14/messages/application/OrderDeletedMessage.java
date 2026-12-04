@@ -1,0 +1,146 @@
+package omi.flyweights.asx.asxderivatives.t24.itch.v1_14.messages.application;
+
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_14.enums.Side;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_14.types.Codec;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_14.types.Flyweight;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_14.types.Message;
+
+/**
+ * Represents the OrderDeletedMessage message from the T24 protocol.
+ *
+ * <p>
+ * This message is sent whenever an order in the book is cancelled by the owner, expired, cancelled by the exchange, purged or volume cancelled. All remaining volume is no longer accessible so the order must be removed from the book.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderDeletedMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Deleted Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 19;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #tradeDate()} starts, from the message's start.
+     */
+    public static final int TRADE_DATE_OFFSET = 4;
+
+    /**
+     * Where {@link #contractNumber()} starts, from the message's start.
+     */
+    public static final int CONTRACT_NUMBER_OFFSET = 6;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 10;
+
+    /**
+     * Where {@link #orderNumber()} starts, from the message's start.
+     */
+    public static final int ORDER_NUMBER_OFFSET = 11;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderDeletedMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds portion of the timestamp.
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntBE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade Date of event as applicable, if Event Code is “P” or “R”, applies to all active trade dates.
+     *
+     * @return the value
+     */
+    public int tradeDate() {
+        return Codec.getShortBE(buffer, offset + TRADE_DATE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Contract Number Field Element Identifier
+     *
+     * @return the value
+     */
+    public long contractNumber() {
+        return Codec.getIntBE(buffer, offset + CONTRACT_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Type of order: “B” – Buy Order, “S” – Sell Order.
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Type of order: “B” – Buy Order, “S” – Sell Order.
+     *
+     * @return the value as it was sent
+     */
+    public char sideRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Order number assigned by Matching Engine.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderNumber() {
+        return Codec.getLongBE(buffer, offset + ORDER_NUMBER_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanoseconds=").append(nanoseconds());
+        builder.append(", tradeDate=").append(tradeDate());
+        builder.append(", contractNumber=").append(contractNumber());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", orderNumber=").append(Long.toUnsignedString(orderNumber()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

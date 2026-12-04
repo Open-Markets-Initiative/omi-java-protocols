@@ -8,6 +8,12 @@ A division of [The Securities Industry Automation Corporation](..).
 | [Protocol][Omi.Siac.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Siac.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [Snapshot][Siac.Cqs.Snapshot] | [Cta][Omi.Encoding.Cta] | [2.1][Siac.Cqs.Snapshot.Cta.v2.1.Parser] | 6/6/2025 | 3,947 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Snapshot.Cta.v2.1.Url] - [pdf][Siac.Cqs.Snapshot.Cta.v2.1.Pdf] |
+| [Snapshot][Siac.Cqs.Snapshot] | [Cta][Omi.Encoding.Cta] | [2.1.Hft][Siac.Cqs.Snapshot.Cta.v2.1.Hft.Parser] | 6/6/2025 | 3,635 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Snapshot.Cta.v2.1.Hft.Url] - [pdf][Siac.Cqs.Snapshot.Cta.v2.1.Hft.Pdf] |
+| [Input][Siac.Cqs.Input] | [Cta][Omi.Encoding.Cta] | [2.9.b][Siac.Cqs.Input.Cta.v2.9.b.Parser] | 1/29/2026 | 3,390 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Input.Cta.v2.9.b.Url] - [pdf][Siac.Cqs.Input.Cta.v2.9.b.Pdf] |
+| [Output][Siac.Cqs.Output] | [Cta][Omi.Encoding.Cta] | [2.10.Hft][Siac.Cqs.Output.Cta.v2.10.Hft.Parser] | 6/6/2025 | 3,080 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Output.Cta.v2.10.Hft.Url] - [pdf][Siac.Cqs.Output.Cta.v2.10.Hft.Pdf] |
+| [Input][Siac.Cqs.Input] | [Cta][Omi.Encoding.Cta] | [2.10.b][Siac.Cqs.Input.Cta.v2.10.b.Parser] | 7/1/2026 | 2,286 | [Pending][Omi.Glossary.Deployment.Pending] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Input.Cta.v2.10.b.Url] - [pdf][Siac.Cqs.Input.Cta.v2.10.b.Pdf] |
+| [Snapshot][Siac.Cqs.Snapshot] | [Cta][Omi.Encoding.Cta] | [3.1][Siac.Cqs.Snapshot.Cta.v3.1.Parser] | 1/29/2026 | 4,907 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Snapshot.Cta.v3.1.Url] - [pdf][Siac.Cqs.Snapshot.Cta.v3.1.Pdf] |
+| [Snapshot][Siac.Cqs.Snapshot] | [Cta][Omi.Encoding.Cta] | [3.3][Siac.Cqs.Snapshot.Cta.v3.3.Parser] | 7/1/2026 | 4,411 | [Pending][Omi.Glossary.Deployment.Pending] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Snapshot.Cta.v3.3.Url] - [pdf][Siac.Cqs.Snapshot.Cta.v3.3.Pdf] |
 | [Snapshot][Siac.Cqs.Snapshot] | [Cta][Omi.Encoding.Cta] | [1.0][Siac.Cqs.Snapshot.Cta.v1.0.Parser] | 1/24/2022 | 4,255 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Siac.Cqs.Snapshot.Cta.v1.0.Url] - [pdf][Siac.Cqs.Snapshot.Cta.v1.0.Pdf] |
 
 
@@ -32,11 +38,31 @@ A division of [The Securities Industry Automation Corporation](..).
 [Omi.Siac.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Siac/Specifications "Siac Specifications Directory"
 [Omi.Encoding.Cta]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Cta.md "Cta Encoding"
 [Cqs.Consolidator]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs "Consolidated Quotation System"
+[Siac.Cqs.Input]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Protocols/Cqs/Input.md ""
+[Siac.Cqs.Output]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Protocols/Cqs/Output.md ""
 [Siac.Cqs.Snapshot]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Protocols/Cqs/Snapshot.md "Snapshot"
 
+[Siac.Cqs.Input.Cta.v2.10.b.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Input.Cta.v2.10.b "Siac Cqs Input Cta v2.10.b Java Parser"
+[Siac.Cqs.Input.Cta.v2.10.b.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 2.10.b Url"
+[Siac.Cqs.Input.Cta.v2.10.b.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Input/Siac.Cqs.Input.Cta.v2.10.b.pdf "The Securities Industry Automation Corporation 2.10.b Pdf"
+[Siac.Cqs.Input.Cta.v2.9.b.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Input.Cta.v2.9.b "Siac Cqs Input Cta v2.9.b Java Parser"
+[Siac.Cqs.Input.Cta.v2.9.b.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 2.9.b Url"
+[Siac.Cqs.Input.Cta.v2.9.b.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Input/Siac.Cqs.Input.Cta.v2.9.b.pdf "The Securities Industry Automation Corporation 2.9.b Pdf"
+[Siac.Cqs.Output.Cta.v2.10.Hft.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Output.Cta.v2.10.Hft "Siac Cqs Output Cta v2.10.Hft Java Parser"
+[Siac.Cqs.Output.Cta.v2.10.Hft.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 2.10.Hft Url"
+[Siac.Cqs.Output.Cta.v2.10.Hft.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Documentation/Siac.Cqs.Output.Cta.v2.10.a.pdf "The Securities Industry Automation Corporation 2.10.Hft Pdf"
 [Siac.Cqs.Snapshot.Cta.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Snapshot.Cta.v1.0 "Siac Cqs Snapshot Cta v1.0 Java Parser"
 [Siac.Cqs.Snapshot.Cta.v1.0.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 1.0 Url"
 [Siac.Cqs.Snapshot.Cta.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Snapshot/Siac.Cqs.Snapshot.Cta.v1.0.pdf "The Securities Industry Automation Corporation 1.0 Pdf"
 [Siac.Cqs.Snapshot.Cta.v2.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Snapshot.Cta.v2.1 "Siac Cqs Snapshot Cta v2.1 Java Parser"
 [Siac.Cqs.Snapshot.Cta.v2.1.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 2.1 Url"
 [Siac.Cqs.Snapshot.Cta.v2.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Snapshot/Siac.Cqs.Snapshot.Cta.v2.1.pdf "The Securities Industry Automation Corporation 2.1 Pdf"
+[Siac.Cqs.Snapshot.Cta.v2.1.Hft.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Snapshot.Cta.v2.1.Hft "Siac Cqs Snapshot Cta v2.1.Hft Java Parser"
+[Siac.Cqs.Snapshot.Cta.v2.1.Hft.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 2.1.Hft Url"
+[Siac.Cqs.Snapshot.Cta.v2.1.Hft.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Snapshot/Siac.Cqs.Snapshot.Cta.v2.1.pdf "The Securities Industry Automation Corporation 2.1.Hft Pdf"
+[Siac.Cqs.Snapshot.Cta.v3.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Snapshot.Cta.v3.1 "Siac Cqs Snapshot Cta v3.1 Java Parser"
+[Siac.Cqs.Snapshot.Cta.v3.1.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 3.1 Url"
+[Siac.Cqs.Snapshot.Cta.v3.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Snapshot/Siac.Cqs.Snapshot.Cta.v3.1.pdf "The Securities Industry Automation Corporation 3.1 Pdf"
+[Siac.Cqs.Snapshot.Cta.v3.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Siac/Cqs/Snapshot.Cta.v3.3 "Siac Cqs Snapshot Cta v3.3 Java Parser"
+[Siac.Cqs.Snapshot.Cta.v3.3.Url]: https://www.ctaplan.com/tech-specs "The Securities Industry Automation Corporation 3.3 Url"
+[Siac.Cqs.Snapshot.Cta.v3.3.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Siac/Specifications/Cqs/Snapshot/Siac.Cqs.Snapshot.Cta.v3.3.pdf "The Securities Industry Automation Corporation 3.3 Pdf"

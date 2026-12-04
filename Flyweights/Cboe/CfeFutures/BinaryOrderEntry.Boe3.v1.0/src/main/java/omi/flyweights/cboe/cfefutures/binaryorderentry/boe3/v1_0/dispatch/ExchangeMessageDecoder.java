@@ -4,6 +4,7 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.applic
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelAcknowledgement;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.MassCancelRejected;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ModifyRejected;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderAcknowledgement;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderCancelled;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderExecution;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.OrderModified;
@@ -37,6 +38,8 @@ public final class ExchangeMessageDecoder {
     private final LoginResponseMessage loginResponseMessage = new LoginResponseMessage();
 
     private final LogoutResponseMessage logoutResponseMessage = new LogoutResponseMessage();
+
+    private final OrderAcknowledgement orderAcknowledgement = new OrderAcknowledgement();
 
     private final OrderRejected orderRejected = new OrderRejected();
 
@@ -104,6 +107,10 @@ public final class ExchangeMessageDecoder {
         if (exchangeMessageType == 503L) {
             logoutResponseMessage.wrap(buffer, offset, end);
             return logoutResponseMessage;
+        }
+        if (exchangeMessageType == 1501L) {
+            orderAcknowledgement.wrap(buffer, offset, end);
+            return orderAcknowledgement;
         }
         if (exchangeMessageType == 1502L) {
             orderRejected.wrap(buffer, offset, end);

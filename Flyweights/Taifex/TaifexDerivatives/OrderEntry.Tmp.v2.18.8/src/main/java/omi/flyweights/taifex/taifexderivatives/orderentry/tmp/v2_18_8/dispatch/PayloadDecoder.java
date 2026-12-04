@@ -1,0 +1,159 @@
+package omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.dispatch;
+
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ActivateApplicationSystemConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ActivateApplicationSystemMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ConfirmConnectionMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ConnectionConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ErrorReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.FinalSequentialNumberNotificationForGroupMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.FlexErrorReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.FlexProductDefinitionMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.LogonNoticeMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.LogoutConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.RequestForSupplementaryFlexGroupReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.RequestLogonMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.ResendReportConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.TemporarySuspensionOfSupplementaryFlexGroupReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.TradeSessionStatusReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.TradeSessionStatusRequestMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.WakeUpCallConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.messages.application.WakeUpCallMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final WakeUpCallMessage wakeUpCallMessage = new WakeUpCallMessage();
+
+    private final WakeUpCallConfirmedMessage wakeUpCallConfirmedMessage = new WakeUpCallConfirmedMessage();
+
+    private final LogonNoticeMessage logonNoticeMessage = new LogonNoticeMessage();
+
+    private final FinalSequentialNumberNotificationForGroupMessage finalSequentialNumberNotificationForGroupMessage = new FinalSequentialNumberNotificationForGroupMessage();
+
+    private final RequestLogonMessage requestLogonMessage = new RequestLogonMessage();
+
+    private final ResendReportConfirmedMessage resendReportConfirmedMessage = new ResendReportConfirmedMessage();
+
+    private final ActivateApplicationSystemMessage activateApplicationSystemMessage = new ActivateApplicationSystemMessage();
+
+    private final ActivateApplicationSystemConfirmedMessage activateApplicationSystemConfirmedMessage = new ActivateApplicationSystemConfirmedMessage();
+
+    private final LogoutConfirmedMessage logoutConfirmedMessage = new LogoutConfirmedMessage();
+
+    private final ConfirmConnectionMessage confirmConnectionMessage = new ConfirmConnectionMessage();
+
+    private final ConnectionConfirmedMessage connectionConfirmedMessage = new ConnectionConfirmedMessage();
+
+    private final TradeSessionStatusRequestMessage tradeSessionStatusRequestMessage = new TradeSessionStatusRequestMessage();
+
+    private final TradeSessionStatusReportMessage tradeSessionStatusReportMessage = new TradeSessionStatusReportMessage();
+
+    private final ErrorReportMessage errorReportMessage = new ErrorReportMessage();
+
+    private final RequestForSupplementaryFlexGroupReportMessage requestForSupplementaryFlexGroupReportMessage = new RequestForSupplementaryFlexGroupReportMessage();
+
+    private final TemporarySuspensionOfSupplementaryFlexGroupReportMessage temporarySuspensionOfSupplementaryFlexGroupReportMessage = new TemporarySuspensionOfSupplementaryFlexGroupReportMessage();
+
+    private final FlexErrorReportMessage flexErrorReportMessage = new FlexErrorReportMessage();
+
+    private final FlexProductDefinitionMessage flexProductDefinitionMessage = new FlexProductDefinitionMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_8.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 10L) {
+            wakeUpCallMessage.wrap(buffer, offset, end);
+            return wakeUpCallMessage;
+        }
+        if (messageType == 20L) {
+            wakeUpCallConfirmedMessage.wrap(buffer, offset, end);
+            return wakeUpCallConfirmedMessage;
+        }
+        if (messageType == 30L) {
+            logonNoticeMessage.wrap(buffer, offset, end);
+            return logonNoticeMessage;
+        }
+        if (messageType == 230L) {
+            finalSequentialNumberNotificationForGroupMessage.wrap(buffer, offset, end);
+            return finalSequentialNumberNotificationForGroupMessage;
+        }
+        if (messageType == 40L) {
+            requestLogonMessage.wrap(buffer, offset, end);
+            return requestLogonMessage;
+        }
+        if (messageType == 42L) {
+            resendReportConfirmedMessage.wrap(buffer, offset, end);
+            return resendReportConfirmedMessage;
+        }
+        if (messageType == 50L) {
+            activateApplicationSystemMessage.wrap(buffer, offset, end);
+            return activateApplicationSystemMessage;
+        }
+        if (messageType == 60L) {
+            activateApplicationSystemConfirmedMessage.wrap(buffer, offset, end);
+            return activateApplicationSystemConfirmedMessage;
+        }
+        if (messageType == 80L) {
+            logoutConfirmedMessage.wrap(buffer, offset, end);
+            return logoutConfirmedMessage;
+        }
+        if (messageType == 104L) {
+            confirmConnectionMessage.wrap(buffer, offset, end);
+            return confirmConnectionMessage;
+        }
+        if (messageType == 105L) {
+            connectionConfirmedMessage.wrap(buffer, offset, end);
+            return connectionConfirmedMessage;
+        }
+        if (messageType == 111L) {
+            tradeSessionStatusRequestMessage.wrap(buffer, offset, end);
+            return tradeSessionStatusRequestMessage;
+        }
+        if (messageType == 112L) {
+            tradeSessionStatusReportMessage.wrap(buffer, offset, end);
+            return tradeSessionStatusReportMessage;
+        }
+        if (messageType == 103L) {
+            errorReportMessage.wrap(buffer, offset, end);
+            return errorReportMessage;
+        }
+        if (messageType == 240L) {
+            requestForSupplementaryFlexGroupReportMessage.wrap(buffer, offset, end);
+            return requestForSupplementaryFlexGroupReportMessage;
+        }
+        if (messageType == 242L) {
+            temporarySuspensionOfSupplementaryFlexGroupReportMessage.wrap(buffer, offset, end);
+            return temporarySuspensionOfSupplementaryFlexGroupReportMessage;
+        }
+        if (messageType == 203L) {
+            flexErrorReportMessage.wrap(buffer, offset, end);
+            return flexErrorReportMessage;
+        }
+        if (messageType == 220L) {
+            flexProductDefinitionMessage.wrap(buffer, offset, end);
+            return flexProductDefinitionMessage;
+        }
+        return null;
+    }
+}

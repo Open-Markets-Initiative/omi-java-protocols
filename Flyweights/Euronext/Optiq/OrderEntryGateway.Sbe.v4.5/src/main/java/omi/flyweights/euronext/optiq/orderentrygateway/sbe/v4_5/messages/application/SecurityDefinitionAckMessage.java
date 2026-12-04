@@ -1,0 +1,225 @@
+package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_5.messages.application;
+
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_5.types.Codec;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_5.types.Flyweight;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_5.types.Message;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_5.types.TextView;
+
+/**
+ * Represents the SecurityDefinitionAckMessage message from the OrderEntryGateway protocol.
+ *
+ * <p>
+ * SecurityDefinitionAckMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SecurityDefinitionAckMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Security Definition Ack Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 80;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 0;
+
+    /**
+     * Where {@link #firmId()} starts, from the message's start.
+     */
+    public static final int FIRM_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #sendingTimeOptional()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OPTIONAL_OFFSET = 12;
+
+    /**
+     * Where {@link #oegInFromMember()} starts, from the message's start.
+     */
+    public static final int OEG_IN_FROM_MEMBER_OFFSET = 20;
+
+    /**
+     * Where {@link #oegOutTimeToMe()} starts, from the message's start.
+     */
+    public static final int OEG_OUT_TIME_TO_ME_OFFSET = 28;
+
+    /**
+     * Where {@link #bookInOptional()} starts, from the message's start.
+     */
+    public static final int BOOK_IN_OPTIONAL_OFFSET = 36;
+
+    /**
+     * Where {@link #bookOutTimeOptional()} starts, from the message's start.
+     */
+    public static final int BOOK_OUT_TIME_OPTIONAL_OFFSET = 44;
+
+    /**
+     * Where {@link #oegInFromMeOptional()} starts, from the message's start.
+     */
+    public static final int OEG_IN_FROM_ME_OPTIONAL_OFFSET = 52;
+
+    /**
+     * Where {@link #oegOutToMemberOptional()} starts, from the message's start.
+     */
+    public static final int OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET = 60;
+
+    /**
+     * Where {@link #securityReqId()} starts, from the message's start.
+     */
+    public static final int SECURITY_REQ_ID_OFFSET = 68;
+
+    /**
+     * Where {@link #symbolIndex()} starts, from the message's start.
+     */
+    public static final int SYMBOL_INDEX_OFFSET = 76;
+
+    private final TextView firmIdView = new TextView(8, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SecurityDefinitionAckMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * msgSeqNum
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * firmID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView firmId() {
+        return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * sendingTime
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long sendingTimeOptional() {
+        return Codec.getLongLE(buffer, offset + SENDING_TIME_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * oEGINFromMember
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long oegInFromMember() {
+        return Codec.getLongLE(buffer, offset + OEG_IN_FROM_MEMBER_OFFSET);
+    }
+
+    /**
+     * oEGOUTTimeToME
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long oegOutTimeToMe() {
+        return Codec.getLongLE(buffer, offset + OEG_OUT_TIME_TO_ME_OFFSET);
+    }
+
+    /**
+     * bookIn
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long bookInOptional() {
+        return Codec.getLongLE(buffer, offset + BOOK_IN_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * bookOUTTime
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long bookOutTimeOptional() {
+        return Codec.getLongLE(buffer, offset + BOOK_OUT_TIME_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * oEGINFromME
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long oegInFromMeOptional() {
+        return Codec.getLongLE(buffer, offset + OEG_IN_FROM_ME_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * oEGOUTToMember
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long oegOutToMemberOptional() {
+        return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * securityReqID
+     *
+     * @return the value
+     */
+    public long securityReqId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_REQ_ID_OFFSET);
+    }
+
+    /**
+     * symbolIndex
+     *
+     * @return the value
+     */
+    public long symbolIndex() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("msgSeqNum=").append(msgSeqNum());
+        builder.append(", firmId=").append(firmId());
+        builder.append(", sendingTimeOptional=").append(Long.toUnsignedString(sendingTimeOptional()));
+        builder.append(", oegInFromMember=").append(Long.toUnsignedString(oegInFromMember()));
+        builder.append(", oegOutTimeToMe=").append(Long.toUnsignedString(oegOutTimeToMe()));
+        builder.append(", bookInOptional=").append(Long.toUnsignedString(bookInOptional()));
+        builder.append(", bookOutTimeOptional=").append(Long.toUnsignedString(bookOutTimeOptional()));
+        builder.append(", oegInFromMeOptional=").append(Long.toUnsignedString(oegInFromMeOptional()));
+        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", securityReqId=").append(securityReqId());
+        builder.append(", symbolIndex=").append(symbolIndex());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

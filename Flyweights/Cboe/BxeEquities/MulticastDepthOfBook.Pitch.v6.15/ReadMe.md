@@ -45,22 +45,17 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `EndOfSessionMessage` | `messages.application` |  | 4 |
 | `ModifyOrderLongMessage` | `messages.application` |  | 24 |
 | `ModifyOrderShortMessage` | `messages.application` |  | 16 |
+| `OrderExecutedAtPriceSizeMessage` | `messages.application` |  | 39 |
+| `OrderExecutedMessage` | `messages.application` |  | 27 |
 | `ReduceSizeLongMessage` | `messages.application` |  | 16 |
 | `ReduceSizeShortMessage` | `messages.application` |  | 14 |
 | `StatisticsMessage` | `messages.application` |  | 22 |
 | `TimeMessage` | `messages.application` |  | 4 |
+| `TradeExtendedMessage` | `messages.application` |  | 62 |
+| `TradeLongMessage` | `messages.application` |  | 45 |
+| `TradeShortMessage` | `messages.application` |  | 35 |
 | `TradingStatusMessage` | `messages.application` |  | 16 |
 | `UnitClearMessage` | `messages.application` |  | 4 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Order Executed At Price Size Message: 'Execution Flags' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Executed Message: 'Execution Flags' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Extended Message: 'Extended Trade Flags' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Long Message: 'Trade Flags' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Short Message: 'Trade Flags' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

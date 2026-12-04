@@ -1,6 +1,12 @@
 package omi.flyweights.eurex.t7.edci.fbe.v15_0.dispatch;
 
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.LogonRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.LogoutRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.RetransmitRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.TradingActionRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.UserLoginRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.UserLogoutRequest;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +19,18 @@ import org.agrona.DirectBuffer;
 public final class ClientPayloadDecoder {
 
     private final Heartbeat heartbeat = new Heartbeat();
+
+    private final LogonRequest logonRequest = new LogonRequest();
+
+    private final LogoutRequest logoutRequest = new LogoutRequest();
+
+    private final RetransmitRequest retransmitRequest = new RetransmitRequest();
+
+    private final TradingActionRequest tradingActionRequest = new TradingActionRequest();
+
+    private final UserLoginRequest userLoginRequest = new UserLoginRequest();
+
+    private final UserLogoutRequest userLogoutRequest = new UserLogoutRequest();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -34,6 +52,30 @@ public final class ClientPayloadDecoder {
         if (templateId == 10011L) {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
+        }
+        if (templateId == 10000L) {
+            logonRequest.wrap(buffer, offset, end);
+            return logonRequest;
+        }
+        if (templateId == 10002L) {
+            logoutRequest.wrap(buffer, offset, end);
+            return logoutRequest;
+        }
+        if (templateId == 10008L) {
+            retransmitRequest.wrap(buffer, offset, end);
+            return retransmitRequest;
+        }
+        if (templateId == 10908L) {
+            tradingActionRequest.wrap(buffer, offset, end);
+            return tradingActionRequest;
+        }
+        if (templateId == 10018L) {
+            userLoginRequest.wrap(buffer, offset, end);
+            return userLoginRequest;
+        }
+        if (templateId == 10029L) {
+            userLogoutRequest.wrap(buffer, offset, end);
+            return userLogoutRequest;
         }
         return null;
     }

@@ -44,7 +44,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Deprecated Security Definition Message: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
+- Deprecated Security Definition Message: 'Deprecated Underlyings Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - News 5 Message: 'Headline' is not a field of fixed width and position, which is all Flyweights reads yet
 - Snapshot Full Refresh Orders Mb O 71 Message: 'Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 

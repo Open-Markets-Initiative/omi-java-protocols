@@ -1,0 +1,90 @@
+package omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.dispatch;
+
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.AuctionCollarMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.CrossSroTradingActionMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.EnhancedIssueSymbolDirectoryMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.IssueSymbolDirectoryMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.LimitUpLimitDownPriceBandMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.MarketCenterTradingActionMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.MarketWideCircuitBreakerDeclineLevelMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.messages.application.SnapshotSequenceMessage;
+import omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Administrative Message Payload selects by Administrative Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class AdministrativeMessagePayloadDecoder {
+
+    private final IssueSymbolDirectoryMessage issueSymbolDirectoryMessage = new IssueSymbolDirectoryMessage();
+
+    private final EnhancedIssueSymbolDirectoryMessage enhancedIssueSymbolDirectoryMessage = new EnhancedIssueSymbolDirectoryMessage();
+
+    private final RegShoShortSalePriceTestRestrictedIndicatorMessage regShoShortSalePriceTestRestrictedIndicatorMessage = new RegShoShortSalePriceTestRestrictedIndicatorMessage();
+
+    private final CrossSroTradingActionMessage crossSroTradingActionMessage = new CrossSroTradingActionMessage();
+
+    private final MarketCenterTradingActionMessage marketCenterTradingActionMessage = new MarketCenterTradingActionMessage();
+
+    private final MarketWideCircuitBreakerDeclineLevelMessage marketWideCircuitBreakerDeclineLevelMessage = new MarketWideCircuitBreakerDeclineLevelMessage();
+
+    private final LimitUpLimitDownPriceBandMessage limitUpLimitDownPriceBandMessage = new LimitUpLimitDownPriceBandMessage();
+
+    private final AuctionCollarMessage auctionCollarMessage = new AuctionCollarMessage();
+
+    private final SnapshotSequenceMessage snapshotSequenceMessage = new SnapshotSequenceMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public AdministrativeMessagePayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param administrativeMessageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nasdaq.utp.snapshot.utp.v5_0.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(char administrativeMessageType, DirectBuffer buffer, int offset, int end) {
+        switch (administrativeMessageType) {
+            case 'B':
+                issueSymbolDirectoryMessage.wrap(buffer, offset, end);
+                return issueSymbolDirectoryMessage;
+            case 'F':
+                enhancedIssueSymbolDirectoryMessage.wrap(buffer, offset, end);
+                return enhancedIssueSymbolDirectoryMessage;
+            case 'V':
+                regShoShortSalePriceTestRestrictedIndicatorMessage.wrap(buffer, offset, end);
+                return regShoShortSalePriceTestRestrictedIndicatorMessage;
+            case 'H':
+                crossSroTradingActionMessage.wrap(buffer, offset, end);
+                return crossSroTradingActionMessage;
+            case 'K':
+                marketCenterTradingActionMessage.wrap(buffer, offset, end);
+                return marketCenterTradingActionMessage;
+            case 'C':
+                marketWideCircuitBreakerDeclineLevelMessage.wrap(buffer, offset, end);
+                return marketWideCircuitBreakerDeclineLevelMessage;
+            case 'P':
+                limitUpLimitDownPriceBandMessage.wrap(buffer, offset, end);
+                return limitUpLimitDownPriceBandMessage;
+            case 'E':
+                auctionCollarMessage.wrap(buffer, offset, end);
+                return auctionCollarMessage;
+            case 'S':
+                snapshotSequenceMessage.wrap(buffer, offset, end);
+                return snapshotSequenceMessage;
+            default:
+                return null;
+        }
+    }
+}

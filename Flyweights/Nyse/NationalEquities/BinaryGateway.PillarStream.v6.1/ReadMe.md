@@ -20,13 +20,22 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `AuctionPriceDataMessage` | `messages.application` |  | 42 |
 | `AuctionRequestMessage` | `messages.application` |  | 21 |
 | `BulkCancelRequestMessage` | `messages.application` |  | 27 |
+| `Close` | `messages.session` |  | 12 |
+| `CloseResponse` | `messages.session` |  | 13 |
 | `DmmSymbolReferenceDataMessage` | `messages.application` |  | 125 |
 | `EquitiesSymbolReferenceDataMessage` | `messages.application` |  | 52 |
 | `GtBeginMessage` | `messages.application` |  | 8 |
 | `GtEndMessage` | `messages.application` |  | 8 |
+| `Heartbeat` | `messages.session` |  | 4 |
+| `LoginMessage` | `messages.session` |  | 76 |
+| `LoginResponse` | `messages.session` |  | 21 |
+| `ManualActionRequestMessage` | `messages.application` |  | 91 |
+| `ManualActionResponseMessage` | `messages.application` |  | 65 |
 | `MinimumPriceVariantClassReferenceDataMessage` | `messages.application` |  | 46 |
 | `MmidConfigurationMessage` | `messages.application` |  | 138 |
 | `MpidConfigurationMessage` | `messages.application` |  | 79 |
+| `Open` | `messages.session` |  | 30 |
+| `OpenResponse` | `messages.session` |  | 14 |
 | `OrderCancelRequestMessage` | `messages.application` |  | 24 |
 | `OrderModifyCancelRequestAcknowledgmentAndUroutMessage` | `messages.application` |  | 70 |
 | `OrderModifyRequestMessage` | `messages.application` |  | 30 |
@@ -37,30 +46,21 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `RiskLimitUpdateRequestMessage` | `messages.application` |  | 268 |
 | `SessionConfigurationAcknowledgementMessage` | `messages.application` |  | 94 |
 | `SessionConfigurationRequestMessage` | `messages.application` |  | 70 |
+| `StreamAvail` | `messages.session` |  | 21 |
 | `SymbolSubscriptionAcknowledgementMessage` | `messages.application` |  | 29 |
 | `SymbolSubscriptionRequestMessage` | `messages.application` |  | 20 |
+| `TradeBustCorrectMessage` | `messages.application` |  | 78 |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Client Seq Msg: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Close: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Close Response: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
+- Client Seq Msg: 'Client Sequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 - Execution Report Message: 'Optional Settlement Type Add On' is not a field of fixed width and position, which is all Flyweights reads yet
-- Heartbeat: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Login Message: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Login Response: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Manual Action Request Message: 'Manual Action Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Manual Action Response Message: 'Manual Action Id' is not a field of fixed width and position, which is all Flyweights reads yet
 - Minimum Price Variant Level Reference Data Message: 'Mpv Level Definition' is not a field of fixed width and position, which is all Flyweights reads yet
 - New Order Single And Cancel Replace Request Message: 'Optional Order Add On' is not a field of fixed width and position, which is all Flyweights reads yet
-- Open: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Open Response: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
 - Order And Cancel Replace Acknowledgement Message: 'Optional Order Add On' is not a field of fixed width and position, which is all Flyweights reads yet
-- Server Seq Msg: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Stream Avail: 'Msg Header' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Bust Correct Message: 'Ref Seq Msg Id' is not a field of fixed width and position, which is all Flyweights reads yet
+- Server Seq Msg: 'Server Sequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

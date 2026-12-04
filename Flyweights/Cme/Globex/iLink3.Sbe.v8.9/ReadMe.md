@@ -48,12 +48,12 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Establish: 'Hmac Signature' is a Struct field, which Flyweights does not read yet
-- Execution Report Trade Addendum Outright: 'Calculated Ccy Last Qty' is not a field of fixed width and position, which is all Flyweights reads yet
+- Execution Report Trade Addendum Outright: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Execution Report Trade Addendum Spread: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Trade Addendum Spread Leg: 'Calculated Ccy Last Qty' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Trade Outright: 'Calculated Ccy Last Qty' is not a field of fixed width and position, which is all Flyweights reads yet
+- Execution Report Trade Addendum Spread Leg: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Execution Report Trade Outright: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Execution Report Trade Spread: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Trade Spread Leg: 'Volatility' is not a field of fixed width and position, which is all Flyweights reads yet
+- Execution Report Trade Spread Leg: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mass Quote: 'Quote Entries Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mass Quote Ack: 'Quote Ack Entries Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mass Quote Request: 'Mass Quote Request Entries Groups' is not a field of fixed width and position, which is all Flyweights reads yet
@@ -74,7 +74,7 @@ These messages have no flyweight yet; a decoder steps over them:
 - Request For Cross: 'Sides Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Request For Quote: 'Related Sym Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Request: 'Request Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Response: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
+- Security Definition Response: 'Response Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

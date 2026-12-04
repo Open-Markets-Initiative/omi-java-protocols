@@ -1,0 +1,124 @@
+package omi.flyweights.miax.emeraldoptions.expressinterface.mei.v2_2_b.messages.application;
+
+import omi.flyweights.miax.emeraldoptions.expressinterface.mei.v2_2_b.types.Codec;
+import omi.flyweights.miax.emeraldoptions.expressinterface.mei.v2_2_b.types.Flyweight;
+import omi.flyweights.miax.emeraldoptions.expressinterface.mei.v2_2_b.types.Message;
+import omi.flyweights.miax.emeraldoptions.expressinterface.mei.v2_2_b.types.TextView;
+
+/**
+ * Represents the SimpleMassQuoteCancelRequest message from the ExpressInterface protocol.
+ *
+ * <p>
+ * Firms can use this message format to request the cancelation of all simple quotes and eQuotes for an MPID, or all simple quotes and eQuotes for an MPID for all series for an underlying
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SimpleMassQuoteCancelRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Simple Mass Quote Cancel Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 31;
+
+    /**
+     * Where {@link #clientMessageId()} starts, from the message's start.
+     */
+    public static final int CLIENT_MESSAGE_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mpid()} starts, from the message's start.
+     */
+    public static final int MPID_OFFSET = 4;
+
+    /**
+     * Where {@link #clientSendTime()} starts, from the message's start.
+     */
+    public static final int CLIENT_SEND_TIME_OFFSET = 8;
+
+    /**
+     * Where {@link #underlyingSymbol()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_SYMBOL_OFFSET = 16;
+
+    private final TextView mpidView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView underlyingSymbolView = new TextView(11, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SimpleMassQuoteCancelRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique message ID assigned by the firm
+     *
+     * @return the value
+     */
+    public long clientMessageId() {
+        return Codec.getIntLE(buffer, offset + CLIENT_MESSAGE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Emerald assigned ID of the Market Maker
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mpid() {
+        return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Firm’s send time for the Quotes. Nanoseconds since Epoch.
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long clientSendTime() {
+        return Codec.getLongLE(buffer, offset + CLIENT_SEND_TIME_OFFSET);
+    }
+
+    /**
+     * Stock Symbol for the option.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlyingSymbol() {
+        return underlyingSymbolView.wrap(buffer, offset + UNDERLYING_SYMBOL_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clientMessageId=").append(clientMessageId());
+        builder.append(", mpid=").append(mpid());
+        builder.append(", clientSendTime=").append(clientSendTime());
+        builder.append(", underlyingSymbol=").append(underlyingSymbol());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

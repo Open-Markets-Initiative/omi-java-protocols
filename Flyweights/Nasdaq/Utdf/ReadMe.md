@@ -7,7 +7,9 @@ A division of [National Association of Securities Dealers Automated Quotations (
 
 | [Protocol][Omi.Nasdaq.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Nasdaq.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [Output][Nasdaq.Utdf.Output] | [Utp][Omi.Encoding.Utp] | [3.0.Hft][Nasdaq.Utdf.Output.Utp.v3.0.Hft.Parser] | 2/1/2026 | 7,197 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Nasdaq.Utdf.Output.Utp.v3.0.Hft.Pdf] |
 | [Output][Nasdaq.Utdf.Output] | [Utp][Omi.Encoding.Utp] | [3.0.c][Nasdaq.Utdf.Output.Utp.v3.0.c.Parser] | 2/1/2026 | 10,779 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Nasdaq.Utdf.Output.Utp.v3.0.c.Pdf] |
+| [Output][Nasdaq.Utdf.Output] | [Utp][Omi.Encoding.Utp] | [4.1.a][Nasdaq.Utdf.Output.Utp.v4.1.a.Parser] | 10/1/2026 | 9,311 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Nasdaq.Utdf.Output.Utp.v4.1.a.Pdf] |
 
 
 <p align="center"><a href="https://www.nasdaq.com" title="National Association of Securities Dealers Automated Quotations (Nasdaq) Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/nasdaq" title="National Association of Securities Dealers Automated Quotations (Nasdaq) on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Nasdaq" title="National Association of Securities Dealers Automated Quotations (Nasdaq) on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>
@@ -33,5 +35,9 @@ A division of [National Association of Securities Dealers Automated Quotations (
 [Utdf.Consolidator]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Nasdaq/Utdf "Nasdaq UTP Trade Data Feed"
 [Nasdaq.Utdf.Output]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/Utdf/Output.md "Output"
 
+[Nasdaq.Utdf.Output.Utp.v3.0.Hft.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Nasdaq/Utdf/Output.Utp.v3.0.Hft "Nasdaq Utdf Output Utp v3.0.Hft Java Parser"
+[Nasdaq.Utdf.Output.Utp.v3.0.Hft.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/Utp/Nasdaq.Output.Utp.v3.0.c.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.0.Hft Pdf"
 [Nasdaq.Utdf.Output.Utp.v3.0.c.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Nasdaq/Utdf/Output.Utp.v3.0.c "Nasdaq Utdf Output Utp v3.0.c Java Parser"
 [Nasdaq.Utdf.Output.Utp.v3.0.c.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/Utp/Nasdaq.Output.Utp.v3.0.c.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.0.c Pdf"
+[Nasdaq.Utdf.Output.Utp.v4.1.a.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Nasdaq/Utdf/Output.Utp.v4.1.a "Nasdaq Utdf Output Utp v4.1.a Java Parser"
+[Nasdaq.Utdf.Output.Utp.v4.1.a.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/Utp/Nasdaq.Output.Utp.v4.1.a.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 4.1.a Pdf"

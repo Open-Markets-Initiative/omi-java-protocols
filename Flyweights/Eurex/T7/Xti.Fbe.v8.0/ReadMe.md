@@ -12,134 +12,134 @@ Gradle project `:flyweights-eurex-t7-xti-fbe-v8-0` builds package `omi.flyweight
 
 ## Messages
 
-Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `ApproveTesTradeRequest` | `messages.application` |  | 154 |
+| `BestQuoteResponse` | `messages.application` |  | 98 |
+| `CrossRequest` | `messages.application` |  | 42 |
+| `CrossRequestResponse` | `messages.application` |  | 58 |
+| `DeleteAllOrderNrResponse` | `messages.application` |  | 58 |
+| `DeleteAllOrderRequest` | `messages.application` |  | 66 |
+| `DeleteAllQuoteRequest` | `messages.application` |  | 50 |
+| `DeleteAllQuoteResponse` | `messages.application` |  | 66+ |
+| `DeleteOrderNrResponse` | `messages.application` |  | 122 |
+| `DeleteOrderSingleRequest` | `messages.application` |  | 114 |
+| `DeleteTesTradeRequest` | `messages.application` |  | 58 |
+| `EnterBestQuoteRequest` | `messages.application` |  | 130 |
+| `EnterTesTradeRequest` | `messages.application` |  | 106+ |
 | `Heartbeat` | `messages.application` |  | 10 |
+| `HeartbeatNotification` | `messages.application` |  | 10 |
+| `InquireSessionListRequest` | `messages.application` |  | 18 |
+| `InquireSessionListResponse` | `messages.application` |  | 34+ |
+| `IssuerSecurityStateChangeRequest` | `messages.application` |  | 42+ |
+| `IssuerSecurityStateChangeResponse` | `messages.application` |  | 58 |
+| `LogonRequest` | `messages.application` |  | 274 |
+| `LogonResponse` | `messages.application` |  | 90 |
+| `LogoutRequest` | `messages.application` |  | 18 |
+| `LogoutResponse` | `messages.application` |  | 26 |
+| `MassQuoteRequest` | `messages.application` |  | 66+ |
+| `MassQuoteResponse` | `messages.application` |  | 74+ |
+| `ModifyOrderNrResponse` | `messages.application` |  | 146 |
+| `ModifyOrderSingleRequest` | `messages.application` |  | 250 |
+| `ModifyOrderSingleShortRequest` | `messages.application` |  | 106 |
+| `ModifyTesTradeRequest` | `messages.application` |  | 98+ |
+| `NewOrderNrResponse` | `messages.application` |  | 98 |
+| `NewOrderSingleRequest` | `messages.application` |  | 242 |
+| `NewOrderSingleShortRequest` | `messages.application` |  | 98 |
+| `PartyActionReport` | `messages.application` |  | 66 |
+| `PartyEntitlementsUpdateReport` | `messages.application` |  | 82 |
+| `QuoteActivationRequest` | `messages.application` |  | 50 |
+| `QuoteActivationResponse` | `messages.application` |  | 66+ |
+| `RetransmitRequest` | `messages.application` |  | 42 |
+| `RetransmitResponse` | `messages.application` |  | 50 |
+| `RfqRequest` | `messages.application` |  | 50 |
+| `RfqResponse` | `messages.application` |  | 58 |
+| `ServiceAvailabilityBroadcast` | `messages.application` |  | 50 |
+| `ServiceAvailabilityMarketBroadcast` | `messages.application` |  | 26 |
+| `SingleQuoteRequest` | `messages.application` |  | 154 |
+| `SpecialistRfqRejectRequest` | `messages.application` |  | 50 |
+| `SpecialistRfqReplyRequest` | `messages.application` |  | 82 |
+| `SpecialistRfqReplyResponse` | `messages.application` |  | 58 |
+| `SpecialistSecurityStateChangeRequest` | `messages.application` |  | 34 |
+| `SpecialistSecurityStateChangeResponse` | `messages.application` |  | 58 |
+| `SubscribeRequest` | `messages.application` |  | 26 |
+| `SubscribeResponse` | `messages.application` |  | 34 |
+| `TesApproveBroadcast` | `messages.application` |  | 202 |
+| `TesBroadcast` | `messages.application` |  | 146+ |
+| `TesDeleteBroadcast` | `messages.application` |  | 82 |
+| `TesExecutionBroadcast` | `messages.application` |  | 66 |
+| `TesResponse` | `messages.application` |  | 50 |
+| `TesTradeBroadcast` | `messages.application` |  | 434 |
+| `TesTradingSessionStatusBroadcast` | `messages.application` |  | 42 |
+| `ThrottleUpdateNotification` | `messages.application` |  | 26 |
+| `TmTradingSessionStatusBroadcast` | `messages.application` |  | 42 |
+| `TradeBroadcast` | `messages.application` |  | 498 |
+| `UnsubscribeRequest` | `messages.application` |  | 26 |
+| `UnsubscribeResponse` | `messages.application` |  | 26 |
+| `UserLoginRequest` | `messages.application` |  | 58 |
+| `UserLoginResponse` | `messages.application` |  | 26 |
+| `UserLogoutRequest` | `messages.application` |  | 26 |
+| `UserLogoutResponse` | `messages.application` |  | 26 |
+| `XetraEnLightCreateDealNotification` | `messages.application` |  | 234+ |
+| `XetraEnLightDealResponse` | `messages.application` |  | 98 |
+| `XetraEnLightEnterQuoteRequest` | `messages.application` |  | 146 |
+| `XetraEnLightHitQuoteRequest` | `messages.application` |  | 154 |
+| `XetraEnLightNegotiationNotification` | `messages.application` |  | 266 |
+| `XetraEnLightNegotiationRequesterNotification` | `messages.application` |  | 290+ |
+| `XetraEnLightNegotiationStatusNotification` | `messages.application` |  | 74 |
+| `XetraEnLightOpenNegotiationNotification` | `messages.application` |  | 290 |
+| `XetraEnLightOpenNegotiationRequest` | `messages.application` |  | 242+ |
+| `XetraEnLightOpenNegotiationRequesterNotification` | `messages.application` |  | 290+ |
+| `XetraEnLightQuoteNotification` | `messages.application` |  | 178 |
+| `XetraEnLightQuoteRequesterNotification` | `messages.application` |  | 74+ |
+| `XetraEnLightQuoteResponse` | `messages.application` |  | 58 |
+| `XetraEnLightQuotingStatusRequest` | `messages.application` |  | 42 |
+| `XetraEnLightStatusBroadcast` | `messages.application` |  | 42 |
+| `XetraEnLightUpdateNegotiationRequest` | `messages.application` |  | 202+ |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Approve Tes Trade Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Best Quote Execution Report: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Best Quote Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Broadcast Error Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Cross Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Cross Request Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Order Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Order Nr Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Order Quote Event Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Order Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Order Response: 'Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Quote Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete All Quote Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Order Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Order Nr Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Order Response: 'Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Order Single Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Tes Trade Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Enter Best Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Enter Tes Trade Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Extended Deletion Report: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Forced Logout Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Forced User Logout Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Heartbeat Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire Enrichment Rule Id List Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire Enrichment Rule Id List Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire Session List Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire Session List Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire User Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Inquire User Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Issuer Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Issuer Security State Change Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Issuer Security State Change Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Legal Notification Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Mass Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Mass Quote Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Modify Order Nr Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Modify Order Response: 'Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Modify Order Single Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Modify Order Single Short Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Modify Tes Trade Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Nr Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Response: 'Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Single Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Single Short Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- News Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Exec Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Exec Report Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Exec Response: 'Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Party Action Report: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Party Entitlements Update Report: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote Activation Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote Activation Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote Activation Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote Execution Report: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Reject: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Me Message Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Me Message Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Reject Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Specialist Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Service Availability Broadcast: 'Nrbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Service Availability Market Broadcast: 'Nrbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Single Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Delete All Order Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Instrument Event Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Order Book Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Rfq Reject Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Rfq Reply Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Rfq Reply Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Rfq Reply Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Security State Change Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Specialist Security State Change Response: 'Nr Response Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Subscribe Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Subscribe Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Approve Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Delete Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Execution Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Trade Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tes Trading Session Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Throttle Update Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Tm Trading Session Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trading Session Status Broadcast: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trailing Stop Update Notification: 'Rbc Header Me Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Unsubscribe Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Unsubscribe Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Login Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Login Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Logout Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Logout Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Create Deal Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Deal Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Enter Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Hit Quote Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Negotiation Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Negotiation Requester Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Negotiation Status Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Open Negotiation Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Open Negotiation Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Open Negotiation Requester Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Quote Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Quote Requester Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Quote Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Quoting Status Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Xetra En Light Update Negotiation Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
+- Best Quote Execution Report: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Broadcast Error Notification: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Delete All Order Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Delete All Order Quote Event Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Delete All Order Response: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Delete All Quote Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Delete Order Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Delete Order Response: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Extended Deletion Report: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Forced Logout Notification: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Forced User Logout Notification: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Inquire Enrichment Rule Id List Request: 'Last Entity Processed' is a Struct field, which Flyweights does not read yet
+- Inquire Enrichment Rule Id List Response: 'Last Entity Processed' is a Struct field, which Flyweights does not read yet
+- Inquire User Request: 'Last Entity Processed' is a Struct field, which Flyweights does not read yet
+- Inquire User Response: 'Last Entity Processed' is a Struct field, which Flyweights does not read yet
+- Issuer Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Legal Notification Broadcast: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Modify Order Response: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- New Order Response: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- News Broadcast: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Order Exec Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Order Exec Report Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Order Exec Response: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Quote Activation Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Quote Execution Report: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Reject: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Retransmit Me Message Request: 'Appl Beg Msg Id' is a Struct field, which Flyweights does not read yet
+- Retransmit Me Message Response: 'Appl End Msg Id' is a Struct field, which Flyweights does not read yet
+- Rfq Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Rfq Reject Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Rfq Specialist Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Specialist Delete All Order Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Specialist Instrument Event Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Specialist Order Book Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Specialist Rfq Reply Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Trading Session Status Broadcast: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
+- Trailing Stop Update Notification: 'Appl Msg Id' is a Struct field, which Flyweights does not read yet
 
 ## Build
 

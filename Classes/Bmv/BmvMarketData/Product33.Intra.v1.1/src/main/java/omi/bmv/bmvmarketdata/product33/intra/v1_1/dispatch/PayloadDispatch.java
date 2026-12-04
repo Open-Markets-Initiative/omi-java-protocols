@@ -1,0 +1,44 @@
+package omi.bmv.bmvmarketdata.product33.intra.v1_1.dispatch;
+
+import java.util.Optional;
+import omi.bmv.bmvmarketdata.product33.intra.v1_1.messages.application.BigPictureMessage;
+import omi.bmv.bmvmarketdata.product33.intra.v1_1.messages.application.EffectiveSpreadMessage;
+import omi.bmv.bmvmarketdata.product33.intra.v1_1.messages.application.SpreadMessage;
+import omi.bmv.bmvmarketdata.product33.intra.v1_1.messages.application.SpreadQualityMessage;
+import omi.bmv.bmvmarketdata.product33.intra.v1_1.types.Message;
+
+/**
+ * Selects the message a Payload branch holds by its Message Type.
+ */
+public final class PayloadDispatch {
+
+    private PayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Message Type selects.
+     *
+     * @param messageType the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
+        Message message;
+        if (messageType == 39L) {
+            message = new BigPictureMessage();
+        } else if (messageType == 61L) {
+            message = new EffectiveSpreadMessage();
+        } else if (messageType == 123L) {
+            message = new SpreadQualityMessage();
+        } else if (messageType == 59L) {
+            message = new SpreadMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

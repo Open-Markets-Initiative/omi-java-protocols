@@ -1,0 +1,223 @@
+package omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.messages.application;
+
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.enums.QuoteRequestStatus;
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.enums.Side;
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.enums.StatusDetails;
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.types.Codec;
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.types.Flyweight;
+import omi.flyweights.asianext.asianextderivatives.tradingprotocol.atp.v1_2.types.Message;
+
+/**
+ * Represents the QuoteRequestNotificationMessage message from the TradingProtocol protocol.
+ *
+ * <p>
+ * The Quote Request Notification is sent back to requestor to acknowledge the Quote Request. It is also sent to Market Maker to share the Quote Request.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class QuoteRequestNotificationMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Quote Request Notification Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 35;
+
+    /**
+     * Where {@link #rfqSessionId()} starts, from the message's start.
+     */
+    public static final int RFQ_SESSION_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #securityIdLong()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_LONG_OFFSET = 8;
+
+    /**
+     * Where {@link #quantity()} starts, from the message's start.
+     */
+    public static final int QUANTITY_OFFSET = 12;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 16;
+
+    /**
+     * Where {@link #quoteRequestStatus()} starts, from the message's start.
+     */
+    public static final int QUOTE_REQUEST_STATUS_OFFSET = 17;
+
+    /**
+     * Where {@link #statusDetails()} starts, from the message's start.
+     */
+    public static final int STATUS_DETAILS_OFFSET = 18;
+
+    /**
+     * Where {@link #msgRef()} starts, from the message's start.
+     */
+    public static final int MSG_REF_OFFSET = 19;
+
+    /**
+     * Where {@link #userTag()} starts, from the message's start.
+     */
+    public static final int USER_TAG_OFFSET = 27;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public QuoteRequestNotificationMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * ID of RFQ Session
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long rfqSessionId() {
+        return Codec.getLongLE(buffer, offset + RFQ_SESSION_ID_OFFSET);
+    }
+
+    /**
+     * Numeric security identifier
+     *
+     * @return the value
+     */
+    public long securityIdLong() {
+        return Codec.getIntLE(buffer, offset + SECURITY_ID_LONG_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of contracts
+     *
+     * @return the value
+     */
+    public long quantity() {
+        return Codec.getIntLE(buffer, offset + QUANTITY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * 1 = Buy Order, 2 = Sell Order
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * 1 = Buy Order, 2 = Sell Order
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 1 = Acknowledgement, 2 = Expired, 3 = Rejected
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteRequestStatusRaw()}
+     */
+    public QuoteRequestStatus quoteRequestStatus() {
+        return QuoteRequestStatus.get(quoteRequestStatusRaw());
+    }
+
+    /**
+     * 1 = Acknowledgement, 2 = Expired, 3 = Rejected
+     *
+     * @return the value as it was sent
+     */
+    public short quoteRequestStatusRaw() {
+        return (short) (buffer.getByte(offset + QUOTE_REQUEST_STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Status details
+     *
+     * @return the value, or null when the protocol declares none for {@link #statusDetailsRaw()}
+     */
+    public StatusDetails statusDetails() {
+        return StatusDetails.get(statusDetailsRaw());
+    }
+
+    /**
+     * Status details
+     *
+     * @return the value as it was sent
+     */
+    public short statusDetailsRaw() {
+        return (short) (buffer.getByte(offset + STATUS_DETAILS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Message reference number
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long msgRef() {
+        return Codec.getLongLE(buffer, offset + MSG_REF_OFFSET);
+    }
+
+    /**
+     * Free form tag assigned by trading Member
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long userTag() {
+        return Codec.getLongLE(buffer, offset + USER_TAG_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("rfqSessionId=").append(Long.toUnsignedString(rfqSessionId()));
+        builder.append(", securityIdLong=").append(securityIdLong());
+        builder.append(", quantity=").append(quantity());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        QuoteRequestStatus quoteRequestStatus = quoteRequestStatus();
+        if (quoteRequestStatus == null) {
+            builder.append(", quoteRequestStatus=").append(quoteRequestStatusRaw());
+        }
+        else {
+            builder.append(", quoteRequestStatus=").append(quoteRequestStatus.name());
+        }
+        StatusDetails statusDetails = statusDetails();
+        if (statusDetails == null) {
+            builder.append(", statusDetails=").append(statusDetailsRaw());
+        }
+        else {
+            builder.append(", statusDetails=").append(statusDetails.name());
+        }
+        builder.append(", msgRef=").append(Long.toUnsignedString(msgRef()));
+        builder.append(", userTag=").append(Long.toUnsignedString(userTag()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,0 +1,95 @@
+package omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.groups;
+
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.enums.QuoteStatusCode;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.phlxoptions.quoting.sqf.v9_0.types.Flyweight;
+
+/**
+ * One entry of Quote Responses.
+ *
+ * <p>
+ * 1-200 quote responses of a Quote Block Reply, one per quote of the submitted block
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class QuoteResponsesEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 9;
+
+    /**
+     * Where {@link #quoteStatusCode()} starts, from the entry's start.
+     */
+    public static final int QUOTE_STATUS_CODE_OFFSET = 0;
+
+    /**
+     * Where {@link #sequence()} starts, from the entry's start.
+     */
+    public static final int SEQUENCE_OFFSET = 1;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public QuoteResponsesEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * See Status Code Appendix
+     *
+     * @return the value, or null when the protocol declares none for {@link #quoteStatusCodeRaw()}
+     */
+    public QuoteStatusCode quoteStatusCode() {
+        return QuoteStatusCode.get(quoteStatusCodeRaw());
+    }
+
+    /**
+     * See Status Code Appendix
+     *
+     * @return the value as it was sent
+     */
+    public char quoteStatusCodeRaw() {
+        return (char) (buffer.getByte(offset + QUOTE_STATUS_CODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Relative sequence of the underlying purge processed by the matching engine. Quotes/purges with higher sequence number occur after quotes/purges with lower sequence number
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long sequence() {
+        return Codec.getLongBE(buffer, offset + SEQUENCE_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        QuoteStatusCode quoteStatusCode = quoteStatusCode();
+        if (quoteStatusCode == null) {
+            builder.append("quoteStatusCode=").append(quoteStatusCodeRaw());
+        }
+        else {
+            builder.append("quoteStatusCode=").append(quoteStatusCode.name());
+        }
+        builder.append(", sequence=").append(Long.toUnsignedString(sequence()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -38,18 +38,13 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | --- | --- | --- | ---: |
 | `BookEntryMessage` | `messages.application` | `'\f'` | 29 |
 | `BookStatusMessage` | `messages.application` | `'\u000B'` | 32 |
+| `SecurityDefinitionFuturesMessage` | `messages.application` | `'\u001E'` | 99 |
+| `SecurityDefinitionMessage` | `messages.application` | `'\b'` | 61 |
+| `SecurityDefinitionOptionsMessage` | `messages.application` | `' '` | 109 |
 | `SecurityStatusMessage` | `messages.application` | `'\t'` | 15 |
 | `SequenceNumberResetMessage` | `messages.application` | `'\u001D'` | 4 |
 | `SnapshotStartMessage` | `messages.application` | `'\n'` | 16 |
 | `TickTableDataMessage` | `messages.application` | `'\u0007'` | 27 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Security Definition Futures Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Options Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

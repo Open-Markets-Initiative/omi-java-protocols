@@ -8,6 +8,7 @@ A division of [Australian Securities Exchange](..).
 | [Protocol][Omi.Asx.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Asx.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [T24][Asx.AsxDerivatives.T24] | [Itch][Omi.Encoding.Itch] | [1.13][Asx.AsxDerivatives.T24.Itch.v1.13.Parser] | 7/15/2014 | 27,372 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [T24][Asx.AsxDerivatives.T24] | [Itch][Omi.Encoding.Itch] | [1.14][Asx.AsxDerivatives.T24.Itch.v1.14.Parser] | 10/14/2016 | 27,200 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] |  |
 | [Ntp][Asx.AsxDerivatives.Ntp] | [Itch][Omi.Encoding.Itch] | [1.05][Asx.AsxDerivatives.Ntp.Itch.v1.05.Parser] | 12/1/2017 | 27,120 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Asx.AsxDerivatives.Ntp.Itch.v1.05.Url] |
 
 
@@ -38,3 +39,4 @@ A division of [Australian Securities Exchange](..).
 [Asx.AsxDerivatives.Ntp.Itch.v1.05.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Asx/AsxDerivatives/Ntp.Itch.v1.05 "Asx AsxDerivatives Ntp Itch v1.05 Java Parser"
 [Asx.AsxDerivatives.Ntp.Itch.v1.05.Url]: https://asxonline.com/public/landing-pages/ntp-document-library.html "Australian Securities Exchange 1.05 Url"
 [Asx.AsxDerivatives.T24.Itch.v1.13.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Asx/AsxDerivatives/T24.Itch.v1.13 "Asx AsxDerivatives T24 Itch v1.13 Java Parser"
+[Asx.AsxDerivatives.T24.Itch.v1.14.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Asx/AsxDerivatives/T24.Itch.v1.14 "Asx AsxDerivatives T24 Itch v1.14 Java Parser"

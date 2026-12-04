@@ -5,6 +5,7 @@
 
 | Division | [Protocol][Omi.AsiaNext.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.AsiaNext.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] | [TradingProtocol][AsiaNext.AsiaNextDerivatives.TradingProtocol] | [Atp][Omi.Encoding.Atp] | [1.2][AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2.Parser] | 11/6/2026 | 16,234 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2.Url] |
 | [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] | [Replay][AsiaNext.AsiaNextDerivatives.Replay] | [Amd][Omi.Encoding.Amd] | [1.3][AsiaNext.AsiaNextDerivatives.Replay.Amd.v1.3.Parser] | 11/6/2026 | 3,774 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][AsiaNext.AsiaNextDerivatives.Replay.Amd.v1.3.Url] |
 | [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] | [Snapshot][AsiaNext.AsiaNextDerivatives.Snapshot] | [Amd][Omi.Encoding.Amd] | [1.3][AsiaNext.AsiaNextDerivatives.Snapshot.Amd.v1.3.Parser] | 11/6/2026 | 11,270 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][AsiaNext.AsiaNextDerivatives.Snapshot.Amd.v1.3.Url] |
 | [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] | [RealTime][AsiaNext.AsiaNextDerivatives.RealTime] | [Amd][Omi.Encoding.Amd] | [1.3][AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3.Parser] | 11/6/2026 | 12,173 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3.Url] |
@@ -30,10 +31,12 @@
 [Omi.AsiaNext.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/AsiaNext/Protocols "AsiaNext Protocol Directory"
 [Omi.AsiaNext.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/AsiaNext/Specifications "AsiaNext Specifications Directory"
 [Omi.Encoding.Amd]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Amd.md "Amd Encoding"
+[Omi.Encoding.Atp]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Atp.md "Atp Encoding"
 [AsiaNextDerivatives.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/AsiaNext/AsiaNextDerivatives "AsiaNext Derivatives"
 [AsiaNext.AsiaNextDerivatives.RealTime]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/AsiaNext/Protocols/AsiaNextDerivatives/RealTime.md "Real Time Market Data Feed"
 [AsiaNext.AsiaNextDerivatives.Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/AsiaNext/Protocols/AsiaNextDerivatives/Replay.md "Market Data Replay"
 [AsiaNext.AsiaNextDerivatives.Snapshot]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/AsiaNext/Protocols/AsiaNextDerivatives/Snapshot.md "Market Data Snapshot"
+[AsiaNext.AsiaNextDerivatives.TradingProtocol]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/AsiaNext/Protocols/AsiaNextDerivatives/TradingProtocol.md "Aquis Trading Protocol"
 
 [AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/AsiaNext/AsiaNextDerivatives/RealTime.Amd.v1.3 "AsiaNext AsiaNextDerivatives RealTime Amd v1.3 Java Parser"
 [AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3.Url]: https://www.asianext.com/tech/ "AsiaNext 1.3 Url"
@@ -41,3 +44,5 @@
 [AsiaNext.AsiaNextDerivatives.Replay.Amd.v1.3.Url]: https://www.asianext.com/tech/ "AsiaNext 1.3 Url"
 [AsiaNext.AsiaNextDerivatives.Snapshot.Amd.v1.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/AsiaNext/AsiaNextDerivatives/Snapshot.Amd.v1.3 "AsiaNext AsiaNextDerivatives Snapshot Amd v1.3 Java Parser"
 [AsiaNext.AsiaNextDerivatives.Snapshot.Amd.v1.3.Url]: https://www.asianext.com/tech/ "AsiaNext 1.3 Url"
+[AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/AsiaNext/AsiaNextDerivatives/TradingProtocol.Atp.v1.2 "AsiaNext AsiaNextDerivatives TradingProtocol Atp v1.2 Java Parser"
+[AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2.Url]: https://www.asianext.com/tech/ "AsiaNext 1.2 Url"

@@ -1,0 +1,112 @@
+package omi.flyweights.nasdaq.ntxoptions.otto.ouch.v2_2.messages.application;
+
+import omi.flyweights.nasdaq.ntxoptions.otto.ouch.v2_2.types.Flyweight;
+import omi.flyweights.nasdaq.ntxoptions.otto.ouch.v2_2.types.Message;
+import omi.flyweights.nasdaq.ntxoptions.otto.ouch.v2_2.types.TextView;
+
+/**
+ * Represents the SubscriptionRequestMessage message from the Otto protocol.
+ *
+ * <p>
+ * OTTO protocol specifies a number of notification message types that can be sent to the client optionally.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SubscriptionRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Subscription Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 36;
+
+    /**
+     * Where {@link #firmId()} starts, from the message's start.
+     */
+    public static final int FIRM_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #clRequestId()} starts, from the message's start.
+     */
+    public static final int CL_REQUEST_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #subscription()} starts, from the message's start.
+     */
+    public static final int SUBSCRIPTION_OFFSET = 20;
+
+    private final TextView firmIdView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView clRequestIdView = new TextView(16, (byte) ' ', false, true);
+
+    private final TextView subscriptionView = new TextView(16, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SubscriptionRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView firmId() {
+        return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Client's identifier of the request. It is echoed back with either Mass Cancel Response or Reject
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clRequestId() {
+        return clRequestIdView.wrap(buffer, offset + CL_REQUEST_ID_OFFSET);
+    }
+
+    /**
+     * A list of notification types to be included in the current session. This field can contain 0 or more types and should be padded with spaces on the right: S=Simple Instrument Directory, s=Complex Instrument Directory, H=Instrument Trading Action, A=Auction Notification, T=Trade Details (only for the OTTO connection the subscription request was sent).
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView subscription() {
+        return subscriptionView.wrap(buffer, offset + SUBSCRIPTION_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("firmId=").append(firmId());
+        builder.append(", clRequestId=").append(clRequestId());
+        builder.append(", subscription=").append(subscription());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

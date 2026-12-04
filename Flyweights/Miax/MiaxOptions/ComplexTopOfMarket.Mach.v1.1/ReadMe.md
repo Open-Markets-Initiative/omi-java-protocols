@@ -16,6 +16,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `CompactComplexDoubleSidedTopOfMarketMessage` | `messages.application` | `'m'` | 22 |
 | `CompactComplexTopOfMarketBidMessage` | `messages.application` | `'b'` | 15 |
 | `CompactComplexTopOfMarketOfferMessage` | `messages.application` | `'o'` | 15 |
 | `ComplexStrategyDefinitionMessage` | `messages.application` | `'C'` | 33+ |
@@ -23,6 +24,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `SystemStateMessage` | `messages.application` | `'S'` | 17 |
 | `SystemTimeMessage` | `messages.application` | `'1'` | 4 |
 | `UnderlyingTradingStatusMessage` | `messages.application` | `'H'` | 25 |
+| `WideComplexDoubleSidedTopOfMarketMessage` | `messages.application` | `'w'` | 42 |
 | `WideComplexTopOfMarketBidMessage` | `messages.application` | `'e'` | 25 |
 | `WideComplexTopOfMarketOfferMessage` | `messages.application` | `'f'` | 25 |
 
@@ -30,9 +32,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Compact Complex Double Sided Top Of Market Message: 'Compact Bid' is not a field of fixed width and position, which is all Flyweights reads yet
 - Series Update: 'Expiration Date' is a TextClock field, which Flyweights does not read yet
-- Wide Complex Double Sided Top Of Market Message: 'Wide Bid' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

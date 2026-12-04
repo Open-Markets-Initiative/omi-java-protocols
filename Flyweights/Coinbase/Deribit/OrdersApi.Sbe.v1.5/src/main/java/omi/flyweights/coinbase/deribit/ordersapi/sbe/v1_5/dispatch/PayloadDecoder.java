@@ -16,6 +16,7 @@ import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.M
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteCancelRequestMessage;
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.MassQuoteMmpUnfrozenMessage;
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.OrdersMmpUnfrozenMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.PositionMovedMessage;
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.ResendRequestMessage;
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.messages.application.TestRequestMessage;
 import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5.types.Message;
@@ -64,6 +65,8 @@ public final class PayloadDecoder {
     private final MassQuoteMmpUnfrozenMessage massQuoteMmpUnfrozenMessage = new MassQuoteMmpUnfrozenMessage();
 
     private final OrdersMmpUnfrozenMessage ordersMmpUnfrozenMessage = new OrdersMmpUnfrozenMessage();
+
+    private final PositionMovedMessage positionMovedMessage = new PositionMovedMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -153,6 +156,10 @@ public final class PayloadDecoder {
         if (templateId == 326L) {
             ordersMmpUnfrozenMessage.wrap(buffer, offset, end);
             return ordersMmpUnfrozenMessage;
+        }
+        if (templateId == 330L) {
+            positionMovedMessage.wrap(buffer, offset, end);
+            return positionMovedMessage;
         }
         return null;
     }

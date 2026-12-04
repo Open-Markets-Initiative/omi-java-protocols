@@ -1,0 +1,122 @@
+package omi.flyweights.eurex.t7.eti.fbe.v9_1.groups;
+
+import omi.flyweights.eurex.t7.eti.fbe.v9_1.enums.InputSource;
+import omi.flyweights.eurex.t7.eti.fbe.v9_1.enums.Side;
+import omi.flyweights.eurex.t7.eti.fbe.v9_1.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v9_1.types.Flyweight;
+
+/**
+ * One entry of Cross Request Ack Side Grp Comp.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class CrossRequestAckSideGrpCompEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 16;
+
+    /**
+     * Where {@link #orderId()} starts, from the entry's start.
+     */
+    public static final int ORDER_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #inputSource()} starts, from the entry's start.
+     */
+    public static final int INPUT_SOURCE_OFFSET = 8;
+
+    /**
+     * Where {@link #side()} starts, from the entry's start.
+     */
+    public static final int SIDE_OFFSET = 9;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public CrossRequestAckSideGrpCompEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Order Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Input Source
+     *
+     * @return the value, or null when the protocol declares none for {@link #inputSourceRaw()}
+     */
+    public InputSource inputSource() {
+        return InputSource.get(inputSourceRaw());
+    }
+
+    /**
+     * Input Source
+     *
+     * @return the value as it was sent
+     */
+    public short inputSourceRaw() {
+        return (short) (buffer.getByte(offset + INPUT_SOURCE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("orderId=").append(Long.toUnsignedString(orderId()));
+        InputSource inputSource = inputSource();
+        if (inputSource == null) {
+            builder.append(", inputSource=").append(inputSourceRaw());
+        }
+        else {
+            builder.append(", inputSource=").append(inputSource.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

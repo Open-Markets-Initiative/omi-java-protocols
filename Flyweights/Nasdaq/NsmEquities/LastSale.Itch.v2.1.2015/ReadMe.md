@@ -37,6 +37,9 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `AdjustedClosingPriceMessage` | `messages.application` | `'G'` | 13 |
+| `EtmfTradeCancelErrorMessage` | `messages.application` | `'O'` | 36 |
+| `EtmfTradeCorrectionMessage` | `messages.application` | `'Z'` | 62 |
+| `EtmfTradeReportMessage` | `messages.application` | `'M'` | 36 |
 | `IpoQuotingPeriodUpdateMessage` | `messages.application` | `'K'` | 17 |
 | `MwcbDeclineLevelMessage` | `messages.application` | `'V'` | 24 |
 | `MwcbStatusMessage` | `messages.application` | `'W'` | 1 |
@@ -44,17 +47,9 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `StockDirectoryMessage` | `messages.application` | `'R'` | 28 |
 | `StockTradingActionMessage` | `messages.application` | `'H'` | 14 |
 | `SystemEventMessage` | `messages.application` | `'S'` | 1 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Etmf Trade Cancel Error Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Etmf Trade Correction Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Etmf Trade Report Message: 'Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Cancel Error Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Correction Message: 'Original Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade Report Message: 'Sale Condition Modifier' is not a field of fixed width and position, which is all Flyweights reads yet
+| `TradeCancelErrorMessage` | `messages.application` | `'X'` | 32 |
+| `TradeCorrectionMessage` | `messages.application` | `'C'` | 54 |
+| `TradeReportMessage` | `messages.application` | `'T'` | 32 |
 
 ## Build
 

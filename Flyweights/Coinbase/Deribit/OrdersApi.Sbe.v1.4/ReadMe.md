@@ -42,8 +42,8 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Amend Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Amend Order Request Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
-- Amend Order Response Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Amend Order Request Message: two of its fields would both be read as 'exponent()' once its nested records are read in place
+- Amend Order Response Message: 'Amend Order Response Message Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Cancel Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
 - Logged Out Message: 'Reason' is not a field of fixed width and position, which is all Flyweights reads yet
 - Logout Message: 'Reason' is not a field of fixed width and position, which is all Flyweights reads yet
@@ -54,10 +54,10 @@ These messages have no flyweight yet; a decoder steps over them:
 - Mass Quote Request Message: 'Mass Quote Request Message Quotes Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mass Quote Response Message: 'Mass Quote Response Message Quotes Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - New Order Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Request Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Response Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- New Order Request Message: two of its fields would both be read as 'exponent()' once its nested records are read in place
+- New Order Response Message: 'New Order Response Message Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Order Filled Message: 'Order Filled Message Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Placed Message: 'Quantity' is not a field of fixed width and position, which is all Flyweights reads yet
+- Order Placed Message: 'Order Placed Message Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Orders Canceled Message: 'Orders Canceled Message Orders Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Orders Mmp Triggered Message: 'Quantity Level' is a Float field, which Flyweights does not read yet
 - Reject Message: 'Details' is not a field of fixed width and position, which is all Flyweights reads yet

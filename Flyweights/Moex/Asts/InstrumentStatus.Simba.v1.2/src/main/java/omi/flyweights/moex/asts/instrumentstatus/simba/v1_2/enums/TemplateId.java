@@ -1,0 +1,116 @@
+package omi.flyweights.moex.asts.instrumentstatus.simba.v1_2.enums;
+
+/**
+ * Message template identifier
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum TemplateId {
+
+    /**
+     * HeartbeatMessage
+     */
+    HEARTBEAT_MESSAGE(1),
+
+    /**
+     * SequenceResetMessage
+     */
+    SEQUENCE_RESET_MESSAGE(2),
+
+    /**
+     * BestPricesMessage
+     */
+    BEST_PRICES_MESSAGE(3),
+
+    /**
+     * EmptyBookMessage
+     */
+    EMPTY_BOOK_MESSAGE(4),
+
+    /**
+     * OrderUpdateMessage
+     */
+    ORDER_UPDATE_MESSAGE(5),
+
+    /**
+     * OrderExecutionMessage
+     */
+    ORDER_EXECUTION_MESSAGE(6),
+
+    /**
+     * OrderBookSnapshotMessage
+     */
+    ORDER_BOOK_SNAPSHOT_MESSAGE(7),
+
+    /**
+     * SecurityDefinitionMessage
+     */
+    SECURITY_DEFINITION_MESSAGE(8),
+
+    /**
+     * SecurityStatusMessage
+     */
+    SECURITY_STATUS_MESSAGE(9),
+
+    /**
+     * TradingSessionStatusMessage
+     */
+    TRADING_SESSION_STATUS_MESSAGE(11),
+
+    /**
+     * TradeMessage
+     */
+    TRADE_MESSAGE(16),
+
+    /**
+     * LogonMessage
+     */
+    LOGON_MESSAGE(1000),
+
+    /**
+     * LogoutMessage
+     */
+    LOGOUT_MESSAGE(1001),
+
+    /**
+     * MarketDataRequestMessage
+     */
+    MARKET_DATA_REQUEST_MESSAGE(1002),
+
+    /**
+     * MarketDataDummyMessage
+     */
+    MARKET_DATA_DUMMY_MESSAGE(1003);
+
+    private static final TemplateId[] VALUES = values();
+
+    private final int wire;
+
+    TemplateId(int wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static TemplateId get(int wire) {
+        for (TemplateId value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

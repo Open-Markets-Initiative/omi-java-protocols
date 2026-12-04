@@ -1,0 +1,64 @@
+package omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.enums;
+
+/**
+ * Identifies the data set the firm is requesting a refresh of.
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum RefreshMessageType {
+
+    /**
+     * Symbol Update Refresh
+     */
+    SYMBOL_UPDATE_REFRESH('S'),
+
+    /**
+     * Security Trading Status Refresh
+     */
+    SECURITY_TRADING_STATUS_REFRESH('t'),
+
+    /**
+     * System State Refresh
+     */
+    SYSTEM_STATE_REFRESH('s'),
+
+    /**
+     * Order Book Refresh
+     */
+    ORDER_BOOK_REFRESH('O');
+
+    private static final RefreshMessageType[] BY_WIRE = new RefreshMessageType[256];
+
+    static {
+        for (RefreshMessageType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    RefreshMessageType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static RefreshMessageType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

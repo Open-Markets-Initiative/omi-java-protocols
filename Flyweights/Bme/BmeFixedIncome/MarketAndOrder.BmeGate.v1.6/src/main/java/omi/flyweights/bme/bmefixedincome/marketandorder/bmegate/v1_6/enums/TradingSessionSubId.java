@@ -1,0 +1,74 @@
+package omi.flyweights.bme.bmefixedincome.marketandorder.bmegate.v1_6.enums;
+
+/**
+ * Session phase
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum TradingSessionSubId {
+
+    /**
+     * Pre Trading Not Started
+     */
+    PRE_TRADING_NOT_STARTED((short) 1),
+
+    /**
+     * Continuous Trading
+     */
+    CONTINUOUS_TRADING((short) 3),
+
+    /**
+     * Post Trading
+     */
+    POST_TRADING((short) 5),
+
+    /**
+     * Not Started
+     */
+    NOT_STARTED((short) 202),
+
+    /**
+     * Open
+     */
+    OPEN((short) 203),
+
+    /**
+     * Closed
+     */
+    CLOSED((short) 204);
+
+    private static final TradingSessionSubId[] BY_WIRE = new TradingSessionSubId[256];
+
+    static {
+        for (TradingSessionSubId value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    TradingSessionSubId(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static TradingSessionSubId get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

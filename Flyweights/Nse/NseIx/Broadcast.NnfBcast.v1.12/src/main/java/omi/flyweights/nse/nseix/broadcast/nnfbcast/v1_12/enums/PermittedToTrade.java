@@ -1,0 +1,51 @@
+package omi.flyweights.nse.nseix.broadcast.nnfbcast.v1_12.enums;
+
+/**
+ * Whether the security is permitted to trade
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum PermittedToTrade {
+
+    /**
+     * Listed But Not Permitted To Trade
+     */
+    LISTED_BUT_NOT_PERMITTED_TO_TRADE((short) 0),
+
+    /**
+     * Permitted To Trade
+     */
+    PERMITTED_TO_TRADE((short) 1);
+
+    private static final PermittedToTrade[] VALUES = values();
+
+    private final short wire;
+
+    PermittedToTrade(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static PermittedToTrade get(short wire) {
+        for (PermittedToTrade value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

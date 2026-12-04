@@ -1,0 +1,162 @@
+package omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.messages.application;
+
+import omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.enums.MarketCenterOriginator;
+import omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.enums.SubMarketCenterId;
+import omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.types.Codec;
+import omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.types.Flyweight;
+import omi.flyweights.nasdaq.utdf.output.utp.v4_1_a.types.Message;
+
+/**
+ * Represents the StartOfDayMessage message from the Output protocol.
+ *
+ * <p>
+ * Signifies the beginning of each operational cycle for SIP Processing
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class StartOfDayMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Start Of Day Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 26;
+
+    /**
+     * Where {@link #marketCenterOriginator()} starts, from the message's start.
+     */
+    public static final int MARKET_CENTER_ORIGINATOR_OFFSET = 0;
+
+    /**
+     * Where {@link #subMarketCenterId()} starts, from the message's start.
+     */
+    public static final int SUB_MARKET_CENTER_ID_OFFSET = 1;
+
+    /**
+     * Where {@link #sipTimestamp()} starts, from the message's start.
+     */
+    public static final int SIP_TIMESTAMP_OFFSET = 2;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 10;
+
+    /**
+     * Where {@link #participantToken()} starts, from the message's start.
+     */
+    public static final int PARTICIPANT_TOKEN_OFFSET = 18;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public StartOfDayMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Market Center Originator
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketCenterOriginatorRaw()}
+     */
+    public MarketCenterOriginator marketCenterOriginator() {
+        return MarketCenterOriginator.get(marketCenterOriginatorRaw());
+    }
+
+    /**
+     * Market Center Originator
+     *
+     * @return the value as it was sent
+     */
+    public char marketCenterOriginatorRaw() {
+        return (char) (buffer.getByte(offset + MARKET_CENTER_ORIGINATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sub-Market Center ID
+     *
+     * @return the value, or null when the protocol declares none for {@link #subMarketCenterIdRaw()}
+     */
+    public SubMarketCenterId subMarketCenterId() {
+        return SubMarketCenterId.get(subMarketCenterIdRaw());
+    }
+
+    /**
+     * Sub-Market Center ID
+     *
+     * @return the value as it was sent
+     */
+    public char subMarketCenterIdRaw() {
+        return (char) (buffer.getByte(offset + SUB_MARKET_CENTER_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * SIP Timestamp
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sipTimestamp() {
+        return Codec.getLongBE(buffer, offset + SIP_TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Participant Timestamp
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Participant Token
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long participantToken() {
+        return Codec.getLongBE(buffer, offset + PARTICIPANT_TOKEN_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        MarketCenterOriginator marketCenterOriginator = marketCenterOriginator();
+        if (marketCenterOriginator == null) {
+            builder.append("marketCenterOriginator=").append(marketCenterOriginatorRaw());
+        }
+        else {
+            builder.append("marketCenterOriginator=").append(marketCenterOriginator.name());
+        }
+        SubMarketCenterId subMarketCenterId = subMarketCenterId();
+        if (subMarketCenterId == null) {
+            builder.append(", subMarketCenterId=").append(subMarketCenterIdRaw());
+        }
+        else {
+            builder.append(", subMarketCenterId=").append(subMarketCenterId.name());
+        }
+        builder.append(", sipTimestamp=").append(sipTimestamp());
+        builder.append(", timestamp=").append(timestamp());
+        builder.append(", participantToken=").append(Long.toUnsignedString(participantToken()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

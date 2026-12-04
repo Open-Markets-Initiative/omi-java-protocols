@@ -1,6 +1,32 @@
 package omi.flyweights.eurex.t7.eti.fbe.v2_5.dispatch;
 
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.AddComplexInstrumentRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.CrossRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.DeleteAllOrderRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.DeleteAllQuoteRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.DeleteOrderComplexRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.DeleteOrderSingleRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.GatewayRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.InquireMmParameterRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.InquireSessionListRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.LogonRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.LogoutRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.MassQuoteRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.MmParameterDefinitionRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.ModifyOrderComplexRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.ModifyOrderSingleRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.ModifyOrderSingleShortRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.NewOrderComplexRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.NewOrderSingleRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.NewOrderSingleShortRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.QuoteActivationRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.RetransmitRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.RfqRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.SubscribeRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.UnsubscribeRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.UserLoginRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v2_5.messages.application.UserLogoutRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v2_5.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -12,7 +38,59 @@ import org.agrona.DirectBuffer;
  */
 public final class ClientPayloadDecoder {
 
+    private final AddComplexInstrumentRequest addComplexInstrumentRequest = new AddComplexInstrumentRequest();
+
+    private final CrossRequest crossRequest = new CrossRequest();
+
+    private final DeleteAllOrderRequest deleteAllOrderRequest = new DeleteAllOrderRequest();
+
+    private final DeleteAllQuoteRequest deleteAllQuoteRequest = new DeleteAllQuoteRequest();
+
+    private final DeleteOrderComplexRequest deleteOrderComplexRequest = new DeleteOrderComplexRequest();
+
+    private final DeleteOrderSingleRequest deleteOrderSingleRequest = new DeleteOrderSingleRequest();
+
+    private final GatewayRequest gatewayRequest = new GatewayRequest();
+
     private final Heartbeat heartbeat = new Heartbeat();
+
+    private final InquireMmParameterRequest inquireMmParameterRequest = new InquireMmParameterRequest();
+
+    private final InquireSessionListRequest inquireSessionListRequest = new InquireSessionListRequest();
+
+    private final LogonRequest logonRequest = new LogonRequest();
+
+    private final LogoutRequest logoutRequest = new LogoutRequest();
+
+    private final MmParameterDefinitionRequest mmParameterDefinitionRequest = new MmParameterDefinitionRequest();
+
+    private final MassQuoteRequest massQuoteRequest = new MassQuoteRequest();
+
+    private final ModifyOrderComplexRequest modifyOrderComplexRequest = new ModifyOrderComplexRequest();
+
+    private final ModifyOrderSingleRequest modifyOrderSingleRequest = new ModifyOrderSingleRequest();
+
+    private final ModifyOrderSingleShortRequest modifyOrderSingleShortRequest = new ModifyOrderSingleShortRequest();
+
+    private final NewOrderComplexRequest newOrderComplexRequest = new NewOrderComplexRequest();
+
+    private final NewOrderSingleRequest newOrderSingleRequest = new NewOrderSingleRequest();
+
+    private final NewOrderSingleShortRequest newOrderSingleShortRequest = new NewOrderSingleShortRequest();
+
+    private final QuoteActivationRequest quoteActivationRequest = new QuoteActivationRequest();
+
+    private final RfqRequest rfqRequest = new RfqRequest();
+
+    private final RetransmitRequest retransmitRequest = new RetransmitRequest();
+
+    private final SubscribeRequest subscribeRequest = new SubscribeRequest();
+
+    private final UnsubscribeRequest unsubscribeRequest = new UnsubscribeRequest();
+
+    private final UserLoginRequest userLoginRequest = new UserLoginRequest();
+
+    private final UserLogoutRequest userLogoutRequest = new UserLogoutRequest();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -31,9 +109,113 @@ public final class ClientPayloadDecoder {
      * @throws omi.flyweights.eurex.t7.eti.fbe.v2_5.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10301L) {
+            addComplexInstrumentRequest.wrap(buffer, offset, end);
+            return addComplexInstrumentRequest;
+        }
+        if (templateId == 10118L) {
+            crossRequest.wrap(buffer, offset, end);
+            return crossRequest;
+        }
+        if (templateId == 10120L) {
+            deleteAllOrderRequest.wrap(buffer, offset, end);
+            return deleteAllOrderRequest;
+        }
+        if (templateId == 10408L) {
+            deleteAllQuoteRequest.wrap(buffer, offset, end);
+            return deleteAllQuoteRequest;
+        }
+        if (templateId == 10123L) {
+            deleteOrderComplexRequest.wrap(buffer, offset, end);
+            return deleteOrderComplexRequest;
+        }
+        if (templateId == 10109L) {
+            deleteOrderSingleRequest.wrap(buffer, offset, end);
+            return deleteOrderSingleRequest;
+        }
+        if (templateId == 10020L) {
+            gatewayRequest.wrap(buffer, offset, end);
+            return gatewayRequest;
+        }
         if (templateId == 10011L) {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
+        }
+        if (templateId == 10305L) {
+            inquireMmParameterRequest.wrap(buffer, offset, end);
+            return inquireMmParameterRequest;
+        }
+        if (templateId == 10035L) {
+            inquireSessionListRequest.wrap(buffer, offset, end);
+            return inquireSessionListRequest;
+        }
+        if (templateId == 10000L) {
+            logonRequest.wrap(buffer, offset, end);
+            return logonRequest;
+        }
+        if (templateId == 10002L) {
+            logoutRequest.wrap(buffer, offset, end);
+            return logoutRequest;
+        }
+        if (templateId == 10303L) {
+            mmParameterDefinitionRequest.wrap(buffer, offset, end);
+            return mmParameterDefinitionRequest;
+        }
+        if (templateId == 10405L) {
+            massQuoteRequest.wrap(buffer, offset, end);
+            return massQuoteRequest;
+        }
+        if (templateId == 10114L) {
+            modifyOrderComplexRequest.wrap(buffer, offset, end);
+            return modifyOrderComplexRequest;
+        }
+        if (templateId == 10106L) {
+            modifyOrderSingleRequest.wrap(buffer, offset, end);
+            return modifyOrderSingleRequest;
+        }
+        if (templateId == 10126L) {
+            modifyOrderSingleShortRequest.wrap(buffer, offset, end);
+            return modifyOrderSingleShortRequest;
+        }
+        if (templateId == 10113L) {
+            newOrderComplexRequest.wrap(buffer, offset, end);
+            return newOrderComplexRequest;
+        }
+        if (templateId == 10100L) {
+            newOrderSingleRequest.wrap(buffer, offset, end);
+            return newOrderSingleRequest;
+        }
+        if (templateId == 10125L) {
+            newOrderSingleShortRequest.wrap(buffer, offset, end);
+            return newOrderSingleShortRequest;
+        }
+        if (templateId == 10403L) {
+            quoteActivationRequest.wrap(buffer, offset, end);
+            return quoteActivationRequest;
+        }
+        if (templateId == 10401L) {
+            rfqRequest.wrap(buffer, offset, end);
+            return rfqRequest;
+        }
+        if (templateId == 10008L) {
+            retransmitRequest.wrap(buffer, offset, end);
+            return retransmitRequest;
+        }
+        if (templateId == 10025L) {
+            subscribeRequest.wrap(buffer, offset, end);
+            return subscribeRequest;
+        }
+        if (templateId == 10006L) {
+            unsubscribeRequest.wrap(buffer, offset, end);
+            return unsubscribeRequest;
+        }
+        if (templateId == 10018L) {
+            userLoginRequest.wrap(buffer, offset, end);
+            return userLoginRequest;
+        }
+        if (templateId == 10029L) {
+            userLogoutRequest.wrap(buffer, offset, end);
+            return userLogoutRequest;
         }
         return null;
     }

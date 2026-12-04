@@ -1,0 +1,41 @@
+package omi.nasdaq.utp.input.utp.v4_0_a.dispatch;
+
+import java.util.Optional;
+import omi.nasdaq.utp.input.utp.v4_0_a.messages.application.EndOfParticipantReportingMessage;
+import omi.nasdaq.utp.input.utp.v4_0_a.messages.application.SequenceInquiryMessage;
+import omi.nasdaq.utp.input.utp.v4_0_a.messages.application.SymbolStateInquiryMessage;
+import omi.nasdaq.utp.input.utp.v4_0_a.types.Message;
+
+/**
+ * Selects the message a Inbound Control Messages Message Payload branch holds by its Inbound Control Messages Message Type.
+ */
+public final class InboundControlMessagesMessageInboundControlMessagesMessagePayloadDispatch {
+
+    private InboundControlMessagesMessageInboundControlMessagesMessagePayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Inbound Control Messages Message Type selects.
+     *
+     * @param inboundControlMessagesMessageType the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(char inboundControlMessagesMessageType, byte[] data, int offset, int end) {
+        Message message;
+        if (inboundControlMessagesMessageType == 'C') {
+            message = new SequenceInquiryMessage();
+        } else if (inboundControlMessagesMessageType == 'S') {
+            message = new SymbolStateInquiryMessage();
+        } else if (inboundControlMessagesMessageType == 'G') {
+            message = new EndOfParticipantReportingMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

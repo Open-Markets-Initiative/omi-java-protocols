@@ -1,6 +1,8 @@
 package omi.flyweights.eurex.t7.edci.fbe.v14_0.dispatch;
 
 import omi.flyweights.eurex.t7.edci.fbe.v14_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.edci.fbe.v14_0.messages.application.LogonRequest;
+import omi.flyweights.eurex.t7.edci.fbe.v14_0.messages.application.LogoutRequest;
 import omi.flyweights.eurex.t7.edci.fbe.v14_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +15,10 @@ import org.agrona.DirectBuffer;
 public final class ClientPayloadDecoder {
 
     private final Heartbeat heartbeat = new Heartbeat();
+
+    private final LogonRequest logonRequest = new LogonRequest();
+
+    private final LogoutRequest logoutRequest = new LogoutRequest();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -34,6 +40,14 @@ public final class ClientPayloadDecoder {
         if (templateId == 10011L) {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
+        }
+        if (templateId == 10000L) {
+            logonRequest.wrap(buffer, offset, end);
+            return logonRequest;
+        }
+        if (templateId == 10002L) {
+            logoutRequest.wrap(buffer, offset, end);
+            return logoutRequest;
         }
         return null;
     }

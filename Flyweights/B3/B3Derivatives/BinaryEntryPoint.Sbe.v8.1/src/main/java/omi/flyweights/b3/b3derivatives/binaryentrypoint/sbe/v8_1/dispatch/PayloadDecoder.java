@@ -1,13 +1,17 @@
 package omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.dispatch;
 
+import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.AllocationReportMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.EstablishAckMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.EstablishRejectMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.NegotiateRejectMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.NegotiateResponseMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.NotAppliedMessage;
+import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.OrderMassActionRequestMessage;
+import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.PositionMaintenanceCancelRequestMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.RetransmissionMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.RetransmitRejectMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.RetransmitRequestMessage;
+import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.SecurityDefinitionResponseMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.SequenceMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.messages.application.TerminateMessage;
 import omi.flyweights.b3.b3derivatives.binaryentrypoint.sbe.v8_1.types.Message;
@@ -40,6 +44,14 @@ public final class PayloadDecoder {
     private final RetransmissionMessage retransmissionMessage = new RetransmissionMessage();
 
     private final RetransmitRejectMessage retransmitRejectMessage = new RetransmitRejectMessage();
+
+    private final SecurityDefinitionResponseMessage securityDefinitionResponseMessage = new SecurityDefinitionResponseMessage();
+
+    private final PositionMaintenanceCancelRequestMessage positionMaintenanceCancelRequestMessage = new PositionMaintenanceCancelRequestMessage();
+
+    private final AllocationReportMessage allocationReportMessage = new AllocationReportMessage();
+
+    private final OrderMassActionRequestMessage orderMassActionRequestMessage = new OrderMassActionRequestMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -97,6 +109,22 @@ public final class PayloadDecoder {
         if (templateId == 14L) {
             retransmitRejectMessage.wrap(buffer, offset, end);
             return retransmitRejectMessage;
+        }
+        if (templateId == 301L) {
+            securityDefinitionResponseMessage.wrap(buffer, offset, end);
+            return securityDefinitionResponseMessage;
+        }
+        if (templateId == 501L) {
+            positionMaintenanceCancelRequestMessage.wrap(buffer, offset, end);
+            return positionMaintenanceCancelRequestMessage;
+        }
+        if (templateId == 602L) {
+            allocationReportMessage.wrap(buffer, offset, end);
+            return allocationReportMessage;
+        }
+        if (templateId == 701L) {
+            orderMassActionRequestMessage.wrap(buffer, offset, end);
+            return orderMassActionRequestMessage;
         }
         return null;
     }

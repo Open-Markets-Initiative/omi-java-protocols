@@ -18,14 +18,18 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | --- | --- | --- | ---: |
 | `CancelOrderMessage` | `messages.application` |  | 30 |
 | `CancelRejectedMessage` | `messages.application` |  | 99 |
+| `CarriedRestatementMessage` | `messages.application` |  | 240 |
 | `DoneForDayMessage` | `messages.application` |  | 46 |
 | `LoginRequestMessage` | `messages.session` |  | 20+ |
 | `LoginResponseMessage` | `messages.session` |  | 66+ |
 | `LogoutResponseMessage` | `messages.session` |  | 61 |
 | `MassCancelAcknowledgmentMessage` | `messages.application` |  | 42 |
+| `MassCancelOrderMessage` | `messages.application` |  | 52 |
 | `MassCancelRejectedMessage` | `messages.application` |  | 91 |
 | `ModifyOrderMessage` | `messages.application` |  | 117 |
 | `ModifyRejectedMessage` | `messages.application` |  | 119 |
+| `NewOrderMessage` | `messages.application` |  | 193 |
+| `NewOrderShortMessage` | `messages.application` |  | 117 |
 | `OrderAcknowledgementMessage` | `messages.application` |  | 93 |
 | `OrderCancelledMessage` | `messages.application` |  | 56 |
 | `OrderExecutionMessage` | `messages.application` |  | 116 |
@@ -50,11 +54,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Carried Restatement Message: 'Prevent Match' is not a field of fixed width and position, which is all Flyweights reads yet
-- Mass Cancel Order Message: 'Mass Cancel Inst' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Message: 'Prevent Match' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order Short Message: 'Prevent Match' is not a field of fixed width and position, which is all Flyweights reads yet
-- Purge Orders Message: 'Mass Cancel Inst' is not a field of fixed width and position, which is all Flyweights reads yet
+- Purge Orders Message: 'Custom Group Id' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 
 ## Build
 

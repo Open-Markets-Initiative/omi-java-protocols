@@ -23,25 +23,25 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Control Message: 'Time' is a TextClock field, which Flyweights does not read yet
-- Market Order Message: 'Sell Order' is not a field of fixed width and position, which is all Flyweights reads yet
-- Open High Low And Current Price Message: 'Open' is not a field of fixed width and position, which is all Flyweights reads yet
-- Over Under Message: 'Over Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Parity Message: 'Parity Estimated Price' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 1 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 10 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 2 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 3 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 4 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 5 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 6 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 7 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 8 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Quote 9 Message: 'Ask Quote' is not a field of fixed width and position, which is all Flyweights reads yet
-- Status Information Message: 'Status Information' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trading Volume Message: 'Trading Volume' is not a field of fixed width and position, which is all Flyweights reads yet
-- Turnover Message: 'Turnover In Yen Value' is not a field of fixed width and position, which is all Flyweights reads yet
-- Vwap Message: 'All Day Vwap' is not a field of fixed width and position, which is all Flyweights reads yet
-- Yield Message: 'Direct Yield' is not a field of fixed width and position, which is all Flyweights reads yet
+- Market Order Message: 'Precise Time' is a TextClock field, which Flyweights does not read yet
+- Open High Low And Current Price Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Over Under Message: 'Precise Time' is a TextClock field, which Flyweights does not read yet
+- Parity Message: 'Parity Estimated Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 1 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 10 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 2 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 3 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 4 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 5 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 6 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 7 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 8 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Quote 9 Message: 'Price Value' is a TextDecimal field, which Flyweights does not read yet
+- Status Information Message: 'Precise Time' is a TextClock field, which Flyweights does not read yet
+- Trading Volume Message: 'Time' is a TextClock field, which Flyweights does not read yet
+- Turnover Message: 'Time' is a TextClock field, which Flyweights does not read yet
+- Vwap Message: 'All Day Vwap Value' is a TextDecimal field, which Flyweights does not read yet
+- Yield Message: 'Direct Yield Value' is a TextDecimal field, which Flyweights does not read yet
 
 ## Build
 

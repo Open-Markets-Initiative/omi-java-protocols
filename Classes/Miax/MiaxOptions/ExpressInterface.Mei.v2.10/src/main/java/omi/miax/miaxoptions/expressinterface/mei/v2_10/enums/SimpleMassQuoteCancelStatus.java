@@ -1,0 +1,104 @@
+package omi.miax.miaxoptions.expressinterface.mei.v2_10.enums;
+
+import java.util.Optional;
+
+/**
+ * Simple Mass Quote Cancel Status
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum SimpleMassQuoteCancelStatus {
+
+    /**
+     * Cancel Successful
+     */
+    CANCEL_SUCCESSFUL(' ', "Cancel Successful"),
+
+    /**
+     * Invalid Underlying
+     */
+    INVALID_UNDERLYING('U', "Invalid Underlying"),
+
+    /**
+     * Mass Quote Cancel Still In Progress
+     */
+    MASS_QUOTE_CANCEL_STILL_IN_PROGRESS('I', "Mass Quote Cancel Still In Progress"),
+
+    /**
+     * Halt Triggered Cleanup Of Quotes Still In Progress
+     */
+    HALT_TRIGGERED_CLEANUP_OF_QUOTES_STILL_IN_PROGRESS('H', "Halt Triggered Cleanup Of Quotes Still In Progress"),
+
+    /**
+     * All Quote Have Already Been Canceled
+     */
+    ALL_QUOTE_HAVE_ALREADY_BEEN_CANCELED('N', "All Quote Have Already Been Canceled"),
+
+    /**
+     * Not Permitted
+     */
+    NOT_PERMITTED('X', "Not Permitted"),
+
+    /**
+     * Unknown Mpid
+     */
+    UNKNOWN_MPID('M', "Unknown Mpid"),
+
+    /**
+     * Miax Closed Request Cannot Be Completed
+     */
+    MIAX_CLOSED_REQUEST_CANNOT_BE_COMPLETED('C', "Miax Closed Request Cannot Be Completed"),
+
+    /**
+     * Undefined Error
+     */
+    UNDEFINED_ERROR('Z', "Undefined Error");
+
+    private final char wire;
+
+    private final String description;
+
+    SimpleMassQuoteCancelStatus(char wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<SimpleMassQuoteCancelStatus> fromWire(char wire) {
+        return switch (wire) {
+            case ' ' -> Optional.of(CANCEL_SUCCESSFUL);
+            case 'U' -> Optional.of(INVALID_UNDERLYING);
+            case 'I' -> Optional.of(MASS_QUOTE_CANCEL_STILL_IN_PROGRESS);
+            case 'H' -> Optional.of(HALT_TRIGGERED_CLEANUP_OF_QUOTES_STILL_IN_PROGRESS);
+            case 'N' -> Optional.of(ALL_QUOTE_HAVE_ALREADY_BEEN_CANCELED);
+            case 'X' -> Optional.of(NOT_PERMITTED);
+            case 'M' -> Optional.of(UNKNOWN_MPID);
+            case 'C' -> Optional.of(MIAX_CLOSED_REQUEST_CANNOT_BE_COMPLETED);
+            case 'Z' -> Optional.of(UNDEFINED_ERROR);
+            default -> Optional.empty();
+        };
+    }
+}

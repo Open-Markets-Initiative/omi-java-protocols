@@ -1,0 +1,85 @@
+package omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.messages.application;
+
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.MwcbStatusLevelIndicator;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Flyweight;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Message;
+
+/**
+ * Represents the MarketWideCircuitBreakerStatusMessage message from the Output protocol.
+ *
+ * <p>
+ * MWCB Status Message
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class MarketWideCircuitBreakerStatusMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Market Wide Circuit Breaker Status Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 1;
+
+    /**
+     * Where {@link #mwcbStatusLevelIndicator()} starts, from the message's start.
+     */
+    public static final int MWCB_STATUS_LEVEL_INDICATOR_OFFSET = 0;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public MarketWideCircuitBreakerStatusMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * MWCB Status Level Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #mwcbStatusLevelIndicatorRaw()}
+     */
+    public MwcbStatusLevelIndicator mwcbStatusLevelIndicator() {
+        return MwcbStatusLevelIndicator.get(mwcbStatusLevelIndicatorRaw());
+    }
+
+    /**
+     * MWCB Status Level Indicator
+     *
+     * @return the value as it was sent
+     */
+    public char mwcbStatusLevelIndicatorRaw() {
+        return (char) (buffer.getByte(offset + MWCB_STATUS_LEVEL_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        MwcbStatusLevelIndicator mwcbStatusLevelIndicator = mwcbStatusLevelIndicator();
+        if (mwcbStatusLevelIndicator == null) {
+            builder.append("mwcbStatusLevelIndicator=").append(mwcbStatusLevelIndicatorRaw());
+        }
+        else {
+            builder.append("mwcbStatusLevelIndicator=").append(mwcbStatusLevelIndicator.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

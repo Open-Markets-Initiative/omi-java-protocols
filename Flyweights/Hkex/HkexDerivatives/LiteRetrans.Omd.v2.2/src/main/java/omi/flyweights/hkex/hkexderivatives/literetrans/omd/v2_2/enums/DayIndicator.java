@@ -1,0 +1,51 @@
+package omi.flyweights.hkex.hkexderivatives.literetrans.omd.v2_2.enums;
+
+/**
+ * Session indicator used to
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum DayIndicator {
+
+    /**
+     * Current Trading Day
+     */
+    CURRENT_TRADING_DAY(0),
+
+    /**
+     * Previous Trading Day
+     */
+    PREVIOUS_TRADING_DAY(1);
+
+    private static final DayIndicator[] VALUES = values();
+
+    private final int wire;
+
+    DayIndicator(int wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static DayIndicator get(int wire) {
+        for (DayIndicator value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

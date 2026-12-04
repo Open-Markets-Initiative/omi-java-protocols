@@ -1,9 +1,13 @@
 package omi.flyweights.databento.marketdata.normalized.dbn.v1.dispatch;
 
+import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.BboMsg;
+import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.CbboMsg;
+import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.Cmbp1Msg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.ErrorMsg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.ImbalanceMsg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.InstrumentDefMsg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.MboMsg;
+import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.Mbp1Msg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.OhlcvMsg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.StatMsg;
 import omi.flyweights.databento.marketdata.normalized.dbn.v1.messages.application.StatusMsg;
@@ -23,6 +27,8 @@ public final class RecordRecordBodyDecoder {
 
     private final TradeMsg tradeMsg = new TradeMsg();
 
+    private final Mbp1Msg mbp1Msg = new Mbp1Msg();
+
     private final OhlcvMsg ohlcvMsg = new OhlcvMsg();
 
     private final StatusMsg statusMsg = new StatusMsg();
@@ -40,6 +46,12 @@ public final class RecordRecordBodyDecoder {
     private final StatMsg statMsg = new StatMsg();
 
     private final MboMsg mboMsg = new MboMsg();
+
+    private final Cmbp1Msg cmbp1Msg = new Cmbp1Msg();
+
+    private final CbboMsg cbboMsg = new CbboMsg();
+
+    private final BboMsg bboMsg = new BboMsg();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -61,6 +73,10 @@ public final class RecordRecordBodyDecoder {
         if (rtype == 0L) {
             tradeMsg.wrap(buffer, offset, end);
             return tradeMsg;
+        }
+        if (rtype == 1L) {
+            mbp1Msg.wrap(buffer, offset, end);
+            return mbp1Msg;
         }
         if (rtype == 17L) {
             ohlcvMsg.wrap(buffer, offset, end);
@@ -117,6 +133,30 @@ public final class RecordRecordBodyDecoder {
         if (rtype == 160L) {
             mboMsg.wrap(buffer, offset, end);
             return mboMsg;
+        }
+        if (rtype == 177L) {
+            cmbp1Msg.wrap(buffer, offset, end);
+            return cmbp1Msg;
+        }
+        if (rtype == 192L) {
+            cbboMsg.wrap(buffer, offset, end);
+            return cbboMsg;
+        }
+        if (rtype == 193L) {
+            cbboMsg.wrap(buffer, offset, end);
+            return cbboMsg;
+        }
+        if (rtype == 194L) {
+            cmbp1Msg.wrap(buffer, offset, end);
+            return cmbp1Msg;
+        }
+        if (rtype == 195L) {
+            bboMsg.wrap(buffer, offset, end);
+            return bboMsg;
+        }
+        if (rtype == 196L) {
+            bboMsg.wrap(buffer, offset, end);
+            return bboMsg;
         }
         return null;
     }

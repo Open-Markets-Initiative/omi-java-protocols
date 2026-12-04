@@ -1,0 +1,302 @@
+package omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.messages.application;
+
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.Authenticity;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.FinancialStatusIndicator;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.IssueType;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.MarketTier;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.ShortSaleThresholdIndicator;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Codec;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Flyweight;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Message;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.TextView;
+
+/**
+ * Represents the IssueSymbolDirectoryMessage message from the Output protocol.
+ *
+ * <p>
+ * Issue Symbol Directory Message providing reference data for NASDAQ-listed securities
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class IssueSymbolDirectoryMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Issue Symbol Directory Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 61;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 0;
+
+    /**
+     * Where {@link #oldSymbol()} starts, from the message's start.
+     */
+    public static final int OLD_SYMBOL_OFFSET = 11;
+
+    /**
+     * Where {@link #issueName()} starts, from the message's start.
+     */
+    public static final int ISSUE_NAME_OFFSET = 22;
+
+    /**
+     * Where {@link #issueType()} starts, from the message's start.
+     */
+    public static final int ISSUE_TYPE_OFFSET = 52;
+
+    /**
+     * Where {@link #issueSubtype()} starts, from the message's start.
+     */
+    public static final int ISSUE_SUBTYPE_OFFSET = 53;
+
+    /**
+     * Where {@link #marketTier()} starts, from the message's start.
+     */
+    public static final int MARKET_TIER_OFFSET = 55;
+
+    /**
+     * Where {@link #authenticity()} starts, from the message's start.
+     */
+    public static final int AUTHENTICITY_OFFSET = 56;
+
+    /**
+     * Where {@link #shortSaleThresholdIndicator()} starts, from the message's start.
+     */
+    public static final int SHORT_SALE_THRESHOLD_INDICATOR_OFFSET = 57;
+
+    /**
+     * Where {@link #roundLotSize()} starts, from the message's start.
+     */
+    public static final int ROUND_LOT_SIZE_OFFSET = 58;
+
+    /**
+     * Where {@link #financialStatusIndicator()} starts, from the message's start.
+     */
+    public static final int FINANCIAL_STATUS_INDICATOR_OFFSET = 60;
+
+    private final TextView symbolLongView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView oldSymbolView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView issueNameView = new TextView(30, (byte) ' ', false, true);
+
+    private final TextView issueSubtypeView = new TextView(2, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public IssueSymbolDirectoryMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Security symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Old Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView oldSymbol() {
+        return oldSymbolView.wrap(buffer, offset + OLD_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Issue Name
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView issueName() {
+        return issueNameView.wrap(buffer, offset + ISSUE_NAME_OFFSET);
+    }
+
+    /**
+     * Issue Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #issueTypeRaw()}
+     */
+    public IssueType issueType() {
+        return IssueType.get(issueTypeRaw());
+    }
+
+    /**
+     * Issue Type
+     *
+     * @return the value as it was sent
+     */
+    public char issueTypeRaw() {
+        return (char) (buffer.getByte(offset + ISSUE_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Issue Subtype
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView issueSubtype() {
+        return issueSubtypeView.wrap(buffer, offset + ISSUE_SUBTYPE_OFFSET);
+    }
+
+    /**
+     * Market Tier
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketTierRaw()}
+     */
+    public MarketTier marketTier() {
+        return MarketTier.get(marketTierRaw());
+    }
+
+    /**
+     * Market Tier
+     *
+     * @return the value as it was sent
+     */
+    public char marketTierRaw() {
+        return (char) (buffer.getByte(offset + MARKET_TIER_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Authenticity
+     *
+     * @return the value, or null when the protocol declares none for {@link #authenticityRaw()}
+     */
+    public Authenticity authenticity() {
+        return Authenticity.get(authenticityRaw());
+    }
+
+    /**
+     * Authenticity
+     *
+     * @return the value as it was sent
+     */
+    public char authenticityRaw() {
+        return (char) (buffer.getByte(offset + AUTHENTICITY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Short Sale Threshold Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #shortSaleThresholdIndicatorRaw()}
+     */
+    public ShortSaleThresholdIndicator shortSaleThresholdIndicator() {
+        return ShortSaleThresholdIndicator.get(shortSaleThresholdIndicatorRaw());
+    }
+
+    /**
+     * Short Sale Threshold Indicator
+     *
+     * @return the value as it was sent
+     */
+    public char shortSaleThresholdIndicatorRaw() {
+        return (char) (buffer.getByte(offset + SHORT_SALE_THRESHOLD_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Round Lot Size
+     *
+     * @return the value
+     */
+    public int roundLotSize() {
+        return Codec.getShortBE(buffer, offset + ROUND_LOT_SIZE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Financial Status Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #financialStatusIndicatorRaw()}
+     */
+    public FinancialStatusIndicator financialStatusIndicator() {
+        return FinancialStatusIndicator.get(financialStatusIndicatorRaw());
+    }
+
+    /**
+     * Financial Status Indicator
+     *
+     * @return the value as it was sent
+     */
+    public char financialStatusIndicatorRaw() {
+        return (char) (buffer.getByte(offset + FINANCIAL_STATUS_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbolLong=").append(symbolLong());
+        builder.append(", oldSymbol=").append(oldSymbol());
+        builder.append(", issueName=").append(issueName());
+        IssueType issueType = issueType();
+        if (issueType == null) {
+            builder.append(", issueType=").append(issueTypeRaw());
+        }
+        else {
+            builder.append(", issueType=").append(issueType.name());
+        }
+        builder.append(", issueSubtype=").append(issueSubtype());
+        MarketTier marketTier = marketTier();
+        if (marketTier == null) {
+            builder.append(", marketTier=").append(marketTierRaw());
+        }
+        else {
+            builder.append(", marketTier=").append(marketTier.name());
+        }
+        Authenticity authenticity = authenticity();
+        if (authenticity == null) {
+            builder.append(", authenticity=").append(authenticityRaw());
+        }
+        else {
+            builder.append(", authenticity=").append(authenticity.name());
+        }
+        ShortSaleThresholdIndicator shortSaleThresholdIndicator = shortSaleThresholdIndicator();
+        if (shortSaleThresholdIndicator == null) {
+            builder.append(", shortSaleThresholdIndicator=").append(shortSaleThresholdIndicatorRaw());
+        }
+        else {
+            builder.append(", shortSaleThresholdIndicator=").append(shortSaleThresholdIndicator.name());
+        }
+        builder.append(", roundLotSize=").append(roundLotSize());
+        FinancialStatusIndicator financialStatusIndicator = financialStatusIndicator();
+        if (financialStatusIndicator == null) {
+            builder.append(", financialStatusIndicator=").append(financialStatusIndicatorRaw());
+        }
+        else {
+            builder.append(", financialStatusIndicator=").append(financialStatusIndicator.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

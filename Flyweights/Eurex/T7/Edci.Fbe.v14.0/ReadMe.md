@@ -12,28 +12,28 @@ Gradle project `:flyweights-eurex-t7-edci-fbe-v14-0` builds package `omi.flyweig
 
 ## Messages
 
-Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `DeleteOrderBroadcast` | `messages.application` |  | 34+ |
 | `Heartbeat` | `messages.application` |  | 2 |
+| `HeartbeatNotification` | `messages.application` |  | 10 |
+| `LogonRequest` | `messages.application` |  | 82 |
+| `LogonResponse` | `messages.application` |  | 74 |
+| `LogoutRequest` | `messages.application` |  | 10 |
+| `LogoutResponse` | `messages.application` |  | 26 |
+| `OrderExecReportBroadcast` | `messages.application` |  | 266+ |
+| `PartitionListNotification` | `messages.application` |  | 18+ |
+| `SessionListNotification` | `messages.application` |  | 18+ |
+| `SessionStatusBroadcast` | `messages.application` |  | 34 |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Delete Order Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Forced Logout Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Heartbeat Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Exec Report Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Partition List Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Reject: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Session List Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Session Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
+- Forced Logout Notification: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Reject: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

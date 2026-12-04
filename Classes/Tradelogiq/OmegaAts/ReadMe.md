@@ -7,6 +7,8 @@ A division of [Tradelogiq Markets Inc.](..).
 
 | [Protocol][Omi.Tradelogiq.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tradelogiq.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [MulticastLevel1][Tradelogiq.OmegaAts.MulticastLevel1] | [Itch][Omi.Encoding.Itch] | [1.01][Tradelogiq.OmegaAts.MulticastLevel1.Itch.v1.01.Parser] | 1/30/2022 | 9,333 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.OmegaAts.MulticastLevel1.Itch.v1.01.Pdf] |
+| [MulticastLevel2][Tradelogiq.OmegaAts.MulticastLevel2] | [Itch][Omi.Encoding.Itch] | [2.01][Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01.Parser] | 1/13/2026 | 13,459 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01.Pdf] |
 | [SnapshotRecovery][Tradelogiq.OmegaAts.SnapshotRecovery] | [Itch][Omi.Encoding.Itch] | [1.09][Tradelogiq.OmegaAts.SnapshotRecovery.Itch.v1.09.Parser] | 6/5/2025 | 11,180 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.OmegaAts.SnapshotRecovery.Itch.v1.09.Pdf] |
 | [TcpLevel1][Tradelogiq.OmegaAts.TcpLevel1] | [Itch][Omi.Encoding.Itch] | [1.01][Tradelogiq.OmegaAts.TcpLevel1.Itch.v1.01.Parser] | 1/30/2022 | 13,656 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.OmegaAts.TcpLevel1.Itch.v1.01.Pdf] |
 | [TcpLevel2][Tradelogiq.OmegaAts.TcpLevel2] | [Itch][Omi.Encoding.Itch] | [2.01][Tradelogiq.OmegaAts.TcpLevel2.Itch.v2.01.Parser] | 1/13/2026 | 17,782 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.OmegaAts.TcpLevel2.Itch.v2.01.Pdf] |
@@ -33,10 +35,16 @@ A division of [Tradelogiq Markets Inc.](..).
 [Omi.Tradelogiq.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Tradelogiq/Specifications "Tradelogiq Specifications Directory"
 [Omi.Encoding.Itch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Itch.md "Itch Encoding"
 [OmegaAts.Ats]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tradelogiq/OmegaAts "Omega ATS"
+[Tradelogiq.OmegaAts.MulticastLevel1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/OmegaAts/MulticastLevel1.md "Omega Multicast Level 1"
+[Tradelogiq.OmegaAts.MulticastLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/OmegaAts/MulticastLevel2.md "Omega Multicast Level 2"
 [Tradelogiq.OmegaAts.SnapshotRecovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/OmegaAts/SnapshotRecovery.md "Omega Snapshot Recovery"
 [Tradelogiq.OmegaAts.TcpLevel1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/OmegaAts/TcpLevel1.md "Omega Tcp Level 1"
 [Tradelogiq.OmegaAts.TcpLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/OmegaAts/TcpLevel2.md "Omega Tcp Level 2"
 
+[Tradelogiq.OmegaAts.MulticastLevel1.Itch.v1.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tradelogiq/OmegaAts/MulticastLevel1.Itch.v1.01 "Tradelogiq OmegaAts MulticastLevel1 Itch v1.01 Java Parser"
+[Tradelogiq.OmegaAts.MulticastLevel1.Itch.v1.01.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Tradelogiq.Equities.Level1.Itch.v1.01.pdf "Tradelogiq Markets Inc. 1.01 Pdf"
+[Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tradelogiq/OmegaAts/MulticastLevel2.Itch.v2.01 "Tradelogiq OmegaAts MulticastLevel2 Itch v2.01 Java Parser"
+[Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Documentation/Tradelogiq.Equities.Level2.Itch.v2.01.pdf "Tradelogiq Markets Inc. 2.01 Pdf"
 [Tradelogiq.OmegaAts.SnapshotRecovery.Itch.v1.09.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tradelogiq/OmegaAts/SnapshotRecovery.Itch.v1.09 "Tradelogiq OmegaAts SnapshotRecovery Itch v1.09 Java Parser"
 [Tradelogiq.OmegaAts.SnapshotRecovery.Itch.v1.09.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Tradelogiq.Equities.SnapshotRecovery.Itch.v1.09.pdf "Tradelogiq Markets Inc. 1.09 Pdf"
 [Tradelogiq.OmegaAts.TcpLevel1.Itch.v1.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tradelogiq/OmegaAts/TcpLevel1.Itch.v1.01 "Tradelogiq OmegaAts TcpLevel1 Itch v1.01 Java Parser"

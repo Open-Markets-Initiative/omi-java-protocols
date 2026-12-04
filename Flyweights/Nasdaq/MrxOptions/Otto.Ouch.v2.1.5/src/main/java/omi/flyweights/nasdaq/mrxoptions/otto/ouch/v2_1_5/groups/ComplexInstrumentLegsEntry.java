@@ -1,0 +1,141 @@
+package omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.groups;
+
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.enums.LegSide;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.enums.LegType;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.Codec;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.Flyweight;
+
+/**
+ * One entry of Complex Instrument Legs.
+ *
+ * <p>
+ * Leg Definitions (2-10)
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class ComplexInstrumentLegsEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #legType()} starts, from the entry's start.
+     */
+    public static final int LEG_TYPE_OFFSET = 0;
+
+    /**
+     * Where {@link #legInstrumentId()} starts, from the entry's start.
+     */
+    public static final int LEG_INSTRUMENT_ID_OFFSET = 1;
+
+    /**
+     * Where {@link #legSide()} starts, from the entry's start.
+     */
+    public static final int LEG_SIDE_OFFSET = 5;
+
+    /**
+     * Where {@link #legRatio()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_OFFSET = 6;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public ComplexInstrumentLegsEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Leg Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #legTypeRaw()}
+     */
+    public LegType legType() {
+        return LegType.get(legTypeRaw());
+    }
+
+    /**
+     * Leg Type
+     *
+     * @return the value as it was sent
+     */
+    public char legTypeRaw() {
+        return (char) (buffer.getByte(offset + LEG_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Leg Instrument ID. Only populated for OrdExecType=C. Zero otherwise.
+     *
+     * @return the value
+     */
+    public long legInstrumentId() {
+        return Codec.getIntBE(buffer, offset + LEG_INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Leg Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #legSideRaw()}
+     */
+    public LegSide legSide() {
+        return LegSide.get(legSideRaw());
+    }
+
+    /**
+     * Leg Side
+     *
+     * @return the value as it was sent
+     */
+    public char legSideRaw() {
+        return (char) (buffer.getByte(offset + LEG_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 1 &lt;= n &lt;= 9,999
+     *
+     * @return the value
+     */
+    public int legRatio() {
+        return Codec.getShortBE(buffer, offset + LEG_RATIO_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        LegType legType = legType();
+        if (legType == null) {
+            builder.append("legType=").append(legTypeRaw());
+        }
+        else {
+            builder.append("legType=").append(legType.name());
+        }
+        builder.append(", legInstrumentId=").append(legInstrumentId());
+        LegSide legSide = legSide();
+        if (legSide == null) {
+            builder.append(", legSide=").append(legSideRaw());
+        }
+        else {
+            builder.append(", legSide=").append(legSide.name());
+        }
+        builder.append(", legRatio=").append(legRatio());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

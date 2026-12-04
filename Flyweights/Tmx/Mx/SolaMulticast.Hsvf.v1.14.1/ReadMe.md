@@ -34,7 +34,7 @@ These messages have no flyweight yet; a decoder steps over them:
 - Circuit Assurance Message: 'Time' is a TextClock field, which Flyweights does not read yet
 - End Of Sales Message: 'Time' is a TextClock field, which Flyweights does not read yet
 - End Of Transmission Message: 'Time' is a TextClock field, which Flyweights does not read yet
-- Future Deliverables Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
+- Future Deliverables Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
 - Future Options Instrument Keys Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
 - Future Options Market Depth Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
 - Future Options Quote Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
@@ -42,15 +42,15 @@ These messages have no flyweight yet; a decoder steps over them:
 - Future Options Summary Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
 - Future Options Trade Cancellation Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
 - Future Options Trade Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
-- Future Request For Quote Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Future Trade Cancellation Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Instrument Keys Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Market Depth Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Quote Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Summary Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Trade Correction Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Futures Trade Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
-- Instrument Schedule Notice Future Message: 'Future Product' is not a field of fixed width and position, which is all Flyweights reads yet
+- Future Request For Quote Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Future Trade Cancellation Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Instrument Keys Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Market Depth Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Quote Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Summary Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Trade Correction Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Futures Trade Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
+- Instrument Schedule Notice Future Message: 'Symbol Year' is a TextInteger field, which Flyweights does not read yet
 - Instrument Schedule Notice Futures Option Message: 'Future Option Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
 - Instrument Schedule Notice Option Message: 'Option Symbol Schedule Notice' is not a field of fixed width and position, which is all Flyweights reads yet
 - Instrument Schedule Notice Strategy Message: 'Scheduled Status Change Time' is a TextClock field, which Flyweights does not read yet

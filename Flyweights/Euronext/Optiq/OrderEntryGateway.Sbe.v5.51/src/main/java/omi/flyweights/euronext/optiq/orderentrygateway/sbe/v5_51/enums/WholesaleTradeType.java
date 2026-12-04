@@ -1,0 +1,59 @@
+package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_51.enums;
+
+/**
+ * wholesaleTradeType
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum WholesaleTradeType {
+
+    /**
+     * Large_in_Scale_Trade_Formerly_Block_Trade
+     */
+    LARGEIN_SCALE_TRADE_FORMERLY_BLOCK_TRADE((short) 0),
+
+    /**
+     * Against_Actual
+     */
+    AGAINST_ACTUAL((short) 1),
+
+    /**
+     * Exchange_For_Swaps
+     */
+    EXCHANGE_FOR_SWAPS((short) 2);
+
+    private static final WholesaleTradeType[] BY_WIRE = new WholesaleTradeType[256];
+
+    static {
+        for (WholesaleTradeType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    WholesaleTradeType(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static WholesaleTradeType get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

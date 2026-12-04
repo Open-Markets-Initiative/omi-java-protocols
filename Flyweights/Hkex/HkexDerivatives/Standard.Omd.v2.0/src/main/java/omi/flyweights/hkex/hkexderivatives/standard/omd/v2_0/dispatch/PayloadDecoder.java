@@ -1,0 +1,166 @@
+package omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.dispatch;
+
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.AggregateImpliedOrder;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.AggregateOrderBookUpdateMessage;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.CalculatedOpeningPriceMessage;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.ClassDefinition;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.CombinationDefinition;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.CommodityAndClassStatus;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.CommodityDefinition;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.DisasterRecoverySignalMessage;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.InstrumentDefinition;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.InstrumentStatus;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.MarketStatus;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.OpenInterestMessage;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.QuoteRequest;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.RefreshComplete;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.SequenceReset;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.ThmTrigger;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.TradeStatisticsMessage;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.VcmEnd;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.messages.application.VcmTrigger;
+import omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Msg Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final AggregateImpliedOrder aggregateImpliedOrder = new AggregateImpliedOrder();
+
+    private final AggregateOrderBookUpdateMessage aggregateOrderBookUpdateMessage = new AggregateOrderBookUpdateMessage();
+
+    private final CalculatedOpeningPriceMessage calculatedOpeningPriceMessage = new CalculatedOpeningPriceMessage();
+
+    private final SequenceReset sequenceReset = new SequenceReset();
+
+    private final DisasterRecoverySignalMessage disasterRecoverySignalMessage = new DisasterRecoverySignalMessage();
+
+    private final OpenInterestMessage openInterestMessage = new OpenInterestMessage();
+
+    private final QuoteRequest quoteRequest = new QuoteRequest();
+
+    private final CommodityDefinition commodityDefinition = new CommodityDefinition();
+
+    private final ClassDefinition classDefinition = new ClassDefinition();
+
+    private final InstrumentDefinition instrumentDefinition = new InstrumentDefinition();
+
+    private final CombinationDefinition combinationDefinition = new CombinationDefinition();
+
+    private final RefreshComplete refreshComplete = new RefreshComplete();
+
+    private final MarketStatus marketStatus = new MarketStatus();
+
+    private final InstrumentStatus instrumentStatus = new InstrumentStatus();
+
+    private final CommodityAndClassStatus commodityAndClassStatus = new CommodityAndClassStatus();
+
+    private final VcmTrigger vcmTrigger = new VcmTrigger();
+
+    private final VcmEnd vcmEnd = new VcmEnd();
+
+    private final ThmTrigger thmTrigger = new ThmTrigger();
+
+    private final TradeStatisticsMessage tradeStatisticsMessage = new TradeStatisticsMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param msgType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.hkex.hkexderivatives.standard.omd.v2_0.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long msgType, DirectBuffer buffer, int offset, int end) {
+        if (msgType == 337L) {
+            aggregateImpliedOrder.wrap(buffer, offset, end);
+            return aggregateImpliedOrder;
+        }
+        if (msgType == 353L) {
+            aggregateOrderBookUpdateMessage.wrap(buffer, offset, end);
+            return aggregateOrderBookUpdateMessage;
+        }
+        if (msgType == 364L) {
+            calculatedOpeningPriceMessage.wrap(buffer, offset, end);
+            return calculatedOpeningPriceMessage;
+        }
+        if (msgType == 100L) {
+            sequenceReset.wrap(buffer, offset, end);
+            return sequenceReset;
+        }
+        if (msgType == 105L) {
+            disasterRecoverySignalMessage.wrap(buffer, offset, end);
+            return disasterRecoverySignalMessage;
+        }
+        if (msgType == 366L) {
+            openInterestMessage.wrap(buffer, offset, end);
+            return openInterestMessage;
+        }
+        if (msgType == 336L) {
+            quoteRequest.wrap(buffer, offset, end);
+            return quoteRequest;
+        }
+        if (msgType == 301L) {
+            commodityDefinition.wrap(buffer, offset, end);
+            return commodityDefinition;
+        }
+        if (msgType == 302L) {
+            classDefinition.wrap(buffer, offset, end);
+            return classDefinition;
+        }
+        if (msgType == 304L) {
+            instrumentDefinition.wrap(buffer, offset, end);
+            return instrumentDefinition;
+        }
+        if (msgType == 305L) {
+            combinationDefinition.wrap(buffer, offset, end);
+            return combinationDefinition;
+        }
+        if (msgType == 203L) {
+            refreshComplete.wrap(buffer, offset, end);
+            return refreshComplete;
+        }
+        if (msgType == 320L) {
+            marketStatus.wrap(buffer, offset, end);
+            return marketStatus;
+        }
+        if (msgType == 321L) {
+            instrumentStatus.wrap(buffer, offset, end);
+            return instrumentStatus;
+        }
+        if (msgType == 322L) {
+            commodityAndClassStatus.wrap(buffer, offset, end);
+            return commodityAndClassStatus;
+        }
+        if (msgType == 324L) {
+            vcmTrigger.wrap(buffer, offset, end);
+            return vcmTrigger;
+        }
+        if (msgType == 325L) {
+            vcmEnd.wrap(buffer, offset, end);
+            return vcmEnd;
+        }
+        if (msgType == 326L) {
+            thmTrigger.wrap(buffer, offset, end);
+            return thmTrigger;
+        }
+        if (msgType == 360L) {
+            tradeStatisticsMessage.wrap(buffer, offset, end);
+            return tradeStatisticsMessage;
+        }
+        return null;
+    }
+}

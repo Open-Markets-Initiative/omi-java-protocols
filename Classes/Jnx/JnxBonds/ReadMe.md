@@ -9,6 +9,7 @@ A division of [Japannext Securities](..).
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [Pts][Jnx.JnxBonds.Pts] | [Ouch][Omi.Encoding.Ouch] | [1.4][Jnx.JnxBonds.Pts.Ouch.v1.4.Parser] | 4/1/2020 | 16,388 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxBonds.Pts.Ouch.v1.4.Url] - [pdf][Jnx.JnxBonds.Pts.Ouch.v1.4.Pdf] |
 | [Pts][Jnx.JnxBonds.Pts] | [Ouch][Omi.Encoding.Ouch] | [2.01][Jnx.JnxBonds.Pts.Ouch.v2.01.Parser] | 1/16/2026 | 16,388 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxBonds.Pts.Ouch.v2.01.Url] - [pdf][Jnx.JnxBonds.Pts.Ouch.v2.01.Pdf] |
+| [Pts][Jnx.JnxBonds.Pts] | [Glimpse][Omi.Encoding.Glimpse] | [2.01][Jnx.JnxBonds.Pts.Glimpse.v2.01.Parser] | 1/16/2026 | 12,346 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxBonds.Pts.Glimpse.v2.01.Url] - [pdf][Jnx.JnxBonds.Pts.Glimpse.v2.01.Pdf] |
 | [Pts][Jnx.JnxBonds.Pts] | [Itch][Omi.Encoding.Itch] | [1.2][Jnx.JnxBonds.Pts.Itch.v1.2.Parser] | 4/1/2020 | 7,673 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxBonds.Pts.Itch.v1.2.Url] - [pdf][Jnx.JnxBonds.Pts.Itch.v1.2.Pdf] |
 | [Pts][Jnx.JnxBonds.Pts] | [Itch][Omi.Encoding.Itch] | [2.02][Jnx.JnxBonds.Pts.Itch.v2.02.Parser] | 7/2/2026 | 7,698 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxBonds.Pts.Itch.v2.02.Url] - [pdf][Jnx.JnxBonds.Pts.Itch.v2.02.Pdf] |
 
@@ -32,11 +33,15 @@ A division of [Japannext Securities](..).
 [Omi.Encoding.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/ReadMe.md "Encoding Directory"
 [Omi.Jnx.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Jnx/Protocols "Jnx Protocol Directory"
 [Omi.Jnx.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Jnx/Specifications "Jnx Specifications Directory"
+[Omi.Encoding.Glimpse]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Glimpse.md "Glimpse Encoding"
 [Omi.Encoding.Itch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Itch.md "Itch Encoding"
 [Omi.Encoding.Ouch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ouch.md "Ouch Encoding"
 [JnxBonds.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Jnx/JnxBonds "Japannext Bonds"
 [Jnx.JnxBonds.Pts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Protocols/JnxBonds/Pts.md "Proprietary Trading System"
 
+[Jnx.JnxBonds.Pts.Glimpse.v2.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Jnx/JnxBonds/Pts.Glimpse.v2.01 "Jnx JnxBonds Pts Glimpse v2.01 Java Parser"
+[Jnx.JnxBonds.Pts.Glimpse.v2.01.Url]: https://www.japannext.co.jp/library "Japannext Securities 2.01 Url"
+[Jnx.JnxBonds.Pts.Glimpse.v2.01.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Specifications/JnxBonds/Glimpse/Jnx.JnxBonds.Pts.Glimpse.v2.01.pdf "Japannext Securities 2.01 Pdf"
 [Jnx.JnxBonds.Pts.Itch.v1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Jnx/JnxBonds/Pts.Itch.v1.2 "Jnx JnxBonds Pts Itch v1.2 Java Parser"
 [Jnx.JnxBonds.Pts.Itch.v1.2.Url]: https://www.japannext.co.jp/library "Japannext Securities 1.2 Url"
 [Jnx.JnxBonds.Pts.Itch.v1.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Specifications/JnxBonds/Itch/Jnx.JnxBonds.Pts.Itch.v1.2.pdf "Japannext Securities 1.2 Pdf"

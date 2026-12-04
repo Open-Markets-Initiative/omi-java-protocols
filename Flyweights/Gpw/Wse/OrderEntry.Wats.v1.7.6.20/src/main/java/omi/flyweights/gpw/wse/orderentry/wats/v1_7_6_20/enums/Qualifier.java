@@ -1,0 +1,64 @@
+package omi.flyweights.gpw.wse.orderentry.wats.v1_7_6_20.enums;
+
+/**
+ * Qualifier of MiFID participant
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum Qualifier {
+
+    /**
+     * Na
+     */
+    NA((short) 1),
+
+    /**
+     * Algorithm
+     */
+    ALGORITHM((short) 2),
+
+    /**
+     * Firm Or Legal Entity
+     */
+    FIRM_OR_LEGAL_ENTITY((short) 3),
+
+    /**
+     * Natural Person
+     */
+    NATURAL_PERSON((short) 4);
+
+    private static final Qualifier[] BY_WIRE = new Qualifier[256];
+
+    static {
+        for (Qualifier value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    Qualifier(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Qualifier get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

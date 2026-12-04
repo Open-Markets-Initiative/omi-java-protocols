@@ -12,46 +12,46 @@ Gradle project `:flyweights-eurex-t7-edci-fbe-v15-0` builds package `omi.flyweig
 
 ## Messages
 
-Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `CrossRequestNotification` | `messages.application` |  | 74 |
+| `DeleteOrderBroadcast` | `messages.application` |  | 50+ |
+| `EnterClipRequestNotification` | `messages.application` |  | 98+ |
 | `Heartbeat` | `messages.application` |  | 2 |
+| `HeartbeatNotification` | `messages.application` |  | 10 |
+| `LogonRequest` | `messages.application` |  | 82 |
+| `LogonResponse` | `messages.application` |  | 74 |
+| `LogoutRequest` | `messages.application` |  | 10 |
+| `LogoutResponse` | `messages.application` |  | 26 |
+| `OrderExecReportBroadcast` | `messages.application` |  | 282+ |
+| `OrderRejectNotification` | `messages.application` |  | 58 |
+| `PartitionListNotification` | `messages.application` |  | 18+ |
+| `PartyEntitlementsUpdateReport` | `messages.application` |  | 82 |
+| `RetransmitRequest` | `messages.application` |  | 34 |
+| `RetransmitResponse` | `messages.application` |  | 50 |
+| `RfqNotification` | `messages.application` |  | 74 |
+| `RiskNotificationBroadcast` | `messages.application` |  | 82 |
+| `ServiceAvailabilityMarketBroadcast` | `messages.application` |  | 18 |
+| `SessionListNotification` | `messages.application` |  | 18+ |
+| `SessionStatusBroadcast` | `messages.application` |  | 58 |
+| `StatusBroadcast` | `messages.application` |  | 42 |
+| `TradingActionRequest` | `messages.application` |  | 26 |
+| `TradingActionResponse` | `messages.application` |  | 34+ |
+| `UserLoginRequest` | `messages.application` |  | 50 |
+| `UserLoginResponse` | `messages.application` |  | 26 |
+| `UserLogoutRequest` | `messages.application` |  | 18 |
+| `UserLogoutResponse` | `messages.application` |  | 26 |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Cross Request Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Delete Order Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Enter Clip Request Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Forced Logout Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Heartbeat Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Legal Notification Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logon Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Logout Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Exec Report Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Reject Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Partition List Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Party Action Report: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Party Entitlements Update Report: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Reject: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Retransmit Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Rfq Notification: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Risk Notification Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Service Availability Market Broadcast: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Session List Notification: 'Notif Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Session Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Status Broadcast: 'Rbc Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trading Action Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trading Action Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Login Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Login Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Logout Request: 'Request Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
-- User Logout Response: 'Response Header Comp' is not a field of fixed width and position, which is all Flyweights reads yet
+- Forced Logout Notification: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Legal Notification Broadcast: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Party Action Report: two of its fields would both be read as 'partyIdExecutingUnit()' once its nested records are read in place
+- Reject: 'Var Text' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

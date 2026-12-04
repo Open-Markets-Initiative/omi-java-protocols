@@ -1,0 +1,158 @@
+package omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.messages.application;
+
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Codec;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Flyweight;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Message;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.TextView;
+
+/**
+ * Represents the CpTotalExecutionsThresholdChangeRequestMessage message from the RiskControl protocol.
+ *
+ * <p>
+ * CPTotalExecutionsThresholdChangeRequestMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class CpTotalExecutionsThresholdChangeRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Cp Total Executions Threshold Change Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 40;
+
+    /**
+     * Where {@link #clordid()} starts, from the message's start.
+     */
+    public static final int CLORDID_OFFSET = 0;
+
+    /**
+     * Where {@link #underlierOptional()} starts, from the message's start.
+     */
+    public static final int UNDERLIER_OPTIONAL_OFFSET = 20;
+
+    /**
+     * Where {@link #efidOptional()} starts, from the message's start.
+     */
+    public static final int EFID_OPTIONAL_OFFSET = 26;
+
+    /**
+     * Where {@link #riskGroupId()} starts, from the message's start.
+     */
+    public static final int RISK_GROUP_ID_OFFSET = 30;
+
+    /**
+     * Where {@link #totalExecutions()} starts, from the message's start.
+     */
+    public static final int TOTAL_EXECUTIONS_OFFSET = 32;
+
+    /**
+     * Where {@link #periodInMilliSeconds()} starts, from the message's start.
+     */
+    public static final int PERIOD_IN_MILLI_SECONDS_OFFSET = 36;
+
+    private final TextView clordidView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView underlierOptionalView = new TextView(6, (byte) '\u0000', false, true);
+
+    private final TextView efidOptionalView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public CpTotalExecutionsThresholdChangeRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * ClOrdID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clordid() {
+        return clordidView.wrap(buffer, offset + CLORDID_OFFSET);
+    }
+
+    /**
+     * Underlier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlierOptional() {
+        return underlierOptionalView.wrap(buffer, offset + UNDERLIER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * EFID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView efidOptional() {
+        return efidOptionalView.wrap(buffer, offset + EFID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * RiskGroupID
+     *
+     * @return the value
+     */
+    public int riskGroupId() {
+        return Codec.getShortBE(buffer, offset + RISK_GROUP_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * TotalExecutions
+     *
+     * @return the value
+     */
+    public long totalExecutions() {
+        return Codec.getIntBE(buffer, offset + TOTAL_EXECUTIONS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * PeriodInMilliSeconds
+     *
+     * @return the value
+     */
+    public long periodInMilliSeconds() {
+        return Codec.getIntBE(buffer, offset + PERIOD_IN_MILLI_SECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clordid=").append(clordid());
+        builder.append(", underlierOptional=").append(underlierOptional());
+        builder.append(", efidOptional=").append(efidOptional());
+        builder.append(", riskGroupId=").append(riskGroupId());
+        builder.append(", totalExecutions=").append(totalExecutions());
+        builder.append(", periodInMilliSeconds=").append(periodInMilliSeconds());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

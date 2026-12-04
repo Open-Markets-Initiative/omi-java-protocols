@@ -6,8 +6,11 @@ import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.ap
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.CancelRejectedMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.CancelledOrderMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.ExecutedOrderMessage;
+import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.GtcCancelledMessage;
+import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.MmoRefreshRequestMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.RejectedOrderMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.ReplacePendingMessage;
+import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.ResponseToMmiNotificationMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_01_14.types.Message;
 import org.agrona.DirectBuffer;
@@ -36,7 +39,13 @@ public final class SequencedMessageDecoder {
 
     private final CancelRejectedMessage cancelRejectedMessage = new CancelRejectedMessage();
 
+    private final MmoRefreshRequestMessage mmoRefreshRequestMessage = new MmoRefreshRequestMessage();
+
     private final AccountQueryResponseMessage accountQueryResponseMessage = new AccountQueryResponseMessage();
+
+    private final GtcCancelledMessage gtcCancelledMessage = new GtcCancelledMessage();
+
+    private final ResponseToMmiNotificationMessage responseToMmiNotificationMessage = new ResponseToMmiNotificationMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -80,9 +89,18 @@ public final class SequencedMessageDecoder {
             case 'I':
                 cancelRejectedMessage.wrap(buffer, offset, end);
                 return cancelRejectedMessage;
+            case 'W':
+                mmoRefreshRequestMessage.wrap(buffer, offset, end);
+                return mmoRefreshRequestMessage;
             case 'Q':
                 accountQueryResponseMessage.wrap(buffer, offset, end);
                 return accountQueryResponseMessage;
+            case 'G':
+                gtcCancelledMessage.wrap(buffer, offset, end);
+                return gtcCancelledMessage;
+            case 'R':
+                responseToMmiNotificationMessage.wrap(buffer, offset, end);
+                return responseToMmiNotificationMessage;
             default:
                 return null;
         }

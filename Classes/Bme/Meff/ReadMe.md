@@ -8,6 +8,10 @@ A division of [Bolsas y Mercados Españoles](..).
 | [Protocol][Omi.Bme.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Bme.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [FullDepth][Bme.Meff.FullDepth] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.FullDepth.BmeGate.v1.6.Parser] | 6/13/2025 | 44,839 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.FullDepth.BmeGate.v1.6.Url] - [pdf][Bme.Meff.FullDepth.BmeGate.v1.6.Pdf] |
+| [MarketAndOrder][Bme.Meff.MarketAndOrder] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.MarketAndOrder.BmeGate.v1.6.Parser] | 6/13/2025 | 78,120 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.MarketAndOrder.BmeGate.v1.6.Url] - [pdf][Bme.Meff.MarketAndOrder.BmeGate.v1.6.Pdf] |
+| [OrderEntry][Bme.Meff.OrderEntry] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.OrderEntry.BmeGate.v1.6.Parser] | 6/13/2025 | 66,448 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.OrderEntry.BmeGate.v1.6.Url] - [pdf][Bme.Meff.OrderEntry.BmeGate.v1.6.Pdf] |
+| [Recovery][Bme.Meff.Recovery] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.Recovery.BmeGate.v1.6.Parser] | 6/13/2025 | 45,589 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.Recovery.BmeGate.v1.6.Url] - [pdf][Bme.Meff.Recovery.BmeGate.v1.6.Pdf] |
+| [Replay][Bme.Meff.Replay] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.Replay.BmeGate.v1.6.Parser] | 6/13/2025 | 47,246 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.Replay.BmeGate.v1.6.Url] - [pdf][Bme.Meff.Replay.BmeGate.v1.6.Pdf] |
 | [Retail][Bme.Meff.Retail] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.Retail.BmeGate.v1.6.Parser] | 6/13/2025 | 39,886 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.Retail.BmeGate.v1.6.Url] - [pdf][Bme.Meff.Retail.BmeGate.v1.6.Pdf] |
 | [Retail5][Bme.Meff.Retail5] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.Retail5.BmeGate.v1.6.Parser] | 6/13/2025 | 40,840 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.Retail5.BmeGate.v1.6.Url] - [pdf][Bme.Meff.Retail5.BmeGate.v1.6.Pdf] |
 | [TopOfBook][Bme.Meff.TopOfBook] | [BmeGate][Omi.Encoding.BmeGate] | [1.6][Bme.Meff.TopOfBook.BmeGate.v1.6.Parser] | 6/13/2025 | 40,352 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bme.Meff.TopOfBook.BmeGate.v1.6.Url] - [pdf][Bme.Meff.TopOfBook.BmeGate.v1.6.Pdf] |
@@ -36,6 +40,10 @@ A division of [Bolsas y Mercados Españoles](..).
 [Omi.Encoding.BmeGate]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/BmeGate.md "BmeGate Encoding"
 [Meff.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff "MEFF"
 [Bme.Meff.FullDepth]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/FullDepth.md "MEFF Full Depth"
+[Bme.Meff.MarketAndOrder]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/MarketAndOrder.md "MEFF Market And Order"
+[Bme.Meff.OrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/OrderEntry.md "MEFF Order Entry"
+[Bme.Meff.Recovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/Recovery.md "MEFF Recovery"
+[Bme.Meff.Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/Replay.md "MEFF Replay"
 [Bme.Meff.Retail]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/Retail.md "MEFF Retail Top Of Book"
 [Bme.Meff.Retail5]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/Retail5.md "MEFF Retail Top Of Book Five Levels"
 [Bme.Meff.TopOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Protocols/Meff/TopOfBook.md "MEFF Top Of Book"
@@ -44,6 +52,18 @@ A division of [Bolsas y Mercados Españoles](..).
 [Bme.Meff.FullDepth.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/FullDepth.BmeGate.v1.6 "Bme Meff FullDepth BmeGate v1.6 Java Parser"
 [Bme.Meff.FullDepth.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
 [Bme.Meff.FullDepth.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"
+[Bme.Meff.MarketAndOrder.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/MarketAndOrder.BmeGate.v1.6 "Bme Meff MarketAndOrder BmeGate v1.6 Java Parser"
+[Bme.Meff.MarketAndOrder.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
+[Bme.Meff.MarketAndOrder.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"
+[Bme.Meff.OrderEntry.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/OrderEntry.BmeGate.v1.6 "Bme Meff OrderEntry BmeGate v1.6 Java Parser"
+[Bme.Meff.OrderEntry.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
+[Bme.Meff.OrderEntry.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"
+[Bme.Meff.Recovery.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/Recovery.BmeGate.v1.6 "Bme Meff Recovery BmeGate v1.6 Java Parser"
+[Bme.Meff.Recovery.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
+[Bme.Meff.Recovery.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"
+[Bme.Meff.Replay.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/Replay.BmeGate.v1.6 "Bme Meff Replay BmeGate v1.6 Java Parser"
+[Bme.Meff.Replay.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
+[Bme.Meff.Replay.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"
 [Bme.Meff.Retail.BmeGate.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Bme/Meff/Retail.BmeGate.v1.6 "Bme Meff Retail BmeGate v1.6 Java Parser"
 [Bme.Meff.Retail.BmeGate.v1.6.Url]: https://www.meff.es/ing/Technology/Technical-documentation "Bolsas y Mercados Españoles 1.6 Url"
 [Bme.Meff.Retail.BmeGate.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bme/Specifications/Documentation/Bme.BmeGate.BinaryInterface.v1.6.pdf "Bolsas y Mercados Españoles 1.6 Pdf"

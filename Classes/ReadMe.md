@@ -4,7 +4,7 @@ Messages are plain classes that you can decode, inspect, modify, and encode back
 
 ## Usage
 
-Each protocol is one package, such as `omi._24x._24xequities.memoirdepthfeed.sbe.v1_3`, holding these sub-packages:
+Each protocol is one package, such as `omi._24x._24xequities.memo.sbe.v1_13`, holding these sub-packages:
 
 - `messages` — one class per message, decoded with `parseFrom` and encoded with `encode` or `toBytes`
 - `fields` — the field classes that messages are built from, each reading and writing its own bytes
@@ -47,19 +47,19 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 
 ## Organizations
 
-> [24X][24X.Directory] · [A2X][A2X.Directory] · [Aix][Aix.Directory] · [Aquis][Aquis.Directory] · [AsiaNext][AsiaNext.Directory] · [Asx][Asx.Directory] · [B3][B3.Directory] · [Bist][Bist.Directory] · [Biva][Biva.Directory] · [BlueOceanAts][BlueOceanAts.Directory] · [Bme][Bme.Directory] · [Box][Box.Directory] · [BruceAts][BruceAts.Directory] · [Bse][Bse.Directory] · [Cboe][Cboe.Directory] · [CixAts][CixAts.Directory] · [Cme][Cme.Directory] · [Cnsx][Cnsx.Directory] · [Coinbase][Coinbase.Directory] · [Currenex][Currenex.Directory] · [Databento][Databento.Directory] · [Eurex][Eurex.Directory] · [Euronext][Euronext.Directory] · [Finra][Finra.Directory] · [Gpw][Gpw.Directory] · [Hkex][Hkex.Directory] · [Ice][Ice.Directory] · [Iex][Iex.Directory] · [Imperative][Imperative.Directory] · [Jnx][Jnx.Directory] · [Jpx][Jpx.Directory] · [Jse][Jse.Directory] · [Koscom][Koscom.Directory] · [Lme][Lme.Directory] · [Lseg][Lseg.Directory] · [Ltse][Ltse.Directory] · [Memx][Memx.Directory] · [Miax][Miax.Directory] · [Moex][Moex.Directory] · [Nasdaq][Nasdaq.Directory] · [Nse][Nse.Directory] · [NseKenya][NseKenya.Directory] · [NsxAustralia][NsxAustralia.Directory] · [Nyse][Nyse.Directory] · [Odx][Odx.Directory] · [Omi][Omi.Directory] · [OtcMarkets][OtcMarkets.Directory] · [Pse][Pse.Directory] · [Sgx][Sgx.Directory] · [Siac][Siac.Directory] · [SmallX][SmallX.Directory] · [Tadawul][Tadawul.Directory] · [Tmx][Tmx.Directory] · [Tradelogiq][Tradelogiq.Directory] · [Txse][Txse.Directory]
+> [24X][24X.Directory] · [A2X][A2X.Directory] · [Aix][Aix.Directory] · [Aquis][Aquis.Directory] · [AsiaNext][AsiaNext.Directory] · [Asx][Asx.Directory] · [Athex][Athex.Directory] · [B3][B3.Directory] · [Binance][Binance.Directory] · [Bist][Bist.Directory] · [Biva][Biva.Directory] · [Bjse][Bjse.Directory] · [BlueOceanAts][BlueOceanAts.Directory] · [Bme][Bme.Directory] · [Bmv][Bmv.Directory] · [Box][Box.Directory] · [BruceAts][BruceAts.Directory] · [Bse][Bse.Directory] · [Cboe][Cboe.Directory] · [CixAts][CixAts.Directory] · [Cme][Cme.Directory] · [Cnsx][Cnsx.Directory] · [Coinbase][Coinbase.Directory] · [Currenex][Currenex.Directory] · [Databento][Databento.Directory] · [Eex][Eex.Directory] · [Eurex][Eurex.Directory] · [Euronext][Euronext.Directory] · [Finra][Finra.Directory] · [Gpw][Gpw.Directory] · [Hkex][Hkex.Directory] · [Ice][Ice.Directory] · [Iex][Iex.Directory] · [Imperative][Imperative.Directory] · [Jnx][Jnx.Directory] · [Jpx][Jpx.Directory] · [Jse][Jse.Directory] · [Koscom][Koscom.Directory] · [Lme][Lme.Directory] · [Lseg][Lseg.Directory] · [Ltse][Ltse.Directory] · [Memx][Memx.Directory] · [Miax][Miax.Directory] · [Moex][Moex.Directory] · [Nasdaq][Nasdaq.Directory] · [Neeq][Neeq.Directory] · [Nse][Nse.Directory] · [NseKenya][NseKenya.Directory] · [NsxAustralia][NsxAustralia.Directory] · [Nyse][Nyse.Directory] · [Odx][Odx.Directory] · [Okx][Okx.Directory] · [Omi][Omi.Directory] · [OtcMarkets][OtcMarkets.Directory] · [Pse][Pse.Directory] · [Qse][Qse.Directory] · [Sgx][Sgx.Directory] · [Siac][Siac.Directory] · [Six][Six.Directory] · [SmallX][SmallX.Directory] · [Sse][Sse.Directory] · [Szse][Szse.Directory] · [Tadawul][Tadawul.Directory] · [Taifex][Taifex.Directory] · [Tmx][Tmx.Directory] · [Tradelogiq][Tradelogiq.Directory] · [Txse][Txse.Directory]
 
 ## Exchanges
 
-> [24XEquities][24XEquities.Exchange] · [A2XEquities][A2XEquities.Exchange] · [AixMarket][AixMarket.Exchange] · [AmexEquities][AmexEquities.Exchange] · [AmexOptions][AmexOptions.Exchange] · [AquisEquities][AquisEquities.Exchange] · [AquisStockExchange][AquisStockExchange.Exchange] · [ArcaEquities][ArcaEquities.Exchange] · [ArcaOptions][ArcaOptions.Exchange] · [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] · [AsxDerivatives][AsxDerivatives.Exchange] · [B3Derivatives][B3Derivatives.Exchange] · [BivaEquities][BivaEquities.Exchange] · [BlueEquities][BlueEquities.Ats] · [BmeEquities][BmeEquities.Exchange] · [BmeFixedIncome][BmeFixedIncome.Exchange] · [BorsaIstanbul][BorsaIstanbul.Exchange] · [BoxOptions][BoxOptions.Exchange] · [BrokerTec][BrokerTec.Exchange] · [BruceEquities][BruceEquities.Ats] · [BseIndia][BseIndia.Exchange] · [BxeEquities][BxeEquities.Exchange] · [ByxEquities][ByxEquities.Exchange] · [BzxEquities][BzxEquities.Exchange] · [BzxOptions][BzxOptions.Exchange] · [C1Options][C1Options.Exchange] · [C2Options][C2Options.Exchange] · [CboeEquities][CboeEquities.Exchange] · [CboeEurope][CboeEurope.Exchange] · [CedxDerivatives][CedxDerivatives.Exchange] · [CfeFutures][CfeFutures.Exchange] · [CoinbaseDerivatives][CoinbaseDerivatives.Exchange] · [Cse2][Cse2.Exchange] · [CurrenexForex][CurrenexForex.Exchange] · [CxaEquities][CxaEquities.Exchange] · [CxeEquities][CxeEquities.Exchange] · [CxjEquities][CxjEquities.Exchange] · [Deribit][Deribit.Exchange] · [DxeEquities][DxeEquities.Exchange] · [Ebs][Ebs.Exchange] · [EdgaEquities][EdgaEquities.Exchange] · [EdgxEquities][EdgxEquities.Exchange] · [EdgxOptions][EdgxOptions.Exchange] · [FinraOrf][FinraOrf.Exchange] · [FseEquities][FseEquities.Exchange] · [GemxOptions][GemxOptions.Exchange] · [HkexSecurities][HkexSecurities.Exchange] · [IceFutures][IceFutures.Exchange] · [IexEquities][IexEquities.Exchange] · [IexOptions][IexOptions.Exchange] · [IntelligentCross][IntelligentCross.Ats] · [IseOptions][IseOptions.Exchange] · [JnxBonds][JnxBonds.Exchange] · [JnxEquities][JnxEquities.Exchange] · [LinkAts][LinkAts.Ats] · [LinkNqb][LinkNqb.Ats] · [LmeSelect][LmeSelect.Exchange] · [Lse][Lse.Exchange] · [LtseEquities][LtseEquities.Exchange] · [LynxAts][LynxAts.Ats] · [MatchNow][MatchNow.Exchange] · [Meff][Meff.Exchange] · [MemxEquities][MemxEquities.Exchange] · [MemxOptions][MemxOptions.Exchange] · [MiaxOptions][MiaxOptions.Exchange] · [MoonAts][MoonAts.Ats] · [MrxOptions][MrxOptions.Exchange] · [Mx][Mx.Exchange] · [NairobiEquities][NairobiEquities.Exchange] · [NasdaqCanada][NasdaqCanada.Exchange] · [NationalEquities][NationalEquities.Exchange] · [NeoEquities][NeoEquities.Exchange] · [NfxFutures][NfxFutures.Exchange] · [NomOptions][NomOptions.Exchange] · [NordicDerivatives][NordicDerivatives.Exchange] · [NordicEquities][NordicEquities.Exchange] · [NseCd][NseCd.Exchange] · [NseCm][NseCm.Exchange] · [NseCom][NseCom.Exchange] · [NseEquities][NseEquities.Exchange] · [NseFo][NseFo.Exchange] · [NsmEquities][NsmEquities.Exchange] · [NtxEquities][NtxEquities.Exchange] · [NtxOptions][NtxOptions.Exchange] · [NyseBonds][NyseBonds.Exchange] · [NyseEquities][NyseEquities.Exchange] · [OdxEquities][OdxEquities.Exchange] · [OdxSecurityToken][OdxSecurityToken.Exchange] · [OmegaAts][OmegaAts.Ats] · [OnyxFutures][OnyxFutures.Exchange] · [OseDerivatives][OseDerivatives.Exchange] · [Overnight][Overnight.Ats] · [PearlEquities][PearlEquities.Exchange] · [PearlOptions][PearlOptions.Exchange] · [PhlxOptions][PhlxOptions.Exchange] · [PseEquities][PseEquities.Exchange] · [PsxEquities][PsxEquities.Exchange] · [SaudiExchange][SaudiExchange.Exchange] · [SmallFutures][SmallFutures.Exchange] · [Spectra][Spectra.Exchange] · [Sse][Sse.Exchange] · [SseEquities][SseEquities.Exchange] · [Szse][Szse.Exchange] · [TexasEquities][TexasEquities.Exchange] · [TradeEcho][TradeEcho.Exchange] · [TseEquities][TseEquities.Exchange] · [Tsx][Tsx.Exchange] · [TsxAlpha][TsxAlpha.Exchange] · [Turquoise][Turquoise.Exchange] · [TxseEquities][TxseEquities.Exchange] · [Wse][Wse.Exchange]
+> [24XEquities][24XEquities.Exchange] · [A2XEquities][A2XEquities.Exchange] · [AixMarket][AixMarket.Exchange] · [AmexEquities][AmexEquities.Exchange] · [AmexOptions][AmexOptions.Exchange] · [AquisEquities][AquisEquities.Exchange] · [AquisStockExchange][AquisStockExchange.Exchange] · [ArcaEquities][ArcaEquities.Exchange] · [ArcaOptions][ArcaOptions.Exchange] · [AsiaNextDerivatives][AsiaNextDerivatives.Exchange] · [AsxDerivatives][AsxDerivatives.Exchange] · [AthexDerivatives][AthexDerivatives.Exchange] · [AthexSecurities][AthexSecurities.Exchange] · [B3Derivatives][B3Derivatives.Exchange] · [BinanceSpot][BinanceSpot.Exchange] · [BivaEquities][BivaEquities.Exchange] · [BjseSecurities][BjseSecurities.Exchange] · [BlueEquities][BlueEquities.Ats] · [BmeEquities][BmeEquities.Exchange] · [BmeFixedIncome][BmeFixedIncome.Exchange] · [BmvMarketData][BmvMarketData.Exchange] · [BondSpot][BondSpot.Exchange] · [BorsaIstanbul][BorsaIstanbul.Exchange] · [BoxOptions][BoxOptions.Exchange] · [BrokerTec][BrokerTec.Exchange] · [BruceEquities][BruceEquities.Ats] · [BseIndia][BseIndia.Exchange] · [BxeEquities][BxeEquities.Exchange] · [ByxEquities][ByxEquities.Exchange] · [BzxEquities][BzxEquities.Exchange] · [BzxOptions][BzxOptions.Exchange] · [C1Options][C1Options.Exchange] · [C2Options][C2Options.Exchange] · [CboeEquities][CboeEquities.Exchange] · [CboeEurope][CboeEurope.Exchange] · [CedxDerivatives][CedxDerivatives.Exchange] · [CfeFutures][CfeFutures.Exchange] · [CoinbaseDerivatives][CoinbaseDerivatives.Exchange] · [Cse2][Cse2.Exchange] · [CurrenexForex][CurrenexForex.Exchange] · [CxaEquities][CxaEquities.Exchange] · [CxeEquities][CxeEquities.Exchange] · [CxjEquities][CxjEquities.Exchange] · [Deribit][Deribit.Exchange] · [DxeEquities][DxeEquities.Exchange] · [Ebs][Ebs.Exchange] · [EdgaEquities][EdgaEquities.Exchange] · [EdgxEquities][EdgxEquities.Exchange] · [EdgxOptions][EdgxOptions.Exchange] · [EexDerivatives][EexDerivatives.Exchange] · [EmeraldOptions][EmeraldOptions.Exchange] · [FinraOrf][FinraOrf.Exchange] · [FinraOtc][FinraOtc.Exchange] · [FseEquities][FseEquities.Exchange] · [FxMatching][FxMatching.Exchange] · [GemxOptions][GemxOptions.Exchange] · [GlobalOtc][GlobalOtc.Exchange] · [HkexDerivatives][HkexDerivatives.Exchange] · [HkexSecurities][HkexSecurities.Exchange] · [IceFutures][IceFutures.Exchange] · [IexEquities][IexEquities.Exchange] · [IexOptions][IexOptions.Exchange] · [IntelligentCross][IntelligentCross.Ats] · [IseOptions][IseOptions.Exchange] · [JnxBonds][JnxBonds.Exchange] · [JnxEquities][JnxEquities.Exchange] · [LinkAts][LinkAts.Ats] · [LinkNqb][LinkNqb.Ats] · [LmeSelect][LmeSelect.Exchange] · [Lse][Lse.Exchange] · [Lse24][Lse24.Exchange] · [LtseEquities][LtseEquities.Exchange] · [LynxAts][LynxAts.Ats] · [MatchNow][MatchNow.Exchange] · [Meff][Meff.Exchange] · [MemxEquities][MemxEquities.Exchange] · [MemxOptions][MemxOptions.Exchange] · [MiaxOptions][MiaxOptions.Exchange] · [MoonAts][MoonAts.Ats] · [MrxOptions][MrxOptions.Exchange] · [Mx][Mx.Exchange] · [NairobiBonds][NairobiBonds.Exchange] · [NairobiDerivatives][NairobiDerivatives.Exchange] · [NairobiEquities][NairobiEquities.Exchange] · [NasdaqCanada][NasdaqCanada.Exchange] · [NationalEquities][NationalEquities.Exchange] · [NeeqSecurities][NeeqSecurities.Exchange] · [NeoEquities][NeoEquities.Exchange] · [NfxFutures][NfxFutures.Exchange] · [NomOptions][NomOptions.Exchange] · [NordicDerivatives][NordicDerivatives.Exchange] · [NordicEquities][NordicEquities.Exchange] · [NseCd][NseCd.Exchange] · [NseCm][NseCm.Exchange] · [NseCom][NseCom.Exchange] · [NseEquities][NseEquities.Exchange] · [NseFo][NseFo.Exchange] · [NseIx][NseIx.Exchange] · [NseSlbm][NseSlbm.Exchange] · [NsmEquities][NsmEquities.Exchange] · [NtxEquities][NtxEquities.Exchange] · [NtxOptions][NtxOptions.Exchange] · [NyseBonds][NyseBonds.Exchange] · [NyseEquities][NyseEquities.Exchange] · [OdxEquities][OdxEquities.Exchange] · [OdxSecurityToken][OdxSecurityToken.Exchange] · [OkxDigital][OkxDigital.Exchange] · [OmegaAts][OmegaAts.Ats] · [OnyxFutures][OnyxFutures.Exchange] · [OseDerivatives][OseDerivatives.Exchange] · [Overnight][Overnight.Ats] · [PearlEquities][PearlEquities.Exchange] · [PearlOptions][PearlOptions.Exchange] · [PhlxOptions][PhlxOptions.Exchange] · [PseEquities][PseEquities.Exchange] · [PsxEquities][PsxEquities.Exchange] · [QseCash][QseCash.Exchange] · [SapphireOptions][SapphireOptions.Exchange] · [SaudiExchange][SaudiExchange.Exchange] · [SixSwissExchange][SixSwissExchange.Exchange] · [SmallFutures][SmallFutures.Exchange] · [Spectra][Spectra.Exchange] · [Sse][Sse.Exchange] · [SseEquities][SseEquities.Exchange] · [SseSecurities][SseSecurities.Exchange] · [Szse][Szse.Exchange] · [SzseSecurities][SzseSecurities.Exchange] · [TaifexDerivatives][TaifexDerivatives.Exchange] · [TexasEquities][TexasEquities.Exchange] · [TradeEcho][TradeEcho.Exchange] · [TseEquities][TseEquities.Exchange] · [Tsx][Tsx.Exchange] · [TsxAlpha][TsxAlpha.Exchange] · [Turquoise][Turquoise.Exchange] · [TxseEquities][TxseEquities.Exchange] · [Wse][Wse.Exchange]
 
 ## Platforms
 
-> [CixAts CixAspen][CixAspen.Platform] · [Cme Globex][Globex.Platform] · [Jse Itac][Itac.Platform] · [Lseg Millennium][Millennium.Platform] · [NsxAustralia Nets][Nets.Platform] · [Euronext Optiq][Optiq.Platform] · [Eurex T7][T7.Platform] · [Sgx TitanDt][TitanDt.Platform]
+> [Moex Asts][Asts.Platform] · [CixAts CixAspen][CixAspen.Platform] · [Cme Globex][Globex.Platform] · [Jse Itac][Itac.Platform] · [Lseg Millennium][Millennium.Platform] · [NsxAustralia Nets][Nets.Platform] · [Athex Oasis][Oasis.Platform] · [Euronext Optiq][Optiq.Platform] · [Eurex T7][T7.Platform] · [Sgx TitanDt][TitanDt.Platform]
 
 ## Consolidators
 
-> [Cqs][Cqs.Consolidator] · [Cts][Cts.Consolidator] · [MdcsRealtime][MdcsRealtime.Consolidator] · [NyseConsolidated][NyseConsolidated.Consolidator] · [Opra][Opra.Consolidator] · [TitaniumConsolidated][TitaniumConsolidated.Consolidator] · [Uqdf][Uqdf.Consolidator] · [Utdf][Utdf.Consolidator]
+> [Cqs][Cqs.Consolidator] · [Cts][Cts.Consolidator] · [Index][Index.Consolidator] · [MdcsRealtime][MdcsRealtime.Consolidator] · [NyseConsolidated][NyseConsolidated.Consolidator] · [Opra][Opra.Consolidator] · [TitaniumConsolidated][TitaniumConsolidated.Consolidator] · [Uqdf][Uqdf.Consolidator] · [Utdf][Utdf.Consolidator] · [Utp][Utp.Consolidator]
 
 ## Redistributors
 
@@ -71,11 +71,15 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [Aquis.Directory]: Aquis "Aquis Exchange"
 [AsiaNext.Directory]: AsiaNext "AsiaNext"
 [Asx.Directory]: Asx "Australian Securities Exchange"
+[Athex.Directory]: Athex "Athens Exchange Group"
 [B3.Directory]: B3 "Brasil, Bolsa, Balcão"
+[Binance.Directory]: Binance "Binance"
 [Bist.Directory]: Bist "Borsa İstanbul A.Ş."
 [Biva.Directory]: Biva "Bolsa Institucional de Valores"
+[Bjse.Directory]: Bjse "Beijing Stock Exchange"
 [BlueOceanAts.Directory]: BlueOceanAts "Blue Ocean Technologies"
 [Bme.Directory]: Bme "Bolsas y Mercados Españoles"
+[Bmv.Directory]: Bmv "Bolsa Mexicana de Valores"
 [Box.Directory]: Box "Box Options Market"
 [BruceAts.Directory]: BruceAts "Bruce ATS"
 [Bse.Directory]: Bse "BSE Limited"
@@ -86,6 +90,7 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [Coinbase.Directory]: Coinbase "Coinbase"
 [Currenex.Directory]: Currenex "Currenex"
 [Databento.Directory]: Databento "Databento"
+[Eex.Directory]: Eex "European Energy Exchange"
 [Eurex.Directory]: Eurex "Eurex Exchange"
 [Euronext.Directory]: Euronext "Euronext"
 [Finra.Directory]: Finra "Financial Industry Regulatory Authority"
@@ -105,18 +110,25 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [Miax.Directory]: Miax "Miami International Holdings"
 [Moex.Directory]: Moex "Moscow Exchange"
 [Nasdaq.Directory]: Nasdaq "National Association of Securities Dealers Automated Quotations (Nasdaq)"
+[Neeq.Directory]: Neeq "National Equities Exchange and Quotations"
 [Nse.Directory]: Nse "National Stock Exchange of India Ltd"
 [NseKenya.Directory]: NseKenya "Nairobi Securities Exchange"
 [NsxAustralia.Directory]: NsxAustralia "Nation Stock Exchange of Australia"
 [Nyse.Directory]: Nyse "New York Stock Exchange"
 [Odx.Directory]: Odx "Osaka Digital Exchange"
+[Okx.Directory]: Okx "OKX"
 [Omi.Directory]: Omi "Open Markets Initiative"
 [OtcMarkets.Directory]: OtcMarkets "OTC Markets Group"
 [Pse.Directory]: Pse "Philippine Stock Exchange"
+[Qse.Directory]: Qse "Qatar Stock Exchange"
 [Sgx.Directory]: Sgx "Singapore Exchange"
 [Siac.Directory]: Siac "The Securities Industry Automation Corporation"
+[Six.Directory]: Six "SIX Swiss Exchange"
 [SmallX.Directory]: SmallX "The Small Exchange"
+[Sse.Directory]: Sse "Shanghai Stock Exchange"
+[Szse.Directory]: Szse "Shenzhen Stock Exchange"
 [Tadawul.Directory]: Tadawul "Saudi Exchange"
+[Taifex.Directory]: Taifex "Taiwan Futures Exchange"
 [Tmx.Directory]: Tmx "TMX Group"
 [Tradelogiq.Directory]: Tradelogiq "Tradelogiq Markets Inc."
 [Txse.Directory]: Txse "Texas Stock Exchange"
@@ -128,13 +140,19 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [AquisStockExchange.Exchange]: Aquis/AquisStockExchange "Aquis Stock Exchange"
 [AsiaNextDerivatives.Exchange]: AsiaNext/AsiaNextDerivatives "AsiaNext Derivatives"
 [AsxDerivatives.Exchange]: Asx/AsxDerivatives "Asx Derivatives"
+[AthexDerivatives.Exchange]: Athex/AthexDerivatives "Athens Exchange Derivatives Market"
+[AthexSecurities.Exchange]: Athex/AthexSecurities "Athens Exchange Securities Market"
+[Oasis.Platform]: Athex/Oasis "OASIS"
 [B3Derivatives.Exchange]: B3/B3Derivatives "B3 Derivatives"
+[BinanceSpot.Exchange]: Binance/BinanceSpot "Binance Spot"
 [BorsaIstanbul.Exchange]: Bist/BorsaIstanbul "Borsa Istanbul"
 [BivaEquities.Exchange]: Biva/BivaEquities "Biva Equities"
+[BjseSecurities.Exchange]: Bjse/BjseSecurities "Beijing Stock Exchange"
 [BlueEquities.Ats]: BlueOceanAts/BlueEquities "Blue Equities"
 [BmeEquities.Exchange]: Bme/BmeEquities "BME Equities"
 [BmeFixedIncome.Exchange]: Bme/BmeFixedIncome "BME Fixed Income"
 [Meff.Exchange]: Bme/Meff "MEFF"
+[BmvMarketData.Exchange]: Bmv/BmvMarketData "Bolsa Mexicana de Valores Market Data"
 [BoxOptions.Exchange]: Box/BoxOptions "BOX Options Exchange"
 [BruceEquities.Ats]: BruceAts/BruceEquities "Bruce ATS Equities"
 [BseIndia.Exchange]: Bse/BseIndia "BSE India"
@@ -167,10 +185,14 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [Deribit.Exchange]: Coinbase/Deribit "Deribit"
 [CurrenexForex.Exchange]: Currenex/CurrenexForex "Currenex Forex"
 [MarketData.Redistributor]: Databento/MarketData "Databento Market Data"
+[EexDerivatives.Exchange]: Eex/EexDerivatives "EEX Derivatives"
 [T7.Platform]: Eurex/T7 "T7"
 [Optiq.Platform]: Euronext/Optiq "Euronext Optiq"
 [FinraOrf.Exchange]: Finra/FinraOrf "Finra ORF"
+[FinraOtc.Exchange]: Finra/FinraOtc "Finra OTC"
+[BondSpot.Exchange]: Gpw/BondSpot "BondSpot"
 [Wse.Exchange]: Gpw/Wse "Warsaw Stock Exchange"
+[HkexDerivatives.Exchange]: Hkex/HkexDerivatives "Hkex Derivatives Market"
 [HkexSecurities.Exchange]: Hkex/HkexSecurities "Hkex Securities Market"
 [Sse.Exchange]: Hkex/Sse "Shanghai Stock Exchange"
 [Szse.Exchange]: Hkex/Szse "Shenzhen Stock Exchange"
@@ -188,19 +210,25 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [Itac.Platform]: Jse/Itac "Integrated Trading and Clearing"
 [MdcsRealtime.Consolidator]: Koscom/MdcsRealtime "MDCS Realtime Market Data"
 [LmeSelect.Exchange]: Lme/LmeSelect "LMEselect"
+[FxMatching.Exchange]: Lseg/FxMatching "LSEG FX Matching"
 [Lse.Exchange]: Lseg/Lse "London Stock Exchange"
+[Lse24.Exchange]: Lseg/Lse24 "London Stock Exchange 24"
 [Millennium.Platform]: Lseg/Millennium "Millennium Exchange"
 [TradeEcho.Exchange]: Lseg/TradeEcho "TRADEcho"
 [Turquoise.Exchange]: Lseg/Turquoise "Turquoise"
 [LtseEquities.Exchange]: Ltse/LtseEquities "Ltse Equities"
 [MemxEquities.Exchange]: Memx/MemxEquities "Memx Equities"
 [MemxOptions.Exchange]: Memx/MemxOptions "Memx Options"
+[EmeraldOptions.Exchange]: Miax/EmeraldOptions "MIAX Emerald Options"
 [MiaxOptions.Exchange]: Miax/MiaxOptions "MIAX Options"
 [OnyxFutures.Exchange]: Miax/OnyxFutures "MIAX Futures Onyx"
 [PearlEquities.Exchange]: Miax/PearlEquities "MIAX Pearl Equities"
 [PearlOptions.Exchange]: Miax/PearlOptions "MIAX Pearl Options"
+[SapphireOptions.Exchange]: Miax/SapphireOptions "MIAX Sapphire Options"
+[Asts.Platform]: Moex/Asts "ASTS"
 [Spectra.Exchange]: Moex/Spectra "MOEX Derivatives Market"
 [GemxOptions.Exchange]: Nasdaq/GemxOptions "Nasdaq GEMX"
+[Index.Consolidator]: Nasdaq/Index "Nasdaq Global Indexes"
 [IseOptions.Exchange]: Nasdaq/IseOptions "Nasdaq ISE"
 [MrxOptions.Exchange]: Nasdaq/MrxOptions "Nasdaq MRX"
 [NasdaqCanada.Exchange]: Nasdaq/NasdaqCanada "Nasdaq Canada"
@@ -215,16 +243,23 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [PsxEquities.Exchange]: Nasdaq/PsxEquities "Nasdaq PSX"
 [Uqdf.Consolidator]: Nasdaq/Uqdf "Nasdaq UTP Quote Data Feed"
 [Utdf.Consolidator]: Nasdaq/Utdf "Nasdaq UTP Trade Data Feed"
+[Utp.Consolidator]: Nasdaq/Utp "Nasdaq Unlisted Trading Privileges Plan"
+[NeeqSecurities.Exchange]: Neeq/NeeqSecurities "National Equities Exchange and Quotations"
 [NseCd.Exchange]: Nse/NseCd "NSE Currency Derivatives"
 [NseCm.Exchange]: Nse/NseCm "NSE Capital Market"
 [NseCom.Exchange]: Nse/NseCom "NSE Commodity Derivatives"
 [NseFo.Exchange]: Nse/NseFo "NSE Futures & Options"
+[NseIx.Exchange]: Nse/NseIx "NSE International Exchange"
+[NseSlbm.Exchange]: Nse/NseSlbm "NSE Securities Lending and Borrowing Market"
+[NairobiBonds.Exchange]: NseKenya/NairobiBonds "Nairobi Securities Exchange Bonds"
+[NairobiDerivatives.Exchange]: NseKenya/NairobiDerivatives "Nairobi Securities Exchange Derivatives"
 [NairobiEquities.Exchange]: NseKenya/NairobiEquities "Nairobi Securities Exchange Equities"
 [Nets.Platform]: NsxAustralia/Nets "NETS Trading System"
 [AmexEquities.Exchange]: Nyse/AmexEquities "Nyse Amex Equities"
 [AmexOptions.Exchange]: Nyse/AmexOptions "Nyse Amex Options"
 [ArcaEquities.Exchange]: Nyse/ArcaEquities "Nyse Arca Equities"
 [ArcaOptions.Exchange]: Nyse/ArcaOptions "Nyse Arca Options"
+[GlobalOtc.Exchange]: Nyse/GlobalOtc "Nyse Global Otc"
 [NationalEquities.Exchange]: Nyse/NationalEquities "Nyse National Equities"
 [NyseBonds.Exchange]: Nyse/NyseBonds "Nyse Bonds"
 [NyseConsolidated.Consolidator]: Nyse/NyseConsolidated "NYSE Consolidated"
@@ -232,17 +267,23 @@ gradle :asx-asxderivatives-ntp-itch-v1-05:captureTest -Pcapture=omi-data-packets
 [TexasEquities.Exchange]: Nyse/TexasEquities "Nyse Texas Equities"
 [OdxEquities.Exchange]: Odx/OdxEquities "Odx Equities"
 [OdxSecurityToken.Exchange]: Odx/OdxSecurityToken "Odx Security Token"
+[OkxDigital.Exchange]: Okx/OkxDigital "OKX Digital"
 [LinkAts.Ats]: OtcMarkets/LinkAts "OTC Link ATS"
 [LinkNqb.Ats]: OtcMarkets/LinkNqb "OTC Link NQB"
 [MoonAts.Ats]: OtcMarkets/MoonAts "MOON ATS"
 [Overnight.Ats]: OtcMarkets/Overnight "OTC Link Overnight OTC"
 [PseEquities.Exchange]: Pse/PseEquities "Philippine Stock Exchange Equities"
+[QseCash.Exchange]: Qse/QseCash "Qatar Stock Exchange"
 [TitanDt.Platform]: Sgx/TitanDt "SGX Titan"
 [Cqs.Consolidator]: Siac/Cqs "Consolidated Quotation System"
 [Cts.Consolidator]: Siac/Cts "Consolidated Tape System"
 [Opra.Consolidator]: Siac/Opra "Options Price Reporting Authority"
+[SixSwissExchange.Exchange]: Six/SixSwissExchange "SIX Swiss Exchange"
 [SmallFutures.Exchange]: SmallX/SmallFutures "Small Exchange"
+[SseSecurities.Exchange]: Sse/SseSecurities "Shanghai Stock Exchange Securities Market"
+[SzseSecurities.Exchange]: Szse/SzseSecurities "Shenzhen Stock Exchange"
 [SaudiExchange.Exchange]: Tadawul/SaudiExchange "Saudi Exchange"
+[TaifexDerivatives.Exchange]: Taifex/TaifexDerivatives "Taifex Derivatives"
 [Mx.Exchange]: Tmx/Mx "Montreal Exchange"
 [Tsx.Exchange]: Tmx/Tsx "Toronto Stock Exchange"
 [TsxAlpha.Exchange]: Tmx/TsxAlpha "TSX Alpha Exchange"

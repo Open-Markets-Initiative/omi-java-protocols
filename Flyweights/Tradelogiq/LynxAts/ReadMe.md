@@ -7,6 +7,8 @@ A division of [Tradelogiq Markets Inc.](..).
 
 | [Protocol][Omi.Tradelogiq.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tradelogiq.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [MulticastLevel1][Tradelogiq.LynxAts.MulticastLevel1] | [Itch][Omi.Encoding.Itch] | [1.01][Tradelogiq.LynxAts.MulticastLevel1.Itch.v1.01.Parser] | 1/30/2022 | 2,263 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.LynxAts.MulticastLevel1.Itch.v1.01.Pdf] |
+| [MulticastLevel2][Tradelogiq.LynxAts.MulticastLevel2] | [Itch][Omi.Encoding.Itch] | [2.01][Tradelogiq.LynxAts.MulticastLevel2.Itch.v2.01.Parser] | 1/13/2026 | 3,683 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.LynxAts.MulticastLevel2.Itch.v2.01.Pdf] |
 | [SnapshotRecovery][Tradelogiq.LynxAts.SnapshotRecovery] | [Itch][Omi.Encoding.Itch] | [1.09][Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09.Parser] | 6/5/2025 | 2,041 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09.Pdf] |
 | [TcpLevel1][Tradelogiq.LynxAts.TcpLevel1] | [Itch][Omi.Encoding.Itch] | [1.01][Tradelogiq.LynxAts.TcpLevel1.Itch.v1.01.Parser] | 1/30/2022 | 2,467 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.LynxAts.TcpLevel1.Itch.v1.01.Pdf] |
 | [TcpLevel2][Tradelogiq.LynxAts.TcpLevel2] | [Itch][Omi.Encoding.Itch] | [2.01][Tradelogiq.LynxAts.TcpLevel2.Itch.v2.01.Parser] | 1/13/2026 | 3,887 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Tradelogiq.LynxAts.TcpLevel2.Itch.v2.01.Pdf] |
@@ -33,10 +35,16 @@ A division of [Tradelogiq Markets Inc.](..).
 [Omi.Tradelogiq.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Tradelogiq/Specifications "Tradelogiq Specifications Directory"
 [Omi.Encoding.Itch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Itch.md "Itch Encoding"
 [LynxAts.Ats]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Tradelogiq/LynxAts "Lynx ATS"
+[Tradelogiq.LynxAts.MulticastLevel1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/LynxAts/MulticastLevel1.md "Lynx Multicast Level 1"
+[Tradelogiq.LynxAts.MulticastLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/LynxAts/MulticastLevel2.md "Lynx Multicast Level 2"
 [Tradelogiq.LynxAts.SnapshotRecovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/LynxAts/SnapshotRecovery.md "Lynx Snapshot Recovery"
 [Tradelogiq.LynxAts.TcpLevel1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/LynxAts/TcpLevel1.md "Lynx Tcp Level 1"
 [Tradelogiq.LynxAts.TcpLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Protocols/LynxAts/TcpLevel2.md "Lynx Tcp Level 2"
 
+[Tradelogiq.LynxAts.MulticastLevel1.Itch.v1.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Tradelogiq/LynxAts/MulticastLevel1.Itch.v1.01 "Tradelogiq LynxAts MulticastLevel1 Itch v1.01 Java Parser"
+[Tradelogiq.LynxAts.MulticastLevel1.Itch.v1.01.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Tradelogiq.Equities.Level1.Itch.v1.01.pdf "Tradelogiq Markets Inc. 1.01 Pdf"
+[Tradelogiq.LynxAts.MulticastLevel2.Itch.v2.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Tradelogiq/LynxAts/MulticastLevel2.Itch.v2.01 "Tradelogiq LynxAts MulticastLevel2 Itch v2.01 Java Parser"
+[Tradelogiq.LynxAts.MulticastLevel2.Itch.v2.01.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Documentation/Tradelogiq.Equities.Level2.Itch.v2.01.pdf "Tradelogiq Markets Inc. 2.01 Pdf"
 [Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Tradelogiq/LynxAts/SnapshotRecovery.Itch.v1.09 "Tradelogiq LynxAts SnapshotRecovery Itch v1.09 Java Parser"
 [Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tradelogiq/Specifications/Tradelogiq.Equities.SnapshotRecovery.Itch.v1.09.pdf "Tradelogiq Markets Inc. 1.09 Pdf"
 [Tradelogiq.LynxAts.TcpLevel1.Itch.v1.01.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Tradelogiq/LynxAts/TcpLevel1.Itch.v1.01 "Tradelogiq LynxAts TcpLevel1 Itch v1.01 Java Parser"

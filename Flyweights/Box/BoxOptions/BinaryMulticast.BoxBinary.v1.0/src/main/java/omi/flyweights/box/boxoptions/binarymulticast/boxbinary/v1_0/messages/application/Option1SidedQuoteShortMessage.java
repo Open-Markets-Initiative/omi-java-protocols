@@ -1,0 +1,284 @@
+package omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.messages.application;
+
+import omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.enums.Side;
+import omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.enums.Status;
+import omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.types.Codec;
+import omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.types.Flyweight;
+import omi.flyweights.box.boxoptions.binarymulticast.boxbinary.v1_0.types.Message;
+
+/**
+ * Represents the Option1SidedQuoteShortMessage message from the BinaryMulticast protocol.
+ *
+ * <p>
+ * Option 1-Sided Quote Short
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class Option1SidedQuoteShortMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Option 1 Sided Quote Short Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 16;
+
+    /**
+     * Where {@link #productId()} starts, from the message's start.
+     */
+    public static final int PRODUCT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #status()} starts, from the message's start.
+     */
+    public static final int STATUS_OFFSET = 4;
+
+    /**
+     * Where {@link #quoteIndicatorBitfield()} starts, from the message's start.
+     */
+    public static final int QUOTE_INDICATOR_BITFIELD_OFFSET = 5;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 7;
+
+    /**
+     * Where {@link #priceShort()} starts, from the message's start.
+     */
+    public static final int PRICE_SHORT_OFFSET = 8;
+
+    /**
+     * The decimal places of {@link #priceShort()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_SHORT_DECIMALS = 2;
+
+    /**
+     * Where {@link #sizeShort()} starts, from the message's start.
+     */
+    public static final int SIZE_SHORT_OFFSET = 10;
+
+    /**
+     * Where {@link #customerSizeShort()} starts, from the message's start.
+     */
+    public static final int CUSTOMER_SIZE_SHORT_OFFSET = 12;
+
+    /**
+     * Where {@link #numberOfOrdersShort()} starts, from the message's start.
+     */
+    public static final int NUMBER_OF_ORDERS_SHORT_OFFSET = 14;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public Option1SidedQuoteShortMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * System-wide unique identifier for the instrument
+     *
+     * @return the value
+     */
+    public long productId() {
+        return Codec.getIntLE(buffer, offset + PRODUCT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Defines the Trading state of the Instrument (refer to Section 5.4 for status definitions)
+     *
+     * @return the value, or null when the protocol declares none for {@link #statusRaw()}
+     */
+    public Status status() {
+        return Status.get(statusRaw());
+    }
+
+    /**
+     * Defines the Trading state of the Instrument (refer to Section 5.4 for status definitions)
+     *
+     * @return the value as it was sent
+     */
+    public short statusRaw() {
+        return (short) (buffer.getByte(offset + STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Quote Indicator Bitfield, Bit 0 first
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte quoteIndicatorBitfield() {
+        return buffer.getByte(offset + QUOTE_INDICATOR_BITFIELD_OFFSET);
+    }
+
+    /**
+     * 1: Bid Price has changed
+     *
+     * @return bit 0 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldBidPriceChanged() {
+        return (quoteIndicatorBitfield() & 1L) != 0L;
+    }
+
+    /**
+     * 1: Bid Size has changed
+     *
+     * @return bit 1 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldBidSizeChanged() {
+        return ((quoteIndicatorBitfield() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * 1: Ask Price has changed
+     *
+     * @return bit 2 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldAskPriceChanged() {
+        return ((quoteIndicatorBitfield() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * 1: Ask Size has changed
+     *
+     * @return bit 3 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldAskSizeChanged() {
+        return ((quoteIndicatorBitfield() >>> 3) & 1L) != 0L;
+    }
+
+    /**
+     * 1: PC Presence at Bid Price
+     *
+     * @return bit 4 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldPcPresenceAtBidPrice() {
+        return ((quoteIndicatorBitfield() >>> 4) & 1L) != 0L;
+    }
+
+    /**
+     * 1: PC Presence at Ask Price
+     *
+     * @return bit 5 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldPcPresenceAtAskPrice() {
+        return ((quoteIndicatorBitfield() >>> 5) & 1L) != 0L;
+    }
+
+    /**
+     * 1: Implied Bid present on Top of Book
+     *
+     * @return bit 6 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldImpliedBidOnTopOfBook() {
+        return ((quoteIndicatorBitfield() >>> 6) & 1L) != 0L;
+    }
+
+    /**
+     * 1: Implied Ask present on Top of Book
+     *
+     * @return bit 7 of {@link #quoteIndicatorBitfield()}
+     */
+    public boolean quoteIndicatorBitfieldImpliedAskOnTopOfBook() {
+        return ((quoteIndicatorBitfield() >>> 7) & 1L) != 0L;
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Best Price of the option (including Legging Price if any).
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_SHORT_DECIMALS
+     */
+    public int priceShort() {
+        return Codec.getShortLE(buffer, offset + PRICE_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Number of option contracts represented at that Price.
+     *
+     * @return the value
+     */
+    public int sizeShort() {
+        return Codec.getShortLE(buffer, offset + SIZE_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Number of option contracts represented by Public Customer orders on this side and at that Price.
+     *
+     * @return the value
+     */
+    public int customerSizeShort() {
+        return Codec.getShortLE(buffer, offset + CUSTOMER_SIZE_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Number of orders present at that Price for the above Side.
+     *
+     * @return the value
+     */
+    public int numberOfOrdersShort() {
+        return Codec.getShortLE(buffer, offset + NUMBER_OF_ORDERS_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("productId=").append(productId());
+        Status status = status();
+        if (status == null) {
+            builder.append(", status=").append(statusRaw());
+        }
+        else {
+            builder.append(", status=").append(status.name());
+        }
+        builder.append(", quoteIndicatorBitfield=").append(quoteIndicatorBitfield());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", priceShort=").append(priceShort());
+        builder.append(", sizeShort=").append(sizeShort());
+        builder.append(", customerSizeShort=").append(customerSizeShort());
+        builder.append(", numberOfOrdersShort=").append(numberOfOrdersShort());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,17 +1,24 @@
 package omi.flyweights.eurex.t7.eobi.fbe.v14_0.dispatch;
 
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.AddFlexibleInstrument;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.AddScaledSimpleInstrument;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.AuctionBbo;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.AuctionClearingPrice;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.CrossRequest;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.ExecutionSummary;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.FullOrderExecution;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.Heartbeat;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.InstrumentStateChange;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.OrderAdd;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.OrderDelete;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.OrderMassDelete;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.OrderModify;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.OrderModifySamePrio;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.PartialOrderExecution;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.ProductStateChange;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.ProductSummary;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.QuoteRequest;
+import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.SnapshotOrder;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.TesTradeReport;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.TopOfBook;
 import omi.flyweights.eurex.t7.eobi.fbe.v14_0.messages.application.TradeReport;
@@ -28,11 +35,15 @@ public final class PayloadDecoder {
 
     private final AddFlexibleInstrument addFlexibleInstrument = new AddFlexibleInstrument();
 
+    private final AddScaledSimpleInstrument addScaledSimpleInstrument = new AddScaledSimpleInstrument();
+
     private final AuctionBbo auctionBbo = new AuctionBbo();
 
     private final AuctionClearingPrice auctionClearingPrice = new AuctionClearingPrice();
 
     private final CrossRequest crossRequest = new CrossRequest();
+
+    private final ExecutionSummary executionSummary = new ExecutionSummary();
 
     private final FullOrderExecution fullOrderExecution = new FullOrderExecution();
 
@@ -40,7 +51,15 @@ public final class PayloadDecoder {
 
     private final InstrumentStateChange instrumentStateChange = new InstrumentStateChange();
 
+    private final OrderAdd orderAdd = new OrderAdd();
+
+    private final OrderDelete orderDelete = new OrderDelete();
+
     private final OrderMassDelete orderMassDelete = new OrderMassDelete();
+
+    private final OrderModify orderModify = new OrderModify();
+
+    private final OrderModifySamePrio orderModifySamePrio = new OrderModifySamePrio();
 
     private final PartialOrderExecution partialOrderExecution = new PartialOrderExecution();
 
@@ -49,6 +68,8 @@ public final class PayloadDecoder {
     private final ProductSummary productSummary = new ProductSummary();
 
     private final QuoteRequest quoteRequest = new QuoteRequest();
+
+    private final SnapshotOrder snapshotOrder = new SnapshotOrder();
 
     private final TesTradeReport tesTradeReport = new TesTradeReport();
 
@@ -77,6 +98,10 @@ public final class PayloadDecoder {
             addFlexibleInstrument.wrap(buffer, offset, end);
             return addFlexibleInstrument;
         }
+        if (templateId == 13402L) {
+            addScaledSimpleInstrument.wrap(buffer, offset, end);
+            return addScaledSimpleInstrument;
+        }
         if (templateId == 13500L) {
             auctionBbo.wrap(buffer, offset, end);
             return auctionBbo;
@@ -88,6 +113,10 @@ public final class PayloadDecoder {
         if (templateId == 13502L) {
             crossRequest.wrap(buffer, offset, end);
             return crossRequest;
+        }
+        if (templateId == 13202L) {
+            executionSummary.wrap(buffer, offset, end);
+            return executionSummary;
         }
         if (templateId == 13104L) {
             fullOrderExecution.wrap(buffer, offset, end);
@@ -101,9 +130,25 @@ public final class PayloadDecoder {
             instrumentStateChange.wrap(buffer, offset, end);
             return instrumentStateChange;
         }
+        if (templateId == 13100L) {
+            orderAdd.wrap(buffer, offset, end);
+            return orderAdd;
+        }
+        if (templateId == 13102L) {
+            orderDelete.wrap(buffer, offset, end);
+            return orderDelete;
+        }
         if (templateId == 13103L) {
             orderMassDelete.wrap(buffer, offset, end);
             return orderMassDelete;
+        }
+        if (templateId == 13101L) {
+            orderModify.wrap(buffer, offset, end);
+            return orderModify;
+        }
+        if (templateId == 13106L) {
+            orderModifySamePrio.wrap(buffer, offset, end);
+            return orderModifySamePrio;
         }
         if (templateId == 13105L) {
             partialOrderExecution.wrap(buffer, offset, end);
@@ -120,6 +165,10 @@ public final class PayloadDecoder {
         if (templateId == 13503L) {
             quoteRequest.wrap(buffer, offset, end);
             return quoteRequest;
+        }
+        if (templateId == 13602L) {
+            snapshotOrder.wrap(buffer, offset, end);
+            return snapshotOrder;
         }
         if (templateId == 13203L) {
             tesTradeReport.wrap(buffer, offset, end);

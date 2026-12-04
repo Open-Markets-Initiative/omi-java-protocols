@@ -1,0 +1,110 @@
+package omi.memx.memxoptions.memo.sbe.v1_7.enums;
+
+import java.util.Optional;
+
+/**
+ * Identifies the type or role of the NestedPartyID (524) specified. 3.3.9 Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 15 This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum NestedPartyRole {
+
+    /**
+     * ExecutingFirmId
+     */
+    EXECUTING_FIRM_ID((short) 1, "ExecutingFirmId"),
+
+    /**
+     * ActionableIdentifier
+     */
+    ACTIONABLE_IDENTIFIER((short) 3, "ActionableIdentifier"),
+
+    /**
+     * GiveUpClearingFirm
+     */
+    GIVE_UP_CLEARING_FIRM((short) 14, "GiveUpClearingFirm"),
+
+    /**
+     * ContraEFID
+     */
+    CONTRA_EFID((short) 17, "ContraEFID"),
+
+    /**
+     * ContraGiveUp
+     */
+    CONTRA_GIVE_UP((short) 18, "ContraGiveUp"),
+
+    /**
+     * OptionalOCCData
+     */
+    OPTIONAL_OCC_DATA((short) 24, "OptionalOCCData"),
+
+    /**
+     * ContraMMSubAccount
+     */
+    CONTRA_MM_SUB_ACCOUNT((short) 37, "ContraMMSubAccount"),
+
+    /**
+     * CMTA
+     */
+    CMTA((short) 40, "CMTA"),
+
+    /**
+     * ContraCMTA
+     */
+    CONTRA_CMTA((short) 41, "ContraCMTA"),
+
+    /**
+     * MarketMakerSubAccount
+     */
+    MARKET_MAKER_SUB_ACCOUNT((short) 66, "MarketMakerSubAccount");
+
+    private final short wire;
+
+    private final String description;
+
+    NestedPartyRole(short wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<NestedPartyRole> fromWire(short wire) {
+        return switch (wire) {
+            case 1 -> Optional.of(EXECUTING_FIRM_ID);
+            case 3 -> Optional.of(ACTIONABLE_IDENTIFIER);
+            case 14 -> Optional.of(GIVE_UP_CLEARING_FIRM);
+            case 17 -> Optional.of(CONTRA_EFID);
+            case 18 -> Optional.of(CONTRA_GIVE_UP);
+            case 24 -> Optional.of(OPTIONAL_OCC_DATA);
+            case 37 -> Optional.of(CONTRA_MM_SUB_ACCOUNT);
+            case 40 -> Optional.of(CMTA);
+            case 41 -> Optional.of(CONTRA_CMTA);
+            case 66 -> Optional.of(MARKET_MAKER_SUB_ACCOUNT);
+            default -> Optional.empty();
+        };
+    }
+}

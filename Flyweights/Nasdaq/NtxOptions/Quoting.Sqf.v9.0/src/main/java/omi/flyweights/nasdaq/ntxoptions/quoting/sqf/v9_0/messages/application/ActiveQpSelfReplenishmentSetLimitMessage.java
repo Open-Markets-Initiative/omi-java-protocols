@@ -1,0 +1,124 @@
+package omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.messages.application;
+
+import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Flyweight;
+import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Message;
+import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.TextView;
+
+/**
+ * Represents the ActiveQpSelfReplenishmentSetLimitMessage message from the Quoting protocol.
+ *
+ * <p>
+ * ActiveQP/Self-Replenishment Set Limit Message: sets the contract limit for self-replenishment purge.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ActiveQpSelfReplenishmentSetLimitMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Active Qp Self Replenishment Set Limit Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 29;
+
+    /**
+     * Where {@link #badge()} starts, from the message's start.
+     */
+    public static final int BADGE_OFFSET = 0;
+
+    /**
+     * Where {@link #messageId()} starts, from the message's start.
+     */
+    public static final int MESSAGE_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #underlyingSymbol()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_SYMBOL_OFFSET = 12;
+
+    /**
+     * Where {@link #setValue()} starts, from the message's start.
+     */
+    public static final int SET_VALUE_OFFSET = 25;
+
+    private final TextView badgeView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView underlyingSymbolView = new TextView(13, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ActiveQpSelfReplenishmentSetLimitMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Participant identifier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView badge() {
+        return badgeView.wrap(buffer, offset + BADGE_OFFSET);
+    }
+
+    /**
+     * Message ID. Binary data type: any combination of bits.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long messageId() {
+        return Codec.getLongBE(buffer, offset + MESSAGE_ID_OFFSET);
+    }
+
+    /**
+     * Denotes the unique underlying stock symbol for the option symbol. Normally matches the stock symbol.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlyingSymbol() {
+        return underlyingSymbolView.wrap(buffer, offset + UNDERLYING_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Absolute value of new contract limit for self-replenishment purge
+     *
+     * @return the value
+     */
+    public long setValue() {
+        return Codec.getIntBE(buffer, offset + SET_VALUE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("badge=").append(badge());
+        builder.append(", messageId=").append(Long.toUnsignedString(messageId()));
+        builder.append(", underlyingSymbol=").append(underlyingSymbol());
+        builder.append(", setValue=").append(setValue());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

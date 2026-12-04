@@ -6,6 +6,8 @@ import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.applicatio
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OptionsQuoteMessage;
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OptionsStatusMessage;
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OptionsTradeCancelMessage;
+import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OptionsTradeCorrectionMessage;
+import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OptionsTradeMessage;
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.OutrightSeriesSummaryMessage;
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.RefreshRequestMessage;
 import omi.flyweights.nyse.arcaoptions.topfeed.pillar.v1_2_c.messages.application.RequestResponseMessage;
@@ -54,7 +56,11 @@ public final class PayloadDecoder {
 
     private final OptionsQuoteMessage optionsQuoteMessage = new OptionsQuoteMessage();
 
+    private final OptionsTradeMessage optionsTradeMessage = new OptionsTradeMessage();
+
     private final OptionsTradeCancelMessage optionsTradeCancelMessage = new OptionsTradeCancelMessage();
+
+    private final OptionsTradeCorrectionMessage optionsTradeCorrectionMessage = new OptionsTradeCorrectionMessage();
 
     private final OptionsImbalanceMessage optionsImbalanceMessage = new OptionsImbalanceMessage();
 
@@ -131,9 +137,17 @@ public final class PayloadDecoder {
             optionsQuoteMessage.wrap(buffer, offset, end);
             return optionsQuoteMessage;
         }
+        if (messageType == 320L) {
+            optionsTradeMessage.wrap(buffer, offset, end);
+            return optionsTradeMessage;
+        }
         if (messageType == 321L) {
             optionsTradeCancelMessage.wrap(buffer, offset, end);
             return optionsTradeCancelMessage;
+        }
+        if (messageType == 322L) {
+            optionsTradeCorrectionMessage.wrap(buffer, offset, end);
+            return optionsTradeCorrectionMessage;
         }
         if (messageType == 305L) {
             optionsImbalanceMessage.wrap(buffer, offset, end);

@@ -1,0 +1,74 @@
+package omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_2.enums;
+
+/**
+ * Code identifying this message type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum MessageType {
+
+    /**
+     * This is the message format that will be used to disseminate the "seconds" part of the timestamp that is applicable to all messages that are sent in the current second.
+     */
+    SYSTEM_TIME_MESSAGE('1'),
+
+    /**
+     * This is the message format that will be used to disseminate all Option series traded on Pearl for the current session.
+     */
+    SERIES_UPDATE_MESSAGE('P'),
+
+    /**
+     * This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.
+     */
+    SYSTEM_STATE_MESSAGE('S'),
+
+    /**
+     * This message format will be used to notify firms of changes to the trading status of all the options of an underlying.
+     */
+    UNDERLYING_TRADING_STATUS_NOTIFICATION_MESSAGE('H'),
+
+    /**
+     * This is the message format that will be used to disseminate Pearl Options Orders.
+     */
+    ORDER_MESSAGE('F'),
+
+    /**
+     * This is the message format that will be used to disseminate Order Close for Pearl Options Orders.
+     */
+    ORDER_CLOSE_MESSAGE('x');
+
+    private static final MessageType[] BY_WIRE = new MessageType[256];
+
+    static {
+        for (MessageType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    MessageType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MessageType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

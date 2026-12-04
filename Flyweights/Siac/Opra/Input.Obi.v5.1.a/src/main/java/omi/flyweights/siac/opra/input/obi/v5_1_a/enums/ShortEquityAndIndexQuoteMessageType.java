@@ -1,0 +1,99 @@
+package omi.flyweights.siac.opra.input.obi.v5_1_a.enums;
+
+/**
+ * Short Equity And Index Quote message type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ShortEquityAndIndexQuoteMessageType {
+
+    /**
+     * Regular Trading
+     */
+    REGULAR_TRADING(' '),
+
+    /**
+     * Non Firm Quote
+     */
+    NON_FIRM_QUOTE('F'),
+
+    /**
+     * Indicative Value
+     */
+    INDICATIVE_VALUE('I'),
+
+    /**
+     * Rotation
+     */
+    ROTATION('R'),
+
+    /**
+     * Trading Halted
+     */
+    TRADING_HALTED('T'),
+
+    /**
+     * Eligible For Automatic Execution
+     */
+    ELIGIBLE_FOR_AUTOMATIC_EXECUTION('A'),
+
+    /**
+     * Bid Contains Customer Trading Interest
+     */
+    BID_CONTAINS_CUSTOMER_TRADING_INTEREST('B'),
+
+    /**
+     * Offer Contains Customer Trading Interest
+     */
+    OFFER_CONTAINS_CUSTOMER_TRADING_INTEREST('O'),
+
+    /**
+     * Both Bid And Offer Contain Customer Trading Interest
+     */
+    BOTH_BID_AND_OFFER_CONTAIN_CUSTOMER_TRADING_INTEREST('C'),
+
+    /**
+     * Offer Side Of Quote Not Firm Bid Side Firm
+     */
+    OFFER_SIDE_OF_QUOTE_NOT_FIRM_BID_SIDE_FIRM('X'),
+
+    /**
+     * Bid Side Of Quote Not Firm Offer Side Firm
+     */
+    BID_SIDE_OF_QUOTE_NOT_FIRM_OFFER_SIDE_FIRM('Y');
+
+    private static final ShortEquityAndIndexQuoteMessageType[] BY_WIRE = new ShortEquityAndIndexQuoteMessageType[256];
+
+    static {
+        for (ShortEquityAndIndexQuoteMessageType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ShortEquityAndIndexQuoteMessageType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ShortEquityAndIndexQuoteMessageType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

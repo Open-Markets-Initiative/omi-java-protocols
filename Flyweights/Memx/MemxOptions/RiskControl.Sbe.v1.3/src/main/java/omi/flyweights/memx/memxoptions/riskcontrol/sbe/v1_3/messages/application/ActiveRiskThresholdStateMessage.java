@@ -1,0 +1,128 @@
+package omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_3.messages.application;
+
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_3.types.Codec;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_3.types.Flyweight;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_3.types.Message;
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_3.types.TextView;
+
+/**
+ * Represents the ActiveRiskThresholdStateMessage message from the RiskControl protocol.
+ *
+ * <p>
+ * ActiveRiskThresholdStateMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ActiveRiskThresholdStateMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Active Risk Threshold State Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 34;
+
+    /**
+     * Where {@link #clordidOptional()} starts, from the message's start.
+     */
+    public static final int CLORDID_OPTIONAL_OFFSET = 0;
+
+    /**
+     * Where {@link #underlier()} starts, from the message's start.
+     */
+    public static final int UNDERLIER_OFFSET = 20;
+
+    /**
+     * Where {@link #efid()} starts, from the message's start.
+     */
+    public static final int EFID_OFFSET = 26;
+
+    /**
+     * Where {@link #thresholdQuantity()} starts, from the message's start.
+     */
+    public static final int THRESHOLD_QUANTITY_OFFSET = 30;
+
+    private final TextView clordidOptionalView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView underlierView = new TextView(6, (byte) '\u0000', false, true);
+
+    private final TextView efidView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ActiveRiskThresholdStateMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * ClOrdID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clordidOptional() {
+        return clordidOptionalView.wrap(buffer, offset + CLORDID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * Underlier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlier() {
+        return underlierView.wrap(buffer, offset + UNDERLIER_OFFSET);
+    }
+
+    /**
+     * EFID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView efid() {
+        return efidView.wrap(buffer, offset + EFID_OFFSET);
+    }
+
+    /**
+     * ThresholdQuantity
+     *
+     * @return the value
+     */
+    public long thresholdQuantity() {
+        return Codec.getIntBE(buffer, offset + THRESHOLD_QUANTITY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clordidOptional=").append(clordidOptional());
+        builder.append(", underlier=").append(underlier());
+        builder.append(", efid=").append(efid());
+        builder.append(", thresholdQuantity=").append(thresholdQuantity());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

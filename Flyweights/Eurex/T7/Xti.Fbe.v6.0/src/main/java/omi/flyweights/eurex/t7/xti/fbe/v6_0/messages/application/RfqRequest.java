@@ -1,0 +1,239 @@
+package omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application;
+
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.enums.RfqPublishIndicator;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.enums.RfqRequesterDisclosureInstruction;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.enums.Side;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.types.Codec;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.types.Flyweight;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.types.Message;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.types.TextView;
+
+/**
+ * Represents the RfqRequest message from the Xti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RfqRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Rfq Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 42;
+
+    /**
+     * Where {@link #networkMsgId()} starts, from the message's start.
+     */
+    public static final int NETWORK_MSG_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #senderSubId()} starts, from the message's start.
+     */
+    public static final int SENDER_SUB_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 18;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 30;
+
+    /**
+     * Where {@link #rfqPublishIndicator()} starts, from the message's start.
+     */
+    public static final int RFQ_PUBLISH_INDICATOR_OFFSET = 34;
+
+    /**
+     * Where {@link #rfqRequesterDisclosureInstruction()} starts, from the message's start.
+     */
+    public static final int RFQ_REQUESTER_DISCLOSURE_INSTRUCTION_OFFSET = 35;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 36;
+
+    private final TextView networkMsgIdView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RfqRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView networkMsgId() {
+        return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Msg Seq Num
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sender Sub Id
+     *
+     * @return the value
+     */
+    public long senderSubId() {
+        return Codec.getIntLE(buffer, offset + SENDER_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Security Id
+     *
+     * @return the value
+     */
+    public long securityId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Order Qty
+     *
+     * @return the value
+     */
+    public int orderQty() {
+        return Codec.getIntLE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    /**
+     * Rfq Publish Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #rfqPublishIndicatorRaw()}
+     */
+    public RfqPublishIndicator rfqPublishIndicator() {
+        return RfqPublishIndicator.get(rfqPublishIndicatorRaw());
+    }
+
+    /**
+     * Rfq Publish Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short rfqPublishIndicatorRaw() {
+        return (short) (buffer.getByte(offset + RFQ_PUBLISH_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Rfq Requester Disclosure Instruction
+     *
+     * @return the value, or null when the protocol declares none for {@link #rfqRequesterDisclosureInstructionRaw()}
+     */
+    public RfqRequesterDisclosureInstruction rfqRequesterDisclosureInstruction() {
+        return RfqRequesterDisclosureInstruction.get(rfqRequesterDisclosureInstructionRaw());
+    }
+
+    /**
+     * Rfq Requester Disclosure Instruction
+     *
+     * @return the value as it was sent
+     */
+    public short rfqRequesterDisclosureInstructionRaw() {
+        return (short) (buffer.getByte(offset + RFQ_REQUESTER_DISCLOSURE_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("networkMsgId=").append(networkMsgId());
+        builder.append(", msgSeqNum=").append(msgSeqNum());
+        builder.append(", senderSubId=").append(senderSubId());
+        builder.append(", securityId=").append(securityId());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        builder.append(", orderQty=").append(orderQty());
+        RfqPublishIndicator rfqPublishIndicator = rfqPublishIndicator();
+        if (rfqPublishIndicator == null) {
+            builder.append(", rfqPublishIndicator=").append(rfqPublishIndicatorRaw());
+        }
+        else {
+            builder.append(", rfqPublishIndicator=").append(rfqPublishIndicator.name());
+        }
+        RfqRequesterDisclosureInstruction rfqRequesterDisclosureInstruction = rfqRequesterDisclosureInstruction();
+        if (rfqRequesterDisclosureInstruction == null) {
+            builder.append(", rfqRequesterDisclosureInstruction=").append(rfqRequesterDisclosureInstructionRaw());
+        }
+        else {
+            builder.append(", rfqRequesterDisclosureInstruction=").append(rfqRequesterDisclosureInstruction.name());
+        }
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

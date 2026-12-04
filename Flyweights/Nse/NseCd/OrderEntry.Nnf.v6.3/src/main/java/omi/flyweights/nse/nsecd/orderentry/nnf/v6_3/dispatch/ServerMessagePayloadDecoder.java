@@ -1,5 +1,6 @@
 package omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.dispatch;
 
+import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.BcastAssetMstrChgMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.BoxSignOffMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.BoxSignOnRequestOutMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.ColUserStatusChangeOutMessage;
@@ -10,6 +11,8 @@ import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.ResetUs
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.SecureBoxRegistrationReMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.SpreadOrderLogReportMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.SpreadTradeReportMessage;
+import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.TradeCancelOutMessage;
+import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.TradeErrorMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.UpdateLocaldbHeaderMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.UpdateLocaldbTrailerMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.UserAddrUnlockApproveOutMessage;
@@ -32,6 +35,10 @@ public final class ServerMessagePayloadDecoder {
 
     private final SpreadTradeReportMessage spreadTradeReportMessage = new SpreadTradeReportMessage();
 
+    private final TradeErrorMessage tradeErrorMessage = new TradeErrorMessage();
+
+    private final TradeCancelOutMessage tradeCancelOutMessage = new TradeCancelOutMessage();
+
     private final ErrorResponseOutMessage errorResponseOutMessage = new ErrorResponseOutMessage();
 
     private final GrResponseMessage grResponseMessage = new GrResponseMessage();
@@ -49,6 +56,8 @@ public final class ServerMessagePayloadDecoder {
     private final UpdateLocaldbHeaderMessage updateLocaldbHeaderMessage = new UpdateLocaldbHeaderMessage();
 
     private final UpdateLocaldbTrailerMessage updateLocaldbTrailerMessage = new UpdateLocaldbTrailerMessage();
+
+    private final BcastAssetMstrChgMessage bcastAssetMstrChgMessage = new BcastAssetMstrChgMessage();
 
     private final BoxSignOnRequestOutMessage boxSignOnRequestOutMessage = new BoxSignOnRequestOutMessage();
 
@@ -85,6 +94,14 @@ public final class ServerMessagePayloadDecoder {
             spreadTradeReportMessage.wrap(buffer, offset, end);
             return spreadTradeReportMessage;
         }
+        if (transactionCode == 2223L) {
+            tradeErrorMessage.wrap(buffer, offset, end);
+            return tradeErrorMessage;
+        }
+        if (transactionCode == 5441L) {
+            tradeCancelOutMessage.wrap(buffer, offset, end);
+            return tradeCancelOutMessage;
+        }
         if (transactionCode == 2302L) {
             errorResponseOutMessage.wrap(buffer, offset, end);
             return errorResponseOutMessage;
@@ -120,6 +137,10 @@ public final class ServerMessagePayloadDecoder {
         if (transactionCode == 7308L) {
             updateLocaldbTrailerMessage.wrap(buffer, offset, end);
             return updateLocaldbTrailerMessage;
+        }
+        if (transactionCode == 7325L) {
+            bcastAssetMstrChgMessage.wrap(buffer, offset, end);
+            return bcastAssetMstrChgMessage;
         }
         if (transactionCode == 23001L) {
             boxSignOnRequestOutMessage.wrap(buffer, offset, end);

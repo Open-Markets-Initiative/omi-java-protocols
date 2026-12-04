@@ -1,0 +1,110 @@
+package omi.flyweights.nasdaq.gemxoptions.quoting.sqf.v9_0.groups;
+
+import omi.flyweights.nasdaq.gemxoptions.quoting.sqf.v9_0.enums.LegSide;
+import omi.flyweights.nasdaq.gemxoptions.quoting.sqf.v9_0.types.Codec;
+import omi.flyweights.nasdaq.gemxoptions.quoting.sqf.v9_0.types.Flyweight;
+
+/**
+ * One entry of Complex Legs.
+ *
+ * <p>
+ * Leg Definitions, Repeated Number Of Legs times
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class ComplexLegsEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 9;
+
+    /**
+     * Where {@link #legInstrumentId()} starts, from the entry's start.
+     */
+    public static final int LEG_INSTRUMENT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #legSide()} starts, from the entry's start.
+     */
+    public static final int LEG_SIDE_OFFSET = 4;
+
+    /**
+     * Where {@link #legRatio()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_OFFSET = 5;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public ComplexLegsEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Leg Instrument ID, 0 (zero) for stock leg
+     *
+     * @return the value
+     */
+    public long legInstrumentId() {
+        return Codec.getIntBE(buffer, offset + LEG_INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * B=Buy side sweep (Leg), S=Sell side sweep (Leg)
+     *
+     * @return the value, or null when the protocol declares none for {@link #legSideRaw()}
+     */
+    public LegSide legSide() {
+        return LegSide.get(legSideRaw());
+    }
+
+    /**
+     * B=Buy side sweep (Leg), S=Sell side sweep (Leg)
+     *
+     * @return the value as it was sent
+     */
+    public char legSideRaw() {
+        return (char) (buffer.getByte(offset + LEG_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Strategy Leg Ratio
+     *
+     * @return the value
+     */
+    public long legRatio() {
+        return Codec.getIntBE(buffer, offset + LEG_RATIO_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("legInstrumentId=").append(legInstrumentId());
+        LegSide legSide = legSide();
+        if (legSide == null) {
+            builder.append(", legSide=").append(legSideRaw());
+        }
+        else {
+            builder.append(", legSide=").append(legSide.name());
+        }
+        builder.append(", legRatio=").append(legRatio());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -5,7 +5,9 @@
 
 | Division | [Protocol][Omi.Finra.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Finra.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [FinraOrf][FinraOrf.Exchange] | [Tdds][Finra.FinraOrf.Tdds] | [Dfi][Omi.Encoding.Dfi] | [2.0][Finra.FinraOrf.Tdds.Dfi.v2.0.Parser] | 9/24/2018 | 18,458 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Finra.FinraOrf.Tdds.Dfi.v2.0.Url] - [pdf][Finra.FinraOrf.Tdds.Dfi.v2.0.Pdf] |
 | [FinraOrf][FinraOrf.Exchange] | [Tdds][Finra.FinraOrf.Tdds] | [Dfi][Omi.Encoding.Dfi] | [2.1][Finra.FinraOrf.Tdds.Dfi.v2.1.Parser] | 5/10/2022 | 18,359 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Finra.FinraOrf.Tdds.Dfi.v2.1.Url] - [pdf][Finra.FinraOrf.Tdds.Dfi.v2.1.Pdf] |
+| [FinraOtc][FinraOtc.Exchange] | [Bbds][Finra.FinraOtc.Bbds] | [Dfi][Omi.Encoding.Dfi] | [2018.1A][Finra.FinraOtc.Bbds.Dfi.v2018.1A.Parser] | 5/14/2018 | 14,043 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Finra.FinraOtc.Bbds.Dfi.v2018.1A.Url] - [pdf][Finra.FinraOtc.Bbds.Dfi.v2018.1A.Pdf] |
 
 
 <p align="center"><a href="https://www.finra.org" title="Financial Industry Regulatory Authority Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/finra" title="Financial Industry Regulatory Authority on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Financial_Industry_Regulatory_Authority" title="Financial Industry Regulatory Authority on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>
@@ -29,8 +31,16 @@
 [Omi.Finra.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Finra/Specifications "Finra Specifications Directory"
 [Omi.Encoding.Dfi]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Dfi.md "Dfi Encoding"
 [FinraOrf.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Finra/FinraOrf "Finra ORF"
+[FinraOtc.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Finra/FinraOtc "Finra OTC"
 [Finra.FinraOrf.Tdds]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Finra/Protocols/FinraOrf/Tdds.md "Trade Data Dissemination Service"
+[Finra.FinraOtc.Bbds]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Finra/Protocols/FinraOtc/Bbds.md "Bulletin Board Dissemination Service"
 
+[Finra.FinraOrf.Tdds.Dfi.v2.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Finra/FinraOrf/Tdds.Dfi.v2.0 "Finra FinraOrf Tdds Dfi v2.0 Java Parser"
+[Finra.FinraOrf.Tdds.Dfi.v2.0.Url]: https://www.finra.org/filing-reporting/orf/orf-forms-and-documentation "Financial Industry Regulatory Authority 2.0 Url"
+[Finra.FinraOrf.Tdds.Dfi.v2.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Finra/Specifications/Orf/Finra.FinraOrf.Tdds.Dfi.v2.0.pdf "Financial Industry Regulatory Authority 2.0 Pdf"
 [Finra.FinraOrf.Tdds.Dfi.v2.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Finra/FinraOrf/Tdds.Dfi.v2.1 "Finra FinraOrf Tdds Dfi v2.1 Java Parser"
 [Finra.FinraOrf.Tdds.Dfi.v2.1.Url]: https://www.finra.org/filing-reporting/orf/orf-forms-and-documentation "Financial Industry Regulatory Authority 2.1 Url"
 [Finra.FinraOrf.Tdds.Dfi.v2.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Finra/Specifications/Orf/Finra.FinraOrf.Tdds.Dfi.v2.1.pdf "Financial Industry Regulatory Authority 2.1 Pdf"
+[Finra.FinraOtc.Bbds.Dfi.v2018.1A.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Finra/FinraOtc/Bbds.Dfi.v2018.1A "Finra FinraOtc Bbds Dfi v2018.1A Java Parser"
+[Finra.FinraOtc.Bbds.Dfi.v2018.1A.Url]: https://www.finra.org/filing-reporting/otcbb/otcbb-forms-documentation "Financial Industry Regulatory Authority 2018.1A Url"
+[Finra.FinraOtc.Bbds.Dfi.v2018.1A.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Finra/Specifications/Otc/Finra.FinraOtc.Bbds.Dfi.v2018.1A.pdf "Financial Industry Regulatory Authority 2018.1A Pdf"

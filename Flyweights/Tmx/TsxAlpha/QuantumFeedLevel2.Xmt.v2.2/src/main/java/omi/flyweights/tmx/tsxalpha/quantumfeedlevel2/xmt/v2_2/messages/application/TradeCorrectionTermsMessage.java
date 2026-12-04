@@ -1,0 +1,304 @@
+package omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.messages.application;
+
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.enums.CrossType;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.enums.InitiatedBy;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.enums.SettlementTerms;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.types.Codec;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.types.Flyweight;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.types.Message;
+import omi.flyweights.tmx.tsxalpha.quantumfeedlevel2.xmt.v2_2.types.TextView;
+
+/**
+ * Represents the TradeCorrectionTermsMessage message from the QuantumFeedLevel2 protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeCorrectionTermsMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Correction Terms Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 55;
+
+    /**
+     * Where {@link #symbol()} starts, from the message's start.
+     */
+    public static final int SYMBOL_OFFSET = 0;
+
+    /**
+     * Where {@link #tradeNumber()} starts, from the message's start.
+     */
+    public static final int TRADE_NUMBER_OFFSET = 12;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 16;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #volume()} starts, from the message's start.
+     */
+    public static final int VOLUME_OFFSET = 24;
+
+    /**
+     * Where {@link #buyBrokerNumber()} starts, from the message's start.
+     */
+    public static final int BUY_BROKER_NUMBER_OFFSET = 28;
+
+    /**
+     * Where {@link #sellBrokerNumber()} starts, from the message's start.
+     */
+    public static final int SELL_BROKER_NUMBER_OFFSET = 30;
+
+    /**
+     * Where {@link #initiatedBy()} starts, from the message's start.
+     */
+    public static final int INITIATED_BY_OFFSET = 32;
+
+    /**
+     * Where {@link #origTradeNumber()} starts, from the message's start.
+     */
+    public static final int ORIG_TRADE_NUMBER_OFFSET = 33;
+
+    /**
+     * Where {@link #tradeTimeStamp()} starts, from the message's start.
+     */
+    public static final int TRADE_TIME_STAMP_OFFSET = 37;
+
+    /**
+     * Where {@link #settlementTerms()} starts, from the message's start.
+     */
+    public static final int SETTLEMENT_TERMS_OFFSET = 41;
+
+    /**
+     * Where {@link #settlementDate()} starts, from the message's start.
+     */
+    public static final int SETTLEMENT_DATE_OFFSET = 42;
+
+    /**
+     * Where {@link #crossType()} starts, from the message's start.
+     */
+    public static final int CROSS_TYPE_OFFSET = 46;
+
+    /**
+     * Where {@link #tradingSystemTimeStamp()} starts, from the message's start.
+     */
+    public static final int TRADING_SYSTEM_TIME_STAMP_OFFSET = 47;
+
+    private final TextView symbolView = new TextView(12, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeCorrectionTermsMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * A Unique Alphanumeric Identifier For A Security
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbol() {
+        return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Unique Identifier Assigned To Each Trade On A Per Stock Basis
+     *
+     * @return the value
+     */
+    public long tradeNumber() {
+        return Codec.getIntLE(buffer, offset + TRADE_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Price In A Valid Currency
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * The Quantity Of Shares For An Order Or Fill
+     *
+     * @return the value
+     */
+    public long volume() {
+        return Codec.getIntLE(buffer, offset + VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * An Exchange Assigned Public Number Uniquely Identifying A Partici Pating Organization Associated With A Buy Order
+     *
+     * @return the value
+     */
+    public int buyBrokerNumber() {
+        return Codec.getShortLE(buffer, offset + BUY_BROKER_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * An Exchange Assigned Number Uniquely Identifying A Participating Organ Ization Associated With A Sell Order
+     *
+     * @return the value
+     */
+    public int sellBrokerNumber() {
+        return Codec.getShortLE(buffer, offset + SELL_BROKER_NUMBER_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Indicates Which Side Initiated The Trade Correction
+     *
+     * @return the value, or null when the protocol declares none for {@link #initiatedByRaw()}
+     */
+    public InitiatedBy initiatedBy() {
+        return InitiatedBy.get(initiatedByRaw());
+    }
+
+    /**
+     * Indicates Which Side Initiated The Trade Correction
+     *
+     * @return the value as it was sent
+     */
+    public char initiatedByRaw() {
+        return (char) (buffer.getByte(offset + INITIATED_BY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Used With Trade Corrections To Reference Previously Reported Executions
+     *
+     * @return the value
+     */
+    public long origTradeNumber() {
+        return Codec.getIntLE(buffer, offset + ORIG_TRADE_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Time At Which The Trade Occurred Manually Set When A Trade Is Added
+     *
+     * @return the value
+     */
+    public long tradeTimeStamp() {
+        return Codec.getIntLE(buffer, offset + TRADE_TIME_STAMP_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Settlement Terms Associated With The Order
+     *
+     * @return the value, or null when the protocol declares none for {@link #settlementTermsRaw()}
+     */
+    public SettlementTerms settlementTerms() {
+        return SettlementTerms.get(settlementTermsRaw());
+    }
+
+    /**
+     * Settlement Terms Associated With The Order
+     *
+     * @return the value as it was sent
+     */
+    public char settlementTermsRaw() {
+        return (char) (buffer.getByte(offset + SETTLEMENT_TERMS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Settlement Date Associated With The Order
+     *
+     * @return the value
+     */
+    public long settlementDate() {
+        return Codec.getIntLE(buffer, offset + SETTLEMENT_DATE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Type Of Crosses Originating From A Participating Organization Between Managed Accounts That Have The Same Manager
+     *
+     * @return the value, or null when the protocol declares none for {@link #crossTypeRaw()}
+     */
+    public CrossType crossType() {
+        return CrossType.get(crossTypeRaw());
+    }
+
+    /**
+     * Type Of Crosses Originating From A Participating Organization Between Managed Accounts That Have The Same Manager
+     *
+     * @return the value as it was sent
+     */
+    public char crossTypeRaw() {
+        return (char) (buffer.getByte(offset + CROSS_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The Time At Which The Event Being Reported Occurred In The Trading Engine
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long tradingSystemTimeStamp() {
+        return Codec.getLongLE(buffer, offset + TRADING_SYSTEM_TIME_STAMP_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("symbol=").append(symbol());
+        builder.append(", tradeNumber=").append(tradeNumber());
+        builder.append(", price=").append(Long.toUnsignedString(price()));
+        builder.append(", volume=").append(volume());
+        builder.append(", buyBrokerNumber=").append(buyBrokerNumber());
+        builder.append(", sellBrokerNumber=").append(sellBrokerNumber());
+        InitiatedBy initiatedBy = initiatedBy();
+        if (initiatedBy == null) {
+            builder.append(", initiatedBy=").append(initiatedByRaw());
+        }
+        else {
+            builder.append(", initiatedBy=").append(initiatedBy.name());
+        }
+        builder.append(", origTradeNumber=").append(origTradeNumber());
+        builder.append(", tradeTimeStamp=").append(tradeTimeStamp());
+        SettlementTerms settlementTerms = settlementTerms();
+        if (settlementTerms == null) {
+            builder.append(", settlementTerms=").append(settlementTermsRaw());
+        }
+        else {
+            builder.append(", settlementTerms=").append(settlementTerms.name());
+        }
+        builder.append(", settlementDate=").append(settlementDate());
+        CrossType crossType = crossType();
+        if (crossType == null) {
+            builder.append(", crossType=").append(crossTypeRaw());
+        }
+        else {
+            builder.append(", crossType=").append(crossType.name());
+        }
+        builder.append(", tradingSystemTimeStamp=").append(tradingSystemTimeStamp());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

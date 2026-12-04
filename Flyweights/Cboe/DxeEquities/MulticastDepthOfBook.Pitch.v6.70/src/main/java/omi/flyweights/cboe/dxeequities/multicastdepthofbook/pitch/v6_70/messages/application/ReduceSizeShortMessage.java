@@ -1,0 +1,100 @@
+package omi.flyweights.cboe.dxeequities.multicastdepthofbook.pitch.v6_70.messages.application;
+
+import omi.flyweights.cboe.dxeequities.multicastdepthofbook.pitch.v6_70.types.Codec;
+import omi.flyweights.cboe.dxeequities.multicastdepthofbook.pitch.v6_70.types.Flyweight;
+import omi.flyweights.cboe.dxeequities.multicastdepthofbook.pitch.v6_70.types.Message;
+
+/**
+ * Represents the ReduceSizeShortMessage message from the MulticastDepthOfBook protocol.
+ *
+ * <p>
+ * Reduce Size messages are sent when a visible order on the Cboe book is partially reduced
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ReduceSizeShortMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Reduce Size Short Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 14;
+
+    /**
+     * Where {@link #timeOffset()} starts, from the message's start.
+     */
+    public static final int TIME_OFFSET_OFFSET = 0;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #cancelledSharesShort()} starts, from the message's start.
+     */
+    public static final int CANCELLED_SHARES_SHORT_OFFSET = 12;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ReduceSizeShortMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanosecond offset from last unit timestamp
+     *
+     * @return the value
+     */
+    public long timeOffset() {
+        return Codec.getIntLE(buffer, offset + TIME_OFFSET_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Day-specific identifier assigned to this order
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Number of shares cancelled
+     *
+     * @return the value
+     */
+    public int cancelledSharesShort() {
+        return Codec.getShortLE(buffer, offset + CANCELLED_SHARES_SHORT_OFFSET) & 0xFFFF;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timeOffset=").append(timeOffset());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", cancelledSharesShort=").append(cancelledSharesShort());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

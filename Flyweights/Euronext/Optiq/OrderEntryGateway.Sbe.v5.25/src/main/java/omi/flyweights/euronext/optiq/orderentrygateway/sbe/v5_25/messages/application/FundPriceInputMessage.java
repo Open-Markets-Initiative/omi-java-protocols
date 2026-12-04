@@ -1,0 +1,196 @@
+package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.messages.application;
+
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.enums.Emm;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.types.Codec;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.types.Flyweight;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.types.Message;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_25.types.TextView;
+
+/**
+ * Represents the FundPriceInputMessage message from the OrderEntryGateway protocol.
+ *
+ * <p>
+ * FundPriceInputMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class FundPriceInputMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Fund Price Input Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 42;
+
+    /**
+     * Where {@link #clMsgSeqNum()} starts, from the message's start.
+     */
+    public static final int CL_MSG_SEQ_NUM_OFFSET = 0;
+
+    /**
+     * Where {@link #firmId()} starts, from the message's start.
+     */
+    public static final int FIRM_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #sendingTime()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OFFSET = 12;
+
+    /**
+     * Where {@link #clientOrderId()} starts, from the message's start.
+     */
+    public static final int CLIENT_ORDER_ID_OFFSET = 20;
+
+    /**
+     * Where {@link #symbolIndex()} starts, from the message's start.
+     */
+    public static final int SYMBOL_INDEX_OFFSET = 28;
+
+    /**
+     * Where {@link #emm()} starts, from the message's start.
+     */
+    public static final int EMM_OFFSET = 32;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 33;
+
+    /**
+     * Where {@link #bypassIndicator()} starts, from the message's start.
+     */
+    public static final int BYPASS_INDICATOR_OFFSET = 41;
+
+    private final TextView firmIdView = new TextView(8, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public FundPriceInputMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * clMsgSeqNum
+     *
+     * @return the value
+     */
+    public long clMsgSeqNum() {
+        return Codec.getIntLE(buffer, offset + CL_MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * firmID
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView firmId() {
+        return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * sendingTime
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTime() {
+        return Codec.getLongLE(buffer, offset + SENDING_TIME_OFFSET);
+    }
+
+    /**
+     * clientOrderID
+     *
+     * @return the value
+     */
+    public long clientOrderId() {
+        return Codec.getLongLE(buffer, offset + CLIENT_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * symbolIndex
+     *
+     * @return the value
+     */
+    public long symbolIndex() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * eMM
+     *
+     * @return the value, or null when the protocol declares none for {@link #emmRaw()}
+     */
+    public Emm emm() {
+        return Emm.get(emmRaw());
+    }
+
+    /**
+     * eMM
+     *
+     * @return the value as it was sent
+     */
+    public short emmRaw() {
+        return (short) (buffer.getByte(offset + EMM_OFFSET) & 0xFF);
+    }
+
+    /**
+     * price
+     *
+     * @return the value
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * bypassIndicator
+     *
+     * @return the value
+     */
+    public short bypassIndicator() {
+        return (short) (buffer.getByte(offset + BYPASS_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clMsgSeqNum=").append(clMsgSeqNum());
+        builder.append(", firmId=").append(firmId());
+        builder.append(", sendingTime=").append(sendingTime());
+        builder.append(", clientOrderId=").append(clientOrderId());
+        builder.append(", symbolIndex=").append(symbolIndex());
+        Emm emm = emm();
+        if (emm == null) {
+            builder.append(", emm=").append(emmRaw());
+        }
+        else {
+            builder.append(", emm=").append(emm.name());
+        }
+        builder.append(", price=").append(price());
+        builder.append(", bypassIndicator=").append(bypassIndicator());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

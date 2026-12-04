@@ -8,8 +8,8 @@ Each top-level directory holds one kind of parser, with a directory for each org
 
 | Parser | Description | Protocols | Generated Lines |
 | --- | --- | ---: | ---: |
-| [Classes](Classes) | Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes. | 1,209 | 36,516,922 |
-| [Flyweights](Flyweights) | Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing. | 1,171 | 5,755,561 |
+| [Classes](Classes) | Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes. | 2,050 | 59,248,374 |
+| [Flyweights](Flyweights) | Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing. | 1,972 | 12,449,141 |
 
 ## Usage
 
@@ -28,8 +28,8 @@ gradle build -PomiProtocols=Flyweights/Iex,Classes/Nasdaq/NomOptions
 A single one builds by its project name: its identifier in lower case with each dot replaced by a hyphen, after its parser's prefix, if any:
 
 ```
-gradle :24x-24xequities-memoirdepthfeed-sbe-v1-3:build
-gradle :flyweights-24x-24xequities-memoirdepthfeed-sbe-v1-3:build
+gradle :24x-24xequities-memo-sbe-v1-13:build
+gradle :flyweights-24x-24xequities-memo-sbe-v1-13:build
 ```
 
 ## Development

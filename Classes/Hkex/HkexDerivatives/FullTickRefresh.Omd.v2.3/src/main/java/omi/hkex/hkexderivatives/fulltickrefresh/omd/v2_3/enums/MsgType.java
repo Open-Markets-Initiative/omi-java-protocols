@@ -1,0 +1,140 @@
+package omi.hkex.hkexderivatives.fulltickrefresh.omd.v2_3.enums;
+
+import java.util.Optional;
+
+/**
+ * Code identifying this message type
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum MsgType {
+
+    /**
+     * Generated when a new normal order is inserted into the order book.
+     */
+    ADD_ORDER(330, "Generated when a new normal order is inserted into the order book."),
+
+    /**
+     * Generated whenever there is an update on implied order at the given implied price.
+     */
+    AGGREGATE_IMPLIED_ORDER(337, "Generated whenever there is an update on implied order at the given implied price."),
+
+    /**
+     * The Calculated Opening Price (COP) message indicates an instrument's theoretical opening price during the pre-opening phases of the market prior to an auction
+     */
+    CALCULATED_OPENING_PRICE_MESSAGE(364, "The Calculated Opening Price (COP) message indicates an instrument's theoretical opening price during the pre-opening phases of the market prior to an auction"),
+
+    /**
+     * The Market Alert message is generated periodically to relay market announcements and alerts.
+     */
+    MARKET_ALERT_MESSAGE(323, "The Market Alert message is generated periodically to relay market announcements and alerts."),
+
+    /**
+     * Issued to show the Previous Day settlement price and open interest
+     */
+    OPEN_INTEREST_MESSAGE(366, "Issued to show the Previous Day settlement price and open interest"),
+
+    /**
+     * Describes individual commodities available from the OMD-D system
+     */
+    COMMODITY_DEFINITION(301, "Describes individual commodities available from the OMD-D system"),
+
+    /**
+     * Describes individual instrument classes available from the OMD-D system.
+     */
+    CLASS_DEFINITION(302, "Describes individual instrument classes available from the OMD-D system."),
+
+    /**
+     * Describes instrument static data.
+     */
+    INSTRUMENT_DEFINITION(303, "Describes instrument static data."),
+
+    /**
+     * Describes the composition of a combination instrument.
+     */
+    COMBINATION_DEFINITION(305, "Describes the composition of a combination instrument."),
+
+    /**
+     * RefreshComplete
+     */
+    REFRESH_COMPLETE(203, "RefreshComplete"),
+
+    /**
+     * Indicates the state of the Market, Instrument Type, or Class.
+     */
+    MARKET_STATUS(320, "Indicates the state of the Market, Instrument Type, or Class."),
+
+    /**
+     * Generated whenever there is a change to suspension indicator or instrument status.
+     */
+    INSTRUMENT_STATUS(321, "Generated whenever there is a change to suspension indicator or instrument status."),
+
+    /**
+     * Generated whenever a commodity and / or instrument class status changes.
+     */
+    COMMODITY_AND_CLASS_STATUS(322, "Generated whenever a commodity and / or instrument class status changes."),
+
+    /**
+     * Generated when VCM is triggered on a particular instrument.
+     */
+    VCM_TRIGGER(324, "Generated when VCM is triggered on a particular instrument."),
+
+    /**
+     * Generated when trading halt is triggered on a particular instrument class.
+     */
+    THM_TRIGGER(325, "Generated when trading halt is triggered on a particular instrument class.");
+
+    private final int wire;
+
+    private final String description;
+
+    MsgType(int wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<MsgType> fromWire(int wire) {
+        return switch (wire) {
+            case 330 -> Optional.of(ADD_ORDER);
+            case 337 -> Optional.of(AGGREGATE_IMPLIED_ORDER);
+            case 364 -> Optional.of(CALCULATED_OPENING_PRICE_MESSAGE);
+            case 323 -> Optional.of(MARKET_ALERT_MESSAGE);
+            case 366 -> Optional.of(OPEN_INTEREST_MESSAGE);
+            case 301 -> Optional.of(COMMODITY_DEFINITION);
+            case 302 -> Optional.of(CLASS_DEFINITION);
+            case 303 -> Optional.of(INSTRUMENT_DEFINITION);
+            case 305 -> Optional.of(COMBINATION_DEFINITION);
+            case 203 -> Optional.of(REFRESH_COMPLETE);
+            case 320 -> Optional.of(MARKET_STATUS);
+            case 321 -> Optional.of(INSTRUMENT_STATUS);
+            case 322 -> Optional.of(COMMODITY_AND_CLASS_STATUS);
+            case 324 -> Optional.of(VCM_TRIGGER);
+            case 325 -> Optional.of(THM_TRIGGER);
+            default -> Optional.empty();
+        };
+    }
+}

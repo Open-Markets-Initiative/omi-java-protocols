@@ -1,10 +1,14 @@
 package omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.dispatch;
 
+import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.BusinessRejectMessage;
+import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.ExecutionReportMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.LogonMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.LogonResponseMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.LogoutMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.MissedMessageRequestAckMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.MissedMessageRequestMessage;
+import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.OrderCancelRejectMessage;
+import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.RejectMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.SecurityDefinitionResponseMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.SystemStatusMessage;
@@ -36,7 +40,15 @@ public final class PayloadDecoder {
 
     private final SystemStatusMessage systemStatusMessage = new SystemStatusMessage();
 
+    private final ExecutionReportMessage executionReportMessage = new ExecutionReportMessage();
+
+    private final OrderCancelRejectMessage orderCancelRejectMessage = new OrderCancelRejectMessage();
+
+    private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
+
     private final SecurityDefinitionResponseMessage securityDefinitionResponseMessage = new SecurityDefinitionResponseMessage();
+
+    private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -80,9 +92,21 @@ public final class PayloadDecoder {
             case 'n':
                 systemStatusMessage.wrap(buffer, offset, end);
                 return systemStatusMessage;
+            case '8':
+                executionReportMessage.wrap(buffer, offset, end);
+                return executionReportMessage;
+            case '9':
+                orderCancelRejectMessage.wrap(buffer, offset, end);
+                return orderCancelRejectMessage;
+            case 'r':
+                orderMassCancelReportMessage.wrap(buffer, offset, end);
+                return orderMassCancelReportMessage;
             case 'R':
                 securityDefinitionResponseMessage.wrap(buffer, offset, end);
                 return securityDefinitionResponseMessage;
+            case 'j':
+                businessRejectMessage.wrap(buffer, offset, end);
+                return businessRejectMessage;
             default:
                 return null;
         }

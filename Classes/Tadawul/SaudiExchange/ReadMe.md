@@ -8,7 +8,9 @@ A division of [Saudi Exchange](..).
 | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Parser] | 4/3/2025 | 17,811 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Parser] | 4/3/2025 | 13,357 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Parser] | 4/3/2025 | 21,005 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
+| [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Parser] | 4/3/2025 | 21,648 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 | [OrderEntry][Tadawul.SaudiExchange.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [0.7][Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Parser] | 3/6/2026 | 14,557 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
@@ -35,9 +37,12 @@ A division of [Saudi Exchange](..).
 [Omi.Encoding.Ouch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ouch.md "Ouch Encoding"
 [SaudiExchange.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange "Saudi Exchange"
 [Tadawul.SaudiExchange.Basic]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tadawul/Protocols/SaudiExchange/Basic.md "Basic Itch"
+[Tadawul.SaudiExchange.News]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tadawul/Protocols/SaudiExchange/News.md "News Itch"
 [Tadawul.SaudiExchange.OrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tadawul/Protocols/SaudiExchange/OrderEntry.md "X-stream Ouch Order Entry"
 [Tadawul.SaudiExchange.TotalView]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tadawul/Protocols/SaudiExchange/TotalView.md "TotalView Itch"
 
 [Tadawul.SaudiExchange.Basic.Itch.v1.9.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange/Basic.Itch.v1.9 "Tadawul SaudiExchange Basic Itch v1.9 Java Parser"
+[Tadawul.SaudiExchange.News.Itch.v1.9.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange/News.Itch.v1.9 "Tadawul SaudiExchange News Itch v1.9 Java Parser"
 [Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange/OrderEntry.Ouch.v0.7 "Tadawul SaudiExchange OrderEntry Ouch v0.7 Java Parser"
 [Tadawul.SaudiExchange.TotalView.Itch.v1.9.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange/TotalView.Itch.v1.9 "Tadawul SaudiExchange TotalView Itch v1.9 Java Parser"
+[Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tadawul/SaudiExchange/TotalView.Itch.v1.9.Composite "Tadawul SaudiExchange TotalView Itch v1.9.Composite Java Parser"

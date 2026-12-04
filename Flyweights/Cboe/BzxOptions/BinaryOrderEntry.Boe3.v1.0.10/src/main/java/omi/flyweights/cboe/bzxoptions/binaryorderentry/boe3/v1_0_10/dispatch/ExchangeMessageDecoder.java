@@ -1,6 +1,7 @@
 package omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.dispatch;
 
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.CancelRejectedMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.CarriedRestatementMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.DoneForDayMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelAcknowledgmentMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.MassCancelRejectedMessage;
@@ -77,6 +78,8 @@ public final class ExchangeMessageDecoder {
     private final PurgeAcknowledgementMessage purgeAcknowledgementMessage = new PurgeAcknowledgementMessage();
 
     private final PurgeNotificationMessage purgeNotificationMessage = new PurgeNotificationMessage();
+
+    private final CarriedRestatementMessage carriedRestatementMessage = new CarriedRestatementMessage();
 
     private final DoneForDayMessage doneForDayMessage = new DoneForDayMessage();
 
@@ -184,6 +187,10 @@ public final class ExchangeMessageDecoder {
         if (exchangeMessageType == 2527L) {
             purgeNotificationMessage.wrap(buffer, offset, end);
             return purgeNotificationMessage;
+        }
+        if (exchangeMessageType == 2510L) {
+            carriedRestatementMessage.wrap(buffer, offset, end);
+            return carriedRestatementMessage;
         }
         if (exchangeMessageType == 2511L) {
             doneForDayMessage.wrap(buffer, offset, end);

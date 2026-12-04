@@ -23,6 +23,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `CollarGroup` | `messages.application` |  | 20 |
 | `CollarTableEntry` | `messages.application` |  | 54 |
 | `ExternalUnderlying` | `messages.application` |  | 113 |
+| `IndexPortfolioEntry` | `messages.application` |  | 59 |
 | `IndexSummary` | `messages.application` |  | 77 |
 | `IndexationTableEntry` | `messages.application` |  | 16 |
 | `Instrument` | `messages.application` |  | 699 |
@@ -31,11 +32,13 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `MarketStructure` | `messages.application` |  | 63 |
 | `News` | `messages.application` |  | 890 |
 | `OrderCollars` | `messages.application` |  | 45 |
+| `PositionReport` | `messages.application` |  | 40 |
 | `PriceUpdate` | `messages.application` |  | 31 |
 | `RealTimeIndex` | `messages.application` |  | 88 |
 | `TestEvent` | `messages.application` |  | 201 |
 | `TickTableEntry` | `messages.application` |  | 20 |
 | `TopPriceLevelUpdate` | `messages.application` |  | 23 |
+| `Trade` | `messages.application` |  | 178 |
 | `TradeCollars` | `messages.application` |  | 29 |
 | `TradingPhaseScheduleEntry` | `messages.application` |  | 40 |
 | `TradingSessionStatus` | `messages.application` |  | 13 |
@@ -45,11 +48,8 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Index Params: 'Index Underlyings' is not a field of fixed width and position, which is all Flyweights reads yet
-- Index Portfolio Entry: 'Public Product Identification' is not a field of fixed width and position, which is all Flyweights reads yet
-- Position Report: 'Public Product Identification' is not a field of fixed width and position, which is all Flyweights reads yet
 - Price Level Snapshot: 'Buy' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
-- Product Summary: 'Clob Instrument' is not a field of fixed width and position, which is all Flyweights reads yet
-- Trade: 'Public Product Identification' is not a field of fixed width and position, which is all Flyweights reads yet
+- Product Summary: two of its fields would both be read as 'instrumentId()' once its nested records are read in place
 - Week Plan: 'Weekdays' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 
 ## Build

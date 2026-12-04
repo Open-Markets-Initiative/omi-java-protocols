@@ -1,8 +1,11 @@
 package omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.dispatch;
 
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.CancelOrderMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.MassCancelOrderMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.ModifyOrderMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.NewComplexInstrumentMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.NewOrderMessage;
+import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.NewOrderShortMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.QuoteUpdateMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.QuoteUpdateShortMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_1_23.messages.application.ResetRiskMessage;
@@ -20,9 +23,15 @@ public final class FirmMessageDecoder {
 
     private final LoginRequestMessage loginRequestMessage = new LoginRequestMessage();
 
+    private final NewOrderMessage newOrderMessage = new NewOrderMessage();
+
+    private final NewOrderShortMessage newOrderShortMessage = new NewOrderShortMessage();
+
     private final NewComplexInstrumentMessage newComplexInstrumentMessage = new NewComplexInstrumentMessage();
 
     private final CancelOrderMessage cancelOrderMessage = new CancelOrderMessage();
+
+    private final MassCancelOrderMessage massCancelOrderMessage = new MassCancelOrderMessage();
 
     private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
 
@@ -53,6 +62,14 @@ public final class FirmMessageDecoder {
             loginRequestMessage.wrap(buffer, offset, end);
             return loginRequestMessage;
         }
+        if (firmMessageType == 2001L) {
+            newOrderMessage.wrap(buffer, offset, end);
+            return newOrderMessage;
+        }
+        if (firmMessageType == 2002L) {
+            newOrderShortMessage.wrap(buffer, offset, end);
+            return newOrderShortMessage;
+        }
         if (firmMessageType == 2005L) {
             newComplexInstrumentMessage.wrap(buffer, offset, end);
             return newComplexInstrumentMessage;
@@ -60,6 +77,10 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 2010L) {
             cancelOrderMessage.wrap(buffer, offset, end);
             return cancelOrderMessage;
+        }
+        if (firmMessageType == 2015L) {
+            massCancelOrderMessage.wrap(buffer, offset, end);
+            return massCancelOrderMessage;
         }
         if (firmMessageType == 2011L) {
             modifyOrderMessage.wrap(buffer, offset, end);

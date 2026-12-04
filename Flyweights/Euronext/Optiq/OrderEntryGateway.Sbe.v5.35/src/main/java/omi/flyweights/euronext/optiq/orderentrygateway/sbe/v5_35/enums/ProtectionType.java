@@ -1,0 +1,54 @@
+package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v5_35.enums;
+
+/**
+ * protectionType
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum ProtectionType {
+
+    /**
+     * Delta
+     */
+    DELTA((short) 1),
+
+    /**
+     * Volume
+     */
+    VOLUME((short) 2);
+
+    private static final ProtectionType[] BY_WIRE = new ProtectionType[256];
+
+    static {
+        for (ProtectionType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    ProtectionType(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ProtectionType get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

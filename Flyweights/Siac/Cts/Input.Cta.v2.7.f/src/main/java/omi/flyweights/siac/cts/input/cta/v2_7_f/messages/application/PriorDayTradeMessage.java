@@ -1,0 +1,329 @@
+package omi.flyweights.siac.cts.input.cta.v2_7_f.messages.application;
+
+import omi.flyweights.siac.cts.input.cta.v2_7_f.enums.InstrumentType;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.enums.ShortSaleRestrictionIndicator;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.enums.StopStockIndicator;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.enums.TradeReportingFacilityId;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.enums.TradeThroughExemptIndicator;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.types.Codec;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.types.Flyweight;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.types.Message;
+import omi.flyweights.siac.cts.input.cta.v2_7_f.types.TextView;
+
+/**
+ * Represents the PriorDayTradeMessage message from the Input protocol.
+ *
+ * <p>
+ * Reports a CTA eligible Equity, Local Issue or Bond transaction which occurred earlier than the current trading day and was not reported.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class PriorDayTradeMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Prior Day Trade Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 41;
+
+    /**
+     * Where {@link #securitySymbol()} starts, from the message's start.
+     */
+    public static final int SECURITY_SYMBOL_OFFSET = 0;
+
+    /**
+     * Where {@link #instrumentType()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_TYPE_OFFSET = 11;
+
+    /**
+     * Where {@link #saleCondition()} starts, from the message's start.
+     */
+    public static final int SALE_CONDITION_OFFSET = 12;
+
+    /**
+     * Where {@link #tradePrice()} starts, from the message's start.
+     */
+    public static final int TRADE_PRICE_OFFSET = 16;
+
+    /**
+     * The decimal places of {@link #tradePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int TRADE_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #tradeVolume()} starts, from the message's start.
+     */
+    public static final int TRADE_VOLUME_OFFSET = 24;
+
+    /**
+     * Where {@link #sellersSaleDays()} starts, from the message's start.
+     */
+    public static final int SELLERS_SALE_DAYS_OFFSET = 28;
+
+    /**
+     * Where {@link #stopStockIndicator()} starts, from the message's start.
+     */
+    public static final int STOP_STOCK_INDICATOR_OFFSET = 29;
+
+    /**
+     * Where {@link #tradeThroughExemptIndicator()} starts, from the message's start.
+     */
+    public static final int TRADE_THROUGH_EXEMPT_INDICATOR_OFFSET = 30;
+
+    /**
+     * Where {@link #shortSaleRestrictionIndicator()} starts, from the message's start.
+     */
+    public static final int SHORT_SALE_RESTRICTION_INDICATOR_OFFSET = 31;
+
+    /**
+     * Where {@link #tradeReportingFacilityId()} starts, from the message's start.
+     */
+    public static final int TRADE_REPORTING_FACILITY_ID_OFFSET = 32;
+
+    /**
+     * Where {@link #seconds()} starts, from the message's start.
+     */
+    public static final int SECONDS_OFFSET = 33;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 37;
+
+    private final TextView securitySymbolView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView saleConditionView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public PriorDayTradeMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Left justified, space-filled. Root symbol may be 1 to 6 characters with remaining characters available for possible suffixes
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securitySymbol() {
+        return securitySymbolView.wrap(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Identifies the instrument type relevant to the trade
+     *
+     * @return the value, or null when the protocol declares none for {@link #instrumentTypeRaw()}
+     */
+    public InstrumentType instrumentType() {
+        return InstrumentType.get(instrumentTypeRaw());
+    }
+
+    /**
+     * Identifies the instrument type relevant to the trade
+     *
+     * @return the value as it was sent
+     */
+    public char instrumentTypeRaw() {
+        return (char) (buffer.getByte(offset + INSTRUMENT_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sale Condition for Long-form messages. Four positional Category levels per Sale Condition table
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView saleCondition() {
+        return saleConditionView.wrap(buffer, offset + SALE_CONDITION_OFFSET);
+    }
+
+    /**
+     * Monetary value of an individual share at the time of the trade. Implied 6 decimal places. Optional set to zero
+     *
+     * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS
+     */
+    public long tradePrice() {
+        return Codec.getLongBE(buffer, offset + TRADE_PRICE_OFFSET);
+    }
+
+    /**
+     * Total number of shares traded in a single transaction for an individual security
+     *
+     * @return the value
+     */
+    public long tradeVolume() {
+        return Codec.getIntBE(buffer, offset + TRADE_VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of days that may elapse before delivery of the security. Allowed values 2 through 60. Optional set to zero
+     *
+     * @return the value
+     */
+    public short sellersSaleDays() {
+        return (short) (buffer.getByte(offset + SELLERS_SALE_DAYS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies whether a trade is considered a stop stock at the time of the trade
+     *
+     * @return the value, or null when the protocol declares none for {@link #stopStockIndicatorRaw()}
+     */
+    public StopStockIndicator stopStockIndicator() {
+        return StopStockIndicator.get(stopStockIndicatorRaw());
+    }
+
+    /**
+     * Identifies whether a trade is considered a stop stock at the time of the trade
+     *
+     * @return the value as it was sent
+     */
+    public char stopStockIndicatorRaw() {
+        return (char) (buffer.getByte(offset + STOP_STOCK_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Denotes whether or not a trade is exempt (Rule 611) and, when used jointly with certain Sale Conditions, describes the characteristics of a particular trade
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeThroughExemptIndicatorRaw()}
+     */
+    public TradeThroughExemptIndicator tradeThroughExemptIndicator() {
+        return TradeThroughExemptIndicator.get(tradeThroughExemptIndicatorRaw());
+    }
+
+    /**
+     * Denotes whether or not a trade is exempt (Rule 611) and, when used jointly with certain Sale Conditions, describes the characteristics of a particular trade
+     *
+     * @return the value as it was sent
+     */
+    public char tradeThroughExemptIndicatorRaw() {
+        return (char) (buffer.getByte(offset + TRADE_THROUGH_EXEMPT_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies whether or not a Short Sale Restriction is in effect by the Primary Listing Market for a security
+     *
+     * @return the value, or null when the protocol declares none for {@link #shortSaleRestrictionIndicatorRaw()}
+     */
+    public ShortSaleRestrictionIndicator shortSaleRestrictionIndicator() {
+        return ShortSaleRestrictionIndicator.get(shortSaleRestrictionIndicatorRaw());
+    }
+
+    /**
+     * Identifies whether or not a Short Sale Restriction is in effect by the Primary Listing Market for a security
+     *
+     * @return the value as it was sent
+     */
+    public char shortSaleRestrictionIndicatorRaw() {
+        return (char) (buffer.getByte(offset + SHORT_SALE_RESTRICTION_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeReportingFacilityIdRaw()}
+     */
+    public TradeReportingFacilityId tradeReportingFacilityId() {
+        return TradeReportingFacilityId.get(tradeReportingFacilityIdRaw());
+    }
+
+    /**
+     * Identifies the Participant with whom a Trade Reporting Facility (TRF) has been formed. Space-filled when TRF Not Applicable
+     *
+     * @return the value as it was sent
+     */
+    public char tradeReportingFacilityIdRaw() {
+        return (char) (buffer.getByte(offset + TRADE_REPORTING_FACILITY_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Number of seconds since Unix epoch 1/1/1970 00:00:00 UTC
+     *
+     * @return the value
+     */
+    public long seconds() {
+        return Codec.getIntBE(buffer, offset + SECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Nanosecond portion of the timestamp
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntBE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("securitySymbol=").append(securitySymbol());
+        InstrumentType instrumentType = instrumentType();
+        if (instrumentType == null) {
+            builder.append(", instrumentType=").append(instrumentTypeRaw());
+        }
+        else {
+            builder.append(", instrumentType=").append(instrumentType.name());
+        }
+        builder.append(", saleCondition=").append(saleCondition());
+        builder.append(", tradePrice=").append(Long.toUnsignedString(tradePrice()));
+        builder.append(", tradeVolume=").append(tradeVolume());
+        builder.append(", sellersSaleDays=").append(sellersSaleDays());
+        StopStockIndicator stopStockIndicator = stopStockIndicator();
+        if (stopStockIndicator == null) {
+            builder.append(", stopStockIndicator=").append(stopStockIndicatorRaw());
+        }
+        else {
+            builder.append(", stopStockIndicator=").append(stopStockIndicator.name());
+        }
+        TradeThroughExemptIndicator tradeThroughExemptIndicator = tradeThroughExemptIndicator();
+        if (tradeThroughExemptIndicator == null) {
+            builder.append(", tradeThroughExemptIndicator=").append(tradeThroughExemptIndicatorRaw());
+        }
+        else {
+            builder.append(", tradeThroughExemptIndicator=").append(tradeThroughExemptIndicator.name());
+        }
+        ShortSaleRestrictionIndicator shortSaleRestrictionIndicator = shortSaleRestrictionIndicator();
+        if (shortSaleRestrictionIndicator == null) {
+            builder.append(", shortSaleRestrictionIndicator=").append(shortSaleRestrictionIndicatorRaw());
+        }
+        else {
+            builder.append(", shortSaleRestrictionIndicator=").append(shortSaleRestrictionIndicator.name());
+        }
+        TradeReportingFacilityId tradeReportingFacilityId = tradeReportingFacilityId();
+        if (tradeReportingFacilityId == null) {
+            builder.append(", tradeReportingFacilityId=").append(tradeReportingFacilityIdRaw());
+        }
+        else {
+            builder.append(", tradeReportingFacilityId=").append(tradeReportingFacilityId.name());
+        }
+        builder.append(", seconds=").append(seconds());
+        builder.append(", nanoseconds=").append(nanoseconds());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

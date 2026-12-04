@@ -1,0 +1,613 @@
+package omi.flyweights.bme.meff.replay.bmegate.v1_6.messages.application;
+
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.AlgoFlag;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.Designation;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.MarketMechanism;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.RetailClFlag;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.RetailClFlag2;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.TradeType;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.TradingSessionId;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.enums.TransactionCategory;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.types.Codec;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.types.Flyweight;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.types.Message;
+import omi.flyweights.bme.meff.replay.bmegate.v1_6.types.TextView;
+
+/**
+ * Represents the TradeMarketPostTransparencyInformationFullDepthMessage message from the Replay protocol.
+ *
+ * <p>
+ * Used by the server to communicate trade information related to trades resulting from order matching. The message also contains the situation in which the relevant orders will remain in the books
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeMarketPostTransparencyInformationFullDepthMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Market Post Transparency Information Full Depth Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 104;
+
+    /**
+     * Where {@link #sequenceNumber()} starts, from the message's start.
+     */
+    public static final int SEQUENCE_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #securityCode()} starts, from the message's start.
+     */
+    public static final int SECURITY_CODE_OFFSET = 4;
+
+    /**
+     * Where {@link #transactionDateAndTime()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_DATE_AND_TIME_OFFSET = 8;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 16;
+
+    /**
+     * Where {@link #tradingSessionId()} starts, from the message's start.
+     */
+    public static final int TRADING_SESSION_ID_OFFSET = 20;
+
+    /**
+     * Where {@link #trdMatchId()} starts, from the message's start.
+     */
+    public static final int TRD_MATCH_ID_OFFSET = 21;
+
+    /**
+     * Where {@link #tradeType()} starts, from the message's start.
+     */
+    public static final int TRADE_TYPE_OFFSET = 25;
+
+    /**
+     * Where {@link #lastPx()} starts, from the message's start.
+     */
+    public static final int LAST_PX_OFFSET = 26;
+
+    /**
+     * The decimal places of {@link #lastPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_PX_DECIMALS = 6;
+
+    /**
+     * Where {@link #lastQty()} starts, from the message's start.
+     */
+    public static final int LAST_QTY_OFFSET = 34;
+
+    /**
+     * Where {@link #grossTradeAmt()} starts, from the message's start.
+     */
+    public static final int GROSS_TRADE_AMT_OFFSET = 38;
+
+    /**
+     * The decimal places of {@link #grossTradeAmt()}: its raw integer is the value times ten to this power.
+     */
+    public static final int GROSS_TRADE_AMT_DECIMALS = 4;
+
+    /**
+     * Where {@link #designation()} starts, from the message's start.
+     */
+    public static final int DESIGNATION_OFFSET = 46;
+
+    /**
+     * Where {@link #marketMechanism()} starts, from the message's start.
+     */
+    public static final int MARKET_MECHANISM_OFFSET = 47;
+
+    /**
+     * Where {@link #algoFlag()} starts, from the message's start.
+     */
+    public static final int ALGO_FLAG_OFFSET = 48;
+
+    /**
+     * Where {@link #transactionCategory()} starts, from the message's start.
+     */
+    public static final int TRANSACTION_CATEGORY_OFFSET = 49;
+
+    /**
+     * Where {@link #strategyTrdMatchId()} starts, from the message's start.
+     */
+    public static final int STRATEGY_TRD_MATCH_ID_OFFSET = 50;
+
+    /**
+     * Where {@link #secondaryOrderId()} starts, from the message's start.
+     */
+    public static final int SECONDARY_ORDER_ID_OFFSET = 54;
+
+    /**
+     * Where {@link #entryDate()} starts, from the message's start.
+     */
+    public static final int ENTRY_DATE_OFFSET = 58;
+
+    /**
+     * Where {@link #priority()} starts, from the message's start.
+     */
+    public static final int PRIORITY_OFFSET = 62;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 66;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #displayQty()} starts, from the message's start.
+     */
+    public static final int DISPLAY_QTY_OFFSET = 74;
+
+    /**
+     * Where {@link #retailClFlag()} starts, from the message's start.
+     */
+    public static final int RETAIL_CL_FLAG_OFFSET = 78;
+
+    /**
+     * Where {@link #secondaryOrderId2()} starts, from the message's start.
+     */
+    public static final int SECONDARY_ORDER_ID_2_OFFSET = 79;
+
+    /**
+     * Where {@link #entryDate2()} starts, from the message's start.
+     */
+    public static final int ENTRY_DATE_2_OFFSET = 83;
+
+    /**
+     * Where {@link #priority2()} starts, from the message's start.
+     */
+    public static final int PRIORITY_2_OFFSET = 87;
+
+    /**
+     * Where {@link #price2()} starts, from the message's start.
+     */
+    public static final int PRICE_2_OFFSET = 91;
+
+    /**
+     * The decimal places of {@link #price2()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_2_DECIMALS = 6;
+
+    /**
+     * Where {@link #displayQty2()} starts, from the message's start.
+     */
+    public static final int DISPLAY_QTY_2_OFFSET = 99;
+
+    /**
+     * Where {@link #retailClFlag2()} starts, from the message's start.
+     */
+    public static final int RETAIL_CL_FLAG_2_OFFSET = 103;
+
+    private final TextView marketSegmentIdView = new TextView(4, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeMarketPostTransparencyInformationFullDepthMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Message sequence number
+     *
+     * @return the value
+     */
+    public long sequenceNumber() {
+        return Codec.getIntLE(buffer, offset + SEQUENCE_NUMBER_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Instrument (or Book) code
+     *
+     * @return the value
+     */
+    public long securityCode() {
+        return Codec.getIntLE(buffer, offset + SECURITY_CODE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Transaction Date and Time in nanoseconds since 1-jan-1970 UTC
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long transactionDateAndTime() {
+        return Codec.getLongLE(buffer, offset + TRANSACTION_DATE_AND_TIME_OFFSET);
+    }
+
+    /**
+     * Segment MIC Code
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView marketSegmentId() {
+        return marketSegmentIdView.wrap(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Trading mode
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradingSessionIdRaw()}
+     */
+    public TradingSessionId tradingSessionId() {
+        return TradingSessionId.get(tradingSessionIdRaw());
+    }
+
+    /**
+     * Trading mode
+     *
+     * @return the value as it was sent
+     */
+    public short tradingSessionIdRaw() {
+        return (short) (buffer.getByte(offset + TRADING_SESSION_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * System Trade Number
+     *
+     * @return the value
+     */
+    public long trdMatchId() {
+        return Codec.getIntLE(buffer, offset + TRD_MATCH_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Trade type
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeTypeRaw()}
+     */
+    public TradeType tradeType() {
+        return TradeType.get(tradeTypeRaw());
+    }
+
+    /**
+     * Trade type
+     *
+     * @return the value as it was sent
+     */
+    public char tradeTypeRaw() {
+        return (char) (buffer.getByte(offset + TRADE_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Trade price
+     *
+     * @return the raw integer, the value times ten to the power of LAST_PX_DECIMALS
+     */
+    public long lastPx() {
+        return Codec.getLongLE(buffer, offset + LAST_PX_OFFSET);
+    }
+
+    /**
+     * Current trade volume
+     *
+     * @return the value
+     */
+    public long lastQty() {
+        return Codec.getIntLE(buffer, offset + LAST_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Premium / Trade amount
+     *
+     * @return the raw integer, the value times ten to the power of GROSS_TRADE_AMT_DECIMALS
+     */
+    public long grossTradeAmt() {
+        return Codec.getLongLE(buffer, offset + GROSS_TRADE_AMT_OFFSET);
+    }
+
+    /**
+     * Trade situation
+     *
+     * @return the value, or null when the protocol declares none for {@link #designationRaw()}
+     */
+    public Designation designation() {
+        return Designation.get(designationRaw());
+    }
+
+    /**
+     * Trade situation
+     *
+     * @return the value as it was sent
+     */
+    public char designationRaw() {
+        return (char) (buffer.getByte(offset + DESIGNATION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Market Mechanism
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketMechanismRaw()}
+     */
+    public MarketMechanism marketMechanism() {
+        return MarketMechanism.get(marketMechanismRaw());
+    }
+
+    /**
+     * Market Mechanism
+     *
+     * @return the value as it was sent
+     */
+    public char marketMechanismRaw() {
+        return (char) (buffer.getByte(offset + MARKET_MECHANISM_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Algorithmic flag indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #algoFlagRaw()}
+     */
+    public AlgoFlag algoFlag() {
+        return AlgoFlag.get(algoFlagRaw());
+    }
+
+    /**
+     * Algorithmic flag indicator
+     *
+     * @return the value as it was sent
+     */
+    public short algoFlagRaw() {
+        return (short) (buffer.getByte(offset + ALGO_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Transaction Category
+     *
+     * @return the value, or null when the protocol declares none for {@link #transactionCategoryRaw()}
+     */
+    public TransactionCategory transactionCategory() {
+        return TransactionCategory.get(transactionCategoryRaw());
+    }
+
+    /**
+     * Transaction Category
+     *
+     * @return the value as it was sent
+     */
+    public char transactionCategoryRaw() {
+        return (char) (buffer.getByte(offset + TRANSACTION_CATEGORY_OFFSET) & 0xFF);
+    }
+
+    /**
+     * System Trade Number of the time-spread or strategy
+     *
+     * @return the value
+     */
+    public long strategyTrdMatchId() {
+        return Codec.getIntLE(buffer, offset + STRATEGY_TRD_MATCH_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * System Order Number
+     *
+     * @return the value
+     */
+    public long secondaryOrderId() {
+        return Codec.getIntLE(buffer, offset + SECONDARY_ORDER_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * System order entry date (when System Order Number was assigned)
+     *
+     * @return the value
+     */
+    public int entryDate() {
+        return Codec.getIntLE(buffer, offset + ENTRY_DATE_OFFSET);
+    }
+
+    /**
+     * Priority
+     *
+     * @return the value
+     */
+    public long priority() {
+        return Codec.getIntLE(buffer, offset + PRIORITY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Limit price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public long price() {
+        return Codec.getLongLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Visible pending volume
+     *
+     * @return the value
+     */
+    public long displayQty() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Retail Client Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #retailClFlagRaw()}
+     */
+    public RetailClFlag retailClFlag() {
+        return RetailClFlag.get(retailClFlagRaw());
+    }
+
+    /**
+     * Retail Client Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short retailClFlagRaw() {
+        return (short) (buffer.getByte(offset + RETAIL_CL_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * System Order Number
+     *
+     * @return the value
+     */
+    public long secondaryOrderId2() {
+        return Codec.getIntLE(buffer, offset + SECONDARY_ORDER_ID_2_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * System order entry date (when System Order Number was assigned)
+     *
+     * @return the value
+     */
+    public int entryDate2() {
+        return Codec.getIntLE(buffer, offset + ENTRY_DATE_2_OFFSET);
+    }
+
+    /**
+     * Priority
+     *
+     * @return the value
+     */
+    public long priority2() {
+        return Codec.getIntLE(buffer, offset + PRIORITY_2_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Limit price
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_2_DECIMALS
+     */
+    public long price2() {
+        return Codec.getLongLE(buffer, offset + PRICE_2_OFFSET);
+    }
+
+    /**
+     * Visible pending volume
+     *
+     * @return the value
+     */
+    public long displayQty2() {
+        return Codec.getIntLE(buffer, offset + DISPLAY_QTY_2_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Retail Client Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #retailClFlag2Raw()}
+     */
+    public RetailClFlag2 retailClFlag2() {
+        return RetailClFlag2.get(retailClFlag2Raw());
+    }
+
+    /**
+     * Retail Client Indicator
+     *
+     * @return the value as it was sent
+     */
+    public short retailClFlag2Raw() {
+        return (short) (buffer.getByte(offset + RETAIL_CL_FLAG_2_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("sequenceNumber=").append(sequenceNumber());
+        builder.append(", securityCode=").append(securityCode());
+        builder.append(", transactionDateAndTime=").append(transactionDateAndTime());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        TradingSessionId tradingSessionId = tradingSessionId();
+        if (tradingSessionId == null) {
+            builder.append(", tradingSessionId=").append(tradingSessionIdRaw());
+        }
+        else {
+            builder.append(", tradingSessionId=").append(tradingSessionId.name());
+        }
+        builder.append(", trdMatchId=").append(trdMatchId());
+        TradeType tradeType = tradeType();
+        if (tradeType == null) {
+            builder.append(", tradeType=").append(tradeTypeRaw());
+        }
+        else {
+            builder.append(", tradeType=").append(tradeType.name());
+        }
+        builder.append(", lastPx=").append(lastPx());
+        builder.append(", lastQty=").append(lastQty());
+        builder.append(", grossTradeAmt=").append(grossTradeAmt());
+        Designation designation = designation();
+        if (designation == null) {
+            builder.append(", designation=").append(designationRaw());
+        }
+        else {
+            builder.append(", designation=").append(designation.name());
+        }
+        MarketMechanism marketMechanism = marketMechanism();
+        if (marketMechanism == null) {
+            builder.append(", marketMechanism=").append(marketMechanismRaw());
+        }
+        else {
+            builder.append(", marketMechanism=").append(marketMechanism.name());
+        }
+        AlgoFlag algoFlag = algoFlag();
+        if (algoFlag == null) {
+            builder.append(", algoFlag=").append(algoFlagRaw());
+        }
+        else {
+            builder.append(", algoFlag=").append(algoFlag.name());
+        }
+        TransactionCategory transactionCategory = transactionCategory();
+        if (transactionCategory == null) {
+            builder.append(", transactionCategory=").append(transactionCategoryRaw());
+        }
+        else {
+            builder.append(", transactionCategory=").append(transactionCategory.name());
+        }
+        builder.append(", strategyTrdMatchId=").append(strategyTrdMatchId());
+        builder.append(", secondaryOrderId=").append(secondaryOrderId());
+        builder.append(", entryDate=").append(entryDate());
+        builder.append(", priority=").append(priority());
+        builder.append(", price=").append(price());
+        builder.append(", displayQty=").append(displayQty());
+        RetailClFlag retailClFlag = retailClFlag();
+        if (retailClFlag == null) {
+            builder.append(", retailClFlag=").append(retailClFlagRaw());
+        }
+        else {
+            builder.append(", retailClFlag=").append(retailClFlag.name());
+        }
+        builder.append(", secondaryOrderId2=").append(secondaryOrderId2());
+        builder.append(", entryDate2=").append(entryDate2());
+        builder.append(", priority2=").append(priority2());
+        builder.append(", price2=").append(price2());
+        builder.append(", displayQty2=").append(displayQty2());
+        RetailClFlag2 retailClFlag2 = retailClFlag2();
+        if (retailClFlag2 == null) {
+            builder.append(", retailClFlag2=").append(retailClFlag2Raw());
+        }
+        else {
+            builder.append(", retailClFlag2=").append(retailClFlag2.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

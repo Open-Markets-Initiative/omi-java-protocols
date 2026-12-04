@@ -1,0 +1,59 @@
+package omi.flyweights._24x._24xequities.memo.sbe.v2_0.enums;
+
+/**
+ * OrderCapacity
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OrderCapacity {
+
+    /**
+     * Agency
+     */
+    AGENCY('A'),
+
+    /**
+     * Principal
+     */
+    PRINCIPAL('P'),
+
+    /**
+     * RisklessPrincipal
+     */
+    RISKLESS_PRINCIPAL('R');
+
+    private static final OrderCapacity[] BY_WIRE = new OrderCapacity[256];
+
+    static {
+        for (OrderCapacity value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OrderCapacity(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OrderCapacity get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

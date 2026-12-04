@@ -1,0 +1,157 @@
+package omi.flyweights.eurex.t7.eti.fbe.v14_0.groups;
+
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.SessionMode;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.SessionSubMode;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Flyweight;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.TextView;
+
+/**
+ * One entry of Sessions Grp Comp.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class SessionsGrpCompEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 40;
+
+    /**
+     * Where {@link #partyIdSessionId()} starts, from the entry's start.
+     */
+    public static final int PARTY_ID_SESSION_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #partyIdSponsoredAccessUnit()} starts, from the entry's start.
+     */
+    public static final int PARTY_ID_SPONSORED_ACCESS_UNIT_OFFSET = 4;
+
+    /**
+     * Where {@link #sessionMode()} starts, from the entry's start.
+     */
+    public static final int SESSION_MODE_OFFSET = 8;
+
+    /**
+     * Where {@link #sessionSubMode()} starts, from the entry's start.
+     */
+    public static final int SESSION_SUB_MODE_OFFSET = 9;
+
+    /**
+     * Where {@link #partySponsoredAccessUnit()} starts, from the entry's start.
+     */
+    public static final int PARTY_SPONSORED_ACCESS_UNIT_OFFSET = 10;
+
+    private final TextView partySponsoredAccessUnitView = new TextView(30, (byte) ' ', false, true);
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public SessionsGrpCompEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Party Id Session Id
+     *
+     * @return the value
+     */
+    public long partyIdSessionId() {
+        return Codec.getIntLE(buffer, offset + PARTY_ID_SESSION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Party Id Sponsored Access Unit
+     *
+     * @return the value
+     */
+    public long partyIdSponsoredAccessUnit() {
+        return Codec.getIntLE(buffer, offset + PARTY_ID_SPONSORED_ACCESS_UNIT_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Session Mode
+     *
+     * @return the value, or null when the protocol declares none for {@link #sessionModeRaw()}
+     */
+    public SessionMode sessionMode() {
+        return SessionMode.get(sessionModeRaw());
+    }
+
+    /**
+     * Session Mode
+     *
+     * @return the value as it was sent
+     */
+    public short sessionModeRaw() {
+        return (short) (buffer.getByte(offset + SESSION_MODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Session Sub Mode
+     *
+     * @return the value, or null when the protocol declares none for {@link #sessionSubModeRaw()}
+     */
+    public SessionSubMode sessionSubMode() {
+        return SessionSubMode.get(sessionSubModeRaw());
+    }
+
+    /**
+     * Session Sub Mode
+     *
+     * @return the value as it was sent
+     */
+    public short sessionSubModeRaw() {
+        return (short) (buffer.getByte(offset + SESSION_SUB_MODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Party Sponsored Access Unit
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partySponsoredAccessUnit() {
+        return partySponsoredAccessUnitView.wrap(buffer, offset + PARTY_SPONSORED_ACCESS_UNIT_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("partyIdSessionId=").append(partyIdSessionId());
+        builder.append(", partyIdSponsoredAccessUnit=").append(partyIdSponsoredAccessUnit());
+        SessionMode sessionMode = sessionMode();
+        if (sessionMode == null) {
+            builder.append(", sessionMode=").append(sessionModeRaw());
+        }
+        else {
+            builder.append(", sessionMode=").append(sessionMode.name());
+        }
+        SessionSubMode sessionSubMode = sessionSubMode();
+        if (sessionSubMode == null) {
+            builder.append(", sessionSubMode=").append(sessionSubModeRaw());
+        }
+        else {
+            builder.append(", sessionSubMode=").append(sessionSubMode.name());
+        }
+        builder.append(", partySponsoredAccessUnit=").append(partySponsoredAccessUnit());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

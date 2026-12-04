@@ -13,6 +13,7 @@ A division of [Osaka Digital Exchange](..).
 | [Pts][Odx.OdxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [2.2][Odx.OdxEquities.Pts.Itch.v2.2.Parser] | 4/6/2026 | 8,254 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Itch.v2.2.Pdf] |
 | [Pts][Odx.OdxEquities.Pts] | [Ouch][Omi.Encoding.Ouch] | [1.0][Odx.OdxEquities.Pts.Ouch.v1.0.Parser] | 5/2/2022 | 16,304 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Ouch.v1.0.Pdf] |
 | [Pts][Odx.OdxEquities.Pts] | [Ouch][Omi.Encoding.Ouch] | [2.0][Odx.OdxEquities.Pts.Ouch.v2.0.Parser] | 3/31/2023 | 16,304 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Ouch.v2.0.Pdf] |
+| [TcpPts][Odx.OdxEquities.TcpPts] | [Itch][Omi.Encoding.Itch] | [2.2][Odx.OdxEquities.TcpPts.Itch.v2.2.Parser] | 4/6/2026 | 14,041 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.TcpPts.Itch.v2.2.Pdf] |
 
 
 <p align="center"><a href="https://www.odx.co.jp/en" title="Osaka Digital Exchange Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a></p>
@@ -39,6 +40,7 @@ A division of [Osaka Digital Exchange](..).
 [Omi.Encoding.Ouch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ouch.md "Ouch Encoding"
 [OdxEquities.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities "Odx Equities"
 [Odx.OdxEquities.Pts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Protocols/OdxEquities/Pts.md "Proprietary Trading System"
+[Odx.OdxEquities.TcpPts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Protocols/OdxEquities/TcpPts.md "Tcp Proprietary Trading System"
 
 [Odx.OdxEquities.Pts.Glimpse.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/Pts.Glimpse.v1.0 "Odx OdxEquities Pts Glimpse v1.0 Java Parser"
 [Odx.OdxEquities.Pts.Glimpse.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Glimpse/Odx.OdxEquities.Pts.Glimpse.v1.0.pdf "Osaka Digital Exchange 1.0 Pdf"
@@ -52,3 +54,5 @@ A division of [Osaka Digital Exchange](..).
 [Odx.OdxEquities.Pts.Ouch.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Ouch/Odx.OdxEquities.Pts.Ouch.v1.0.pdf "Osaka Digital Exchange 1.0 Pdf"
 [Odx.OdxEquities.Pts.Ouch.v2.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/Pts.Ouch.v2.0 "Odx OdxEquities Pts Ouch v2.0 Java Parser"
 [Odx.OdxEquities.Pts.Ouch.v2.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Ouch/Odx.OdxEquities.Pts.Ouch.v2.0.pdf "Osaka Digital Exchange 2.0 Pdf"
+[Odx.OdxEquities.TcpPts.Itch.v2.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/TcpPts.Itch.v2.2 "Odx OdxEquities TcpPts Itch v2.2 Java Parser"
+[Odx.OdxEquities.TcpPts.Itch.v2.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Itch/Odx.OdxEquities.Pts.Itch.v2.2.pdf "Osaka Digital Exchange 2.2 Pdf"

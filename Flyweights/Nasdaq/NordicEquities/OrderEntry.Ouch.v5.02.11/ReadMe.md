@@ -23,10 +23,14 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `CancelRejectedMessage` | `messages.application` | `'I'` | 14 |
 | `CancelledOrderMessage` | `messages.application` | `'C'` | 17 |
 | `ExecutedOrderMessage` | `messages.application` | `'E'` | 35 |
+| `GtcCancelledMessage` | `messages.application` | `'G'` | 22 |
 | `LoginRejectedPacket` | `messages.session` | `'J'` | 1 |
+| `MmiNotificationRequestMessage` | `messages.application` | `'M'` | 20 |
+| `MmoRefreshRequestMessage` | `messages.application` | `'W'` | 17 |
 | `PendingOrderMessage` | `messages.application` | `'M'` | 13 |
 | `RejectedOrderMessage` | `messages.application` | `'J'` | 14 |
 | `ReplacePendingMessage` | `messages.application` | `'N'` | 17 |
+| `ResponseToMmiNotificationMessage` | `messages.application` | `'R'` | 29 |
 | `StreamStatusMessage` | `messages.application` | `'D'` | 15 |
 | `SystemEventMessage` | `messages.application` | `'S'` | 9 |
 
@@ -36,16 +40,12 @@ These messages have no flyweight yet; a decoder steps over them:
 
 - Debug Packet: 'Debug Text' is not a field of fixed width and position, which is all Flyweights reads yet
 - Enter Order Message: 'TagValue' is not a field of fixed width and position, which is all Flyweights reads yet
-- Gtc Cancelled Message: 'Original Order Entry Date' is not a field of fixed width and position, which is all Flyweights reads yet
 - Login Accepted Packet: 'Accepted Sequence Number' is a TextInteger field, which Flyweights does not read yet
 - Login Request Packet: 'Requested Sequence Number' is a TextInteger field, which Flyweights does not read yet
-- Mmi Notification Request Message: 'Firm' is not a field of fixed width and position, which is all Flyweights reads yet
-- Mmo Refresh Request Message: 'Firm' is not a field of fixed width and position, which is all Flyweights reads yet
 - Order Accepted Message: 'TagValue' is not a field of fixed width and position, which is all Flyweights reads yet
 - Order Replaced Message: 'TagValue' is not a field of fixed width and position, which is all Flyweights reads yet
 - Order Restated Message: 'TagValue' is not a field of fixed width and position, which is all Flyweights reads yet
 - Replace Order Message: 'TagValue' is not a field of fixed width and position, which is all Flyweights reads yet
-- Response To Mmi Notification Message: 'Firm' is not a field of fixed width and position, which is all Flyweights reads yet
 - Sequenced Data Packet: 'Sequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 - Unsequenced Data Packet: 'Unsequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 

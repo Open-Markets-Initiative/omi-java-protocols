@@ -1,0 +1,89 @@
+package omi.flyweights.eurex.t7.edci.fbe.v13_0.dispatch;
+
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.DeleteOrderBroadcast;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.HeartbeatNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.LogonResponse;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.LogoutResponse;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.OrderExecReportBroadcast;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.PartitionListNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.SessionListNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.messages.application.SessionStatusBroadcast;
+import omi.flyweights.eurex.t7.edci.fbe.v13_0.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Server Payload selects by Template Id, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ServerPayloadDecoder {
+
+    private final DeleteOrderBroadcast deleteOrderBroadcast = new DeleteOrderBroadcast();
+
+    private final HeartbeatNotification heartbeatNotification = new HeartbeatNotification();
+
+    private final LogonResponse logonResponse = new LogonResponse();
+
+    private final LogoutResponse logoutResponse = new LogoutResponse();
+
+    private final OrderExecReportBroadcast orderExecReportBroadcast = new OrderExecReportBroadcast();
+
+    private final PartitionListNotification partitionListNotification = new PartitionListNotification();
+
+    private final SessionListNotification sessionListNotification = new SessionListNotification();
+
+    private final SessionStatusBroadcast sessionStatusBroadcast = new SessionStatusBroadcast();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ServerPayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param templateId the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.eurex.t7.edci.fbe.v13_0.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10902L) {
+            deleteOrderBroadcast.wrap(buffer, offset, end);
+            return deleteOrderBroadcast;
+        }
+        if (templateId == 10023L) {
+            heartbeatNotification.wrap(buffer, offset, end);
+            return heartbeatNotification;
+        }
+        if (templateId == 10001L) {
+            logonResponse.wrap(buffer, offset, end);
+            return logonResponse;
+        }
+        if (templateId == 10003L) {
+            logoutResponse.wrap(buffer, offset, end);
+            return logoutResponse;
+        }
+        if (templateId == 10901L) {
+            orderExecReportBroadcast.wrap(buffer, offset, end);
+            return orderExecReportBroadcast;
+        }
+        if (templateId == 10037L) {
+            partitionListNotification.wrap(buffer, offset, end);
+            return partitionListNotification;
+        }
+        if (templateId == 10036L) {
+            sessionListNotification.wrap(buffer, offset, end);
+            return sessionListNotification;
+        }
+        if (templateId == 10903L) {
+            sessionStatusBroadcast.wrap(buffer, offset, end);
+            return sessionStatusBroadcast;
+        }
+        return null;
+    }
+}

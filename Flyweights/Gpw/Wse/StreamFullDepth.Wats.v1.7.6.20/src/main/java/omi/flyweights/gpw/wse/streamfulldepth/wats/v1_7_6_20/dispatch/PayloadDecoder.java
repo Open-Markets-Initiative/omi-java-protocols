@@ -7,6 +7,7 @@ import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.applicatio
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.CollarGroup;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.CollarTableEntry;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.ExternalUnderlying;
+import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.IndexPortfolioEntry;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.IndexSummary;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.IndexationTableEntry;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.Instrument;
@@ -20,11 +21,13 @@ import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.applicatio
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.OrderCollars;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.OrderExecute;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.OrderModify;
+import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.PositionReport;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.PriceUpdate;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.RealTimeIndex;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TestEvent;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TickTableEntry;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TopPriceLevelUpdate;
+import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.Trade;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TradeCollars;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TradingPhaseScheduleEntry;
 import omi.flyweights.gpw.wse.streamfulldepth.wats.v1_7_6_20.messages.application.TradingSessionStatus;
@@ -59,11 +62,17 @@ public final class PayloadDecoder {
 
     private final IndexationTableEntry indexationTableEntry = new IndexationTableEntry();
 
+    private final IndexPortfolioEntry indexPortfolioEntry = new IndexPortfolioEntry();
+
     private final AuctionSummary auctionSummary = new AuctionSummary();
 
     private final AuctionUpdate auctionUpdate = new AuctionUpdate();
 
     private final TopPriceLevelUpdate topPriceLevelUpdate = new TopPriceLevelUpdate();
+
+    private final Trade trade = new Trade();
+
+    private final PositionReport positionReport = new PositionReport();
 
     private final InstrumentStatusChange instrumentStatusChange = new InstrumentStatusChange();
 
@@ -152,6 +161,10 @@ public final class PayloadDecoder {
             indexationTableEntry.wrap(buffer, offset, end);
             return indexationTableEntry;
         }
+        if (messageType == 502L) {
+            indexPortfolioEntry.wrap(buffer, offset, end);
+            return indexPortfolioEntry;
+        }
         if (messageType == 270L) {
             auctionSummary.wrap(buffer, offset, end);
             return auctionSummary;
@@ -163,6 +176,14 @@ public final class PayloadDecoder {
         if (messageType == 256L) {
             topPriceLevelUpdate.wrap(buffer, offset, end);
             return topPriceLevelUpdate;
+        }
+        if (messageType == 38L) {
+            trade.wrap(buffer, offset, end);
+            return trade;
+        }
+        if (messageType == 801L) {
+            positionReport.wrap(buffer, offset, end);
+            return positionReport;
         }
         if (messageType == 26L) {
             instrumentStatusChange.wrap(buffer, offset, end);

@@ -34,7 +34,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Depth Of Book Message: 'Level' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
-- Wamr With Confidence Factor Message: 'Conf Factor 75' is not a field of fixed width and position, which is all Flyweights reads yet
+- Wamr With Confidence Factor Message: two of its fields would both be read as 'bidPrice()' once its nested records are read in place
 
 ## Build
 

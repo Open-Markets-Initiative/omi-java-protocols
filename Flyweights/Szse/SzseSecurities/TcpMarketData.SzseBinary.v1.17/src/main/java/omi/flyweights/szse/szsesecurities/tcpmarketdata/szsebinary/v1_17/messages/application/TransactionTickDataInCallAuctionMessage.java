@@ -1,0 +1,259 @@
+package omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.messages.application;
+
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.enums.ExecType;
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.types.Codec;
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.types.Flyweight;
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.types.Message;
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.types.TextView;
+
+/**
+ * Represents the TransactionTickDataInCallAuctionMessage message from the TcpMarketData protocol.
+ *
+ * <p>
+ * Transaction tick carrying market data categories 011 for equities, funds and bonds in the call auction of the spot market, 021 pledge-style repo and 041 call auction in options. The sequence number of tick order and tick transaction data in the same channel is consecutive.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TransactionTickDataInCallAuctionMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Transaction Tick Data In Call Auction Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 66;
+
+    /**
+     * Where {@link #channelNo()} starts, from the message's start.
+     */
+    public static final int CHANNEL_NO_OFFSET = 0;
+
+    /**
+     * Where {@link #applSeqNum()} starts, from the message's start.
+     */
+    public static final int APPL_SEQ_NUM_OFFSET = 2;
+
+    /**
+     * Where {@link #mdStreamId()} starts, from the message's start.
+     */
+    public static final int MD_STREAM_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #bidApplSeqNum()} starts, from the message's start.
+     */
+    public static final int BID_APPL_SEQ_NUM_OFFSET = 13;
+
+    /**
+     * Where {@link #offerApplSeqNum()} starts, from the message's start.
+     */
+    public static final int OFFER_APPL_SEQ_NUM_OFFSET = 21;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 29;
+
+    /**
+     * Where {@link #securityIdSource()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_SOURCE_OFFSET = 37;
+
+    /**
+     * Where {@link #lastPx()} starts, from the message's start.
+     */
+    public static final int LAST_PX_OFFSET = 41;
+
+    /**
+     * The decimal places of {@link #lastPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_PX_DECIMALS = 4;
+
+    /**
+     * Where {@link #lastQty()} starts, from the message's start.
+     */
+    public static final int LAST_QTY_OFFSET = 49;
+
+    /**
+     * The decimal places of {@link #lastQty()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_QTY_DECIMALS = 2;
+
+    /**
+     * Where {@link #execType()} starts, from the message's start.
+     */
+    public static final int EXEC_TYPE_OFFSET = 57;
+
+    /**
+     * Where {@link #transacTime()} starts, from the message's start.
+     */
+    public static final int TRANSAC_TIME_OFFSET = 58;
+
+    private final TextView mdStreamIdView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView securityIdView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView securityIdSourceView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TransactionTickDataInCallAuctionMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Channel code
+     *
+     * @return the value
+     */
+    public int channelNo() {
+        return Codec.getShortBE(buffer, offset + CHANNEL_NO_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Message sequence number, starting from 1
+     *
+     * @return the value
+     */
+    public long applSeqNum() {
+        return Codec.getLongBE(buffer, offset + APPL_SEQ_NUM_OFFSET);
+    }
+
+    /**
+     * Category of market data
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mdStreamId() {
+        return mdStreamIdView.wrap(buffer, offset + MD_STREAM_ID_OFFSET);
+    }
+
+    /**
+     * Index of buy order, starting from 1, 0 stands for no related orders
+     *
+     * @return the value
+     */
+    public long bidApplSeqNum() {
+        return Codec.getLongBE(buffer, offset + BID_APPL_SEQ_NUM_OFFSET);
+    }
+
+    /**
+     * Index of sell order, starting from 1, 0 stands for no related orders
+     *
+     * @return the value
+     */
+    public long offerApplSeqNum() {
+        return Codec.getLongBE(buffer, offset + OFFER_APPL_SEQ_NUM_OFFSET);
+    }
+
+    /**
+     * Security code
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securityId() {
+        return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Source of security code
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securityIdSource() {
+        return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Order price
+     *
+     * @return the raw integer, the value times ten to the power of LAST_PX_DECIMALS
+     */
+    public long lastPx() {
+        return Codec.getLongBE(buffer, offset + LAST_PX_OFFSET);
+    }
+
+    /**
+     * Order volume
+     *
+     * @return the raw integer, the value times ten to the power of LAST_QTY_DECIMALS
+     */
+    public long lastQty() {
+        return Codec.getLongBE(buffer, offset + LAST_QTY_OFFSET);
+    }
+
+    /**
+     * Type of Execution
+     *
+     * @return the value, or null when the protocol declares none for {@link #execTypeRaw()}
+     */
+    public ExecType execType() {
+        return ExecType.get(execTypeRaw());
+    }
+
+    /**
+     * Type of Execution
+     *
+     * @return the value as it was sent
+     */
+    public char execTypeRaw() {
+        return (char) (buffer.getByte(offset + EXEC_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Time of order
+     *
+     * @return the value
+     */
+    public long transacTime() {
+        return Codec.getLongBE(buffer, offset + TRANSAC_TIME_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("channelNo=").append(channelNo());
+        builder.append(", applSeqNum=").append(applSeqNum());
+        builder.append(", mdStreamId=").append(mdStreamId());
+        builder.append(", bidApplSeqNum=").append(bidApplSeqNum());
+        builder.append(", offerApplSeqNum=").append(offerApplSeqNum());
+        builder.append(", securityId=").append(securityId());
+        builder.append(", securityIdSource=").append(securityIdSource());
+        builder.append(", lastPx=").append(lastPx());
+        builder.append(", lastQty=").append(lastQty());
+        ExecType execType = execType();
+        if (execType == null) {
+            builder.append(", execType=").append(execTypeRaw());
+        }
+        else {
+            builder.append(", execType=").append(execType.name());
+        }
+        builder.append(", transacTime=").append(transacTime());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

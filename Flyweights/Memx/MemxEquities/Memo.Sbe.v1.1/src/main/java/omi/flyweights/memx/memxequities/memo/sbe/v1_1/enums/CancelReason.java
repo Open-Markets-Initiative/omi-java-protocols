@@ -1,0 +1,129 @@
+package omi.flyweights.memx.memxequities.memo.sbe.v1_1.enums;
+
+/**
+ * Reason code for order cancellation.
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum CancelReason {
+
+    /**
+     * Other
+     */
+    OTHER((short) 0),
+
+    /**
+     * UserRequestedCancel
+     */
+    USER_REQUESTED_CANCEL((short) 1),
+
+    /**
+     * EndOfTrading
+     */
+    END_OF_TRADING((short) 4),
+
+    /**
+     * LimitUpLimitDown
+     */
+    LIMIT_UP_LIMIT_DOWN((short) 5),
+
+    /**
+     * Halted
+     */
+    HALTED((short) 6),
+
+    /**
+     * ExchangeSupervisory
+     */
+    EXCHANGE_SUPERVISORY((short) 7),
+
+    /**
+     * OrderExpired
+     */
+    ORDER_EXPIRED((short) 8),
+
+    /**
+     * LockOrCrossBook
+     */
+    LOCK_OR_CROSS_BOOK((short) 9),
+
+    /**
+     * SelfTradePrevention
+     */
+    SELF_TRADE_PREVENTION((short) 10),
+
+    /**
+     * InsufficientQuotes
+     */
+    INSUFFICIENT_QUOTES((short) 11),
+
+    /**
+     * NonCompliantPrice
+     */
+    NON_COMPLIANT_PRICE((short) 12),
+
+    /**
+     * ParticipantDisconnect
+     */
+    PARTICIPANT_DISCONNECT((short) 13),
+
+    /**
+     * OrderNotBookable
+     */
+    ORDER_NOT_BOOKABLE((short) 14),
+
+    /**
+     * TradeProtectionLimits
+     */
+    TRADE_PROTECTION_LIMITS((short) 15),
+
+    /**
+     * UnableToRoute
+     */
+    UNABLE_TO_ROUTE((short) 16),
+
+    /**
+     * NullValue
+     */
+    NULL_VALUE((short) 255),
+
+    /**
+     * CancelReason
+     */
+    NO_VALUE((short) 255);
+
+    private static final CancelReason[] BY_WIRE = new CancelReason[256];
+
+    static {
+        for (CancelReason value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    CancelReason(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static CancelReason get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

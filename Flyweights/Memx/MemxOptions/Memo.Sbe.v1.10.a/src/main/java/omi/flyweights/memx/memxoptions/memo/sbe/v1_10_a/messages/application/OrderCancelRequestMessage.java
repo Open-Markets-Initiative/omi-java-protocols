@@ -1,0 +1,189 @@
+package omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.messages.application;
+
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.enums.SideOptional;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Codec;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Flyweight;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Message;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.TextView;
+
+/**
+ * Represents the OrderCancelRequestMessage message from the Memo protocol.
+ *
+ * <p>
+ * OrderCancelRequestMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderCancelRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Cancel Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 66;
+
+    /**
+     * Where {@link #sendingTime()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OFFSET = 0;
+
+    /**
+     * Where {@link #orderIdOptional()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OPTIONAL_OFFSET = 8;
+
+    /**
+     * Where {@link #clordid()} starts, from the message's start.
+     */
+    public static final int CLORDID_OFFSET = 16;
+
+    /**
+     * Where {@link #listSeqNo()} starts, from the message's start.
+     */
+    public static final int LIST_SEQ_NO_OFFSET = 36;
+
+    /**
+     * Where {@link #origclordidOptional()} starts, from the message's start.
+     */
+    public static final int ORIGCLORDID_OPTIONAL_OFFSET = 37;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 57;
+
+    /**
+     * Where {@link #sideOptional()} starts, from the message's start.
+     */
+    public static final int SIDE_OPTIONAL_OFFSET = 65;
+
+    private final TextView clordidView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView origclordidOptionalView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView securityIdView = new TextView(8, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderCancelRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Time of message transmission always expressed in UTC (Universal Time Coordinated, also known as GMT)
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTime() {
+        return Codec.getLongBE(buffer, offset + SENDING_TIME_OFFSET);
+    }
+
+    /**
+     * OrderID as assigned by the exchange.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderIdOptional() {
+        return Codec.getLongBE(buffer, offset + ORDER_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * Unique identifier of the order as assigned by the client.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clordid() {
+        return clordidView.wrap(buffer, offset + CLORDID_OFFSET);
+    }
+
+    /**
+     * Unique identifier for a single Quote within the collection. Note the ListSeqNo must be continuous starting with a value of 1 for the quote group.
+     *
+     * @return the value
+     */
+    public short listSeqNo() {
+        return (short) (buffer.getByte(offset + LIST_SEQ_NO_OFFSET) & 0xFF);
+    }
+
+    /**
+     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView origclordidOptional() {
+        return origclordidOptionalView.wrap(buffer, offset + ORIGCLORDID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securityId() {
+        return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Side of the quote.
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideOptionalRaw()}
+     */
+    public SideOptional sideOptional() {
+        return SideOptional.get(sideOptionalRaw());
+    }
+
+    /**
+     * Side of the quote.
+     *
+     * @return the value as it was sent
+     */
+    public char sideOptionalRaw() {
+        return (char) (buffer.getByte(offset + SIDE_OPTIONAL_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("sendingTime=").append(sendingTime());
+        builder.append(", orderIdOptional=").append(Long.toUnsignedString(orderIdOptional()));
+        builder.append(", clordid=").append(clordid());
+        builder.append(", listSeqNo=").append(listSeqNo());
+        builder.append(", origclordidOptional=").append(origclordidOptional());
+        builder.append(", securityId=").append(securityId());
+        SideOptional sideOptional = sideOptional();
+        if (sideOptional == null) {
+            builder.append(", sideOptional=").append(sideOptionalRaw());
+        }
+        else {
+            builder.append(", sideOptional=").append(sideOptional.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

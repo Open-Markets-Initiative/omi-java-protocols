@@ -16,11 +16,15 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `BusinessRejectMessage` | `messages.application` | `'j'` | 49 |
+| `ExecutionReportMessage` | `messages.application` | `'8'` | 152 |
 | `LogonMessage` | `messages.application` | `'A'` | 60 |
 | `LogonResponseMessage` | `messages.application` | `'B'` | 8 |
 | `LogoutMessage` | `messages.application` | `'5'` | 20 |
 | `MissedMessageRequestAckMessage` | `messages.application` | `'N'` | 1 |
 | `MissedMessageRequestMessage` | `messages.application` | `'M'` | 5 |
+| `OrderCancelRejectMessage` | `messages.application` | `'9'` | 60 |
+| `OrderMassCancelReportMessage` | `messages.application` | `'r'` | 39 |
 | `RejectMessage` | `messages.application` | `'3'` | 55 |
 | `SecurityDefinitionResponseMessage` | `messages.application` | `'R'` | 20 |
 | `SystemStatusMessage` | `messages.application` | `'n'` | 2 |
@@ -30,11 +34,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Business Reject Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
 - News Message: 'Orig Time' is a TextClock field, which Flyweights does not read yet
-- Order Cancel Reject Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Mass Cancel Report Message: 'Transact Time' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

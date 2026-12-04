@@ -1,0 +1,99 @@
+package omi.flyweights.miax.onyxfutures.topofmarketretransmission.sesm.v1_3_a.enums;
+
+/**
+ * Code identifying this packet type
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum SesmPacketType {
+
+    /**
+     * SesM sequenced data packet
+     */
+    SEQUENCED_DATA_PACKET('S'),
+
+    /**
+     * SesM unsequenced data packet
+     */
+    UNSEQUENCED_DATA_PACKET('U'),
+
+    /**
+     * SesM Login Request
+     */
+    LOGIN_REQUEST('L'),
+
+    /**
+     * SesM Login Response
+     */
+    LOGIN_RESPONSE('R'),
+
+    /**
+     * SesM Synchronization Complete
+     */
+    SYNCHRONIZATION_COMPLETE('C'),
+
+    /**
+     * SesM Retransmission Request
+     */
+    RETRANSMISSION_REQUEST('A'),
+
+    /**
+     * SesM Logout Request
+     */
+    LOGOUT_REQUEST('X'),
+
+    /**
+     * SesM GoodBye Packet
+     */
+    GOODBYE_PACKET('G'),
+
+    /**
+     * SesM End of Session
+     */
+    END_OF_SESSION('E'),
+
+    /**
+     * SesM Server Heartbeat
+     */
+    SERVER_HEARTBEAT('0'),
+
+    /**
+     * SesM Client Heartbeat
+     */
+    CLIENT_HEARTBEAT('1');
+
+    private static final SesmPacketType[] BY_WIRE = new SesmPacketType[256];
+
+    static {
+        for (SesmPacketType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    SesmPacketType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static SesmPacketType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

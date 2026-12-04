@@ -1,0 +1,492 @@
+package omi.nse.nsefo.orderentry.nnf.v9_51.groups;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Stream;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.ChgOpenInterestField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.ClosingPriceField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.HighPriceField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.IndicatorField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.LowPriceField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.MarketTypeField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.OpenInterestLongField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.OpenPriceField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.PreviousClosePriceField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.TotalQuantityTradedShortField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.fields.TotalValueTradedField;
+import omi.nse.nsefo.orderentry.nnf.v9_51.structs.ContractDesc;
+import omi.nse.nsefo.orderentry.nnf.v9_51.types.Field;
+import omi.nse.nsefo.orderentry.nnf.v9_51.types.GroupEntry;
+import omi.nse.nsefo.orderentry.nnf.v9_51.types.PrintOptions;
+
+/**
+ * One entry of the EnhncdMktStatsData repeating group.
+ *
+ * <p>ENHNCD_MKT_STATS_DATA</p>
+ */
+public final class EnhncdMktStatsDataEntry implements GroupEntry {
+
+    /**
+     * This entry's fixed width on the wire.
+     */
+    public static final int BYTE_LENGTH = 82;
+
+    /**
+     * This entry's declared name.
+     */
+    public static final String NAME = "EnhncdMktStatsData";
+
+    /**
+     * Market the contract trades in
+     */
+    private final MarketTypeField marketType = new MarketTypeField();
+
+    /**
+     * Opening price
+     */
+    private final OpenPriceField openPrice = new OpenPriceField();
+
+    /**
+     * Highest price
+     */
+    private final HighPriceField highPrice = new HighPriceField();
+
+    /**
+     * Lowest price
+     */
+    private final LowPriceField lowPrice = new LowPriceField();
+
+    /**
+     * Closing price
+     */
+    private final ClosingPriceField closingPrice = new ClosingPriceField();
+
+    /**
+     * Total quantity traded
+     */
+    private final TotalQuantityTradedShortField totalQuantityTradedShort = new TotalQuantityTradedShortField();
+
+    /**
+     * Total value traded
+     */
+    private final TotalValueTradedField totalValueTraded = new TotalValueTradedField();
+
+    /**
+     * Previous closing price
+     */
+    private final PreviousClosePriceField previousClosePrice = new PreviousClosePriceField();
+
+    /**
+     * Open interest
+     */
+    private final OpenInterestLongField openInterestLong = new OpenInterestLongField();
+
+    /**
+     * Change in open interest
+     */
+    private final ChgOpenInterestField chgOpenInterest = new ChgOpenInterestField();
+
+    /**
+     * Statistics indicator
+     */
+    private final IndicatorField indicator = new IndicatorField();
+
+    /**
+     * CONTRACT_DESC
+     */
+    private final ContractDesc contractDesc = new ContractDesc();
+
+    /**
+     * This entry's fields, in wire order.
+     */
+    private final List<Field> fields = Stream.of(contractDesc.fields(), List.<Field>of(marketType), List.<Field>of(openPrice), List.<Field>of(highPrice), List.<Field>of(lowPrice), List.<Field>of(closingPrice), List.<Field>of(totalQuantityTradedShort), List.<Field>of(totalValueTraded), List.<Field>of(previousClosePrice), List.<Field>of(openInterestLong), List.<Field>of(chgOpenInterest), List.<Field>of(indicator)).flatMap(List::stream).toList();
+
+    private byte[] buffer;
+
+    private boolean decoded;
+
+    /**
+     * Market the contract trades in
+     *
+     * @return the MarketType field
+     */
+    public MarketTypeField marketType() {
+        return marketType;
+    }
+
+    /**
+     * Opening price
+     *
+     * @return the OpenPrice field
+     */
+    public OpenPriceField openPrice() {
+        return openPrice;
+    }
+
+    /**
+     * Highest price
+     *
+     * @return the HighPrice field
+     */
+    public HighPriceField highPrice() {
+        return highPrice;
+    }
+
+    /**
+     * Lowest price
+     *
+     * @return the LowPrice field
+     */
+    public LowPriceField lowPrice() {
+        return lowPrice;
+    }
+
+    /**
+     * Closing price
+     *
+     * @return the ClosingPrice field
+     */
+    public ClosingPriceField closingPrice() {
+        return closingPrice;
+    }
+
+    /**
+     * Total quantity traded
+     *
+     * @return the TotalQuantityTradedShort field
+     */
+    public TotalQuantityTradedShortField totalQuantityTradedShort() {
+        return totalQuantityTradedShort;
+    }
+
+    /**
+     * Total value traded
+     *
+     * @return the TotalValueTraded field
+     */
+    public TotalValueTradedField totalValueTraded() {
+        return totalValueTraded;
+    }
+
+    /**
+     * Previous closing price
+     *
+     * @return the PreviousClosePrice field
+     */
+    public PreviousClosePriceField previousClosePrice() {
+        return previousClosePrice;
+    }
+
+    /**
+     * Open interest
+     *
+     * @return the OpenInterestLong field
+     */
+    public OpenInterestLongField openInterestLong() {
+        return openInterestLong;
+    }
+
+    /**
+     * Change in open interest
+     *
+     * @return the ChgOpenInterest field
+     */
+    public ChgOpenInterestField chgOpenInterest() {
+        return chgOpenInterest;
+    }
+
+    /**
+     * Statistics indicator
+     *
+     * @return the Indicator field
+     */
+    public IndicatorField indicator() {
+        return indicator;
+    }
+
+    /**
+     * CONTRACT_DESC
+     *
+     * @return the ContractDesc record
+     */
+    public ContractDesc contractDesc() {
+        return contractDesc;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Returns this entry's declared padding runs, as consecutive offset and length pairs relative to the start of the entry.
+     *
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a entry assembled from values. Use this to check a received entry's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     *
+     * @return the padding runs, empty when the layout has none
+     */
+    public static int[] padding() {
+        return new int[0];
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset) {
+        return parseFrom(data, offset, data.length);
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset, int end) {
+        clear();
+        this.decoded = read(data, offset, end);
+
+        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
+        return decoded;
+    }
+
+    private boolean read(byte[] data, int offset, int end) {
+        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+            return false;
+        }
+
+        int cursor = offset;
+        if (!contractDesc.parseFrom(data, cursor, end - 54)) {
+            return false;
+        }
+        cursor += contractDesc.byteLength();
+        if (!marketType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MarketTypeField.BYTE_LENGTH;
+        if (!openPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OpenPriceField.BYTE_LENGTH;
+        if (!highPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += HighPriceField.BYTE_LENGTH;
+        if (!lowPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LowPriceField.BYTE_LENGTH;
+        if (!closingPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ClosingPriceField.BYTE_LENGTH;
+        if (!totalQuantityTradedShort.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TotalQuantityTradedShortField.BYTE_LENGTH;
+        if (!totalValueTraded.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TotalValueTradedField.BYTE_LENGTH;
+        if (!previousClosePrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PreviousClosePriceField.BYTE_LENGTH;
+        if (!openInterestLong.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OpenInterestLongField.BYTE_LENGTH;
+        if (!chgOpenInterest.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ChgOpenInterestField.BYTE_LENGTH;
+        return indicator.parse(data, cursor);
+    }
+
+    @Override
+    public int encode(byte[] data, int offset) {
+        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        int cursor = offset;
+        cursor = contractDesc.encode(data, cursor);
+        cursor = marketType.encode(data, cursor);
+        cursor = openPrice.encode(data, cursor);
+        cursor = highPrice.encode(data, cursor);
+        cursor = lowPrice.encode(data, cursor);
+        cursor = closingPrice.encode(data, cursor);
+        cursor = totalQuantityTradedShort.encode(data, cursor);
+        cursor = totalValueTraded.encode(data, cursor);
+        cursor = previousClosePrice.encode(data, cursor);
+        cursor = openInterestLong.encode(data, cursor);
+        cursor = chgOpenInterest.encode(data, cursor);
+        cursor = indicator.encode(data, cursor);
+        return cursor;
+    }
+
+    @Override
+    public byte[] toBytes() {
+        byte[] data = new byte[BYTE_LENGTH];
+        encode(data, 0);
+        return data;
+    }
+
+    @Override
+    public void clear() {
+        for (Field field : fields) {
+            field.reset();
+        }
+        contractDesc.clear();
+        this.buffer = null;
+        this.decoded = false;
+    }
+
+    @Override
+    public boolean isDecoded() {
+        return decoded;
+    }
+
+    @Override
+    public boolean isRecognized() {
+        for (Field field : fields) {
+            if (!field.isRecognized()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isValid() {
+        for (Field field : fields) {
+            if (!field.isValid()) {
+                return false;
+            }
+        }
+        return isRecognized();
+    }
+
+    /**
+     * Returns a copy of the bytes this entry was decoded from.
+     *
+     * <p>A failed decode leaves behind the partial range that was available, which is what a diagnostic needs to see.</p>
+     *
+     * @return the entry bytes, or empty when no decode has been attempted
+     */
+    @Override
+    public Optional<byte[]> raw() {
+        if (buffer == null) {
+            return Optional.empty();
+        }
+        return Optional.of(buffer.clone());
+    }
+
+    @Override
+    public Optional<Field> failedAt() {
+        if (buffer == null || decoded) {
+            return Optional.empty();
+        }
+        for (Field field : fields) {
+            if (!field.isDecoded()) {
+                return Optional.of(field);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Field> fields() {
+        return fields;
+    }
+
+    @Override
+    public Optional<Field> field(String name) {
+        return switch (name) {
+            case "MarketType" -> Optional.of(marketType);
+            case "OpenPrice" -> Optional.of(openPrice);
+            case "HighPrice" -> Optional.of(highPrice);
+            case "LowPrice" -> Optional.of(lowPrice);
+            case "ClosingPrice" -> Optional.of(closingPrice);
+            case "TotalQuantityTradedShort" -> Optional.of(totalQuantityTradedShort);
+            case "TotalValueTraded" -> Optional.of(totalValueTraded);
+            case "PreviousClosePrice" -> Optional.of(previousClosePrice);
+            case "OpenInterestLong" -> Optional.of(openInterestLong);
+            case "ChgOpenInterest" -> Optional.of(chgOpenInterest);
+            case "Indicator" -> Optional.of(indicator);
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public List<Field> diffFields(GroupEntry other) {
+        if (!(other instanceof EnhncdMktStatsDataEntry message)) {
+            return List.of();
+        }
+        List<Field> changed = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            if (!fields.get(index).equals(message.fields.get(index))) {
+                changed.add(fields.get(index));
+            }
+        }
+        return changed;
+    }
+
+    @Override
+    public String toFormattedString(PrintOptions options) {
+        StringBuilder builder = new StringBuilder();
+        toFormattedString(builder, options);
+        return builder.toString();
+    }
+
+    /**
+     * Appends this entry's formatted representation.
+     *
+     * <p>The identifier form renders the entry name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     *
+     * @param builder the destination
+     * @param options the display options
+     */
+    @Override
+    public void toFormattedString(StringBuilder builder, PrintOptions options) {
+        if (options.identifier()) {
+            builder.append(NAME);
+            return;
+        }
+
+        if (options.compact()) {
+            builder.append(NAME).append(" { ");
+            for (int index = 0; index < fields.size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                fields.get(index).toFormattedString(builder, options);
+            }
+            builder.append(" }");
+            return;
+        }
+
+        builder.append(options.prefix()).append(NAME).append(System.lineSeparator());
+        PrintOptions nested = options.nested();
+        for (Field field : fields) {
+            builder.append(nested.prefix());
+            field.toFormattedString(builder, nested);
+            builder.append(System.lineSeparator());
+        }
+    }
+
+    @Override
+    public String toString() {
+        return toFormattedString(PrintOptions.DEFAULT);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof EnhncdMktStatsDataEntry message)) {
+            return false;
+        }
+        return fields.equals(message.fields);
+    }
+
+    @Override
+    public int hashCode() {
+        return fields.hashCode();
+    }
+}

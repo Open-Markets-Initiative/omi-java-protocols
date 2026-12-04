@@ -1,0 +1,152 @@
+package omi.flyweights.eurex.t7.eti.fbe.v9_0.groups;
+
+import omi.flyweights.eurex.t7.eti.fbe.v9_0.enums.LegSecurityType;
+import omi.flyweights.eurex.t7.eti.fbe.v9_0.enums.LegSide;
+import omi.flyweights.eurex.t7.eti.fbe.v9_0.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v9_0.types.Flyweight;
+
+/**
+ * One entry of Quot Req Legs Grp Comp.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class QuotReqLegsGrpCompEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 24;
+
+    /**
+     * Where {@link #legSecurityId()} starts, from the entry's start.
+     */
+    public static final int LEG_SECURITY_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #legRatioQty()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_QTY_OFFSET = 8;
+
+    /**
+     * Where {@link #legSymbol()} starts, from the entry's start.
+     */
+    public static final int LEG_SYMBOL_OFFSET = 12;
+
+    /**
+     * Where {@link #legSecurityType()} starts, from the entry's start.
+     */
+    public static final int LEG_SECURITY_TYPE_OFFSET = 16;
+
+    /**
+     * Where {@link #legSide()} starts, from the entry's start.
+     */
+    public static final int LEG_SIDE_OFFSET = 17;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public QuotReqLegsGrpCompEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Leg Security Id
+     *
+     * @return the value
+     */
+    public long legSecurityId() {
+        return Codec.getLongLE(buffer, offset + LEG_SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Leg Ratio Qty
+     *
+     * @return the value
+     */
+    public long legRatioQty() {
+        return Codec.getIntLE(buffer, offset + LEG_RATIO_QTY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Leg Symbol
+     *
+     * @return the value
+     */
+    public int legSymbol() {
+        return Codec.getIntLE(buffer, offset + LEG_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Leg Security Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #legSecurityTypeRaw()}
+     */
+    public LegSecurityType legSecurityType() {
+        return LegSecurityType.get(legSecurityTypeRaw());
+    }
+
+    /**
+     * Leg Security Type
+     *
+     * @return the value as it was sent
+     */
+    public short legSecurityTypeRaw() {
+        return (short) (buffer.getByte(offset + LEG_SECURITY_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Leg Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #legSideRaw()}
+     */
+    public LegSide legSide() {
+        return LegSide.get(legSideRaw());
+    }
+
+    /**
+     * Leg Side
+     *
+     * @return the value as it was sent
+     */
+    public short legSideRaw() {
+        return (short) (buffer.getByte(offset + LEG_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("legSecurityId=").append(legSecurityId());
+        builder.append(", legRatioQty=").append(legRatioQty());
+        builder.append(", legSymbol=").append(legSymbol());
+        LegSecurityType legSecurityType = legSecurityType();
+        if (legSecurityType == null) {
+            builder.append(", legSecurityType=").append(legSecurityTypeRaw());
+        }
+        else {
+            builder.append(", legSecurityType=").append(legSecurityType.name());
+        }
+        LegSide legSide = legSide();
+        if (legSide == null) {
+            builder.append(", legSide=").append(legSideRaw());
+        }
+        else {
+            builder.append(", legSide=").append(legSide.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

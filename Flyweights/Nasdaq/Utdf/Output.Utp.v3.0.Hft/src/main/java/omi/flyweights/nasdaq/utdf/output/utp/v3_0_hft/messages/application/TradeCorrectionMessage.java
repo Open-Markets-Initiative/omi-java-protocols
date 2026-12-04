@@ -1,0 +1,494 @@
+package omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.messages.application;
+
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.enums.ConsolidatedPriceChangeIndicator;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Codec;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Flyweight;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.Message;
+import omi.flyweights.nasdaq.utdf.output.utp.v3_0_hft.types.TextView;
+
+/**
+ * Represents the TradeCorrectionMessage message from the Output protocol.
+ *
+ * <p>
+ * Trade Correction Message. To be retired with the Fractional Share Release on February 23, 2026.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class TradeCorrectionMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Trade Correction Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 139;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 8;
+
+    /**
+     * Where {@link #originalTradeId()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_TRADE_ID_OFFSET = 19;
+
+    /**
+     * Where {@link #originalTradePrice()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_TRADE_PRICE_OFFSET = 27;
+
+    /**
+     * The decimal places of {@link #originalTradePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int ORIGINAL_TRADE_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #originalVolumeShort()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_VOLUME_SHORT_OFFSET = 35;
+
+    /**
+     * Where {@link #originalSaleCondition()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_SALE_CONDITION_OFFSET = 39;
+
+    /**
+     * Where {@link #originalTradeThroughExemptFlag()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_TRADE_THROUGH_EXEMPT_FLAG_OFFSET = 43;
+
+    /**
+     * Where {@link #originalSellersSaleDays()} starts, from the message's start.
+     */
+    public static final int ORIGINAL_SELLERS_SALE_DAYS_OFFSET = 44;
+
+    /**
+     * Where {@link #correctedTradeId()} starts, from the message's start.
+     */
+    public static final int CORRECTED_TRADE_ID_OFFSET = 46;
+
+    /**
+     * Where {@link #correctedTradePrice()} starts, from the message's start.
+     */
+    public static final int CORRECTED_TRADE_PRICE_OFFSET = 54;
+
+    /**
+     * The decimal places of {@link #correctedTradePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int CORRECTED_TRADE_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #correctedVolumeShort()} starts, from the message's start.
+     */
+    public static final int CORRECTED_VOLUME_SHORT_OFFSET = 62;
+
+    /**
+     * Where {@link #correctedSaleCondition()} starts, from the message's start.
+     */
+    public static final int CORRECTED_SALE_CONDITION_OFFSET = 66;
+
+    /**
+     * Where {@link #correctedTradeThroughExemptFlag()} starts, from the message's start.
+     */
+    public static final int CORRECTED_TRADE_THROUGH_EXEMPT_FLAG_OFFSET = 70;
+
+    /**
+     * Where {@link #correctedSellersSaleDays()} starts, from the message's start.
+     */
+    public static final int CORRECTED_SELLERS_SALE_DAYS_OFFSET = 71;
+
+    /**
+     * Where {@link #consolidatedHighPrice()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_HIGH_PRICE_OFFSET = 73;
+
+    /**
+     * The decimal places of {@link #consolidatedHighPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int CONSOLIDATED_HIGH_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #consolidatedLowPrice()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_LOW_PRICE_OFFSET = 81;
+
+    /**
+     * The decimal places of {@link #consolidatedLowPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int CONSOLIDATED_LOW_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #consolidatedLastPrice()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_LAST_PRICE_OFFSET = 89;
+
+    /**
+     * The decimal places of {@link #consolidatedLastPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int CONSOLIDATED_LAST_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #consolidatedVolume()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_VOLUME_OFFSET = 97;
+
+    /**
+     * The decimal places of {@link #consolidatedVolume()}: its raw integer is the value times ten to this power.
+     */
+    public static final int CONSOLIDATED_VOLUME_DECIMALS = 6;
+
+    /**
+     * Where {@link #consolidatedPriceChangeIndicator()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_PRICE_CHANGE_INDICATOR_OFFSET = 105;
+
+    /**
+     * Where {@link #consolidatedLastPriceOriginator()} starts, from the message's start.
+     */
+    public static final int CONSOLIDATED_LAST_PRICE_ORIGINATOR_OFFSET = 106;
+
+    /**
+     * Where {@link #marketParticipantHighPrice()} starts, from the message's start.
+     */
+    public static final int MARKET_PARTICIPANT_HIGH_PRICE_OFFSET = 107;
+
+    /**
+     * The decimal places of {@link #marketParticipantHighPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MARKET_PARTICIPANT_HIGH_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #marketParticipantLowPrice()} starts, from the message's start.
+     */
+    public static final int MARKET_PARTICIPANT_LOW_PRICE_OFFSET = 115;
+
+    /**
+     * The decimal places of {@link #marketParticipantLowPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MARKET_PARTICIPANT_LOW_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #marketParticipantLastPrice()} starts, from the message's start.
+     */
+    public static final int MARKET_PARTICIPANT_LAST_PRICE_OFFSET = 123;
+
+    /**
+     * The decimal places of {@link #marketParticipantLastPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MARKET_PARTICIPANT_LAST_PRICE_DECIMALS = 6;
+
+    /**
+     * Where {@link #marketParticipantVolume()} starts, from the message's start.
+     */
+    public static final int MARKET_PARTICIPANT_VOLUME_OFFSET = 131;
+
+    /**
+     * The decimal places of {@link #marketParticipantVolume()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MARKET_PARTICIPANT_VOLUME_DECIMALS = 6;
+
+    private final TextView symbolLongView = new TextView(11, (byte) ' ', false, true);
+
+    private final TextView originalSaleConditionView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView correctedSaleConditionView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public TradeCorrectionMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * FINRA Timestamp, nanoseconds since Epoch. Set to 0 if from an exchange
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Security symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Original Trade Id of the trade being canceled
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long originalTradeId() {
+        return Codec.getLongBE(buffer, offset + ORIGINAL_TRADE_ID_OFFSET);
+    }
+
+    /**
+     * Original Trade Price, 6 implied decimal places
+     *
+     * @return the raw integer, the value times ten to the power of ORIGINAL_TRADE_PRICE_DECIMALS
+     */
+    public long originalTradePrice() {
+        return Codec.getLongBE(buffer, offset + ORIGINAL_TRADE_PRICE_OFFSET);
+    }
+
+    /**
+     * Original Volume
+     *
+     * @return the value
+     */
+    public long originalVolumeShort() {
+        return Codec.getIntBE(buffer, offset + ORIGINAL_VOLUME_SHORT_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Original Sale Condition
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView originalSaleCondition() {
+        return originalSaleConditionView.wrap(buffer, offset + ORIGINAL_SALE_CONDITION_OFFSET);
+    }
+
+    /**
+     * Original Trade Through Exempt Flag
+     *
+     * @return the character
+     */
+    public char originalTradeThroughExemptFlag() {
+        return (char) (buffer.getByte(offset + ORIGINAL_TRADE_THROUGH_EXEMPT_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Original Seller's Sale Days
+     *
+     * @return the value
+     */
+    public int originalSellersSaleDays() {
+        return Codec.getShortBE(buffer, offset + ORIGINAL_SELLERS_SALE_DAYS_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Corrected Trade Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long correctedTradeId() {
+        return Codec.getLongBE(buffer, offset + CORRECTED_TRADE_ID_OFFSET);
+    }
+
+    /**
+     * Corrected Trade Price
+     *
+     * @return the raw integer, the value times ten to the power of CORRECTED_TRADE_PRICE_DECIMALS
+     */
+    public long correctedTradePrice() {
+        return Codec.getLongBE(buffer, offset + CORRECTED_TRADE_PRICE_OFFSET);
+    }
+
+    /**
+     * Corrected Volume
+     *
+     * @return the value
+     */
+    public long correctedVolumeShort() {
+        return Codec.getIntBE(buffer, offset + CORRECTED_VOLUME_SHORT_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Corrected Sale Condition
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView correctedSaleCondition() {
+        return correctedSaleConditionView.wrap(buffer, offset + CORRECTED_SALE_CONDITION_OFFSET);
+    }
+
+    /**
+     * Corrected Trade Through Exempt Flag
+     *
+     * @return the character
+     */
+    public char correctedTradeThroughExemptFlag() {
+        return (char) (buffer.getByte(offset + CORRECTED_TRADE_THROUGH_EXEMPT_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Corrected Seller's Sale Days
+     *
+     * @return the value
+     */
+    public int correctedSellersSaleDays() {
+        return Codec.getShortBE(buffer, offset + CORRECTED_SELLERS_SALE_DAYS_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Consolidated High Price
+     *
+     * @return the raw integer, the value times ten to the power of CONSOLIDATED_HIGH_PRICE_DECIMALS
+     */
+    public long consolidatedHighPrice() {
+        return Codec.getLongBE(buffer, offset + CONSOLIDATED_HIGH_PRICE_OFFSET);
+    }
+
+    /**
+     * Consolidated Low Price
+     *
+     * @return the raw integer, the value times ten to the power of CONSOLIDATED_LOW_PRICE_DECIMALS
+     */
+    public long consolidatedLowPrice() {
+        return Codec.getLongBE(buffer, offset + CONSOLIDATED_LOW_PRICE_OFFSET);
+    }
+
+    /**
+     * Consolidated Last Price
+     *
+     * @return the raw integer, the value times ten to the power of CONSOLIDATED_LAST_PRICE_DECIMALS
+     */
+    public long consolidatedLastPrice() {
+        return Codec.getLongBE(buffer, offset + CONSOLIDATED_LAST_PRICE_OFFSET);
+    }
+
+    /**
+     * Consolidated Volume
+     *
+     * @return the raw integer, the value times ten to the power of CONSOLIDATED_VOLUME_DECIMALS
+     */
+    public long consolidatedVolume() {
+        return Codec.getLongBE(buffer, offset + CONSOLIDATED_VOLUME_OFFSET);
+    }
+
+    /**
+     * Consolidated Price Change Indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #consolidatedPriceChangeIndicatorRaw()}
+     */
+    public ConsolidatedPriceChangeIndicator consolidatedPriceChangeIndicator() {
+        return ConsolidatedPriceChangeIndicator.get(consolidatedPriceChangeIndicatorRaw());
+    }
+
+    /**
+     * Consolidated Price Change Indicator
+     *
+     * @return the value as it was sent
+     */
+    public char consolidatedPriceChangeIndicatorRaw() {
+        return (char) (buffer.getByte(offset + CONSOLIDATED_PRICE_CHANGE_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Market Center Originator for consolidated last price
+     *
+     * @return the character
+     */
+    public char consolidatedLastPriceOriginator() {
+        return (char) (buffer.getByte(offset + CONSOLIDATED_LAST_PRICE_ORIGINATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Market Participant High Price
+     *
+     * @return the raw integer, the value times ten to the power of MARKET_PARTICIPANT_HIGH_PRICE_DECIMALS
+     */
+    public long marketParticipantHighPrice() {
+        return Codec.getLongBE(buffer, offset + MARKET_PARTICIPANT_HIGH_PRICE_OFFSET);
+    }
+
+    /**
+     * Market Participant Low Price
+     *
+     * @return the raw integer, the value times ten to the power of MARKET_PARTICIPANT_LOW_PRICE_DECIMALS
+     */
+    public long marketParticipantLowPrice() {
+        return Codec.getLongBE(buffer, offset + MARKET_PARTICIPANT_LOW_PRICE_OFFSET);
+    }
+
+    /**
+     * Market Participant Last Price
+     *
+     * @return the raw integer, the value times ten to the power of MARKET_PARTICIPANT_LAST_PRICE_DECIMALS
+     */
+    public long marketParticipantLastPrice() {
+        return Codec.getLongBE(buffer, offset + MARKET_PARTICIPANT_LAST_PRICE_OFFSET);
+    }
+
+    /**
+     * Market Participant Volume
+     *
+     * @return the raw integer, the value times ten to the power of MARKET_PARTICIPANT_VOLUME_DECIMALS
+     */
+    public long marketParticipantVolume() {
+        return Codec.getLongBE(buffer, offset + MARKET_PARTICIPANT_VOLUME_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(timestamp());
+        builder.append(", symbolLong=").append(symbolLong());
+        builder.append(", originalTradeId=").append(Long.toUnsignedString(originalTradeId()));
+        builder.append(", originalTradePrice=").append(Long.toUnsignedString(originalTradePrice()));
+        builder.append(", originalVolumeShort=").append(originalVolumeShort());
+        builder.append(", originalSaleCondition=").append(originalSaleCondition());
+        builder.append(", originalTradeThroughExemptFlag=").append(originalTradeThroughExemptFlag());
+        builder.append(", originalSellersSaleDays=").append(originalSellersSaleDays());
+        builder.append(", correctedTradeId=").append(Long.toUnsignedString(correctedTradeId()));
+        builder.append(", correctedTradePrice=").append(Long.toUnsignedString(correctedTradePrice()));
+        builder.append(", correctedVolumeShort=").append(correctedVolumeShort());
+        builder.append(", correctedSaleCondition=").append(correctedSaleCondition());
+        builder.append(", correctedTradeThroughExemptFlag=").append(correctedTradeThroughExemptFlag());
+        builder.append(", correctedSellersSaleDays=").append(correctedSellersSaleDays());
+        builder.append(", consolidatedHighPrice=").append(Long.toUnsignedString(consolidatedHighPrice()));
+        builder.append(", consolidatedLowPrice=").append(Long.toUnsignedString(consolidatedLowPrice()));
+        builder.append(", consolidatedLastPrice=").append(Long.toUnsignedString(consolidatedLastPrice()));
+        builder.append(", consolidatedVolume=").append(Long.toUnsignedString(consolidatedVolume()));
+        ConsolidatedPriceChangeIndicator consolidatedPriceChangeIndicator = consolidatedPriceChangeIndicator();
+        if (consolidatedPriceChangeIndicator == null) {
+            builder.append(", consolidatedPriceChangeIndicator=").append(consolidatedPriceChangeIndicatorRaw());
+        }
+        else {
+            builder.append(", consolidatedPriceChangeIndicator=").append(consolidatedPriceChangeIndicator.name());
+        }
+        builder.append(", consolidatedLastPriceOriginator=").append(consolidatedLastPriceOriginator());
+        builder.append(", marketParticipantHighPrice=").append(Long.toUnsignedString(marketParticipantHighPrice()));
+        builder.append(", marketParticipantLowPrice=").append(Long.toUnsignedString(marketParticipantLowPrice()));
+        builder.append(", marketParticipantLastPrice=").append(Long.toUnsignedString(marketParticipantLastPrice()));
+        builder.append(", marketParticipantVolume=").append(Long.toUnsignedString(marketParticipantVolume()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

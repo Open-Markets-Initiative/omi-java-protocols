@@ -1,0 +1,331 @@
+package omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.messages.application;
+
+import omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.enums.OwnerType;
+import omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.types.Codec;
+import omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.types.Flyweight;
+import omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.types.Message;
+import omi.flyweights.neeq.neeqsecurities.orderentry.bjsebinary.v1_1.types.TextView;
+
+/**
+ * Represents the OrderCancelRequestMessage message from the OrderEntry protocol.
+ *
+ * <p>
+ * Cancels an order; the exchange does not check the original order quantity it carries.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderCancelRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Cancel Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 121;
+
+    /**
+     * Where {@link #applId()} starts, from the message's start.
+     */
+    public static final int APPL_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #submittingPbuid()} starts, from the message's start.
+     */
+    public static final int SUBMITTING_PBUID_OFFSET = 3;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 9;
+
+    /**
+     * Where {@link #securityIdSource()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_SOURCE_OFFSET = 17;
+
+    /**
+     * Where {@link #ownerType()} starts, from the message's start.
+     */
+    public static final int OWNER_TYPE_OFFSET = 21;
+
+    /**
+     * Where {@link #clearingFirm()} starts, from the message's start.
+     */
+    public static final int CLEARING_FIRM_OFFSET = 23;
+
+    /**
+     * Where {@link #transactTime()} starts, from the message's start.
+     */
+    public static final int TRANSACT_TIME_OFFSET = 25;
+
+    /**
+     * Where {@link #userInfo()} starts, from the message's start.
+     */
+    public static final int USER_INFO_OFFSET = 33;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 65;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 75;
+
+    /**
+     * Where {@link #accountId()} starts, from the message's start.
+     */
+    public static final int ACCOUNT_ID_OFFSET = 85;
+
+    /**
+     * Where {@link #branchId()} starts, from the message's start.
+     */
+    public static final int BRANCH_ID_OFFSET = 95;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 97;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 113;
+
+    /**
+     * The decimal places of {@link #orderQty()}: its raw integer is the value times ten to this power.
+     */
+    public static final int ORDER_QTY_DECIMALS = 3;
+
+    private final TextView applIdView = new TextView(3, (byte) ' ', false, true);
+
+    private final TextView submittingPbuidView = new TextView(6, (byte) ' ', true, true);
+
+    private final TextView securityIdView = new TextView(8, (byte) ' ', true, true);
+
+    private final TextView securityIdSourceView = new TextView(4, (byte) ' ', true, true);
+
+    private final TextView clearingFirmView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView userInfoView = new TextView(32, (byte) ' ', false, true);
+
+    private final TextView clOrdIdView = new TextView(10, (byte) '0', true, false);
+
+    private final TextView origClOrdIdView = new TextView(10, (byte) '0', true, false);
+
+    private final TextView accountIdView = new TextView(10, (byte) ' ', false, true);
+
+    private final TextView branchIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView orderIdView = new TextView(16, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderCancelRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Application identifier
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView applId() {
+        return applIdView.wrap(buffer, offset + APPL_ID_OFFSET);
+    }
+
+    /**
+     * Submitting trading unit
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView submittingPbuid() {
+        return submittingPbuidView.wrap(buffer, offset + SUBMITTING_PBUID_OFFSET);
+    }
+
+    /**
+     * Security code, 6 digits behind 2 leading spaces
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securityId() {
+        return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Security code source, 3 digits behind a leading space
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView securityIdSource() {
+        return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Order owner type
+     *
+     * @return the value, or null when the protocol declares none for {@link #ownerTypeRaw()}
+     */
+    public OwnerType ownerType() {
+        return OwnerType.get(ownerTypeRaw());
+    }
+
+    /**
+     * Order owner type
+     *
+     * @return the value as it was sent
+     */
+    public int ownerTypeRaw() {
+        return Codec.getShortBE(buffer, offset + OWNER_TYPE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Clearing firm code
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clearingFirm() {
+        return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Report time
+     *
+     * @return the value
+     */
+    public long transactTime() {
+        return Codec.getLongBE(buffer, offset + TRANSACT_TIME_OFFSET);
+    }
+
+    /**
+     * User private information, printable Ascii only
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView userInfo() {
+        return userInfoView.wrap(buffer, offset + USER_INFO_OFFSET);
+    }
+
+    /**
+     * Client order number, a 10 digit string with leading zeros
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clOrdId() {
+        return clOrdIdView.wrap(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Client order number of the original order, a 10 digit string with leading zeros
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView origClOrdId() {
+        return origClOrdIdView.wrap(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Securities account
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView accountId() {
+        return accountIdView.wrap(buffer, offset + ACCOUNT_ID_OFFSET);
+    }
+
+    /**
+     * Branch identification code
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView branchId() {
+        return branchIdView.wrap(buffer, offset + BRANCH_ID_OFFSET);
+    }
+
+    /**
+     * Exchange order number of the original order
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView orderId() {
+        return orderIdView.wrap(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Order quantity
+     *
+     * @return the raw integer, the value times ten to the power of ORDER_QTY_DECIMALS
+     */
+    public long orderQty() {
+        return Codec.getLongBE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("applId=").append(applId());
+        builder.append(", submittingPbuid=").append(submittingPbuid());
+        builder.append(", securityId=").append(securityId());
+        builder.append(", securityIdSource=").append(securityIdSource());
+        OwnerType ownerType = ownerType();
+        if (ownerType == null) {
+            builder.append(", ownerType=").append(ownerTypeRaw());
+        }
+        else {
+            builder.append(", ownerType=").append(ownerType.name());
+        }
+        builder.append(", clearingFirm=").append(clearingFirm());
+        builder.append(", transactTime=").append(transactTime());
+        builder.append(", userInfo=").append(userInfo());
+        builder.append(", clOrdId=").append(clOrdId());
+        builder.append(", origClOrdId=").append(origClOrdId());
+        builder.append(", accountId=").append(accountId());
+        builder.append(", branchId=").append(branchId());
+        builder.append(", orderId=").append(orderId());
+        builder.append(", orderQty=").append(orderQty());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

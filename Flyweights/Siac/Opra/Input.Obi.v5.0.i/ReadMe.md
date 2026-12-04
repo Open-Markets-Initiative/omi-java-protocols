@@ -19,8 +19,12 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `BlockSequenceNumberStatusInquiryRequestMessage` | `messages.application` | `'L'` | 13 |
 | `BlockSequenceNumberStatusResponseMessage` | `messages.application` | `'M'` | 13 |
 | `ControlMessage` | `messages.application` |  | 5 |
+| `EquityAndIndexEndOfDaySummaryMessage` | `messages.application` | `' '` | 65 |
+| `EquityAndIndexLastSaleMessage` | `messages.application` |  | 36 |
+| `LongEquityAndIndexQuoteMessage` | `messages.application` |  | 36 |
 | `MessageCountStatusInquiryRequestMessage` | `messages.application` | `'R'` | 13 |
 | `MessageCountStatusResponseMessage` | `messages.application` | `'S'` | 13 |
+| `ShortEquityAndIndexQuoteMessage` | `messages.application` |  | 22 |
 | `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 20 |
 | `UnderlyingValueLastSaleMessage` | `messages.application` | `' '` | 20 |
 
@@ -29,10 +33,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Administrative Message: 'Message Data' is not a field of fixed width and position, which is all Flyweights reads yet
-- Equity And Index End Of Day Summary Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Equity And Index Last Sale Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Long Equity And Index Quote Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Short Equity And Index Quote Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

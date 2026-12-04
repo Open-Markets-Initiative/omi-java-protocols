@@ -17,6 +17,9 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
 | `ControlMessage` | `messages.application` |  | 9 |
+| `EquityAndIndexEndOfDaySummaryMessage` | `messages.application` | `' '` | 69 |
+| `EquityAndIndexLastSaleMessage` | `messages.application` |  | 40 |
+| `OpenInterestMessage` | `messages.application` | `' '` | 27 |
 | `UnderlyingValueBidAndOfferMessage` | `messages.application` | `'I'` | 24 |
 | `UnderlyingValueLastSaleMessage` | `messages.application` | `' '` | 24 |
 
@@ -25,11 +28,8 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Administrative Message: 'Message Data' is not a field of fixed width and position, which is all Flyweights reads yet
-- Equity And Index End Of Day Summary Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Equity And Index Last Sale Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Long Equity And Index Quote Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Open Interest Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
-- Short Equity And Index Quote Message: 'Expiration Block' is not a field of fixed width and position, which is all Flyweights reads yet
+- Long Equity And Index Quote Message: 'Best Bid Appendage' is not a field of fixed width and position, which is all Flyweights reads yet
+- Short Equity And Index Quote Message: 'Best Bid Appendage' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

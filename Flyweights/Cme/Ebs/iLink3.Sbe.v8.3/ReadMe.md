@@ -52,7 +52,7 @@ These messages have no flyweight yet; a decoder steps over them:
 - Execution Report Trade Addendum Spread Leg: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Execution Report Trade Outright: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Execution Report Trade Spread: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Trade Spread Leg: 'Volatility' is not a field of fixed width and position, which is all Flyweights reads yet
+- Execution Report Trade Spread Leg: 'Fills Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Negotiate: 'Hmac Signature' is a Struct field, which Flyweights does not read yet
 - Negotiation Response: 'Credentials' is not a field of fixed width and position, which is all Flyweights reads yet
 - New Order Cross: 'Sides Groups' is not a field of fixed width and position, which is all Flyweights reads yet
@@ -64,7 +64,7 @@ These messages have no flyweight yet; a decoder steps over them:
 - Quote Cancel Ack: 'Quote Cancel Ack Entries Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Request For Quote: 'Related Sym Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Request: 'Request Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Response: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
+- Security Definition Response: 'Response Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

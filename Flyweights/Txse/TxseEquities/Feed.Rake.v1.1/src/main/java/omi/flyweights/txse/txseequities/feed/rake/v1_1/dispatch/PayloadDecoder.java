@@ -1,0 +1,117 @@
+package omi.flyweights.txse.txseequities.feed.rake.v1_1.dispatch;
+
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.AddOrderMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.AuctionBandWindowMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.AuctionPreambleMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.AuctionPrintMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.BreakTradeMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.DefineSymbolMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.DeleteOrderMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.ExecuteOrderMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.ExecuteOrderWithPriceMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.ModifySizeDownMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.ReplaceOrderMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.messages.application.TradeMessage;
+import omi.flyweights.txse.txseequities.feed.rake.v1_1.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final DefineSymbolMessage defineSymbolMessage = new DefineSymbolMessage();
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
+
+    private final ExecuteOrderMessage executeOrderMessage = new ExecuteOrderMessage();
+
+    private final ExecuteOrderWithPriceMessage executeOrderWithPriceMessage = new ExecuteOrderWithPriceMessage();
+
+    private final ModifySizeDownMessage modifySizeDownMessage = new ModifySizeDownMessage();
+
+    private final ReplaceOrderMessage replaceOrderMessage = new ReplaceOrderMessage();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final BreakTradeMessage breakTradeMessage = new BreakTradeMessage();
+
+    private final AuctionPreambleMessage auctionPreambleMessage = new AuctionPreambleMessage();
+
+    private final AuctionBandWindowMessage auctionBandWindowMessage = new AuctionBandWindowMessage();
+
+    private final AuctionPrintMessage auctionPrintMessage = new AuctionPrintMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.txse.txseequities.feed.rake.v1_1.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 115L) {
+            defineSymbolMessage.wrap(buffer, offset, end);
+            return defineSymbolMessage;
+        }
+        if (messageType == 97L) {
+            addOrderMessage.wrap(buffer, offset, end);
+            return addOrderMessage;
+        }
+        if (messageType == 100L) {
+            deleteOrderMessage.wrap(buffer, offset, end);
+            return deleteOrderMessage;
+        }
+        if (messageType == 101L) {
+            executeOrderMessage.wrap(buffer, offset, end);
+            return executeOrderMessage;
+        }
+        if (messageType == 112L) {
+            executeOrderWithPriceMessage.wrap(buffer, offset, end);
+            return executeOrderWithPriceMessage;
+        }
+        if (messageType == 109L) {
+            modifySizeDownMessage.wrap(buffer, offset, end);
+            return modifySizeDownMessage;
+        }
+        if (messageType == 114L) {
+            replaceOrderMessage.wrap(buffer, offset, end);
+            return replaceOrderMessage;
+        }
+        if (messageType == 116L) {
+            tradeMessage.wrap(buffer, offset, end);
+            return tradeMessage;
+        }
+        if (messageType == 98L) {
+            breakTradeMessage.wrap(buffer, offset, end);
+            return breakTradeMessage;
+        }
+        if (messageType == 117L) {
+            auctionPreambleMessage.wrap(buffer, offset, end);
+            return auctionPreambleMessage;
+        }
+        if (messageType == 118L) {
+            auctionBandWindowMessage.wrap(buffer, offset, end);
+            return auctionBandWindowMessage;
+        }
+        if (messageType == 110L) {
+            auctionPrintMessage.wrap(buffer, offset, end);
+            return auctionPrintMessage;
+        }
+        return null;
+    }
+}

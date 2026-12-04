@@ -6,7 +6,9 @@
 | Division | [Protocol][Omi.Txse.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Txse.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [TxseEquities][TxseEquities.Exchange] | [Bale][Txse.TxseEquities.Bale] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Bale.Rake.v1.0.Parser] | 6/12/2026 | 11,329 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Bale.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Bale.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Bale][Txse.TxseEquities.Bale] | [Rake][Omi.Encoding.Rake] | [1.1][Txse.TxseEquities.Bale.Rake.v1.1.Parser] | 10/25/2026 | 11,341 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Bale.Rake.v1.1.Url] - [pdf][Txse.TxseEquities.Bale.Rake.v1.1.Pdf] |
 | [TxseEquities][TxseEquities.Exchange] | [Feed][Txse.TxseEquities.Feed] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Feed.Rake.v1.0.Parser] | 6/12/2026 | 13,540 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Feed.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Feed.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Feed][Txse.TxseEquities.Feed] | [Rake][Omi.Encoding.Rake] | [1.1][Txse.TxseEquities.Feed.Rake.v1.1.Parser] | 10/25/2026 | 13,552 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Feed.Rake.v1.1.Url] - [pdf][Txse.TxseEquities.Feed.Rake.v1.1.Pdf] |
 | [TxseEquities][TxseEquities.Exchange] | [Seed][Txse.TxseEquities.Seed] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Seed.Rake.v1.0.Parser] | 6/12/2026 | 48,790 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Txse.TxseEquities.Seed.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Seed.Rake.v1.0.Pdf] |
 
 
@@ -38,9 +40,15 @@
 [Txse.TxseEquities.Bale.Rake.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Txse/TxseEquities/Bale.Rake.v1.0 "Txse TxseEquities Bale Rake v1.0 Java Parser"
 [Txse.TxseEquities.Bale.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Bale.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Bale/Txse.TxseEquities.MarketData.Bale.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
+[Txse.TxseEquities.Bale.Rake.v1.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Txse/TxseEquities/Bale.Rake.v1.1 "Txse TxseEquities Bale Rake v1.1 Java Parser"
+[Txse.TxseEquities.Bale.Rake.v1.1.Url]: https://www.txse.com "Texas Stock Exchange 1.1 Url"
+[Txse.TxseEquities.Bale.Rake.v1.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Bale/Txse.TxseEquities.MarketData.Bale.v1.1.pdf "Texas Stock Exchange 1.1 Pdf"
 [Txse.TxseEquities.Feed.Rake.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Txse/TxseEquities/Feed.Rake.v1.0 "Txse TxseEquities Feed Rake v1.0 Java Parser"
 [Txse.TxseEquities.Feed.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Feed.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Feed/Txse.TxseEquities.MarketData.Feed.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
+[Txse.TxseEquities.Feed.Rake.v1.1.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Txse/TxseEquities/Feed.Rake.v1.1 "Txse TxseEquities Feed Rake v1.1 Java Parser"
+[Txse.TxseEquities.Feed.Rake.v1.1.Url]: https://www.txse.com "Texas Stock Exchange 1.1 Url"
+[Txse.TxseEquities.Feed.Rake.v1.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Feed/Txse.TxseEquities.MarketData.Feed.v1.1.pdf "Texas Stock Exchange 1.1 Pdf"
 [Txse.TxseEquities.Seed.Rake.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Txse/TxseEquities/Seed.Rake.v1.0 "Txse TxseEquities Seed Rake v1.0 Java Parser"
 [Txse.TxseEquities.Seed.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Seed.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Seed/Txse.TxseEquities.OrderEntry.Seed.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"

@@ -1,0 +1,317 @@
+package omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.messages.application;
+
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.enums.MdEntryType;
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.enums.MdUpdateAction;
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.types.Codec;
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.types.Flyweight;
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.types.Message;
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.types.TextView;
+
+/**
+ * Represents the OrderUpdateMessage message from the OrderListIncremental protocol.
+ *
+ * <p>
+ * OrderUpdateMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderUpdateMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Update Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 50;
+
+    /**
+     * Where {@link #mdEntryId()} starts, from the message's start.
+     */
+    public static final int MD_ENTRY_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mdEntryPx()} starts, from the message's start.
+     */
+    public static final int MD_ENTRY_PX_OFFSET = 8;
+
+    /**
+     * The decimal places of {@link #mdEntryPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MD_ENTRY_PX_DECIMALS = 9;
+
+    /**
+     * Where {@link #mdEntrySize()} starts, from the message's start.
+     */
+    public static final int MD_ENTRY_SIZE_OFFSET = 16;
+
+    /**
+     * Where {@link #mdFlags()} starts, from the message's start.
+     */
+    public static final int MD_FLAGS_OFFSET = 24;
+
+    /**
+     * Where {@link #rptSeqOptional()} starts, from the message's start.
+     */
+    public static final int RPT_SEQ_OPTIONAL_OFFSET = 28;
+
+    /**
+     * Where {@link #mdUpdateAction()} starts, from the message's start.
+     */
+    public static final int MD_UPDATE_ACTION_OFFSET = 32;
+
+    /**
+     * Where {@link #mdEntryType()} starts, from the message's start.
+     */
+    public static final int MD_ENTRY_TYPE_OFFSET = 33;
+
+    /**
+     * Where {@link #board()} starts, from the message's start.
+     */
+    public static final int BOARD_OFFSET = 34;
+
+    /**
+     * Where {@link #symbol()} starts, from the message's start.
+     */
+    public static final int SYMBOL_OFFSET = 38;
+
+    private final TextView boardView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView symbolView = new TextView(12, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderUpdateMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * MDEntryID
+     *
+     * @return the value
+     */
+    public long mdEntryId() {
+        return Codec.getLongLE(buffer, offset + MD_ENTRY_ID_OFFSET);
+    }
+
+    /**
+     * MDEntryPx
+     *
+     * @return the raw integer, the value times ten to the power of MD_ENTRY_PX_DECIMALS
+     */
+    public long mdEntryPx() {
+        return Codec.getLongLE(buffer, offset + MD_ENTRY_PX_OFFSET);
+    }
+
+    /**
+     * MDEntrySize
+     *
+     * @return the value
+     */
+    public long mdEntrySize() {
+        return Codec.getLongLE(buffer, offset + MD_ENTRY_SIZE_OFFSET);
+    }
+
+    /**
+     * MDFlagSet bit set
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public int mdFlags() {
+        return Codec.getIntLE(buffer, offset + MD_FLAGS_OFFSET);
+    }
+
+    /**
+     * Order
+     *
+     * @return bit 0 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsOrder() {
+        return (mdFlags() & 1L) != 0L;
+    }
+
+    /**
+     * Quote
+     *
+     * @return bit 1 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsQuote() {
+        return ((mdFlags() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * MarketInAuction
+     *
+     * @return bit 2 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsMarketInAuction() {
+        return ((mdFlags() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * LastFragment
+     *
+     * @return bit 3 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsMdLastFragment() {
+        return ((mdFlags() >>> 3) & 1L) != 0L;
+    }
+
+    /**
+     * Negotiated
+     *
+     * @return bit 4 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsNegotiated() {
+        return ((mdFlags() >>> 4) & 1L) != 0L;
+    }
+
+    /**
+     * Confirmed
+     *
+     * @return bit 5 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsConfirmed() {
+        return ((mdFlags() >>> 5) & 1L) != 0L;
+    }
+
+    /**
+     * DarkPool
+     *
+     * @return bit 6 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsDarkPool() {
+        return ((mdFlags() >>> 6) & 1L) != 0L;
+    }
+
+    /**
+     * AuctionResult
+     *
+     * @return bit 7 of {@link #mdFlags()}
+     */
+    public boolean mdFlagsAuctionResult() {
+        return ((mdFlags() >>> 7) & 1L) != 0L;
+    }
+
+    /**
+     * 24 reserved bits
+     *
+     * @return bits 8 through 31 of {@link #mdFlags()}
+     */
+    public int mdFlagsReserved9To() {
+        return (int) ((mdFlags() >>> 8) & 0xFFFFFFL);
+    }
+
+    /**
+     * RptSeq
+     *
+     * @return the value
+     */
+    public long rptSeqOptional() {
+        return Codec.getIntLE(buffer, offset + RPT_SEQ_OPTIONAL_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * MDUpdateAction
+     *
+     * @return the value, or null when the protocol declares none for {@link #mdUpdateActionRaw()}
+     */
+    public MdUpdateAction mdUpdateAction() {
+        return MdUpdateAction.get(mdUpdateActionRaw());
+    }
+
+    /**
+     * MDUpdateAction
+     *
+     * @return the value as it was sent
+     */
+    public short mdUpdateActionRaw() {
+        return (short) (buffer.getByte(offset + MD_UPDATE_ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * MDEntryType
+     *
+     * @return the value, or null when the protocol declares none for {@link #mdEntryTypeRaw()}
+     */
+    public MdEntryType mdEntryType() {
+        return MdEntryType.get(mdEntryTypeRaw());
+    }
+
+    /**
+     * MDEntryType
+     *
+     * @return the value as it was sent
+     */
+    public char mdEntryTypeRaw() {
+        return (char) (buffer.getByte(offset + MD_ENTRY_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Board
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView board() {
+        return boardView.wrap(buffer, offset + BOARD_OFFSET);
+    }
+
+    /**
+     * Symbol
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbol() {
+        return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("mdEntryId=").append(mdEntryId());
+        builder.append(", mdEntryPx=").append(mdEntryPx());
+        builder.append(", mdEntrySize=").append(mdEntrySize());
+        builder.append(", mdFlags=").append(mdFlags());
+        builder.append(", rptSeqOptional=").append(rptSeqOptional());
+        MdUpdateAction mdUpdateAction = mdUpdateAction();
+        if (mdUpdateAction == null) {
+            builder.append(", mdUpdateAction=").append(mdUpdateActionRaw());
+        }
+        else {
+            builder.append(", mdUpdateAction=").append(mdUpdateAction.name());
+        }
+        MdEntryType mdEntryType = mdEntryType();
+        if (mdEntryType == null) {
+            builder.append(", mdEntryType=").append(mdEntryTypeRaw());
+        }
+        else {
+            builder.append(", mdEntryType=").append(mdEntryType.name());
+        }
+        builder.append(", board=").append(board());
+        builder.append(", symbol=").append(symbol());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

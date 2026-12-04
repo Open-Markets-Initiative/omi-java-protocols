@@ -22,14 +22,18 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `LoginResponseMessage` | `messages.session` |  | 66+ |
 | `LogoutResponseMessage` | `messages.session` |  | 61 |
 | `MassCancelAcknowledgement` | `messages.application` |  | 40 |
+| `MassCancelOrder` | `messages.application` |  | 65 |
 | `MassCancelRejected` | `messages.application` |  | 89 |
 | `ModifyOrder` | `messages.application` |  | 92 |
 | `ModifyRejected` | `messages.application` |  | 113 |
+| `NewOrder` | `messages.application` |  | 129 |
+| `OrderAcknowledgement` | `messages.application` |  | 161 |
 | `OrderCancelled` | `messages.application` |  | 41 |
 | `OrderExecution` | `messages.application` |  | 91 |
 | `OrderModified` | `messages.application` |  | 101 |
 | `OrderRejected` | `messages.application` |  | 93 |
 | `PurgeAcknowledgement` | `messages.application` |  | 40 |
+| `PurgeOrders` | `messages.application` |  | 68 |
 | `PurgeRejected` | `messages.application` |  | 89 |
 | `QuoteCancelled` | `messages.application` |  | 40 |
 | `QuoteExecution` | `messages.application` |  | 71 |
@@ -44,15 +48,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `TradeCancelOrCorrect` | `messages.application` |  | 92 |
 | `VarianceQuoteRestatement` | `messages.application` |  | 58 |
 | `VarianceRestatement` | `messages.application` |  | 108 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Mass Cancel Order: 'Mass Cancel Inst' is not a field of fixed width and position, which is all Flyweights reads yet
-- New Order: 'Prevent Match' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Acknowledgement: 'Prevent Match' is not a field of fixed width and position, which is all Flyweights reads yet
-- Purge Orders: 'Mass Cancel Inst' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

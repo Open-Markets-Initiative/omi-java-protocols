@@ -1,17 +1,20 @@
 package omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.dispatch;
 
+import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.ExecutionReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.LogonMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.LogonReplyMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.LogoutMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.MissedMessageReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.MissedMessageRequestAckMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.MissedMessageRequestMessage;
+import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.QuoteAckMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.QuoteRequestMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.QuoteRequestRejectMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.QuoteResponseMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.QuoteStatusReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.RejectMessage;
+import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.RfqExecutionReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.RfqQuoteMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.messages.application.SystemStatusMessage;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_2.types.Message;
@@ -41,6 +44,10 @@ public final class PayloadDecoder {
 
     private final SystemStatusMessage systemStatusMessage = new SystemStatusMessage();
 
+    private final ExecutionReportMessage executionReportMessage = new ExecutionReportMessage();
+
+    private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
+
     private final QuoteRequestMessage quoteRequestMessage = new QuoteRequestMessage();
 
     private final QuoteStatusReportMessage quoteStatusReportMessage = new QuoteStatusReportMessage();
@@ -52,6 +59,8 @@ public final class PayloadDecoder {
     private final QuoteAckMessage quoteAckMessage = new QuoteAckMessage();
 
     private final QuoteResponseMessage quoteResponseMessage = new QuoteResponseMessage();
+
+    private final RfqExecutionReportMessage rfqExecutionReportMessage = new RfqExecutionReportMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -95,6 +104,12 @@ public final class PayloadDecoder {
             case 'n':
                 systemStatusMessage.wrap(buffer, offset, end);
                 return systemStatusMessage;
+            case '8':
+                executionReportMessage.wrap(buffer, offset, end);
+                return executionReportMessage;
+            case 'r':
+                orderMassCancelReportMessage.wrap(buffer, offset, end);
+                return orderMassCancelReportMessage;
             case 'a':
                 quoteRequestMessage.wrap(buffer, offset, end);
                 return quoteRequestMessage;
@@ -113,6 +128,9 @@ public final class PayloadDecoder {
             case 'f':
                 quoteResponseMessage.wrap(buffer, offset, end);
                 return quoteResponseMessage;
+            case 'g':
+                rfqExecutionReportMessage.wrap(buffer, offset, end);
+                return rfqExecutionReportMessage;
             default:
                 return null;
         }

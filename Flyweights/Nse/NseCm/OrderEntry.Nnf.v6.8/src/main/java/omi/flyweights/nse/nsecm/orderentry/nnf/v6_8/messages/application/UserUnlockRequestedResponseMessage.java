@@ -1,0 +1,70 @@
+package omi.flyweights.nse.nsecm.orderentry.nnf.v6_8.messages.application;
+
+import omi.flyweights.nse.nsecm.orderentry.nnf.v6_8.types.Codec;
+import omi.flyweights.nse.nsecm.orderentry.nnf.v6_8.types.Flyweight;
+import omi.flyweights.nse.nsecm.orderentry.nnf.v6_8.types.Message;
+
+/**
+ * Represents the UserUnlockRequestedResponseMessage message from the OrderEntry protocol.
+ *
+ * <p>
+ * Sent as USER_ADDR_UNLOCK_OUT
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class UserUnlockRequestedResponseMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "User Unlock Requested Response Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 4;
+
+    /**
+     * Where {@link #userId()} starts, from the message's start.
+     */
+    public static final int USER_ID_OFFSET = 0;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public UserUnlockRequestedResponseMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * This field should contain User ID of user/broker
+     *
+     * @return the value
+     */
+    public int userId() {
+        return Codec.getIntBE(buffer, offset + USER_ID_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("userId=").append(userId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

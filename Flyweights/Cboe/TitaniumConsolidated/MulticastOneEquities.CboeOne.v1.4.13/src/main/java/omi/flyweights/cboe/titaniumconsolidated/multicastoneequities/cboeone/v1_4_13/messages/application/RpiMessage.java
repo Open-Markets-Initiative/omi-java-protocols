@@ -1,0 +1,152 @@
+package omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.messages.application;
+
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.enums.MarketCenter;
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.enums.RetailPriceImprovement;
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.types.Codec;
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.types.Flyweight;
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.types.Message;
+import omi.flyweights.cboe.titaniumconsolidated.multicastoneequities.cboeone.v1_4_13.types.TextView;
+
+/**
+ * Represents the RpiMessage message from the MulticastOneEquities protocol.
+ *
+ * <p>
+ * The Retail Price Improvement (RPI) message is a retail liquidity indicator that includes symbol and side, but not price and size. US Only.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RpiMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Rpi Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 18;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #symbolShort()} starts, from the message's start.
+     */
+    public static final int SYMBOL_SHORT_OFFSET = 8;
+
+    /**
+     * Where {@link #marketCenter()} starts, from the message's start.
+     */
+    public static final int MARKET_CENTER_OFFSET = 16;
+
+    /**
+     * Where {@link #retailPriceImprovement()} starts, from the message's start.
+     */
+    public static final int RETAIL_PRICE_IMPROVEMENT_OFFSET = 17;
+
+    private final TextView symbolShortView = new TextView(8, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RpiMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Timestamp of when the Market Status changed for the specified Market Center. Encoded as the number of nanoseconds since midnight.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongLE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolShort() {
+        return symbolShortView.wrap(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * All Cboe Markets for this feed
+     *
+     * @return the value, or null when the protocol declares none for {@link #marketCenterRaw()}
+     */
+    public MarketCenter marketCenter() {
+        return MarketCenter.get(marketCenterRaw());
+    }
+
+    /**
+     * All Cboe Markets for this feed
+     *
+     * @return the value as it was sent
+     */
+    public char marketCenterRaw() {
+        return (char) (buffer.getByte(offset + MARKET_CENTER_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Retail Price Improvement indicator
+     *
+     * @return the value, or null when the protocol declares none for {@link #retailPriceImprovementRaw()}
+     */
+    public RetailPriceImprovement retailPriceImprovement() {
+        return RetailPriceImprovement.get(retailPriceImprovementRaw());
+    }
+
+    /**
+     * Retail Price Improvement indicator
+     *
+     * @return the value as it was sent
+     */
+    public char retailPriceImprovementRaw() {
+        return (char) (buffer.getByte(offset + RETAIL_PRICE_IMPROVEMENT_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", symbolShort=").append(symbolShort());
+        MarketCenter marketCenter = marketCenter();
+        if (marketCenter == null) {
+            builder.append(", marketCenter=").append(marketCenterRaw());
+        }
+        else {
+            builder.append(", marketCenter=").append(marketCenter.name());
+        }
+        RetailPriceImprovement retailPriceImprovement = retailPriceImprovement();
+        if (retailPriceImprovement == null) {
+            builder.append(", retailPriceImprovement=").append(retailPriceImprovementRaw());
+        }
+        else {
+            builder.append(", retailPriceImprovement=").append(retailPriceImprovement.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

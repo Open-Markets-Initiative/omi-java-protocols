@@ -8,6 +8,7 @@ import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.applicati
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.BidQtyReducedMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.EndOfCycleMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.InstrumentInfoMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.InstrumentMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.RetransmitRejectMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.RetransmitRequestMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.SnapshotHeaderMessage;
@@ -24,6 +25,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final InstrumentMessage instrumentMessage = new InstrumentMessage();
 
     private final TradingStatusUpdateMessage tradingStatusUpdateMessage = new TradingStatusUpdateMessage();
 
@@ -70,6 +73,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10L) {
+            instrumentMessage.wrap(buffer, offset, end);
+            return instrumentMessage;
+        }
         if (templateId == 12L) {
             tradingStatusUpdateMessage.wrap(buffer, offset, end);
             return tradingStatusUpdateMessage;

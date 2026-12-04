@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_02_6.dispatch;
 
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_02_6.messages.application.CancelOrderMessage;
+import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_02_6.messages.application.MmiNotificationRequestMessage;
 import omi.flyweights.nasdaq.nordicequities.orderentry.ouch.v5_02_6.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +14,8 @@ import org.agrona.DirectBuffer;
 public final class UnsequencedMessageDecoder {
 
     private final CancelOrderMessage cancelOrderMessage = new CancelOrderMessage();
+
+    private final MmiNotificationRequestMessage mmiNotificationRequestMessage = new MmiNotificationRequestMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -35,6 +38,9 @@ public final class UnsequencedMessageDecoder {
             case 'X':
                 cancelOrderMessage.wrap(buffer, offset, end);
                 return cancelOrderMessage;
+            case 'M':
+                mmiNotificationRequestMessage.wrap(buffer, offset, end);
+                return mmiNotificationRequestMessage;
             default:
                 return null;
         }

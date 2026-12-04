@@ -5,6 +5,8 @@ import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.ColUser
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.GrRequestMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.ResetUserPasswordInMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.SystemInformationInMessage;
+import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.TradeCancelInMessage;
+import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.TradeModInMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.messages.application.UserAddrUnlockInMessage;
 import omi.flyweights.nse.nsecd.orderentry.nnf.v6_3.types.Message;
 import org.agrona.DirectBuffer;
@@ -18,6 +20,10 @@ import org.agrona.DirectBuffer;
 public final class ClientMessagePayloadDecoder {
 
     private final SystemInformationInMessage systemInformationInMessage = new SystemInformationInMessage();
+
+    private final TradeCancelInMessage tradeCancelInMessage = new TradeCancelInMessage();
+
+    private final TradeModInMessage tradeModInMessage = new TradeModInMessage();
 
     private final GrRequestMessage grRequestMessage = new GrRequestMessage();
 
@@ -49,6 +55,14 @@ public final class ClientMessagePayloadDecoder {
         if (transactionCode == 1600L) {
             systemInformationInMessage.wrap(buffer, offset, end);
             return systemInformationInMessage;
+        }
+        if (transactionCode == 5440L) {
+            tradeCancelInMessage.wrap(buffer, offset, end);
+            return tradeCancelInMessage;
+        }
+        if (transactionCode == 5445L) {
+            tradeModInMessage.wrap(buffer, offset, end);
+            return tradeModInMessage;
         }
         if (transactionCode == 2400L) {
             grRequestMessage.wrap(buffer, offset, end);

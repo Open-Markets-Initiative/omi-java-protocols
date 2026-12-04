@@ -1,0 +1,240 @@
+package omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application;
+
+import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.types.Codec;
+import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.types.Flyweight;
+import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.types.Message;
+import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.types.TextView;
+
+/**
+ * Represents the DeleteOrderSingleRequest message from the Eti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class DeleteOrderSingleRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Delete Order Single Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 90;
+
+    /**
+     * Where {@link #networkMsgId()} starts, from the message's start.
+     */
+    public static final int NETWORK_MSG_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #senderSubId()} starts, from the message's start.
+     */
+    public static final int SENDER_SUB_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 18;
+
+    /**
+     * Where {@link #clOrdId()} starts, from the message's start.
+     */
+    public static final int CL_ORD_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #origClOrdId()} starts, from the message's start.
+     */
+    public static final int ORIG_CL_ORD_ID_OFFSET = 34;
+
+    /**
+     * Where {@link #messageTag()} starts, from the message's start.
+     */
+    public static final int MESSAGE_TAG_OFFSET = 50;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 54;
+
+    /**
+     * Where {@link #simpleSecurityId()} starts, from the message's start.
+     */
+    public static final int SIMPLE_SECURITY_ID_OFFSET = 58;
+
+    /**
+     * Where {@link #targetPartyIdSessionId()} starts, from the message's start.
+     */
+    public static final int TARGET_PARTY_ID_SESSION_ID_OFFSET = 62;
+
+    /**
+     * Where {@link #regulatoryId()} starts, from the message's start.
+     */
+    public static final int REGULATORY_ID_OFFSET = 66;
+
+    /**
+     * Where {@link #algoId()} starts, from the message's start.
+     */
+    public static final int ALGO_ID_OFFSET = 70;
+
+    private final TextView networkMsgIdView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView algoIdView = new TextView(16, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public DeleteOrderSingleRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView networkMsgId() {
+        return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Msg Seq Num
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sender Sub Id
+     *
+     * @return the value
+     */
+    public long senderSubId() {
+        return Codec.getIntLE(buffer, offset + SENDER_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Order Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Cl Ord Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long clOrdId() {
+        return Codec.getLongLE(buffer, offset + CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Orig Cl Ord Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long origClOrdId() {
+        return Codec.getLongLE(buffer, offset + ORIG_CL_ORD_ID_OFFSET);
+    }
+
+    /**
+     * Message Tag
+     *
+     * @return the value
+     */
+    public int messageTag() {
+        return Codec.getIntLE(buffer, offset + MESSAGE_TAG_OFFSET);
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Simple Security Id
+     *
+     * @return the value
+     */
+    public long simpleSecurityId() {
+        return Codec.getIntLE(buffer, offset + SIMPLE_SECURITY_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Target Party Id Session Id
+     *
+     * @return the value
+     */
+    public long targetPartyIdSessionId() {
+        return Codec.getIntLE(buffer, offset + TARGET_PARTY_ID_SESSION_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Regulatory Id
+     *
+     * @return the value
+     */
+    public long regulatoryId() {
+        return Codec.getIntLE(buffer, offset + REGULATORY_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Algo Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView algoId() {
+        return algoIdView.wrap(buffer, offset + ALGO_ID_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("networkMsgId=").append(networkMsgId());
+        builder.append(", msgSeqNum=").append(msgSeqNum());
+        builder.append(", senderSubId=").append(senderSubId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        builder.append(", clOrdId=").append(Long.toUnsignedString(clOrdId()));
+        builder.append(", origClOrdId=").append(Long.toUnsignedString(origClOrdId()));
+        builder.append(", messageTag=").append(messageTag());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        builder.append(", simpleSecurityId=").append(simpleSecurityId());
+        builder.append(", targetPartyIdSessionId=").append(targetPartyIdSessionId());
+        builder.append(", regulatoryId=").append(regulatoryId());
+        builder.append(", algoId=").append(algoId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

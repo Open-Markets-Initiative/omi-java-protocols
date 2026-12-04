@@ -1,0 +1,60 @@
+package omi.flyweights.eurex.t7.eti.fbe.v12_1.groups;
+
+import omi.flyweights.eurex.t7.eti.fbe.v12_1.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v12_1.types.Flyweight;
+
+/**
+ * One entry of Srqs Quote Grp Comp.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class SrqsQuoteGrpCompEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #quoteId()} starts, from the entry's start.
+     */
+    public static final int QUOTE_ID_OFFSET = 0;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public SrqsQuoteGrpCompEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Quote Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long quoteId() {
+        return Codec.getLongLE(buffer, offset + QUOTE_ID_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("quoteId=").append(Long.toUnsignedString(quoteId()));
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

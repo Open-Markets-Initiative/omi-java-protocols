@@ -1,0 +1,151 @@
+package omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.messages.application;
+
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.enums.CancelReason;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.Codec;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.Flyweight;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.Message;
+import omi.flyweights.nasdaq.mrxoptions.otto.ouch.v2_1_5.types.TextView;
+
+/**
+ * Represents the OrderCanceledMessage message from the Otto protocol.
+ *
+ * <p>
+ * An Order Canceled Message informs you that an order has been fully canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the order being canceled automatically by the system.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderCanceledMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Canceled Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 25;
+
+    /**
+     * Where {@link #timestamp()} starts, from the message's start.
+     */
+    public static final int TIMESTAMP_OFFSET = 0;
+
+    /**
+     * Where {@link #firmId()} starts, from the message's start.
+     */
+    public static final int FIRM_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #instrumentId()} starts, from the message's start.
+     */
+    public static final int INSTRUMENT_ID_OFFSET = 12;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 16;
+
+    /**
+     * Where {@link #cancelReason()} starts, from the message's start.
+     */
+    public static final int CANCEL_REASON_OFFSET = 24;
+
+    private final TextView firmIdView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderCanceledMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds since midnight
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long timestamp() {
+        return Codec.getLongBE(buffer, offset + TIMESTAMP_OFFSET);
+    }
+
+    /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView firmId() {
+        return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Instrument ID, as specified by Option Directory notifications
+     *
+     * @return the value
+     */
+    public long instrumentId() {
+        return Codec.getIntBE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Day-unique Order identifier assigned by exchange
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongBE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * See Cancel Reason
+     *
+     * @return the value, or null when the protocol declares none for {@link #cancelReasonRaw()}
+     */
+    public CancelReason cancelReason() {
+        return CancelReason.get(cancelReasonRaw());
+    }
+
+    /**
+     * See Cancel Reason
+     *
+     * @return the value as it was sent
+     */
+    public char cancelReasonRaw() {
+        return (char) (buffer.getByte(offset + CANCEL_REASON_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("timestamp=").append(Long.toUnsignedString(timestamp()));
+        builder.append(", firmId=").append(firmId());
+        builder.append(", instrumentId=").append(instrumentId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        CancelReason cancelReason = cancelReason();
+        if (cancelReason == null) {
+            builder.append(", cancelReason=").append(cancelReasonRaw());
+        }
+        else {
+            builder.append(", cancelReason=").append(cancelReason.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

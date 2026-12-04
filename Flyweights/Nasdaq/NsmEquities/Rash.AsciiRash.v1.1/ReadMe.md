@@ -36,7 +36,7 @@ These messages have no flyweight yet; a decoder steps over them:
 - Executed With Reference Price Message: 'Shares' is a TextInteger field, which Flyweights does not read yet
 - Login Accepted Packet: 'Accepted Sequence Number' is a TextInteger field, which Flyweights does not read yet
 - Login Request Packet: 'Requested Sequence Number' is a TextInteger field, which Flyweights does not read yet
-- Sequenced Data Packet: 'Sequenced Message Header' is not a field of fixed width and position, which is all Flyweights reads yet
+- Sequenced Data Packet: 'Timestamp' is a TextInteger field, which Flyweights does not read yet
 - Trade Correction Message: 'Shares' is a TextInteger field, which Flyweights does not read yet
 - Unsequenced Data Packet: 'Unsequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 

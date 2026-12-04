@@ -1,0 +1,59 @@
+package omi.flyweights.memx.memxoptions.memo.sbe.v1_8.enums;
+
+/**
+ * Reason for notification.
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum UserStatus {
+
+    /**
+     * SessionShutdownWarning
+     */
+    SESSION_SHUTDOWN_WARNING((short) 8),
+
+    /**
+     * EndOfEventsForSession
+     */
+    END_OF_EVENTS_FOR_SESSION((short) 100),
+
+    /**
+     * NullValue
+     */
+    NULL_VALUE((short) 255);
+
+    private static final UserStatus[] BY_WIRE = new UserStatus[256];
+
+    static {
+        for (UserStatus value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final short wire;
+
+    UserStatus(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static UserStatus get(short wire) {
+        return wire >= 0 && wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

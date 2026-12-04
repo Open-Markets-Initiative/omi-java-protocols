@@ -1,0 +1,49 @@
+# National Association of Securities Dealers Automated Quotations (Nasdaq) Output Utp v3.0.Hft
+
+Generated Java Flyweights parser for Nasdaq Output Utp v3.0.Hft.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [Nasdaq UTP Quote Data Feed](..).
+
+## Usage
+
+Gradle project `:flyweights-nasdaq-uqdf-output-utp-v3-0-hft` builds package `omi.flyweights.nasdaq.uqdf.output.utp.v3_0_hft`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `AuctionCollarMessage` | `messages.application` |  | 40 |
+| `CrossSroTradingActionMessage` | `messages.application` |  | 30 |
+| `FinraAdfMarketParticipantQuotationMessage` | `messages.application` |  | 48 |
+| `IssueSymbolDirectoryMessage` | `messages.application` |  | 61 |
+| `LimitUpLimitDownPriceBandMessage` | `messages.application` |  | 36 |
+| `MarketCenterTradingActionMessage` | `messages.application` |  | 21 |
+| `MarketWideCircuitBreakerDeclineLevelMessage` | `messages.application` |  | 24 |
+| `MarketWideCircuitBreakerStatusMessage` | `messages.application` |  | 1 |
+| `RegShoShortSalePriceTestRestrictedIndicatorMessage` | `messages.application` |  | 12 |
+| `SessionCloseRecapMessage` | `messages.application` |  | 48+ |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Combined Quote Message Long Form Message: its layout is not one the Classes target can lay out either
+- Combined Quote Message Short Form Message: its layout is not one the Classes target can lay out either
+- General Administrative Message: 'Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Odd Lot Quote Message Long Form Message: its layout is not one the Classes target can lay out either
+- Odd Lot Quote Message Short Form Message: its layout is not one the Classes target can lay out either
+- Utp Quote Long Form Message: 'National Bbo Appendage Short Form' is not a field of fixed width and position, which is all Flyweights reads yet
+- Utp Quote Short Form Message: 'National Bbo Appendage Short Form' is not a field of fixed width and position, which is all Flyweights reads yet
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-nasdaq-uqdf-output-utp-v3-0-hft:build
+```
+

@@ -1,0 +1,151 @@
+package omi.flyweights.athex.oasis.controlchannel.iocp.v5_1.enums;
+
+/**
+ * The result of the server's reply: 0 for success, otherwise an error code of Appendix II
+ *
+ * <p>Backed by short. Values correspond to the wire integer encoding.</p>
+ */
+public enum Result {
+
+    /**
+     * The client sent an invalid transmission/retransmission state
+     */
+    INVALID_STATE((short) -4),
+
+    /**
+     * The client does not have a data connection with the Iocp
+     */
+    NO_DATA_CONNECTION((short) -3),
+
+    /**
+     * The control message was handled by the Iocp successfully
+     */
+    SUCCESS((short) 0),
+
+    /**
+     * The client sent an invalid user name during authentication
+     */
+    INVALID_USER_NAME((short) 101),
+
+    /**
+     * The client sent an invalid user password during authentication
+     */
+    INVALID_USER_PASSWORD((short) 102),
+
+    /**
+     * The client sent an invalid random number during authentication
+     */
+    INVALID_RANDOM_NUMBER((short) 103),
+
+    /**
+     * The client in this session is already logged in (authenticated)
+     */
+    ALREADY_LOGGED_IN((short) 104),
+
+    /**
+     * The client tried to close an invalid channel type
+     */
+    INVALID_CHANNEL_TYPE((short) 201),
+
+    /**
+     * The client tried to stop a transmission which is already stopped
+     */
+    TRANSMISSION_NEVER_STARTED((short) 301),
+
+    /**
+     * The client tried to start a transmission which is already started
+     */
+    TRANSMISSION_NEVER_STOPPED((short) 302),
+
+    /**
+     * The client sent an invalid Last Packet serial number
+     */
+    INVALID_LAST_PACKET_SENT((short) 303),
+
+    /**
+     * The client issued a transmission start/stop message for an invalid data feed type
+     */
+    INVALID_TRANSMISSION_DATA_FEED_TYPE((short) 304),
+
+    /**
+     * The given client/Account type is not allowed to receive data for this data feed type
+     */
+    DATA_FEED_TYPE_NOT_ALLOWED((short) 305),
+
+    /**
+     * The client sent an invalid retransmission range
+     */
+    INVALID_RETRANSMISSION_RANGE((short) 401),
+
+    /**
+     * The client sent an invalid retransmission ID
+     */
+    INVALID_RETRANSMISSION_ID((short) 402),
+
+    /**
+     * The client sent an invalid retransmission category
+     */
+    INVALID_RETRANSMISSION_CATEGORY((short) 403),
+
+    /**
+     * The client sent an invalid retransmission instrument type
+     */
+    INVALID_RETRANSMISSION_INSTRUMENT_TYPE((short) 404),
+
+    /**
+     * The given client/Account type is not allowed to receive data feeds for this instrument and/or category
+     */
+    RETRANSMISSION_NOT_ALLOWED((short) 405),
+
+    /**
+     * No more retransmissions allowed for the given client
+     */
+    NO_MORE_RETRANSMISSIONS((short) 407),
+
+    /**
+     * The client data channel connection is registered as Down
+     */
+    DATA_CHANNEL_DOWN((short) 501),
+
+    /**
+     * The client control channel connection has been authenticated
+     */
+    CONTROL_CHANNEL_AUTHENTICATED((short) 502),
+
+    /**
+     * The client queried for the status of an invalid channel type
+     */
+    INVALID_CHANNEL_TYPE_TO_CHECK((short) 503);
+
+    private static final Result[] VALUES = values();
+
+    private final short wire;
+
+    Result(short wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public short wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static Result get(short wire) {
+        for (Result value : VALUES) {
+            if (value.wire == wire) {
+                return value;
+            }
+        }
+        return null;
+    }
+}

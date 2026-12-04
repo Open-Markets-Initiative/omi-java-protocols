@@ -1,0 +1,110 @@
+package omi.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.enums;
+
+import java.util.Optional;
+
+/**
+ * FIX Liquidity Role
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum FixLiquidityRole {
+
+    /**
+     * Single Order
+     */
+    SINGLE_ORDER('R', "Single Order"),
+
+    /**
+     * C 2 C Order
+     */
+    C2C_ORDER('X', "C 2 C Order"),
+
+    /**
+     * Qcc Agency Order
+     */
+    QCC_AGENCY_ORDER('Q', "Qcc Agency Order"),
+
+    /**
+     * Qcc Contra Order
+     */
+    QCC_CONTRA_ORDER('Z', "Qcc Contra Order"),
+
+    /**
+     * Multileg Order
+     */
+    MULTILEG_ORDER('@', "Multileg Order"),
+
+    /**
+     * C C 2 C Order
+     */
+    CC2C_ORDER('E', "C C 2 C Order"),
+
+    /**
+     * C Qcc Agency Order
+     */
+    C_QCC_AGENCY_ORDER('F', "C Qcc Agency Order"),
+
+    /**
+     * C Qcc Contra Order
+     */
+    C_QCC_CONTRA_ORDER('G', "C Qcc Contra Order"),
+
+    /**
+     * ‘ ‘ (space) – Not Applicable
+     */
+    NOT_APPLICABLE(' ', "\u2018 \u2018 (space) \u2013 Not Applicable"),
+
+    /**
+     * ‘*’ (asterisk) = downgraded for older version
+     */
+    DOWNGRADED_FOR_OLDER_VERSION('*', "\u2018*\u2019 (asterisk) = downgraded for older version");
+
+    private final char wire;
+
+    private final String description;
+
+    FixLiquidityRole(char wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<FixLiquidityRole> fromWire(char wire) {
+        return switch (wire) {
+            case 'R' -> Optional.of(SINGLE_ORDER);
+            case 'X' -> Optional.of(C2C_ORDER);
+            case 'Q' -> Optional.of(QCC_AGENCY_ORDER);
+            case 'Z' -> Optional.of(QCC_CONTRA_ORDER);
+            case '@' -> Optional.of(MULTILEG_ORDER);
+            case 'E' -> Optional.of(CC2C_ORDER);
+            case 'F' -> Optional.of(C_QCC_AGENCY_ORDER);
+            case 'G' -> Optional.of(C_QCC_CONTRA_ORDER);
+            case ' ' -> Optional.of(NOT_APPLICABLE);
+            case '*' -> Optional.of(DOWNGRADED_FOR_OLDER_VERSION);
+            default -> Optional.empty();
+        };
+    }
+}

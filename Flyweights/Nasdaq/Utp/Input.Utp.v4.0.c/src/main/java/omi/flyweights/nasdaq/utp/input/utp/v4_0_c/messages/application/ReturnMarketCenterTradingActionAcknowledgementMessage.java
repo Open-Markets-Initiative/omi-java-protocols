@@ -1,0 +1,155 @@
+package omi.flyweights.nasdaq.utp.input.utp.v4_0_c.messages.application;
+
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_c.enums.Action;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_c.types.Codec;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_c.types.Flyweight;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_c.types.Message;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0_c.types.TextView;
+
+/**
+ * Represents the ReturnMarketCenterTradingActionAcknowledgementMessage message from the Input protocol.
+ *
+ * <p>
+ * Market Center Trading Action Acknowledgement Message (aJ). Acknowledges a Market Center Trading Action (AJ).
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ReturnMarketCenterTradingActionAcknowledgementMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Return Market Center Trading Action Acknowledgement Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 30;
+
+    /**
+     * Where {@link #orig()} starts, from the message's start.
+     */
+    public static final int ORIG_OFFSET = 0;
+
+    /**
+     * Where {@link #sipTime()} starts, from the message's start.
+     */
+    public static final int SIP_TIME_OFFSET = 2;
+
+    /**
+     * Where {@link #symbolLong()} starts, from the message's start.
+     */
+    public static final int SYMBOL_LONG_OFFSET = 10;
+
+    /**
+     * Where {@link #action()} starts, from the message's start.
+     */
+    public static final int ACTION_OFFSET = 21;
+
+    /**
+     * Where {@link #actionTime()} starts, from the message's start.
+     */
+    public static final int ACTION_TIME_OFFSET = 22;
+
+    private final TextView origView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView symbolLongView = new TextView(11, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ReturnMarketCenterTradingActionAcknowledgementMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Originating Participant
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView orig() {
+        return origView.wrap(buffer, offset + ORIG_OFFSET);
+    }
+
+    /**
+     * SIP Timestamp
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sipTime() {
+        return Codec.getLongBE(buffer, offset + SIP_TIME_OFFSET);
+    }
+
+    /**
+     * Security Identifier (long form)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbolLong() {
+        return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Trading Action Code (H/Q/T/P)
+     *
+     * @return the value, or null when the protocol declares none for {@link #actionRaw()}
+     */
+    public Action action() {
+        return Action.get(actionRaw());
+    }
+
+    /**
+     * Trading Action Code (H/Q/T/P)
+     *
+     * @return the value as it was sent
+     */
+    public char actionRaw() {
+        return (char) (buffer.getByte(offset + ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Time Action occurred (may be prior day)
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long actionTime() {
+        return Codec.getLongBE(buffer, offset + ACTION_TIME_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("orig=").append(orig());
+        builder.append(", sipTime=").append(sipTime());
+        builder.append(", symbolLong=").append(symbolLong());
+        Action action = action();
+        if (action == null) {
+            builder.append(", action=").append(actionRaw());
+        }
+        else {
+            builder.append(", action=").append(action.name());
+        }
+        builder.append(", actionTime=").append(actionTime());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

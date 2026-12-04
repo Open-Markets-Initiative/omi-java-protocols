@@ -1,0 +1,90 @@
+package omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v1_47.messages.application;
+
+import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v1_47.types.Codec;
+import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v1_47.types.Flyweight;
+import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v1_47.types.Message;
+
+/**
+ * Represents the ImpliedVolatilityMessage message from the PremiumRefresh protocol.
+ *
+ * <p>
+ * Contains implied volitility
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ImpliedVolatilityMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Implied Volatility Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #orderbookId()} starts, from the message's start.
+     */
+    public static final int ORDERBOOK_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #impliedVolatility()} starts, from the message's start.
+     */
+    public static final int IMPLIED_VOLATILITY_OFFSET = 4;
+
+    /**
+     * The decimal places of {@link #impliedVolatility()}: its raw integer is the value times ten to this power.
+     */
+    public static final int IMPLIED_VOLATILITY_DECIMALS = 4;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ImpliedVolatilityMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Uniquely identifies a series
+     *
+     * @return the value
+     */
+    public long orderbookId() {
+        return Codec.getIntLE(buffer, offset + ORDERBOOK_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Implied Volatility. 4 implied decimal places
+     *
+     * @return the raw integer, the value times ten to the power of IMPLIED_VOLATILITY_DECIMALS
+     */
+    public long impliedVolatility() {
+        return Codec.getIntLE(buffer, offset + IMPLIED_VOLATILITY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("orderbookId=").append(orderbookId());
+        builder.append(", impliedVolatility=").append(impliedVolatility());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

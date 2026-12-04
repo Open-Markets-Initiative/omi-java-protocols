@@ -17,6 +17,8 @@ A division of [CME Group](..).
 | [Mdp3][Cme.Globex.Mdp3] | [Sbe][Omi.Encoding.Sbe] | [1.12][Cme.Globex.Mdp3.Sbe.v1.12.Parser] | 3/10/2021 | 4,063 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Cme.Globex.Mdp3.Sbe.v1.12.Url] - [xml][Cme.Globex.Mdp3.Sbe.v1.12.Xml] |
 | [Mdp3][Cme.Globex.Mdp3] | [Sbe][Omi.Encoding.Sbe] | [1.13][Cme.Globex.Mdp3.Sbe.v1.13.Parser] | 4/11/2023 | 4,063 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.Mdp3.Sbe.v1.13.Url] - [xml][Cme.Globex.Mdp3.Sbe.v1.13.Xml] |
 | [SessionMgmt][Cme.Globex.SessionMgmt] | [Sbe][Omi.Encoding.Sbe] | [0.2][Cme.Globex.SessionMgmt.Sbe.v0.2.Parser] | 3/10/2021 | 1,526 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.SessionMgmt.Sbe.v0.2.Url] |
+| [Streamlined][Cme.Globex.Streamlined] | [Sbe][Omi.Encoding.Sbe] | [5.8][Cme.Globex.Streamlined.Sbe.v5.8.Parser] | 6/2/2017 | 1,203 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.Streamlined.Sbe.v5.8.Url] - [xml][Cme.Globex.Streamlined.Sbe.v5.8.Xml] |
+| [Streamlined][Cme.Globex.Streamlined] | [Sbe][Omi.Encoding.Sbe] | [5.9][Cme.Globex.Streamlined.Sbe.v5.9.Parser] | 4/4/2018 | 1,213 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.Streamlined.Sbe.v5.9.Url] - [xml][Cme.Globex.Streamlined.Sbe.v5.9.Xml] |
 | [iLink3][Cme.Globex.iLink3] | [Sbe][Omi.Encoding.Sbe] | [8.2][Cme.Globex.iLink3.Sbe.v8.2.Parser] | 11/5/2019 | 15,015 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Cme.Globex.iLink3.Sbe.v8.2.Url] - [xml][Cme.Globex.iLink3.Sbe.v8.2.Xml] |
 | [iLink3][Cme.Globex.iLink3] | [Sbe][Omi.Encoding.Sbe] | [8.3][Cme.Globex.iLink3.Sbe.v8.3.Parser] | 1/9/2020 | 15,015 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.iLink3.Sbe.v8.3.Url] - [xml][Cme.Globex.iLink3.Sbe.v8.3.Xml] |
 | [iLink3][Cme.Globex.iLink3] | [Sbe][Omi.Encoding.Sbe] | [8.4][Cme.Globex.iLink3.Sbe.v8.4.Parser] | 2/11/2020 | 15,144 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Cme.Globex.iLink3.Sbe.v8.4.Url] - [xml][Cme.Globex.iLink3.Sbe.v8.4.Xml] |
@@ -51,6 +53,7 @@ A division of [CME Group](..).
 [Cme.Globex.Derived]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Protocols/Globex/Derived.md "Derived Market Data"
 [Cme.Globex.Mdp3]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Protocols/Globex/Mdp3.md "Market Data Platform 3"
 [Cme.Globex.SessionMgmt]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Protocols/Globex/SessionMgmt.md "Session Management"
+[Cme.Globex.Streamlined]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Protocols/Globex/Streamlined.md "Streamlined Market Data"
 [Cme.Globex.iLink3]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Protocols/Globex/iLink3.md "iLink 3"
 
 [Cme.Globex.Derived.Sbe.v12.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cme/Globex/Derived.Sbe.v12.0 "Cme Globex Derived Sbe v12.0 Java Parser"
@@ -82,6 +85,12 @@ A division of [CME Group](..).
 [Cme.Globex.Mdp3.Sbe.v1.9.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Specifications/Globex/Mdp3/Cme.Globex.Mdp3.Sbe.v1.9.xml "CME Group 1.9 Xml"
 [Cme.Globex.SessionMgmt.Sbe.v0.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cme/Globex/SessionMgmt.Sbe.v0.2 "Cme Globex SessionMgmt Sbe v0.2 Java Parser"
 [Cme.Globex.SessionMgmt.Sbe.v0.2.Url]: https://www.cmegroup.com/confluence/display/EPICSANDBOX/CME+MDP+3.0+Market+Data "CME Group 0.2 Url"
+[Cme.Globex.Streamlined.Sbe.v5.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cme/Globex/Streamlined.Sbe.v5.8 "Cme Globex Streamlined Sbe v5.8 Java Parser"
+[Cme.Globex.Streamlined.Sbe.v5.8.Url]: https://www.cmegroup.com/confluence/display/EPICSANDBOX/SBE+-+Streamlined+Market+Data "CME Group 5.8 Url"
+[Cme.Globex.Streamlined.Sbe.v5.8.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Specifications/Globex/Streamlined/Cme.Globex.Streamlined.Sbe.v5.8.xml "CME Group 5.8 Xml"
+[Cme.Globex.Streamlined.Sbe.v5.9.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cme/Globex/Streamlined.Sbe.v5.9 "Cme Globex Streamlined Sbe v5.9 Java Parser"
+[Cme.Globex.Streamlined.Sbe.v5.9.Url]: https://www.cmegroup.com/confluence/display/EPICSANDBOX/SBE+-+Streamlined+Market+Data "CME Group 5.9 Url"
+[Cme.Globex.Streamlined.Sbe.v5.9.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Specifications/Globex/Streamlined/Cme.Globex.Streamlined.Sbe.v5.9.xml "CME Group 5.9 Xml"
 [Cme.Globex.iLink3.Sbe.v8.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Flyweights/Cme/Globex/iLink3.Sbe.v8.2 "Cme Globex iLink3 Sbe v8.2 Java Parser"
 [Cme.Globex.iLink3.Sbe.v8.2.Url]: https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+-+Simple+Binary+Encoding "CME Group 8.2 Url"
 [Cme.Globex.iLink3.Sbe.v8.2.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cme/Specifications/iLink3/Cme.Globex.iLink3.Sbe.v8.2.xml "CME Group 8.2 Xml"

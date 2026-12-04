@@ -10,6 +10,8 @@ import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.OpenOr
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.ResetUserPasswordOutMessage;
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.SpreadOrderLogReportMessage;
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.SpreadTradeReportMessage;
+import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.TradeCancelOutMessage;
+import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.TradeErrorMessage;
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.UpdateLocaldbHeaderMessage;
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.UpdateLocaldbTrailerMessage;
 import omi.flyweights.nse.nsecom.orderentry.nnf.v3_5.messages.application.UserAddrUnlockApproveOutMessage;
@@ -31,6 +33,10 @@ public final class ServerMessagePayloadDecoder {
     private final SpreadOrderLogReportMessage spreadOrderLogReportMessage = new SpreadOrderLogReportMessage();
 
     private final SpreadTradeReportMessage spreadTradeReportMessage = new SpreadTradeReportMessage();
+
+    private final TradeErrorMessage tradeErrorMessage = new TradeErrorMessage();
+
+    private final TradeCancelOutMessage tradeCancelOutMessage = new TradeCancelOutMessage();
 
     private final ErrorResponseOutMessage errorResponseOutMessage = new ErrorResponseOutMessage();
 
@@ -84,6 +90,14 @@ public final class ServerMessagePayloadDecoder {
         if (transactionCode == 1993L) {
             spreadTradeReportMessage.wrap(buffer, offset, end);
             return spreadTradeReportMessage;
+        }
+        if (transactionCode == 2223L) {
+            tradeErrorMessage.wrap(buffer, offset, end);
+            return tradeErrorMessage;
+        }
+        if (transactionCode == 5441L) {
+            tradeCancelOutMessage.wrap(buffer, offset, end);
+            return tradeCancelOutMessage;
         }
         if (transactionCode == 2302L) {
             errorResponseOutMessage.wrap(buffer, offset, end);

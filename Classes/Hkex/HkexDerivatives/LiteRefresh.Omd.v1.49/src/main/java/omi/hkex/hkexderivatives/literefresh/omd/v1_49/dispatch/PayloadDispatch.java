@@ -1,0 +1,74 @@
+package omi.hkex.hkexderivatives.literefresh.omd.v1_49.dispatch;
+
+import java.util.Optional;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.AggregateOrderBookUpdateMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.CalculatedOpeningPriceMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.ClassDefinitionMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.CombinationDefinitionMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.CommodityDefinitionMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.CommodityStatusMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.MarketAlertMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.MarketStatusMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.OpenInterestMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.RefreshComplete;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.SeriesDefinitionBaseMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.SeriesDefinitionExtendedMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.SeriesStatusMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.messages.application.TradeStatisticsMessage;
+import omi.hkex.hkexderivatives.literefresh.omd.v1_49.types.Message;
+
+/**
+ * Selects the message a Payload branch holds by its Msg Type.
+ */
+public final class PayloadDispatch {
+
+    private PayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Msg Type selects.
+     *
+     * @param msgType the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(long msgType, byte[] data, int offset, int end) {
+        Message message;
+        if (msgType == 353L) {
+            message = new AggregateOrderBookUpdateMessage();
+        } else if (msgType == 364L) {
+            message = new CalculatedOpeningPriceMessage();
+        } else if (msgType == 323L) {
+            message = new MarketAlertMessage();
+        } else if (msgType == 366L) {
+            message = new OpenInterestMessage();
+        } else if (msgType == 301L) {
+            message = new CommodityDefinitionMessage();
+        } else if (msgType == 302L) {
+            message = new ClassDefinitionMessage();
+        } else if (msgType == 303L) {
+            message = new SeriesDefinitionBaseMessage();
+        } else if (msgType == 304L) {
+            message = new SeriesDefinitionExtendedMessage();
+        } else if (msgType == 305L) {
+            message = new CombinationDefinitionMessage();
+        } else if (msgType == 203L) {
+            message = new RefreshComplete();
+        } else if (msgType == 320L) {
+            message = new MarketStatusMessage();
+        } else if (msgType == 321L) {
+            message = new SeriesStatusMessage();
+        } else if (msgType == 322L) {
+            message = new CommodityStatusMessage();
+        } else if (msgType == 360L) {
+            message = new TradeStatisticsMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

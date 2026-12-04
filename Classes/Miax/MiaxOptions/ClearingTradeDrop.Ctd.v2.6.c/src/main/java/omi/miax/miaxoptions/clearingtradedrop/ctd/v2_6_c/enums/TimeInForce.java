@@ -1,0 +1,92 @@
+package omi.miax.miaxoptions.clearingtradedrop.ctd.v2_6_c.enums;
+
+import java.util.Optional;
+
+/**
+ * TimeInForce
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum TimeInForce {
+
+    /**
+     * Day
+     */
+    DAY('0', "Day"),
+
+    /**
+     * GTC (Good Till Canceled)
+     */
+    GTC('1', "GTC (Good Till Canceled)"),
+
+    /**
+     * OPG (Opening transaction only or Cancel)
+     */
+    OPG('2', "OPG (Opening transaction only or Cancel)"),
+
+    /**
+     * IOC (Immediate or Cancel)
+     */
+    IOC('3', "IOC (Immediate or Cancel)"),
+
+    /**
+     * AtCrossing (Use only in the Liquidity gathering event specified in EventID; Auction or Cancel Order)
+     */
+    AT_CROSSING('9', "AtCrossing (Use only in the Liquidity gathering event specified in EventID; Auction or Cancel Order)"),
+
+    /**
+     * SAO (Settlement Auction Only)
+     */
+    SAO('A', "SAO (Settlement Auction Only)"),
+
+    /**
+     * ‘*’ (asterisk) = downgraded for older version
+     */
+    DOWNGRADED_FOR_OLDER_VERSION('*', "\u2018*\u2019 (asterisk) = downgraded for older version");
+
+    private final char wire;
+
+    private final String description;
+
+    TimeInForce(char wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<TimeInForce> fromWire(char wire) {
+        return switch (wire) {
+            case '0' -> Optional.of(DAY);
+            case '1' -> Optional.of(GTC);
+            case '2' -> Optional.of(OPG);
+            case '3' -> Optional.of(IOC);
+            case '9' -> Optional.of(AT_CROSSING);
+            case 'A' -> Optional.of(SAO);
+            case '*' -> Optional.of(DOWNGRADED_FOR_OLDER_VERSION);
+            default -> Optional.empty();
+        };
+    }
+}

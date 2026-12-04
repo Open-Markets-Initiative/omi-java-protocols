@@ -1,0 +1,136 @@
+package omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.dispatch;
+
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.BoxSignOnResponseMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.CancelOnLogoutStatusResponseMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.ContingencyBroadcastMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.ControlMessageToTraderMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.ErrorResponseMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.PasswordResetOutMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.SystemInformationMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.TradeInquiryOutMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.TradeModificationCancellationStatusResponseMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.UpdateLocalDatabaseHeaderMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.UpdateLocalDatabaseTrailerMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.UserUnlockApprovalRejectionMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.messages.application.UserUnlockRequestedResponseMessage;
+import omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Server Message Payload selects by Transaction Code, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ServerFullMessageServerMessagePayloadDecoder {
+
+    private final CancelOnLogoutStatusResponseMessage cancelOnLogoutStatusResponseMessage = new CancelOnLogoutStatusResponseMessage();
+
+    private final ErrorResponseMessage errorResponseMessage = new ErrorResponseMessage();
+
+    private final BoxSignOnResponseMessage boxSignOnResponseMessage = new BoxSignOnResponseMessage();
+
+    private final ControlMessageToTraderMessage controlMessageToTraderMessage = new ControlMessageToTraderMessage();
+
+    private final PasswordResetOutMessage passwordResetOutMessage = new PasswordResetOutMessage();
+
+    private final SystemInformationMessage systemInformationMessage = new SystemInformationMessage();
+
+    private final TradeInquiryOutMessage tradeInquiryOutMessage = new TradeInquiryOutMessage();
+
+    private final UpdateLocalDatabaseHeaderMessage updateLocalDatabaseHeaderMessage = new UpdateLocalDatabaseHeaderMessage();
+
+    private final UpdateLocalDatabaseTrailerMessage updateLocalDatabaseTrailerMessage = new UpdateLocalDatabaseTrailerMessage();
+
+    private final UserUnlockApprovalRejectionMessage userUnlockApprovalRejectionMessage = new UserUnlockApprovalRejectionMessage();
+
+    private final UserUnlockRequestedResponseMessage userUnlockRequestedResponseMessage = new UserUnlockRequestedResponseMessage();
+
+    private final TradeModificationCancellationStatusResponseMessage tradeModificationCancellationStatusResponseMessage = new TradeModificationCancellationStatusResponseMessage();
+
+    private final ContingencyBroadcastMessage contingencyBroadcastMessage = new ContingencyBroadcastMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ServerFullMessageServerMessagePayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param transactionCode the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nse.nsecm.orderentry.nnfdirect.v6_8.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long transactionCode, DirectBuffer buffer, int offset, int end) {
+        if (transactionCode == 5791L) {
+            cancelOnLogoutStatusResponseMessage.wrap(buffer, offset, end);
+            return cancelOnLogoutStatusResponseMessage;
+        }
+        if (transactionCode == 2302L) {
+            errorResponseMessage.wrap(buffer, offset, end);
+            return errorResponseMessage;
+        }
+        if (transactionCode == 23001L) {
+            boxSignOnResponseMessage.wrap(buffer, offset, end);
+            return boxSignOnResponseMessage;
+        }
+        if (transactionCode == 5295L) {
+            controlMessageToTraderMessage.wrap(buffer, offset, end);
+            return controlMessageToTraderMessage;
+        }
+        if (transactionCode == 5739L) {
+            passwordResetOutMessage.wrap(buffer, offset, end);
+            return passwordResetOutMessage;
+        }
+        if (transactionCode == 1601L) {
+            systemInformationMessage.wrap(buffer, offset, end);
+            return systemInformationMessage;
+        }
+        if (transactionCode == 7321L) {
+            systemInformationMessage.wrap(buffer, offset, end);
+            return systemInformationMessage;
+        }
+        if (transactionCode == 2223L) {
+            tradeInquiryOutMessage.wrap(buffer, offset, end);
+            return tradeInquiryOutMessage;
+        }
+        if (transactionCode == 5441L) {
+            tradeInquiryOutMessage.wrap(buffer, offset, end);
+            return tradeInquiryOutMessage;
+        }
+        if (transactionCode == 7307L) {
+            updateLocalDatabaseHeaderMessage.wrap(buffer, offset, end);
+            return updateLocalDatabaseHeaderMessage;
+        }
+        if (transactionCode == 7308L) {
+            updateLocalDatabaseTrailerMessage.wrap(buffer, offset, end);
+            return updateLocalDatabaseTrailerMessage;
+        }
+        if (transactionCode == 5575L) {
+            userUnlockApprovalRejectionMessage.wrap(buffer, offset, end);
+            return userUnlockApprovalRejectionMessage;
+        }
+        if (transactionCode == 5579L) {
+            userUnlockApprovalRejectionMessage.wrap(buffer, offset, end);
+            return userUnlockApprovalRejectionMessage;
+        }
+        if (transactionCode == 5425L) {
+            userUnlockRequestedResponseMessage.wrap(buffer, offset, end);
+            return userUnlockRequestedResponseMessage;
+        }
+        if (transactionCode == 5793L) {
+            tradeModificationCancellationStatusResponseMessage.wrap(buffer, offset, end);
+            return tradeModificationCancellationStatusResponseMessage;
+        }
+        if (transactionCode == 5294L) {
+            contingencyBroadcastMessage.wrap(buffer, offset, end);
+            return contingencyBroadcastMessage;
+        }
+        return null;
+    }
+}

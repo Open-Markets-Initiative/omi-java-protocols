@@ -1,0 +1,121 @@
+package omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.messages.application;
+
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.enums.SimpleMassQuoteCancelStatus;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.types.Codec;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.types.Flyweight;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.types.Message;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_b.types.TextView;
+
+/**
+ * Represents the SimpleMassQuoteCancelResponse message from the ExpressInterface protocol.
+ *
+ * <p>
+ * This message format will be used to inform the firm about the status of their previous simple mass quote cancel request.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SimpleMassQuoteCancelResponse extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Simple Mass Quote Cancel Response";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 9;
+
+    /**
+     * Where {@link #clientMessageId()} starts, from the message's start.
+     */
+    public static final int CLIENT_MESSAGE_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mpid()} starts, from the message's start.
+     */
+    public static final int MPID_OFFSET = 4;
+
+    /**
+     * Where {@link #simpleMassQuoteCancelStatus()} starts, from the message's start.
+     */
+    public static final int SIMPLE_MASS_QUOTE_CANCEL_STATUS_OFFSET = 8;
+
+    private final TextView mpidView = new TextView(4, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SimpleMassQuoteCancelResponse() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique message ID assigned by the firm
+     *
+     * @return the value
+     */
+    public long clientMessageId() {
+        return Codec.getIntLE(buffer, offset + CLIENT_MESSAGE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * MIAX assigned ID of the Market Maker
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mpid() {
+        return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Simple Mass Quote Cancel Status
+     *
+     * @return the value, or null when the protocol declares none for {@link #simpleMassQuoteCancelStatusRaw()}
+     */
+    public SimpleMassQuoteCancelStatus simpleMassQuoteCancelStatus() {
+        return SimpleMassQuoteCancelStatus.get(simpleMassQuoteCancelStatusRaw());
+    }
+
+    /**
+     * Simple Mass Quote Cancel Status
+     *
+     * @return the value as it was sent
+     */
+    public char simpleMassQuoteCancelStatusRaw() {
+        return (char) (buffer.getByte(offset + SIMPLE_MASS_QUOTE_CANCEL_STATUS_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clientMessageId=").append(clientMessageId());
+        builder.append(", mpid=").append(mpid());
+        SimpleMassQuoteCancelStatus simpleMassQuoteCancelStatus = simpleMassQuoteCancelStatus();
+        if (simpleMassQuoteCancelStatus == null) {
+            builder.append(", simpleMassQuoteCancelStatus=").append(simpleMassQuoteCancelStatusRaw());
+        }
+        else {
+            builder.append(", simpleMassQuoteCancelStatus=").append(simpleMassQuoteCancelStatus.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

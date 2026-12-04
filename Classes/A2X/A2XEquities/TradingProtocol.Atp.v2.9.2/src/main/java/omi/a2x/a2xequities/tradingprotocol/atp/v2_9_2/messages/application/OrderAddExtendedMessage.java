@@ -1,0 +1,500 @@
+package omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.messages.application;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.AccountField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.DisplayQuantityField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.MinQtyField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.OrderCapacityField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.OrderTypeField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.PriceField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.QuantityField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.SecurityIdLongField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.SideField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.TimeInForceField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.fields.UserTagField;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.types.Field;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.types.Message;
+import omi.a2x.a2xequities.tradingprotocol.atp.v2_9_2.types.PrintOptions;
+
+/**
+ * Represents the OrderAddExtendedMessage message from the TradingProtocol protocol.
+ *
+ * <p>The Order Add Extended message is sent by the trading Member to enter an order for a particular security with additional attributes.</p>
+ */
+public final class OrderAddExtendedMessage implements Message {
+
+    /**
+     * The character identifying this message on the wire.
+     */
+    public static final char MESSAGE_TYPE = '\u0019';
+
+    /**
+     * This message's fixed width on the wire.
+     */
+    public static final int BYTE_LENGTH = 54;
+
+    /**
+     * This message's declared name.
+     */
+    public static final String NAME = "Order Add Extended Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 30, 16 };
+
+    /**
+     * Numeric security identifier
+     */
+    private final SecurityIdLongField securityIdLong = new SecurityIdLongField();
+
+    /**
+     * Order type
+     */
+    private final OrderTypeField orderType = new OrderTypeField();
+
+    /**
+     * Time in force for this order
+     */
+    private final TimeInForceField timeInForce = new TimeInForceField();
+
+    /**
+     * Side of the order
+     */
+    private final SideField side = new SideField();
+
+    /**
+     * Number of shares
+     */
+    private final QuantityField quantity = new QuantityField();
+
+    /**
+     * Price of the order or trade
+     */
+    private final PriceField price = new PriceField();
+
+    /**
+     * Order capacity
+     */
+    private final OrderCapacityField orderCapacity = new OrderCapacityField();
+
+    /**
+     * Clearing account identifier
+     */
+    private final AccountField account = new AccountField();
+
+    /**
+     * Free form tag assigned by trading Member
+     */
+    private final UserTagField userTag = new UserTagField();
+
+    /**
+     * Display quantity for an iceberg order
+     */
+    private final DisplayQuantityField displayQuantity = new DisplayQuantityField();
+
+    /**
+     * Minimum quantity (shares) of an order to be executed. Only valid when OrderType = 2 or 3
+     */
+    private final MinQtyField minQty = new MinQtyField();
+
+    /**
+     * This message's fields, in wire order.
+     */
+    private final List<Field> fields = List.of(securityIdLong, orderType, timeInForce, side, quantity, price, orderCapacity, account, userTag, displayQuantity, minQty);
+
+    private byte[] buffer;
+
+    private boolean decoded;
+
+    /**
+     * Numeric security identifier
+     *
+     * @return the SecurityIdLong field
+     */
+    public SecurityIdLongField securityIdLong() {
+        return securityIdLong;
+    }
+
+    /**
+     * Order type
+     *
+     * @return the OrderType field
+     */
+    public OrderTypeField orderType() {
+        return orderType;
+    }
+
+    /**
+     * Time in force for this order
+     *
+     * @return the TimeInForce field
+     */
+    public TimeInForceField timeInForce() {
+        return timeInForce;
+    }
+
+    /**
+     * Side of the order
+     *
+     * @return the Side field
+     */
+    public SideField side() {
+        return side;
+    }
+
+    /**
+     * Number of shares
+     *
+     * @return the Quantity field
+     */
+    public QuantityField quantity() {
+        return quantity;
+    }
+
+    /**
+     * Price of the order or trade
+     *
+     * @return the Price field
+     */
+    public PriceField price() {
+        return price;
+    }
+
+    /**
+     * Order capacity
+     *
+     * @return the OrderCapacity field
+     */
+    public OrderCapacityField orderCapacity() {
+        return orderCapacity;
+    }
+
+    /**
+     * Clearing account identifier
+     *
+     * @return the Account field
+     */
+    public AccountField account() {
+        return account;
+    }
+
+    /**
+     * Free form tag assigned by trading Member
+     *
+     * @return the UserTag field
+     */
+    public UserTagField userTag() {
+        return userTag;
+    }
+
+    /**
+     * Display quantity for an iceberg order
+     *
+     * @return the DisplayQuantity field
+     */
+    public DisplayQuantityField displayQuantity() {
+        return displayQuantity;
+    }
+
+    /**
+     * Minimum quantity (shares) of an order to be executed. Only valid when OrderType = 2 or 3
+     *
+     * @return the MinQty field
+     */
+    public MinQtyField minQty() {
+        return minQty;
+    }
+
+    @Override
+    public Optional<Character> type() {
+        return Optional.of(MESSAGE_TYPE);
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     *
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     *
+     * @return the padding runs, empty when the layout has none
+     */
+    public static int[] padding() {
+        return PADDING.clone();
+    }
+
+    @Override
+    public Optional<Instant> timestamp() {
+        return Optional.empty();
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset) {
+        return parseFrom(data, offset, data.length);
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset, int end) {
+        clear();
+        this.decoded = read(data, offset, end);
+
+        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
+        return decoded;
+    }
+
+    private boolean read(byte[] data, int offset, int end) {
+        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+            return false;
+        }
+
+        int cursor = offset;
+        if (!securityIdLong.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SecurityIdLongField.BYTE_LENGTH;
+        if (!orderType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OrderTypeField.BYTE_LENGTH;
+        if (!timeInForce.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TimeInForceField.BYTE_LENGTH;
+        if (!side.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SideField.BYTE_LENGTH;
+        if (!quantity.parse(data, cursor)) {
+            return false;
+        }
+        cursor += QuantityField.BYTE_LENGTH;
+        if (!price.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PriceField.BYTE_LENGTH;
+        if (!orderCapacity.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OrderCapacityField.BYTE_LENGTH;
+        if (!account.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AccountField.BYTE_LENGTH;
+        if (!userTag.parse(data, cursor)) {
+            return false;
+        }
+        cursor += UserTagField.BYTE_LENGTH;
+        cursor += 16; // padding
+        if (!displayQuantity.parse(data, cursor)) {
+            return false;
+        }
+        cursor += DisplayQuantityField.BYTE_LENGTH;
+        return minQty.parse(data, cursor);
+    }
+
+    @Override
+    public int encode(byte[] data, int offset) {
+        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        int cursor = offset;
+        cursor = securityIdLong.encode(data, cursor);
+        cursor = orderType.encode(data, cursor);
+        cursor = timeInForce.encode(data, cursor);
+        cursor = side.encode(data, cursor);
+        cursor = quantity.encode(data, cursor);
+        cursor = price.encode(data, cursor);
+        cursor = orderCapacity.encode(data, cursor);
+        cursor = account.encode(data, cursor);
+        cursor = userTag.encode(data, cursor);
+        if (buffer != null && buffer.length >= 46) {
+            System.arraycopy(buffer, 30, data, cursor, 16); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 16, (byte) 0); // padding
+        }
+        cursor += 16;
+        cursor = displayQuantity.encode(data, cursor);
+        cursor = minQty.encode(data, cursor);
+        return cursor;
+    }
+
+    @Override
+    public byte[] toBytes() {
+        byte[] data = new byte[BYTE_LENGTH];
+        encode(data, 0);
+        return data;
+    }
+
+    @Override
+    public void clear() {
+        for (Field field : fields) {
+            field.reset();
+        }
+        this.buffer = null;
+        this.decoded = false;
+    }
+
+    @Override
+    public boolean isDecoded() {
+        return decoded;
+    }
+
+    @Override
+    public boolean isRecognized() {
+        for (Field field : fields) {
+            if (!field.isRecognized()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isValid() {
+        for (Field field : fields) {
+            if (!field.isValid()) {
+                return false;
+            }
+        }
+        return isRecognized();
+    }
+
+    /**
+     * Returns a copy of the bytes this message was decoded from.
+     *
+     * <p>A failed decode leaves behind the partial range that was available, which is what a diagnostic needs to see.</p>
+     *
+     * @return the message bytes, or empty when no decode has been attempted
+     */
+    @Override
+    public Optional<byte[]> raw() {
+        if (buffer == null) {
+            return Optional.empty();
+        }
+        return Optional.of(buffer.clone());
+    }
+
+    @Override
+    public Optional<Field> failedAt() {
+        if (buffer == null || decoded) {
+            return Optional.empty();
+        }
+        for (Field field : fields) {
+            if (!field.isDecoded()) {
+                return Optional.of(field);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Field> fields() {
+        return fields;
+    }
+
+    @Override
+    public Optional<Field> field(String name) {
+        return switch (name) {
+            case "SecurityIdLong" -> Optional.of(securityIdLong);
+            case "OrderType" -> Optional.of(orderType);
+            case "TimeInForce" -> Optional.of(timeInForce);
+            case "Side" -> Optional.of(side);
+            case "Quantity" -> Optional.of(quantity);
+            case "Price" -> Optional.of(price);
+            case "OrderCapacity" -> Optional.of(orderCapacity);
+            case "Account" -> Optional.of(account);
+            case "UserTag" -> Optional.of(userTag);
+            case "DisplayQuantity" -> Optional.of(displayQuantity);
+            case "MinQty" -> Optional.of(minQty);
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public List<Field> diffFields(Message other) {
+        if (!(other instanceof OrderAddExtendedMessage message)) {
+            return List.of();
+        }
+        List<Field> changed = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            if (!fields.get(index).equals(message.fields.get(index))) {
+                changed.add(fields.get(index));
+            }
+        }
+        return changed;
+    }
+
+    @Override
+    public String toFormattedString(PrintOptions options) {
+        StringBuilder builder = new StringBuilder();
+        toFormattedString(builder, options);
+        return builder.toString();
+    }
+
+    /**
+     * Appends this message's formatted representation.
+     *
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     *
+     * @param builder the destination
+     * @param options the display options
+     */
+    @Override
+    public void toFormattedString(StringBuilder builder, PrintOptions options) {
+        if (options.identifier()) {
+            builder.append(NAME);
+            return;
+        }
+
+        if (options.compact()) {
+            builder.append(NAME).append(" { ");
+            for (int index = 0; index < fields.size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                fields.get(index).toFormattedString(builder, options);
+            }
+            builder.append(" }");
+            return;
+        }
+
+        builder.append(options.prefix()).append(NAME).append(System.lineSeparator());
+        PrintOptions nested = options.nested();
+        for (Field field : fields) {
+            builder.append(nested.prefix());
+            field.toFormattedString(builder, nested);
+            builder.append(System.lineSeparator());
+        }
+    }
+
+    @Override
+    public String toString() {
+        return toFormattedString(PrintOptions.DEFAULT);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof OrderAddExtendedMessage message)) {
+            return false;
+        }
+        return fields.equals(message.fields);
+    }
+
+    @Override
+    public int hashCode() {
+        return fields.hashCode();
+    }
+}

@@ -1,0 +1,583 @@
+package omi.siac.cts.output.cta.v2_11_hft.messages.application;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import omi.siac.cts.output.cta.v2_11_hft.fields.ConsolidatedClosingPriceField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.FinancialStatusIndicatorField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.HaltReasonField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.InstrumentTypeField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.IpoField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.LuldLeverageRatioField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.LuldTierField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.MinimumPriceIncrementIndicatorField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.PrimaryListingMarketParticipantIdField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.PrimaryListingMarketPreviousClosingPriceField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.PriorSecuritySymbolField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.RoundLotSizeField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.SecuritySymbolField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.ShortSaleRestrictionIndicatorField;
+import omi.siac.cts.output.cta.v2_11_hft.fields.TestField;
+import omi.siac.cts.output.cta.v2_11_hft.types.Field;
+import omi.siac.cts.output.cta.v2_11_hft.types.Message;
+import omi.siac.cts.output.cta.v2_11_hft.types.PrintOptions;
+
+/**
+ * Represents the SymbolReferenceDataMessage message from the Output protocol.
+ *
+ * <p>Symbol Reference Data message</p>
+ */
+public final class SymbolReferenceDataMessage implements Message {
+
+    /**
+     * This message's fixed width on the wire.
+     */
+    public static final int BYTE_LENGTH = 183;
+
+    /**
+     * This message's declared name.
+     */
+    public static final String NAME = "Symbol Reference Data Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 53, 1, 54, 1, 55, 128 };
+
+    /**
+     * Identifies the Security Symbol. Left justified, space-filled
+     */
+    private final SecuritySymbolField securitySymbol = new SecuritySymbolField();
+
+    /**
+     * Contains the prior Security Symbol
+     */
+    private final PriorSecuritySymbolField priorSecuritySymbol = new PriorSecuritySymbolField();
+
+    /**
+     * Identifies the Primary Listing Market of the security symbol
+     */
+    private final PrimaryListingMarketParticipantIdField primaryListingMarketParticipantId = new PrimaryListingMarketParticipantIdField();
+
+    /**
+     * Represents the previous closing price for the primary listing market. Has implied 6 decimal places
+     */
+    private final PrimaryListingMarketPreviousClosingPriceField primaryListingMarketPreviousClosingPrice = new PrimaryListingMarketPreviousClosingPriceField();
+
+    /**
+     * Represents the consolidated closing price. Has implied 6 decimal places
+     */
+    private final ConsolidatedClosingPriceField consolidatedClosingPrice = new ConsolidatedClosingPriceField();
+
+    /**
+     * Round-lot size for a symbol can consist of 1, 10, 40 or 100 shares
+     */
+    private final RoundLotSizeField roundLotSize = new RoundLotSizeField();
+
+    /**
+     * Identifies the applicable tick size for a symbol
+     */
+    private final MinimumPriceIncrementIndicatorField minimumPriceIncrementIndicator = new MinimumPriceIncrementIndicatorField();
+
+    /**
+     * Identifies the Limit Up Limit Down tier of the security symbol
+     */
+    private final LuldTierField luldTier = new LuldTierField();
+
+    /**
+     * Represents the Leverage ratio associated with the LULD Tier of the security symbol. Has implied 6 decimal places
+     */
+    private final LuldLeverageRatioField luldLeverageRatio = new LuldLeverageRatioField();
+
+    /**
+     * Identifies whether the security symbol is a test symbol
+     */
+    private final TestField test = new TestField();
+
+    /**
+     * Identifies whether the security symbol is an IPO
+     */
+    private final IpoField ipo = new IpoField();
+
+    /**
+     * Identifies the financial status of the security
+     */
+    private final FinancialStatusIndicatorField financialStatusIndicator = new FinancialStatusIndicatorField();
+
+    /**
+     * Identifies whether or not a Short Sale Restriction is in effect for a security
+     */
+    private final ShortSaleRestrictionIndicatorField shortSaleRestrictionIndicator = new ShortSaleRestrictionIndicatorField();
+
+    /**
+     * Denotes the reason for the Trading Halt
+     */
+    private final HaltReasonField haltReason = new HaltReasonField();
+
+    /**
+     * Identifies the instrument type relevant to the trade
+     */
+    private final InstrumentTypeField instrumentType = new InstrumentTypeField();
+
+    /**
+     * This message's fields, in wire order.
+     */
+    private final List<Field> fields = List.of(securitySymbol, priorSecuritySymbol, primaryListingMarketParticipantId, primaryListingMarketPreviousClosingPrice, consolidatedClosingPrice, roundLotSize, minimumPriceIncrementIndicator, luldTier, luldLeverageRatio, test, ipo, financialStatusIndicator, shortSaleRestrictionIndicator, haltReason, instrumentType);
+
+    private byte[] buffer;
+
+    private boolean decoded;
+
+    /**
+     * Identifies the Security Symbol. Left justified, space-filled
+     *
+     * @return the SecuritySymbol field
+     */
+    public SecuritySymbolField securitySymbol() {
+        return securitySymbol;
+    }
+
+    /**
+     * Contains the prior Security Symbol
+     *
+     * @return the PriorSecuritySymbol field
+     */
+    public PriorSecuritySymbolField priorSecuritySymbol() {
+        return priorSecuritySymbol;
+    }
+
+    /**
+     * Identifies the Primary Listing Market of the security symbol
+     *
+     * @return the PrimaryListingMarketParticipantId field
+     */
+    public PrimaryListingMarketParticipantIdField primaryListingMarketParticipantId() {
+        return primaryListingMarketParticipantId;
+    }
+
+    /**
+     * Represents the previous closing price for the primary listing market. Has implied 6 decimal places
+     *
+     * @return the PrimaryListingMarketPreviousClosingPrice field
+     */
+    public PrimaryListingMarketPreviousClosingPriceField primaryListingMarketPreviousClosingPrice() {
+        return primaryListingMarketPreviousClosingPrice;
+    }
+
+    /**
+     * Represents the consolidated closing price. Has implied 6 decimal places
+     *
+     * @return the ConsolidatedClosingPrice field
+     */
+    public ConsolidatedClosingPriceField consolidatedClosingPrice() {
+        return consolidatedClosingPrice;
+    }
+
+    /**
+     * Round-lot size for a symbol can consist of 1, 10, 40 or 100 shares
+     *
+     * @return the RoundLotSize field
+     */
+    public RoundLotSizeField roundLotSize() {
+        return roundLotSize;
+    }
+
+    /**
+     * Identifies the applicable tick size for a symbol
+     *
+     * @return the MinimumPriceIncrementIndicator field
+     */
+    public MinimumPriceIncrementIndicatorField minimumPriceIncrementIndicator() {
+        return minimumPriceIncrementIndicator;
+    }
+
+    /**
+     * Identifies the Limit Up Limit Down tier of the security symbol
+     *
+     * @return the LuldTier field
+     */
+    public LuldTierField luldTier() {
+        return luldTier;
+    }
+
+    /**
+     * Represents the Leverage ratio associated with the LULD Tier of the security symbol. Has implied 6 decimal places
+     *
+     * @return the LuldLeverageRatio field
+     */
+    public LuldLeverageRatioField luldLeverageRatio() {
+        return luldLeverageRatio;
+    }
+
+    /**
+     * Identifies whether the security symbol is a test symbol
+     *
+     * @return the Test field
+     */
+    public TestField test() {
+        return test;
+    }
+
+    /**
+     * Identifies whether the security symbol is an IPO
+     *
+     * @return the Ipo field
+     */
+    public IpoField ipo() {
+        return ipo;
+    }
+
+    /**
+     * Identifies the financial status of the security
+     *
+     * @return the FinancialStatusIndicator field
+     */
+    public FinancialStatusIndicatorField financialStatusIndicator() {
+        return financialStatusIndicator;
+    }
+
+    /**
+     * Identifies whether or not a Short Sale Restriction is in effect for a security
+     *
+     * @return the ShortSaleRestrictionIndicator field
+     */
+    public ShortSaleRestrictionIndicatorField shortSaleRestrictionIndicator() {
+        return shortSaleRestrictionIndicator;
+    }
+
+    /**
+     * Denotes the reason for the Trading Halt
+     *
+     * @return the HaltReason field
+     */
+    public HaltReasonField haltReason() {
+        return haltReason;
+    }
+
+    /**
+     * Identifies the instrument type relevant to the trade
+     *
+     * @return the InstrumentType field
+     */
+    public InstrumentTypeField instrumentType() {
+        return instrumentType;
+    }
+
+    @Override
+    public Optional<Character> type() {
+        return Optional.empty();
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     *
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     *
+     * @return the padding runs, empty when the layout has none
+     */
+    public static int[] padding() {
+        return PADDING.clone();
+    }
+
+    @Override
+    public Optional<Instant> timestamp() {
+        return Optional.empty();
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset) {
+        return parseFrom(data, offset, data.length);
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset, int end) {
+        clear();
+        this.decoded = read(data, offset, end);
+
+        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
+        return decoded;
+    }
+
+    private boolean read(byte[] data, int offset, int end) {
+        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+            return false;
+        }
+
+        int cursor = offset;
+        if (!securitySymbol.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SecuritySymbolField.BYTE_LENGTH;
+        if (!priorSecuritySymbol.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PriorSecuritySymbolField.BYTE_LENGTH;
+        if (!primaryListingMarketParticipantId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PrimaryListingMarketParticipantIdField.BYTE_LENGTH;
+        if (!primaryListingMarketPreviousClosingPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PrimaryListingMarketPreviousClosingPriceField.BYTE_LENGTH;
+        if (!consolidatedClosingPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ConsolidatedClosingPriceField.BYTE_LENGTH;
+        if (!roundLotSize.parse(data, cursor)) {
+            return false;
+        }
+        cursor += RoundLotSizeField.BYTE_LENGTH;
+        if (!minimumPriceIncrementIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MinimumPriceIncrementIndicatorField.BYTE_LENGTH;
+        if (!luldTier.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LuldTierField.BYTE_LENGTH;
+        if (!luldLeverageRatio.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LuldLeverageRatioField.BYTE_LENGTH;
+        if (!test.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TestField.BYTE_LENGTH;
+        if (!ipo.parse(data, cursor)) {
+            return false;
+        }
+        cursor += IpoField.BYTE_LENGTH;
+        if (!financialStatusIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += FinancialStatusIndicatorField.BYTE_LENGTH;
+        if (!shortSaleRestrictionIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ShortSaleRestrictionIndicatorField.BYTE_LENGTH;
+        if (!haltReason.parse(data, cursor)) {
+            return false;
+        }
+        cursor += HaltReasonField.BYTE_LENGTH;
+        if (!instrumentType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += InstrumentTypeField.BYTE_LENGTH;
+
+        return true;
+    }
+
+    @Override
+    public int encode(byte[] data, int offset) {
+        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        int cursor = offset;
+        cursor = securitySymbol.encode(data, cursor);
+        cursor = priorSecuritySymbol.encode(data, cursor);
+        cursor = primaryListingMarketParticipantId.encode(data, cursor);
+        cursor = primaryListingMarketPreviousClosingPrice.encode(data, cursor);
+        cursor = consolidatedClosingPrice.encode(data, cursor);
+        cursor = roundLotSize.encode(data, cursor);
+        cursor = minimumPriceIncrementIndicator.encode(data, cursor);
+        cursor = luldTier.encode(data, cursor);
+        cursor = luldLeverageRatio.encode(data, cursor);
+        cursor = test.encode(data, cursor);
+        cursor = ipo.encode(data, cursor);
+        cursor = financialStatusIndicator.encode(data, cursor);
+        cursor = shortSaleRestrictionIndicator.encode(data, cursor);
+        cursor = haltReason.encode(data, cursor);
+        cursor = instrumentType.encode(data, cursor);
+        if (buffer != null && buffer.length >= 183) {
+            System.arraycopy(buffer, 53, data, cursor, 130); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 130, (byte) 0); // padding
+        }
+        cursor += 130;
+        return cursor;
+    }
+
+    @Override
+    public byte[] toBytes() {
+        byte[] data = new byte[BYTE_LENGTH];
+        encode(data, 0);
+        return data;
+    }
+
+    @Override
+    public void clear() {
+        for (Field field : fields) {
+            field.reset();
+        }
+        this.buffer = null;
+        this.decoded = false;
+    }
+
+    @Override
+    public boolean isDecoded() {
+        return decoded;
+    }
+
+    @Override
+    public boolean isRecognized() {
+        for (Field field : fields) {
+            if (!field.isRecognized()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isValid() {
+        for (Field field : fields) {
+            if (!field.isValid()) {
+                return false;
+            }
+        }
+        return isRecognized();
+    }
+
+    /**
+     * Returns a copy of the bytes this message was decoded from.
+     *
+     * <p>A failed decode leaves behind the partial range that was available, which is what a diagnostic needs to see.</p>
+     *
+     * @return the message bytes, or empty when no decode has been attempted
+     */
+    @Override
+    public Optional<byte[]> raw() {
+        if (buffer == null) {
+            return Optional.empty();
+        }
+        return Optional.of(buffer.clone());
+    }
+
+    @Override
+    public Optional<Field> failedAt() {
+        if (buffer == null || decoded) {
+            return Optional.empty();
+        }
+        for (Field field : fields) {
+            if (!field.isDecoded()) {
+                return Optional.of(field);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Field> fields() {
+        return fields;
+    }
+
+    @Override
+    public Optional<Field> field(String name) {
+        return switch (name) {
+            case "SecuritySymbol" -> Optional.of(securitySymbol);
+            case "PriorSecuritySymbol" -> Optional.of(priorSecuritySymbol);
+            case "PrimaryListingMarketParticipantId" -> Optional.of(primaryListingMarketParticipantId);
+            case "PrimaryListingMarketPreviousClosingPrice" -> Optional.of(primaryListingMarketPreviousClosingPrice);
+            case "ConsolidatedClosingPrice" -> Optional.of(consolidatedClosingPrice);
+            case "RoundLotSize" -> Optional.of(roundLotSize);
+            case "MinimumPriceIncrementIndicator" -> Optional.of(minimumPriceIncrementIndicator);
+            case "LuldTier" -> Optional.of(luldTier);
+            case "LuldLeverageRatio" -> Optional.of(luldLeverageRatio);
+            case "Test" -> Optional.of(test);
+            case "Ipo" -> Optional.of(ipo);
+            case "FinancialStatusIndicator" -> Optional.of(financialStatusIndicator);
+            case "ShortSaleRestrictionIndicator" -> Optional.of(shortSaleRestrictionIndicator);
+            case "HaltReason" -> Optional.of(haltReason);
+            case "InstrumentType" -> Optional.of(instrumentType);
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public List<Field> diffFields(Message other) {
+        if (!(other instanceof SymbolReferenceDataMessage message)) {
+            return List.of();
+        }
+        List<Field> changed = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            if (!fields.get(index).equals(message.fields.get(index))) {
+                changed.add(fields.get(index));
+            }
+        }
+        return changed;
+    }
+
+    @Override
+    public String toFormattedString(PrintOptions options) {
+        StringBuilder builder = new StringBuilder();
+        toFormattedString(builder, options);
+        return builder.toString();
+    }
+
+    /**
+     * Appends this message's formatted representation.
+     *
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     *
+     * @param builder the destination
+     * @param options the display options
+     */
+    @Override
+    public void toFormattedString(StringBuilder builder, PrintOptions options) {
+        if (options.identifier()) {
+            builder.append(NAME);
+            return;
+        }
+
+        if (options.compact()) {
+            builder.append(NAME).append(" { ");
+            for (int index = 0; index < fields.size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                fields.get(index).toFormattedString(builder, options);
+            }
+            builder.append(" }");
+            return;
+        }
+
+        builder.append(options.prefix()).append(NAME).append(System.lineSeparator());
+        PrintOptions nested = options.nested();
+        for (Field field : fields) {
+            builder.append(nested.prefix());
+            field.toFormattedString(builder, nested);
+            builder.append(System.lineSeparator());
+        }
+    }
+
+    @Override
+    public String toString() {
+        return toFormattedString(PrintOptions.DEFAULT);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof SymbolReferenceDataMessage message)) {
+            return false;
+        }
+        return fields.equals(message.fields);
+    }
+
+    @Override
+    public int hashCode() {
+        return fields.hashCode();
+    }
+}

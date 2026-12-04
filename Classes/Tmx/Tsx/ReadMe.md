@@ -10,6 +10,12 @@ A division of [TMX Group](..).
 | [GlobalFx][Tmx.Tsx.GlobalFx] | [Gfx][Omi.Encoding.Gfx] | [1.0][Tmx.Tsx.GlobalFx.Gfx.v1.0.Parser] | 5/20/2016 | 5,083 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.GlobalFx.Gfx.v1.0.Url] |
 | [IndexFeed][Tmx.Tsx.IndexFeed] | [Qrtmd][Omi.Encoding.Qrtmd] | [1.19][Tmx.Tsx.IndexFeed.Qrtmd.v1.19.Parser] | 10/12/2021 | 4,882 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.IndexFeed.Qrtmd.v1.19.Url] |
 | [Level1][Tmx.Tsx.Level1] | [Qrtmd][Omi.Encoding.Qrtmd] | [2.8][Tmx.Tsx.Level1.Qrtmd.v2.8.Parser] | 8/10/2021 | 18,296 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.Level1.Qrtmd.v2.8.Url] |
+| [QuantumFeedLevel1][Tmx.Tsx.QuantumFeedLevel1] | [Xmt][Omi.Encoding.Xmt] | [2.6][Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.6.Parser] | 8/10/2021 | 13,864 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Beta][Omi.Glossary.Testing.Beta] | [url][Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.6.Url] |
+| [QuantumFeedLevel1][Tmx.Tsx.QuantumFeedLevel1] | [Xmt][Omi.Encoding.Xmt] | [2.8][Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.8.Parser] | 2/22/2023 | 13,921 | [Active][Omi.Glossary.Deployment.Active] | [Beta][Omi.Glossary.Testing.Beta] | [url][Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.8.Url] |
+| [QuantumFeedLevel1Recovery][Tmx.Tsx.QuantumFeedLevel1Recovery] | [Xmt][Omi.Encoding.Xmt] | [2.6][Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6.Parser] | 8/10/2021 | 20,323 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6.Url] |
+| [QuantumFeedLevel1Recovery][Tmx.Tsx.QuantumFeedLevel1Recovery] | [Xmt][Omi.Encoding.Xmt] | [2.8][Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8.Parser] | 2/22/2023 | 20,380 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8.Url] |
+| [QuantumFeedLevel2][Tmx.Tsx.QuantumFeedLevel2] | [Xmt][Omi.Encoding.Xmt] | [3.6][Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6.Parser] | 8/10/2021 | 22,541 | [Active][Omi.Glossary.Deployment.Active] | [Beta][Omi.Glossary.Testing.Beta] | [url][Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6.Url] |
+| [QuantumFeedLevel2Recovery][Tmx.Tsx.QuantumFeedLevel2Recovery] | [Xmt][Omi.Encoding.Xmt] | [3.6][Tmx.Tsx.QuantumFeedLevel2Recovery.Xmt.v3.6.Parser] | 8/10/2021 | 29,000 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tmx.Tsx.QuantumFeedLevel2Recovery.Xmt.v3.6.Url] |
 
 
 <p align="center"><a href="https://www.tmx.com/" title="TMX Group Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/tmx-group" title="TMX Group on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/TMX_Group" title="TMX Group on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>
@@ -33,10 +39,15 @@ A division of [TMX Group](..).
 [Omi.Tmx.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Tmx/Specifications "Tmx Specifications Directory"
 [Omi.Encoding.Gfx]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Gfx.md "Gfx Encoding"
 [Omi.Encoding.Qrtmd]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Qrtmd.md "Qrtmd Encoding"
+[Omi.Encoding.Xmt]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Xmt.md "Xmt Encoding"
 [Tsx.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx "Toronto Stock Exchange"
 [Tmx.Tsx.GlobalFx]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/GlobalFx.md "Global Fx Feed"
 [Tmx.Tsx.IndexFeed]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/IndexFeed.md "Index Feed"
 [Tmx.Tsx.Level1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/Level1.md "Level 1"
+[Tmx.Tsx.QuantumFeedLevel1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/QuantumFeedLevel1.md "Quantum Feed Level 1"
+[Tmx.Tsx.QuantumFeedLevel1Recovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/QuantumFeedLevel1Recovery.md "Quantum Feed Level 1 Recovery"
+[Tmx.Tsx.QuantumFeedLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/QuantumFeedLevel2.md "Quantum Feed Level 2"
+[Tmx.Tsx.QuantumFeedLevel2Recovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tmx/Protocols/Tsx/QuantumFeedLevel2Recovery.md "Quantum Feed Level 2 Recovery"
 
 [Tmx.Tsx.GlobalFx.Gfx.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/GlobalFx.Gfx.v1.0 "Tmx Tsx GlobalFx Gfx v1.0 Java Parser"
 [Tmx.Tsx.GlobalFx.Gfx.v1.0.Url]: https://www.tmxwebstore.com/products/global-fx "TMX Group 1.0 Url"
@@ -44,3 +55,15 @@ A division of [TMX Group](..).
 [Tmx.Tsx.IndexFeed.Qrtmd.v1.19.Url]: https://www.tmxwebstore.com/products/qrtmd "TMX Group 1.19 Url"
 [Tmx.Tsx.Level1.Qrtmd.v2.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/Level1.Qrtmd.v2.8 "Tmx Tsx Level1 Qrtmd v2.8 Java Parser"
 [Tmx.Tsx.Level1.Qrtmd.v2.8.Url]: https://www.tmxwebstore.com/products/qrtmd "TMX Group 2.8 Url"
+[Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel1.Xmt.v2.6 "Tmx Tsx QuantumFeedLevel1 Xmt v2.6 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.6.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 2.6 Url"
+[Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel1.Xmt.v2.8 "Tmx Tsx QuantumFeedLevel1 Xmt v2.8 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel1.Xmt.v2.8.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 2.8 Url"
+[Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel1Recovery.Xmt.v2.6 "Tmx Tsx QuantumFeedLevel1Recovery Xmt v2.6 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 2.6 Url"
+[Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel1Recovery.Xmt.v2.8 "Tmx Tsx QuantumFeedLevel1Recovery Xmt v2.8 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 2.8 Url"
+[Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel2.Xmt.v3.6 "Tmx Tsx QuantumFeedLevel2 Xmt v3.6 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 3.6 Url"
+[Tmx.Tsx.QuantumFeedLevel2Recovery.Xmt.v3.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Tmx/Tsx/QuantumFeedLevel2Recovery.Xmt.v3.6 "Tmx Tsx QuantumFeedLevel2Recovery Xmt v3.6 Java Parser"
+[Tmx.Tsx.QuantumFeedLevel2Recovery.Xmt.v3.6.Url]: https://www.tmxwebstore.com/products/binary-feeds-quantumfeeds "TMX Group 3.6 Url"

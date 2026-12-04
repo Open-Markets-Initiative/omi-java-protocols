@@ -10,6 +10,7 @@ A division of [Bolsa Institucional de Valores](..).
 | [Basic][Biva.BivaEquities.Basic] | [Itch][Omi.Encoding.Itch] | [1.12][Biva.BivaEquities.Basic.Itch.v1.12.Parser] | 1/1/2022 | 11,490 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.Basic.Itch.v1.12.Url] |
 | [Index][Biva.BivaEquities.Index] | [Itch][Omi.Encoding.Itch] | [1.12][Biva.BivaEquities.Index.Itch.v1.12.Parser] | 1/1/2022 | 8,344 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.Index.Itch.v1.12.Url] |
 | [LastSale][Biva.BivaEquities.LastSale] | [Itch][Omi.Encoding.Itch] | [1.12][Biva.BivaEquities.LastSale.Itch.v1.12.Parser] | 1/1/2022 | 10,626 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.LastSale.Itch.v1.12.Url] |
+| [News][Biva.BivaEquities.News] | [Itch][Omi.Encoding.Itch] | [1.12][Biva.BivaEquities.News.Itch.v1.12.Parser] | 1/1/2022 | 8,012 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.News.Itch.v1.12.Url] |
 | [OrderEntry][Biva.BivaEquities.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [1.05][Biva.BivaEquities.OrderEntry.Ouch.v1.05.Parser] | 1/1/2016 | 15,178 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.OrderEntry.Ouch.v1.05.Url] |
 | [TotalView][Biva.BivaEquities.TotalView] | [Glimpse][Omi.Encoding.Glimpse] | [1.12][Biva.BivaEquities.TotalView.Glimpse.v1.12.Parser] | 1/1/2022 | 17,165 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.TotalView.Glimpse.v1.12.Url] |
 | [TotalView][Biva.BivaEquities.TotalView] | [Itch][Omi.Encoding.Itch] | [1.12][Biva.BivaEquities.TotalView.Itch.v1.12.Parser] | 1/1/2022 | 15,234 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Biva.BivaEquities.TotalView.Itch.v1.12.Url] |
@@ -41,6 +42,7 @@ A division of [Bolsa Institucional de Valores](..).
 [Biva.BivaEquities.Basic]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/Basic.md "Basic"
 [Biva.BivaEquities.Index]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/Index.md "Index"
 [Biva.BivaEquities.LastSale]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/LastSale.md "Last Sale"
+[Biva.BivaEquities.News]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/News.md "News"
 [Biva.BivaEquities.OrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/OrderEntry.md "Order Entry"
 [Biva.BivaEquities.TotalView]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Biva/Protocols/BivaEquities/TotalView.md "Total View"
 
@@ -50,6 +52,8 @@ A division of [Bolsa Institucional de Valores](..).
 [Biva.BivaEquities.Index.Itch.v1.12.Url]: https://www.biva.mx/en/web/portal-en/technology "Bolsa Institucional de Valores 1.12 Url"
 [Biva.BivaEquities.LastSale.Itch.v1.12.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Biva/BivaEquities/LastSale.Itch.v1.12 "Biva BivaEquities LastSale Itch v1.12 Java Parser"
 [Biva.BivaEquities.LastSale.Itch.v1.12.Url]: https://www.biva.mx/en/web/portal-en/technology "Bolsa Institucional de Valores 1.12 Url"
+[Biva.BivaEquities.News.Itch.v1.12.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Biva/BivaEquities/News.Itch.v1.12 "Biva BivaEquities News Itch v1.12 Java Parser"
+[Biva.BivaEquities.News.Itch.v1.12.Url]: https://www.biva.mx/en/web/portal-en/technology "Bolsa Institucional de Valores 1.12 Url"
 [Biva.BivaEquities.OrderEntry.Ouch.v1.05.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Biva/BivaEquities/OrderEntry.Ouch.v1.05 "Biva BivaEquities OrderEntry Ouch v1.05 Java Parser"
 [Biva.BivaEquities.OrderEntry.Ouch.v1.05.Url]: https://www.biva.mx/en/web/portal-en/technology "Bolsa Institucional de Valores 1.05 Url"
 [Biva.BivaEquities.TotalView.Glimpse.v1.12.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Biva/BivaEquities/TotalView.Glimpse.v1.12 "Biva BivaEquities TotalView Glimpse v1.12 Java Parser"

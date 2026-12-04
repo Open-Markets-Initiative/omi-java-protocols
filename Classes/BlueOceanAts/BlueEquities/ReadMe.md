@@ -10,6 +10,8 @@ A division of [Blue Ocean Technologies](..).
 | [MemoirDepthFeed][BlueOceanAts.BlueEquities.MemoirDepthFeed] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Parser] | 9/1/2025 | 9,480 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Pdf] |
 | [MemoirLastSale][BlueOceanAts.BlueEquities.MemoirLastSale] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Parser] | 1/1/2024 | 9,785 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Pdf] |
 | [MemoirTopOfBook][BlueOceanAts.BlueEquities.MemoirTopOfBook] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Parser] | 1/1/2024 | 8,338 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Pdf] |
+| [Memo][BlueOceanAts.BlueEquities.Memo] | [Sbe][Omi.Encoding.Sbe] | [1.13][BlueOceanAts.BlueEquities.Memo.Sbe.v1.13.Parser] | 1/1/2024 | 25,797 | [Active][Omi.Glossary.Deployment.Active] | [Beta][Omi.Glossary.Testing.Beta] | [url][BlueOceanAts.BlueEquities.Memo.Sbe.v1.13.Url] |
+| [Memo][BlueOceanAts.BlueEquities.Memo] | [Sbe][Omi.Encoding.Sbe] | [1.14][BlueOceanAts.BlueEquities.Memo.Sbe.v1.14.Parser] | 12/8/2025 | 25,797 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][BlueOceanAts.BlueEquities.Memo.Sbe.v1.14.Url] |
 
 
 <p align="center"><a href="https://blueocean-tech.io/" title="Blue Ocean Technologies Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/blue-ocean-technologies-llc-an-overnight-trading-company" title="Blue Ocean Technologies on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a></p>
@@ -33,10 +35,15 @@ A division of [Blue Ocean Technologies](..).
 [Omi.BlueOceanAts.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/BlueOceanAts/Specifications "BlueOceanAts Specifications Directory"
 [Omi.Encoding.Sbe]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Sbe.md "Sbe Encoding"
 [BlueEquities.Ats]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/BlueOceanAts/BlueEquities "Blue Equities"
+[BlueOceanAts.BlueEquities.Memo]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/Memo.md "Members Orders"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirDepthFeed.md "Member Order Information Record Depth Feed"
 [BlueOceanAts.BlueEquities.MemoirLastSale]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirLastSale.md "Member Order Information Record Last Sale"
 [BlueOceanAts.BlueEquities.MemoirTopOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirTopOfBook.md "Member Order Information Record Top Of Book"
 
+[BlueOceanAts.BlueEquities.Memo.Sbe.v1.13.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/BlueOceanAts/BlueEquities/Memo.Sbe.v1.13 "BlueOceanAts Memo Sbe v1.13 Java Parser"
+[BlueOceanAts.BlueEquities.Memo.Sbe.v1.13.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.13 Url"
+[BlueOceanAts.BlueEquities.Memo.Sbe.v1.14.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/BlueOceanAts/BlueEquities/Memo.Sbe.v1.14 "BlueOceanAts Memo Sbe v1.14 Java Parser"
+[BlueOceanAts.BlueEquities.Memo.Sbe.v1.14.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.14 Url"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/BlueOceanAts/BlueEquities/MemoirDepthFeed.Sbe.v1.3 "BlueOceanAts MemoirDepthFeed Sbe v1.3 Java Parser"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.3 Url"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Pdf]: https://hubs.ly/Q033Fg3k0 "Blue Ocean Technologies 1.3 Pdf"

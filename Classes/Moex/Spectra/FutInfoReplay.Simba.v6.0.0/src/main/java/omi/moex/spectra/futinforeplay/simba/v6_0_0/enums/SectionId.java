@@ -1,0 +1,74 @@
+package omi.moex.spectra.futinforeplay.simba.v6_0_0.enums;
+
+import java.util.Optional;
+
+/**
+ * SectionID
+ *
+ * <p>Backed by int. Values correspond to the wire integer encoding.</p>
+ */
+public enum SectionId {
+
+    /**
+     * All sections
+     */
+    ALL_SECTIONS(0, "All sections"),
+
+    /**
+     * Stock section
+     */
+    STOCK_SECTION(1, "Stock section"),
+
+    /**
+     * Commodity section
+     */
+    COMMODITY_SECTION(2, "Commodity section"),
+
+    /**
+     * Money section
+     */
+    MONEY_SECTION(3, "Money section");
+
+    private final int wire;
+
+    private final String description;
+
+    SectionId(int wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public int wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<SectionId> fromWire(int wire) {
+        return switch (wire) {
+            case 0 -> Optional.of(ALL_SECTIONS);
+            case 1 -> Optional.of(STOCK_SECTION);
+            case 2 -> Optional.of(COMMODITY_SECTION);
+            case 3 -> Optional.of(MONEY_SECTION);
+            default -> Optional.empty();
+        };
+    }
+}

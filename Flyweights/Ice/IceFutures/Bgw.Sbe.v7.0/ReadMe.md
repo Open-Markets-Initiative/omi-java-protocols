@@ -19,6 +19,12 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `CancelReplaceRequestMessage` | `messages.application` |  | 333 |
 | `CancelRequestMessage` | `messages.application` |  | 41 |
 | `ErrorMessage` | `messages.session` |  | 129 |
+| `ExecutionReportCancelMessage` | `messages.application` |  | 199 |
+| `ExecutionReportModifyMessage` | `messages.application` |  | 153 |
+| `ExecutionReportNewMessage` | `messages.application` |  | 133 |
+| `ExecutionReportRejectMessage` | `messages.application` |  | 215 |
+| `ExecutionReportSnapshotMessage` | `messages.application` |  | 380 |
+| `ExecutionReportTradeMessage` | `messages.application` |  | 227 |
 | `LogonReportMessage` | `messages.session` |  | 127 |
 | `LogonRequestMessage` | `messages.session` |  | 236 |
 | `LogoutReportMessage` | `messages.session` |  | 124 |
@@ -35,6 +41,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `SecurityDefinitionRequestCreateFlexMessage` | `messages.application` |  | 28 |
 | `SecurityDefinitionRequestMessage` | `messages.application` |  | 9 |
 | `SequenceResetMessage` | `messages.session` |  | 5 |
+| `SimpleOpenFramingHeaderMessage` | `messages.application` |  | 4 |
 | `TraderLogonReportMessage` | `messages.session` |  | 128 |
 | `TraderLogonRequestMessage` | `messages.session` |  | 106 |
 | `TraderLogoutReportMessage` | `messages.session` |  | 124 |
@@ -44,12 +51,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Execution Report Cancel Message: 'Exec I D order Exec Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Modify Message: 'Exec I D order Exec Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report New Message: 'Exec I D order Exec Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Reject Message: 'Exec I D order Exec Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Snapshot Message: 'Exec I D order Exec Id' is not a field of fixed width and position, which is all Flyweights reads yet
-- Execution Report Trade Message: 'Orig Order Id' is not a field of fixed width and position, which is all Flyweights reads yet
 - Ip Report Message: 'I P Report Message No Users Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Ip Request Message: 'I P Request Message No Users Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mass Quote Report Message: 'Mass Quote Report Message No Quote Sets Groups' is not a field of fixed width and position, which is all Flyweights reads yet
@@ -61,7 +62,6 @@ These messages have no flyweight yet; a decoder steps over them:
 - Security Definition Report Product Message: 'Product Name' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Report Strategy Message: 'Security Definition Report Strategy Message No Block Details Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Request Create Strategy Message: 'Security Definition Request Create Strategy Message No Legs Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Simple Open Framing Header Message: 'Framing Header' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

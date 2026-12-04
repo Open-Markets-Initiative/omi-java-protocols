@@ -3,13 +3,22 @@ package omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.dispatch;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.AdjustedClosingPriceMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.IpoQuotingPeriodUpdateMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.LongFormAdjustedClosingPriceMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.LongFormTradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.LongFormTradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.LongFormTradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.MwcbDeclineLevelMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.MwcbStatusMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.NextSharesTradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.NextSharesTradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.NextSharesTradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.OperationalHaltMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.StockTradingActionMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.TradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.TradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.messages.application.TradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.itch.v3_0_2025.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -22,6 +31,24 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
+
+    private final LongFormTradeReportMessage longFormTradeReportMessage = new LongFormTradeReportMessage();
+
+    private final NextSharesTradeReportMessage nextSharesTradeReportMessage = new NextSharesTradeReportMessage();
+
+    private final TradeCancelErrorMessage tradeCancelErrorMessage = new TradeCancelErrorMessage();
+
+    private final LongFormTradeCancelErrorMessage longFormTradeCancelErrorMessage = new LongFormTradeCancelErrorMessage();
+
+    private final NextSharesTradeCancelErrorMessage nextSharesTradeCancelErrorMessage = new NextSharesTradeCancelErrorMessage();
+
+    private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
+
+    private final LongFormTradeCorrectionMessage longFormTradeCorrectionMessage = new LongFormTradeCorrectionMessage();
+
+    private final NextSharesTradeCorrectionMessage nextSharesTradeCorrectionMessage = new NextSharesTradeCorrectionMessage();
 
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
@@ -62,6 +89,33 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'T':
+                tradeReportMessage.wrap(buffer, offset, end);
+                return tradeReportMessage;
+            case 't':
+                longFormTradeReportMessage.wrap(buffer, offset, end);
+                return longFormTradeReportMessage;
+            case 'M':
+                nextSharesTradeReportMessage.wrap(buffer, offset, end);
+                return nextSharesTradeReportMessage;
+            case 'X':
+                tradeCancelErrorMessage.wrap(buffer, offset, end);
+                return tradeCancelErrorMessage;
+            case 'x':
+                longFormTradeCancelErrorMessage.wrap(buffer, offset, end);
+                return longFormTradeCancelErrorMessage;
+            case 'O':
+                nextSharesTradeCancelErrorMessage.wrap(buffer, offset, end);
+                return nextSharesTradeCancelErrorMessage;
+            case 'C':
+                tradeCorrectionMessage.wrap(buffer, offset, end);
+                return tradeCorrectionMessage;
+            case 'c':
+                longFormTradeCorrectionMessage.wrap(buffer, offset, end);
+                return longFormTradeCorrectionMessage;
+            case 'Z':
+                nextSharesTradeCorrectionMessage.wrap(buffer, offset, end);
+                return nextSharesTradeCorrectionMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;

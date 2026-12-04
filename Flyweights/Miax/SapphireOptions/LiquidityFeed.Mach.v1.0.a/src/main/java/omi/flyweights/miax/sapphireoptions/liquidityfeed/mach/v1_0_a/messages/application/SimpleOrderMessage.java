@@ -1,0 +1,367 @@
+package omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application;
+
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.Action;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.OpencloseIndicator;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.OrderInstruction;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.OrderSide;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.OrderType;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.Origin;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.enums.TimeInForceTif;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.types.Codec;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.types.Flyweight;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.types.Message;
+
+/**
+ * Represents the SimpleOrderMessage message from the LiquidityFeed protocol.
+ *
+ * <p>
+ * This is the message format that will be used to disseminate Sapphire Options Simple Orders.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SimpleOrderMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Simple Order Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 43;
+
+    /**
+     * Where {@link #nanoseconds()} starts, from the message's start.
+     */
+    public static final int NANOSECONDS_OFFSET = 0;
+
+    /**
+     * Where {@link #action()} starts, from the message's start.
+     */
+    public static final int ACTION_OFFSET = 4;
+
+    /**
+     * Where {@link #productId()} starts, from the message's start.
+     */
+    public static final int PRODUCT_ID_OFFSET = 5;
+
+    /**
+     * Where {@link #orderId()} starts, from the message's start.
+     */
+    public static final int ORDER_ID_OFFSET = 9;
+
+    /**
+     * Where {@link #orderSide()} starts, from the message's start.
+     */
+    public static final int ORDER_SIDE_OFFSET = 17;
+
+    /**
+     * Where {@link #orderType()} starts, from the message's start.
+     */
+    public static final int ORDER_TYPE_OFFSET = 18;
+
+    /**
+     * Where {@link #orderPriceShort()} starts, from the message's start.
+     */
+    public static final int ORDER_PRICE_SHORT_OFFSET = 19;
+
+    /**
+     * The decimal places of {@link #orderPriceShort()}: its raw integer is the value times ten to this power.
+     */
+    public static final int ORDER_PRICE_SHORT_DECIMALS = 4;
+
+    /**
+     * Where {@link #orderOriginalVolume()} starts, from the message's start.
+     */
+    public static final int ORDER_ORIGINAL_VOLUME_OFFSET = 23;
+
+    /**
+     * Where {@link #remainingVolumeOpen()} starts, from the message's start.
+     */
+    public static final int REMAINING_VOLUME_OPEN_OFFSET = 27;
+
+    /**
+     * Where {@link #timeInForceTif()} starts, from the message's start.
+     */
+    public static final int TIME_IN_FORCE_TIF_OFFSET = 31;
+
+    /**
+     * Where {@link #origin()} starts, from the message's start.
+     */
+    public static final int ORIGIN_OFFSET = 32;
+
+    /**
+     * Where {@link #opencloseIndicator()} starts, from the message's start.
+     */
+    public static final int OPENCLOSE_INDICATOR_OFFSET = 33;
+
+    /**
+     * Where {@link #orderInstruction()} starts, from the message's start.
+     */
+    public static final int ORDER_INSTRUCTION_OFFSET = 34;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SimpleOrderMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Time at which this product is added/updated on Sapphire system today.
+     *
+     * @return the value
+     */
+    public long nanoseconds() {
+        return Codec.getIntLE(buffer, offset + NANOSECONDS_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Order Status.
+     *
+     * @return the value, or null when the protocol declares none for {@link #actionRaw()}
+     */
+    public Action action() {
+        return Action.get(actionRaw());
+    }
+
+    /**
+     * Order Status.
+     *
+     * @return the value as it was sent
+     */
+    public char actionRaw() {
+        return (char) (buffer.getByte(offset + ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session.
+     *
+     * @return the value
+     */
+    public long productId() {
+        return Codec.getIntLE(buffer, offset + PRODUCT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sapphire assigned Order ID
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long orderId() {
+        return Codec.getLongLE(buffer, offset + ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Side of order.
+     *
+     * @return the value, or null when the protocol declares none for {@link #orderSideRaw()}
+     */
+    public OrderSide orderSide() {
+        return OrderSide.get(orderSideRaw());
+    }
+
+    /**
+     * Side of order.
+     *
+     * @return the value as it was sent
+     */
+    public char orderSideRaw() {
+        return (char) (buffer.getByte(offset + ORDER_SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Order price type.
+     *
+     * @return the value, or null when the protocol declares none for {@link #orderTypeRaw()}
+     */
+    public OrderType orderType() {
+        return OrderType.get(orderTypeRaw());
+    }
+
+    /**
+     * Order price type.
+     *
+     * @return the value as it was sent
+     */
+    public char orderTypeRaw() {
+        return (char) (buffer.getByte(offset + ORDER_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Limit price of the order. Zero for market orders.
+     *
+     * @return the raw integer, the value times ten to the power of ORDER_PRICE_SHORT_DECIMALS
+     */
+    public long orderPriceShort() {
+        return Codec.getIntLE(buffer, offset + ORDER_PRICE_SHORT_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of contracts specified on the order.
+     *
+     * @return the value
+     */
+    public long orderOriginalVolume() {
+        return Codec.getIntLE(buffer, offset + ORDER_ORIGINAL_VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Number of contracts that are still open for trading at Sapphire.
+     *
+     * @return the value
+     */
+    public long remainingVolumeOpen() {
+        return Codec.getIntLE(buffer, offset + REMAINING_VOLUME_OPEN_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Specifies how long the order remains in effect.
+     *
+     * @return the value, or null when the protocol declares none for {@link #timeInForceTifRaw()}
+     */
+    public TimeInForceTif timeInForceTif() {
+        return TimeInForceTif.get(timeInForceTifRaw());
+    }
+
+    /**
+     * Specifies how long the order remains in effect.
+     *
+     * @return the value as it was sent
+     */
+    public char timeInForceTifRaw() {
+        return (char) (buffer.getByte(offset + TIME_IN_FORCE_TIF_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Specifies the order origin type.
+     *
+     * @return the value, or null when the protocol declares none for {@link #originRaw()}
+     */
+    public Origin origin() {
+        return Origin.get(originRaw());
+    }
+
+    /**
+     * Specifies the order origin type.
+     *
+     * @return the value as it was sent
+     */
+    public char originRaw() {
+        return (char) (buffer.getByte(offset + ORIGIN_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Specifies if this order opens a position or closes a position. N/A when Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
+     *
+     * @return the value, or null when the protocol declares none for {@link #opencloseIndicatorRaw()}
+     */
+    public OpencloseIndicator opencloseIndicator() {
+        return OpencloseIndicator.get(opencloseIndicatorRaw());
+    }
+
+    /**
+     * Specifies if this order opens a position or closes a position. N/A when Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
+     *
+     * @return the value as it was sent
+     */
+    public char opencloseIndicatorRaw() {
+        return (char) (buffer.getByte(offset + OPENCLOSE_INDICATOR_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Order instruction that came with the order.
+     *
+     * @return the value, or null when the protocol declares none for {@link #orderInstructionRaw()}
+     */
+    public OrderInstruction orderInstruction() {
+        return OrderInstruction.get(orderInstructionRaw());
+    }
+
+    /**
+     * Order instruction that came with the order.
+     *
+     * @return the value as it was sent
+     */
+    public char orderInstructionRaw() {
+        return (char) (buffer.getByte(offset + ORDER_INSTRUCTION_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanoseconds=").append(nanoseconds());
+        Action action = action();
+        if (action == null) {
+            builder.append(", action=").append(actionRaw());
+        }
+        else {
+            builder.append(", action=").append(action.name());
+        }
+        builder.append(", productId=").append(productId());
+        builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
+        OrderSide orderSide = orderSide();
+        if (orderSide == null) {
+            builder.append(", orderSide=").append(orderSideRaw());
+        }
+        else {
+            builder.append(", orderSide=").append(orderSide.name());
+        }
+        OrderType orderType = orderType();
+        if (orderType == null) {
+            builder.append(", orderType=").append(orderTypeRaw());
+        }
+        else {
+            builder.append(", orderType=").append(orderType.name());
+        }
+        builder.append(", orderPriceShort=").append(orderPriceShort());
+        builder.append(", orderOriginalVolume=").append(orderOriginalVolume());
+        builder.append(", remainingVolumeOpen=").append(remainingVolumeOpen());
+        TimeInForceTif timeInForceTif = timeInForceTif();
+        if (timeInForceTif == null) {
+            builder.append(", timeInForceTif=").append(timeInForceTifRaw());
+        }
+        else {
+            builder.append(", timeInForceTif=").append(timeInForceTif.name());
+        }
+        Origin origin = origin();
+        if (origin == null) {
+            builder.append(", origin=").append(originRaw());
+        }
+        else {
+            builder.append(", origin=").append(origin.name());
+        }
+        OpencloseIndicator opencloseIndicator = opencloseIndicator();
+        if (opencloseIndicator == null) {
+            builder.append(", opencloseIndicator=").append(opencloseIndicatorRaw());
+        }
+        else {
+            builder.append(", opencloseIndicator=").append(opencloseIndicator.name());
+        }
+        OrderInstruction orderInstruction = orderInstruction();
+        if (orderInstruction == null) {
+            builder.append(", orderInstruction=").append(orderInstructionRaw());
+        }
+        else {
+            builder.append(", orderInstruction=").append(orderInstruction.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

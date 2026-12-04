@@ -39,10 +39,10 @@ These messages have no flyweight yet; a decoder steps over them:
 - Md Incremental Refresh Trade Summary: 'Incremental Refresh Trade Summary Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Md Incremental Refresh Volume: 'Incremental Refresh Volume Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Md Instrument Definition Fixed Income: 'Events Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Md Instrument Definition Future: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
-- Md Instrument Definition Option: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
+- Md Instrument Definition Future: 'Events Groups' is not a field of fixed width and position, which is all Flyweights reads yet
+- Md Instrument Definition Option: 'Events Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Md Instrument Definition Repo: 'Events Groups' is not a field of fixed width and position, which is all Flyweights reads yet
-- Md Instrument Definition Spread: 'Maturity Month Year' is not a field of fixed width and position, which is all Flyweights reads yet
+- Md Instrument Definition Spread: 'Events Groups' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mdpsessionmgmt Message: its layout is not one the Classes target can lay out either
 - Mktdata Message: its layout is not one the Classes target can lay out either
 - Quote Request: 'Related Sym Groups' is not a field of fixed width and position, which is all Flyweights reads yet

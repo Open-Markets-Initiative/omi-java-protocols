@@ -24,6 +24,7 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `BidQtyReducedMessage` | `messages.application` |  | 24 |
 | `EndOfCycleMessage` | `messages.application` |  | 4 |
 | `InstrumentInfoMessage` | `messages.application` |  | 40 |
+| `InstrumentMessage` | `messages.application` |  | 303 |
 | `RetransmitRejectMessage` | `messages.application` |  | 49 |
 | `RetransmitRequestMessage` | `messages.application` |  | 9 |
 | `SnapshotHeaderMessage` | `messages.application` |  | 24 |
@@ -36,7 +37,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 These messages have no flyweight yet; a decoder steps over them:
 
 - Block Trade Message: 'Implied Volatility' is a Float field, which Flyweights does not read yet
-- Instrument Message: 'Logical Expiry' is not a field of fixed width and position, which is all Flyweights reads yet
 - Instrument Ref Message: 'Current Funding' is a Float field, which Flyweights does not read yet
 - Trade Summary Message: 'Implied Volatility' is a Float field, which Flyweights does not read yet
 

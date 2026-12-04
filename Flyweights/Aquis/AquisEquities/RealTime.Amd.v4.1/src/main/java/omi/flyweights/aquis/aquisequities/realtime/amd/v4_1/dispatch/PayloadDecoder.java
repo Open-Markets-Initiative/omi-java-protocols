@@ -5,6 +5,7 @@ import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.OrderAddMessage;
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.OrderCancelMessage;
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.OrderModifyMessage;
+import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.SecurityStatusMessage;
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.TickTableDataMessage;
 import omi.flyweights.aquis.aquisequities.realtime.amd.v4_1.messages.application.TradeBustMessage;
@@ -31,6 +32,8 @@ public final class PayloadDecoder {
     private final TradeBustMessage tradeBustMessage = new TradeBustMessage();
 
     private final TickTableDataMessage tickTableDataMessage = new TickTableDataMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
@@ -78,6 +81,10 @@ public final class PayloadDecoder {
         if (msgType == 7L) {
             tickTableDataMessage.wrap(buffer, offset, end);
             return tickTableDataMessage;
+        }
+        if (msgType == 8L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
         }
         if (msgType == 9L) {
             securityStatusMessage.wrap(buffer, offset, end);

@@ -1,0 +1,72 @@
+package omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.dispatch;
+
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.ComplexLiquiditySeekingEventNotificationMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.ComplexStrategyDefinitionUpdateMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.SimpleLiquiditySeekingEventNotificationMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.SystemStateMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.SystemTimeMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.messages.application.UnderlyingTradingStatusNotificationMessage;
+import omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Data selects by Message Type, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ApplicationMessageDataDecoder {
+
+    private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final ComplexStrategyDefinitionUpdateMessage complexStrategyDefinitionUpdateMessage = new ComplexStrategyDefinitionUpdateMessage();
+
+    private final SystemStateMessage systemStateMessage = new SystemStateMessage();
+
+    private final SimpleLiquiditySeekingEventNotificationMessage simpleLiquiditySeekingEventNotificationMessage = new SimpleLiquiditySeekingEventNotificationMessage();
+
+    private final ComplexLiquiditySeekingEventNotificationMessage complexLiquiditySeekingEventNotificationMessage = new ComplexLiquiditySeekingEventNotificationMessage();
+
+    private final UnderlyingTradingStatusNotificationMessage underlyingTradingStatusNotificationMessage = new UnderlyingTradingStatusNotificationMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ApplicationMessageDataDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param messageType the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.miax.emeraldoptions.ais.mach.v1_0_a.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
+        switch (messageType) {
+            case '1':
+                systemTimeMessage.wrap(buffer, offset, end);
+                return systemTimeMessage;
+            case 'C':
+                complexStrategyDefinitionUpdateMessage.wrap(buffer, offset, end);
+                return complexStrategyDefinitionUpdateMessage;
+            case 'S':
+                systemStateMessage.wrap(buffer, offset, end);
+                return systemStateMessage;
+            case 'L':
+                simpleLiquiditySeekingEventNotificationMessage.wrap(buffer, offset, end);
+                return simpleLiquiditySeekingEventNotificationMessage;
+            case 'l':
+                complexLiquiditySeekingEventNotificationMessage.wrap(buffer, offset, end);
+                return complexLiquiditySeekingEventNotificationMessage;
+            case 'H':
+                underlyingTradingStatusNotificationMessage.wrap(buffer, offset, end);
+                return underlyingTradingStatusNotificationMessage;
+            default:
+                return null;
+        }
+    }
+}

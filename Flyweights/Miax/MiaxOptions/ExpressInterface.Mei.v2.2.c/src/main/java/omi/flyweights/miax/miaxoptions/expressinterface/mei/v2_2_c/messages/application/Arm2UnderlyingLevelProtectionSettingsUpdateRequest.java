@@ -1,0 +1,170 @@
+package omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.messages.application;
+
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.enums.Action;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.types.Codec;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.types.Flyweight;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.types.Message;
+import omi.flyweights.miax.miaxoptions.expressinterface.mei.v2_2_c.types.TextView;
+
+/**
+ * Represents the Arm2UnderlyingLevelProtectionSettingsUpdateRequest message from the ExpressInterface protocol.
+ *
+ * <p>
+ * Firms can use this message format to set up their ARM2 Underlying Level protection settings for each session. Changes to these settings can be made throughout the day.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class Arm2UnderlyingLevelProtectionSettingsUpdateRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Arm 2 Underlying Level Protection Settings Update Request";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 28;
+
+    /**
+     * Where {@link #clientMessageId()} starts, from the message's start.
+     */
+    public static final int CLIENT_MESSAGE_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #mpid()} starts, from the message's start.
+     */
+    public static final int MPID_OFFSET = 4;
+
+    /**
+     * Where {@link #action()} starts, from the message's start.
+     */
+    public static final int ACTION_OFFSET = 8;
+
+    /**
+     * Where {@link #underlyingSymbol()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_SYMBOL_OFFSET = 9;
+
+    /**
+     * Where {@link #armThresholdCount()} starts, from the message's start.
+     */
+    public static final int ARM_THRESHOLD_COUNT_OFFSET = 20;
+
+    /**
+     * Where {@link #arm2CountingPeriod()} starts, from the message's start.
+     */
+    public static final int ARM_2_COUNTING_PERIOD_OFFSET = 24;
+
+    private final TextView mpidView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView underlyingSymbolView = new TextView(11, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public Arm2UnderlyingLevelProtectionSettingsUpdateRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique message ID assigned by the firm
+     *
+     * @return the value
+     */
+    public long clientMessageId() {
+        return Codec.getIntLE(buffer, offset + CLIENT_MESSAGE_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * MIAX assigned ID of the Market Maker
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView mpid() {
+        return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Action
+     *
+     * @return the value, or null when the protocol declares none for {@link #actionRaw()}
+     */
+    public Action action() {
+        return Action.get(actionRaw());
+    }
+
+    /**
+     * Action
+     *
+     * @return the value as it was sent
+     */
+    public char actionRaw() {
+        return (char) (buffer.getByte(offset + ACTION_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Stock Symbol for the option.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlyingSymbol() {
+        return underlyingSymbolView.wrap(buffer, offset + UNDERLYING_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Number of unique ARM triggers for the Counting Period that will trigger ARM2 Firm Level protection.
+     *
+     * @return the value
+     */
+    public long armThresholdCount() {
+        return Codec.getIntLE(buffer, offset + ARM_THRESHOLD_COUNT_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Counting Period in milliseconds in which the number of unique ARM triggers cannot exceed the configured ARM Threshold Count specified for ARM2 protection.
+     *
+     * @return the value
+     */
+    public long arm2CountingPeriod() {
+        return Codec.getIntLE(buffer, offset + ARM_2_COUNTING_PERIOD_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clientMessageId=").append(clientMessageId());
+        builder.append(", mpid=").append(mpid());
+        Action action = action();
+        if (action == null) {
+            builder.append(", action=").append(actionRaw());
+        }
+        else {
+            builder.append(", action=").append(action.name());
+        }
+        builder.append(", underlyingSymbol=").append(underlyingSymbol());
+        builder.append(", armThresholdCount=").append(armThresholdCount());
+        builder.append(", arm2CountingPeriod=").append(arm2CountingPeriod());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

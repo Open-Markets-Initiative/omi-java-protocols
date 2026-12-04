@@ -1,0 +1,40 @@
+package omi.flyweights.nse.nseix.dropcopy.nnfdirect.v1_6.dispatch;
+
+import omi.flyweights.nse.nseix.dropcopy.nnfdirect.v1_6.messages.application.SignonInMessage;
+import omi.flyweights.nse.nseix.dropcopy.nnfdirect.v1_6.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Client Message Payload selects by Transaction Code, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class ClientMessageDataClientMessagePayloadDecoder {
+
+    private final SignonInMessage signonInMessage = new SignonInMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public ClientMessageDataClientMessagePayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param transactionCode the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.nse.nseix.dropcopy.nnfdirect.v1_6.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long transactionCode, DirectBuffer buffer, int offset, int end) {
+        if (transactionCode == 2300L) {
+            signonInMessage.wrap(buffer, offset, end);
+            return signonInMessage;
+        }
+        return null;
+    }
+}

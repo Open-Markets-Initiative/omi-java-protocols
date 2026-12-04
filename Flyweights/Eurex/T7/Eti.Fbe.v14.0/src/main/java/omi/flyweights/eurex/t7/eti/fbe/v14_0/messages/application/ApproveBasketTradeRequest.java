@@ -1,0 +1,351 @@
+package omi.flyweights.eurex.t7.eti.fbe.v14_0.messages.application;
+
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.RootPartySubIdType;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.TradeReportType;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.TrdType;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.groups.BasketSideAllocExtGrpCompEntry;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.groups.BasketSideAllocExtGrpCompList;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Codec;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Flyweight;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Message;
+import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.TextView;
+
+/**
+ * Represents the ApproveBasketTradeRequest message from the Eti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ApproveBasketTradeRequest extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Approve Basket Trade Request";
+
+    /**
+     * The least length of the message in bytes, with no Basket Side Alloc Ext Grp Comp entries.
+     */
+    public static final int MINIMUM_BYTE_LENGTH = 106;
+
+    /**
+     * Where {@link #networkMsgId()} starts, from the message's start.
+     */
+    public static final int NETWORK_MSG_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 10;
+
+    /**
+     * Where {@link #senderSubId()} starts, from the message's start.
+     */
+    public static final int SENDER_SUB_ID_OFFSET = 14;
+
+    /**
+     * Where {@link #basketTrdMatchId()} starts, from the message's start.
+     */
+    public static final int BASKET_TRD_MATCH_ID_OFFSET = 18;
+
+    /**
+     * Where {@link #basketExecId()} starts, from the message's start.
+     */
+    public static final int BASKET_EXEC_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 30;
+
+    /**
+     * Where {@link #rootPartySubIdType()} starts, from the message's start.
+     */
+    public static final int ROOT_PARTY_SUB_ID_TYPE_OFFSET = 34;
+
+    /**
+     * Where {@link #noBasketSideAlloc()} starts, from the message's start.
+     */
+    public static final int NO_BASKET_SIDE_ALLOC_OFFSET = 36;
+
+    /**
+     * Where {@link #trdType()} starts, from the message's start.
+     */
+    public static final int TRD_TYPE_OFFSET = 38;
+
+    /**
+     * Where {@link #tradeReportType()} starts, from the message's start.
+     */
+    public static final int TRADE_REPORT_TYPE_OFFSET = 40;
+
+    /**
+     * Where {@link #basketTradeReportText()} starts, from the message's start.
+     */
+    public static final int BASKET_TRADE_REPORT_TEXT_OFFSET = 41;
+
+    /**
+     * Where {@link #tradeReportId()} starts, from the message's start.
+     */
+    public static final int TRADE_REPORT_ID_OFFSET = 61;
+
+    /**
+     * Where {@link #basketSideTradeReportId()} starts, from the message's start.
+     */
+    public static final int BASKET_SIDE_TRADE_REPORT_ID_OFFSET = 81;
+
+    /**
+     * Where {@link #basketSideAllocExtGrpComp()} starts, from the message's start.
+     */
+    public static final int BASKET_SIDE_ALLOC_EXT_GRP_COMP_OFFSET = 106;
+
+    private final TextView networkMsgIdView = new TextView(8, (byte) ' ', false, true);
+
+    private final TextView basketTradeReportTextView = new TextView(20, (byte) ' ', false, true);
+
+    private final TextView tradeReportIdView = new TextView(20, (byte) ' ', false, true);
+
+    private final TextView basketSideTradeReportIdView = new TextView(20, (byte) ' ', false, true);
+
+    private final BasketSideAllocExtGrpCompList basketSideAllocExtGrpCompList = new BasketSideAllocExtGrpCompList();
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ApproveBasketTradeRequest() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    /**
+     * Gets the message's length: its fixed members and as many Basket Side Alloc Ext Grp Comp entries as {@link #noBasketSideAlloc()} counts.
+     *
+     * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
+     */
+    @Override
+    public int byteLength() {
+        long length = BASKET_SIDE_ALLOC_EXT_GRP_COMP_OFFSET + (long) noBasketSideAlloc() * BasketSideAllocExtGrpCompEntry.BYTE_LENGTH;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView networkMsgId() {
+        return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Msg Seq Num
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Sender Sub Id
+     *
+     * @return the value
+     */
+    public long senderSubId() {
+        return Codec.getIntLE(buffer, offset + SENDER_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Basket Trd Match Id
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long basketTrdMatchId() {
+        return Codec.getLongLE(buffer, offset + BASKET_TRD_MATCH_ID_OFFSET);
+    }
+
+    /**
+     * Basket Exec Id
+     *
+     * @return the value
+     */
+    public long basketExecId() {
+        return Codec.getIntLE(buffer, offset + BASKET_EXEC_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Root Party Sub Id Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #rootPartySubIdTypeRaw()}
+     */
+    public RootPartySubIdType rootPartySubIdType() {
+        return RootPartySubIdType.get(rootPartySubIdTypeRaw());
+    }
+
+    /**
+     * Root Party Sub Id Type
+     *
+     * @return the value as it was sent
+     */
+    public int rootPartySubIdTypeRaw() {
+        return Codec.getShortLE(buffer, offset + ROOT_PARTY_SUB_ID_TYPE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * No Basket Side Alloc
+     *
+     * @return the value
+     */
+    public int noBasketSideAlloc() {
+        return Codec.getShortLE(buffer, offset + NO_BASKET_SIDE_ALLOC_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Trd Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #trdTypeRaw()}
+     */
+    public TrdType trdType() {
+        return TrdType.get(trdTypeRaw());
+    }
+
+    /**
+     * Trd Type
+     *
+     * @return the value as it was sent
+     */
+    public int trdTypeRaw() {
+        return Codec.getShortLE(buffer, offset + TRD_TYPE_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Trade Report Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeReportTypeRaw()}
+     */
+    public TradeReportType tradeReportType() {
+        return TradeReportType.get(tradeReportTypeRaw());
+    }
+
+    /**
+     * Trade Report Type
+     *
+     * @return the value as it was sent
+     */
+    public short tradeReportTypeRaw() {
+        return (short) (buffer.getByte(offset + TRADE_REPORT_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Basket Trade Report Text
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView basketTradeReportText() {
+        return basketTradeReportTextView.wrap(buffer, offset + BASKET_TRADE_REPORT_TEXT_OFFSET);
+    }
+
+    /**
+     * Trade Report Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView tradeReportId() {
+        return tradeReportIdView.wrap(buffer, offset + TRADE_REPORT_ID_OFFSET);
+    }
+
+    /**
+     * Basket Side Trade Report Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView basketSideTradeReportId() {
+        return basketSideTradeReportIdView.wrap(buffer, offset + BASKET_SIDE_TRADE_REPORT_ID_OFFSET);
+    }
+
+    /**
+     * Basket Side Alloc Ext Grp Comp
+     *
+     * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
+     *
+     * @return the entries, as many as {@link #noBasketSideAlloc()} counts
+     */
+    public BasketSideAllocExtGrpCompList basketSideAllocExtGrpComp() {
+        return basketSideAllocExtGrpCompList.wrap(buffer, offset + BASKET_SIDE_ALLOC_EXT_GRP_COMP_OFFSET, noBasketSideAlloc());
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("networkMsgId=").append(networkMsgId());
+        builder.append(", msgSeqNum=").append(msgSeqNum());
+        builder.append(", senderSubId=").append(senderSubId());
+        builder.append(", basketTrdMatchId=").append(Long.toUnsignedString(basketTrdMatchId()));
+        builder.append(", basketExecId=").append(basketExecId());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        RootPartySubIdType rootPartySubIdType = rootPartySubIdType();
+        if (rootPartySubIdType == null) {
+            builder.append(", rootPartySubIdType=").append(rootPartySubIdTypeRaw());
+        }
+        else {
+            builder.append(", rootPartySubIdType=").append(rootPartySubIdType.name());
+        }
+        builder.append(", noBasketSideAlloc=").append(noBasketSideAlloc());
+        TrdType trdType = trdType();
+        if (trdType == null) {
+            builder.append(", trdType=").append(trdTypeRaw());
+        }
+        else {
+            builder.append(", trdType=").append(trdType.name());
+        }
+        TradeReportType tradeReportType = tradeReportType();
+        if (tradeReportType == null) {
+            builder.append(", tradeReportType=").append(tradeReportTypeRaw());
+        }
+        else {
+            builder.append(", tradeReportType=").append(tradeReportType.name());
+        }
+        builder.append(", basketTradeReportText=").append(basketTradeReportText());
+        builder.append(", tradeReportId=").append(tradeReportId());
+        builder.append(", basketSideTradeReportId=").append(basketSideTradeReportId());
+        builder.append(", basketSideAllocExtGrpComp=[");
+        BasketSideAllocExtGrpCompList entries = basketSideAllocExtGrpComp();
+        for (int index = 0; index < entries.count(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            entries.get(index).dump(builder);
+        }
+        builder.append(']');
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

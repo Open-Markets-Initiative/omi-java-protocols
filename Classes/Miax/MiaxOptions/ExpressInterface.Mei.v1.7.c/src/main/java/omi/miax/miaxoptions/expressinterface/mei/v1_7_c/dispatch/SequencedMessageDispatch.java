@@ -1,0 +1,62 @@
+package omi.miax.miaxoptions.expressinterface.mei.v1_7_c.dispatch;
+
+import java.util.Optional;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.ArmProtectionSettingsNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.CancelNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.EnhancedQuoteEQuoteResponse;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.ExecutionNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.ProductTradingStatusNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.QuoteWidthReliefNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.SeriesUpdate;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.SystemStateNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.UnderlyingTradingStatusNotification;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.messages.application.ValidQuoteWidthForOpening;
+import omi.miax.miaxoptions.expressinterface.mei.v1_7_c.types.Message;
+
+/**
+ * Selects the message a Sequenced Message branch holds by its Sequenced Message Type.
+ */
+public final class SequencedMessageDispatch {
+
+    private SequencedMessageDispatch() {
+    }
+
+    /**
+     * Decodes the message a Sequenced Message Type selects.
+     *
+     * @param sequencedMessageType the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(String sequencedMessageType, byte[] data, int offset, int end) {
+        Message message;
+        if ("SU".equals(sequencedMessageType)) {
+            message = new SeriesUpdate();
+        } else if ("QW".equals(sequencedMessageType)) {
+            message = new ValidQuoteWidthForOpening();
+        } else if ("ER".equals(sequencedMessageType)) {
+            message = new EnhancedQuoteEQuoteResponse();
+        } else if ("SN".equals(sequencedMessageType)) {
+            message = new SystemStateNotification();
+        } else if ("TN".equals(sequencedMessageType)) {
+            message = new ProductTradingStatusNotification();
+        } else if ("UN".equals(sequencedMessageType)) {
+            message = new UnderlyingTradingStatusNotification();
+        } else if ("QN".equals(sequencedMessageType)) {
+            message = new QuoteWidthReliefNotification();
+        } else if ("AN".equals(sequencedMessageType)) {
+            message = new ArmProtectionSettingsNotification();
+        } else if ("XN".equals(sequencedMessageType)) {
+            message = new CancelNotification();
+        } else if ("EN".equals(sequencedMessageType)) {
+            message = new ExecutionNotification();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

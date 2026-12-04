@@ -1,0 +1,131 @@
+package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v6_65.messages.application;
+
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v6_65.enums.Emm;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v6_65.types.Codec;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v6_65.types.Flyweight;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v6_65.types.Message;
+
+/**
+ * Represents the ClearBookMessage message from the OrderEntryGateway protocol.
+ *
+ * <p>
+ * ClearBookMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class ClearBookMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Clear Book Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 17;
+
+    /**
+     * Where {@link #msgSeqNum()} starts, from the message's start.
+     */
+    public static final int MSG_SEQ_NUM_OFFSET = 0;
+
+    /**
+     * Where {@link #oegOutToMemberOptional()} starts, from the message's start.
+     */
+    public static final int OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET = 4;
+
+    /**
+     * Where {@link #symbolIndex()} starts, from the message's start.
+     */
+    public static final int SYMBOL_INDEX_OFFSET = 12;
+
+    /**
+     * Where {@link #emm()} starts, from the message's start.
+     */
+    public static final int EMM_OFFSET = 16;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public ClearBookMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * msgSeqNum
+     *
+     * @return the value
+     */
+    public long msgSeqNum() {
+        return Codec.getIntLE(buffer, offset + MSG_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * oEGOUTToMember
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long oegOutToMemberOptional() {
+        return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * symbolIndex
+     *
+     * @return the value
+     */
+    public long symbolIndex() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_INDEX_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * eMM
+     *
+     * @return the value, or null when the protocol declares none for {@link #emmRaw()}
+     */
+    public Emm emm() {
+        return Emm.get(emmRaw());
+    }
+
+    /**
+     * eMM
+     *
+     * @return the value as it was sent
+     */
+    public short emmRaw() {
+        return (short) (buffer.getByte(offset + EMM_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("msgSeqNum=").append(msgSeqNum());
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
+        builder.append(", symbolIndex=").append(symbolIndex());
+        Emm emm = emm();
+        if (emm == null) {
+            builder.append(", emm=").append(emmRaw());
+        }
+        else {
+            builder.append(", emm=").append(emm.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

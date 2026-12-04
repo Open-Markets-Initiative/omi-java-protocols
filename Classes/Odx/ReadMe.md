@@ -11,6 +11,7 @@
 | [OdxEquities][OdxEquities.Exchange] | [Pts][Odx.OdxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [2.2][Odx.OdxEquities.Pts.Itch.v2.2.Parser] | 4/6/2026 | 8,254 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Itch.v2.2.Pdf] |
 | [OdxEquities][OdxEquities.Exchange] | [Pts][Odx.OdxEquities.Pts] | [Ouch][Omi.Encoding.Ouch] | [1.0][Odx.OdxEquities.Pts.Ouch.v1.0.Parser] | 5/2/2022 | 16,304 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Ouch.v1.0.Pdf] |
 | [OdxEquities][OdxEquities.Exchange] | [Pts][Odx.OdxEquities.Pts] | [Ouch][Omi.Encoding.Ouch] | [2.0][Odx.OdxEquities.Pts.Ouch.v2.0.Parser] | 3/31/2023 | 16,304 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.Pts.Ouch.v2.0.Pdf] |
+| [OdxEquities][OdxEquities.Exchange] | [TcpPts][Odx.OdxEquities.TcpPts] | [Itch][Omi.Encoding.Itch] | [2.2][Odx.OdxEquities.TcpPts.Itch.v2.2.Parser] | 4/6/2026 | 14,041 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxEquities.TcpPts.Itch.v2.2.Pdf] |
 | [OdxSecurityToken][OdxSecurityToken.Exchange] | [Pts][Odx.OdxSecurityToken.Pts] | [Itch][Omi.Encoding.Itch] | [1.0][Odx.OdxSecurityToken.Pts.Itch.v1.0.Parser] | 11/15/2023 | 15,583 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxSecurityToken.Pts.Itch.v1.0.Pdf] |
 | [OdxSecurityToken][OdxSecurityToken.Exchange] | [Pts][Odx.OdxSecurityToken.Pts] | [Itch][Omi.Encoding.Itch] | [1.2][Odx.OdxSecurityToken.Pts.Itch.v1.2.Parser] | 4/6/2026 | 15,583 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [pdf][Odx.OdxSecurityToken.Pts.Itch.v1.2.Pdf] |
 
@@ -40,6 +41,7 @@
 [OdxEquities.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities "Odx Equities"
 [OdxSecurityToken.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxSecurityToken "Odx Security Token"
 [Odx.OdxEquities.Pts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Protocols/OdxEquities/Pts.md "Proprietary Trading System"
+[Odx.OdxEquities.TcpPts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Protocols/OdxEquities/TcpPts.md "Tcp Proprietary Trading System"
 [Odx.OdxSecurityToken.Pts]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Protocols/OdxSecurityToken/Pts.md "Proprietary Trading System"
 
 [Odx.OdxEquities.Pts.Glimpse.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/Pts.Glimpse.v1.0 "Odx OdxEquities Pts Glimpse v1.0 Java Parser"
@@ -54,6 +56,8 @@
 [Odx.OdxEquities.Pts.Ouch.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Ouch/Odx.OdxEquities.Pts.Ouch.v1.0.pdf "Osaka Digital Exchange 1.0 Pdf"
 [Odx.OdxEquities.Pts.Ouch.v2.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/Pts.Ouch.v2.0 "Odx OdxEquities Pts Ouch v2.0 Java Parser"
 [Odx.OdxEquities.Pts.Ouch.v2.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Ouch/Odx.OdxEquities.Pts.Ouch.v2.0.pdf "Osaka Digital Exchange 2.0 Pdf"
+[Odx.OdxEquities.TcpPts.Itch.v2.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxEquities/TcpPts.Itch.v2.2 "Odx OdxEquities TcpPts Itch v2.2 Java Parser"
+[Odx.OdxEquities.TcpPts.Itch.v2.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/OdxEquities/Itch/Odx.OdxEquities.Pts.Itch.v2.2.pdf "Osaka Digital Exchange 2.2 Pdf"
 [Odx.OdxSecurityToken.Pts.Itch.v1.0.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxSecurityToken/Pts.Itch.v1.0 "Odx OdxSecurityToken Pts Itch v1.0 Java Parser"
 [Odx.OdxSecurityToken.Pts.Itch.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Odx/Specifications/SecurityToken/Itch/Odx.OdxSecurityToken.Pts.Itch.v1.0.pdf "Osaka Digital Exchange 1.0 Pdf"
 [Odx.OdxSecurityToken.Pts.Itch.v1.2.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Odx/OdxSecurityToken/Pts.Itch.v1.2 "Odx OdxSecurityToken Pts Itch v1.2 Java Parser"

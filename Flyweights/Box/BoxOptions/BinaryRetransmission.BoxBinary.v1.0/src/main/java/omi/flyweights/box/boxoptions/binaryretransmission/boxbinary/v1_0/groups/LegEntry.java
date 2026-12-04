@@ -1,0 +1,75 @@
+package omi.flyweights.box.boxoptions.binaryretransmission.boxbinary.v1_0.groups;
+
+import omi.flyweights.box.boxoptions.binaryretransmission.boxbinary.v1_0.types.Codec;
+import omi.flyweights.box.boxoptions.binaryretransmission.boxbinary.v1_0.types.Flyweight;
+
+/**
+ * One entry of Leg.
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class LegEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #legProductId()} starts, from the entry's start.
+     */
+    public static final int LEG_PRODUCT_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #legRatio()} starts, from the entry's start.
+     */
+    public static final int LEG_RATIO_OFFSET = 4;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public LegEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique Identifier for the Leg: Non-FLEX Option [Message Type 20] or FLEX Option [Message Type 21]
+     *
+     * @return the value
+     */
+    public long legProductId() {
+        return Codec.getIntLE(buffer, offset + LEG_PRODUCT_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Leg Ratio of the Complex Instrument
+     *
+     * @return the value
+     */
+    public int legRatio() {
+        return Codec.getIntLE(buffer, offset + LEG_RATIO_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("legProductId=").append(legProductId());
+        builder.append(", legRatio=").append(legRatio());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

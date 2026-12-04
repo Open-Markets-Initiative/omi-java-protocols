@@ -1,0 +1,92 @@
+package omi.euronext.optiq.streampro.sbe.v6_69.dispatch;
+
+import java.util.Optional;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.ChannelsConfigurationMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.ContractStandingDataMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.EndOfDayMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.EndOfSnapshotMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.FullTradeInformationMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.HealthStatusMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.IndexSummaryMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.LisPackageStructureMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.MarketStatusChangeMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.MarketUpdateMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.OutrightStandingDataMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.PriceUpdateMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.RealTimeIndexMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.StandingDataMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.StartOfDayMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.StartOfSnapshotMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.StatisticsMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.StrategyStandingDataMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.TechnicalNotificationMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.messages.application.TimetableMessage;
+import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
+
+/**
+ * Selects the message a Payload branch holds by its Template Id.
+ */
+public final class PayloadDispatch {
+
+    private PayloadDispatch() {
+    }
+
+    /**
+     * Decodes the message a Template Id selects.
+     *
+     * @param templateId the value read ahead of the message
+     * @param data the bytes holding the message
+     * @param offset where the message starts
+     * @param end the index just past the last byte the message may read
+     * @return the selected message, decoded where its bytes allow, or empty when the value selects no message this library decodes
+     */
+    public static Optional<Message> decode(long templateId, byte[] data, int offset, int end) {
+        Message message;
+        if (templateId == 1101L) {
+            message = new StartOfDayMessage();
+        } else if (templateId == 1102L) {
+            message = new EndOfDayMessage();
+        } else if (templateId == 1103L) {
+            message = new HealthStatusMessage();
+        } else if (templateId == 1106L) {
+            message = new TechnicalNotificationMessage();
+        } else if (templateId == 1001L) {
+            message = new MarketUpdateMessage();
+        } else if (templateId == 1003L) {
+            message = new PriceUpdateMessage();
+        } else if (templateId == 1004L) {
+            message = new FullTradeInformationMessage();
+        } else if (templateId == 1005L) {
+            message = new MarketStatusChangeMessage();
+        } else if (templateId == 1006L) {
+            message = new TimetableMessage();
+        } else if (templateId == 1007L) {
+            message = new StandingDataMessage();
+        } else if (templateId == 1008L) {
+            message = new RealTimeIndexMessage();
+        } else if (templateId == 1009L) {
+            message = new StatisticsMessage();
+        } else if (templateId == 1011L) {
+            message = new IndexSummaryMessage();
+        } else if (templateId == 1012L) {
+            message = new StrategyStandingDataMessage();
+        } else if (templateId == 1013L) {
+            message = new ContractStandingDataMessage();
+        } else if (templateId == 1014L) {
+            message = new OutrightStandingDataMessage();
+        } else if (templateId == 1016L) {
+            message = new LisPackageStructureMessage();
+        } else if (templateId == 2101L) {
+            message = new StartOfSnapshotMessage();
+        } else if (templateId == 2102L) {
+            message = new EndOfSnapshotMessage();
+        } else if (templateId == 805L) {
+            message = new ChannelsConfigurationMessage();
+        } else {
+            return Optional.empty();
+        }
+
+        message.parseFrom(data, offset, end);
+        return Optional.of(message);
+    }
+}

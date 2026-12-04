@@ -1,0 +1,259 @@
+package omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.messages.application;
+
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.enums.UnderlyingOrSeries;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Codec;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Flyweight;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.Message;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_10_a.types.TextView;
+
+/**
+ * Represents the PendingMassCancelMessage message from the Memo protocol.
+ *
+ * <p>
+ * PendingMassCancelMessage
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class PendingMassCancelMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Pending Mass Cancel Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 58;
+
+    /**
+     * Where {@link #clordid()} starts, from the message's start.
+     */
+    public static final int CLORDID_OFFSET = 0;
+
+    /**
+     * Where {@link #massCancelInst()} starts, from the message's start.
+     */
+    public static final int MASS_CANCEL_INST_OFFSET = 20;
+
+    /**
+     * Where {@link #lockoutIdOptional()} starts, from the message's start.
+     */
+    public static final int LOCKOUT_ID_OPTIONAL_OFFSET = 21;
+
+    /**
+     * Where {@link #efidOptional()} starts, from the message's start.
+     */
+    public static final int EFID_OPTIONAL_OFFSET = 29;
+
+    /**
+     * Where {@link #underlyingOrSeries()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_OR_SERIES_OFFSET = 33;
+
+    /**
+     * Where {@link #underlier()} starts, from the message's start.
+     */
+    public static final int UNDERLIER_OFFSET = 34;
+
+    /**
+     * Where {@link #optionsSecurityIdOptional()} starts, from the message's start.
+     */
+    public static final int OPTIONS_SECURITY_ID_OPTIONAL_OFFSET = 40;
+
+    /**
+     * Where {@link #cancelGroupId()} starts, from the message's start.
+     */
+    public static final int CANCEL_GROUP_ID_OFFSET = 48;
+
+    /**
+     * Where {@link #sendingTime()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OFFSET = 50;
+
+    private final TextView clordidView = new TextView(20, (byte) '\u0000', false, true);
+
+    private final TextView efidOptionalView = new TextView(4, (byte) '\u0000', false, true);
+
+    private final TextView underlierView = new TextView(6, (byte) '\u0000', false, true);
+
+    private final TextView optionsSecurityIdOptionalView = new TextView(8, (byte) '\u0000', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public PendingMassCancelMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Unique identifier of the order as assigned by the client.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clordid() {
+        return clordidView.wrap(buffer, offset + CLORDID_OFFSET);
+    }
+
+    /**
+     * MassCancelInstType bit set
+     *
+     * @return the whole container; prefer the named bit accessors
+     */
+    public byte massCancelInst() {
+        return buffer.getByte(offset + MASS_CANCEL_INST_OFFSET);
+    }
+
+    /**
+     * Lockout
+     *
+     * @return bit 0 of {@link #massCancelInst()}
+     */
+    public boolean massCancelInstLockout() {
+        return (massCancelInst() & 1L) != 0L;
+    }
+
+    /**
+     * SendCancels
+     *
+     * @return bit 1 of {@link #massCancelInst()}
+     */
+    public boolean massCancelInstSendCancels() {
+        return ((massCancelInst() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * CancelOrdersFromThisPortOnly
+     *
+     * @return bit 2 of {@link #massCancelInst()}
+     */
+    public boolean massCancelInstCancelOrdersFromThisPortOnly() {
+        return ((massCancelInst() >>> 2) & 1L) != 0L;
+    }
+
+    /**
+     * 5 reserved bits
+     *
+     * @return bits 3 through 7 of {@link #massCancelInst()}
+     */
+    public int massCancelInstReserved4To() {
+        return (int) ((massCancelInst() >>> 3) & 0x1FL);
+    }
+
+    /**
+     * The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10 MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests the clearing of previously placed lockouts. A lockout can be requested as part of a MassCancelRequest using the MassCancelInst field. The MassCancelBulkClearAllLockoutsRequest will clear all existing lockouts for the FIRM associated with the port. A MassCancelBulkClearLockoutAccepted message will be sent on the requesting port if the request is deemed valid else a MassCancelBulkClearLockoutReject will be sent instead with the appropriate reject reason code. note: Lockouts initiated via a different port sent in parallel to this request may be cleared as part of this operation as well. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 49 Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 32
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long lockoutIdOptional() {
+        return Codec.getLongBE(buffer, offset + LOCKOUT_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * Cancel all orders on this EFID.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView efidOptional() {
+        return efidOptionalView.wrap(buffer, offset + EFID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID must be provided to denote the specific option series (root, put/call, expiration, and strike price) to cancel orders on. This option must be a series of the provided underlying symbol. If UnderlyingOrSeries is set to CancelAllOnUnderlying then all orders on that underlying that match the rest of the filter will be canceled.
+     *
+     * @return the value, or null when the protocol declares none for {@link #underlyingOrSeriesRaw()}
+     */
+    public UnderlyingOrSeries underlyingOrSeries() {
+        return UnderlyingOrSeries.get(underlyingOrSeriesRaw());
+    }
+
+    /**
+     * If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID must be provided to denote the specific option series (root, put/call, expiration, and strike price) to cancel orders on. This option must be a series of the provided underlying symbol. If UnderlyingOrSeries is set to CancelAllOnUnderlying then all orders on that underlying that match the rest of the filter will be canceled.
+     *
+     * @return the value as it was sent
+     */
+    public short underlyingOrSeriesRaw() {
+        return (short) (buffer.getByte(offset + UNDERLYING_OR_SERIES_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this message.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView underlier() {
+        return underlierView.wrap(buffer, offset + UNDERLIER_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView optionsSecurityIdOptional() {
+        return optionsSecurityIdOptionalView.wrap(buffer, offset + OPTIONS_SECURITY_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * Unique identifier of custom cancel group.
+     *
+     * @return the value
+     */
+    public int cancelGroupId() {
+        return Codec.getShortBE(buffer, offset + CANCEL_GROUP_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Time of message transmission always expressed in UTC (Universal Time Coordinated, also known as GMT)
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTime() {
+        return Codec.getLongBE(buffer, offset + SENDING_TIME_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("clordid=").append(clordid());
+        builder.append(", massCancelInst=").append(massCancelInst());
+        builder.append(", lockoutIdOptional=").append(Long.toUnsignedString(lockoutIdOptional()));
+        builder.append(", efidOptional=").append(efidOptional());
+        UnderlyingOrSeries underlyingOrSeries = underlyingOrSeries();
+        if (underlyingOrSeries == null) {
+            builder.append(", underlyingOrSeries=").append(underlyingOrSeriesRaw());
+        }
+        else {
+            builder.append(", underlyingOrSeries=").append(underlyingOrSeries.name());
+        }
+        builder.append(", underlier=").append(underlier());
+        builder.append(", optionsSecurityIdOptional=").append(optionsSecurityIdOptional());
+        builder.append(", cancelGroupId=").append(cancelGroupId());
+        builder.append(", sendingTime=").append(sendingTime());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,0 +1,79 @@
+package omi.flyweights.miax.emeraldoptions.clearingtradedrop.ctd.v1_2_c.enums;
+
+/**
+ * Login Status
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum LoginStatus {
+
+    /**
+     * Login successful
+     */
+    LOGIN_SUCCESSFUL(' '),
+
+    /**
+     * Rejected: Invalid Username/Computer ID combination
+     */
+    REJECTED('X'),
+
+    /**
+     * Requested session is not available
+     */
+    REQUESTED_SESSION_IS_NOT_AVAILABLE('S'),
+
+    /**
+     * Invalid start sequence number requested
+     */
+    INVALID_START_SEQUENCE_NUMBER_REQUESTED('N'),
+
+    /**
+     * Incompatible Session protocol version
+     */
+    INCOMPATIBLE_SESSION_PROTOCOL_VERSION('I'),
+
+    /**
+     * Incompatible Application protocol version
+     */
+    INCOMPATIBLE_APPLICATION_PROTOCOL_VERSION('A'),
+
+    /**
+     * Request rejected because client already logged in
+     */
+    REQUEST_REJECTED_BECAUSE_CLIENT_ALREADY_LOGGED_IN('L');
+
+    private static final LoginStatus[] BY_WIRE = new LoginStatus[256];
+
+    static {
+        for (LoginStatus value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    LoginStatus(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static LoginStatus get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

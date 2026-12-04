@@ -1,0 +1,129 @@
+package omi.flyweights.miax.pearlequities.expressorders.meo.v1_4.enums;
+
+/**
+ * Exchange at which trade was executed
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ExecutingExchange {
+
+    /**
+     * Nyse American
+     */
+    NYSE_AMERICAN('A'),
+
+    /**
+     * Nasdaq Bx
+     */
+    NASDAQ_BX('B'),
+
+    /**
+     * Nyse National
+     */
+    NYSE_NATIONAL('C'),
+
+    /**
+     * Miax Pearl Equities
+     */
+    MIAX_PEARL_EQUITIES('H'),
+
+    /**
+     * Nasdaq Ise
+     */
+    NASDAQ_ISE('I'),
+
+    /**
+     * Cboe Edga Exchange
+     */
+    CBOE_EDGA_EXCHANGE('J'),
+
+    /**
+     * Cboe Edgx Exchange
+     */
+    CBOE_EDGX_EXCHANGE('K'),
+
+    /**
+     * Long Term Stock Exchange
+     */
+    LONG_TERM_STOCK_EXCHANGE('L'),
+
+    /**
+     * Nyse Chicago
+     */
+    NYSE_CHICAGO('M'),
+
+    /**
+     * New York Stock Exchange
+     */
+    NEW_YORK_STOCK_EXCHANGE('N'),
+
+    /**
+     * Nyse Arca
+     */
+    NYSE_ARCA('P'),
+
+    /**
+     * Nasdaq
+     */
+    NASDAQ('Q'),
+
+    /**
+     * Members Exchange
+     */
+    MEMBERS_EXCHANGE('U'),
+
+    /**
+     * Investors Exchange
+     */
+    INVESTORS_EXCHANGE('V'),
+
+    /**
+     * Nasdaq Phlx
+     */
+    NASDAQ_PHLX('X'),
+
+    /**
+     * Cboe Byx Exchange
+     */
+    CBOE_BYX_EXCHANGE('Y'),
+
+    /**
+     * Cboe Bzx Exchange
+     */
+    CBOE_BZX_EXCHANGE('Z');
+
+    private static final ExecutingExchange[] BY_WIRE = new ExecutingExchange[256];
+
+    static {
+        for (ExecutingExchange value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ExecutingExchange(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ExecutingExchange get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

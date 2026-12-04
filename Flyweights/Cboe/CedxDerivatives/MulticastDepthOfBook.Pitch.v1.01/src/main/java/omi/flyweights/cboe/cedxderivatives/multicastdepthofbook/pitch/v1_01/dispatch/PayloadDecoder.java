@@ -6,6 +6,7 @@ import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.mess
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.AuctionLiquidityMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.AuctionNotificationMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.AuctionSummaryMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.AuctionTradeMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.ComplexInstrumentDefinitionMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.DeleteOrderMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.EndOfDayMessage;
@@ -15,11 +16,16 @@ import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.mess
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.ModifyOrderShortMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.OpeningAuctionUpdateMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.OptionsInstrumentDefinitionMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.OrderExecutedAtPriceSizeMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.OrderExecutedMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.ReduceSizeLongMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.ReduceSizeShortMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.SettlementMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TimeMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TradeBreakMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TradeExtendedMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TradeLongMessage;
+import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TradeShortMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TransactionBeginMessage;
 import omi.flyweights.cboe.cedxderivatives.multicastdepthofbook.pitch.v1_01.messages.application.TransactionEndMessage;
@@ -44,6 +50,10 @@ public final class PayloadDecoder {
 
     private final AddOrderShortMessage addOrderShortMessage = new AddOrderShortMessage();
 
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderExecutedAtPriceSizeMessage orderExecutedAtPriceSizeMessage = new OrderExecutedAtPriceSizeMessage();
+
     private final ReduceSizeLongMessage reduceSizeLongMessage = new ReduceSizeLongMessage();
 
     private final ReduceSizeShortMessage reduceSizeShortMessage = new ReduceSizeShortMessage();
@@ -53,6 +63,12 @@ public final class PayloadDecoder {
     private final ModifyOrderShortMessage modifyOrderShortMessage = new ModifyOrderShortMessage();
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
+
+    private final TradeLongMessage tradeLongMessage = new TradeLongMessage();
+
+    private final TradeShortMessage tradeShortMessage = new TradeShortMessage();
+
+    private final TradeExtendedMessage tradeExtendedMessage = new TradeExtendedMessage();
 
     private final EndOfSessionMessage endOfSessionMessage = new EndOfSessionMessage();
 
@@ -69,6 +85,8 @@ public final class PayloadDecoder {
     private final AuctionNotificationMessage auctionNotificationMessage = new AuctionNotificationMessage();
 
     private final AuctionCancelMessage auctionCancelMessage = new AuctionCancelMessage();
+
+    private final AuctionTradeMessage auctionTradeMessage = new AuctionTradeMessage();
 
     private final AuctionLiquidityMessage auctionLiquidityMessage = new AuctionLiquidityMessage();
 
@@ -119,6 +137,14 @@ public final class PayloadDecoder {
             addOrderShortMessage.wrap(buffer, offset, end);
             return addOrderShortMessage;
         }
+        if (messageType == 35L) {
+            orderExecutedMessage.wrap(buffer, offset, end);
+            return orderExecutedMessage;
+        }
+        if (messageType == 36L) {
+            orderExecutedAtPriceSizeMessage.wrap(buffer, offset, end);
+            return orderExecutedAtPriceSizeMessage;
+        }
         if (messageType == 37L) {
             reduceSizeLongMessage.wrap(buffer, offset, end);
             return reduceSizeLongMessage;
@@ -138,6 +164,18 @@ public final class PayloadDecoder {
         if (messageType == 41L) {
             deleteOrderMessage.wrap(buffer, offset, end);
             return deleteOrderMessage;
+        }
+        if (messageType == 65L) {
+            tradeLongMessage.wrap(buffer, offset, end);
+            return tradeLongMessage;
+        }
+        if (messageType == 43L) {
+            tradeShortMessage.wrap(buffer, offset, end);
+            return tradeShortMessage;
+        }
+        if (messageType == 50L) {
+            tradeExtendedMessage.wrap(buffer, offset, end);
+            return tradeExtendedMessage;
         }
         if (messageType == 45L) {
             endOfSessionMessage.wrap(buffer, offset, end);
@@ -170,6 +208,10 @@ public final class PayloadDecoder {
         if (messageType == 174L) {
             auctionCancelMessage.wrap(buffer, offset, end);
             return auctionCancelMessage;
+        }
+        if (messageType == 223L) {
+            auctionTradeMessage.wrap(buffer, offset, end);
+            return auctionTradeMessage;
         }
         if (messageType == 222L) {
             auctionLiquidityMessage.wrap(buffer, offset, end);

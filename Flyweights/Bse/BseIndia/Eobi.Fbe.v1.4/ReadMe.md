@@ -24,10 +24,15 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `InstrumentInfoMessage` | `messages.application` |  | 40 |
 | `InstrumentStateChangeMessage` | `messages.application` |  | 24 |
 | `LppRangeMessage` | `messages.application` |  | 24 |
+| `OrderAddMessage` | `messages.application` |  | 48 |
+| `OrderDeleteMessage` | `messages.application` |  | 56 |
 | `OrderMassDeleteMessage` | `messages.application` |  | 16 |
+| `OrderModifyMessage` | `messages.application` |  | 72 |
+| `OrderModifySamePriorityMessage` | `messages.application` |  | 64 |
 | `PartialOrderExecutionMessage` | `messages.application` |  | 56 |
 | `ProductStateChangeMessage` | `messages.application` |  | 16 |
 | `ProductSummaryMessage` | `messages.application` |  | 8 |
+| `SnapshotOrderMessage` | `messages.application` |  | 32 |
 | `TopOfBookMessage` | `messages.application` |  | 32 |
 
 ## Not Yet Read
@@ -36,11 +41,6 @@ These messages have no flyweight yet; a decoder steps over them:
 
 - Add Complex Instrument Message: 'Instrmt Leg Grp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 - Instrument Summary Message: 'Md Instrument Entry Grp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
-- Order Add Message: 'Order Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Delete Message: 'Order Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Modify Message: 'Order Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Order Modify Same Priority Message: 'Order Details' is not a field of fixed width and position, which is all Flyweights reads yet
-- Snapshot Order Message: 'Order Details' is not a field of fixed width and position, which is all Flyweights reads yet
 - Trade Reversal Message: 'Md Trade Entry Grp' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 
 ## Build

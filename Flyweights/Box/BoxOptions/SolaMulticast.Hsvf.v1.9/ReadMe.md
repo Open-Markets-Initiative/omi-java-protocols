@@ -38,16 +38,16 @@ These messages have no flyweight yet; a decoder steps over them:
 - End Of Sales Message: 'Time' is a TextClock field, which Flyweights does not read yet
 - End Of Transmission Message: 'Time' is a TextClock field, which Flyweights does not read yet
 - Group Opening Time Message: 'Scheduled Time' is a TextClock field, which Flyweights does not read yet
-- Initial And Improvement Order Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Market Sheet Initial And Improvement Order Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Improvement Process Beginning Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Instrument Keys Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Market Depth Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Quote Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Request For Quote Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Summary Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Trade Cancellation Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
-- Option Trade Message: 'Instrument Description' is not a field of fixed width and position, which is all Flyweights reads yet
+- Initial And Improvement Order Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Market Sheet Initial And Improvement Order Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Improvement Process Beginning Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Instrument Keys Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Market Depth Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Quote Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Request For Quote Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Summary Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Trade Cancellation Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
+- Option Trade Message: 'Strike Price' is a TextInteger field, which Flyweights does not read yet
 - Strategy Trade Message: 'Volume' is a TextInteger field, which Flyweights does not read yet
 - System Timestamp Message: 'Trading Engine Timestamp' is a TextClock field, which Flyweights does not read yet
 

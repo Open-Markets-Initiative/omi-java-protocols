@@ -10,6 +10,7 @@ A division of [National Association of Securities Dealers Automated Quotations (
 | [Chixmd][Nasdaq.NasdaqCanada.Chixmd] | [AsciiItch][Omi.Encoding.AsciiItch] | [3.4.1.23][Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Parser] | 10/8/2025 | 13,596 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Url] - [pdf][Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Pdf] |
 | [Chixmmd][Nasdaq.NasdaqCanada.Chixmmd] | [AsciiItch][Omi.Encoding.AsciiItch] | [1.1.3.5][Nasdaq.NasdaqCanada.Chixmmd.AsciiItch.v1.1.3.5.Parser] | 2/24/2025 | 10,155 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NasdaqCanada.Chixmmd.AsciiItch.v1.1.3.5.Url] - [pdf][Nasdaq.NasdaqCanada.Chixmmd.AsciiItch.v1.1.3.5.Pdf] |
 | [Chixmmd][Nasdaq.NasdaqCanada.Chixmmd] | [Glimpse][Omi.Encoding.Glimpse] | [1.0][Nasdaq.NasdaqCanada.Chixmmd.Glimpse.v1.0.Parser] | 9/1/2025 | 9,190 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NasdaqCanada.Chixmmd.Glimpse.v1.0.Url] - [pdf][Nasdaq.NasdaqCanada.Chixmmd.Glimpse.v1.0.Pdf] |
+| [Basic][Nasdaq.NasdaqCanada.Basic] | [Itch][Omi.Encoding.Itch] | [1.6][Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Parser] | 8/16/2024 | 12,119 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Url] - [pdf][Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Pdf] |
 | [OrderEntry][Nasdaq.NasdaqCanada.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [5.0.1.4][Nasdaq.NasdaqCanada.OrderEntry.Ouch.v5.0.1.4.Parser] | 9/2/2026 | 55,478 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nasdaq.NasdaqCanada.OrderEntry.Ouch.v5.0.1.4.Url] - [pdf][Nasdaq.NasdaqCanada.OrderEntry.Ouch.v5.0.1.4.Pdf] |
 
 
@@ -32,14 +33,19 @@ A division of [National Association of Securities Dealers Automated Quotations (
 [Omi.Encoding.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/ReadMe.md "Encoding Directory"
 [Omi.Nasdaq.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Nasdaq/Protocols "Nasdaq Protocol Directory"
 [Omi.Nasdaq.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Nasdaq/Specifications "Nasdaq Specifications Directory"
+[Omi.Encoding.Itch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Itch.md "Itch Encoding"
 [Omi.Encoding.AsciiItch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/AsciiItch.md "AsciiItch Encoding"
 [Omi.Encoding.Glimpse]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Glimpse.md "Glimpse Encoding"
 [Omi.Encoding.Ouch]: https://github.com/Open-Markets-Initiative/Directory/blob/main/Protocols/Ouch.md "Ouch Encoding"
 [NasdaqCanada.Exchange]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/NasdaqCanada "Nasdaq Canada"
+[Nasdaq.NasdaqCanada.Basic]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NasdaqCanada/Basic.md "Nasdaq Basic Canada"
 [Nasdaq.NasdaqCanada.Chixmd]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NasdaqCanada/Chixmd.md "CHIXMD Market Data"
 [Nasdaq.NasdaqCanada.Chixmmd]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NasdaqCanada/Chixmmd.md "CHIXMMD Multicast Market Data"
 [Nasdaq.NasdaqCanada.OrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NasdaqCanada/OrderEntry.md "Nasdaq Canada Order Entry"
 
+[Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/NasdaqCanada/Basic.Itch.v1.6 "Nasdaq NasdaqCanada Basic Itch v1.6 Java Parser"
+[Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Url]: https://www.nasdaqtrader.com/Trader.aspx?id=dpspecs "National Association of Securities Dealers Automated Quotations (Nasdaq) 1.6 Url"
+[Nasdaq.NasdaqCanada.Basic.Itch.v1.6.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/NasdaqCanada/Basic/Nasdaq.NasdaqCanada.Basic.Itch.v1.6.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 1.6 Pdf"
 [Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Parser]: https://github.com/Open-Markets-Initiative/omi-java-protocols/tree/main/Classes/Nasdaq/NasdaqCanada/Chixmd.AsciiItch.v3.4.1.23 "Nasdaq NasdaqCanada Chixmd AsciiItch v3.4.1.23 Java Parser"
 [Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Url]: https://www.nasdaq.com/products/north-american-markets/canada/connectivity "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.4.1.23 Url"
 [Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Specifications/NasdaqCanada/Chixmd/Nasdaq.NasdaqCanada.Chixmd.AsciiItch.v3.4.1.23.pdf "National Association of Securities Dealers Automated Quotations (Nasdaq) 3.4.1.23 Pdf"

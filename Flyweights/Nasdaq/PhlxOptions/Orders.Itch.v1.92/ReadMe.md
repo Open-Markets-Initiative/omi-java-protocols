@@ -12,32 +12,32 @@ Gradle project `:flyweights-nasdaq-phlxoptions-orders-itch-v1-92` builds package
 
 ## Messages
 
-Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `AuctionNotificationMessage` | `messages.application` | `'A'` | 46 |
+| `ComplexAuctionNotificationMessage` | `messages.application` | `'C'` | 27 |
+| `ComplexOrderMessage` | `messages.application` | `'X'` | 49+ |
+| `ComplexOrderStrategyMessage` | `messages.application` | `'R'` | 28+ |
+| `ComplexTradingActionMessage` | `messages.application` | `'I'` | 13 |
 | `EndOfReplaySequenceMessage` | `messages.application` | `'M'` | 20 |
 | `LoginRejectedPacket` | `messages.session` | `'J'` | 1 |
+| `OptionsDirectoryMessage` | `messages.application` | `'D'` | 40 |
+| `SecurityOpenClosedMessage` | `messages.application` | `'P'` | 25 |
+| `SecurityTradingActionMessage` | `messages.application` | `'H'` | 25 |
+| `SimpleOrderMessage` | `messages.application` | `'O'` | 48 |
+| `StrategyOpenClosedMessage` | `messages.application` | `'Q'` | 13 |
+| `SystemEventMessage` | `messages.application` | `'S'` | 10 |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Auction Notification Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Complex Auction Notification Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Complex Order Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Complex Order Strategy Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Complex Trading Action Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
 - Debug Packet: 'Debug Text' is not a field of fixed width and position, which is all Flyweights reads yet
 - Login Accepted Packet: 'Accepted Sequence Number' is a TextInteger field, which Flyweights does not read yet
 - Login Request Packet: 'Requested Sequence Number' is a TextInteger field, which Flyweights does not read yet
-- Options Directory Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Open Closed Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Trading Action Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
 - Sequenced Data Packet: 'Sequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
-- Simple Order Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- Strategy Open Closed Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
-- System Event Message: 'Timestamp' is not a field of fixed width and position, which is all Flyweights reads yet
 - Unsequenced Data Packet: 'Unsequenced Message' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build

@@ -1,0 +1,74 @@
+package omi.flyweights.nse.nseix.orderentry.nnf.v1_12.messages.application;
+
+import omi.flyweights.nse.nseix.orderentry.nnf.v1_12.types.Flyweight;
+import omi.flyweights.nse.nseix.orderentry.nnf.v1_12.types.Message;
+import omi.flyweights.nse.nseix.orderentry.nnf.v1_12.types.TextView;
+
+/**
+ * Represents the NltOrderInquiryRequestMessage message from the OrderEntry protocol.
+ *
+ * <p>
+ * One time inquiry by a corporate manager for the negotiated large trade counter orders placed against the member
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class NltOrderInquiryRequestMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Nlt Order Inquiry Request Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 6;
+
+    /**
+     * Where {@link #brokerId()} starts, from the message's start.
+     */
+    public static final int BROKER_ID_OFFSET = 0;
+
+    private final TextView brokerIdView = new TextView(5, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public NltOrderInquiryRequestMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Trading member Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView brokerId() {
+        return brokerIdView.wrap(buffer, offset + BROKER_ID_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("brokerId=").append(brokerId());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

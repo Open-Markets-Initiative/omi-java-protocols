@@ -1,0 +1,152 @@
+package omi.miax.pearlequities.expressorders.meo.v1_4.enums;
+
+import java.util.Optional;
+
+/**
+ * Cancel Reason
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum CancelReason {
+
+    /**
+     * Canceled Due To Cumulative Risk Metrics
+     */
+    CANCELED_DUE_TO_CUMULATIVE_RISK_METRICS('A', "Canceled Due To Cumulative Risk Metrics"),
+
+    /**
+     * Full Partial Cancel Due To Self Trade Protection
+     */
+    FULL_PARTIAL_CANCEL_DUE_TO_SELF_TRADE_PROTECTION('B', "Full Partial Cancel Due To Self Trade Protection"),
+
+    /**
+     * Time In Force Canceled
+     */
+    TIME_IN_FORCE_CANCELED('C', "Time In Force Canceled"),
+
+    /**
+     * Auto Cancel On Disconnect Acod
+     */
+    AUTO_CANCEL_ON_DISCONNECT_ACOD('D', "Auto Cancel On Disconnect Acod"),
+
+    /**
+     * Post Only Order Is Lockingcrossing Miax Pearl Equities Bbo
+     */
+    POST_ONLY_ORDER_IS_LOCKINGCROSSING_MIAX_PEARL_EQUITIES_BBO('E', "Post Only Order Is Lockingcrossing Miax Pearl Equities Bbo"),
+
+    /**
+     * Auto Cancel On System Failure Acosf
+     */
+    AUTO_CANCEL_ON_SYSTEM_FAILURE_ACOSF('F', "Auto Cancel On System Failure Acosf"),
+
+    /**
+     * Canceled Due To Price Sliding Instruction
+     */
+    CANCELED_DUE_TO_PRICE_SLIDING_INSTRUCTION('G', "Canceled Due To Price Sliding Instruction"),
+
+    /**
+     * Canceled By Helpdesk Or Over Miax Member Firm Portal
+     */
+    CANCELED_BY_HELPDESK_OR_OVER_MIAX_MEMBER_FIRM_PORTAL('H', "Canceled By Helpdesk Or Over Miax Member Firm Portal"),
+
+    /**
+     * Order Expired
+     */
+    ORDER_EXPIRED('I', "Order Expired"),
+
+    /**
+     * Trading Collar Protection
+     */
+    TRADING_COLLAR_PROTECTION('K', "Trading Collar Protection"),
+
+    /**
+     * Sell Short Iso When Short Sale Price Test Is In Effect
+     */
+    SELL_SHORT_ISO_WHEN_SHORT_SALE_PRICE_TEST_IS_IN_EFFECT('L', "Sell Short Iso When Short Sale Price Test Is In Effect"),
+
+    /**
+     * Symbol Is Not Trading
+     */
+    SYMBOL_IS_NOT_TRADING('M', "Symbol Is Not Trading"),
+
+    /**
+     * Limit Order Price Protection
+     */
+    LIMIT_ORDER_PRICE_PROTECTION('N', "Limit Order Price Protection"),
+
+    /**
+     * Cancelled By A Mass Cancel Request Over A Priority Purge Port
+     */
+    CANCELLED_BY_A_MASS_CANCEL_REQUEST_OVER_A_PRIORITY_PURGE_PORT('P', "Cancelled By A Mass Cancel Request Over A Priority Purge Port"),
+
+    /**
+     * Canceled By User
+     */
+    CANCELED_BY_USER('U', "Canceled By User"),
+
+    /**
+     * Undefined Reason
+     */
+    UNDEFINED_REASON('Z', "Undefined Reason"),
+
+    /**
+     * Downgraded From Older Version
+     */
+    DOWNGRADED_FROM_OLDER_VERSION('*', "Downgraded From Older Version");
+
+    private final char wire;
+
+    private final String description;
+
+    CancelReason(char wire, String description) {
+        this.wire = wire;
+        this.description = description;
+    }
+
+    /**
+     * Returns this value's encoding on the wire.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Returns the description the protocol specification gives this value.
+     *
+     * @return the description
+     */
+    public String description() {
+        return description;
+    }
+
+    /**
+     * Returns the value with the given wire encoding.
+     *
+     * @param wire the encoding read from the wire
+     * @return the matching value, or empty when the protocol declares no value for it
+     */
+    public static Optional<CancelReason> fromWire(char wire) {
+        return switch (wire) {
+            case 'A' -> Optional.of(CANCELED_DUE_TO_CUMULATIVE_RISK_METRICS);
+            case 'B' -> Optional.of(FULL_PARTIAL_CANCEL_DUE_TO_SELF_TRADE_PROTECTION);
+            case 'C' -> Optional.of(TIME_IN_FORCE_CANCELED);
+            case 'D' -> Optional.of(AUTO_CANCEL_ON_DISCONNECT_ACOD);
+            case 'E' -> Optional.of(POST_ONLY_ORDER_IS_LOCKINGCROSSING_MIAX_PEARL_EQUITIES_BBO);
+            case 'F' -> Optional.of(AUTO_CANCEL_ON_SYSTEM_FAILURE_ACOSF);
+            case 'G' -> Optional.of(CANCELED_DUE_TO_PRICE_SLIDING_INSTRUCTION);
+            case 'H' -> Optional.of(CANCELED_BY_HELPDESK_OR_OVER_MIAX_MEMBER_FIRM_PORTAL);
+            case 'I' -> Optional.of(ORDER_EXPIRED);
+            case 'K' -> Optional.of(TRADING_COLLAR_PROTECTION);
+            case 'L' -> Optional.of(SELL_SHORT_ISO_WHEN_SHORT_SALE_PRICE_TEST_IS_IN_EFFECT);
+            case 'M' -> Optional.of(SYMBOL_IS_NOT_TRADING);
+            case 'N' -> Optional.of(LIMIT_ORDER_PRICE_PROTECTION);
+            case 'P' -> Optional.of(CANCELLED_BY_A_MASS_CANCEL_REQUEST_OVER_A_PRIORITY_PURGE_PORT);
+            case 'U' -> Optional.of(CANCELED_BY_USER);
+            case 'Z' -> Optional.of(UNDEFINED_REASON);
+            case '*' -> Optional.of(DOWNGRADED_FROM_OLDER_VERSION);
+            default -> Optional.empty();
+        };
+    }
+}

@@ -1,0 +1,59 @@
+package omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v2_0.enums;
+
+/**
+ * ContraTimeInForce
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ContraTimeInForce {
+
+    /**
+     * Day
+     */
+    DAY('0'),
+
+    /**
+     * IOC (Immediate or Cancel)
+     */
+    IOC('3'),
+
+    /**
+     * ‘*’ (asterisk) = downgraded for older version
+     */
+    DOWNGRADED_FOR_OLDER_VERSION('*');
+
+    private static final ContraTimeInForce[] BY_WIRE = new ContraTimeInForce[256];
+
+    static {
+        for (ContraTimeInForce value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ContraTimeInForce(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ContraTimeInForce get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

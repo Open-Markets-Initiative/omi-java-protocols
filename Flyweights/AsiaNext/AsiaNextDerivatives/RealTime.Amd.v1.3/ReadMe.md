@@ -39,19 +39,14 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `OrderAddMessage` | `messages.application` | `'\u0002'` | 37 |
 | `OrderCancelMessage` | `messages.application` | `'\u0003'` | 20 |
 | `OrderModifyMessage` | `messages.application` | `'\u0004'` | 36 |
+| `SecurityDefinitionFuturesMessage` | `messages.application` | `'\u001E'` | 99 |
+| `SecurityDefinitionMessage` | `messages.application` | `'\b'` | 61 |
+| `SecurityDefinitionOptionsMessage` | `messages.application` | `' '` | 109 |
 | `SecurityStatusMessage` | `messages.application` | `'\t'` | 15 |
 | `SequenceNumberResetMessage` | `messages.application` | `'\u001D'` | 4 |
 | `TickTableDataMessage` | `messages.application` | `'\u0007'` | 27 |
 | `TradeBustMessage` | `messages.application` | `'\u0006'` | 40 |
 | `TradeMessage` | `messages.application` | `'\u0005'` | 49 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Security Definition Futures Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
-- Security Definition Options Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

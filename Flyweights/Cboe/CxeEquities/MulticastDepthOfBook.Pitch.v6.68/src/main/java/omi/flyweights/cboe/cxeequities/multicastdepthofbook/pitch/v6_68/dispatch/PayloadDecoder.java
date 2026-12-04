@@ -11,11 +11,17 @@ import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.IndexQuoteMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ModifyOrderLongMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ModifyOrderShortMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.OrderExecutedAtPriceSizeMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.OrderExecutedMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ReduceSizeLongMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.ReduceSizeShortMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.StatisticsMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TimeMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeBreakMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeExtendedMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeLongMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeShortMessage;
+import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradeUnknownSymbolMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TransactionBeginMessage;
 import omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_68.messages.application.TransactionEndMessage;
@@ -41,6 +47,10 @@ public final class PayloadDecoder {
 
     private final AddOrderExpandedMessage addOrderExpandedMessage = new AddOrderExpandedMessage();
 
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderExecutedAtPriceSizeMessage orderExecutedAtPriceSizeMessage = new OrderExecutedAtPriceSizeMessage();
+
     private final ReduceSizeLongMessage reduceSizeLongMessage = new ReduceSizeLongMessage();
 
     private final ReduceSizeShortMessage reduceSizeShortMessage = new ReduceSizeShortMessage();
@@ -50,6 +60,14 @@ public final class PayloadDecoder {
     private final ModifyOrderShortMessage modifyOrderShortMessage = new ModifyOrderShortMessage();
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
+
+    private final TradeLongMessage tradeLongMessage = new TradeLongMessage();
+
+    private final TradeShortMessage tradeShortMessage = new TradeShortMessage();
+
+    private final TradeExtendedMessage tradeExtendedMessage = new TradeExtendedMessage();
+
+    private final TradeUnknownSymbolMessage tradeUnknownSymbolMessage = new TradeUnknownSymbolMessage();
 
     private final TradeBreakMessage tradeBreakMessage = new TradeBreakMessage();
 
@@ -108,6 +126,14 @@ public final class PayloadDecoder {
             addOrderExpandedMessage.wrap(buffer, offset, end);
             return addOrderExpandedMessage;
         }
+        if (messageType == 35L) {
+            orderExecutedMessage.wrap(buffer, offset, end);
+            return orderExecutedMessage;
+        }
+        if (messageType == 36L) {
+            orderExecutedAtPriceSizeMessage.wrap(buffer, offset, end);
+            return orderExecutedAtPriceSizeMessage;
+        }
         if (messageType == 37L) {
             reduceSizeLongMessage.wrap(buffer, offset, end);
             return reduceSizeLongMessage;
@@ -127,6 +153,22 @@ public final class PayloadDecoder {
         if (messageType == 41L) {
             deleteOrderMessage.wrap(buffer, offset, end);
             return deleteOrderMessage;
+        }
+        if (messageType == 65L) {
+            tradeLongMessage.wrap(buffer, offset, end);
+            return tradeLongMessage;
+        }
+        if (messageType == 43L) {
+            tradeShortMessage.wrap(buffer, offset, end);
+            return tradeShortMessage;
+        }
+        if (messageType == 50L) {
+            tradeExtendedMessage.wrap(buffer, offset, end);
+            return tradeExtendedMessage;
+        }
+        if (messageType == 53L) {
+            tradeUnknownSymbolMessage.wrap(buffer, offset, end);
+            return tradeUnknownSymbolMessage;
         }
         if (messageType == 44L) {
             tradeBreakMessage.wrap(buffer, offset, end);

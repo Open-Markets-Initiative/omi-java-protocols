@@ -1,6 +1,7 @@
 package omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.dispatch;
 
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.messages.application.BulkCancelRequestMessage;
+import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.messages.application.ManualActionResponseMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.messages.application.OrderCancelRequestMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.messages.application.OrderModifyRequestMessage;
 import omi.flyweights.nyse.nyseequities.binarygateway.pillarstream.v6_1.messages.application.RiskActionRequestMessage;
@@ -27,6 +28,8 @@ public final class ClientSequencedMessageDecoder {
     private final BulkCancelRequestMessage bulkCancelRequestMessage = new BulkCancelRequestMessage();
 
     private final SymbolSubscriptionRequestMessage symbolSubscriptionRequestMessage = new SymbolSubscriptionRequestMessage();
+
+    private final ManualActionResponseMessage manualActionResponseMessage = new ManualActionResponseMessage();
 
     private final RiskLimitUpdateRequestMessage riskLimitUpdateRequestMessage = new RiskLimitUpdateRequestMessage();
 
@@ -68,6 +71,10 @@ public final class ClientSequencedMessageDecoder {
         if (seqMsgType == 838L) {
             symbolSubscriptionRequestMessage.wrap(buffer, offset, end);
             return symbolSubscriptionRequestMessage;
+        }
+        if (seqMsgType == 852L) {
+            manualActionResponseMessage.wrap(buffer, offset, end);
+            return manualActionResponseMessage;
         }
         if (seqMsgType == 816L) {
             riskLimitUpdateRequestMessage.wrap(buffer, offset, end);

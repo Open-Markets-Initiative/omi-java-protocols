@@ -3,6 +3,9 @@ package omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.dispatch;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.OrderAddMessage;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.OrderCancelMessage;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.OrderModifyMessage;
+import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.SecurityDefinitionFuturesMessage;
+import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.SecurityDefinitionMessage;
+import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.SecurityDefinitionOptionsMessage;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.SecurityStatusMessage;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.SequenceNumberResetMessage;
 import omi.flyweights.asianext.asianextderivatives.realtime.amd.v1_3.messages.application.TickTableDataMessage;
@@ -32,6 +35,12 @@ public final class PayloadDecoder {
     private final TradeBustMessage tradeBustMessage = new TradeBustMessage();
 
     private final TickTableDataMessage tickTableDataMessage = new TickTableDataMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
+
+    private final SecurityDefinitionFuturesMessage securityDefinitionFuturesMessage = new SecurityDefinitionFuturesMessage();
+
+    private final SecurityDefinitionOptionsMessage securityDefinitionOptionsMessage = new SecurityDefinitionOptionsMessage();
 
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
@@ -79,6 +88,18 @@ public final class PayloadDecoder {
         if (msgType == 7L) {
             tickTableDataMessage.wrap(buffer, offset, end);
             return tickTableDataMessage;
+        }
+        if (msgType == 8L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
+        if (msgType == 30L) {
+            securityDefinitionFuturesMessage.wrap(buffer, offset, end);
+            return securityDefinitionFuturesMessage;
+        }
+        if (msgType == 32L) {
+            securityDefinitionOptionsMessage.wrap(buffer, offset, end);
+            return securityDefinitionOptionsMessage;
         }
         if (msgType == 9L) {
             securityStatusMessage.wrap(buffer, offset, end);

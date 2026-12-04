@@ -41,16 +41,11 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 | `OrderAddMessage` | `messages.application` | `'\u0002'` | 28 |
 | `OrderCancelMessage` | `messages.application` | `'\u0003'` | 15 |
 | `OrderModifyMessage` | `messages.application` | `'\u0004'` | 27 |
+| `SecurityDefinitionMessage` | `messages.application` | `'\b'` | 59 |
 | `SecurityStatusMessage` | `messages.application` | `'\t'` | 13 |
 | `TickTableDataMessage` | `messages.application` | `'\u0007'` | 27 |
 | `TradeBustMessage` | `messages.application` | `'\u0006'` | 30 |
 | `TradeMessage` | `messages.application` | `'\u0005'` | 40 |
-
-## Not Yet Read
-
-These messages have no flyweight yet; a decoder steps over them:
-
-- Security Definition Message: 'Lot Size Composite' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

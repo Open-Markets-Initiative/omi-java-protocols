@@ -1,0 +1,86 @@
+# National Association of Securities Dealers Automated Quotations (Nasdaq) Specialized Quote Interface Sqf v9.0
+
+Generated Java Flyweights parser for Nasdaq Specialized Quote Interface Sqf v9.0.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [Nasdaq GEMX](..).
+
+## Usage
+
+Gradle project `:flyweights-nasdaq-gemxoptions-quoting-sqf-v9-0` builds package `omi.flyweights.nasdaq.gemxoptions.quoting.sqf.v9_0`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `ActiveQpSelfReplenishmentParameterDefinitionNotificationMessage` | `messages.application` |  | 61 |
+| `ActiveQpSelfReplenishmentRequestReentryMessage` | `messages.application` |  | 29 |
+| `ActiveQpSelfReplenishmentRequestReentryReplyMessage` | `messages.application` |  | 38 |
+| `ActiveQpSelfReplenishmentSetLimitMessage` | `messages.application` |  | 29 |
+| `ActiveQpSelfReplenishmentSetLimitReplyMessage` | `messages.application` |  | 30 |
+| `AddComplexInstrumentReplyMessage` | `messages.application` |  | 13 |
+| `AddComplexInstrumentRequestMessage` | `messages.application` |  | 26+ |
+| `AuctionNotificationMessage` | `messages.application` |  | 69+ |
+| `ComplexInstrumentDirectoryMessage` | `messages.application` |  | 27+ |
+| `ComplexInstrumentTradingActionMessage` | `messages.application` |  | 13 |
+| `ComplexMsarAcceptMessage` | `messages.application` |  | 35 |
+| `ComplexMsarLegNotificationMessage` | `messages.application` |  | 61 |
+| `ComplexMsarNotificationMessage` | `messages.application` |  | 55 |
+| `ComplexMsarRejectMessage` | `messages.application` |  | 13 |
+| `ComplexMsarRequestMessage` | `messages.application` |  | 36 |
+| `ComplexQuoteBlockDetailedMessage` | `messages.application` |  | 22+ |
+| `ComplexQuoteBlockMessage` | `messages.application` |  | 22+ |
+| `ComplexQuoteExecutionNotificationMessage` | `messages.application` |  | 50 |
+| `ComplexQuoteLegExecutionNotificationMessage` | `messages.application` |  | 55 |
+| `DetailedQuoteBlockReplyMessage` | `messages.application` |  | 25+ |
+| `InstrumentPurgeNotificationMessage` | `messages.application` |  | 49 |
+| `LoginRejectedPacket` | `messages.session` | `'J'` | 1 |
+| `MarketReentryNotificationMessage` | `messages.application` |  | 42 |
+| `MarketReentryReplyMessage` | `messages.application` |  | 21 |
+| `MarketReentryRequestMessage` | `messages.application` |  | 26 |
+| `MmParameterDefinitionNotificationMessage` | `messages.application` |  | 74 |
+| `MmParameterDefinitionReplyMessage` | `messages.application` |  | 13 |
+| `MmParameterDefinitionRequestMessage` | `messages.application` |  | 74 |
+| `MsarAcceptMessage` | `messages.application` |  | 30 |
+| `MsarRejectMessage` | `messages.application` |  | 13 |
+| `NotificationSubscriptionReplyMessage` | `messages.application` |  | 13 |
+| `NotificationSubscriptionRequestMessage` | `messages.application` |  | 36 |
+| `OpeningRotationQuoteSpreadMultiplierNotificationMessage` | `messages.application` |  | 22 |
+| `QuoteBlockReplyMessage` | `messages.application` |  | 25+ |
+| `SimpleInstrumentDirectoryMessage` | `messages.application` |  | 59 |
+| `SimpleInstrumentTradingActionMessage` | `messages.application` |  | 13 |
+| `SimpleMsarNotificationMessage` | `messages.application` |  | 47 |
+| `SimpleMsarRequestMessage` | `messages.application` |  | 30 |
+| `SimpleQuoteBlockLongFormDetailedMessage` | `messages.application` |  | 22+ |
+| `SimpleQuoteBlockLongFormMessage` | `messages.application` |  | 22+ |
+| `SimpleQuoteBlockShortFormDetailedMessage` | `messages.application` |  | 22+ |
+| `SimpleQuoteBlockShortFormMessage` | `messages.application` |  | 22+ |
+| `SimpleQuoteExecutionNotificationMessage` | `messages.application` |  | 46 |
+| `SystemEventMessage` | `messages.application` |  | 11 |
+| `UnderlyingPermissionNotificationMessage` | `messages.application` |  | 26 |
+| `UnderlyingPurgeNotificationMessage` | `messages.application` |  | 42 |
+| `UnderlyingPurgeReplyMessage` | `messages.application` |  | 29 |
+| `UnderlyingPurgeRequestMessage` | `messages.application` |  | 34 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Debug Packet: 'Debug Text' is not a field of fixed width and position, which is all Flyweights reads yet
+- Login Accepted Packet: 'Accepted Sequence Number' is a TextInteger field, which Flyweights does not read yet
+- Login Request Packet: 'Requested Sequence Number' is a TextInteger field, which Flyweights does not read yet
+- Sequenced Data Packet: its layout is not one the Classes target can lay out either
+- Server Unsequenced Data Packet: its layout is not one the Classes target can lay out either
+- Unsequenced Data Packet: its layout is not one the Classes target can lay out either
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-nasdaq-gemxoptions-quoting-sqf-v9-0:build
+```
+

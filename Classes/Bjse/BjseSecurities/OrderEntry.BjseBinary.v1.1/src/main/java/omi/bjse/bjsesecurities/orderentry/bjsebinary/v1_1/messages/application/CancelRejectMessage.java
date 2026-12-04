@@ -1,0 +1,649 @@
+package omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.messages.application;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.AccountIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.ApplIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.BranchIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.ClOrdIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.ClearingFirmField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.CxlRejReasonField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.OrdStatusField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.OrderIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.OrigClOrdIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.OwnerTypeField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.PartitionNoField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.RejectTextField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.ReportIndexField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.ReportingPbuidField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.SecurityIdField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.SecurityIdSourceField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.SubmittingPbuidField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.TransactTimeField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.fields.UserInfoField;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.types.Field;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.types.Message;
+import omi.bjse.bjsesecurities.orderentry.bjsebinary.v1_1.types.PrintOptions;
+
+/**
+ * Represents the CancelRejectMessage message from the OrderEntry protocol.
+ *
+ * <p>Sent by the trading gateway when an order cancel request fails.</p>
+ */
+public final class CancelRejectMessage implements Message {
+
+    /**
+     * This message's fixed width on the wire.
+     */
+    public static final int BYTE_LENGTH = 150;
+
+    /**
+     * This message's declared name.
+     */
+    public static final String NAME = "Cancel Reject Message";
+
+    /**
+     * Platform partition number
+     */
+    private final PartitionNoField partitionNo = new PartitionNoField();
+
+    /**
+     * Report record number, continuing the numbering of the partition's reports
+     */
+    private final ReportIndexField reportIndex = new ReportIndexField();
+
+    /**
+     * Application identifier
+     */
+    private final ApplIdField applId = new ApplIdField();
+
+    /**
+     * Reporting trading unit
+     */
+    private final ReportingPbuidField reportingPbuid = new ReportingPbuidField();
+
+    /**
+     * Submitting trading unit
+     */
+    private final SubmittingPbuidField submittingPbuid = new SubmittingPbuidField();
+
+    /**
+     * Security code, 6 digits behind 2 leading spaces
+     */
+    private final SecurityIdField securityId = new SecurityIdField();
+
+    /**
+     * Security code source, 3 digits behind a leading space
+     */
+    private final SecurityIdSourceField securityIdSource = new SecurityIdSourceField();
+
+    /**
+     * Order owner type
+     */
+    private final OwnerTypeField ownerType = new OwnerTypeField();
+
+    /**
+     * Clearing firm code
+     */
+    private final ClearingFirmField clearingFirm = new ClearingFirmField();
+
+    /**
+     * Report time
+     */
+    private final TransactTimeField transactTime = new TransactTimeField();
+
+    /**
+     * User private information, printable Ascii only
+     */
+    private final UserInfoField userInfo = new UserInfoField();
+
+    /**
+     * Client order number, a 10 digit string with leading zeros
+     */
+    private final ClOrdIdField clOrdId = new ClOrdIdField();
+
+    /**
+     * Client order number of the original order, a 10 digit string with leading zeros
+     */
+    private final OrigClOrdIdField origClOrdId = new OrigClOrdIdField();
+
+    /**
+     * Securities account
+     */
+    private final AccountIdField accountId = new AccountIdField();
+
+    /**
+     * Branch identification code
+     */
+    private final BranchIdField branchId = new BranchIdField();
+
+    /**
+     * Order status
+     */
+    private final OrdStatusField ordStatus = new OrdStatusField();
+
+    /**
+     * Cancel reject reason code
+     */
+    private final CxlRejReasonField cxlRejReason = new CxlRejReasonField();
+
+    /**
+     * Reject reason text, up to 16 bytes that may include Chinese characters
+     */
+    private final RejectTextField rejectText = new RejectTextField();
+
+    /**
+     * Exchange order number of the original order
+     */
+    private final OrderIdField orderId = new OrderIdField();
+
+    /**
+     * This message's fields, in wire order.
+     */
+    private final List<Field> fields = List.of(partitionNo, reportIndex, applId, reportingPbuid, submittingPbuid, securityId, securityIdSource, ownerType, clearingFirm, transactTime, userInfo, clOrdId, origClOrdId, accountId, branchId, ordStatus, cxlRejReason, rejectText, orderId);
+
+    private byte[] buffer;
+
+    private boolean decoded;
+
+    /**
+     * Platform partition number
+     *
+     * @return the PartitionNo field
+     */
+    public PartitionNoField partitionNo() {
+        return partitionNo;
+    }
+
+    /**
+     * Report record number, continuing the numbering of the partition's reports
+     *
+     * @return the ReportIndex field
+     */
+    public ReportIndexField reportIndex() {
+        return reportIndex;
+    }
+
+    /**
+     * Application identifier
+     *
+     * @return the ApplId field
+     */
+    public ApplIdField applId() {
+        return applId;
+    }
+
+    /**
+     * Reporting trading unit
+     *
+     * @return the ReportingPbuid field
+     */
+    public ReportingPbuidField reportingPbuid() {
+        return reportingPbuid;
+    }
+
+    /**
+     * Submitting trading unit
+     *
+     * @return the SubmittingPbuid field
+     */
+    public SubmittingPbuidField submittingPbuid() {
+        return submittingPbuid;
+    }
+
+    /**
+     * Security code, 6 digits behind 2 leading spaces
+     *
+     * @return the SecurityId field
+     */
+    public SecurityIdField securityId() {
+        return securityId;
+    }
+
+    /**
+     * Security code source, 3 digits behind a leading space
+     *
+     * @return the SecurityIdSource field
+     */
+    public SecurityIdSourceField securityIdSource() {
+        return securityIdSource;
+    }
+
+    /**
+     * Order owner type
+     *
+     * @return the OwnerType field
+     */
+    public OwnerTypeField ownerType() {
+        return ownerType;
+    }
+
+    /**
+     * Clearing firm code
+     *
+     * @return the ClearingFirm field
+     */
+    public ClearingFirmField clearingFirm() {
+        return clearingFirm;
+    }
+
+    /**
+     * Report time
+     *
+     * @return the TransactTime field
+     */
+    public TransactTimeField transactTime() {
+        return transactTime;
+    }
+
+    /**
+     * User private information, printable Ascii only
+     *
+     * @return the UserInfo field
+     */
+    public UserInfoField userInfo() {
+        return userInfo;
+    }
+
+    /**
+     * Client order number, a 10 digit string with leading zeros
+     *
+     * @return the ClOrdId field
+     */
+    public ClOrdIdField clOrdId() {
+        return clOrdId;
+    }
+
+    /**
+     * Client order number of the original order, a 10 digit string with leading zeros
+     *
+     * @return the OrigClOrdId field
+     */
+    public OrigClOrdIdField origClOrdId() {
+        return origClOrdId;
+    }
+
+    /**
+     * Securities account
+     *
+     * @return the AccountId field
+     */
+    public AccountIdField accountId() {
+        return accountId;
+    }
+
+    /**
+     * Branch identification code
+     *
+     * @return the BranchId field
+     */
+    public BranchIdField branchId() {
+        return branchId;
+    }
+
+    /**
+     * Order status
+     *
+     * @return the OrdStatus field
+     */
+    public OrdStatusField ordStatus() {
+        return ordStatus;
+    }
+
+    /**
+     * Cancel reject reason code
+     *
+     * @return the CxlRejReason field
+     */
+    public CxlRejReasonField cxlRejReason() {
+        return cxlRejReason;
+    }
+
+    /**
+     * Reject reason text, up to 16 bytes that may include Chinese characters
+     *
+     * @return the RejectText field
+     */
+    public RejectTextField rejectText() {
+        return rejectText;
+    }
+
+    /**
+     * Exchange order number of the original order
+     *
+     * @return the OrderId field
+     */
+    public OrderIdField orderId() {
+        return orderId;
+    }
+
+    @Override
+    public Optional<Character> type() {
+        return Optional.empty();
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     *
+     * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
+     *
+     * @return the padding runs, empty when the layout has none
+     */
+    public static int[] padding() {
+        return new int[0];
+    }
+
+    @Override
+    public Optional<Instant> timestamp() {
+        return Optional.empty();
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset) {
+        return parseFrom(data, offset, data.length);
+    }
+
+    @Override
+    public boolean parseFrom(byte[] data, int offset, int end) {
+        clear();
+        this.decoded = read(data, offset, end);
+
+        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
+        return decoded;
+    }
+
+    private boolean read(byte[] data, int offset, int end) {
+        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+            return false;
+        }
+
+        int cursor = offset;
+        if (!partitionNo.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PartitionNoField.BYTE_LENGTH;
+        if (!reportIndex.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ReportIndexField.BYTE_LENGTH;
+        if (!applId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ApplIdField.BYTE_LENGTH;
+        if (!reportingPbuid.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ReportingPbuidField.BYTE_LENGTH;
+        if (!submittingPbuid.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SubmittingPbuidField.BYTE_LENGTH;
+        if (!securityId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SecurityIdField.BYTE_LENGTH;
+        if (!securityIdSource.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SecurityIdSourceField.BYTE_LENGTH;
+        if (!ownerType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OwnerTypeField.BYTE_LENGTH;
+        if (!clearingFirm.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ClearingFirmField.BYTE_LENGTH;
+        if (!transactTime.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TransactTimeField.BYTE_LENGTH;
+        if (!userInfo.parse(data, cursor)) {
+            return false;
+        }
+        cursor += UserInfoField.BYTE_LENGTH;
+        if (!clOrdId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += ClOrdIdField.BYTE_LENGTH;
+        if (!origClOrdId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OrigClOrdIdField.BYTE_LENGTH;
+        if (!accountId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AccountIdField.BYTE_LENGTH;
+        if (!branchId.parse(data, cursor)) {
+            return false;
+        }
+        cursor += BranchIdField.BYTE_LENGTH;
+        if (!ordStatus.parse(data, cursor)) {
+            return false;
+        }
+        cursor += OrdStatusField.BYTE_LENGTH;
+        if (!cxlRejReason.parse(data, cursor)) {
+            return false;
+        }
+        cursor += CxlRejReasonField.BYTE_LENGTH;
+        if (!rejectText.parse(data, cursor)) {
+            return false;
+        }
+        cursor += RejectTextField.BYTE_LENGTH;
+        return orderId.parse(data, cursor);
+    }
+
+    @Override
+    public int encode(byte[] data, int offset) {
+        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        int cursor = offset;
+        cursor = partitionNo.encode(data, cursor);
+        cursor = reportIndex.encode(data, cursor);
+        cursor = applId.encode(data, cursor);
+        cursor = reportingPbuid.encode(data, cursor);
+        cursor = submittingPbuid.encode(data, cursor);
+        cursor = securityId.encode(data, cursor);
+        cursor = securityIdSource.encode(data, cursor);
+        cursor = ownerType.encode(data, cursor);
+        cursor = clearingFirm.encode(data, cursor);
+        cursor = transactTime.encode(data, cursor);
+        cursor = userInfo.encode(data, cursor);
+        cursor = clOrdId.encode(data, cursor);
+        cursor = origClOrdId.encode(data, cursor);
+        cursor = accountId.encode(data, cursor);
+        cursor = branchId.encode(data, cursor);
+        cursor = ordStatus.encode(data, cursor);
+        cursor = cxlRejReason.encode(data, cursor);
+        cursor = rejectText.encode(data, cursor);
+        cursor = orderId.encode(data, cursor);
+        return cursor;
+    }
+
+    @Override
+    public byte[] toBytes() {
+        byte[] data = new byte[BYTE_LENGTH];
+        encode(data, 0);
+        return data;
+    }
+
+    @Override
+    public void clear() {
+        for (Field field : fields) {
+            field.reset();
+        }
+        this.buffer = null;
+        this.decoded = false;
+    }
+
+    @Override
+    public boolean isDecoded() {
+        return decoded;
+    }
+
+    @Override
+    public boolean isRecognized() {
+        for (Field field : fields) {
+            if (!field.isRecognized()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isValid() {
+        for (Field field : fields) {
+            if (!field.isValid()) {
+                return false;
+            }
+        }
+        return isRecognized();
+    }
+
+    /**
+     * Returns a copy of the bytes this message was decoded from.
+     *
+     * <p>A failed decode leaves behind the partial range that was available, which is what a diagnostic needs to see.</p>
+     *
+     * @return the message bytes, or empty when no decode has been attempted
+     */
+    @Override
+    public Optional<byte[]> raw() {
+        if (buffer == null) {
+            return Optional.empty();
+        }
+        return Optional.of(buffer.clone());
+    }
+
+    @Override
+    public Optional<Field> failedAt() {
+        if (buffer == null || decoded) {
+            return Optional.empty();
+        }
+        for (Field field : fields) {
+            if (!field.isDecoded()) {
+                return Optional.of(field);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Field> fields() {
+        return fields;
+    }
+
+    @Override
+    public Optional<Field> field(String name) {
+        return switch (name) {
+            case "PartitionNo" -> Optional.of(partitionNo);
+            case "ReportIndex" -> Optional.of(reportIndex);
+            case "ApplId" -> Optional.of(applId);
+            case "ReportingPbuid" -> Optional.of(reportingPbuid);
+            case "SubmittingPbuid" -> Optional.of(submittingPbuid);
+            case "SecurityId" -> Optional.of(securityId);
+            case "SecurityIdSource" -> Optional.of(securityIdSource);
+            case "OwnerType" -> Optional.of(ownerType);
+            case "ClearingFirm" -> Optional.of(clearingFirm);
+            case "TransactTime" -> Optional.of(transactTime);
+            case "UserInfo" -> Optional.of(userInfo);
+            case "ClOrdId" -> Optional.of(clOrdId);
+            case "OrigClOrdId" -> Optional.of(origClOrdId);
+            case "AccountId" -> Optional.of(accountId);
+            case "BranchId" -> Optional.of(branchId);
+            case "OrdStatus" -> Optional.of(ordStatus);
+            case "CxlRejReason" -> Optional.of(cxlRejReason);
+            case "RejectText" -> Optional.of(rejectText);
+            case "OrderId" -> Optional.of(orderId);
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public List<Field> diffFields(Message other) {
+        if (!(other instanceof CancelRejectMessage message)) {
+            return List.of();
+        }
+        List<Field> changed = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            if (!fields.get(index).equals(message.fields.get(index))) {
+                changed.add(fields.get(index));
+            }
+        }
+        return changed;
+    }
+
+    @Override
+    public String toFormattedString(PrintOptions options) {
+        StringBuilder builder = new StringBuilder();
+        toFormattedString(builder, options);
+        return builder.toString();
+    }
+
+    /**
+     * Appends this message's formatted representation.
+     *
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     *
+     * @param builder the destination
+     * @param options the display options
+     */
+    @Override
+    public void toFormattedString(StringBuilder builder, PrintOptions options) {
+        if (options.identifier()) {
+            builder.append(NAME);
+            return;
+        }
+
+        if (options.compact()) {
+            builder.append(NAME).append(" { ");
+            for (int index = 0; index < fields.size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                fields.get(index).toFormattedString(builder, options);
+            }
+            builder.append(" }");
+            return;
+        }
+
+        builder.append(options.prefix()).append(NAME).append(System.lineSeparator());
+        PrintOptions nested = options.nested();
+        for (Field field : fields) {
+            builder.append(nested.prefix());
+            field.toFormattedString(builder, nested);
+            builder.append(System.lineSeparator());
+        }
+    }
+
+    @Override
+    public String toString() {
+        return toFormattedString(PrintOptions.DEFAULT);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof CancelRejectMessage message)) {
+            return false;
+        }
+        return fields.equals(message.fields);
+    }
+
+    @Override
+    public int hashCode() {
+        return fields.hashCode();
+    }
+}

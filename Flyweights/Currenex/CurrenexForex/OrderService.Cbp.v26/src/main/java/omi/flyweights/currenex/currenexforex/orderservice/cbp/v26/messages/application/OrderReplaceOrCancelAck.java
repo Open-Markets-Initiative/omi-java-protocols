@@ -1,0 +1,131 @@
+package omi.flyweights.currenex.currenexforex.orderservice.cbp.v26.messages.application;
+
+import omi.flyweights.currenex.currenexforex.orderservice.cbp.v26.enums.Status;
+import omi.flyweights.currenex.currenexforex.orderservice.cbp.v26.types.Codec;
+import omi.flyweights.currenex.currenexforex.orderservice.cbp.v26.types.Flyweight;
+import omi.flyweights.currenex.currenexforex.orderservice.cbp.v26.types.Message;
+
+/**
+ * Represents the OrderReplaceOrCancelAck message from the OrderService protocol.
+ *
+ * <p>
+ * Acknowledge replace/cancel
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class OrderReplaceOrCancelAck extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Order Replace Or Cancel Ack";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 11;
+
+    /**
+     * Where {@link #newClOrderId()} starts, from the message's start.
+     */
+    public static final int NEW_CL_ORDER_ID_OFFSET = 0;
+
+    /**
+     * Where {@link #prevClOrderId()} starts, from the message's start.
+     */
+    public static final int PREV_CL_ORDER_ID_OFFSET = 4;
+
+    /**
+     * Where {@link #status()} starts, from the message's start.
+     */
+    public static final int STATUS_OFFSET = 8;
+
+    /**
+     * Where {@link #errorCode()} starts, from the message's start.
+     */
+    public static final int ERROR_CODE_OFFSET = 9;
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public OrderReplaceOrCancelAck() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Cancel request client order ID
+     *
+     * @return the value
+     */
+    public int newClOrderId() {
+        return Codec.getIntBE(buffer, offset + NEW_CL_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Original client order ID
+     *
+     * @return the value
+     */
+    public int prevClOrderId() {
+        return Codec.getIntBE(buffer, offset + PREV_CL_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * P=Replaced,C=Cancelled,R=Rejected
+     *
+     * @return the value, or null when the protocol declares none for {@link #statusRaw()}
+     */
+    public Status status() {
+        return Status.get(statusRaw());
+    }
+
+    /**
+     * P=Replaced,C=Cancelled,R=Rejected
+     *
+     * @return the value as it was sent
+     */
+    public char statusRaw() {
+        return (char) (buffer.getByte(offset + STATUS_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Reject error code
+     *
+     * @return the value
+     */
+    public short errorCode() {
+        return Codec.getShortBE(buffer, offset + ERROR_CODE_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("newClOrderId=").append(newClOrderId());
+        builder.append(", prevClOrderId=").append(prevClOrderId());
+        Status status = status();
+        if (status == null) {
+            builder.append(", status=").append(statusRaw());
+        }
+        else {
+            builder.append(", status=").append(status.name());
+        }
+        builder.append(", errorCode=").append(errorCode());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

@@ -1,0 +1,71 @@
+# Bolsas y Mercados Españoles BME Fixed Income Order Entry BmeGate v1.6
+
+Generated Java Flyweights parser for Bme BME Fixed Income Order Entry BmeGate v1.6.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [BME Fixed Income](..).
+
+## Usage
+
+Gradle project `:flyweights-bme-bmefixedincome-orderentry-bmegate-v1-6` builds package `omi.flyweights.bme.bmefixedincome.orderentry.bmegate.v1_6`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `BusinessMessageRejectMessage` | `messages.application` |  | 83 |
+| `ExecutionPrivateInformation1LegBuyOrderEntryMessage` | `messages.application` |  | 131 |
+| `ExecutionPrivateInformation1LegSellOrderEntryMessage` | `messages.application` |  | 131 |
+| `ExecutionPrivateInformation2LegsMessage` | `messages.application` |  | 184 |
+| `HeartbeatMessage` | `messages.application` |  | 4 |
+| `IndicationOfInterestMessage` | `messages.application` |  | 35 |
+| `LogonMessage` | `messages.application` |  | 53 |
+| `LogonResponseMessage` | `messages.application` |  | 26 |
+| `LogoutResponseMessage` | `messages.application` |  | 5 |
+| `MassOrderquoteCancellationCompletionMessage` | `messages.application` |  | 19 |
+| `MassOrderquoteCancellationMessage` | `messages.application` |  | 48 |
+| `MassOrderquoteCancellationRejectMessage` | `messages.application` |  | 14 |
+| `NetworkStatusMessage` | `messages.application` |  | 5 |
+| `NewQuoteMessage` | `messages.application` |  | 34 |
+| `NewsMessage` | `messages.application` |  | 82 |
+| `OrderAndQuoteClientDataMessage` | `messages.application` |  | 64 |
+| `OrderAndQuoteClientDataParametersAckNackMessage` | `messages.application` |  | 69 |
+| `OrderCancelRejectMessage` | `messages.application` |  | 23 |
+| `OrderCancellationMarketMemberMessage` | `messages.application` |  | 24 |
+| `OrderCancellationRequestMessage` | `messages.application` |  | 12 |
+| `QuoteCancellationMarketMemberMessage` | `messages.application` |  | 24 |
+| `QuoteCancellationRequestMessage` | `messages.application` |  | 10 |
+| `QuoteModificationRequestMessage` | `messages.application` |  | 26 |
+| `QuoteStatusMessage` | `messages.application` |  | 108 |
+| `SecurityListCancellationReportMessage` | `messages.application` |  | 50 |
+| `SecurityListMessage` | `messages.application` |  | 450 |
+| `SecurityListUpdateReportMessage` | `messages.application` |  | 450 |
+| `SecurityStatusMessage` | `messages.application` |  | 59 |
+| `SimpleNewOrderMessage` | `messages.application` |  | 28 |
+| `SimpleNewOrderWithClientDataMessage` | `messages.application` |  | 84 |
+| `SimpleOrderModificationMessage` | `messages.application` |  | 27 |
+| `SimpleOrderModificationWithClientDataMessage` | `messages.application` |  | 83 |
+| `SimpleOrderStatusMessage` | `messages.application` |  | 70 |
+| `StatisticsMessage` | `messages.application` |  | 17+ |
+| `TradeTradeAmendmentOrCancellation1LegBuyPrivateInformationMessage` | `messages.application` |  | 255 |
+| `TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMessage` | `messages.application` |  | 255 |
+| `TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessage` | `messages.application` |  | 367 |
+| `TradingSessionStatusMessage` | `messages.application` |  | 15 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Reject Message: 'Msg Rejected Reference' is a Struct field, which Flyweights does not read yet
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-bme-bmefixedincome-orderentry-bmegate-v1-6:build
+```
+

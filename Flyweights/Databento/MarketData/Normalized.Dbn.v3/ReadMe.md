@@ -16,10 +16,14 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `BboMsg` | `messages.application` | `'\u00C3'` | 64 |
+| `CbboMsg` | `messages.application` | `'\u00C0'` | 64 |
+| `Cmbp1Msg` | `messages.application` | `'\u00B1'` | 64 |
 | `ErrorMsg` | `messages.application` | `'\u0015'` | 304 |
 | `ImbalanceMsg` | `messages.application` | `'\u0014'` | 96 |
 | `InstrumentDefMsg` | `messages.application` | `'\u0013'` | 504 |
 | `MboMsg` | `messages.application` | `'\u00A0'` | 40 |
+| `Mbp1Msg` | `messages.application` | `'\u0001'` | 64 |
 | `OhlcvMsg` | `messages.application` | `'\u0011'` | 40 |
 | `StatMsg` | `messages.application` | `'\u0018'` | 64 |
 | `StatusMsg` | `messages.application` | `'\u0012'` | 24 |
@@ -31,10 +35,6 @@ Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each f
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Bbo Msg: 'Bid Ask Pair' is not a field of fixed width and position, which is all Flyweights reads yet
-- Cbbo Msg: 'Consolidated Bid Ask Pair' is not a field of fixed width and position, which is all Flyweights reads yet
-- Cmbp 1 Msg: 'Consolidated Bid Ask Pair' is not a field of fixed width and position, which is all Flyweights reads yet
-- Mbp 1 Msg: 'Bid Ask Pair' is not a field of fixed width and position, which is all Flyweights reads yet
 - Mbp 10 Msg: 'Bid Ask Pair' repeats in a shape Flyweights does not read yet; it reads a list an earlier field counts
 
 ## Build

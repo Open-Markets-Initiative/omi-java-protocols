@@ -32,26 +32,26 @@ Messages are read through an Agrona `DirectBuffer` (`org.agrona:agrona:2.7.2`), 
 
 ## Messages
 
-Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`.
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message ending in a repeating group carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below, and reads its entries through a list of entry flyweights in `groups`.
 
 | Message | Package | Type | Bytes |
 | --- | --- | --- | ---: |
+| `CurrentMarketRefreshMessage` | `messages.application` | `'\u000B'` | 15+ |
+| `CurrentMarketUpdateMessage` | `messages.application` | `'\f'` | 11+ |
+| `ExpectedOpeningPriceAndSizeMessage` | `messages.application` | `'\u000F'` | 19 |
 | `MarketDataControlMessage` | `messages.application` | `'\u0019'` | 1 |
+| `MarketDataRefreshMessage` | `messages.application` | `'\u0014'` | 24+ |
+| `RecapUpdateMessage` | `messages.application` | `'\u0015'` | 19+ |
+| `SettlementValueMessage` | `messages.application` | `'\u0017'` | 10+ |
+| `SummaryMessage` | `messages.application` | `'\u0018'` | 28+ |
 
 ## Not Yet Read
 
 These messages have no flyweight yet; a decoder steps over them:
 
-- Current Market Refresh Message: an entry of 'Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
-- Current Market Update Message: an entry of 'Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
-- Expected Opening Price And Size Message: 'Eop' is not a field of fixed width and position, which is all Flyweights reads yet
 - Index Value Message: 'Symbol' is not a field of fixed width and position, which is all Flyweights reads yet
-- Market Data Refresh Message: 'Prev Close Px' is not a field of fixed width and position, which is all Flyweights reads yet
-- Recap Update Message: 'Prev Close Px' is not a field of fixed width and position, which is all Flyweights reads yet
 - Security Definition Message: 'Security Type' is not a field of fixed width and position, which is all Flyweights reads yet
-- Settlement Value Message: an entry of 'Settlement Value Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
-- Summary Message: 'Net Chg Prev Day' is not a field of fixed width and position, which is all Flyweights reads yet
-- Ticker Message: an entry of 'Ticker Md Entry' holds a member Flyweights does not read: 'Md Entry Px' is not a field of fixed width and position, which is all Flyweights reads yet
+- Ticker Message: an entry of 'Ticker Md Entry' holds a member Flyweights does not read: 'Trade Condition' is not a field of fixed width and position, which is all Flyweights reads yet
 
 ## Build
 

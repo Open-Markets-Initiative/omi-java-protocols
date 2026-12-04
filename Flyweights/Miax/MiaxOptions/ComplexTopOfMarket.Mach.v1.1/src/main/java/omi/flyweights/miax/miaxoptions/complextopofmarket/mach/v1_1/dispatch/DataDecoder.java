@@ -1,5 +1,6 @@
 package omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.dispatch;
 
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.CompactComplexDoubleSidedTopOfMarketMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.CompactComplexTopOfMarketBidMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.CompactComplexTopOfMarketOfferMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.ComplexStrategyDefinitionMessage;
@@ -7,6 +8,7 @@ import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.app
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.SystemStateMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.SystemTimeMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.UnderlyingTradingStatusMessage;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.WideComplexDoubleSidedTopOfMarketMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.WideComplexTopOfMarketBidMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.messages.application.WideComplexTopOfMarketOfferMessage;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_1.types.Message;
@@ -33,6 +35,10 @@ public final class DataDecoder {
     private final WideComplexTopOfMarketBidMessage wideComplexTopOfMarketBidMessage = new WideComplexTopOfMarketBidMessage();
 
     private final WideComplexTopOfMarketOfferMessage wideComplexTopOfMarketOfferMessage = new WideComplexTopOfMarketOfferMessage();
+
+    private final CompactComplexDoubleSidedTopOfMarketMessage compactComplexDoubleSidedTopOfMarketMessage = new CompactComplexDoubleSidedTopOfMarketMessage();
+
+    private final WideComplexDoubleSidedTopOfMarketMessage wideComplexDoubleSidedTopOfMarketMessage = new WideComplexDoubleSidedTopOfMarketMessage();
 
     private final StrategyTradeMessage strategyTradeMessage = new StrategyTradeMessage();
 
@@ -77,6 +83,12 @@ public final class DataDecoder {
             case 'f':
                 wideComplexTopOfMarketOfferMessage.wrap(buffer, offset, end);
                 return wideComplexTopOfMarketOfferMessage;
+            case 'm':
+                compactComplexDoubleSidedTopOfMarketMessage.wrap(buffer, offset, end);
+                return compactComplexDoubleSidedTopOfMarketMessage;
+            case 'w':
+                wideComplexDoubleSidedTopOfMarketMessage.wrap(buffer, offset, end);
+                return wideComplexDoubleSidedTopOfMarketMessage;
             case 't':
                 strategyTradeMessage.wrap(buffer, offset, end);
                 return strategyTradeMessage;
