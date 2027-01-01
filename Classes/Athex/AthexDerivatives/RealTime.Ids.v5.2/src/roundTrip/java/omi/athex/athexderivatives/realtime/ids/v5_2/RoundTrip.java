@@ -39,7 +39,7 @@ public final class RoundTrip {
         check(CancelledOrderMessage::new);
         check(CancelledTradeMessage::new);
         check(ClosingPriceMessage::new);
-        checkGrouped(ControlMessage::new, RoundTrip::wire1, true, false, false, 8, 0);
+        checkGrouped(ControlMessage::new, RoundTrip::wire1, true, false, false, 8, 2);
         checkGrouped(ExchangeNotificationsMessage::new, RoundTrip::wire2, true, true, true, 1, 0);
         check(HighLowLimitModificationMessage::new);
         check(IndexMessage::new);

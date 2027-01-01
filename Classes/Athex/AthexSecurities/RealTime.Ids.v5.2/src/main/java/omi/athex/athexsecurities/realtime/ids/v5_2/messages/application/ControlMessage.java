@@ -41,6 +41,11 @@ public final class ControlMessage implements Message {
     public static final boolean RUNS_TO_END = true;
 
     /**
+     * How many of the bytes it is given this message leaves after itself, which its frame holds next.
+     */
+    public static final int LEAVES_AT_END = 2;
+
+    /**
      * This message's declared name.
      */
     public static final String NAME = "Control Message";
@@ -152,7 +157,7 @@ public final class ControlMessage implements Message {
             controlMessageText = controlMessageTextSelected.get();
         } else {
             UnknownMessage controlMessageTextUnknown = new UnknownMessage();
-            if (!controlMessageTextUnknown.parseFrom(data, cursor, end)) {
+            if (!controlMessageTextUnknown.parseFrom(data, cursor, end - 2)) {
                 return false;
             }
             controlMessageText = controlMessageTextUnknown;

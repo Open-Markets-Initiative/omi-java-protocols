@@ -140,8 +140,6 @@ public final class QuoteExecutionReport extends Flyweight implements Message {
      * where the one before it ends. Wrapping the message finds them, so its getters read each where it lies.
      *
      * @return its length in bytes; one past the bytes it was given when it does not fit them
-     * @throws DecodeException when a group counts its entries below zero or states them narrower than this library reads,
-     *     or a field states a width below zero
      */
     @Override
     public int byteLength() {
