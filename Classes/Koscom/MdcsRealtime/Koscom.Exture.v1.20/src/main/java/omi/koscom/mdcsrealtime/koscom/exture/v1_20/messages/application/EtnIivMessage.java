@@ -45,7 +45,7 @@ public final class EtnIivMessage implements Message {
     private final IsinField isin = new IsinField();
 
     /**
-     * HHMMSS:During Market hours JUNJJJ:Market Closure.
+     * Calculation time as HHMMSS, or a session code.
      */
     private final HoursField hours = new HoursField();
 
@@ -83,7 +83,7 @@ public final class EtnIivMessage implements Message {
     }
 
     /**
-     * HHMMSS:During Market hours JUNJJJ:Market Closure.
+     * Calculation time as HHMMSS, or a session code.
      *
      * @return the Hours field
      */

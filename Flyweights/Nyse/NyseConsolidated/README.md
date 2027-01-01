@@ -8,8 +8,8 @@ A division of [New York Stock Exchange](..).
 | [Protocol][Omi.Nyse.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Nyse.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [Bqt][Nyse.NyseConsolidated.Bqt] | [Xdp][Omi.Encoding.Xdp] | [2.4.a][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.a.Parser] | 3/5/2026 | 8,188 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.a.Url] - [pdf][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.a.Pdf] |
-| [Bqt][Nyse.NyseConsolidated.Bqt] | [Xdp][Omi.Encoding.Xdp] | [2.4.b][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Parser] | 7/30/2026 | 8,188 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Url] - [pdf][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Pdf] |
-| [Bqt][Nyse.NyseConsolidated.Bqt] | [Xdp][Omi.Encoding.Xdp] | [2.4.c][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Parser] | 10/14/2026 | 8,188 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Url] - [pdf][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Pdf] |
+| [Bqt][Nyse.NyseConsolidated.Bqt] | [Xdp][Omi.Encoding.Xdp] | [2.4.b][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Parser] | 7/30/2026 | 8,283 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Url] - [pdf][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.b.Pdf] |
+| [Bqt][Nyse.NyseConsolidated.Bqt] | [Xdp][Omi.Encoding.Xdp] | [2.4.c][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Parser] | 10/14/2026 | 8,283 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Url] - [pdf][Nyse.NyseConsolidated.Bqt.Xdp.v2.4.c.Pdf] |
 
 
 

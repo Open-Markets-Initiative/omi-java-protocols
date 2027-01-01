@@ -1655,6 +1655,7 @@ nasdaq-nsmequities-lastsale-asciiitch-v2-0-2013 Classes/Nasdaq/NsmEquities/LastS
 nasdaq-nsmequities-lastsale-itch-v2-1-2015 Classes/Nasdaq/NsmEquities/LastSale.Itch.v2.1.2015
 nasdaq-nsmequities-lastsale-itch-v3-0-2025 Classes/Nasdaq/NsmEquities/LastSale.Itch.v3.0.2025
 nasdaq-nsmequities-lastsale-itch-v4-0-2026 Classes/Nasdaq/NsmEquities/LastSale.Itch.v4.0.2026
+nasdaq-nsmequities-lastsale-itch-v5-0 Classes/Nasdaq/NsmEquities/LastSale.Itch.v5.0
 nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v1-0-2010 Classes/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v1.0.2010
 nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v1-2-2013 Classes/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v1.2.2013
 nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v2-0-2013 Classes/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v2.0.2013
@@ -1664,6 +1665,7 @@ nasdaq-nsmequities-lastsaletrftradesfilterview-asciiitch-v1-0-2010 Classes/Nasda
 nasdaq-nsmequities-lastsaletrftradesfilterview-asciiitch-v2-0-2013 Classes/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.AsciiItch.v2.0.2013
 nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v3-0-2024 Classes/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v3.0.2024
 nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v4-0-2026 Classes/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v4.0.2026
+nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v5-0 Classes/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v5.0
 nasdaq-nsmequities-level2-itch-v2-0-2026 Classes/Nasdaq/NsmEquities/Level2.Itch.v2.0.2026
 nasdaq-nsmequities-matchview-asciiitch-v1-0 Classes/Nasdaq/NsmEquities/MatchView.AsciiItch.v1.0
 nasdaq-nsmequities-matchview-asciiitch-v1-1 Classes/Nasdaq/NsmEquities/MatchView.AsciiItch.v1.1
@@ -1724,6 +1726,7 @@ nasdaq-nsmequities-totalview-itch-v5-0-2022 Classes/Nasdaq/NsmEquities/TotalView
 nasdaq-nsmequities-totalview-itch-v5-0-2023 Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2023
 nasdaq-nsmequities-totalview-itch-v5-0-2026 Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2026
 nasdaq-nsmequities-totalview-itch-v5-2 Classes/Nasdaq/NsmEquities/TotalView.Itch.v5.2
+nasdaq-nsmequities-totalviewplus-glimpse-v1-0 Classes/Nasdaq/NsmEquities/TotalViewPlus.Glimpse.v1.0
 nasdaq-nsmequities-totalviewplus-itch-v1-0 Classes/Nasdaq/NsmEquities/TotalViewPlus.Itch.v1.0
 nasdaq-ntxequities-bbo-itch-v2-1 Classes/Nasdaq/NtxEquities/Bbo.Itch.v2.1
 nasdaq-ntxequities-bbo-itch-v2-1-2026 Classes/Nasdaq/NtxEquities/Bbo.Itch.v2.1.2026
@@ -3958,6 +3961,7 @@ flyweights-nasdaq-nsmequities-lastsale-asciiitch-v2-0-2013 Flyweights/Nasdaq/Nsm
 flyweights-nasdaq-nsmequities-lastsale-itch-v2-1-2015 Flyweights/Nasdaq/NsmEquities/LastSale.Itch.v2.1.2015
 flyweights-nasdaq-nsmequities-lastsale-itch-v3-0-2025 Flyweights/Nasdaq/NsmEquities/LastSale.Itch.v3.0.2025
 flyweights-nasdaq-nsmequities-lastsale-itch-v4-0-2026 Flyweights/Nasdaq/NsmEquities/LastSale.Itch.v4.0.2026
+flyweights-nasdaq-nsmequities-lastsale-itch-v5-0 Flyweights/Nasdaq/NsmEquities/LastSale.Itch.v5.0
 flyweights-nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v1-0-2010 Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v1.0.2010
 flyweights-nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v1-2-2013 Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v1.2.2013
 flyweights-nasdaq-nsmequities-lastsaletradesfilterview-asciiitch-v2-0-2013 Flyweights/Nasdaq/NsmEquities/LastSaleTradesFilterView.AsciiItch.v2.0.2013
@@ -3967,6 +3971,7 @@ flyweights-nasdaq-nsmequities-lastsaletrftradesfilterview-asciiitch-v1-0-2010 Fl
 flyweights-nasdaq-nsmequities-lastsaletrftradesfilterview-asciiitch-v2-0-2013 Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.AsciiItch.v2.0.2013
 flyweights-nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v3-0-2024 Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v3.0.2024
 flyweights-nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v4-0-2026 Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v4.0.2026
+flyweights-nasdaq-nsmequities-lastsaletrftradesfilterview-itch-v5-0 Flyweights/Nasdaq/NsmEquities/LastSaleTrfTradesFilterView.Itch.v5.0
 flyweights-nasdaq-nsmequities-level2-itch-v2-0-2026 Flyweights/Nasdaq/NsmEquities/Level2.Itch.v2.0.2026
 flyweights-nasdaq-nsmequities-matchview-asciiitch-v1-0 Flyweights/Nasdaq/NsmEquities/MatchView.AsciiItch.v1.0
 flyweights-nasdaq-nsmequities-matchview-asciiitch-v1-1 Flyweights/Nasdaq/NsmEquities/MatchView.AsciiItch.v1.1
@@ -4027,6 +4032,7 @@ flyweights-nasdaq-nsmequities-totalview-itch-v5-0-2022 Flyweights/Nasdaq/NsmEqui
 flyweights-nasdaq-nsmequities-totalview-itch-v5-0-2023 Flyweights/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2023
 flyweights-nasdaq-nsmequities-totalview-itch-v5-0-2026 Flyweights/Nasdaq/NsmEquities/TotalView.Itch.v5.0.2026
 flyweights-nasdaq-nsmequities-totalview-itch-v5-2 Flyweights/Nasdaq/NsmEquities/TotalView.Itch.v5.2
+flyweights-nasdaq-nsmequities-totalviewplus-glimpse-v1-0 Flyweights/Nasdaq/NsmEquities/TotalViewPlus.Glimpse.v1.0
 flyweights-nasdaq-nsmequities-totalviewplus-itch-v1-0 Flyweights/Nasdaq/NsmEquities/TotalViewPlus.Itch.v1.0
 flyweights-nasdaq-ntxequities-bbo-itch-v2-1 Flyweights/Nasdaq/NtxEquities/Bbo.Itch.v2.1
 flyweights-nasdaq-ntxequities-bbo-itch-v2-1-2026 Flyweights/Nasdaq/NtxEquities/Bbo.Itch.v2.1.2026

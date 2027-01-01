@@ -57,7 +57,12 @@ public enum MarketCategory {
     /**
      * Not Available
      */
-    NOT_AVAILABLE(' ', "Not Available");
+    NOT_AVAILABLE(' ', "Not Available"),
+
+    /**
+     * Texas Stock Exchange
+     */
+    TEXAS_STOCK_EXCHANGE('F', "Texas Stock Exchange");
 
     private final char wire;
 
@@ -104,6 +109,7 @@ public enum MarketCategory {
             case 'Z' -> Optional.of(BATS_Z);
             case 'V' -> Optional.of(INVESTORS_EXCHANGE);
             case ' ' -> Optional.of(NOT_AVAILABLE);
+            case 'F' -> Optional.of(TEXAS_STOCK_EXCHANGE);
             default -> Optional.empty();
         };
     }

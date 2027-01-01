@@ -53,6 +53,11 @@ public enum MarketCategory {
     INVESTORS_EXCHANGE('V'),
 
     /**
+     * Texas Stock Exchange
+     */
+    TEXAS_STOCK_EXCHANGE('F'),
+
+    /**
      * Not Available
      */
     NOT_AVAILABLE(' ');

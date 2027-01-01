@@ -50,6 +50,11 @@ public enum SecurityStatus {
     BEGIN_ACCEPTING_ORDERS('B', "Begin Accepting Orders"),
 
     /**
+     * Overnight Session
+     */
+    OVERNIGHT_SESSION('N', "Overnight Session"),
+
+    /**
      * Early Session
      */
     EARLY_SESSION('E', "Early Session"),
@@ -122,6 +127,7 @@ public enum SecurityStatus {
             case 'D' -> Optional.of(SHORT_SALE_RESTRICTION_DEACTIVATED);
             case 'P' -> Optional.of(PRE_OPENING);
             case 'B' -> Optional.of(BEGIN_ACCEPTING_ORDERS);
+            case 'N' -> Optional.of(OVERNIGHT_SESSION);
             case 'E' -> Optional.of(EARLY_SESSION);
             case 'O' -> Optional.of(CORE_SESSION);
             case 'L' -> Optional.of(LATE_SESSION_NON_NYSE_ONLY);

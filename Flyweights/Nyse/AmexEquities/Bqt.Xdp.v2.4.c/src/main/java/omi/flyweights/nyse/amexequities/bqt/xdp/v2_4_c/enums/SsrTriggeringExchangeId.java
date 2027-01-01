@@ -13,9 +13,9 @@ public enum SsrTriggeringExchangeId {
     NYSE_AMERICAN('A'),
 
     /**
-     * Nasdaq Omx Bx
+     * Nasdaq Omx Tx
      */
-    NASDAQ_OMX_BX('B'),
+    NASDAQ_OMX_TX('B'),
 
     /**
      * Nyse National
@@ -28,14 +28,19 @@ public enum SsrTriggeringExchangeId {
     FINRA('D'),
 
     /**
+     * Txse
+     */
+    TXSE('F'),
+
+    /**
      * 24 X
      */
     N2_4X('G'),
 
     /**
-     * Miami Pearl
+     * Miax Pearl
      */
-    MIAMI_PEARL('H'),
+    MIAX_PEARL('H'),
 
     /**
      * Nasdaq Ise

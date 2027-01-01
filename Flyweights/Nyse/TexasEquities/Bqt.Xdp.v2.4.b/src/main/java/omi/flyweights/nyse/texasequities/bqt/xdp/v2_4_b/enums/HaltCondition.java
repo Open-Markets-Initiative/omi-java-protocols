@@ -38,9 +38,9 @@ public enum HaltCondition {
     EQUIPMENT_CHANGEOVER('X'),
 
     /**
-     * Additional Information Requested
+     * Sip Outage Material Sip Latency Or Extraordinary Market Activity
      */
-    ADDITIONAL_INFORMATION_REQUESTED('A'),
+    SIP_OUTAGE_MATERIAL_SIP_LATENCY_OR_EXTRAORDINARY_MARKET_ACTIVITY('A'),
 
     /**
      * Regulatory Concern
@@ -53,9 +53,9 @@ public enum HaltCondition {
     MERGER_EFFECTIVE('E'),
 
     /**
-     * Etf Component Prices Not Available
+     * Etf Iiv Etf Component Prices Not Available
      */
-    ETF_COMPONENT_PRICES_NOT_AVAILABLE('F'),
+    ETF_IIV_ETF_COMPONENT_PRICES_NOT_AVAILABLE('F'),
 
     /**
      * Corporate Action
@@ -68,14 +68,14 @@ public enum HaltCondition {
     NEW_SECURITY_OFFERING('O'),
 
     /**
-     * Intraday Indicative Value Not Available
+     * Primary Listing Exchange Discretionary Halt
      */
-    INTRADAY_INDICATIVE_VALUE_NOT_AVAILABLE('V'),
+    PRIMARY_LISTING_EXCHANGE_DISCRETIONARY_HALT('V'),
 
     /**
-     * Suspend
+     * Suspend Operational Halt
      */
-    SUSPEND('6'),
+    SUSPEND_OPERATIONAL_HALT('6'),
 
     /**
      * Market Wide Circuit Breaker Halt Level 1

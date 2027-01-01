@@ -8,14 +8,14 @@ package omi.flyweights.nasdaq.nsmequities.totalviewplus.itch.v1_0.enums;
 public enum MarketSessionIndicator {
 
     /**
-     * Nasdaq Extended Session (9:00 PM to 4:00 AM ET)
+     * Nasdaq 9PM - 4AM ET Session
      */
-    NASDAQ_EXTENDED_SESSION((short) 1),
+    NASDAQ_9_PM_4_AM_ET_SESSION((short) 1),
 
     /**
-     * Nasdaq Core Session (4:00 AM to 8:00 PM ET)
+     * Nasdaq 4AM - 8PM ET Session
      */
-    NASDAQ_CORE_SESSION((short) 2),
+    NASDAQ_4_AM_8_PM_ET_SESSION((short) 2),
 
     /**
      * Nasdaq Texas (7:00 AM to 7:00 PM ET)

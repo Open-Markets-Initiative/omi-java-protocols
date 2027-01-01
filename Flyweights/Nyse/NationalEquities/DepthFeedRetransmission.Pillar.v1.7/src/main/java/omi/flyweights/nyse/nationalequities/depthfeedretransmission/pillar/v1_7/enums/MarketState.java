@@ -13,6 +13,11 @@ public enum MarketState {
     PRE_OPENING('P'),
 
     /**
+     * Overnight Session
+     */
+    OVERNIGHT_SESSION('N'),
+
+    /**
      * Early Session
      */
     EARLY_SESSION('E'),

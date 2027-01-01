@@ -10,7 +10,7 @@ import omi.koscom.mdcsrealtime.bonda.exture.v2_020.types.FieldKind;
 import omi.koscom.mdcsrealtime.bonda.exture.v2_020.types.PrintOptions;
 
 /**
- * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ. End of the off-hours session: EXTJJJ.
+ * Index calculation time as HHMMSS, or a session code.
  *
  * <p>A time of day spelled in 6 ASCII characters as HHMMSS. The bytes re-encode as they arrived.</p>
  */

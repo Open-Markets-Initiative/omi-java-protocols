@@ -10,7 +10,7 @@ import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.FieldKind;
 import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.PrintOptions;
 
 /**
- * HHMMSS:During Market hours JUNJJJ:Market Closure.
+ * Calculation time as HHMMSS, or a session code.
  *
  * <p>A time of day spelled in 6 ASCII characters as HHMMSS. The bytes re-encode as they arrived.</p>
  */

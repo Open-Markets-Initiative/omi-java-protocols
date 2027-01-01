@@ -3,6 +3,7 @@ package omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.messages.application;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.ExchangeCode;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.MarketId;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.PriceResolution;
+import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.PriceScaleCode;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.RoundLot;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.enums.SecurityType;
 import omi.flyweights.nyse.texasequities.bqt.xdp.v2_4_b.types.Codec;
@@ -188,9 +189,18 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
     /**
      * Specifies placement of the decimal point in price fields for this security.
      *
-     * @return the value
+     * @return the value, or null when the protocol declares none for {@link #priceScaleCodeRaw()}
      */
-    public short priceScaleCode() {
+    public PriceScaleCode priceScaleCode() {
+        return PriceScaleCode.get(priceScaleCodeRaw());
+    }
+
+    /**
+     * Specifies placement of the decimal point in price fields for this security.
+     *
+     * @return the value as it was sent
+     */
+    public short priceScaleCodeRaw() {
         return (short) (buffer.getByte(offset + PRICE_SCALE_CODE_OFFSET) & 0xFF);
     }
 
@@ -313,7 +323,13 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
         else {
             builder.append(", exchangeCode=").append(exchangeCode.name());
         }
-        builder.append(", priceScaleCode=").append(priceScaleCode());
+        PriceScaleCode priceScaleCode = priceScaleCode();
+        if (priceScaleCode == null) {
+            builder.append(", priceScaleCode=").append(priceScaleCodeRaw());
+        }
+        else {
+            builder.append(", priceScaleCode=").append(priceScaleCode.name());
+        }
         SecurityType securityType = securityType();
         if (securityType == null) {
             builder.append(", securityType=").append(securityTypeRaw());

@@ -139,7 +139,7 @@ public final class MkfIndexMessage extends Flyweight implements Message {
     }
 
     /**
-     * During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.
+     * Calculation time as HHMMSS, or a session code.
      *
      * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */

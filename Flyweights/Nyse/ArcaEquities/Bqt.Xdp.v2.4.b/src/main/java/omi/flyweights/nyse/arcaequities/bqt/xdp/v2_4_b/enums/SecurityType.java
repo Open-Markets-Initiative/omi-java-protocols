@@ -8,9 +8,9 @@ package omi.flyweights.nyse.arcaequities.bqt.xdp.v2_4_b.enums;
 public enum SecurityType {
 
     /**
-     * Adr
+     * American Depositary Receipts
      */
-    ADR('A'),
+    AMERICAN_DEPOSITARY_RECEIPTS('A'),
 
     /**
      * Common Stock
@@ -23,9 +23,9 @@ public enum SecurityType {
     DEBENTURES('D'),
 
     /**
-     * Etf
+     * Exchange Traded Funds
      */
-    ETF('E'),
+    EXCHANGE_TRADED_FUNDS('E'),
 
     /**
      * Foreign
@@ -33,9 +33,9 @@ public enum SecurityType {
     FOREIGN('F'),
 
     /**
-     * Us Depositary Shares
+     * American Depositary Shares
      */
-    US_DEPOSITARY_SHARES('H'),
+    AMERICAN_DEPOSITARY_SHARES('H'),
 
     /**
      * Units
@@ -48,9 +48,9 @@ public enum SecurityType {
     INDEX_LINKED_NOTES('L'),
 
     /**
-     * Miscliquid Trust
+     * Other Blank
      */
-    MISCLIQUID_TRUST('M'),
+    OTHER_BLANK('M'),
 
     /**
      * Ordinary Shares
@@ -68,9 +68,9 @@ public enum SecurityType {
     RIGHTS('R'),
 
     /**
-     * Shares Of Beneficiary Interest
+     * Shares Of Beneficial Interest
      */
-    SHARES_OF_BENEFICIARY_INTEREST('S'),
+    SHARES_OF_BENEFICIAL_INTEREST('S'),
 
     /**
      * Test
@@ -83,9 +83,9 @@ public enum SecurityType {
     CLOSED_END_FUND('U'),
 
     /**
-     * Warrant
+     * Warrants
      */
-    WARRANT('W');
+    WARRANTS('W');
 
     private static final SecurityType[] BY_WIRE = new SecurityType[256];
 

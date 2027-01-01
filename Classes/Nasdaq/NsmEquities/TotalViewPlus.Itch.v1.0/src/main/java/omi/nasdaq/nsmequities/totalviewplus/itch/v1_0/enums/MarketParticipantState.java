@@ -15,11 +15,6 @@ public enum MarketParticipantState {
     ACTIVE('A', "Active"),
 
     /**
-     * Excused/Withdrawn
-     */
-    EXCUSED('E', "Excused/Withdrawn"),
-
-    /**
      * Withdrawn
      */
     WITHDRAWN('W', "Withdrawn"),
@@ -70,7 +65,6 @@ public enum MarketParticipantState {
     public static Optional<MarketParticipantState> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(ACTIVE);
-            case 'E' -> Optional.of(EXCUSED);
             case 'W' -> Optional.of(WITHDRAWN);
             case 'S' -> Optional.of(SUSPENDED);
             case 'D' -> Optional.of(DELETED);

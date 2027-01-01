@@ -13,11 +13,6 @@ public enum MarketParticipantState {
     ACTIVE('A'),
 
     /**
-     * Excused/Withdrawn
-     */
-    EXCUSED('E'),
-
-    /**
      * Withdrawn
      */
     WITHDRAWN('W'),

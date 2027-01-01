@@ -7,7 +7,7 @@ A division of [Athens Exchange Group](..).
 
 | [Protocol][Omi.Athex.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Athex.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [RealTime][Athex.AthexSecurities.RealTime] | [Ids][Omi.Encoding.Ids] | [5.2][Athex.AthexSecurities.RealTime.Ids.v5.2.Parser] | 11/1/2019 | 21,030 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Athex.AthexSecurities.RealTime.Ids.v5.2.Url] - [pdf][Athex.AthexSecurities.RealTime.Ids.v5.2.Pdf] |
+| [RealTime][Athex.AthexSecurities.RealTime] | [Ids][Omi.Encoding.Ids] | [5.2][Athex.AthexSecurities.RealTime.Ids.v5.2.Parser] | 11/1/2019 | 21,035 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Athex.AthexSecurities.RealTime.Ids.v5.2.Url] - [pdf][Athex.AthexSecurities.RealTime.Ids.v5.2.Pdf] |
 | [Relaxed][Athex.AthexSecurities.Relaxed] | [Ids][Omi.Encoding.Ids] | [5.2][Athex.AthexSecurities.Relaxed.Ids.v5.2.Parser] | 11/1/2019 | 10,843 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Athex.AthexSecurities.Relaxed.Ids.v5.2.Url] - [pdf][Athex.AthexSecurities.Relaxed.Ids.v5.2.Pdf] |
 
 

@@ -48,6 +48,11 @@ public enum SecurityStatus {
     BEGIN_ACCEPTING_ORDERS('B'),
 
     /**
+     * Overnight Session
+     */
+    OVERNIGHT_SESSION('N'),
+
+    /**
      * Early Session
      */
     EARLY_SESSION('E'),

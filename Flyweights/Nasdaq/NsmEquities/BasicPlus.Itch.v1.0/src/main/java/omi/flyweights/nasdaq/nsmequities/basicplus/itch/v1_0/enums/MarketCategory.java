@@ -55,7 +55,12 @@ public enum MarketCategory {
     /**
      * Not Available
      */
-    NOT_AVAILABLE(' ');
+    NOT_AVAILABLE(' '),
+
+    /**
+     * Texas Stock Exchange
+     */
+    TEXAS_STOCK_EXCHANGE('F');
 
     private static final MarketCategory[] BY_WIRE = new MarketCategory[256];
 

@@ -13,6 +13,11 @@ public enum ExchangeCode {
     NYSE_AMERICAN('A'),
 
     /**
+     * Txse
+     */
+    TXSE('F'),
+
+    /**
      * Ltse
      */
     LTSE('L'),

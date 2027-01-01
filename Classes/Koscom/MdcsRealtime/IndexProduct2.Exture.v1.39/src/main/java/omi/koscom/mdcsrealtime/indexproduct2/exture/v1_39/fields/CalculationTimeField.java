@@ -10,7 +10,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ.
+ * Index calculation time as HHMMSS, or a session code.
  *
  * <p>A time of day spelled in 6 ASCII characters as HHMMSS. The bytes re-encode as they arrived.</p>
  */

@@ -54,7 +54,7 @@ public final class KisIndexMessage implements Message {
     private final IsinField isin = new IsinField();
 
     /**
-     * During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.
+     * Calculation time as HHMMSS, or a session code.
      */
     private final TimeField time = new TimeField();
 
@@ -116,7 +116,7 @@ public final class KisIndexMessage implements Message {
     }
 
     /**
-     * During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.
+     * Calculation time as HHMMSS, or a session code.
      *
      * @return the Time field
      */

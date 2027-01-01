@@ -18,9 +18,9 @@ public enum SecurityStatus {
     RESUME('5'),
 
     /**
-     * Suspend
+     * Suspend Operational Halt
      */
-    SUSPEND('6'),
+    SUSPEND_OPERATIONAL_HALT('6'),
 
     /**
      * Short Sale Restriction Activated Day 1
@@ -46,6 +46,11 @@ public enum SecurityStatus {
      * Begin Accepting Orders
      */
     BEGIN_ACCEPTING_ORDERS('B'),
+
+    /**
+     * Overnight Session
+     */
+    OVERNIGHT_SESSION('N'),
 
     /**
      * Early Session

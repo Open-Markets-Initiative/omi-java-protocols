@@ -20,9 +20,9 @@ public enum SecurityStatus {
     RESUME('5', "Resume"),
 
     /**
-     * Suspend
+     * Suspend Operational Halt
      */
-    SUSPEND('6', "Suspend"),
+    SUSPEND_OPERATIONAL_HALT('6', "Suspend Operational Halt"),
 
     /**
      * Short Sale Restriction Activated Day 1
@@ -48,6 +48,11 @@ public enum SecurityStatus {
      * Begin Accepting Orders
      */
     BEGIN_ACCEPTING_ORDERS('B', "Begin Accepting Orders"),
+
+    /**
+     * Overnight Session
+     */
+    OVERNIGHT_SESSION('N', "Overnight Session"),
 
     /**
      * Early Session
@@ -116,12 +121,13 @@ public enum SecurityStatus {
         return switch (wire) {
             case '4' -> Optional.of(TRADING_HALT);
             case '5' -> Optional.of(RESUME);
-            case '6' -> Optional.of(SUSPEND);
+            case '6' -> Optional.of(SUSPEND_OPERATIONAL_HALT);
             case 'A' -> Optional.of(SHORT_SALE_RESTRICTION_ACTIVATED_DAY_1);
             case 'C' -> Optional.of(SHORT_SALE_RESTRICTION_CONTINUED_DAY_2);
             case 'D' -> Optional.of(SHORT_SALE_RESTRICTION_DEACTIVATED);
             case 'P' -> Optional.of(PRE_OPENING);
             case 'B' -> Optional.of(BEGIN_ACCEPTING_ORDERS);
+            case 'N' -> Optional.of(OVERNIGHT_SESSION);
             case 'E' -> Optional.of(EARLY_SESSION);
             case 'O' -> Optional.of(CORE_SESSION);
             case 'L' -> Optional.of(LATE_SESSION_NON_NYSE_ONLY);

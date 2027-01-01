@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum SecurityType {
 
     /**
-     * Adr
+     * American Depositary Receipts
      */
-    ADR('A', "Adr"),
+    AMERICAN_DEPOSITARY_RECEIPTS('A', "American Depositary Receipts"),
 
     /**
      * Common Stock
@@ -25,9 +25,9 @@ public enum SecurityType {
     DEBENTURES('D', "Debentures"),
 
     /**
-     * Etf
+     * Exchange Traded Funds
      */
-    ETF('E', "Etf"),
+    EXCHANGE_TRADED_FUNDS('E', "Exchange Traded Funds"),
 
     /**
      * Foreign
@@ -35,9 +35,9 @@ public enum SecurityType {
     FOREIGN('F', "Foreign"),
 
     /**
-     * Us Depositary Shares
+     * American Depositary Shares
      */
-    US_DEPOSITARY_SHARES('H', "Us Depositary Shares"),
+    AMERICAN_DEPOSITARY_SHARES('H', "American Depositary Shares"),
 
     /**
      * Units
@@ -50,9 +50,9 @@ public enum SecurityType {
     INDEX_LINKED_NOTES('L', "Index Linked Notes"),
 
     /**
-     * Miscliquid Trust
+     * Other Blank
      */
-    MISCLIQUID_TRUST('M', "Miscliquid Trust"),
+    OTHER_BLANK('M', "Other Blank"),
 
     /**
      * Ordinary Shares
@@ -70,9 +70,9 @@ public enum SecurityType {
     RIGHTS('R', "Rights"),
 
     /**
-     * Shares Of Beneficiary Interest
+     * Shares Of Beneficial Interest
      */
-    SHARES_OF_BENEFICIARY_INTEREST('S', "Shares Of Beneficiary Interest"),
+    SHARES_OF_BENEFICIAL_INTEREST('S', "Shares Of Beneficial Interest"),
 
     /**
      * Test
@@ -85,9 +85,9 @@ public enum SecurityType {
     CLOSED_END_FUND('U', "Closed End Fund"),
 
     /**
-     * Warrant
+     * Warrants
      */
-    WARRANT('W', "Warrant");
+    WARRANTS('W', "Warrants");
 
     private final char wire;
 
@@ -124,22 +124,22 @@ public enum SecurityType {
      */
     public static Optional<SecurityType> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(ADR);
+            case 'A' -> Optional.of(AMERICAN_DEPOSITARY_RECEIPTS);
             case 'C' -> Optional.of(COMMON_STOCK);
             case 'D' -> Optional.of(DEBENTURES);
-            case 'E' -> Optional.of(ETF);
+            case 'E' -> Optional.of(EXCHANGE_TRADED_FUNDS);
             case 'F' -> Optional.of(FOREIGN);
-            case 'H' -> Optional.of(US_DEPOSITARY_SHARES);
+            case 'H' -> Optional.of(AMERICAN_DEPOSITARY_SHARES);
             case 'I' -> Optional.of(UNITS);
             case 'L' -> Optional.of(INDEX_LINKED_NOTES);
-            case 'M' -> Optional.of(MISCLIQUID_TRUST);
+            case 'M' -> Optional.of(OTHER_BLANK);
             case 'O' -> Optional.of(ORDINARY_SHARES);
             case 'P' -> Optional.of(PREFERRED_STOCK);
             case 'R' -> Optional.of(RIGHTS);
-            case 'S' -> Optional.of(SHARES_OF_BENEFICIARY_INTEREST);
+            case 'S' -> Optional.of(SHARES_OF_BENEFICIAL_INTEREST);
             case 'T' -> Optional.of(TEST);
             case 'U' -> Optional.of(CLOSED_END_FUND);
-            case 'W' -> Optional.of(WARRANT);
+            case 'W' -> Optional.of(WARRANTS);
             default -> Optional.empty();
         };
     }

@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum MarketSessionIndicator {
 
     /**
-     * Nasdaq Extended Session (9:00 PM to 4:00 AM ET)
+     * Nasdaq 9PM - 4AM ET Session
      */
-    NASDAQ_EXTENDED_SESSION((short) 1, "Nasdaq Extended Session (9:00 PM to 4:00 AM ET)"),
+    NASDAQ_9_PM_4_AM_ET_SESSION((short) 1, "Nasdaq 9PM - 4AM ET Session"),
 
     /**
-     * Nasdaq Core Session (4:00 AM to 8:00 PM ET)
+     * Nasdaq 4AM - 8PM ET Session
      */
-    NASDAQ_CORE_SESSION((short) 2, "Nasdaq Core Session (4:00 AM to 8:00 PM ET)"),
+    NASDAQ_4_AM_8_PM_ET_SESSION((short) 2, "Nasdaq 4AM - 8PM ET Session"),
 
     /**
      * Nasdaq Texas (7:00 AM to 7:00 PM ET)
@@ -69,8 +69,8 @@ public enum MarketSessionIndicator {
      */
     public static Optional<MarketSessionIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(NASDAQ_EXTENDED_SESSION);
-            case 2 -> Optional.of(NASDAQ_CORE_SESSION);
+            case 1 -> Optional.of(NASDAQ_9_PM_4_AM_ET_SESSION);
+            case 2 -> Optional.of(NASDAQ_4_AM_8_PM_ET_SESSION);
             case 3 -> Optional.of(NASDAQ_TEXAS);
             case 4 -> Optional.of(PSX);
             case 5 -> Optional.of(RESERVED);

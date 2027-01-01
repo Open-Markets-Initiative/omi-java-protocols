@@ -15,9 +15,9 @@ public enum SsrTriggeringExchangeId {
     NYSE_AMERICAN('A', "Nyse American"),
 
     /**
-     * Nasdaq Omx Bx
+     * Nasdaq Omx Tx
      */
-    NASDAQ_OMX_BX('B', "Nasdaq Omx Bx"),
+    NASDAQ_OMX_TX('B', "Nasdaq Omx Tx"),
 
     /**
      * Nyse National
@@ -30,14 +30,19 @@ public enum SsrTriggeringExchangeId {
     FINRA('D', "Finra"),
 
     /**
+     * Txse
+     */
+    TXSE('F', "Txse"),
+
+    /**
      * 24 X
      */
     N2_4X('G', "24 X"),
 
     /**
-     * Miami Pearl
+     * Miax Pearl
      */
-    MIAMI_PEARL('H', "Miami Pearl"),
+    MIAX_PEARL('H', "Miax Pearl"),
 
     /**
      * Nasdaq Ise
@@ -155,11 +160,12 @@ public enum SsrTriggeringExchangeId {
     public static Optional<SsrTriggeringExchangeId> fromWire(char wire) {
         return switch (wire) {
             case 'A' -> Optional.of(NYSE_AMERICAN);
-            case 'B' -> Optional.of(NASDAQ_OMX_BX);
+            case 'B' -> Optional.of(NASDAQ_OMX_TX);
             case 'C' -> Optional.of(NYSE_NATIONAL);
             case 'D' -> Optional.of(FINRA);
+            case 'F' -> Optional.of(TXSE);
             case 'G' -> Optional.of(N2_4X);
-            case 'H' -> Optional.of(MIAMI_PEARL);
+            case 'H' -> Optional.of(MIAX_PEARL);
             case 'I' -> Optional.of(NASDAQ_ISE);
             case 'J' -> Optional.of(CBOE_EDGA);
             case 'K' -> Optional.of(CBOE_EDGX);
