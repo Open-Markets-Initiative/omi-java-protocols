@@ -187,6 +187,18 @@ public final class VarianceRestatement extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Sent to the OCC in the Trade Id field
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -234,6 +246,18 @@ public final class VarianceRestatement extends Flyweight implements Message {
     }
 
     /**
+     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * used to specify the expiration date of the symbol within the specified product class
      *
      * @return the value
@@ -272,6 +296,18 @@ public final class VarianceRestatement extends Flyweight implements Message {
     }
 
     /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Business date of the execution
      *
      * @return the value
@@ -307,6 +343,18 @@ public final class VarianceRestatement extends Flyweight implements Message {
      */
     public TextView clearingSymbol() {
         return clearingSymbolView.wrap(buffer, offset + CLEARING_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Symbol as sent to clearing; after applying post-close conversions to the original Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + CLEARING_SYMBOL_OFFSET);
     }
 
     /**

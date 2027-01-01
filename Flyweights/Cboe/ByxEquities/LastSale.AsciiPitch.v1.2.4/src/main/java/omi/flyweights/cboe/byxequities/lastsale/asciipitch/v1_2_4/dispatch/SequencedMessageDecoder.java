@@ -1,5 +1,7 @@
 package omi.flyweights.cboe.byxequities.lastsale.asciipitch.v1_2_4.dispatch;
 
+import omi.flyweights.cboe.byxequities.lastsale.asciipitch.v1_2_4.messages.application.LastSaleExtendedMessage;
+import omi.flyweights.cboe.byxequities.lastsale.asciipitch.v1_2_4.messages.application.LastSaleMessage;
 import omi.flyweights.cboe.byxequities.lastsale.asciipitch.v1_2_4.messages.application.TradeBreakMessage;
 import omi.flyweights.cboe.byxequities.lastsale.asciipitch.v1_2_4.types.Message;
 import org.agrona.DirectBuffer;
@@ -11,6 +13,10 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class SequencedMessageDecoder {
+
+    private final LastSaleMessage lastSaleMessage = new LastSaleMessage();
+
+    private final LastSaleExtendedMessage lastSaleExtendedMessage = new LastSaleExtendedMessage();
 
     private final TradeBreakMessage tradeBreakMessage = new TradeBreakMessage();
 
@@ -32,6 +38,12 @@ public final class SequencedMessageDecoder {
      */
     public Message decode(char sequencedMessageType, DirectBuffer buffer, int offset, int end) {
         switch (sequencedMessageType) {
+            case 'L':
+                lastSaleMessage.wrap(buffer, offset, end);
+                return lastSaleMessage;
+            case '5':
+                lastSaleExtendedMessage.wrap(buffer, offset, end);
+                return lastSaleExtendedMessage;
             case 'B':
                 tradeBreakMessage.wrap(buffer, offset, end);
                 return tradeBreakMessage;

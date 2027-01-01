@@ -13,6 +13,16 @@ import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.application.SimpleSer
 import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.application.SystemStateMessage;
 import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.application.SystemTimeMessage;
 import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.application.UnderlyingTradingStatusNotificationMessage;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.ClientHeartbeat;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.GoodbyePacket;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.LoginRequest;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.LoginResponse;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.LogoutRequest;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.RetransmissionRequest;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.ServerHeartbeat;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.SesmEndOfSession;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.SynchronizationComplete;
+import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.messages.session.TestPacket;
 import omi.miax.miaxoptions.orderfeed.mach.v2_1_c.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -28,12 +38,22 @@ public final class RoundTrip {
         check(ComplexOrderMessage::new);
         checkGrouped(ComplexStrategyDefinitionUpdateMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(EndOfRefreshNotificationMessage::new);
+        checkGrouped(GoodbyePacket::new, RoundTrip::wire1, true, false, false, 1, 0);
+        check(LoginRequest::new);
+        check(LoginResponse::new);
+        checkGrouped(LogoutRequest::new, RoundTrip::wire2, true, false, false, 1, 0);
         check(RefreshRequestMessage::new);
+        check(RetransmissionRequest::new);
         check(SimpleOrderMessage::new);
         check(SimpleSeriesUpdateMessage::new);
         check(SystemStateMessage::new);
         check(SystemTimeMessage::new);
+        checkGrouped(TestPacket::new, RoundTrip::wire3, true, false, false, 1, 0);
         check(UnderlyingTradingStatusNotificationMessage::new);
+        check(SynchronizationComplete::new);
+        check(SesmEndOfSession::new);
+        check(ServerHeartbeat::new);
+        check(ClientHeartbeat::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -148,6 +168,26 @@ public final class RoundTrip {
             random(wire, random, 1);
             random(wire, random, 8);
         }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire2(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire3(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, entries);
         return wire.toByteArray();
     }
 

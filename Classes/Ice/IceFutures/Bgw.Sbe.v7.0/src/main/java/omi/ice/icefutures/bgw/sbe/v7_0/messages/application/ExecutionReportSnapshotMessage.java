@@ -30,8 +30,8 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaxShowField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MifidIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfCompIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIDOptionalField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfLocationIdOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderStateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderStatusField;
@@ -46,7 +46,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimePriorityField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradingCapacityField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIdOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -257,17 +257,17 @@ public final class ExecutionReportSnapshotMessage implements Message {
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional = new OnBehalfOfSubIDOptionalField();
+    private final OnBehalfOfSubIdOptionalField onBehalfOfSubIdOptional = new OnBehalfOfSubIdOptionalField();
 
     /**
      * onBehalfOfLocationID
      */
-    private final OnBehalfOfLocationIDOptionalField onBehalfOfLocationIDOptional = new OnBehalfOfLocationIDOptionalField();
+    private final OnBehalfOfLocationIdOptionalField onBehalfOfLocationIdOptional = new OnBehalfOfLocationIdOptionalField();
 
     /**
      * ExecutionReport_NewMessage
      */
-    private final ExecIDOrderExecId execIDOrderExecId = new ExecIDOrderExecId();
+    private final ExecIdOrderExecId execIdOrderExecId = new ExecIdOrderExecId();
 
     /**
      * ExecutionReport_NewMessage
@@ -277,7 +277,7 @@ public final class ExecutionReportSnapshotMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(maxShow), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(priceOptional), List.<Field>of(stopPx), List.<Field>of(expireDate), List.<Field>of(timePriority), List.<Field>of(timeInForce), List.<Field>of(orderStatus), List.<Field>of(orderState), List.<Field>of(giveUpClearingFirm), List.<Field>of(clearingFirmOptional), List.<Field>of(directElectronicAccess), List.<Field>of(tradingCapacity), List.<Field>of(liquidityProvision), List.<Field>of(commodityDerivIndicator), List.<Field>of(investmentDecision), List.<Field>of(executionDecision), List.<Field>of(clientIdCode), List.<Field>of(mifidId), List.<Field>of(selfMatchPreventionId), List.<Field>of(selfMatchPreventionInstruction), List.<Field>of(manualOrderIndicator), List.<Field>of(execInst), List.<Field>of(custOrderHandlingInst), List.<Field>of(positionEffect), List.<Field>of(allocHandlInst), List.<Field>of(clearingAccountOptional), List.<Field>of(customerAccountRefId), List.<Field>of(memo), List.<Field>of(allocationAccount), List.<Field>of(onBehalfOfCompId), List.<Field>of(onBehalfOfSubIDOptional), List.<Field>of(onBehalfOfLocationIDOptional)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIdOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(maxShow), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(priceOptional), List.<Field>of(stopPx), List.<Field>of(expireDate), List.<Field>of(timePriority), List.<Field>of(timeInForce), List.<Field>of(orderStatus), List.<Field>of(orderState), List.<Field>of(giveUpClearingFirm), List.<Field>of(clearingFirmOptional), List.<Field>of(directElectronicAccess), List.<Field>of(tradingCapacity), List.<Field>of(liquidityProvision), List.<Field>of(commodityDerivIndicator), List.<Field>of(investmentDecision), List.<Field>of(executionDecision), List.<Field>of(clientIdCode), List.<Field>of(mifidId), List.<Field>of(selfMatchPreventionId), List.<Field>of(selfMatchPreventionInstruction), List.<Field>of(manualOrderIndicator), List.<Field>of(execInst), List.<Field>of(custOrderHandlingInst), List.<Field>of(positionEffect), List.<Field>of(allocHandlInst), List.<Field>of(clearingAccountOptional), List.<Field>of(customerAccountRefId), List.<Field>of(memo), List.<Field>of(allocationAccount), List.<Field>of(onBehalfOfCompId), List.<Field>of(onBehalfOfSubIdOptional), List.<Field>of(onBehalfOfLocationIdOptional)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -619,28 +619,28 @@ public final class ExecutionReportSnapshotMessage implements Message {
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDOptional field
+     * @return the OnBehalfOfSubIdOptional field
      */
-    public OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional() {
-        return onBehalfOfSubIDOptional;
+    public OnBehalfOfSubIdOptionalField onBehalfOfSubIdOptional() {
+        return onBehalfOfSubIdOptional;
     }
 
     /**
      * onBehalfOfLocationID
      *
-     * @return the OnBehalfOfLocationIDOptional field
+     * @return the OnBehalfOfLocationIdOptional field
      */
-    public OnBehalfOfLocationIDOptionalField onBehalfOfLocationIDOptional() {
-        return onBehalfOfLocationIDOptional;
+    public OnBehalfOfLocationIdOptionalField onBehalfOfLocationIdOptional() {
+        return onBehalfOfLocationIdOptional;
     }
 
     /**
      * ExecutionReport_NewMessage
      *
-     * @return the ExecIDOrderExecId record
+     * @return the ExecIdOrderExecId record
      */
-    public ExecIDOrderExecId execIDOrderExecId() {
-        return execIDOrderExecId;
+    public ExecIdOrderExecId execIdOrderExecId() {
+        return execIdOrderExecId;
     }
 
     /**
@@ -675,7 +675,7 @@ public final class ExecutionReportSnapshotMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
+        return Optional.ofNullable(execIdOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -703,10 +703,10 @@ public final class ExecutionReportSnapshotMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!execIDOrderExecId.parseFrom(data, cursor, end - 340)) {
+        if (!execIdOrderExecId.parseFrom(data, cursor, end - 340)) {
             return false;
         }
-        cursor += execIDOrderExecId.byteLength();
+        cursor += execIdOrderExecId.byteLength();
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
@@ -855,11 +855,11 @@ public final class ExecutionReportSnapshotMessage implements Message {
             return false;
         }
         cursor += OnBehalfOfCompIdField.BYTE_LENGTH;
-        if (!onBehalfOfSubIDOptional.parse(data, cursor)) {
+        if (!onBehalfOfSubIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OnBehalfOfSubIDOptionalField.BYTE_LENGTH;
-        return onBehalfOfLocationIDOptional.parse(data, cursor);
+        cursor += OnBehalfOfSubIdOptionalField.BYTE_LENGTH;
+        return onBehalfOfLocationIdOptional.parse(data, cursor);
     }
 
     @Override
@@ -867,7 +867,7 @@ public final class ExecutionReportSnapshotMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = execIDOrderExecId.encode(data, cursor);
+        cursor = execIdOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = ordType.encode(data, cursor);
@@ -905,8 +905,8 @@ public final class ExecutionReportSnapshotMessage implements Message {
         cursor = memo.encode(data, cursor);
         cursor = allocationAccount.encode(data, cursor);
         cursor = onBehalfOfCompId.encode(data, cursor);
-        cursor = onBehalfOfSubIDOptional.encode(data, cursor);
-        cursor = onBehalfOfLocationIDOptional.encode(data, cursor);
+        cursor = onBehalfOfSubIdOptional.encode(data, cursor);
+        cursor = onBehalfOfLocationIdOptional.encode(data, cursor);
         return cursor;
     }
 
@@ -922,7 +922,7 @@ public final class ExecutionReportSnapshotMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        execIDOrderExecId.clear();
+        execIdOrderExecId.clear();
         origOrderId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -1026,8 +1026,8 @@ public final class ExecutionReportSnapshotMessage implements Message {
             case "Memo" -> Optional.of(memo);
             case "AllocationAccount" -> Optional.of(allocationAccount);
             case "OnBehalfOfCompId" -> Optional.of(onBehalfOfCompId);
-            case "OnBehalfOfSubIDOptional" -> Optional.of(onBehalfOfSubIDOptional);
-            case "OnBehalfOfLocationIDOptional" -> Optional.of(onBehalfOfLocationIDOptional);
+            case "OnBehalfOfSubIdOptional" -> Optional.of(onBehalfOfSubIdOptional);
+            case "OnBehalfOfLocationIdOptional" -> Optional.of(onBehalfOfLocationIdOptional);
             default -> Optional.empty();
         };
     }

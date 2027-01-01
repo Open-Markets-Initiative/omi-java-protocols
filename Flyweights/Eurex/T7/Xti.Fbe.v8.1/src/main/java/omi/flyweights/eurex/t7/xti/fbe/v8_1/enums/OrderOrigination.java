@@ -10,7 +10,7 @@ public enum OrderOrigination {
     /**
      * Order received from a direct access customer
      */
-    DIRECTACCESSORSPONSOREDACCESSCUSTOMER((short) 5),
+    DIRECT_ACCESS_OR_SPONSORED_ACCESS_CUSTOMER((short) 5),
 
     /**
      * No Value

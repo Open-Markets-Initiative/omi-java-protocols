@@ -17,7 +17,7 @@ public enum CrossType {
     /**
      * One sided cross - unfilled quantity remains active after crossing. Only applicable for CrossRequestType(28771) = 1(Cross Announcement)
      */
-    CROSSONESIDE((short) 3, "One sided cross - unfilled quantity remains active after crossing. Only applicable for CrossRequestType(28771) = 1(Cross Announcement)"),
+    CROSS_ONE_SIDE((short) 3, "One sided cross - unfilled quantity remains active after crossing. Only applicable for CrossRequestType(28771) = 1(Cross Announcement)"),
 
     /**
      * No Value
@@ -60,7 +60,7 @@ public enum CrossType {
     public static Optional<CrossType> fromWire(short wire) {
         return switch (wire) {
             case 2 -> Optional.of(CROSS_IOC);
-            case 3 -> Optional.of(CROSSONESIDE);
+            case 3 -> Optional.of(CROSS_ONE_SIDE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

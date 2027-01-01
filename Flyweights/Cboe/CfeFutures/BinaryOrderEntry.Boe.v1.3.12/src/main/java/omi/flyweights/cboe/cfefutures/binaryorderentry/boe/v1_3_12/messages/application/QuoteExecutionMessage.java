@@ -174,6 +174,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * CFE native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Clearing Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -182,6 +194,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Clearing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -274,6 +298,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Fee Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     @Override

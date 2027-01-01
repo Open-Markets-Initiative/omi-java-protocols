@@ -58,7 +58,7 @@ public final class ReduceSizeLongMessage extends Flyweight implements Message {
     }
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the value
      */

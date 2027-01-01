@@ -2,6 +2,7 @@ package omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.
 
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.enums.Side;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.enums.TargetBook;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Codec;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Flyweight;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Message;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.TextView;
@@ -124,6 +125,18 @@ public final class OrderCancelRequestMessage extends Flyweight implements Messag
      */
     public TextView commonSymbol() {
         return commonSymbolView.wrap(buffer, offset + COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + COMMON_SYMBOL_OFFSET);
     }
 
     /**

@@ -10,12 +10,12 @@ public enum GuaranteeFlag {
     /**
      * Cleared_but_not_Guaranteed
      */
-    CLEAREDBUTNOT_GUARANTEED((short) 1),
+    CLEARED_BUT_NOT_GUARANTEED((short) 1),
 
     /**
      * Cleared_and_Guaranteed
      */
-    CLEAREDAND_GUARANTEED((short) 2);
+    CLEARED_AND_GUARANTEED((short) 2);
 
     private static final GuaranteeFlag[] BY_WIRE = new GuaranteeFlag[256];
 

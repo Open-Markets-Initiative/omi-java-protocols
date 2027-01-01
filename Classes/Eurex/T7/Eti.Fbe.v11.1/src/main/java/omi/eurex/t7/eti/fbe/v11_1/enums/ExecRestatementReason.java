@@ -42,7 +42,7 @@ public enum ExecRestatementReason {
     /**
      * Order has been changed to IOC
      */
-    CHANGEDTO_IOC(114, "Order has been changed to IOC"),
+    CHANGED_TO_IOC(114, "Order has been changed to IOC"),
 
     /**
      * Instrument State Change
@@ -132,7 +132,7 @@ public enum ExecRestatementReason {
     /**
      * CLIP Request deleted by arrangement time out
      */
-    CLIP_ARRANGEMENTTIMEOUT(343, "CLIP Request deleted by arrangement time out"),
+    CLIP_ARRANGEMENT_TIME_OUT(343, "CLIP Request deleted by arrangement time out"),
 
     /**
      * CLIP Request deleted by arrangement validation
@@ -185,7 +185,7 @@ public enum ExecRestatementReason {
             case 103 -> Optional.of(ORDER_CANCELLED);
             case 105 -> Optional.of(IOC_ORDER_CANCELLED);
             case 108 -> Optional.of(BOOK_ORDER_EXECUTED);
-            case 114 -> Optional.of(CHANGEDTO_IOC);
+            case 114 -> Optional.of(CHANGED_TO_IOC);
             case 122 -> Optional.of(INSTRUMENT_STATE_CHANGE);
             case 135 -> Optional.of(MARKET_ORDER_TRIGGERED);
             case 149 -> Optional.of(CAO_ORDER_ACTIVATED);
@@ -203,7 +203,7 @@ public enum ExecRestatementReason {
             case 261 -> Optional.of(PANIC_CANCEL);
             case 302 -> Optional.of(MARKET_ORDER_UNCROSSING);
             case 340 -> Optional.of(CLIP_EXECUTION);
-            case 343 -> Optional.of(CLIP_ARRANGEMENTTIMEOUT);
+            case 343 -> Optional.of(CLIP_ARRANGEMENT_TIME_OUT);
             case 344 -> Optional.of(CLIP_ARRANGEMENT_VALIDATION);
             case 65535 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

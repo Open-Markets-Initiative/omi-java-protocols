@@ -3,11 +3,21 @@ package omi.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_29.enums;
 import java.util.Optional;
 
 /**
- * Auction Type
+ * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum AuctionType {
+
+    /**
+     * Gth Opening
+     */
+    GTH_OPENING('G', "Gth Opening"),
+
+    /**
+     * Rth Opening
+     */
+    RTH_OPENING('O', "Rth Opening"),
 
     /**
      * Halt Re Opening
@@ -17,22 +27,7 @@ public enum AuctionType {
     /**
      * Volatility Opening
      */
-    VOLATILITY_OPENING('V', "Volatility Opening"),
-
-    /**
-     * Closing Auction
-     */
-    CLOSING_AUCTION('C', "Closing Auction"),
-
-    /**
-     * Ipo Auction
-     */
-    IPO_AUCTION('I', "Ipo Auction"),
-
-    /**
-     * Cboe Market Close
-     */
-    CBOE_MARKET_CLOSE('M', "Cboe Market Close");
+    VOLATILITY_OPENING('V', "Volatility Opening");
 
     private final char wire;
 
@@ -69,11 +64,10 @@ public enum AuctionType {
      */
     public static Optional<AuctionType> fromWire(char wire) {
         return switch (wire) {
+            case 'G' -> Optional.of(GTH_OPENING);
+            case 'O' -> Optional.of(RTH_OPENING);
             case 'H' -> Optional.of(HALT_RE_OPENING);
             case 'V' -> Optional.of(VOLATILITY_OPENING);
-            case 'C' -> Optional.of(CLOSING_AUCTION);
-            case 'I' -> Optional.of(IPO_AUCTION);
-            case 'M' -> Optional.of(CBOE_MARKET_CLOSE);
             default -> Optional.empty();
         };
     }

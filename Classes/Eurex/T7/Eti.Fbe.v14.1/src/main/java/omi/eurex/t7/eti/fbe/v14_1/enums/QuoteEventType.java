@@ -12,12 +12,12 @@ public enum QuoteEventType {
     /**
      * Removed Quote Side
      */
-    REMOVEDQUOTESIDE((short) 3, "Removed Quote Side"),
+    REMOVED_QUOTE_SIDE((short) 3, "Removed Quote Side"),
 
     /**
      * Partially Filled
      */
-    PARTIALLYFILLED((short) 4, "Partially Filled"),
+    PARTIALLY_FILLED((short) 4, "Partially Filled"),
 
     /**
      * Filled
@@ -69,8 +69,8 @@ public enum QuoteEventType {
      */
     public static Optional<QuoteEventType> fromWire(short wire) {
         return switch (wire) {
-            case 3 -> Optional.of(REMOVEDQUOTESIDE);
-            case 4 -> Optional.of(PARTIALLYFILLED);
+            case 3 -> Optional.of(REMOVED_QUOTE_SIDE);
+            case 4 -> Optional.of(PARTIALLY_FILLED);
             case 5 -> Optional.of(FILLED);
             case 6 -> Optional.of(REMOVED_QUANTITY);
             case 255 -> Optional.of(NO_VALUE);

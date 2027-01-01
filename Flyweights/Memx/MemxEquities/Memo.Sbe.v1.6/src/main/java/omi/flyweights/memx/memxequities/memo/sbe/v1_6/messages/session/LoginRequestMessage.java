@@ -2,6 +2,7 @@ package omi.flyweights.memx.memxequities.memo.sbe.v1_6.messages.session;
 
 import omi.flyweights.memx.memxequities.memo.sbe.v1_6.types.Flyweight;
 import omi.flyweights.memx.memxequities.memo.sbe.v1_6.types.Message;
+import omi.flyweights.memx.memxequities.memo.sbe.v1_6.types.TextView;
 
 /**
  * Represents the LoginRequestMessage message from the Memo protocol.
@@ -21,9 +22,9 @@ public final class LoginRequestMessage extends Flyweight implements Message {
     public static final String NAME = "Login Request Message";
 
     /**
-     * The fixed length of the message in bytes.
+     * The least length of the message in bytes: its members always on the wire, its optional members and its payload left out.
      */
-    public static final int BYTE_LENGTH = 2;
+    public static final int MINIMUM_BYTE_LENGTH = 1;
 
     /**
      * Where {@link #tokenType()} starts, from the message's start.
@@ -34,6 +35,8 @@ public final class LoginRequestMessage extends Flyweight implements Message {
      * Where {@link #token()} starts, from the message's start.
      */
     public static final int TOKEN_OFFSET = 1;
+
+    private final TextView tokenView = new TextView(0, (byte) ' ', false, false);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -46,9 +49,21 @@ public final class LoginRequestMessage extends Flyweight implements Message {
         return NAME;
     }
 
+    /**
+     * Gets the message's length: its members always on the wire, its optional members that are on it, and {@link #token()}.
+     *
+     * @return its length in bytes; one past the bytes it was given when it does not fit them
+     */
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        long length = MINIMUM_BYTE_LENGTH;
+        long given = (long) end - offset;
+        return (int) (given < length ? length : given);
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -63,10 +78,12 @@ public final class LoginRequestMessage extends Flyweight implements Message {
     /**
      * Login Token
      *
-     * @return the character
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, as wide as the message states
      */
-    public char token() {
-        return (char) (buffer.getByte(offset + TOKEN_OFFSET) & 0xFF);
+    public TextView token() {
+        return tokenView.wrap(buffer, offset + TOKEN_OFFSET, byteLength() - TOKEN_OFFSET);
     }
 
     @Override

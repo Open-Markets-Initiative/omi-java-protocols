@@ -411,6 +411,18 @@ public final class EnterClipRequestNotification extends Flyweight implements Mes
     }
 
     /**
+     * Root Party Contra Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyContraFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_CONTRA_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Contra Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -419,6 +431,18 @@ public final class EnterClipRequestNotification extends Flyweight implements Mes
      */
     public TextView rootPartyContraTrader() {
         return rootPartyContraTraderView.wrap(buffer, offset + ROOT_PARTY_CONTRA_TRADER_OFFSET);
+    }
+
+    /**
+     * Root Party Contra Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyContraTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_CONTRA_TRADER_OFFSET);
     }
 
     /**

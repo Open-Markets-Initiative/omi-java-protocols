@@ -90,7 +90,7 @@ public enum UnderlyingSubtype {
     /**
      * Industrial_products
      */
-    INDUSTRIALPRODUCTS((short) 16),
+    INDUSTRIAL_PRODUCTS((short) 16),
 
     /**
      * Inflation
@@ -115,7 +115,7 @@ public enum UnderlyingSubtype {
     /**
      * Official_economic_statistics
      */
-    OFFICIALECONOMICSTATISTICS((short) 21),
+    OFFICIAL_ECONOMIC_STATISTICS((short) 21),
 
     /**
      * Other_C10

@@ -10,29 +10,29 @@ import java.util.Optional;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14, "Pendingcancellationexecuted"),
+    PENDING_CANCELLATION_EXECUTED((short) 14, "Pending Cancellation Executed"),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15, "Invalidprice"),
+    INVALID_PRICE((short) 15, "Invalid Price"),
 
     /**
-     * Selftradequotedeleted
+     * Self Trade Quote Deleted
      */
-    SELFTRADEQUOTEDELETED((short) 16, "Selftradequotedeleted"),
+    SELF_TRADE_QUOTE_DELETED((short) 16, "Self Trade Quote Deleted"),
 
     /**
-     * Reversetradequotedeleted
+     * Reverse Trade Quote Deleted
      */
-    REVERSETRADEQUOTEDELETED((short) 17, "Reversetradequotedeleted"),
+    REVERSE_TRADE_QUOTE_DELETED((short) 17, "Reverse Trade Quote Deleted"),
 
     /**
-     * Client Rrm Quotedeleted
+     * Client Rrm Quote Deleted
      */
-    CLIENT_RRM_QUOTEDELETED((short) 18, "Client Rrm Quotedeleted"),
+    CLIENT_RRM_QUOTE_DELETED((short) 18, "Client Rrm Quote Deleted"),
 
     /**
      * Price Level Quantity Exceeded
@@ -84,11 +84,11 @@ public enum QuoteEventReason {
      */
     public static Optional<QuoteEventReason> fromWire(short wire) {
         return switch (wire) {
-            case 14 -> Optional.of(PENDINGCANCELLATIONEXECUTED);
-            case 15 -> Optional.of(INVALIDPRICE);
-            case 16 -> Optional.of(SELFTRADEQUOTEDELETED);
-            case 17 -> Optional.of(REVERSETRADEQUOTEDELETED);
-            case 18 -> Optional.of(CLIENT_RRM_QUOTEDELETED);
+            case 14 -> Optional.of(PENDING_CANCELLATION_EXECUTED);
+            case 15 -> Optional.of(INVALID_PRICE);
+            case 16 -> Optional.of(SELF_TRADE_QUOTE_DELETED);
+            case 17 -> Optional.of(REVERSE_TRADE_QUOTE_DELETED);
+            case 18 -> Optional.of(CLIENT_RRM_QUOTE_DELETED);
             case 20 -> Optional.of(PRICE_LEVEL_QUANTITY_EXCEEDED);
             case 21 -> Optional.of(CLIENT_DEBARRED);
             case 255 -> Optional.of(NO_VALUE);

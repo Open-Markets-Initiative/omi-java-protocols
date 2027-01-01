@@ -149,6 +149,18 @@ public final class OptionsDirectoryMessage extends Flyweight implements Message 
     }
 
     /**
+     * Denotes the option symbol (security symbol) post-symbology rollout. Denotes the root portion of the OPRA symbol pre-symbology rollout
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Expiration Year, Month and Day Bitfield
      *
      * @return the whole container; prefer the named bit accessors

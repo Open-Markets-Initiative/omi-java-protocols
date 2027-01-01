@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.dispatch;
 
 import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.AuctionCollarMessage;
 import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.CrossSroTradingActionMessage;
+import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.GeneralAdministrativeMessage;
 import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.IssueSymbolDirectoryMessage;
 import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.LimitUpLimitDownPriceBandMessage;
 import omi.flyweights.nasdaq.uqdf.output.utp.v3_0_c.messages.application.MarketCenterTradingActionMessage;
@@ -19,6 +20,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class AdministrativeMessagePayloadDecoder {
+
+    private final GeneralAdministrativeMessage generalAdministrativeMessage = new GeneralAdministrativeMessage();
 
     private final CrossSroTradingActionMessage crossSroTradingActionMessage = new CrossSroTradingActionMessage();
 
@@ -56,6 +59,9 @@ public final class AdministrativeMessagePayloadDecoder {
      */
     public Message decode(char administrativeMessageType, DirectBuffer buffer, int offset, int end) {
         switch (administrativeMessageType) {
+            case 'A':
+                generalAdministrativeMessage.wrap(buffer, offset, end);
+                return generalAdministrativeMessage;
             case 'H':
                 crossSroTradingActionMessage.wrap(buffer, offset, end);
                 return crossSroTradingActionMessage;

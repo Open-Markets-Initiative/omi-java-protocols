@@ -13,7 +13,7 @@ import omi.euronext.optiq.streampro.sbe.v6_69.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.MifidExecutionIdField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.RebroadcastIndicatorField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.StrategyCodeField;
-import omi.euronext.optiq.streampro.sbe.v6_69.structs.LiSPackageStructureMessagePackageComponentsGroups;
+import omi.euronext.optiq.streampro.sbe.v6_69.structs.PackageComponentsGroups;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.PrintOptions;
@@ -73,7 +73,7 @@ public final class LisPackageStructureMessage implements Message {
     /**
      * PackageComponents Block
      */
-    private final LiSPackageStructureMessagePackageComponentsGroups liSPackageStructureMessagePackageComponentsGroups = new LiSPackageStructureMessagePackageComponentsGroups();
+    private final PackageComponentsGroups packageComponentsGroups = new PackageComponentsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -150,10 +150,10 @@ public final class LisPackageStructureMessage implements Message {
     /**
      * PackageComponents Block
      *
-     * @return the LiSPackageStructureMessagePackageComponentsGroups record
+     * @return the PackageComponentsGroups record
      */
-    public LiSPackageStructureMessagePackageComponentsGroups liSPackageStructureMessagePackageComponentsGroups() {
-        return liSPackageStructureMessagePackageComponentsGroups;
+    public PackageComponentsGroups packageComponentsGroups() {
+        return packageComponentsGroups;
     }
 
     @Override
@@ -163,7 +163,7 @@ public final class LisPackageStructureMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + liSPackageStructureMessagePackageComponentsGroups.byteLength() - LiSPackageStructureMessagePackageComponentsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + packageComponentsGroups.byteLength() - PackageComponentsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -231,10 +231,10 @@ public final class LisPackageStructureMessage implements Message {
             return false;
         }
         cursor += StrategyCodeField.BYTE_LENGTH;
-        if (!liSPackageStructureMessagePackageComponentsGroups.parseFrom(data, cursor, end)) {
+        if (!packageComponentsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += liSPackageStructureMessagePackageComponentsGroups.byteLength();
+        cursor += packageComponentsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -250,7 +250,7 @@ public final class LisPackageStructureMessage implements Message {
         cursor = contractSymbolIndex.encode(data, cursor);
         cursor = mifidExecutionId.encode(data, cursor);
         cursor = strategyCode.encode(data, cursor);
-        cursor = liSPackageStructureMessagePackageComponentsGroups.encode(data, cursor);
+        cursor = packageComponentsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -266,7 +266,7 @@ public final class LisPackageStructureMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        liSPackageStructureMessagePackageComponentsGroups.clear();
+        packageComponentsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -286,7 +286,7 @@ public final class LisPackageStructureMessage implements Message {
                 return false;
             }
         }
-        return liSPackageStructureMessagePackageComponentsGroups.isRecognized();
+        return packageComponentsGroups.isRecognized();
     }
 
     @Override
@@ -299,7 +299,7 @@ public final class LisPackageStructureMessage implements Message {
                 return false;
             }
         }
-        if (!liSPackageStructureMessagePackageComponentsGroups.isValid()) {
+        if (!packageComponentsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -346,8 +346,8 @@ public final class LisPackageStructureMessage implements Message {
         if (!strategyCode.isDecoded()) {
             return Optional.of(strategyCode);
         }
-        if (!liSPackageStructureMessagePackageComponentsGroups.isDecoded()) {
-            return liSPackageStructureMessagePackageComponentsGroups.failedAt();
+        if (!packageComponentsGroups.isDecoded()) {
+            return packageComponentsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -382,7 +382,7 @@ public final class LisPackageStructureMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(liSPackageStructureMessagePackageComponentsGroups.diffFields(message.liSPackageStructureMessagePackageComponentsGroups));
+        changed.addAll(packageComponentsGroups.diffFields(message.packageComponentsGroups));
         return changed;
     }
 
@@ -417,7 +417,7 @@ public final class LisPackageStructureMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            liSPackageStructureMessagePackageComponentsGroups.toFormattedString(builder, options);
+            packageComponentsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -429,7 +429,7 @@ public final class LisPackageStructureMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        liSPackageStructureMessagePackageComponentsGroups.toFormattedString(builder, nested);
+        packageComponentsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -445,11 +445,11 @@ public final class LisPackageStructureMessage implements Message {
         if (!(other instanceof LisPackageStructureMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && liSPackageStructureMessagePackageComponentsGroups.equals(message.liSPackageStructureMessagePackageComponentsGroups);
+        return fields.equals(message.fields) && packageComponentsGroups.equals(message.packageComponentsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, liSPackageStructureMessagePackageComponentsGroups);
+        return Objects.hash(fields, packageComponentsGroups);
     }
 }

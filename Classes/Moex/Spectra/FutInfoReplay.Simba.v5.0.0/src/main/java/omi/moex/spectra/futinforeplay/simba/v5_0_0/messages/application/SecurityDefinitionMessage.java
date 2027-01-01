@@ -51,13 +51,13 @@ import omi.moex.spectra.futinforeplay.simba.v5_0_0.fields.UnderlyingCurrencyFiel
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.fields.UnderlyingQtyField;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.fields.ValuationMethodField;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.fields.VolatilityField;
+import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.EventsGroups;
+import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.InstrAttribGroups;
+import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.LegsGroups;
+import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.MdFeedTypesGroups;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.QuotationList;
-import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDefinitionMessageNoEventsGroups;
-import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDefinitionMessageNoInstrAttribGroups;
-import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDefinitionMessageNoLegsGroups;
-import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDefinitionMessageNoMdFeedTypesGroups;
-import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDefinitionMessageNoUnderlyingsGroups;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.SecurityDesc;
+import omi.moex.spectra.futinforeplay.simba.v5_0_0.structs.UnderlyingsGroups;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.types.Field;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.types.Message;
 import omi.moex.spectra.futinforeplay.simba.v5_0_0.types.PrintOptions;
@@ -302,27 +302,27 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * NoMDFeedTypes Block
      */
-    private final SecurityDefinitionMessageNoMdFeedTypesGroups securityDefinitionMessageNoMdFeedTypesGroups = new SecurityDefinitionMessageNoMdFeedTypesGroups();
+    private final MdFeedTypesGroups mdFeedTypesGroups = new MdFeedTypesGroups();
 
     /**
      * NoUnderlyings Block
      */
-    private final SecurityDefinitionMessageNoUnderlyingsGroups securityDefinitionMessageNoUnderlyingsGroups = new SecurityDefinitionMessageNoUnderlyingsGroups();
+    private final UnderlyingsGroups underlyingsGroups = new UnderlyingsGroups();
 
     /**
      * NoLegs Block
      */
-    private final SecurityDefinitionMessageNoLegsGroups securityDefinitionMessageNoLegsGroups = new SecurityDefinitionMessageNoLegsGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * NoInstrAttrib Block
      */
-    private final SecurityDefinitionMessageNoInstrAttribGroups securityDefinitionMessageNoInstrAttribGroups = new SecurityDefinitionMessageNoInstrAttribGroups();
+    private final InstrAttribGroups instrAttribGroups = new InstrAttribGroups();
 
     /**
      * NoEvents Block
      */
-    private final SecurityDefinitionMessageNoEventsGroups securityDefinitionMessageNoEventsGroups = new SecurityDefinitionMessageNoEventsGroups();
+    private final EventsGroups eventsGroups = new EventsGroups();
 
     /**
      * SecurityDesc data struct
@@ -742,46 +742,46 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * NoMDFeedTypes Block
      *
-     * @return the SecurityDefinitionMessageNoMdFeedTypesGroups record
+     * @return the MdFeedTypesGroups record
      */
-    public SecurityDefinitionMessageNoMdFeedTypesGroups securityDefinitionMessageNoMdFeedTypesGroups() {
-        return securityDefinitionMessageNoMdFeedTypesGroups;
+    public MdFeedTypesGroups mdFeedTypesGroups() {
+        return mdFeedTypesGroups;
     }
 
     /**
      * NoUnderlyings Block
      *
-     * @return the SecurityDefinitionMessageNoUnderlyingsGroups record
+     * @return the UnderlyingsGroups record
      */
-    public SecurityDefinitionMessageNoUnderlyingsGroups securityDefinitionMessageNoUnderlyingsGroups() {
-        return securityDefinitionMessageNoUnderlyingsGroups;
+    public UnderlyingsGroups underlyingsGroups() {
+        return underlyingsGroups;
     }
 
     /**
      * NoLegs Block
      *
-     * @return the SecurityDefinitionMessageNoLegsGroups record
+     * @return the LegsGroups record
      */
-    public SecurityDefinitionMessageNoLegsGroups securityDefinitionMessageNoLegsGroups() {
-        return securityDefinitionMessageNoLegsGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     /**
      * NoInstrAttrib Block
      *
-     * @return the SecurityDefinitionMessageNoInstrAttribGroups record
+     * @return the InstrAttribGroups record
      */
-    public SecurityDefinitionMessageNoInstrAttribGroups securityDefinitionMessageNoInstrAttribGroups() {
-        return securityDefinitionMessageNoInstrAttribGroups;
+    public InstrAttribGroups instrAttribGroups() {
+        return instrAttribGroups;
     }
 
     /**
      * NoEvents Block
      *
-     * @return the SecurityDefinitionMessageNoEventsGroups record
+     * @return the EventsGroups record
      */
-    public SecurityDefinitionMessageNoEventsGroups securityDefinitionMessageNoEventsGroups() {
-        return securityDefinitionMessageNoEventsGroups;
+    public EventsGroups eventsGroups() {
+        return eventsGroups;
     }
 
     /**
@@ -809,7 +809,7 @@ public final class SecurityDefinitionMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoMdFeedTypesGroups.byteLength() - SecurityDefinitionMessageNoMdFeedTypesGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoUnderlyingsGroups.byteLength() - SecurityDefinitionMessageNoUnderlyingsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoLegsGroups.byteLength() - SecurityDefinitionMessageNoLegsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoInstrAttribGroups.byteLength() - SecurityDefinitionMessageNoInstrAttribGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageNoEventsGroups.byteLength() - SecurityDefinitionMessageNoEventsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + quotationList.byteLength() - QuotationList.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + mdFeedTypesGroups.byteLength() - MdFeedTypesGroups.MINIMUM_BYTE_LENGTH + underlyingsGroups.byteLength() - UnderlyingsGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH + instrAttribGroups.byteLength() - InstrAttribGroups.MINIMUM_BYTE_LENGTH + eventsGroups.byteLength() - EventsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + quotationList.byteLength() - QuotationList.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1025,38 +1025,38 @@ public final class SecurityDefinitionMessage implements Message {
             return false;
         }
         cursor += SettlPriceField.BYTE_LENGTH;
-        if (!securityDefinitionMessageNoMdFeedTypesGroups.parseFrom(data, cursor, end - 16)) {
+        if (!mdFeedTypesGroups.parseFrom(data, cursor, end - 16)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoMdFeedTypesGroups.byteLength();
+        cursor += mdFeedTypesGroups.byteLength();
         if (end - cursor < 16) {
             return false;
         }
-        if (!securityDefinitionMessageNoUnderlyingsGroups.parseFrom(data, cursor, end - 13)) {
+        if (!underlyingsGroups.parseFrom(data, cursor, end - 13)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoUnderlyingsGroups.byteLength();
+        cursor += underlyingsGroups.byteLength();
         if (end - cursor < 13) {
             return false;
         }
-        if (!securityDefinitionMessageNoLegsGroups.parseFrom(data, cursor, end - 10)) {
+        if (!legsGroups.parseFrom(data, cursor, end - 10)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoLegsGroups.byteLength();
+        cursor += legsGroups.byteLength();
         if (end - cursor < 10) {
             return false;
         }
-        if (!securityDefinitionMessageNoInstrAttribGroups.parseFrom(data, cursor, end - 7)) {
+        if (!instrAttribGroups.parseFrom(data, cursor, end - 7)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoInstrAttribGroups.byteLength();
+        cursor += instrAttribGroups.byteLength();
         if (end - cursor < 7) {
             return false;
         }
-        if (!securityDefinitionMessageNoEventsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!eventsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += securityDefinitionMessageNoEventsGroups.byteLength();
+        cursor += eventsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
@@ -1123,11 +1123,11 @@ public final class SecurityDefinitionMessage implements Message {
         cursor = interestRate2RiskUp.encode(data, cursor);
         cursor = interestRate2RiskDown.encode(data, cursor);
         cursor = settlPrice.encode(data, cursor);
-        cursor = securityDefinitionMessageNoMdFeedTypesGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageNoUnderlyingsGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageNoLegsGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageNoInstrAttribGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageNoEventsGroups.encode(data, cursor);
+        cursor = mdFeedTypesGroups.encode(data, cursor);
+        cursor = underlyingsGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
+        cursor = instrAttribGroups.encode(data, cursor);
+        cursor = eventsGroups.encode(data, cursor);
         cursor = securityDesc.encode(data, cursor);
         cursor = quotationList.encode(data, cursor);
         return cursor;
@@ -1145,11 +1145,11 @@ public final class SecurityDefinitionMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionMessageNoMdFeedTypesGroups.clear();
-        securityDefinitionMessageNoUnderlyingsGroups.clear();
-        securityDefinitionMessageNoLegsGroups.clear();
-        securityDefinitionMessageNoInstrAttribGroups.clear();
-        securityDefinitionMessageNoEventsGroups.clear();
+        mdFeedTypesGroups.clear();
+        underlyingsGroups.clear();
+        legsGroups.clear();
+        instrAttribGroups.clear();
+        eventsGroups.clear();
         securityDesc.clear();
         quotationList.clear();
         this.buffer = null;
@@ -1171,19 +1171,19 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageNoMdFeedTypesGroups.isRecognized()) {
+        if (!mdFeedTypesGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionMessageNoUnderlyingsGroups.isRecognized()) {
+        if (!underlyingsGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionMessageNoLegsGroups.isRecognized()) {
+        if (!legsGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionMessageNoInstrAttribGroups.isRecognized()) {
+        if (!instrAttribGroups.isRecognized()) {
             return false;
         }
-        return securityDefinitionMessageNoEventsGroups.isRecognized();
+        return eventsGroups.isRecognized();
     }
 
     @Override
@@ -1196,19 +1196,19 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageNoMdFeedTypesGroups.isValid()) {
+        if (!mdFeedTypesGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageNoUnderlyingsGroups.isValid()) {
+        if (!underlyingsGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageNoLegsGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageNoInstrAttribGroups.isValid()) {
+        if (!instrAttribGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageNoEventsGroups.isValid()) {
+        if (!eventsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1366,20 +1366,20 @@ public final class SecurityDefinitionMessage implements Message {
         if (!settlPrice.isDecoded()) {
             return Optional.of(settlPrice);
         }
-        if (!securityDefinitionMessageNoMdFeedTypesGroups.isDecoded()) {
-            return securityDefinitionMessageNoMdFeedTypesGroups.failedAt();
+        if (!mdFeedTypesGroups.isDecoded()) {
+            return mdFeedTypesGroups.failedAt();
         }
-        if (!securityDefinitionMessageNoUnderlyingsGroups.isDecoded()) {
-            return securityDefinitionMessageNoUnderlyingsGroups.failedAt();
+        if (!underlyingsGroups.isDecoded()) {
+            return underlyingsGroups.failedAt();
         }
-        if (!securityDefinitionMessageNoLegsGroups.isDecoded()) {
-            return securityDefinitionMessageNoLegsGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
-        if (!securityDefinitionMessageNoInstrAttribGroups.isDecoded()) {
-            return securityDefinitionMessageNoInstrAttribGroups.failedAt();
+        if (!instrAttribGroups.isDecoded()) {
+            return instrAttribGroups.failedAt();
         }
-        if (!securityDefinitionMessageNoEventsGroups.isDecoded()) {
-            return securityDefinitionMessageNoEventsGroups.failedAt();
+        if (!eventsGroups.isDecoded()) {
+            return eventsGroups.failedAt();
         }
         if (!securityDesc.isDecoded()) {
             return securityDesc.failedAt();
@@ -1457,11 +1457,11 @@ public final class SecurityDefinitionMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionMessageNoMdFeedTypesGroups.diffFields(message.securityDefinitionMessageNoMdFeedTypesGroups));
-        changed.addAll(securityDefinitionMessageNoUnderlyingsGroups.diffFields(message.securityDefinitionMessageNoUnderlyingsGroups));
-        changed.addAll(securityDefinitionMessageNoLegsGroups.diffFields(message.securityDefinitionMessageNoLegsGroups));
-        changed.addAll(securityDefinitionMessageNoInstrAttribGroups.diffFields(message.securityDefinitionMessageNoInstrAttribGroups));
-        changed.addAll(securityDefinitionMessageNoEventsGroups.diffFields(message.securityDefinitionMessageNoEventsGroups));
+        changed.addAll(mdFeedTypesGroups.diffFields(message.mdFeedTypesGroups));
+        changed.addAll(underlyingsGroups.diffFields(message.underlyingsGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
+        changed.addAll(instrAttribGroups.diffFields(message.instrAttribGroups));
+        changed.addAll(eventsGroups.diffFields(message.eventsGroups));
         return changed;
     }
 
@@ -1496,15 +1496,15 @@ public final class SecurityDefinitionMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionMessageNoMdFeedTypesGroups.toFormattedString(builder, options);
+            mdFeedTypesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageNoUnderlyingsGroups.toFormattedString(builder, options);
+            underlyingsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageNoLegsGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageNoInstrAttribGroups.toFormattedString(builder, options);
+            instrAttribGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageNoEventsGroups.toFormattedString(builder, options);
+            eventsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1516,11 +1516,11 @@ public final class SecurityDefinitionMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionMessageNoMdFeedTypesGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageNoUnderlyingsGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageNoLegsGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageNoInstrAttribGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageNoEventsGroups.toFormattedString(builder, nested);
+        mdFeedTypesGroups.toFormattedString(builder, nested);
+        underlyingsGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
+        instrAttribGroups.toFormattedString(builder, nested);
+        eventsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1536,11 +1536,11 @@ public final class SecurityDefinitionMessage implements Message {
         if (!(other instanceof SecurityDefinitionMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionMessageNoMdFeedTypesGroups.equals(message.securityDefinitionMessageNoMdFeedTypesGroups) && securityDefinitionMessageNoUnderlyingsGroups.equals(message.securityDefinitionMessageNoUnderlyingsGroups) && securityDefinitionMessageNoLegsGroups.equals(message.securityDefinitionMessageNoLegsGroups) && securityDefinitionMessageNoInstrAttribGroups.equals(message.securityDefinitionMessageNoInstrAttribGroups) && securityDefinitionMessageNoEventsGroups.equals(message.securityDefinitionMessageNoEventsGroups);
+        return fields.equals(message.fields) && mdFeedTypesGroups.equals(message.mdFeedTypesGroups) && underlyingsGroups.equals(message.underlyingsGroups) && legsGroups.equals(message.legsGroups) && instrAttribGroups.equals(message.instrAttribGroups) && eventsGroups.equals(message.eventsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionMessageNoMdFeedTypesGroups, securityDefinitionMessageNoUnderlyingsGroups, securityDefinitionMessageNoLegsGroups, securityDefinitionMessageNoInstrAttribGroups, securityDefinitionMessageNoEventsGroups);
+        return Objects.hash(fields, mdFeedTypesGroups, underlyingsGroups, legsGroups, instrAttribGroups, eventsGroups);
     }
 }

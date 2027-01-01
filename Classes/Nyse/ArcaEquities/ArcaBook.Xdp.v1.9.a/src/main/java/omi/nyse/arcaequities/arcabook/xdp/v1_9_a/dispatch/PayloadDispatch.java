@@ -7,8 +7,22 @@ import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.Attributed
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.AttributedAddOrderRefreshMessage;
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.DeleteOrderMessage;
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.ExecutionMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.HeartbeatResponseMessage;
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.ImbalanceMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.MessageUnavailableMessage;
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.ModifyOrderMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.RefreshHeaderMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.RefreshRequestMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.RequestResponseMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.RetransmissionRequestMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SecurityStatusMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SequenceNumberResetMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SourceTimeReferenceMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SymbolClearMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SymbolIndexMappingMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.SymbolIndexMappingRequestMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.TradingSessionChangeMessage;
+import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.messages.application.VendorMappingMessage;
 import omi.nyse.arcaequities.arcabook.xdp.v1_9_a.types.Message;
 
 /**
@@ -30,7 +44,35 @@ public final class PayloadDispatch {
      */
     public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
         Message message;
-        if (messageType == 100L) {
+        if (messageType == 1L) {
+            message = new SequenceNumberResetMessage();
+        } else if (messageType == 2L) {
+            message = new SourceTimeReferenceMessage();
+        } else if (messageType == 12L) {
+            message = new HeartbeatResponseMessage();
+        } else if (messageType == 10L) {
+            message = new RetransmissionRequestMessage();
+        } else if (messageType == 15L) {
+            message = new RefreshRequestMessage();
+        } else if (messageType == 11L) {
+            message = new RequestResponseMessage();
+        } else if (messageType == 13L) {
+            message = new SymbolIndexMappingRequestMessage();
+        } else if (messageType == 3L) {
+            message = new SymbolIndexMappingMessage();
+        } else if (messageType == 4L) {
+            message = new VendorMappingMessage();
+        } else if (messageType == 31L) {
+            message = new MessageUnavailableMessage();
+        } else if (messageType == 32L) {
+            message = new SymbolClearMessage();
+        } else if (messageType == 33L) {
+            message = new TradingSessionChangeMessage();
+        } else if (messageType == 34L) {
+            message = new SecurityStatusMessage();
+        } else if (messageType == 35L) {
+            message = new RefreshHeaderMessage();
+        } else if (messageType == 100L) {
             message = new AddOrderMessage();
         } else if (messageType == 107L) {
             message = new AttributedAddOrderMessage();

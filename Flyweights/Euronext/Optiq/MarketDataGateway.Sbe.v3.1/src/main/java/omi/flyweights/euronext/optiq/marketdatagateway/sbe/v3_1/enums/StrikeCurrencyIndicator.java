@@ -10,12 +10,12 @@ public enum StrikeCurrencyIndicator {
     /**
      * Change_rate_not_applied_to_the_strike_price
      */
-    CHANGERATENOTAPPLIEDTOTHESTRIKEPRICE((short) 0),
+    CHANGE_RATE_NOT_APPLIED_TO_THE_STRIKE_PRICE((short) 0),
 
     /**
      * Change_rate_applied_to_the_strike_price
      */
-    CHANGERATEAPPLIEDTOTHESTRIKEPRICE((short) 1),
+    CHANGE_RATE_APPLIED_TO_THE_STRIKE_PRICE((short) 1),
 
     /**
      * strikeCurrencyIndicator

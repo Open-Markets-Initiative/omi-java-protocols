@@ -686,6 +686,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Operating MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Segment MIC Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -694,6 +706,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView marketSegmentId() {
         return marketSegmentIdView.wrap(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -761,6 +785,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Security group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * CFICode
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -772,6 +808,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * CFICode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * Security type
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -780,6 +828,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView securityType() {
         return securityTypeView.wrap(buffer, offset + SECURITY_TYPE_OFFSET);
+    }
+
+    /**
+     * Security type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -911,6 +971,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Currency code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
      *
      * @return the value
@@ -971,6 +1043,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Net Asset Value Identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long netAssetValueIdentifierRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + NET_ASSET_VALUE_IDENTIFIER_OFFSET);
+    }
+
+    /**
      * Subtype
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -982,6 +1066,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Subtype
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySubTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_SUB_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Maturity
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -990,6 +1086,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView maturityMonthYear() {
         return maturityMonthYearView.wrap(buffer, offset + MATURITY_MONTH_YEAR_OFFSET);
+    }
+
+    /**
+     * Maturity
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityMonthYearRaw() {
+        return Codec.getLongBE(buffer, offset + MATURITY_MONTH_YEAR_OFFSET);
     }
 
     /**
@@ -1159,6 +1267,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Fee Type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Second Barrier
      *
      * @return the raw integer, the value times ten to the power of BARRIER_2_DECIMALS
@@ -1221,6 +1341,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView sicavCounterpartyMember() {
         return sicavCounterpartyMemberView.wrap(buffer, offset + SICAV_COUNTERPARTY_MEMBER_OFFSET);
+    }
+
+    /**
+     * SICAV/Fund Counterparty Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sicavCounterpartyMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + SICAV_COUNTERPARTY_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1560,6 +1692,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Base Product
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseProductRaw() {
+        return (Codec.getIntBE(buffer, offset + BASE_PRODUCT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * SubProduct
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1571,6 +1715,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * SubProduct
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long subProductRaw() {
+        return (Codec.getIntBE(buffer, offset + SUB_PRODUCT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Further SubProduct
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1579,6 +1735,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView furtherSubProduct() {
         return furtherSubProductView.wrap(buffer, offset + FURTHER_SUB_PRODUCT_OFFSET);
+    }
+
+    /**
+     * Further SubProduct
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long furtherSubProductRaw() {
+        return (Codec.getIntBE(buffer, offset + FURTHER_SUB_PRODUCT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1639,6 +1807,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView underlyingCurrency() {
         return underlyingCurrencyView.wrap(buffer, offset + UNDERLYING_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Underlying Strike Currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + UNDERLYING_CURRENCY_OFFSET);
     }
 
     /**

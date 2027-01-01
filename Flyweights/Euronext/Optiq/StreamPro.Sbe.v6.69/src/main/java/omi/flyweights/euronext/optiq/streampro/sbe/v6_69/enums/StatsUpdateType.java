@@ -80,7 +80,7 @@ public enum StatsUpdateType {
     /**
      * On_and_Off_Book_Cumul_Qty
      */
-    ONAND_OFF_BOOK_CUMUL_QTY((short) 23),
+    ON_AND_OFF_BOOK_CUMUL_QTY((short) 23),
 
     /**
      * Lifetime_Contract_High

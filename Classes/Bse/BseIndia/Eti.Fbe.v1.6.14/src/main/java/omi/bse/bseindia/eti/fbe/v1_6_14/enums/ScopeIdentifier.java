@@ -12,27 +12,27 @@ public enum ScopeIdentifier {
     /**
      * MEMBER SUSPENSION
      */
-    MEMBERSUSPENSION((short) 1, "MEMBER SUSPENSION"),
+    MEMBER_SUSPENSION((short) 1, "MEMBER SUSPENSION"),
 
     /**
      * POSITION LIMIT SUSPENSION
      */
-    POSITIONLIMITSUSPENSION((short) 2, "POSITION LIMIT SUSPENSION"),
+    POSITION_LIMIT_SUSPENSION((short) 2, "POSITION LIMIT SUSPENSION"),
 
     /**
      * COLLATERAL_SUSPENSION
      */
-    COLLATERALSUSPENSION((short) 3, "COLLATERAL_SUSPENSION"),
+    COLLATERAL_SUSPENSION((short) 3, "COLLATERAL_SUSPENSION"),
 
     /**
      * COOLINGOFF_SUSPENSION
      */
-    COOLINGOFFSUSPENSION((short) 4, "COOLINGOFF_SUSPENSION"),
+    COOLING_OFF_SUSPENSION((short) 4, "COOLINGOFF_SUSPENSION"),
 
     /**
      * POSITION LIMIT RRM
      */
-    POSITIONLIMITRRM((short) 5, "POSITION LIMIT RRM"),
+    POSITION_LIMIT_RRM((short) 5, "POSITION LIMIT RRM"),
 
     /**
      * MARKET
@@ -42,17 +42,17 @@ public enum ScopeIdentifier {
     /**
      * COOLINGOFF RRM
      */
-    COOLINGOFFRRM((short) 7, "COOLINGOFF RRM"),
+    COOLING_OFF_RRM((short) 7, "COOLINGOFF RRM"),
 
     /**
      * COLLATERAL RRM
      */
-    COLLATERALRRM((short) 8, "COLLATERAL RRM"),
+    COLLATERAL_RRM((short) 8, "COLLATERAL RRM"),
 
     /**
      * POSITION LIMIT RRM(NEAR MONTH CONTRACT)
      */
-    POSITIONLIMITRRMNEAR((short) 9, "POSITION LIMIT RRM(NEAR MONTH CONTRACT)"),
+    POSITION_LIMIT_RRM_NEAR((short) 9, "POSITION LIMIT RRM(NEAR MONTH CONTRACT)"),
 
     /**
      * No Value
@@ -94,15 +94,15 @@ public enum ScopeIdentifier {
      */
     public static Optional<ScopeIdentifier> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(MEMBERSUSPENSION);
-            case 2 -> Optional.of(POSITIONLIMITSUSPENSION);
-            case 3 -> Optional.of(COLLATERALSUSPENSION);
-            case 4 -> Optional.of(COOLINGOFFSUSPENSION);
-            case 5 -> Optional.of(POSITIONLIMITRRM);
+            case 1 -> Optional.of(MEMBER_SUSPENSION);
+            case 2 -> Optional.of(POSITION_LIMIT_SUSPENSION);
+            case 3 -> Optional.of(COLLATERAL_SUSPENSION);
+            case 4 -> Optional.of(COOLING_OFF_SUSPENSION);
+            case 5 -> Optional.of(POSITION_LIMIT_RRM);
             case 6 -> Optional.of(MARKET);
-            case 7 -> Optional.of(COOLINGOFFRRM);
-            case 8 -> Optional.of(COLLATERALRRM);
-            case 9 -> Optional.of(POSITIONLIMITRRMNEAR);
+            case 7 -> Optional.of(COOLING_OFF_RRM);
+            case 8 -> Optional.of(COLLATERAL_RRM);
+            case 9 -> Optional.of(POSITION_LIMIT_RRM_NEAR);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

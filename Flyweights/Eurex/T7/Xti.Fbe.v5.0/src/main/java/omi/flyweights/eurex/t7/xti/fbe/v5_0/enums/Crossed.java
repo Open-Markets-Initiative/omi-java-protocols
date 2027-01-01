@@ -10,12 +10,12 @@ public enum Crossed {
     /**
      * No crossing (Order not subject to crossing)
      */
-    NOCROSSING((short) 0),
+    NO_CROSSING((short) 0),
 
     /**
      * Cross rejected (Order subject to crossing and match prevented)
      */
-    CROSSREJECTED((short) 1),
+    CROSS_REJECTED((short) 1),
 
     /**
      * No Value

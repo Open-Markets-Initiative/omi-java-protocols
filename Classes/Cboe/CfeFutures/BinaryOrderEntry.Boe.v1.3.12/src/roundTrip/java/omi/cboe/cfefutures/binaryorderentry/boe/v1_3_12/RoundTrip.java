@@ -62,7 +62,7 @@ public final class RoundTrip {
         checkGrouped(OrderExecutionMessage::new, RoundTrip::wire9, true, true, false, 1, 0);
         checkGrouped(OrderModifiedMessage::new, RoundTrip::wire10, true, true, false, 1, 0);
         checkGrouped(OrderRejectedMessage::new, RoundTrip::wire11, true, true, false, 1, 0);
-        checkGrouped(PurgeOrdersMessage::new, RoundTrip::wire12, true, true, false, 1, 0);
+        checkGrouped(PurgeOrdersMessage::new, RoundTrip::wire12, true, true, true, 1, 0);
         checkGrouped(PurgeRejectedMessage::new, RoundTrip::wire13, true, true, false, 1, 0);
         check(QuoteCancelledMessage::new);
         check(QuoteExecutionMessage::new);
@@ -1290,9 +1290,10 @@ public final class RoundTrip {
         if (entries > 0) {
             random(wire, random, 1);
         }
-        random(wire, random, 1);
-        random(wire, random, 2);
-        random(wire, random, 2);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 2);
+        }
         if (entries > 0) {
             random(wire, random, 4);
         }

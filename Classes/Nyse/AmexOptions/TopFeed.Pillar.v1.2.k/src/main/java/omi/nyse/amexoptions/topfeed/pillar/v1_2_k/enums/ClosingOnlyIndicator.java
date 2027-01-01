@@ -3,7 +3,7 @@ package omi.nyse.amexoptions.topfeed.pillar.v1_2_k.enums;
 import java.util.Optional;
 
 /**
- * Closing Only Indicator.
+ * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

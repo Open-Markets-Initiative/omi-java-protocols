@@ -8,44 +8,24 @@ package omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_80.enums;
 public enum AuctionType {
 
     /**
-     * Opening Auction
-     */
-    OPENING_AUCTION('O'),
-
-    /**
-     * Closing Auction
-     */
-    CLOSING_AUCTION('C'),
-
-    /**
      * Gth Opening
      */
     GTH_OPENING('G'),
 
     /**
-     * Halt Auction
+     * Rth Opening
      */
-    HALT_AUCTION('H'),
+    RTH_OPENING('O'),
 
     /**
-     * Ipo Auction
+     * Halt Re Opening
      */
-    IPO_AUCTION('I'),
+    HALT_RE_OPENING('H'),
 
     /**
-     * Cboe Market Close
+     * Volatility Opening
      */
-    CBOE_MARKET_CLOSE('M'),
-
-    /**
-     * Volitility Auction
-     */
-    VOLITILITY_AUCTION('V'),
-
-    /**
-     * Periodic Auction
-     */
-    PERIODIC_AUCTION('P');
+    VOLATILITY_OPENING('V');
 
     private static final AuctionType[] BY_WIRE = new AuctionType[256];
 

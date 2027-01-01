@@ -17,7 +17,7 @@ public enum SecurityAltIdSource {
     /**
      * Instrument_identifier
      */
-    INSTRUMENTIDENTIFIER('8', "Instrument_identifier"),
+    INSTRUMENT_IDENTIFIER('8', "Instrument_identifier"),
 
     /**
      * SecurityAltIDSource
@@ -60,7 +60,7 @@ public enum SecurityAltIdSource {
     public static Optional<SecurityAltIdSource> fromWire(char wire) {
         return switch (wire) {
             case '4' -> Optional.of(ISIN);
-            case '8' -> Optional.of(INSTRUMENTIDENTIFIER);
+            case '8' -> Optional.of(INSTRUMENT_IDENTIFIER);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

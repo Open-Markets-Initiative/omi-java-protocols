@@ -676,6 +676,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Operating MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Segment MIC Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -684,6 +696,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView marketSegmentId() {
         return marketSegmentIdView.wrap(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -751,6 +775,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Underlying code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Family of instruments code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -759,6 +795,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView familyCode() {
         return familyCodeView.wrap(buffer, offset + FAMILY_CODE_OFFSET);
+    }
+
+    /**
+     * Family of instruments code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long familyCodeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FAMILY_CODE_OFFSET);
     }
 
     /**
@@ -773,6 +821,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * CFICode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * Security type
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -781,6 +841,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView securityType() {
         return securityTypeView.wrap(buffer, offset + SECURITY_TYPE_OFFSET);
+    }
+
+    /**
+     * Security type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -912,6 +984,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Currency code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
      *
      * @return the value
@@ -991,6 +1075,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView maturityMonthYear() {
         return maturityMonthYearView.wrap(buffer, offset + MATURITY_MONTH_YEAR_OFFSET);
+    }
+
+    /**
+     * Maturity
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityMonthYearRaw() {
+        return Codec.getLongBE(buffer, offset + MATURITY_MONTH_YEAR_OFFSET);
     }
 
     /**
@@ -1225,6 +1321,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Base Product
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseProductRaw() {
+        return (Codec.getIntBE(buffer, offset + BASE_PRODUCT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * SubProduct
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1233,6 +1341,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView subProduct() {
         return subProductView.wrap(buffer, offset + SUB_PRODUCT_OFFSET);
+    }
+
+    /**
+     * SubProduct
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long subProductRaw() {
+        return (Codec.getIntBE(buffer, offset + SUB_PRODUCT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1247,6 +1367,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Further SubProduct
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long furtherSubProductRaw() {
+        return (Codec.getIntBE(buffer, offset + FURTHER_SUB_PRODUCT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Base currency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1258,6 +1390,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Base currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BASE_CURRENCY_OFFSET);
+    }
+
+    /**
      * Quoted currency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1266,6 +1410,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView quotedCurrency() {
         return quotedCurrencyView.wrap(buffer, offset + QUOTED_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Quoted currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quotedCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + QUOTED_CURRENCY_OFFSET);
     }
 
     /**
@@ -1298,6 +1454,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
     }
 
     /**
+     * Maturity Interval Initial Date
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long startMaturityMonthYearRaw() {
+        return Codec.getLongBE(buffer, offset + START_MATURITY_MONTH_YEAR_OFFSET);
+    }
+
+    /**
      * Maturity Interval End Date
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1306,6 +1474,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView endMaturityMonthYear() {
         return endMaturityMonthYearView.wrap(buffer, offset + END_MATURITY_MONTH_YEAR_OFFSET);
+    }
+
+    /**
+     * Maturity Interval End Date
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long endMaturityMonthYearRaw() {
+        return Codec.getLongBE(buffer, offset + END_MATURITY_MONTH_YEAR_OFFSET);
     }
 
     /**
@@ -1348,6 +1528,18 @@ public final class SecurityListUpdateReportMessage extends Flyweight implements 
      */
     public TextView underlyingCurrency() {
         return underlyingCurrencyView.wrap(buffer, offset + UNDERLYING_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Underlying Strike Currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + UNDERLYING_CURRENCY_OFFSET);
     }
 
     /**

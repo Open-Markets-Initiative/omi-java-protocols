@@ -1,6 +1,7 @@
 package omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.messages.application;
 
 import omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.enums.MarketDataGroup;
+import omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.types.Codec;
 import omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.types.Flyweight;
 import omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.types.Message;
 import omi.flyweights.bmv.bmvmarketdata.snapshot.intra.v1_1.types.TextView;
@@ -89,6 +90,18 @@ public final class LoginMessage extends Flyweight implements Message {
      */
     public TextView user() {
         return userView.wrap(buffer, offset + USER_OFFSET);
+    }
+
+    /**
+     * User assigned to receiver
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USER_OFFSET);
     }
 
     /**

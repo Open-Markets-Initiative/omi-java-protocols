@@ -188,6 +188,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Id for symbol grouping (board level only); left blank if at system level
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -196,6 +208,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView group() {
         return groupView.wrap(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
+     * Id for symbol grouping (board level only); left blank if at system level
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return Codec.getLongBE(buffer, offset + GROUP_OFFSET);
     }
 
     /**
@@ -273,6 +297,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * MIC of the SIX trading venue of the security
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityExchangeRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_EXCHANGE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * MIC of the primary listing venue of the security; spaces unless an ETF multi-currency security trades in QOD
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -281,6 +317,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView referenceExchange() {
         return referenceExchangeView.wrap(buffer, offset + REFERENCE_EXCHANGE_OFFSET);
+    }
+
+    /**
+     * MIC of the primary listing venue of the security; spaces unless an ETF multi-currency security trades in QOD
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long referenceExchangeRaw() {
+        return (Codec.getIntBE(buffer, offset + REFERENCE_EXCHANGE_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

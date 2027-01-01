@@ -1,5 +1,6 @@
 package omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.messages.session;
 
+import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Codec;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Flyweight;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Message;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.TextView;
@@ -119,6 +120,18 @@ public final class LoginMessage extends Flyweight implements Message {
     }
 
     /**
+     * Username authenticating the session
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getLongBE(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
      * Password authenticating the session
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -203,6 +216,18 @@ public final class LoginMessage extends Flyweight implements Message {
      */
     public TextView clientPadding() {
         return clientPaddingView.wrap(buffer, offset + CLIENT_PADDING_OFFSET);
+    }
+
+    /**
+     * Reserved for future use
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientPaddingRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CLIENT_PADDING_OFFSET);
     }
 
     /**

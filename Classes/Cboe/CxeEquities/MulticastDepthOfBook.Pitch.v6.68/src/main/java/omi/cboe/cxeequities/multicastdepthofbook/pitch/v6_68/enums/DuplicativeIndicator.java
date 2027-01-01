@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum DuplicativeIndicator {
 
     /**
-     * Duplicative Trade Report
+     * Dupl
      */
-    DUPLICATIVE_TRADE_REPORT('1', "Duplicative Trade Report"),
+    DUPLICATIVE_TRADE_REPORT('1', "Dupl"),
 
     /**
      * Unique Trade Report
@@ -22,32 +22,32 @@ public enum DuplicativeIndicator {
     /**
      * Igrp
      */
-    IGRP('2', "Igrp"),
+    INTRAGROUP_TRADE('2', "Igrp"),
 
     /**
      * Dupl Igrp
      */
-    DUPL_IGRP('3', "Dupl Igrp"),
+    DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('3', "Dupl Igrp"),
 
     /**
      * Xbdt
      */
-    XBDT('4', "Xbdt"),
+    CROSS_BORDER_DUPLICATIVE_TRADE_REPORT('4', "Xbdt"),
 
     /**
      * Dupl Xbdt
      */
-    DUPL_XBDT('5', "Dupl Xbdt"),
+    DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT('5', "Dupl Xbdt"),
 
     /**
      * Dupl Xbdt Igrp
      */
-    DUPL_XBDT_IGRP('6', "Dupl Xbdt Igrp"),
+    DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('6', "Dupl Xbdt Igrp"),
 
     /**
      * Xbdt Igrp
      */
-    XBDT_IGRP('7', "Xbdt Igrp");
+    CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('7', "Xbdt Igrp");
 
     private final char wire;
 
@@ -86,12 +86,12 @@ public enum DuplicativeIndicator {
         return switch (wire) {
             case '1' -> Optional.of(DUPLICATIVE_TRADE_REPORT);
             case '-' -> Optional.of(UNIQUE_TRADE_REPORT);
-            case '2' -> Optional.of(IGRP);
-            case '3' -> Optional.of(DUPL_IGRP);
-            case '4' -> Optional.of(XBDT);
-            case '5' -> Optional.of(DUPL_XBDT);
-            case '6' -> Optional.of(DUPL_XBDT_IGRP);
-            case '7' -> Optional.of(XBDT_IGRP);
+            case '2' -> Optional.of(INTRAGROUP_TRADE);
+            case '3' -> Optional.of(DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE);
+            case '4' -> Optional.of(CROSS_BORDER_DUPLICATIVE_TRADE_REPORT);
+            case '5' -> Optional.of(DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT);
+            case '6' -> Optional.of(DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE);
+            case '7' -> Optional.of(CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE);
             default -> Optional.empty();
         };
     }

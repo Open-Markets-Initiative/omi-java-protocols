@@ -12,12 +12,12 @@ public enum MultiLegReportingType {
     /**
      * Single instrument
      */
-    SINGLESECURITY((short) 1, "Single instrument"),
+    SINGLE_SECURITY((short) 1, "Single instrument"),
 
     /**
      * Complex instrument
      */
-    INDIVIDUALLEGOFAMULTILEGSECURITY((short) 2, "Complex instrument"),
+    INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY((short) 2, "Complex instrument"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum MultiLegReportingType {
      */
     public static Optional<MultiLegReportingType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(SINGLESECURITY);
-            case 2 -> Optional.of(INDIVIDUALLEGOFAMULTILEGSECURITY);
+            case 1 -> Optional.of(SINGLE_SECURITY);
+            case 2 -> Optional.of(INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

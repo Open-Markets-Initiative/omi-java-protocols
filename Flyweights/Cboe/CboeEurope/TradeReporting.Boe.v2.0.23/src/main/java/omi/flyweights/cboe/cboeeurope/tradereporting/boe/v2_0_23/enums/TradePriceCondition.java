@@ -13,7 +13,7 @@ public enum TradePriceCondition {
     CUM_DIVIDEND((short) 0),
 
     /**
-     * Ex Dividend (deprecated) 13 = Special Dividend (SDIV)
+     * Ex Dividend (deprecated)
      */
     EX_DIVIDEND((short) 2),
 

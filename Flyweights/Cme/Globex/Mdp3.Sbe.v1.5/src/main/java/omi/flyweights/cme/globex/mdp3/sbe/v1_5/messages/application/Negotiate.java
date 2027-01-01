@@ -133,6 +133,18 @@ public final class Negotiate extends Flyweight implements Message {
     }
 
     /**
+     * Session ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SESSION_OFFSET);
+    }
+
+    /**
      * Firm ID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -141,6 +153,18 @@ public final class Negotiate extends Flyweight implements Message {
      */
     public TextView firm() {
         return firmView.wrap(buffer, offset + FIRM_OFFSET);
+    }
+
+    /**
+     * Firm ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FIRM_OFFSET);
     }
 
     @Override

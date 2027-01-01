@@ -1,5 +1,6 @@
 package omi.flyweights.moex.spectra.futinfoincremental.simba.v5_0_0.dispatch;
 
+import omi.flyweights.moex.spectra.futinfoincremental.simba.v5_0_0.messages.application.SecurityMassStatusMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v5_0_0.messages.application.SecurityStatusMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v5_0_0.messages.application.SequenceResetMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v5_0_0.messages.application.TradingSessionStatusMessage;
@@ -19,6 +20,8 @@ public final class PayloadDecoder {
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
     private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
+
+    private final SecurityMassStatusMessage securityMassStatusMessage = new SecurityMassStatusMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -48,6 +51,10 @@ public final class PayloadDecoder {
         if (templateId == 11L) {
             tradingSessionStatusMessage.wrap(buffer, offset, end);
             return tradingSessionStatusMessage;
+        }
+        if (templateId == 19L) {
+            securityMassStatusMessage.wrap(buffer, offset, end);
+            return securityMassStatusMessage;
         }
         return null;
     }

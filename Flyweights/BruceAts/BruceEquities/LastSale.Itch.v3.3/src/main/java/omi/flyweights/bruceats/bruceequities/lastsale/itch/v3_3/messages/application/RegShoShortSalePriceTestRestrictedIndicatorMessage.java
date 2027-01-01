@@ -96,6 +96,18 @@ public final class RegShoShortSalePriceTestRestrictedIndicatorMessage extends Fl
     }
 
     /**
+     * The security symbol for the issue, in Nasdaq symbology.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the time of the message dissemination.
      *
      * @return the value, or null when the protocol declares none for {@link #regShoActionRaw()}

@@ -8,14 +8,25 @@ import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.Execution
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportRejectMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportSnapshotMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.ExecutionReportTradeMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.IpReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.IpRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.MassQuoteReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.MassQuoteRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderCrossReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderCrossRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewOrderRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.NewsMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.OrderMassCancelRequestMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteCancelRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteReportMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.QuoteRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRejectMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionReportMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionReportProductMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionReportStrategyMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestCreateFlexMessage;
+import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestCreateStrategyMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SecurityDefinitionRequestMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.application.SimpleOpenFramingHeaderMessage;
 import omi.flyweights.ice.icefutures.bgw.sbe.v7_0.messages.session.ErrorMessage;
@@ -53,9 +64,21 @@ public final class PayloadDecoder {
 
     private final ErrorMessage errorMessage = new ErrorMessage();
 
+    private final NewsMessage newsMessage = new NewsMessage();
+
+    private final SecurityDefinitionReportStrategyMessage securityDefinitionReportStrategyMessage = new SecurityDefinitionReportStrategyMessage();
+
+    private final SecurityDefinitionReportMessage securityDefinitionReportMessage = new SecurityDefinitionReportMessage();
+
     private final SecurityDefinitionRejectMessage securityDefinitionRejectMessage = new SecurityDefinitionRejectMessage();
 
     private final SecurityDefinitionRequestMessage securityDefinitionRequestMessage = new SecurityDefinitionRequestMessage();
+
+    private final SecurityDefinitionReportProductMessage securityDefinitionReportProductMessage = new SecurityDefinitionReportProductMessage();
+
+    private final IpRequestMessage ipRequestMessage = new IpRequestMessage();
+
+    private final IpReportMessage ipReportMessage = new IpReportMessage();
 
     private final TraderLogonRequestMessage traderLogonRequestMessage = new TraderLogonRequestMessage();
 
@@ -73,7 +96,15 @@ public final class PayloadDecoder {
 
     private final QuoteRequestMessage quoteRequestMessage = new QuoteRequestMessage();
 
+    private final NewOrderCrossRequestMessage newOrderCrossRequestMessage = new NewOrderCrossRequestMessage();
+
     private final OrderMassCancelRequestMessage orderMassCancelRequestMessage = new OrderMassCancelRequestMessage();
+
+    private final MassQuoteRequestMessage massQuoteRequestMessage = new MassQuoteRequestMessage();
+
+    private final QuoteCancelRequestMessage quoteCancelRequestMessage = new QuoteCancelRequestMessage();
+
+    private final SecurityDefinitionRequestCreateStrategyMessage securityDefinitionRequestCreateStrategyMessage = new SecurityDefinitionRequestCreateStrategyMessage();
 
     private final SecurityDefinitionRequestCreateFlexMessage securityDefinitionRequestCreateFlexMessage = new SecurityDefinitionRequestCreateFlexMessage();
 
@@ -94,6 +125,8 @@ public final class PayloadDecoder {
     private final NewOrderCrossReportMessage newOrderCrossReportMessage = new NewOrderCrossReportMessage();
 
     private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
+
+    private final MassQuoteReportMessage massQuoteReportMessage = new MassQuoteReportMessage();
 
     private final ResendRequestMessage resendRequestMessage = new ResendRequestMessage();
 
@@ -142,6 +175,18 @@ public final class PayloadDecoder {
             errorMessage.wrap(buffer, offset, end);
             return errorMessage;
         }
+        if (templateId == 116L) {
+            newsMessage.wrap(buffer, offset, end);
+            return newsMessage;
+        }
+        if (templateId == 112L) {
+            securityDefinitionReportStrategyMessage.wrap(buffer, offset, end);
+            return securityDefinitionReportStrategyMessage;
+        }
+        if (templateId == 115L) {
+            securityDefinitionReportMessage.wrap(buffer, offset, end);
+            return securityDefinitionReportMessage;
+        }
         if (templateId == 155L) {
             securityDefinitionRejectMessage.wrap(buffer, offset, end);
             return securityDefinitionRejectMessage;
@@ -149,6 +194,18 @@ public final class PayloadDecoder {
         if (templateId == 15L) {
             securityDefinitionRequestMessage.wrap(buffer, offset, end);
             return securityDefinitionRequestMessage;
+        }
+        if (templateId == 154L) {
+            securityDefinitionReportProductMessage.wrap(buffer, offset, end);
+            return securityDefinitionReportProductMessage;
+        }
+        if (templateId == 2001L) {
+            ipRequestMessage.wrap(buffer, offset, end);
+            return ipRequestMessage;
+        }
+        if (templateId == 2002L) {
+            ipReportMessage.wrap(buffer, offset, end);
+            return ipReportMessage;
         }
         if (templateId == 2L) {
             traderLogonRequestMessage.wrap(buffer, offset, end);
@@ -182,9 +239,25 @@ public final class PayloadDecoder {
             quoteRequestMessage.wrap(buffer, offset, end);
             return quoteRequestMessage;
         }
+        if (templateId == 8L) {
+            newOrderCrossRequestMessage.wrap(buffer, offset, end);
+            return newOrderCrossRequestMessage;
+        }
         if (templateId == 9L) {
             orderMassCancelRequestMessage.wrap(buffer, offset, end);
             return orderMassCancelRequestMessage;
+        }
+        if (templateId == 10L) {
+            massQuoteRequestMessage.wrap(buffer, offset, end);
+            return massQuoteRequestMessage;
+        }
+        if (templateId == 11L) {
+            quoteCancelRequestMessage.wrap(buffer, offset, end);
+            return quoteCancelRequestMessage;
+        }
+        if (templateId == 12L) {
+            securityDefinitionRequestCreateStrategyMessage.wrap(buffer, offset, end);
+            return securityDefinitionRequestCreateStrategyMessage;
         }
         if (templateId == 14L) {
             securityDefinitionRequestCreateFlexMessage.wrap(buffer, offset, end);
@@ -225,6 +298,10 @@ public final class PayloadDecoder {
         if (templateId == 109L) {
             orderMassCancelReportMessage.wrap(buffer, offset, end);
             return orderMassCancelReportMessage;
+        }
+        if (templateId == 110L) {
+            massQuoteReportMessage.wrap(buffer, offset, end);
+            return massQuoteReportMessage;
         }
         if (templateId == 16L) {
             resendRequestMessage.wrap(buffer, offset, end);

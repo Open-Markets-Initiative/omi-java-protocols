@@ -1,7 +1,9 @@
 package omi.flyweights.eurex.t7.eti.fbe.v10_1.groups;
 
+import omi.flyweights.eurex.t7.eti.fbe.v10_1.types.Codec;
 import omi.flyweights.eurex.t7.eti.fbe.v10_1.types.Flyweight;
 import omi.flyweights.eurex.t7.eti.fbe.v10_1.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Smart Party Detail Grp Comp.
@@ -42,6 +44,28 @@ public final class SmartPartyDetailGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Party Detail Executing Unit
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -53,6 +77,18 @@ public final class SmartPartyDetailGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Party Detail Executing Unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyDetailExecutingUnitRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_DETAIL_EXECUTING_UNIT_OFFSET);
+    }
+
+    /**
      * Party Detail Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -61,6 +97,18 @@ public final class SmartPartyDetailGrpCompEntry extends Flyweight {
      */
     public TextView partyDetailExecutingTrader() {
         return partyDetailExecutingTraderView.wrap(buffer, offset + PARTY_DETAIL_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Party Detail Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyDetailExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PARTY_DETAIL_EXECUTING_TRADER_OFFSET);
     }
 
     /**

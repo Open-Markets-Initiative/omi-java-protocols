@@ -11,7 +11,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).
+ * Average Convexity.
  *
  * <p>A 16-byte decimal spelled in right-justified ASCII text writing its own point, 6 places after it. The bytes re-encode as they arrived.</p>
  */

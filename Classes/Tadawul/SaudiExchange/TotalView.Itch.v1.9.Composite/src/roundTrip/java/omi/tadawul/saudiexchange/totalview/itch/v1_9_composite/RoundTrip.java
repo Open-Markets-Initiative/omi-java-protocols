@@ -9,6 +9,7 @@ import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.applicat
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexMemberDirectoryMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexValueMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndicativePriceQuantityMessage;
+import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.NewsMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderDeleteMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedWithPriceMessage;
@@ -52,6 +53,7 @@ public final class RoundTrip {
         check(LoginAcceptedPacket::new);
         check(LoginRejectedPacket::new);
         check(LoginRequestPacket::new);
+        checkGrouped(NewsMessage::new, RoundTrip::wire1, true, true, false, 1, 0);
         check(OrderDeleteMessage::new);
         check(OrderExecutedMessage::new);
         check(OrderExecutedWithPriceMessage::new);
@@ -61,11 +63,11 @@ public final class RoundTrip {
         check(OrderbookTradingActionMessage::new);
         check(PriceTickSizeMessage::new);
         check(QuantityTickSizeMessage::new);
-        checkGrouped(SequencedDataPacket::new, RoundTrip::wire1, true, false, false, 8, 0);
+        checkGrouped(SequencedDataPacket::new, RoundTrip::wire2, true, false, false, 8, 0);
         check(SystemEventMessage::new);
         check(TimestampSecondsMessage::new);
         check(TradeMessage::new);
-        checkGrouped(UnsequencedDataPacket::new, RoundTrip::wire2, true, false, false, 1, 0);
+        checkGrouped(UnsequencedDataPacket::new, RoundTrip::wire3, true, false, false, 1, 0);
         check(ClientHeartbeat::new);
         check(LogoutRequest::new);
         check(ServerHeartbeat::new);
@@ -162,6 +164,14 @@ public final class RoundTrip {
         wire.writeBytes(bytes);
     }
 
+    private static void terminated(ByteArrayOutputStream wire, Random random, int length, byte terminator) {
+        for (int index = 0; index < length; index++) {
+            int value = random.nextInt(255);
+            wire.write(value < (terminator & 0xFF) ? value : value + 1);
+        }
+        wire.write(terminator);
+    }
+
     private static void count(ByteArrayOutputStream wire, long count, int width, boolean littleEndian) {
         for (int index = 0; index < width; index++) {
             wire.write((int) (count >>> (8 * (littleEndian ? index : width - 1 - index))));
@@ -176,7 +186,19 @@ public final class RoundTrip {
 
     private static byte[] wire1(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
-        int pick0 = random.nextInt(18);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 2);
+        terminated(wire, random, entries, (byte) 0);
+        terminated(wire, random, entries, (byte) 0);
+        terminated(wire, random, entries, (byte) 0);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire2(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        int pick0 = random.nextInt(19);
         ByteArrayOutputStream outer0 = wire;
         wire = new ByteArrayOutputStream();
         if (pick0 == 0) {
@@ -213,17 +235,19 @@ public final class RoundTrip {
             random(wire, random, 16);
         } else if (pick0 == 16) {
             random(wire, random, 32);
+        } else if (pick0 == 17) {
+            wire.writeBytes(wire1(random, entries, entries));
         } else {
             random(wire, random, 3);
         }
         byte[] measured0 = wire.toByteArray();
         wire = outer0;
-        count(wire, new long[] { 84L, 83L, 76L, 77L, 82L, 72L, 65L, 69L, 67L, 80L, 68L, 85L, 73L, 88L, 89L, 90L, 81L, 32L }[pick0], 1, false);
+        count(wire, new long[] { 84L, 83L, 76L, 77L, 82L, 72L, 65L, 69L, 67L, 80L, 68L, 85L, 73L, 88L, 89L, 90L, 81L, 78L, 32L }[pick0], 1, false);
         wire.writeBytes(measured0);
         return wire.toByteArray();
     }
 
-    private static byte[] wire2(Random random, int entries, long count) {
+    private static byte[] wire3(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 1);
         random(wire, random, entries);

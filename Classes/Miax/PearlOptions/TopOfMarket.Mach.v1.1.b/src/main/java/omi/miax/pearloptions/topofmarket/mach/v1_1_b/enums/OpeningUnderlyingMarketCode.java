@@ -22,7 +22,7 @@ public enum OpeningUnderlyingMarketCode {
     /**
      * National Stock Exchange
      */
-    NSE('C', "National Stock Exchange"),
+    NSE_INDIA('C', "National Stock Exchange"),
 
     /**
      * Finra Adf
@@ -151,7 +151,7 @@ public enum OpeningUnderlyingMarketCode {
         return switch (wire) {
             case 'A' -> Optional.of(NYSE_AMEX);
             case 'B' -> Optional.of(NASDAQ_OMX_BX);
-            case 'C' -> Optional.of(NSE);
+            case 'C' -> Optional.of(NSE_INDIA);
             case 'D' -> Optional.of(FINRA_ADF);
             case 'E' -> Optional.of(MARKET_INDEPENDENT);
             case 'H' -> Optional.of(MIAX_PEARL_EQUITIES);

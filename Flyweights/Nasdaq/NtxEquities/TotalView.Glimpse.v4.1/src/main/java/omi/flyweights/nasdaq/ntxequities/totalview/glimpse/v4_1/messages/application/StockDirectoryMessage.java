@@ -99,6 +99,18 @@ public final class StockDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * The security symbol for which the order is being added.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Indicates listing market center or listing market tier for the issue
      *
      * @return the value, or null when the protocol declares none for {@link #marketCategoryRaw()}

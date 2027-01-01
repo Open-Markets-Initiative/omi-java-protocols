@@ -1,6 +1,7 @@
 package omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.dispatch;
 
 import omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.messages.application.AgreementTradingOrderTickMessage;
+import omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.messages.application.AnnouncementMessage;
 import omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.messages.application.BondSpotMatchingLargeOrderTickMessage;
 import omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.messages.application.BondSpotMatchingLargeTradeTickMessage;
 import omi.flyweights.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1_1.messages.application.BondSpotNegotiatedTradeTickMessage;
@@ -31,6 +32,8 @@ public final class PayloadDecoder {
     private final RetransmissionMessage retransmissionMessage = new RetransmissionMessage();
 
     private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
+
+    private final AnnouncementMessage announcementMessage = new AnnouncementMessage();
 
     private final BondSpotMatchingLargeOrderTickMessage bondSpotMatchingLargeOrderTickMessage = new BondSpotMatchingLargeOrderTickMessage();
 
@@ -80,6 +83,10 @@ public final class PayloadDecoder {
         if (msgType == 8L) {
             businessRejectMessage.wrap(buffer, offset, end);
             return businessRejectMessage;
+        }
+        if (msgType == 305000L) {
+            announcementMessage.wrap(buffer, offset, end);
+            return announcementMessage;
         }
         if (msgType == 307011L) {
             bondSpotMatchingLargeOrderTickMessage.wrap(buffer, offset, end);

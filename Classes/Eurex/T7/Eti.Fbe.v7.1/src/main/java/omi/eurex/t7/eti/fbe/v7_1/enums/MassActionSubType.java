@@ -12,7 +12,7 @@ public enum MassActionSubType {
     /**
      * Book or cancel
      */
-    BOOKOR_CANCEL((short) 1, "Book or cancel"),
+    BOOK_OR_CANCEL((short) 1, "Book or cancel"),
 
     /**
      * No Value
@@ -54,7 +54,7 @@ public enum MassActionSubType {
      */
     public static Optional<MassActionSubType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(BOOKOR_CANCEL);
+            case 1 -> Optional.of(BOOK_OR_CANCEL);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

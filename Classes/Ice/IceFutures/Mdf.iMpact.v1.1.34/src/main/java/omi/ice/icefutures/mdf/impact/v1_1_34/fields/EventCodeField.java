@@ -8,7 +8,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_34.types.FieldKind;
 import omi.ice.icefutures.mdf.impact.v1_1_34.types.PrintOptions;
 
 /**
- * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+ * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
  */
 public final class EventCodeField extends Field {
 

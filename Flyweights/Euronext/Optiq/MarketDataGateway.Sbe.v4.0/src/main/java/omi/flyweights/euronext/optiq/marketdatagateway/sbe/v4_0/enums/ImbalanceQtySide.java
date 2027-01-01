@@ -10,7 +10,7 @@ public enum ImbalanceQtySide {
     /**
      * No_imbalance
      */
-    NOIMBALANCE((short) 0),
+    NO_IMBALANCE((short) 0),
 
     /**
      * Buy

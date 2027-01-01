@@ -193,6 +193,18 @@ public final class OutrightBoldRfqMessage extends Flyweight implements Message {
         return participantView.wrap(buffer, offset + PARTICIPANT_OFFSET);
     }
 
+    /**
+     * OCC code for the Clearing firm specified with the order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

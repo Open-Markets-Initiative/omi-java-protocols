@@ -7,7 +7,7 @@ import omi.memx.memxequities.memo.sbe.v1_12.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_12.types.PrintOptions;
 
 /**
- * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req'd Description SBE
+ * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional.
  *
  * <p>A 4-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

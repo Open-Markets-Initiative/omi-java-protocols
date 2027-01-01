@@ -280,6 +280,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * marketParticipantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * clOrdId
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -297,6 +309,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * clearingAccount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -401,6 +425,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * targetPartyId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_PARTY_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * auctionId
      *
      * @return the value
@@ -441,6 +477,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * routingFirmId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * aiq
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -449,6 +497,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
      */
     public TextView aiq() {
         return aiqView.wrap(buffer, offset + AIQ_OFFSET);
+    }
+
+    /**
+     * aiq
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long aiqRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + AIQ_OFFSET);
     }
 
     /**
@@ -508,6 +568,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * feeCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * reasonCode
      *
      * @return the value, or null when the protocol declares none for {@link #reasonCodeRaw()}
@@ -537,6 +609,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * occId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long occIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + OCC_ID_OFFSET);
+    }
+
+    /**
      * contraClearingAccount
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -545,6 +629,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
      */
     public TextView contraClearingAccount() {
         return contraClearingAccountView.wrap(buffer, offset + CONTRA_CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * contraClearingAccount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraClearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -565,6 +661,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
      */
     public TextView contraMpid() {
         return contraMpidView.wrap(buffer, offset + CONTRA_MPID_OFFSET);
+    }
+
+    /**
+     * contraMpid
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -612,6 +720,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
      */
     public TextView contraOccId() {
         return contraOccIdView.wrap(buffer, offset + CONTRA_OCC_ID_OFFSET);
+    }
+
+    /**
+     * contraOccId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraOccIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CONTRA_OCC_ID_OFFSET);
     }
 
     @Override

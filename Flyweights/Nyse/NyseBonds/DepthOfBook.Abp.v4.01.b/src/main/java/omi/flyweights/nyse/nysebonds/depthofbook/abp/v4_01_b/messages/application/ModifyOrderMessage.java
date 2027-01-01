@@ -372,6 +372,18 @@ public final class ModifyOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * 'A' plus the Mmid when attributed, otherwise 'ARCAX'.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quoteIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + QUOTE_ID_OFFSET);
+    }
+
+    /**
      * Not used.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -380,6 +392,18 @@ public final class ModifyOrderMessage extends Flyweight implements Message {
      */
     public TextView paddingAscii() {
         return paddingAsciiView.wrap(buffer, offset + PADDING_ASCII_OFFSET);
+    }
+
+    /**
+     * Not used.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long paddingAsciiRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PADDING_ASCII_OFFSET);
     }
 
     /**

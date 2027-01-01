@@ -11,6 +11,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.fields.GtcOrderFilterFi
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.fields.InstructionDetailsField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.fields.InstrumentTypeFilterField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.fields.LockoutInstructionField;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.fields.SecurityTypeField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.types.GroupEntry;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.types.PrintOptions;
@@ -58,6 +59,11 @@ public final class MassCancelInst implements GroupEntry {
     private final GtcOrderFilterField gtcOrderFilter = new GtcOrderFilterField();
 
     /**
+     * 6th character: Security Type
+     */
+    private final SecurityTypeField securityType = new SecurityTypeField();
+
+    /**
      * Gtc Order Filter
      */
     private final InstructionDetailsField instructionDetails = new InstructionDetailsField();
@@ -65,7 +71,7 @@ public final class MassCancelInst implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clearingFirmFilter, acknowledgementStyle, lockoutInstruction, instrumentTypeFilter, gtcOrderFilter, instructionDetails);
+    private final List<Field> fields = List.of(clearingFirmFilter, acknowledgementStyle, lockoutInstruction, instrumentTypeFilter, gtcOrderFilter, securityType, instructionDetails);
 
     private byte[] buffer;
 
@@ -114,6 +120,15 @@ public final class MassCancelInst implements GroupEntry {
      */
     public GtcOrderFilterField gtcOrderFilter() {
         return gtcOrderFilter;
+    }
+
+    /**
+     * 6th character: Security Type
+     *
+     * @return the SecurityType field
+     */
+    public SecurityTypeField securityType() {
+        return securityType;
     }
 
     /**
@@ -182,6 +197,10 @@ public final class MassCancelInst implements GroupEntry {
             return false;
         }
         cursor += GtcOrderFilterField.BYTE_LENGTH;
+        if (!securityType.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SecurityTypeField.BYTE_LENGTH;
         return instructionDetails.parse(data, cursor);
     }
 
@@ -194,6 +213,7 @@ public final class MassCancelInst implements GroupEntry {
         cursor = lockoutInstruction.encode(data, cursor);
         cursor = instrumentTypeFilter.encode(data, cursor);
         cursor = gtcOrderFilter.encode(data, cursor);
+        cursor = securityType.encode(data, cursor);
         cursor = instructionDetails.encode(data, cursor);
         return cursor;
     }
@@ -280,6 +300,7 @@ public final class MassCancelInst implements GroupEntry {
             case "LockoutInstruction" -> Optional.of(lockoutInstruction);
             case "InstrumentTypeFilter" -> Optional.of(instrumentTypeFilter);
             case "GtcOrderFilter" -> Optional.of(gtcOrderFilter);
+            case "SecurityType" -> Optional.of(securityType);
             case "InstructionDetails" -> Optional.of(instructionDetails);
             default -> Optional.empty();
         };

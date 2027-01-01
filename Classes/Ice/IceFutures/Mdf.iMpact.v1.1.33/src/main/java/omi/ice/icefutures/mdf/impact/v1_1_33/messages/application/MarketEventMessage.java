@@ -16,7 +16,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_33.types.PrintOptions;
 /**
  * Represents the MarketEventMessage message from the Mdf protocol.
  *
- * <p>End of Day Market Summary Message</p>
+ * <p>Market Event Message</p>
  */
 public final class MarketEventMessage implements Message {
 

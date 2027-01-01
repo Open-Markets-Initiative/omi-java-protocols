@@ -105,6 +105,18 @@ public final class BulkCancelRequestMessage extends Flyweight implements Message
     }
 
     /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * This value represents the integer representation of a Market Maker, LMM, SLP, SLMM or DMM, agreed upon between the firm and the Exchange
      *
      * @return the value
@@ -131,6 +143,18 @@ public final class BulkCancelRequestMessage extends Flyweight implements Message
      */
     public TextView deliverToCompId() {
         return deliverToCompIdView.wrap(buffer, offset + DELIVER_TO_COMP_ID_OFFSET);
+    }
+
+    /**
+     * Not applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long deliverToCompIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + DELIVER_TO_COMP_ID_OFFSET);
     }
 
     /**

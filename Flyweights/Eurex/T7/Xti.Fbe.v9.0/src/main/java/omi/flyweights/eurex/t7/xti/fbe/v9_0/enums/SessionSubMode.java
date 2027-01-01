@@ -10,17 +10,17 @@ public enum SessionSubMode {
     /**
      * Regular Trading Session
      */
-    REGULARTRADINGSESSION((short) 0),
+    REGULAR_TRADING_SESSION((short) 0),
 
     /**
      * FIX Trading Session
      */
-    FI_XTRADINGSESSION((short) 1),
+    FIX_TRADING_SESSION((short) 1),
 
     /**
      * Regular Back Office Session
      */
-    REGULAR_BACK_OFFICESESSION((short) 2),
+    REGULAR_BACK_OFFICE_SESSION((short) 2),
 
     /**
      * No Value

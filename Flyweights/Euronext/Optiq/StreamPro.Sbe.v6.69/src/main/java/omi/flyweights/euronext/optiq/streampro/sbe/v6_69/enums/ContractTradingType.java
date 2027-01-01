@@ -15,22 +15,22 @@ public enum ContractTradingType {
     /**
      * Traded_as_an_outright
      */
-    TRADEDASANOUTRIGHT((short) 1),
+    TRADED_AS_AN_OUTRIGHT((short) 1),
 
     /**
      * Not_traded_but_listed_in_contract_data_Traders_may_subscribe_to
      */
-    NOTTRADEDBUTLISTEDINCONTRACTDATA_TRADERSMAYSUBSCRIBETO((short) 2),
+    NOT_TRADED_BUT_LISTED_IN_CONTRACT_DATA_TRADERS_MAY_SUBSCRIBE_TO((short) 2),
 
     /**
      * Traded_as_a_simple_intercommodity_spread
      */
-    TRADEDASASIMPLEINTERCOMMODITYSPREAD((short) 3),
+    TRADED_AS_A_SIMPLE_INTERCOMMODITY_SPREAD((short) 3),
 
     /**
      * Traded_as_an_intercommodity_spread
      */
-    TRADEDASANINTERCOMMODITYSPREAD((short) 4);
+    TRADED_AS_AN_INTERCOMMODITY_SPREAD((short) 4);
 
     private static final ContractTradingType[] BY_WIRE = new ContractTradingType[256];
 

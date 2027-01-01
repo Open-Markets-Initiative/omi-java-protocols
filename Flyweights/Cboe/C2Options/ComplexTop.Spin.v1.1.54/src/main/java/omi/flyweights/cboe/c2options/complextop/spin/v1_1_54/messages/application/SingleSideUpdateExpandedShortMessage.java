@@ -107,6 +107,18 @@ public final class SingleSideUpdateExpandedShortMessage extends Flyweight implem
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * B = Bid Side, S = Ask Side.
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}

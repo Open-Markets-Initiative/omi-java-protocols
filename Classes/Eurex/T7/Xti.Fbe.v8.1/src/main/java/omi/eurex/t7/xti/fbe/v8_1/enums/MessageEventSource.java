@@ -12,22 +12,22 @@ public enum MessageEventSource {
     /**
      * Broadcast to initiator
      */
-    BROADCASTTO_INITIATOR('I', "Broadcast to initiator"),
+    BROADCAST_TO_INITIATOR('I', "Broadcast to initiator"),
 
     /**
      * Broadcast to approver
      */
-    BROADCASTTO_APPROVER('A', "Broadcast to approver"),
+    BROADCAST_TO_APPROVER('A', "Broadcast to approver"),
 
     /**
      * Broadcast to requestor
      */
-    BROADCASTTO_REQUESTER('R', "Broadcast to requestor"),
+    BROADCAST_TO_REQUESTER('R', "Broadcast to requestor"),
 
     /**
      * Broadcast to quote submitter
      */
-    BROADCASTTO_QUOTE_SUBMITTER('Q', "Broadcast to quote submitter");
+    BROADCAST_TO_QUOTE_SUBMITTER('Q', "Broadcast to quote submitter");
 
     private final char wire;
 
@@ -64,10 +64,10 @@ public enum MessageEventSource {
      */
     public static Optional<MessageEventSource> fromWire(char wire) {
         return switch (wire) {
-            case 'I' -> Optional.of(BROADCASTTO_INITIATOR);
-            case 'A' -> Optional.of(BROADCASTTO_APPROVER);
-            case 'R' -> Optional.of(BROADCASTTO_REQUESTER);
-            case 'Q' -> Optional.of(BROADCASTTO_QUOTE_SUBMITTER);
+            case 'I' -> Optional.of(BROADCAST_TO_INITIATOR);
+            case 'A' -> Optional.of(BROADCAST_TO_APPROVER);
+            case 'R' -> Optional.of(BROADCAST_TO_REQUESTER);
+            case 'Q' -> Optional.of(BROADCAST_TO_QUOTE_SUBMITTER);
             default -> Optional.empty();
         };
     }

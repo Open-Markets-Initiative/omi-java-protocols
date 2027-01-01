@@ -33,9 +33,14 @@ public enum MarketMechanism {
     PERIODIC_AUCTION('5'),
 
     /**
-     * Request For Quotes 7 Any Other Including Hybrid
+     * Request For Quotes
      */
-    REQUEST_FOR_QUOTES_7_ANY_OTHER_INCLUDING_HYBRID('6');
+    REQUEST_FOR_QUOTES('6'),
+
+    /**
+     * Any Other Including Hybrid
+     */
+    ANY_OTHER_INCLUDING_HYBRID('7');
 
     private static final MarketMechanism[] BY_WIRE = new MarketMechanism[256];
 

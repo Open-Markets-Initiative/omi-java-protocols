@@ -37,11 +37,23 @@ public final class RiskLimitsRptGrpCompList implements Iterable<RiskLimitsRptGrp
      * @param offset where the first entry starts
      * @param count how many entries there are
      * @return this list
+     * @throws IndexOutOfBoundsException when the entries do not lie inside the bytes
      */
     public RiskLimitsRptGrpCompList wrap(DirectBuffer buffer, int offset, int count) {
-        this.buffer = buffer;
+        return point(buffer, offset, count, RiskLimitsRptGrpCompEntry.BYTE_LENGTH);
+    }
+
+    private RiskLimitsRptGrpCompList point(DirectBuffer buffer, int offset, int count, int stride) {
+        Objects.requireNonNull(buffer, "buffer");
+        if (offset < 0 || count < 0 || stride < RiskLimitsRptGrpCompEntry.BYTE_LENGTH || offset + (long) count * stride > buffer.capacity()) {
+            throw new IndexOutOfBoundsException(count + " entries of " + stride + " bytes at " + offset + " do not lie inside " + buffer.capacity() + " bytes");
+        }
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
         this.offset = offset;
         this.count = count;
+        entry.attach(buffer);
         this.next = 0;
         return this;
     }
@@ -90,6 +102,7 @@ public final class RiskLimitsRptGrpCompList implements Iterable<RiskLimitsRptGrp
         if (next >= count) {
             throw new NoSuchElementException();
         }
-        return get(next++);
+        entry.step(offset + next++ * RiskLimitsRptGrpCompEntry.BYTE_LENGTH);
+        return entry;
     }
 }

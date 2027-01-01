@@ -458,6 +458,18 @@ public final class SrqsCreateDealNotification extends Flyweight implements Messa
     }
 
     /**
+     * Root Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -466,6 +478,18 @@ public final class SrqsCreateDealNotification extends Flyweight implements Messa
      */
     public TextView rootPartyExecutingTrader() {
         return rootPartyExecutingTraderView.wrap(buffer, offset + ROOT_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Root Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**
@@ -480,6 +504,18 @@ public final class SrqsCreateDealNotification extends Flyweight implements Messa
     }
 
     /**
+     * Root Party Entering Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyEnteringTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_ENTERING_TRADER_OFFSET);
+    }
+
+    /**
      * Target Party Executing Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -491,6 +527,18 @@ public final class SrqsCreateDealNotification extends Flyweight implements Messa
     }
 
     /**
+     * Target Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + TARGET_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Target Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -499,6 +547,18 @@ public final class SrqsCreateDealNotification extends Flyweight implements Messa
      */
     public TextView targetPartyExecutingTrader() {
         return targetPartyExecutingTraderView.wrap(buffer, offset + TARGET_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Target Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + TARGET_PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**

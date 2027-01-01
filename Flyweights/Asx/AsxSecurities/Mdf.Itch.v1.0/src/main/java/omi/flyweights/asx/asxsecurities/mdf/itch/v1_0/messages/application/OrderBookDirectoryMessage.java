@@ -434,6 +434,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * This value defines the number of decimals used in price for this order book.
      *
      * @return the value
@@ -568,6 +580,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView sectorCode() {
         return sectorCodeView.wrap(buffer, offset + SECTOR_CODE_OFFSET);
+    }
+
+    /**
+     * Sector Code (Currently set to N/A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sectorCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + SECTOR_CODE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -820,6 +844,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Used in conjunction with Last Traded Date. Set to null if no Last Trading time
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long lastTradingTimeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + LAST_TRADING_TIME_OFFSET);
+    }
+
+    /**
      * The Execution Style
      *
      * @return the value, or null when the protocol declares none for {@link #optionStyleRaw()}
@@ -858,6 +894,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Currently it is set to blank. 6 Letter Code in line with the ISO Standard for Classification of Financial Instruments.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * The Upper-Level series. Only populated for instruments that have an Underlying.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -886,6 +934,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView instrumentType() {
         return instrumentTypeView.wrap(buffer, offset + INSTRUMENT_TYPE_OFFSET);
+    }
+
+    /**
+     * The four-letter instrument Type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_TYPE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

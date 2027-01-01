@@ -7,6 +7,7 @@ import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.ComplexTopOfMarketBestBidOrOfferCompactFormatOfferMessage;
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.ComplexTopOfMarketBestBidOrOfferWideFormatBidMessage;
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.ComplexTopOfMarketBestBidOrOfferWideFormatOfferMessage;
+import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.SimpleSeriesUpdateMessage;
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.StrategyLastSaleMessage;
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.SystemStateMessage;
 import omi.flyweights.miax.sapphireoptions.complextopofmarket.mach.v1_0.messages.application.SystemTimeMessage;
@@ -23,6 +24,8 @@ import org.agrona.DirectBuffer;
 public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final SimpleSeriesUpdateMessage simpleSeriesUpdateMessage = new SimpleSeriesUpdateMessage();
 
     private final ComplexStrategyDefinitionMessage complexStrategyDefinitionMessage = new ComplexStrategyDefinitionMessage();
 
@@ -65,6 +68,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 'P':
+                simpleSeriesUpdateMessage.wrap(buffer, offset, end);
+                return simpleSeriesUpdateMessage;
             case 'C':
                 complexStrategyDefinitionMessage.wrap(buffer, offset, end);
                 return complexStrategyDefinitionMessage;

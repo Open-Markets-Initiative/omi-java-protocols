@@ -28,8 +28,8 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_63.fields.ProduceTimeField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.fields.RejectedMessageField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.fields.SymbolIndexField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.fields.TimeInForceOptionalField;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_63.structs.DCShortOrderRejectMessageModifiableShortCodesGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_63.structs.DCShortOrderRejectMessageShortCodesDetailsModifiableGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_63.structs.ModifiableShortCodesGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_63.structs.ShortCodesDetailsModifiableGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_63.types.PrintOptions;
@@ -164,12 +164,12 @@ public final class DcShortOrderRejectMessage implements Message {
     /**
      * ModifiableShortCodes Block
      */
-    private final DCShortOrderRejectMessageModifiableShortCodesGroups dCShortOrderRejectMessageModifiableShortCodesGroups = new DCShortOrderRejectMessageModifiableShortCodesGroups();
+    private final ModifiableShortCodesGroups modifiableShortCodesGroups = new ModifiableShortCodesGroups();
 
     /**
      * ShortCodesDetailsModifiable Block
      */
-    private final DCShortOrderRejectMessageShortCodesDetailsModifiableGroups dCShortOrderRejectMessageShortCodesDetailsModifiableGroups = new DCShortOrderRejectMessageShortCodesDetailsModifiableGroups();
+    private final ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups = new ShortCodesDetailsModifiableGroups();
 
     /**
      * This message's fields, in wire order.
@@ -381,19 +381,19 @@ public final class DcShortOrderRejectMessage implements Message {
     /**
      * ModifiableShortCodes Block
      *
-     * @return the DCShortOrderRejectMessageModifiableShortCodesGroups record
+     * @return the ModifiableShortCodesGroups record
      */
-    public DCShortOrderRejectMessageModifiableShortCodesGroups dCShortOrderRejectMessageModifiableShortCodesGroups() {
-        return dCShortOrderRejectMessageModifiableShortCodesGroups;
+    public ModifiableShortCodesGroups modifiableShortCodesGroups() {
+        return modifiableShortCodesGroups;
     }
 
     /**
      * ShortCodesDetailsModifiable Block
      *
-     * @return the DCShortOrderRejectMessageShortCodesDetailsModifiableGroups record
+     * @return the ShortCodesDetailsModifiableGroups record
      */
-    public DCShortOrderRejectMessageShortCodesDetailsModifiableGroups dCShortOrderRejectMessageShortCodesDetailsModifiableGroups() {
-        return dCShortOrderRejectMessageShortCodesDetailsModifiableGroups;
+    public ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups() {
+        return shortCodesDetailsModifiableGroups;
     }
 
     @Override
@@ -403,7 +403,7 @@ public final class DcShortOrderRejectMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + dCShortOrderRejectMessageModifiableShortCodesGroups.byteLength() - DCShortOrderRejectMessageModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.byteLength() - DCShortOrderRejectMessageShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + modifiableShortCodesGroups.byteLength() - ModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + shortCodesDetailsModifiableGroups.byteLength() - ShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -531,17 +531,17 @@ public final class DcShortOrderRejectMessage implements Message {
             return false;
         }
         cursor += TimeInForceOptionalField.BYTE_LENGTH;
-        if (!dCShortOrderRejectMessageModifiableShortCodesGroups.parseFrom(data, cursor, end - 2)) {
+        if (!modifiableShortCodesGroups.parseFrom(data, cursor, end - 2)) {
             return false;
         }
-        cursor += dCShortOrderRejectMessageModifiableShortCodesGroups.byteLength();
+        cursor += modifiableShortCodesGroups.byteLength();
         if (end - cursor < 2) {
             return false;
         }
-        if (!dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
+        if (!shortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.byteLength();
+        cursor += shortCodesDetailsModifiableGroups.byteLength();
 
         return cursor <= end;
     }
@@ -572,8 +572,8 @@ public final class DcShortOrderRejectMessage implements Message {
         cursor = oeSessionIdOptional.encode(data, cursor);
         cursor = orderSideOptional.encode(data, cursor);
         cursor = timeInForceOptional.encode(data, cursor);
-        cursor = dCShortOrderRejectMessageModifiableShortCodesGroups.encode(data, cursor);
-        cursor = dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.encode(data, cursor);
+        cursor = modifiableShortCodesGroups.encode(data, cursor);
+        cursor = shortCodesDetailsModifiableGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -589,8 +589,8 @@ public final class DcShortOrderRejectMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        dCShortOrderRejectMessageModifiableShortCodesGroups.clear();
-        dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.clear();
+        modifiableShortCodesGroups.clear();
+        shortCodesDetailsModifiableGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -610,10 +610,10 @@ public final class DcShortOrderRejectMessage implements Message {
                 return false;
             }
         }
-        if (!dCShortOrderRejectMessageModifiableShortCodesGroups.isRecognized()) {
+        if (!modifiableShortCodesGroups.isRecognized()) {
             return false;
         }
-        return dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.isRecognized();
+        return shortCodesDetailsModifiableGroups.isRecognized();
     }
 
     @Override
@@ -626,10 +626,10 @@ public final class DcShortOrderRejectMessage implements Message {
                 return false;
             }
         }
-        if (!dCShortOrderRejectMessageModifiableShortCodesGroups.isValid()) {
+        if (!modifiableShortCodesGroups.isValid()) {
             return false;
         }
-        if (!dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.isValid()) {
+        if (!shortCodesDetailsModifiableGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -721,11 +721,11 @@ public final class DcShortOrderRejectMessage implements Message {
         if (!timeInForceOptional.isDecoded()) {
             return Optional.of(timeInForceOptional);
         }
-        if (!dCShortOrderRejectMessageModifiableShortCodesGroups.isDecoded()) {
-            return dCShortOrderRejectMessageModifiableShortCodesGroups.failedAt();
+        if (!modifiableShortCodesGroups.isDecoded()) {
+            return modifiableShortCodesGroups.failedAt();
         }
-        if (!dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.isDecoded()) {
-            return dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.failedAt();
+        if (!shortCodesDetailsModifiableGroups.isDecoded()) {
+            return shortCodesDetailsModifiableGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -775,8 +775,8 @@ public final class DcShortOrderRejectMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(dCShortOrderRejectMessageModifiableShortCodesGroups.diffFields(message.dCShortOrderRejectMessageModifiableShortCodesGroups));
-        changed.addAll(dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.diffFields(message.dCShortOrderRejectMessageShortCodesDetailsModifiableGroups));
+        changed.addAll(modifiableShortCodesGroups.diffFields(message.modifiableShortCodesGroups));
+        changed.addAll(shortCodesDetailsModifiableGroups.diffFields(message.shortCodesDetailsModifiableGroups));
         return changed;
     }
 
@@ -811,9 +811,9 @@ public final class DcShortOrderRejectMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            dCShortOrderRejectMessageModifiableShortCodesGroups.toFormattedString(builder, options);
+            modifiableShortCodesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.toFormattedString(builder, options);
+            shortCodesDetailsModifiableGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -825,8 +825,8 @@ public final class DcShortOrderRejectMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        dCShortOrderRejectMessageModifiableShortCodesGroups.toFormattedString(builder, nested);
-        dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
+        modifiableShortCodesGroups.toFormattedString(builder, nested);
+        shortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -842,11 +842,11 @@ public final class DcShortOrderRejectMessage implements Message {
         if (!(other instanceof DcShortOrderRejectMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && dCShortOrderRejectMessageModifiableShortCodesGroups.equals(message.dCShortOrderRejectMessageModifiableShortCodesGroups) && dCShortOrderRejectMessageShortCodesDetailsModifiableGroups.equals(message.dCShortOrderRejectMessageShortCodesDetailsModifiableGroups);
+        return fields.equals(message.fields) && modifiableShortCodesGroups.equals(message.modifiableShortCodesGroups) && shortCodesDetailsModifiableGroups.equals(message.shortCodesDetailsModifiableGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, dCShortOrderRejectMessageModifiableShortCodesGroups, dCShortOrderRejectMessageShortCodesDetailsModifiableGroups);
+        return Objects.hash(fields, modifiableShortCodesGroups, shortCodesDetailsModifiableGroups);
     }
 }

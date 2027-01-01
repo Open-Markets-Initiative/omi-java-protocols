@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.LastBookUpdateIdField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.PriceExponentField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.QtyExponentField;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.BookTickerMdEntriesAsksGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.BookTickerMdEntriesBidsGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_1.structs.Symbol;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Field;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Message;
@@ -52,12 +52,12 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
     /**
      * MDEntriesBids Block
      */
-    private final MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups marketDataIncrementalBookTickerMessageMDEntriesBidsGroups = new MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups();
+    private final BookTickerMdEntriesBidsGroups bookTickerMdEntriesBidsGroups = new BookTickerMdEntriesBidsGroups();
 
     /**
      * MDEntriesAsks Block
      */
-    private final MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups marketDataIncrementalBookTickerMessageMDEntriesAsksGroups = new MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups();
+    private final BookTickerMdEntriesAsksGroups bookTickerMdEntriesAsksGroups = new BookTickerMdEntriesAsksGroups();
 
     /**
      * Symbol data struct
@@ -103,19 +103,19 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
     /**
      * MDEntriesBids Block
      *
-     * @return the MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups record
+     * @return the BookTickerMdEntriesBidsGroups record
      */
-    public MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups marketDataIncrementalBookTickerMessageMDEntriesBidsGroups() {
-        return marketDataIncrementalBookTickerMessageMDEntriesBidsGroups;
+    public BookTickerMdEntriesBidsGroups bookTickerMdEntriesBidsGroups() {
+        return bookTickerMdEntriesBidsGroups;
     }
 
     /**
      * MDEntriesAsks Block
      *
-     * @return the MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups record
+     * @return the BookTickerMdEntriesAsksGroups record
      */
-    public MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups marketDataIncrementalBookTickerMessageMDEntriesAsksGroups() {
-        return marketDataIncrementalBookTickerMessageMDEntriesAsksGroups;
+    public BookTickerMdEntriesAsksGroups bookTickerMdEntriesAsksGroups() {
+        return bookTickerMdEntriesAsksGroups;
     }
 
     /**
@@ -134,7 +134,7 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.byteLength() - MarketDataIncrementalBookTickerMessageMDEntriesBidsGroups.MINIMUM_BYTE_LENGTH + marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.byteLength() - MarketDataIncrementalBookTickerMessageMDEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + bookTickerMdEntriesBidsGroups.byteLength() - BookTickerMdEntriesBidsGroups.MINIMUM_BYTE_LENGTH + bookTickerMdEntriesAsksGroups.byteLength() - BookTickerMdEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -186,17 +186,17 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.parseFrom(data, cursor, end - 3)) {
+        if (!bookTickerMdEntriesBidsGroups.parseFrom(data, cursor, end - 3)) {
             return false;
         }
-        cursor += marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.byteLength();
+        cursor += bookTickerMdEntriesBidsGroups.byteLength();
         if (end - cursor < 3) {
             return false;
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
+        if (!bookTickerMdEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.byteLength();
+        cursor += bookTickerMdEntriesAsksGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -215,8 +215,8 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
         cursor = lastBookUpdateId.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.encode(data, cursor);
-        cursor = marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.encode(data, cursor);
+        cursor = bookTickerMdEntriesBidsGroups.encode(data, cursor);
+        cursor = bookTickerMdEntriesAsksGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -233,8 +233,8 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.clear();
-        marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.clear();
+        bookTickerMdEntriesBidsGroups.clear();
+        bookTickerMdEntriesAsksGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -255,10 +255,10 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.isRecognized()) {
+        if (!bookTickerMdEntriesBidsGroups.isRecognized()) {
             return false;
         }
-        return marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.isRecognized();
+        return bookTickerMdEntriesAsksGroups.isRecognized();
     }
 
     @Override
@@ -271,10 +271,10 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.isValid()) {
+        if (!bookTickerMdEntriesBidsGroups.isValid()) {
             return false;
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.isValid()) {
+        if (!bookTickerMdEntriesAsksGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -309,11 +309,11 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.isDecoded()) {
-            return marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.failedAt();
+        if (!bookTickerMdEntriesBidsGroups.isDecoded()) {
+            return bookTickerMdEntriesBidsGroups.failedAt();
         }
-        if (!marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.isDecoded()) {
-            return marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.failedAt();
+        if (!bookTickerMdEntriesAsksGroups.isDecoded()) {
+            return bookTickerMdEntriesAsksGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -347,8 +347,8 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.diffFields(message.marketDataIncrementalBookTickerMessageMDEntriesBidsGroups));
-        changed.addAll(marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.diffFields(message.marketDataIncrementalBookTickerMessageMDEntriesAsksGroups));
+        changed.addAll(bookTickerMdEntriesBidsGroups.diffFields(message.bookTickerMdEntriesBidsGroups));
+        changed.addAll(bookTickerMdEntriesAsksGroups.diffFields(message.bookTickerMdEntriesAsksGroups));
         return changed;
     }
 
@@ -383,9 +383,9 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.toFormattedString(builder, options);
+            bookTickerMdEntriesBidsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.toFormattedString(builder, options);
+            bookTickerMdEntriesAsksGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -397,8 +397,8 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.toFormattedString(builder, nested);
-        marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.toFormattedString(builder, nested);
+        bookTickerMdEntriesBidsGroups.toFormattedString(builder, nested);
+        bookTickerMdEntriesAsksGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -414,11 +414,11 @@ public final class MarketDataIncrementalBookTickerMessage implements Message {
         if (!(other instanceof MarketDataIncrementalBookTickerMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketDataIncrementalBookTickerMessageMDEntriesBidsGroups.equals(message.marketDataIncrementalBookTickerMessageMDEntriesBidsGroups) && marketDataIncrementalBookTickerMessageMDEntriesAsksGroups.equals(message.marketDataIncrementalBookTickerMessageMDEntriesAsksGroups);
+        return fields.equals(message.fields) && bookTickerMdEntriesBidsGroups.equals(message.bookTickerMdEntriesBidsGroups) && bookTickerMdEntriesAsksGroups.equals(message.bookTickerMdEntriesAsksGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketDataIncrementalBookTickerMessageMDEntriesBidsGroups, marketDataIncrementalBookTickerMessageMDEntriesAsksGroups);
+        return Objects.hash(fields, bookTickerMdEntriesBidsGroups, bookTickerMdEntriesAsksGroups);
     }
 }

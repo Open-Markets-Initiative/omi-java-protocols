@@ -3,13 +3,13 @@ package omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.dispatch;
 import java.util.Optional;
 import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.InstrumentStatusMessage;
-import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.LoginRequestMessage;
-import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.LoginResponseMessage;
 import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.MifidIiTradeMessage;
-import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.ReplayRequestMessage;
-import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.ReplayResponseMessage;
 import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.application.SystemEventMessage;
+import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.session.LoginRequestMessage;
+import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.session.LoginResponseMessage;
+import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.session.ReplayRequestMessage;
+import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.messages.session.ReplayResponseMessage;
 import omi.lseg.lse.mifid2posttradereplay.gtp.v27_3.types.Message;
 
 /**

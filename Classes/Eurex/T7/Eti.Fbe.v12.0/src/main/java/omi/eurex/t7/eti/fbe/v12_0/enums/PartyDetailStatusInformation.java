@@ -12,12 +12,12 @@ public enum PartyDetailStatusInformation {
     /**
      * High TRR (TradeToRequestRatio) threshold
      */
-    TRRTHRESHOLDTOOBIG((short) 1, "High TRR (TradeToRequestRatio) threshold"),
+    TRR_THRESHOLD_TOO_BIG((short) 1, "High TRR (TradeToRequestRatio) threshold"),
 
     /**
      * Anonymous negotiation blocked by responder
      */
-    BLOCKALLANONYMOUS((short) 2, "Anonymous negotiation blocked by responder"),
+    BLOCK_ALL_ANONYMOUS((short) 2, "Anonymous negotiation blocked by responder"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum PartyDetailStatusInformation {
      */
     public static Optional<PartyDetailStatusInformation> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(TRRTHRESHOLDTOOBIG);
-            case 2 -> Optional.of(BLOCKALLANONYMOUS);
+            case 1 -> Optional.of(TRR_THRESHOLD_TOO_BIG);
+            case 2 -> Optional.of(BLOCK_ALL_ANONYMOUS);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

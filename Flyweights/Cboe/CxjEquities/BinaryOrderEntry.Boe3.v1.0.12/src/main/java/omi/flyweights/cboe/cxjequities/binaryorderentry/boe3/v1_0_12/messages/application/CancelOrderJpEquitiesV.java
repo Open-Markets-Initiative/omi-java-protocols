@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.messages.application;
 
+import omi.flyweights.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.Codec;
 import omi.flyweights.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.Flyweight;
 import omi.flyweights.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.Message;
 import omi.flyweights.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.TextView;
@@ -65,6 +66,18 @@ public final class CancelOrderJpEquitiesV extends Flyweight implements Message {
      */
     public TextView tradingFirm() {
         return tradingFirmView.wrap(buffer, offset + TRADING_FIRM_OFFSET);
+    }
+
+    /**
+     * The four-character identifier of the trading firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + TRADING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

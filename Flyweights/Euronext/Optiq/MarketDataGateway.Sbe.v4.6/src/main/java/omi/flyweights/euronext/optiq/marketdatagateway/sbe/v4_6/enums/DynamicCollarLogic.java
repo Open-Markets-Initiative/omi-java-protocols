@@ -15,12 +15,12 @@ public enum DynamicCollarLogic {
     /**
      * No_Halt_with_Reject
      */
-    NO_HALTWITH_REJECT((short) 2),
+    NO_HALT_WITH_REJECT((short) 2),
 
     /**
      * Halt_with_Acceptation
      */
-    HALTWITH_ACCEPTATION((short) 3),
+    HALT_WITH_ACCEPTATION((short) 3),
 
     /**
      * dynamicCollarLogic

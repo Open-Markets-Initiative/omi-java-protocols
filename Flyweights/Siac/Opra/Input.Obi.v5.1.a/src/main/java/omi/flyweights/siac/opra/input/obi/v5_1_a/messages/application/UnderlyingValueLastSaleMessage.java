@@ -111,6 +111,18 @@ public final class UnderlyingValueLastSaleMessage extends Flyweight implements M
     }
 
     /**
+     * The security symbol is used for Equity and Index options. It identifies the unique symbol assigned to the underlying security. Left justified, space filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the position of the floating decimal point within the Index Value field.
      *
      * @return the value, or null when the protocol declares none for {@link #indexValueDenominatorCodeRaw()}

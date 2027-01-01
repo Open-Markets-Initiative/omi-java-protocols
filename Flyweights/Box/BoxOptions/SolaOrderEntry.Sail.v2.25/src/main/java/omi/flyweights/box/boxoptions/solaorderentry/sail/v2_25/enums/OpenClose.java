@@ -13,119 +13,124 @@ public enum OpenClose {
     CLOSE_ALL_LEGS_OR_SINGLE_INSTRUMENT('C'),
 
     /**
-     * Open All Legs Or Single Instrument For Complex Orders Must Be Used It Indicates That The Open Close Positions Are Specified In The Post Trading Instruction Field For Legacy Support The Following Values Are Still Supported For Complex Orders
+     * Open All Legs Or Single Instrument
      */
-    OPEN_ALL_LEGS_OR_SINGLE_INSTRUMENT_FOR_COMPLEX_ORDERS_MUST_BE_USED_IT_INDICATES_THAT_THE_OPEN_CLOSE_POSITIONS_ARE_SPECIFIED_IN_THE_POST_TRADING_INSTRUCTION_FIELD_FOR_LEGACY_SUPPORT_THE_FOLLOWING_VALUES_ARE_STILL_SUPPORTED_FOR_COMPLEX_ORDERS('O'),
+    OPEN_ALL_LEGS_OR_SINGLE_INSTRUMENT('O'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close
+     * Open Close Positions Are Specified In The Post Trading Instruction Field
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE('1'),
+    OPEN_CLOSE_POSITIONS_ARE_SPECIFIED_IN_THE_POST_TRADING_INSTRUCTION_FIELD(' '),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open
+     * 1 St Leg Open 2 Nd Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN('2'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE('1'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close
+     * 1 St Leg Close 2 Nd Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_OPEN_3_RD_LEG_CLOSE('3'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN('2'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open
+     * 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_OPEN('4'),
+    FIRST_LEG_OPEN_SECOND_LEG_OPEN_THIRD_LEG_CLOSE('3'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_CLOSE('5'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_OPEN('4'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_OPEN('6'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_CLOSE('5'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_CLOSE('7'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_OPEN('6'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_CLOSE_3_RD_LEG_OPEN('8'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_CLOSE('7'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close
+     * 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_OPEN_3_RD_LEG_OPEN_4_TH_LEG_CLOSE('A'),
+    FIRST_LEG_CLOSE_SECOND_LEG_CLOSE_THIRD_LEG_OPEN('8'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open
+     * 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_OPEN_3_RD_LEG_CLOSE_4_TH_LEG_OPEN('B'),
+    FIRST_LEG_OPEN_SECOND_LEG_OPEN_THIRD_LEG_OPEN_FOURTH_LEG_CLOSE('A'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close
+     * 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_OPEN_3_RD_LEG_CLOSE_4_TH_LEG_CLOSE('D'),
+    FIRST_LEG_OPEN_SECOND_LEG_OPEN_THIRD_LEG_CLOSE_FOURTH_LEG_OPEN('B'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open
+     * 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_OPEN_4_TH_LEG_OPEN('E'),
+    FIRST_LEG_OPEN_SECOND_LEG_OPEN_THIRD_LEG_CLOSE_FOURTH_LEG_CLOSE('D'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_OPEN_4_TH_LEG_CLOSE('F'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_OPEN_FOURTH_LEG_OPEN('E'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_CLOSE_4_TH_LEG_OPEN('G'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_OPEN_FOURTH_LEG_CLOSE('F'),
 
     /**
-     * Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Close
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_OPEN_2_ND_LEG_CLOSE_3_RD_LEG_CLOSE_4_TH_LEG_CLOSE('H'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_CLOSE_FOURTH_LEG_OPEN('G'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Open
+     * 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_OPEN_4_TH_LEG_OPEN('I'),
+    FIRST_LEG_OPEN_SECOND_LEG_CLOSE_THIRD_LEG_CLOSE_FOURTH_LEG_CLOSE('H'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_OPEN_4_TH_LEG_CLOSE('J'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_OPEN_FOURTH_LEG_OPEN('I'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_CLOSE_4_TH_LEG_OPEN('K'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_OPEN_FOURTH_LEG_CLOSE('J'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_OPEN_3_RD_LEG_CLOSE_4_TH_LEG_CLOSE('L'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_CLOSE_FOURTH_LEG_OPEN('K'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open
+     * 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_CLOSE_3_RD_LEG_OPEN_4_TH_LEG_OPEN('M'),
+    FIRST_LEG_CLOSE_SECOND_LEG_OPEN_THIRD_LEG_CLOSE_FOURTH_LEG_CLOSE('L'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close
+     * 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_CLOSE_3_RD_LEG_OPEN_4_TH_LEG_CLOSE('N'),
+    FIRST_LEG_CLOSE_SECOND_LEG_CLOSE_THIRD_LEG_OPEN_FOURTH_LEG_OPEN('M'),
 
     /**
-     * Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open
+     * 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close
      */
-    LEGS_1_ST_LEG_CLOSE_2_ND_LEG_CLOSE_3_RD_LEG_CLOSE_4_TH_LEG_OPEN('P');
+    FIRST_LEG_CLOSE_SECOND_LEG_CLOSE_THIRD_LEG_OPEN_FOURTH_LEG_CLOSE('N'),
+
+    /**
+     * 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open
+     */
+    FIRST_LEG_CLOSE_SECOND_LEG_CLOSE_THIRD_LEG_CLOSE_FOURTH_LEG_OPEN('P');
 
     private static final OpenClose[] BY_WIRE = new OpenClose[256];
 

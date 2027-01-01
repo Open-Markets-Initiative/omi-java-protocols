@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_1.enums;
 
 /**
- * Defines the time during which an order is eligible for execution.
+ * Time during which an order is eligible for execution.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

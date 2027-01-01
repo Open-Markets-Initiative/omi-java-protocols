@@ -143,9 +143,21 @@ public final class KillMessage extends Flyweight implements Message {
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * sendingTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long sendingTimeOptional() {
         return Codec.getLongLE(buffer, offset + SENDING_TIME_OPTIONAL_OFFSET);
@@ -154,7 +166,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * oEGINFromMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMember() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_MEMBER_OFFSET);
@@ -163,7 +175,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * oEGOUTTimeToME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutTimeToMe() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TIME_TO_ME_OFFSET);
@@ -172,7 +184,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * bookIn
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookIn() {
         return Codec.getLongLE(buffer, offset + BOOK_IN_OFFSET);
@@ -181,7 +193,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * bookOUTTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookOutTimeOptional() {
         return Codec.getLongLE(buffer, offset + BOOK_OUT_TIME_OPTIONAL_OFFSET);
@@ -190,7 +202,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * oEGINFromME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMeOptional() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_ME_OPTIONAL_OFFSET);
@@ -199,7 +211,7 @@ public final class KillMessage extends Flyweight implements Message {
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMemberOptional() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
@@ -282,13 +294,13 @@ public final class KillMessage extends Flyweight implements Message {
         builder.append(NAME).append('{');
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", firmId=").append(firmId());
-        builder.append(", sendingTimeOptional=").append(Long.toUnsignedString(sendingTimeOptional()));
-        builder.append(", oegInFromMember=").append(Long.toUnsignedString(oegInFromMember()));
-        builder.append(", oegOutTimeToMe=").append(Long.toUnsignedString(oegOutTimeToMe()));
-        builder.append(", bookIn=").append(Long.toUnsignedString(bookIn()));
-        builder.append(", bookOutTimeOptional=").append(Long.toUnsignedString(bookOutTimeOptional()));
-        builder.append(", oegInFromMeOptional=").append(Long.toUnsignedString(oegInFromMeOptional()));
-        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", sendingTimeOptional=").append(sendingTimeOptional());
+        builder.append(", oegInFromMember=").append(oegInFromMember());
+        builder.append(", oegOutTimeToMe=").append(oegOutTimeToMe());
+        builder.append(", bookIn=").append(bookIn());
+        builder.append(", bookOutTimeOptional=").append(bookOutTimeOptional());
+        builder.append(", oegInFromMeOptional=").append(oegInFromMeOptional());
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
         builder.append(", clientOrderIdOptional=").append(clientOrderIdOptional());
         builder.append(", origClientOrderId=").append(origClientOrderId());
         builder.append(", orderId=").append(Long.toUnsignedString(orderId()));

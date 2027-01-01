@@ -169,6 +169,18 @@ public final class EtpSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Summary type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long summaryTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SUMMARY_TYPE_OFFSET);
+    }
+
+    /**
      * Denotes the instrument identifier for the ETP in the directory message.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -242,6 +254,18 @@ public final class EtpSummaryMessage extends Flyweight implements Message {
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * The ISO 4217 Currency Code for the Instrument ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     @Override

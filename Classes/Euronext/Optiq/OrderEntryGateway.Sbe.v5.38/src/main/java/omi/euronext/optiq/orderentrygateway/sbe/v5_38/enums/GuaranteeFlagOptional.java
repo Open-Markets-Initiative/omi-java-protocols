@@ -12,12 +12,12 @@ public enum GuaranteeFlagOptional {
     /**
      * Cleared_but_not_Guaranteed
      */
-    CLEAREDBUTNOT_GUARANTEED((short) 1, "Cleared_but_not_Guaranteed"),
+    CLEARED_BUT_NOT_GUARANTEED((short) 1, "Cleared_but_not_Guaranteed"),
 
     /**
      * Cleared_and_Guaranteed
      */
-    CLEAREDAND_GUARANTEED((short) 2, "Cleared_and_Guaranteed"),
+    CLEARED_AND_GUARANTEED((short) 2, "Cleared_and_Guaranteed"),
 
     /**
      * guaranteeFlag
@@ -59,8 +59,8 @@ public enum GuaranteeFlagOptional {
      */
     public static Optional<GuaranteeFlagOptional> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(CLEAREDBUTNOT_GUARANTEED);
-            case 2 -> Optional.of(CLEAREDAND_GUARANTEED);
+            case 1 -> Optional.of(CLEARED_BUT_NOT_GUARANTEED);
+            case 2 -> Optional.of(CLEARED_AND_GUARANTEED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

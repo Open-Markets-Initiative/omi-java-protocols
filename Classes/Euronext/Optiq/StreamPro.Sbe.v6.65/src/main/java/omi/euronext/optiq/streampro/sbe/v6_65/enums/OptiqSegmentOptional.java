@@ -27,12 +27,12 @@ public enum OptiqSegmentOptional {
     /**
      * Warrants_and_Certificates
      */
-    WARRANTSAND_CERTIFICATES((short) 4, "Warrants_and_Certificates"),
+    WARRANTS_AND_CERTIFICATES((short) 4, "Warrants_and_Certificates"),
 
     /**
      * Bourse_de_Luxembourg
      */
-    BOURSEDE_LUXEMBOURG((short) 5, "Bourse_de_Luxembourg"),
+    BOURSE_DE_LUXEMBOURG((short) 5, "Bourse_de_Luxembourg"),
 
     /**
      * Options
@@ -57,7 +57,7 @@ public enum OptiqSegmentOptional {
     /**
      * Trade_Reporting_and_Publication
      */
-    TRADE_REPORTINGAND_PUBLICATION((short) 10, "Trade_Reporting_and_Publication"),
+    TRADE_REPORTING_AND_PUBLICATION((short) 10, "Trade_Reporting_and_Publication"),
 
     /**
      * Block
@@ -147,13 +147,13 @@ public enum OptiqSegmentOptional {
             case 1 -> Optional.of(EQUITIES);
             case 2 -> Optional.of(FUNDS);
             case 3 -> Optional.of(FIXED_INCOME);
-            case 4 -> Optional.of(WARRANTSAND_CERTIFICATES);
-            case 5 -> Optional.of(BOURSEDE_LUXEMBOURG);
+            case 4 -> Optional.of(WARRANTS_AND_CERTIFICATES);
+            case 5 -> Optional.of(BOURSE_DE_LUXEMBOURG);
             case 6 -> Optional.of(OPTIONS);
             case 7 -> Optional.of(FUTURES);
             case 8 -> Optional.of(COMMODITIES);
             case 9 -> Optional.of(INDICES);
-            case 10 -> Optional.of(TRADE_REPORTINGAND_PUBLICATION);
+            case 10 -> Optional.of(TRADE_REPORTING_AND_PUBLICATION);
             case 14 -> Optional.of(BLOCK);
             case 11 -> Optional.of(INDEX_DERIVATIVES);
             case 12 -> Optional.of(EQUITY_DERIVATIVES);

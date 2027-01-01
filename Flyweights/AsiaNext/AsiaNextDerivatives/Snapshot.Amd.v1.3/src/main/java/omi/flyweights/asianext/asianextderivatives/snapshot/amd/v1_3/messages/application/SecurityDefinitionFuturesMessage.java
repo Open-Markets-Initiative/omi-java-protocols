@@ -152,6 +152,18 @@ public final class SecurityDefinitionFuturesMessage extends Flyweight implements
     }
 
     /**
+     * This is used to represent the exchange Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long umtfRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UMTF_OFFSET);
+    }
+
+    /**
      * ISIN for the security. This is not applicable to AsiaNext
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -174,6 +186,18 @@ public final class SecurityDefinitionFuturesMessage extends Flyweight implements
     }
 
     /**
+     * Trading currency for the security
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * MIC for the security's market of listing
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -182,6 +206,18 @@ public final class SecurityDefinitionFuturesMessage extends Flyweight implements
      */
     public TextView mic() {
         return micView.wrap(buffer, offset + MIC_OFFSET);
+    }
+
+    /**
+     * MIC for the security's market of listing
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

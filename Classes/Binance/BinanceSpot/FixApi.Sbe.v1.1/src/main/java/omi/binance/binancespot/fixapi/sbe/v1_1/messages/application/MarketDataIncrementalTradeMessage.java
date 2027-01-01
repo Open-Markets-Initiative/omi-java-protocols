@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.PriceExponentField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.QtyExponentField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.TransactTimeField;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.MarketDataIncrementalTradeMessageMDEntriesGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_1.structs.Symbol;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.TradeMdEntriesGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Field;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Message;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.PrintOptions;
@@ -51,7 +51,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
     /**
      * MDEntries Block
      */
-    private final MarketDataIncrementalTradeMessageMDEntriesGroups marketDataIncrementalTradeMessageMDEntriesGroups = new MarketDataIncrementalTradeMessageMDEntriesGroups();
+    private final TradeMdEntriesGroups tradeMdEntriesGroups = new TradeMdEntriesGroups();
 
     /**
      * Symbol data struct
@@ -97,10 +97,10 @@ public final class MarketDataIncrementalTradeMessage implements Message {
     /**
      * MDEntries Block
      *
-     * @return the MarketDataIncrementalTradeMessageMDEntriesGroups record
+     * @return the TradeMdEntriesGroups record
      */
-    public MarketDataIncrementalTradeMessageMDEntriesGroups marketDataIncrementalTradeMessageMDEntriesGroups() {
-        return marketDataIncrementalTradeMessageMDEntriesGroups;
+    public TradeMdEntriesGroups tradeMdEntriesGroups() {
+        return tradeMdEntriesGroups;
     }
 
     /**
@@ -119,7 +119,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketDataIncrementalTradeMessageMDEntriesGroups.byteLength() - MarketDataIncrementalTradeMessageMDEntriesGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + tradeMdEntriesGroups.byteLength() - TradeMdEntriesGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -171,10 +171,10 @@ public final class MarketDataIncrementalTradeMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!marketDataIncrementalTradeMessageMDEntriesGroups.parseFrom(data, cursor, end - 1)) {
+        if (!tradeMdEntriesGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += marketDataIncrementalTradeMessageMDEntriesGroups.byteLength();
+        cursor += tradeMdEntriesGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -193,7 +193,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
         cursor = transactTime.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = marketDataIncrementalTradeMessageMDEntriesGroups.encode(data, cursor);
+        cursor = tradeMdEntriesGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -210,7 +210,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketDataIncrementalTradeMessageMDEntriesGroups.clear();
+        tradeMdEntriesGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -231,7 +231,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
                 return false;
             }
         }
-        return marketDataIncrementalTradeMessageMDEntriesGroups.isRecognized();
+        return tradeMdEntriesGroups.isRecognized();
     }
 
     @Override
@@ -244,7 +244,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataIncrementalTradeMessageMDEntriesGroups.isValid()) {
+        if (!tradeMdEntriesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -279,8 +279,8 @@ public final class MarketDataIncrementalTradeMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!marketDataIncrementalTradeMessageMDEntriesGroups.isDecoded()) {
-            return marketDataIncrementalTradeMessageMDEntriesGroups.failedAt();
+        if (!tradeMdEntriesGroups.isDecoded()) {
+            return tradeMdEntriesGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -314,7 +314,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketDataIncrementalTradeMessageMDEntriesGroups.diffFields(message.marketDataIncrementalTradeMessageMDEntriesGroups));
+        changed.addAll(tradeMdEntriesGroups.diffFields(message.tradeMdEntriesGroups));
         return changed;
     }
 
@@ -349,7 +349,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketDataIncrementalTradeMessageMDEntriesGroups.toFormattedString(builder, options);
+            tradeMdEntriesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -361,7 +361,7 @@ public final class MarketDataIncrementalTradeMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketDataIncrementalTradeMessageMDEntriesGroups.toFormattedString(builder, nested);
+        tradeMdEntriesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -377,11 +377,11 @@ public final class MarketDataIncrementalTradeMessage implements Message {
         if (!(other instanceof MarketDataIncrementalTradeMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketDataIncrementalTradeMessageMDEntriesGroups.equals(message.marketDataIncrementalTradeMessageMDEntriesGroups);
+        return fields.equals(message.fields) && tradeMdEntriesGroups.equals(message.tradeMdEntriesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketDataIncrementalTradeMessageMDEntriesGroups);
+        return Objects.hash(fields, tradeMdEntriesGroups);
     }
 }

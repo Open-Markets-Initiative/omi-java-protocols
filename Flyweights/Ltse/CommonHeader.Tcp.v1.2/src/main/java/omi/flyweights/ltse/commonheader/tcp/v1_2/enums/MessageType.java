@@ -8,6 +8,11 @@ package omi.flyweights.ltse.commonheader.tcp.v1_2.enums;
 public enum MessageType {
 
     /**
+     * Memx Tcp Heartbeat
+     */
+    HEARTBEAT((short) 0),
+
+    /**
      * Memx Tcp Login Request
      */
     LOGIN_REQUEST((short) 100),

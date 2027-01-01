@@ -17,7 +17,12 @@ public enum BuySellIndicator {
     /**
      * Sell
      */
-    SELL('S', "Sell");
+    SELL('S', "Sell"),
+
+    /**
+     * Ignore if reference price message
+     */
+    REFERENCE_PRICE(' ', "Ignore if reference price message");
 
     private final char wire;
 
@@ -56,6 +61,7 @@ public enum BuySellIndicator {
         return switch (wire) {
             case 'B' -> Optional.of(BUY);
             case 'S' -> Optional.of(SELL);
+            case ' ' -> Optional.of(REFERENCE_PRICE);
             default -> Optional.empty();
         };
     }

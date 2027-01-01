@@ -3,9 +3,11 @@ package omi.flyweights.eurex.t7.eti.fbe.v15_0.dispatch;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.AddComplexInstrumentRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.AddFlexibleInstrumentRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.AddScaledSimpleInstrumentRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.AmendBasketTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ApproveBasketTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ApproveReverseTesTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ApproveTesTradeRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.BasketRollRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.CrossRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteAllOrderRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteAllQuoteRequest;
@@ -13,30 +15,39 @@ import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteBasketTr
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteClipRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteOrderRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.DeleteTesTradeRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.EnterBasketTradeRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.EnterClipRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.EnterTesTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquireEnrichmentRuleIdListRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquireMarginBasedRiskLimitRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquireMmParameterRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquirePreTradeRiskLimitsRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquireSessionListRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.InquireUserRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.LogonRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.LogonRequestEncrypted;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.LogoutRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.MassOrder;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.MassQuoteRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.MmParameterDefinitionRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ModifyBasketTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ModifyOrderRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ModifyOrderShortRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ModifyTesTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.NewOrderRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.NewOrderShortRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.PingRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.PreTradeRiskLimitsDefinitionRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.QuoteActivationRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.RetransmitMeMessageRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.RetransmitRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.ReverseTesTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.RfqRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsEnterQuoteRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsHitQuoteRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsInquireSmartRespondentRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsOpenNegotiationRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsQuoteSnapshotRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsQuotingStatusRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.SrqsUpdateDealStatusRequest;
@@ -47,6 +58,7 @@ import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.TradingActionR
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UnsubscribeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UpdateReferencePriceRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UpdateRemainingRiskAllowanceBaseRequest;
+import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UploadTesTradeRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UserLoginRequest;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UserLoginRequestEncrypted;
 import omi.flyweights.eurex.t7.eti.fbe.v15_0.messages.application.UserLogoutRequest;
@@ -67,11 +79,15 @@ public final class ClientPayloadDecoder {
 
     private final AddScaledSimpleInstrumentRequest addScaledSimpleInstrumentRequest = new AddScaledSimpleInstrumentRequest();
 
+    private final AmendBasketTradeRequest amendBasketTradeRequest = new AmendBasketTradeRequest();
+
     private final ApproveBasketTradeRequest approveBasketTradeRequest = new ApproveBasketTradeRequest();
 
     private final ApproveReverseTesTradeRequest approveReverseTesTradeRequest = new ApproveReverseTesTradeRequest();
 
     private final ApproveTesTradeRequest approveTesTradeRequest = new ApproveTesTradeRequest();
+
+    private final BasketRollRequest basketRollRequest = new BasketRollRequest();
 
     private final CrossRequest crossRequest = new CrossRequest();
 
@@ -87,7 +103,15 @@ public final class ClientPayloadDecoder {
 
     private final DeleteTesTradeRequest deleteTesTradeRequest = new DeleteTesTradeRequest();
 
+    private final EnterBasketTradeRequest enterBasketTradeRequest = new EnterBasketTradeRequest();
+
+    private final EnterClipRequest enterClipRequest = new EnterClipRequest();
+
+    private final EnterTesTradeRequest enterTesTradeRequest = new EnterTesTradeRequest();
+
     private final Heartbeat heartbeat = new Heartbeat();
+
+    private final InquireEnrichmentRuleIdListRequest inquireEnrichmentRuleIdListRequest = new InquireEnrichmentRuleIdListRequest();
 
     private final InquireMmParameterRequest inquireMmParameterRequest = new InquireMmParameterRequest();
 
@@ -96,6 +120,8 @@ public final class ClientPayloadDecoder {
     private final InquirePreTradeRiskLimitsRequest inquirePreTradeRiskLimitsRequest = new InquirePreTradeRiskLimitsRequest();
 
     private final InquireSessionListRequest inquireSessionListRequest = new InquireSessionListRequest();
+
+    private final InquireUserRequest inquireUserRequest = new InquireUserRequest();
 
     private final LogonRequest logonRequest = new LogonRequest();
 
@@ -109,9 +135,13 @@ public final class ClientPayloadDecoder {
 
     private final MassQuoteRequest massQuoteRequest = new MassQuoteRequest();
 
+    private final ModifyBasketTradeRequest modifyBasketTradeRequest = new ModifyBasketTradeRequest();
+
     private final ModifyOrderRequest modifyOrderRequest = new ModifyOrderRequest();
 
     private final ModifyOrderShortRequest modifyOrderShortRequest = new ModifyOrderShortRequest();
+
+    private final ModifyTesTradeRequest modifyTesTradeRequest = new ModifyTesTradeRequest();
 
     private final NewOrderRequest newOrderRequest = new NewOrderRequest();
 
@@ -125,6 +155,8 @@ public final class ClientPayloadDecoder {
 
     private final RfqRequest rfqRequest = new RfqRequest();
 
+    private final RetransmitMeMessageRequest retransmitMeMessageRequest = new RetransmitMeMessageRequest();
+
     private final RetransmitRequest retransmitRequest = new RetransmitRequest();
 
     private final ReverseTesTradeRequest reverseTesTradeRequest = new ReverseTesTradeRequest();
@@ -134,6 +166,8 @@ public final class ClientPayloadDecoder {
     private final SrqsHitQuoteRequest srqsHitQuoteRequest = new SrqsHitQuoteRequest();
 
     private final SrqsInquireSmartRespondentRequest srqsInquireSmartRespondentRequest = new SrqsInquireSmartRespondentRequest();
+
+    private final SrqsOpenNegotiationRequest srqsOpenNegotiationRequest = new SrqsOpenNegotiationRequest();
 
     private final SrqsQuoteSnapshotRequest srqsQuoteSnapshotRequest = new SrqsQuoteSnapshotRequest();
 
@@ -154,6 +188,8 @@ public final class ClientPayloadDecoder {
     private final UpdateReferencePriceRequest updateReferencePriceRequest = new UpdateReferencePriceRequest();
 
     private final UpdateRemainingRiskAllowanceBaseRequest updateRemainingRiskAllowanceBaseRequest = new UpdateRemainingRiskAllowanceBaseRequest();
+
+    private final UploadTesTradeRequest uploadTesTradeRequest = new UploadTesTradeRequest();
 
     private final UserLoginRequest userLoginRequest = new UserLoginRequest();
 
@@ -190,6 +226,10 @@ public final class ClientPayloadDecoder {
             addScaledSimpleInstrumentRequest.wrap(buffer, offset, end);
             return addScaledSimpleInstrumentRequest;
         }
+        if (templateId == 10629L) {
+            amendBasketTradeRequest.wrap(buffer, offset, end);
+            return amendBasketTradeRequest;
+        }
         if (templateId == 10623L) {
             approveBasketTradeRequest.wrap(buffer, offset, end);
             return approveBasketTradeRequest;
@@ -201,6 +241,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10603L) {
             approveTesTradeRequest.wrap(buffer, offset, end);
             return approveTesTradeRequest;
+        }
+        if (templateId == 10633L) {
+            basketRollRequest.wrap(buffer, offset, end);
+            return basketRollRequest;
         }
         if (templateId == 10118L) {
             crossRequest.wrap(buffer, offset, end);
@@ -230,9 +274,25 @@ public final class ClientPayloadDecoder {
             deleteTesTradeRequest.wrap(buffer, offset, end);
             return deleteTesTradeRequest;
         }
+        if (templateId == 10620L) {
+            enterBasketTradeRequest.wrap(buffer, offset, end);
+            return enterBasketTradeRequest;
+        }
+        if (templateId == 10131L) {
+            enterClipRequest.wrap(buffer, offset, end);
+            return enterClipRequest;
+        }
+        if (templateId == 10600L) {
+            enterTesTradeRequest.wrap(buffer, offset, end);
+            return enterTesTradeRequest;
+        }
         if (templateId == 10011L) {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
+        }
+        if (templateId == 10040L) {
+            inquireEnrichmentRuleIdListRequest.wrap(buffer, offset, end);
+            return inquireEnrichmentRuleIdListRequest;
         }
         if (templateId == 10305L) {
             inquireMmParameterRequest.wrap(buffer, offset, end);
@@ -249,6 +309,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10035L) {
             inquireSessionListRequest.wrap(buffer, offset, end);
             return inquireSessionListRequest;
+        }
+        if (templateId == 10038L) {
+            inquireUserRequest.wrap(buffer, offset, end);
+            return inquireUserRequest;
         }
         if (templateId == 10000L) {
             logonRequest.wrap(buffer, offset, end);
@@ -274,6 +338,10 @@ public final class ClientPayloadDecoder {
             massQuoteRequest.wrap(buffer, offset, end);
             return massQuoteRequest;
         }
+        if (templateId == 10621L) {
+            modifyBasketTradeRequest.wrap(buffer, offset, end);
+            return modifyBasketTradeRequest;
+        }
         if (templateId == 10140L) {
             modifyOrderRequest.wrap(buffer, offset, end);
             return modifyOrderRequest;
@@ -281,6 +349,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10141L) {
             modifyOrderShortRequest.wrap(buffer, offset, end);
             return modifyOrderShortRequest;
+        }
+        if (templateId == 10601L) {
+            modifyTesTradeRequest.wrap(buffer, offset, end);
+            return modifyTesTradeRequest;
         }
         if (templateId == 10138L) {
             newOrderRequest.wrap(buffer, offset, end);
@@ -306,6 +378,10 @@ public final class ClientPayloadDecoder {
             rfqRequest.wrap(buffer, offset, end);
             return rfqRequest;
         }
+        if (templateId == 10026L) {
+            retransmitMeMessageRequest.wrap(buffer, offset, end);
+            return retransmitMeMessageRequest;
+        }
         if (templateId == 10008L) {
             retransmitRequest.wrap(buffer, offset, end);
             return retransmitRequest;
@@ -325,6 +401,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10718L) {
             srqsInquireSmartRespondentRequest.wrap(buffer, offset, end);
             return srqsInquireSmartRespondentRequest;
+        }
+        if (templateId == 10700L) {
+            srqsOpenNegotiationRequest.wrap(buffer, offset, end);
+            return srqsOpenNegotiationRequest;
         }
         if (templateId == 10720L) {
             srqsQuoteSnapshotRequest.wrap(buffer, offset, end);
@@ -365,6 +445,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10325L) {
             updateRemainingRiskAllowanceBaseRequest.wrap(buffer, offset, end);
             return updateRemainingRiskAllowanceBaseRequest;
+        }
+        if (templateId == 10612L) {
+            uploadTesTradeRequest.wrap(buffer, offset, end);
+            return uploadTesTradeRequest;
         }
         if (templateId == 10018L) {
             userLoginRequest.wrap(buffer, offset, end);

@@ -8,7 +8,7 @@ package omi.flyweights.cboe.cboeeurope.multicastsiquotes.pitch.v6_70.enums;
 public enum DuplicativeIndicator {
 
     /**
-     * Duplicative Trade Report
+     * Dupl
      */
     DUPLICATIVE_TRADE_REPORT('1'),
 
@@ -20,32 +20,32 @@ public enum DuplicativeIndicator {
     /**
      * Igrp
      */
-    IGRP('2'),
+    INTRAGROUP_TRADE('2'),
 
     /**
      * Dupl Igrp
      */
-    DUPL_IGRP('3'),
+    DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('3'),
 
     /**
      * Xbdt
      */
-    XBDT('4'),
+    CROSS_BORDER_DUPLICATIVE_TRADE_REPORT('4'),
 
     /**
      * Dupl Xbdt
      */
-    DUPL_XBDT('5'),
+    DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT('5'),
 
     /**
      * Dupl Xbdt Igrp
      */
-    DUPL_XBDT_IGRP('6'),
+    DUPLICATIVE_AND_CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('6'),
 
     /**
      * Xbdt Igrp
      */
-    XBDT_IGRP('7');
+    CROSS_BORDER_DUPLICATIVE_TRADE_REPORT_AND_INTRAGROUP_TRADE('7');
 
     private static final DuplicativeIndicator[] BY_WIRE = new DuplicativeIndicator[256];
 

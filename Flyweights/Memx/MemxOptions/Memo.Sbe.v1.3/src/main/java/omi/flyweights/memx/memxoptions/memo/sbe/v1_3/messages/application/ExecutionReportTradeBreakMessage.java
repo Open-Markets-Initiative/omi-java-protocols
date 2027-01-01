@@ -112,7 +112,7 @@ public final class ExecutionReportTradeBreakMessage extends Flyweight implements
     }
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
      */

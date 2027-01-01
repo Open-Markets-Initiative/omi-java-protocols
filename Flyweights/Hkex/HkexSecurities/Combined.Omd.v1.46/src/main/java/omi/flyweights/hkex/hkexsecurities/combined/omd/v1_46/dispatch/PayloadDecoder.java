@@ -20,6 +20,7 @@ import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.applicatio
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.OrderImbalanceMessage;
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.ReferencePriceMessage;
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.RefreshCompleteMessage;
+import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.SecurityStatusMessage;
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.SequenceResetMessage;
 import omi.flyweights.hkex.hkexsecurities.combined.omd.v1_46.messages.application.StatisticsMessage;
@@ -73,6 +74,8 @@ public final class PayloadDecoder {
     private final OrderImbalanceMessage orderImbalanceMessage = new OrderImbalanceMessage();
 
     private final MarketDefinitionMessage marketDefinitionMessage = new MarketDefinitionMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
     private final LiquidityProviderMessage liquidityProviderMessage = new LiquidityProviderMessage();
 
@@ -184,6 +187,10 @@ public final class PayloadDecoder {
         if (msgType == 10L) {
             marketDefinitionMessage.wrap(buffer, offset, end);
             return marketDefinitionMessage;
+        }
+        if (msgType == 11L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
         }
         if (msgType == 13L) {
             liquidityProviderMessage.wrap(buffer, offset, end);

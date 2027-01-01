@@ -73,12 +73,12 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     private final OptionSymbolRootField optionSymbolRoot = new OptionSymbolRootField();
 
     /**
-     * Underlying symbol for options in NYSE symbology (EX. BRK B)
+     * Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
      */
     private final UnderlyingSymbolField underlyingSymbol = new UnderlyingSymbolField();
 
     /**
-     * Underlying stock mapping index
+     * Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
      */
     private final UnderlyingIndexField underlyingIndex = new UnderlyingIndexField();
 
@@ -88,7 +88,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     private final PriceScaleCodeField priceScaleCode = new PriceScaleCodeField();
 
     /**
-     * Number of Underlying shares per option contract
+     * Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
      */
     private final ContractMultiplierField contractMultiplier = new ContractMultiplierField();
 
@@ -108,7 +108,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     private final StrikePriceField strikePrice = new StrikePriceField();
 
     /**
-     * Closing Only Indicator.
+     * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
      */
     private final ClosingOnlyIndicatorField closingOnlyIndicator = new ClosingOnlyIndicatorField();
 
@@ -167,7 +167,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     }
 
     /**
-     * Underlying symbol for options in NYSE symbology (EX. BRK B)
+     * Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
      *
      * @return the UnderlyingSymbol field
      */
@@ -176,7 +176,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     }
 
     /**
-     * Underlying stock mapping index
+     * Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
      *
      * @return the UnderlyingIndex field
      */
@@ -194,7 +194,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     }
 
     /**
-     * Number of Underlying shares per option contract
+     * Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
      *
      * @return the ContractMultiplier field
      */
@@ -230,7 +230,7 @@ public final class OutrightSeriesIndexMappingMessage implements Message {
     }
 
     /**
-     * Closing Only Indicator.
+     * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
      *
      * @return the ClosingOnlyIndicator field
      */

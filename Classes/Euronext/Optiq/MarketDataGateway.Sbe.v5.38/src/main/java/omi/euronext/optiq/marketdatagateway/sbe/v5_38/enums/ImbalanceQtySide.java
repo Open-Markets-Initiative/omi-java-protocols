@@ -12,7 +12,7 @@ public enum ImbalanceQtySide {
     /**
      * No_imbalance
      */
-    NOIMBALANCE((short) 0, "No_imbalance"),
+    NO_IMBALANCE((short) 0, "No_imbalance"),
 
     /**
      * Buy
@@ -64,7 +64,7 @@ public enum ImbalanceQtySide {
      */
     public static Optional<ImbalanceQtySide> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOIMBALANCE);
+            case 0 -> Optional.of(NO_IMBALANCE);
             case 1 -> Optional.of(BUY);
             case 2 -> Optional.of(SELL);
             case 255 -> Optional.of(NO_VALUE);

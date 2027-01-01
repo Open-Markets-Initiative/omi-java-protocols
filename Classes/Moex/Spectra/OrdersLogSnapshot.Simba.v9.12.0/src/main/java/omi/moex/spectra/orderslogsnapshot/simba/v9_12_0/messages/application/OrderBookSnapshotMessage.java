@@ -10,7 +10,7 @@ import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.fields.ExchangeTradingSe
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.fields.LastMsgSeqNumProcessedField;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.fields.RptSeqField;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.fields.SecurityIdField;
-import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.structs.OrderBookSnapshotMessageNoMdEntriesGroups;
+import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.structs.OrderBookSnapshotMdEntriesGroups;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.types.Field;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.types.Message;
 import omi.moex.spectra.orderslogsnapshot.simba.v9_12_0.types.PrintOptions;
@@ -55,7 +55,7 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * NoMDEntries Block
      */
-    private final OrderBookSnapshotMessageNoMdEntriesGroups orderBookSnapshotMessageNoMdEntriesGroups = new OrderBookSnapshotMessageNoMdEntriesGroups();
+    private final OrderBookSnapshotMdEntriesGroups orderBookSnapshotMdEntriesGroups = new OrderBookSnapshotMdEntriesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -105,10 +105,10 @@ public final class OrderBookSnapshotMessage implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the OrderBookSnapshotMessageNoMdEntriesGroups record
+     * @return the OrderBookSnapshotMdEntriesGroups record
      */
-    public OrderBookSnapshotMessageNoMdEntriesGroups orderBookSnapshotMessageNoMdEntriesGroups() {
-        return orderBookSnapshotMessageNoMdEntriesGroups;
+    public OrderBookSnapshotMdEntriesGroups orderBookSnapshotMdEntriesGroups() {
+        return orderBookSnapshotMdEntriesGroups;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class OrderBookSnapshotMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + orderBookSnapshotMessageNoMdEntriesGroups.byteLength() - OrderBookSnapshotMessageNoMdEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + orderBookSnapshotMdEntriesGroups.byteLength() - OrderBookSnapshotMdEntriesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -174,10 +174,10 @@ public final class OrderBookSnapshotMessage implements Message {
             return false;
         }
         cursor += ExchangeTradingSessionIdField.BYTE_LENGTH;
-        if (!orderBookSnapshotMessageNoMdEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!orderBookSnapshotMdEntriesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += orderBookSnapshotMessageNoMdEntriesGroups.byteLength();
+        cursor += orderBookSnapshotMdEntriesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -190,7 +190,7 @@ public final class OrderBookSnapshotMessage implements Message {
         cursor = lastMsgSeqNumProcessed.encode(data, cursor);
         cursor = rptSeq.encode(data, cursor);
         cursor = exchangeTradingSessionId.encode(data, cursor);
-        cursor = orderBookSnapshotMessageNoMdEntriesGroups.encode(data, cursor);
+        cursor = orderBookSnapshotMdEntriesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -206,7 +206,7 @@ public final class OrderBookSnapshotMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        orderBookSnapshotMessageNoMdEntriesGroups.clear();
+        orderBookSnapshotMdEntriesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -226,7 +226,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 return false;
             }
         }
-        return orderBookSnapshotMessageNoMdEntriesGroups.isRecognized();
+        return orderBookSnapshotMdEntriesGroups.isRecognized();
     }
 
     @Override
@@ -239,7 +239,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 return false;
             }
         }
-        if (!orderBookSnapshotMessageNoMdEntriesGroups.isValid()) {
+        if (!orderBookSnapshotMdEntriesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -277,8 +277,8 @@ public final class OrderBookSnapshotMessage implements Message {
         if (!exchangeTradingSessionId.isDecoded()) {
             return Optional.of(exchangeTradingSessionId);
         }
-        if (!orderBookSnapshotMessageNoMdEntriesGroups.isDecoded()) {
-            return orderBookSnapshotMessageNoMdEntriesGroups.failedAt();
+        if (!orderBookSnapshotMdEntriesGroups.isDecoded()) {
+            return orderBookSnapshotMdEntriesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -310,7 +310,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(orderBookSnapshotMessageNoMdEntriesGroups.diffFields(message.orderBookSnapshotMessageNoMdEntriesGroups));
+        changed.addAll(orderBookSnapshotMdEntriesGroups.diffFields(message.orderBookSnapshotMdEntriesGroups));
         return changed;
     }
 
@@ -345,7 +345,7 @@ public final class OrderBookSnapshotMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            orderBookSnapshotMessageNoMdEntriesGroups.toFormattedString(builder, options);
+            orderBookSnapshotMdEntriesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -357,7 +357,7 @@ public final class OrderBookSnapshotMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        orderBookSnapshotMessageNoMdEntriesGroups.toFormattedString(builder, nested);
+        orderBookSnapshotMdEntriesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -373,11 +373,11 @@ public final class OrderBookSnapshotMessage implements Message {
         if (!(other instanceof OrderBookSnapshotMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && orderBookSnapshotMessageNoMdEntriesGroups.equals(message.orderBookSnapshotMessageNoMdEntriesGroups);
+        return fields.equals(message.fields) && orderBookSnapshotMdEntriesGroups.equals(message.orderBookSnapshotMdEntriesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, orderBookSnapshotMessageNoMdEntriesGroups);
+        return Objects.hash(fields, orderBookSnapshotMdEntriesGroups);
     }
 }

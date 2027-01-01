@@ -20,37 +20,37 @@ public enum TimeInForce {
     /**
      * Valid_for_Uncrossing
      */
-    VALIDFOR_UNCROSSING((short) 2),
+    VALID_FOR_UNCROSSING((short) 2),
 
     /**
      * Immediate_or_Cancel
      */
-    IMMEDIATEOR_CANCEL((short) 3),
+    IMMEDIATE_OR_CANCEL((short) 3),
 
     /**
      * Fill_or_Kill
      */
-    FILLOR_KILL((short) 4),
+    FILL_OR_KILL((short) 4),
 
     /**
      * Good_till_Time
      */
-    GOODTILL_TIME((short) 5),
+    GOOD_TILL_TIME((short) 5),
 
     /**
      * Good_till_Date
      */
-    GOODTILL_DATE((short) 6),
+    GOOD_TILL_DATE((short) 6),
 
     /**
      * Valid_for_Closing_Uncrossing
      */
-    VALIDFOR_CLOSING_UNCROSSING((short) 7),
+    VALID_FOR_CLOSING_UNCROSSING((short) 7),
 
     /**
      * Valid_for_Session
      */
-    VALIDFOR_SESSION((short) 8);
+    VALID_FOR_SESSION((short) 8);
 
     private static final TimeInForce[] BY_WIRE = new TimeInForce[256];
 

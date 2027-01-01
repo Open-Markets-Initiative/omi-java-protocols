@@ -8,7 +8,7 @@ import omi.box.boxoptions.solaorderentry.sail.v2_25.types.FieldKind;
 import omi.box.boxoptions.solaorderentry.sail.v2_25.types.PrintOptions;
 
 /**
- * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+ * L: Locked U: Unlocked
  */
 public final class RiskTeamLockOutField extends Field {
 

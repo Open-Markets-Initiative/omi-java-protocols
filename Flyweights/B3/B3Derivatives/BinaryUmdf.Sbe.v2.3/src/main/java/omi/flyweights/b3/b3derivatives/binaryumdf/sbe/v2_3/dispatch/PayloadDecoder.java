@@ -1,30 +1,33 @@
 package omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.dispatch;
 
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.AuctionImbalance19Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ChannelReset11Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ClosingPrice17Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.DeleteOrderMbO51Message;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.AuctionImbalanceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ChannelResetMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ClosingPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.DeleteOrderMboMessage;
 import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.EmptyBookMessage;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ExecutionStatistics56Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ExecutionSummary55Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ForwardTrade54Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.HighPrice24Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.LastTradePrice27Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.LowPrice25Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.MassDeleteOrdersMbO52Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OpenInterest29Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OpeningPrice15Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OrderMbO50Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.PriceBand22Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.QuantityBand21Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SecurityGroupPhase10Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SecurityStatus3Message;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ExecutionStatisticsMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ExecutionSummaryMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.ForwardTradeMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.HighPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.LastTradePriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.LowPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.MassDeleteOrdersMboMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.NewsMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OpenInterestMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OpeningPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.OrderMboMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.PriceBandMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.QuantityBandMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SecurityDefinitionMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SecurityGroupPhaseMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SecurityStatusMessage;
 import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SequenceMessage;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SettlementPrice28Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SnapshotFullRefreshHeader30Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.TheoreticalOpeningPrice16Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.Trade53Message;
-import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.TradeBust57Message;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SettlementPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SnapshotFullRefreshHeaderMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.SnapshotFullRefreshOrdersMboMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.TheoreticalOpeningPriceMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.TradeBustMessage;
+import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.messages.application.TradeMessage;
 import omi.flyweights.b3.b3derivatives.binaryumdf.sbe.v2_3.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -40,51 +43,57 @@ public final class PayloadDecoder {
 
     private final EmptyBookMessage emptyBookMessage = new EmptyBookMessage();
 
-    private final ChannelReset11Message channelReset11Message = new ChannelReset11Message();
+    private final ChannelResetMessage channelResetMessage = new ChannelResetMessage();
 
-    private final SecurityStatus3Message securityStatus3Message = new SecurityStatus3Message();
+    private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
-    private final SecurityGroupPhase10Message securityGroupPhase10Message = new SecurityGroupPhase10Message();
+    private final SecurityGroupPhaseMessage securityGroupPhaseMessage = new SecurityGroupPhaseMessage();
 
-    private final OpeningPrice15Message openingPrice15Message = new OpeningPrice15Message();
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
-    private final TheoreticalOpeningPrice16Message theoreticalOpeningPrice16Message = new TheoreticalOpeningPrice16Message();
+    private final NewsMessage newsMessage = new NewsMessage();
 
-    private final ClosingPrice17Message closingPrice17Message = new ClosingPrice17Message();
+    private final OpeningPriceMessage openingPriceMessage = new OpeningPriceMessage();
 
-    private final AuctionImbalance19Message auctionImbalance19Message = new AuctionImbalance19Message();
+    private final TheoreticalOpeningPriceMessage theoreticalOpeningPriceMessage = new TheoreticalOpeningPriceMessage();
 
-    private final QuantityBand21Message quantityBand21Message = new QuantityBand21Message();
+    private final ClosingPriceMessage closingPriceMessage = new ClosingPriceMessage();
 
-    private final PriceBand22Message priceBand22Message = new PriceBand22Message();
+    private final AuctionImbalanceMessage auctionImbalanceMessage = new AuctionImbalanceMessage();
 
-    private final HighPrice24Message highPrice24Message = new HighPrice24Message();
+    private final QuantityBandMessage quantityBandMessage = new QuantityBandMessage();
 
-    private final LowPrice25Message lowPrice25Message = new LowPrice25Message();
+    private final PriceBandMessage priceBandMessage = new PriceBandMessage();
 
-    private final LastTradePrice27Message lastTradePrice27Message = new LastTradePrice27Message();
+    private final HighPriceMessage highPriceMessage = new HighPriceMessage();
 
-    private final SettlementPrice28Message settlementPrice28Message = new SettlementPrice28Message();
+    private final LowPriceMessage lowPriceMessage = new LowPriceMessage();
 
-    private final OpenInterest29Message openInterest29Message = new OpenInterest29Message();
+    private final LastTradePriceMessage lastTradePriceMessage = new LastTradePriceMessage();
 
-    private final SnapshotFullRefreshHeader30Message snapshotFullRefreshHeader30Message = new SnapshotFullRefreshHeader30Message();
+    private final SettlementPriceMessage settlementPriceMessage = new SettlementPriceMessage();
 
-    private final OrderMbO50Message orderMbO50Message = new OrderMbO50Message();
+    private final OpenInterestMessage openInterestMessage = new OpenInterestMessage();
 
-    private final DeleteOrderMbO51Message deleteOrderMbO51Message = new DeleteOrderMbO51Message();
+    private final SnapshotFullRefreshHeaderMessage snapshotFullRefreshHeaderMessage = new SnapshotFullRefreshHeaderMessage();
 
-    private final MassDeleteOrdersMbO52Message massDeleteOrdersMbO52Message = new MassDeleteOrdersMbO52Message();
+    private final OrderMboMessage orderMboMessage = new OrderMboMessage();
 
-    private final Trade53Message trade53Message = new Trade53Message();
+    private final DeleteOrderMboMessage deleteOrderMboMessage = new DeleteOrderMboMessage();
 
-    private final ForwardTrade54Message forwardTrade54Message = new ForwardTrade54Message();
+    private final MassDeleteOrdersMboMessage massDeleteOrdersMboMessage = new MassDeleteOrdersMboMessage();
 
-    private final ExecutionSummary55Message executionSummary55Message = new ExecutionSummary55Message();
+    private final TradeMessage tradeMessage = new TradeMessage();
 
-    private final ExecutionStatistics56Message executionStatistics56Message = new ExecutionStatistics56Message();
+    private final ForwardTradeMessage forwardTradeMessage = new ForwardTradeMessage();
 
-    private final TradeBust57Message tradeBust57Message = new TradeBust57Message();
+    private final ExecutionSummaryMessage executionSummaryMessage = new ExecutionSummaryMessage();
+
+    private final ExecutionStatisticsMessage executionStatisticsMessage = new ExecutionStatisticsMessage();
+
+    private final TradeBustMessage tradeBustMessage = new TradeBustMessage();
+
+    private final SnapshotFullRefreshOrdersMboMessage snapshotFullRefreshOrdersMboMessage = new SnapshotFullRefreshOrdersMboMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -112,96 +121,108 @@ public final class PayloadDecoder {
             return emptyBookMessage;
         }
         if (templateId == 11L) {
-            channelReset11Message.wrap(buffer, offset, end);
-            return channelReset11Message;
+            channelResetMessage.wrap(buffer, offset, end);
+            return channelResetMessage;
         }
         if (templateId == 3L) {
-            securityStatus3Message.wrap(buffer, offset, end);
-            return securityStatus3Message;
+            securityStatusMessage.wrap(buffer, offset, end);
+            return securityStatusMessage;
         }
         if (templateId == 10L) {
-            securityGroupPhase10Message.wrap(buffer, offset, end);
-            return securityGroupPhase10Message;
+            securityGroupPhaseMessage.wrap(buffer, offset, end);
+            return securityGroupPhaseMessage;
+        }
+        if (templateId == 12L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
+        if (templateId == 5L) {
+            newsMessage.wrap(buffer, offset, end);
+            return newsMessage;
         }
         if (templateId == 15L) {
-            openingPrice15Message.wrap(buffer, offset, end);
-            return openingPrice15Message;
+            openingPriceMessage.wrap(buffer, offset, end);
+            return openingPriceMessage;
         }
         if (templateId == 16L) {
-            theoreticalOpeningPrice16Message.wrap(buffer, offset, end);
-            return theoreticalOpeningPrice16Message;
+            theoreticalOpeningPriceMessage.wrap(buffer, offset, end);
+            return theoreticalOpeningPriceMessage;
         }
         if (templateId == 17L) {
-            closingPrice17Message.wrap(buffer, offset, end);
-            return closingPrice17Message;
+            closingPriceMessage.wrap(buffer, offset, end);
+            return closingPriceMessage;
         }
         if (templateId == 19L) {
-            auctionImbalance19Message.wrap(buffer, offset, end);
-            return auctionImbalance19Message;
+            auctionImbalanceMessage.wrap(buffer, offset, end);
+            return auctionImbalanceMessage;
         }
         if (templateId == 21L) {
-            quantityBand21Message.wrap(buffer, offset, end);
-            return quantityBand21Message;
+            quantityBandMessage.wrap(buffer, offset, end);
+            return quantityBandMessage;
         }
         if (templateId == 22L) {
-            priceBand22Message.wrap(buffer, offset, end);
-            return priceBand22Message;
+            priceBandMessage.wrap(buffer, offset, end);
+            return priceBandMessage;
         }
         if (templateId == 24L) {
-            highPrice24Message.wrap(buffer, offset, end);
-            return highPrice24Message;
+            highPriceMessage.wrap(buffer, offset, end);
+            return highPriceMessage;
         }
         if (templateId == 25L) {
-            lowPrice25Message.wrap(buffer, offset, end);
-            return lowPrice25Message;
+            lowPriceMessage.wrap(buffer, offset, end);
+            return lowPriceMessage;
         }
         if (templateId == 27L) {
-            lastTradePrice27Message.wrap(buffer, offset, end);
-            return lastTradePrice27Message;
+            lastTradePriceMessage.wrap(buffer, offset, end);
+            return lastTradePriceMessage;
         }
         if (templateId == 28L) {
-            settlementPrice28Message.wrap(buffer, offset, end);
-            return settlementPrice28Message;
+            settlementPriceMessage.wrap(buffer, offset, end);
+            return settlementPriceMessage;
         }
         if (templateId == 29L) {
-            openInterest29Message.wrap(buffer, offset, end);
-            return openInterest29Message;
+            openInterestMessage.wrap(buffer, offset, end);
+            return openInterestMessage;
         }
         if (templateId == 30L) {
-            snapshotFullRefreshHeader30Message.wrap(buffer, offset, end);
-            return snapshotFullRefreshHeader30Message;
+            snapshotFullRefreshHeaderMessage.wrap(buffer, offset, end);
+            return snapshotFullRefreshHeaderMessage;
         }
         if (templateId == 50L) {
-            orderMbO50Message.wrap(buffer, offset, end);
-            return orderMbO50Message;
+            orderMboMessage.wrap(buffer, offset, end);
+            return orderMboMessage;
         }
         if (templateId == 51L) {
-            deleteOrderMbO51Message.wrap(buffer, offset, end);
-            return deleteOrderMbO51Message;
+            deleteOrderMboMessage.wrap(buffer, offset, end);
+            return deleteOrderMboMessage;
         }
         if (templateId == 52L) {
-            massDeleteOrdersMbO52Message.wrap(buffer, offset, end);
-            return massDeleteOrdersMbO52Message;
+            massDeleteOrdersMboMessage.wrap(buffer, offset, end);
+            return massDeleteOrdersMboMessage;
         }
         if (templateId == 53L) {
-            trade53Message.wrap(buffer, offset, end);
-            return trade53Message;
+            tradeMessage.wrap(buffer, offset, end);
+            return tradeMessage;
         }
         if (templateId == 54L) {
-            forwardTrade54Message.wrap(buffer, offset, end);
-            return forwardTrade54Message;
+            forwardTradeMessage.wrap(buffer, offset, end);
+            return forwardTradeMessage;
         }
         if (templateId == 55L) {
-            executionSummary55Message.wrap(buffer, offset, end);
-            return executionSummary55Message;
+            executionSummaryMessage.wrap(buffer, offset, end);
+            return executionSummaryMessage;
         }
         if (templateId == 56L) {
-            executionStatistics56Message.wrap(buffer, offset, end);
-            return executionStatistics56Message;
+            executionStatisticsMessage.wrap(buffer, offset, end);
+            return executionStatisticsMessage;
         }
         if (templateId == 57L) {
-            tradeBust57Message.wrap(buffer, offset, end);
-            return tradeBust57Message;
+            tradeBustMessage.wrap(buffer, offset, end);
+            return tradeBustMessage;
+        }
+        if (templateId == 71L) {
+            snapshotFullRefreshOrdersMboMessage.wrap(buffer, offset, end);
+            return snapshotFullRefreshOrdersMboMessage;
         }
         return null;
     }

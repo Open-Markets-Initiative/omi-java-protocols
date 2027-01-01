@@ -35,9 +35,14 @@ public enum NegotiatedTrade {
     PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI('4', "Pre Trade Transparency Waiver For Illiquid Instrument On An Si"),
 
     /**
-     * Pre Trade Transparency Waiver For Above Standard Market Size On An Si 6 Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si
+     * Pre Trade Transparency Waiver For Above Standard Market Size On An Si
      */
-    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI_6_PRE_TRADE_TRANSPARENCY_WAIVERS_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI_AND_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI('5', "Pre Trade Transparency Waiver For Above Standard Market Size On An Si 6 Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si"),
+    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI('5', "Pre Trade Transparency Waiver For Above Standard Market Size On An Si"),
+
+    /**
+     * Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si
+     */
+    PRE_TRADE_TRANSPARENCY_WAIVERS_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI_AND_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI('6', "Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si"),
 
     /**
      * Not Specified
@@ -84,7 +89,8 @@ public enum NegotiatedTrade {
             case '3' -> Optional.of(NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE);
             case 'N' -> Optional.of(NEGOTIATED_TRADE_WHERE_NONE_OF_THE_ABOVE_APPLY);
             case '4' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI);
-            case '5' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI_6_PRE_TRADE_TRANSPARENCY_WAIVERS_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI_AND_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI);
+            case '5' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI);
+            case '6' -> Optional.of(PRE_TRADE_TRANSPARENCY_WAIVERS_FOR_ILLIQUID_INSTRUMENT_ON_AN_SI_AND_ABOVE_STANDARD_MARKET_SIZE_ON_AN_SI);
             case '-' -> Optional.of(NOT_SPECIFIED);
             default -> Optional.empty();
         };

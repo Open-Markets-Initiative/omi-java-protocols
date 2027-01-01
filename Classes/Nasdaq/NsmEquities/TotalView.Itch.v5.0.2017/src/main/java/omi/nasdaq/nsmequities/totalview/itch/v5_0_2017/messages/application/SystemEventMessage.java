@@ -17,7 +17,7 @@ import omi.nasdaq.nsmequities.totalview.itch.v5_0_2017.types.PrintOptions;
 /**
  * Represents the SystemEventMessage message from the TotalView protocol.
  *
- * <p>Reflects the number of seconds past midnight that the Timestamp message was generated.</p>
+ * <p>The system event message type is used to signal a market or data feed handler event.</p>
  */
 public final class SystemEventMessage implements Message {
 

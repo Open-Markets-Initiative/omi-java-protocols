@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.messages.application;
 
 import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.enums.StatusCode;
+import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Codec;
 import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Flyweight;
 import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.Message;
 import omi.flyweights.nasdaq.ntxoptions.quoting.sqf.v9_0.types.TextView;
@@ -64,6 +65,18 @@ public final class RapidFireConfigReplyMessage extends Flyweight implements Mess
      */
     public TextView badge() {
         return badgeView.wrap(buffer, offset + BADGE_OFFSET);
+    }
+
+    /**
+     * Participant identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long badgeRaw() {
+        return (Codec.getIntBE(buffer, offset + BADGE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

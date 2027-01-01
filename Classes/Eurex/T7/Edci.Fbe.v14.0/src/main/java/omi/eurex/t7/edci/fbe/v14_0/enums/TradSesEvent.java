@@ -12,27 +12,27 @@ public enum TradSesEvent {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 103, "End of Restatement"),
+    END_OF_RESTATEMENT((short) 103, "End of Restatement"),
 
     /**
      * End of Service
      */
-    ENDOF_DAY_SERVICE((short) 104, "End of Service"),
+    END_OF_DAY_SERVICE((short) 104, "End of Service"),
 
     /**
      * End of Order book synchronization
      */
-    ENDOF_ORDERBOOKSYNCH((short) 107, "End of Order book synchronization"),
+    END_OF_ORDER_BOOK_SYNCH((short) 107, "End of Order book synchronization"),
 
     /**
      * Start of Order book synchronization
      */
-    STARTOF_ORDERBOOKSYNCH((short) 108, "Start of Order book synchronization"),
+    START_OF_ORDER_BOOK_SYNCH((short) 108, "Start of Order book synchronization"),
 
     /**
      * Order book reset
      */
-    ORDERBOOKRESET((short) 109, "Order book reset"),
+    ORDER_BOOK_RESET((short) 109, "Order book reset"),
 
     /**
      * No Value
@@ -74,11 +74,11 @@ public enum TradSesEvent {
      */
     public static Optional<TradSesEvent> fromWire(short wire) {
         return switch (wire) {
-            case 103 -> Optional.of(ENDOF_RESTATEMENT);
-            case 104 -> Optional.of(ENDOF_DAY_SERVICE);
-            case 107 -> Optional.of(ENDOF_ORDERBOOKSYNCH);
-            case 108 -> Optional.of(STARTOF_ORDERBOOKSYNCH);
-            case 109 -> Optional.of(ORDERBOOKRESET);
+            case 103 -> Optional.of(END_OF_RESTATEMENT);
+            case 104 -> Optional.of(END_OF_DAY_SERVICE);
+            case 107 -> Optional.of(END_OF_ORDER_BOOK_SYNCH);
+            case 108 -> Optional.of(START_OF_ORDER_BOOK_SYNCH);
+            case 109 -> Optional.of(ORDER_BOOK_RESET);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -85,7 +85,7 @@ public enum MassActionReason {
     /**
      * Product Temporarily Not Tradable
      */
-    PRODUCTTEMPORARILYNOTTRADABLE((short) 111),
+    PRODUCT_TEMPORARILY_NOT_TRADABLE((short) 111),
 
     /**
      * Product State Closing
@@ -100,12 +100,12 @@ public enum MassActionReason {
     /**
      * RRM : Regulatory
      */
-    COOLINGOFF((short) 116),
+    COOLING_OFF((short) 116),
 
     /**
      * RRM : MWPL
      */
-    MWPLRRM((short) 117),
+    MWPL_RRM((short) 117),
 
     /**
      * No Value

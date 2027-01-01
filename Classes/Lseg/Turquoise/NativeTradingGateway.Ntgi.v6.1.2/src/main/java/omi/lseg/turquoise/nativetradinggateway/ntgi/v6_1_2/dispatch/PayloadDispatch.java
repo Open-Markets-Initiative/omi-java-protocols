@@ -4,10 +4,6 @@ import java.util.Optional;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.BusinessRejectMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.CrossBtfCancelRequestMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.ExecutionReportMessage;
-import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.HeartbeatMessage;
-import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogonMessage;
-import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogonReplyMessage;
-import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogoutMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.NewCrossBtfMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.NewOrderMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderCancelRejectMessage;
@@ -15,7 +11,11 @@ import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderCancelRequestMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderMassCancelReportMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderMassCancelRequestMessage;
-import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.RejectMessage;
+import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.HeartbeatMessage;
+import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogonMessage;
+import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogonReplyMessage;
+import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogoutMessage;
+import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.RejectMessage;
 import omi.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Message;
 
 /**

@@ -149,7 +149,7 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     }
 
     /**
-     * The ID of the Trade being corrected
+     * The ID of the Trade being corrected.
      *
      * @return the value
      */
@@ -158,7 +158,7 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     }
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      *
      * @return the value
      */

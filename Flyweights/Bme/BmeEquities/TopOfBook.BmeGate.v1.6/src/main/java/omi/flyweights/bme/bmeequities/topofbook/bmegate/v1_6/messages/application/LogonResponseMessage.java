@@ -118,6 +118,18 @@ public final class LogonResponseMessage extends Flyweight implements Message {
     }
 
     /**
+     * Identification of the binary protocol version
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long protocolVersionRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROTOCOL_VERSION_OFFSET);
+    }
+
+    /**
      * T: Test P: Production
      *
      * @return the value, or null when the protocol declares none for {@link #testProductionIndRaw()}
@@ -144,6 +156,18 @@ public final class LogonResponseMessage extends Flyweight implements Message {
      */
     public TextView environmentCode() {
         return environmentCodeView.wrap(buffer, offset + ENVIRONMENT_CODE_OFFSET);
+    }
+
+    /**
+     * Environment code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long environmentCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + ENVIRONMENT_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

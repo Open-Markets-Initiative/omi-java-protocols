@@ -138,6 +138,18 @@ public final class NewComplexInstrumentAcceptedMessage extends Flyweight impleme
     }
 
     /**
+     * Entire Cboe format symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the number of securities created by the member in this trading session
      *
      * @return the value

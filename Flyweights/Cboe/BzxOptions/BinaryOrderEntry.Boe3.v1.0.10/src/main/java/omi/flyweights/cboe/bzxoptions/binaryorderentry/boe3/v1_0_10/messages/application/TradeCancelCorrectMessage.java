@@ -309,6 +309,18 @@ public final class TradeCancelCorrectMessage extends Flyweight implements Messag
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -317,6 +329,18 @@ public final class TradeCancelCorrectMessage extends Flyweight implements Messag
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -373,6 +397,18 @@ public final class TradeCancelCorrectMessage extends Flyweight implements Messag
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Entire Cboe format symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**
@@ -459,6 +495,18 @@ public final class TradeCancelCorrectMessage extends Flyweight implements Messag
     }
 
     /**
+     * MarketingFeeCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketingFeeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + MARKETING_FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * A valid Parent ID of the Directed Market Maker
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -467,6 +515,18 @@ public final class TradeCancelCorrectMessage extends Flyweight implements Messag
      */
     public TextView targetPartyId() {
         return targetPartyIdView.wrap(buffer, offset + TARGET_PARTY_ID_OFFSET);
+    }
+
+    /**
+     * A valid Parent ID of the Directed Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_PARTY_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

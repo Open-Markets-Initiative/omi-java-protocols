@@ -2,6 +2,7 @@ package omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.dispatch;
 
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.AddAttributedOrderMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.AddOrderMessage;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.AonInfoMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.AuctionInfoMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.AuctionTradeMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.ConsolidatedStatisticsMessage;
@@ -11,14 +12,17 @@ import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.appli
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.LoginRequestMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.LoginResponseMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.NewsMessage;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OffBookTradeMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OrderBookClearMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OrderDeletedMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OrderExecutedMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OrderExecutedWithPriceSizeMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.OrderModifiedMessage;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.RecoveryTradeMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.ReplayRequestMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.ReplayResponseMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.StatisticsMessage;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.SymbolDirectoryMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.SymbolStatusMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.SystemEventMessage;
 import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application.TimeMessage;
@@ -50,6 +54,8 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final SymbolDirectoryMessage symbolDirectoryMessage = new SymbolDirectoryMessage();
+
     private final SymbolStatusMessage symbolStatusMessage = new SymbolStatusMessage();
 
     private final AddOrderMessage addOrderMessage = new AddOrderMessage();
@@ -70,9 +76,13 @@ public final class PayloadDecoder {
 
     private final AuctionTradeMessage auctionTradeMessage = new AuctionTradeMessage();
 
+    private final OffBookTradeMessage offBookTradeMessage = new OffBookTradeMessage();
+
     private final TradeBreakMessage tradeBreakMessage = new TradeBreakMessage();
 
     private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
+
+    private final RecoveryTradeMessage recoveryTradeMessage = new RecoveryTradeMessage();
 
     private final AuctionInfoMessage auctionInfoMessage = new AuctionInfoMessage();
 
@@ -83,6 +93,8 @@ public final class PayloadDecoder {
     private final ConsolidatedStatisticsMessage consolidatedStatisticsMessage = new ConsolidatedStatisticsMessage();
 
     private final IndexMessage indexMessage = new IndexMessage();
+
+    private final AonInfoMessage aonInfoMessage = new AonInfoMessage();
 
     private final NewsMessage newsMessage = new NewsMessage();
 
@@ -133,6 +145,10 @@ public final class PayloadDecoder {
             systemEventMessage.wrap(buffer, offset, end);
             return systemEventMessage;
         }
+        if (messageType == 82L) {
+            symbolDirectoryMessage.wrap(buffer, offset, end);
+            return symbolDirectoryMessage;
+        }
         if (messageType == 72L) {
             symbolStatusMessage.wrap(buffer, offset, end);
             return symbolStatusMessage;
@@ -173,6 +189,10 @@ public final class PayloadDecoder {
             auctionTradeMessage.wrap(buffer, offset, end);
             return auctionTradeMessage;
         }
+        if (messageType == 120L) {
+            offBookTradeMessage.wrap(buffer, offset, end);
+            return offBookTradeMessage;
+        }
         if (messageType == 66L) {
             tradeBreakMessage.wrap(buffer, offset, end);
             return tradeBreakMessage;
@@ -180,6 +200,10 @@ public final class PayloadDecoder {
         if (messageType == 96L) {
             tradeCorrectionMessage.wrap(buffer, offset, end);
             return tradeCorrectionMessage;
+        }
+        if (messageType == 118L) {
+            recoveryTradeMessage.wrap(buffer, offset, end);
+            return recoveryTradeMessage;
         }
         if (messageType == 73L) {
             auctionInfoMessage.wrap(buffer, offset, end);
@@ -200,6 +224,10 @@ public final class PayloadDecoder {
         if (messageType == 98L) {
             indexMessage.wrap(buffer, offset, end);
             return indexMessage;
+        }
+        if (messageType == 101L) {
+            aonInfoMessage.wrap(buffer, offset, end);
+            return aonInfoMessage;
         }
         if (messageType == 117L) {
             newsMessage.wrap(buffer, offset, end);

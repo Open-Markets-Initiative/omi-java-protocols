@@ -40,7 +40,7 @@ public enum ExecRestatementReason {
     /**
      * Order has been changed to IOC
      */
-    CHANGEDTO_IOC(114),
+    CHANGED_TO_IOC(114),
 
     /**
      * Instrument State Change
@@ -100,7 +100,7 @@ public enum ExecRestatementReason {
     /**
      * CLIP Request deleted by arrangement time out
      */
-    CLIP_ARRANGEMENTTIMEOUT(343),
+    CLIP_ARRANGEMENT_TIME_OUT(343),
 
     /**
      * CLIP Request deleted by arrangement validation

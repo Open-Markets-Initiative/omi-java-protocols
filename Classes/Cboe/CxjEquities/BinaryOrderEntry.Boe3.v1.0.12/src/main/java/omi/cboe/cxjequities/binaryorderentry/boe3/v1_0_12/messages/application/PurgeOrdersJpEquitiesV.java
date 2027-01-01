@@ -6,13 +6,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.fields.MassCancelIdField;
-import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.fields.MassCancelInstField;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.fields.RiskGroupIdCntField;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.fields.SymbolField;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.fields.TradingFirmField;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.groups.RiskGroupIdEntry;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.groups.RiskGroupIdList;
+import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.structs.MassCancelInst;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.Field;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.Message;
 import omi.cboe.cxjequities.binaryorderentry.boe3.v1_0_12.types.PrintOptions;
@@ -40,11 +41,6 @@ public final class PurgeOrdersJpEquitiesV implements Message {
     private final TradingFirmField tradingFirm = new TradingFirmField();
 
     /**
-     * At least one character must be provided (Firm Filter)
-     */
-    private final MassCancelInstField massCancelInst = new MassCancelInstField();
-
-    /**
      * User-defined identifier of the mass cancel or purge request
      */
     private final MassCancelIdField massCancelId = new MassCancelIdField();
@@ -65,9 +61,14 @@ public final class PurgeOrdersJpEquitiesV implements Message {
     private final RiskGroupIdList riskGroupId = new RiskGroupIdList();
 
     /**
+     * Mass Cancel Inst
+     */
+    private final MassCancelInst massCancelInst = new MassCancelInst();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(tradingFirm, massCancelInst, massCancelId, symbol, riskGroupIdCnt);
+    private final List<Field> fields = Stream.of(List.<Field>of(tradingFirm), massCancelInst.fields(), List.<Field>of(massCancelId), List.<Field>of(symbol), List.<Field>of(riskGroupIdCnt)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -80,15 +81,6 @@ public final class PurgeOrdersJpEquitiesV implements Message {
      */
     public TradingFirmField tradingFirm() {
         return tradingFirm;
-    }
-
-    /**
-     * At least one character must be provided (Firm Filter)
-     *
-     * @return the MassCancelInst field
-     */
-    public MassCancelInstField massCancelInst() {
-        return massCancelInst;
     }
 
     /**
@@ -127,6 +119,15 @@ public final class PurgeOrdersJpEquitiesV implements Message {
      */
     public RiskGroupIdList riskGroupId() {
         return riskGroupId;
+    }
+
+    /**
+     * Mass Cancel Inst
+     *
+     * @return the MassCancelInst record
+     */
+    public MassCancelInst massCancelInst() {
+        return massCancelInst;
     }
 
     @Override
@@ -180,10 +181,10 @@ public final class PurgeOrdersJpEquitiesV implements Message {
             return false;
         }
         cursor += TradingFirmField.BYTE_LENGTH;
-        if (!massCancelInst.parse(data, cursor)) {
+        if (!massCancelInst.parseFrom(data, cursor, end - 29)) {
             return false;
         }
-        cursor += MassCancelInstField.BYTE_LENGTH;
+        cursor += massCancelInst.byteLength();
         if (!massCancelId.parse(data, cursor)) {
             return false;
         }
@@ -233,6 +234,7 @@ public final class PurgeOrdersJpEquitiesV implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        massCancelInst.clear();
         riskGroupId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -296,7 +298,7 @@ public final class PurgeOrdersJpEquitiesV implements Message {
             return Optional.of(tradingFirm);
         }
         if (!massCancelInst.isDecoded()) {
-            return Optional.of(massCancelInst);
+            return massCancelInst.failedAt();
         }
         if (!massCancelId.isDecoded()) {
             return Optional.of(massCancelId);
@@ -322,7 +324,6 @@ public final class PurgeOrdersJpEquitiesV implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "TradingFirm" -> Optional.of(tradingFirm);
-            case "MassCancelInst" -> Optional.of(massCancelInst);
             case "MassCancelId" -> Optional.of(massCancelId);
             case "Symbol" -> Optional.of(symbol);
             case "RiskGroupIdCnt" -> Optional.of(riskGroupIdCnt);

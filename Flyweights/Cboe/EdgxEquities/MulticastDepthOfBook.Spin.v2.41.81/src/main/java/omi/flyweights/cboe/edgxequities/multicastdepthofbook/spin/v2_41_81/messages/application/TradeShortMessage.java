@@ -143,6 +143,18 @@ public final class TradeShortMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * The limit order price.
      *
      * @return the raw integer, the value times ten to the power of PRICE_SHORT_DECIMALS

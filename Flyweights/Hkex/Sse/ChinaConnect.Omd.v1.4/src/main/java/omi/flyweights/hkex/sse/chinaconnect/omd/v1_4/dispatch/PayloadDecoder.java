@@ -3,6 +3,7 @@ package omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.dispatch;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.DisasterRecoverySignalMessage;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.MarketDefinitionMessage;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.RefreshCompleteMessage;
+import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.SecurityStatusMessage;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.SequenceResetMessage;
 import omi.flyweights.hkex.sse.chinaconnect.omd.v1_4.messages.application.StatisticsMessage;
@@ -25,6 +26,8 @@ public final class PayloadDecoder {
     private final MarketDefinitionMessage marketDefinitionMessage = new MarketDefinitionMessage();
 
     private final RefreshCompleteMessage refreshCompleteMessage = new RefreshCompleteMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
@@ -64,6 +67,10 @@ public final class PayloadDecoder {
         if (msgType == 203L) {
             refreshCompleteMessage.wrap(buffer, offset, end);
             return refreshCompleteMessage;
+        }
+        if (msgType == 611L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
         }
         if (msgType == 621L) {
             securityStatusMessage.wrap(buffer, offset, end);

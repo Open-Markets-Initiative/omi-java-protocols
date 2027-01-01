@@ -146,6 +146,18 @@ public final class TradingVolumeMessage extends Flyweight implements Message {
     }
 
     /**
+     * The product code. This identifies the metal for the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Contract to which the instrument belongs.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

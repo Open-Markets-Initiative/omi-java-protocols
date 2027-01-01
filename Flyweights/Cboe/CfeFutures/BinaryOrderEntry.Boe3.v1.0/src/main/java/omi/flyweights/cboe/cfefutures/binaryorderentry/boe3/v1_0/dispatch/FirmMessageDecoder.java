@@ -6,7 +6,6 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.applic
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.NewOrder;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.PurgeOrders;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.QuoteUpdate;
-import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.application.ResetRisk;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.messages.session.LoginRequestMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.types.Message;
 import org.agrona.DirectBuffer;
@@ -32,8 +31,6 @@ public final class FirmMessageDecoder {
     private final PurgeOrders purgeOrders = new PurgeOrders();
 
     private final QuoteUpdate quoteUpdate = new QuoteUpdate();
-
-    private final ResetRisk resetRisk = new ResetRisk();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -79,10 +76,6 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 1006L) {
             quoteUpdate.wrap(buffer, offset, end);
             return quoteUpdate;
-        }
-        if (firmMessageType == 1007L) {
-            resetRisk.wrap(buffer, offset, end);
-            return resetRisk;
         }
         return null;
     }

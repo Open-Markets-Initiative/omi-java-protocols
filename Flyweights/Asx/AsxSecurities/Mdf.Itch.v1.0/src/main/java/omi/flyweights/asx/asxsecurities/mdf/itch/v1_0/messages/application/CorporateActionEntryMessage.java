@@ -136,6 +136,18 @@ public final class CorporateActionEntryMessage extends Flyweight implements Mess
     }
 
     /**
+     * The name of the CA Code (Appendix 1).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long corporateActionCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + CORPORATE_ACTION_CODE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The type of the CA Code.
      *
      * @return the value, or null when the protocol declares none for {@link #corporateActionTypeRaw()}

@@ -155,6 +155,18 @@ public final class ExecutionReportRejectedMessage extends Flyweight implements M
     }
 
     /**
+     * CMS symbol tradable instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -163,6 +175,18 @@ public final class ExecutionReportRejectedMessage extends Flyweight implements M
      */
     public TextView symbolSfx() {
         return symbolSfxView.wrap(buffer, offset + SYMBOL_SFX_OFFSET);
+    }
+
+    /**
+     * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolSfxRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SFX_OFFSET);
     }
 
     /**

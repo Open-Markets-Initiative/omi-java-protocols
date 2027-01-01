@@ -235,6 +235,18 @@ public final class ManualActionResponseMessage extends Flyweight implements Mess
     }
 
     /**
+     * Customer defined up to 8 characters; only printable ASCII characters allowed, excluding comma, semicolon, pipe delimiter, “at” symbol, greater than/less than, ampersand (&amp;) and single/double quotation mark..
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userDataRaw() {
+        return Codec.getLongBE(buffer, offset + USER_DATA_OFFSET);
+    }
+
+    /**
      * Response type: 1=Approve Manual Action Request, 2=Reject Manual Action Request.
      *
      * @return the value, or null when the protocol declares none for {@link #manualResponseTypeRaw()}

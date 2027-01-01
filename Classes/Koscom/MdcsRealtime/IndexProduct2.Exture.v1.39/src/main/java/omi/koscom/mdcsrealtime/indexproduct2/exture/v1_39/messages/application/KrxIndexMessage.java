@@ -54,12 +54,12 @@ public final class KrxIndexMessage implements Message {
     private final IsinCodeField isinCode = new IsinCodeField();
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ.
      */
     private final CalculationTimeField calculationTime = new CalculationTimeField();
 
     /**
-     * Current index value (9 ASCII digits with 2 implied decimal places).
+     * Current index value.
      */
     private final IndexField index = new IndexField();
 
@@ -69,17 +69,17 @@ public final class KrxIndexMessage implements Message {
     private final IndexChangeSignAgainstThePreviousDayField indexChangeSignAgainstThePreviousDay = new IndexChangeSignAgainstThePreviousDayField();
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day.
      */
     private final IndexChangeAgainstThePreviousDayField indexChangeAgainstThePreviousDay = new IndexChangeAgainstThePreviousDayField();
 
     /**
-     * Accumulated trading volume of the index constituents (12 ASCII digits). Unit: 1,000 shares.
+     * Accumulated trading volume. Always 000000000000.
      */
     private final AccumulatedTradingVolumeField accumulatedTradingVolume = new AccumulatedTradingVolumeField();
 
     /**
-     * Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW.
+     * Accumulated trading value. Always 000000000000.
      */
     private final AccumulatedTradingValueField accumulatedTradingValue = new AccumulatedTradingValueField();
 
@@ -116,7 +116,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ.
      *
      * @return the CalculationTime field
      */
@@ -125,7 +125,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Current index value (9 ASCII digits with 2 implied decimal places).
+     * Current index value.
      *
      * @return the Index field
      */
@@ -143,7 +143,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day.
      *
      * @return the IndexChangeAgainstThePreviousDay field
      */
@@ -152,7 +152,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Accumulated trading volume of the index constituents (12 ASCII digits). Unit: 1,000 shares.
+     * Accumulated trading volume. Always 000000000000.
      *
      * @return the AccumulatedTradingVolume field
      */
@@ -161,7 +161,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW.
+     * Accumulated trading value. Always 000000000000.
      *
      * @return the AccumulatedTradingValue field
      */

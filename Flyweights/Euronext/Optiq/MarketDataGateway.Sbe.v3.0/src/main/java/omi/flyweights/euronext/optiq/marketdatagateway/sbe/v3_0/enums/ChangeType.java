@@ -20,7 +20,7 @@ public enum ChangeType {
     /**
      * Status_Change_and_Scheduled_Event_Notification
      */
-    STATUS_CHANGEAND_SCHEDULED_EVENT_NOTIFICATION((short) 2);
+    STATUS_CHANGE_AND_SCHEDULED_EVENT_NOTIFICATION((short) 2);
 
     private static final ChangeType[] BY_WIRE = new ChangeType[256];
 

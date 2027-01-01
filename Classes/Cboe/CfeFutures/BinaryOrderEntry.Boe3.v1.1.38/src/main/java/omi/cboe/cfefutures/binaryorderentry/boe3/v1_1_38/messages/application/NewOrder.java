@@ -20,6 +20,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.CustomGroupIdFie
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.ExpireTimeField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.FrequentTraderIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.ManualOrderIndicatorField;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.MappedSymbolField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.MaturityDateField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.MinQtyField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.OeoIdField;
@@ -29,7 +30,7 @@ import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.OrderQtyField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.PriceField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.SideField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.StopPxField;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.SymbolField;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.SymbolFillField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.fields.TimeInForceField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.structs.PreventMatch;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.types.Field;
@@ -99,9 +100,14 @@ public final class NewOrder implements Message {
     private final MinQtyField minQty = new MinQtyField();
 
     /**
-     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     * The instrument's mapped symbol, or its product's name
      */
-    private final SymbolField symbol = new SymbolField();
+    private final MappedSymbolField mappedSymbol = new MappedSymbolField();
+
+    /**
+     * The two bytes that fill a symbol's eight
+     */
+    private final SymbolFillField symbolFill = new SymbolFillField();
 
     /**
      * Capacity
@@ -181,7 +187,7 @@ public final class NewOrder implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(clOrdId), List.<Field>of(side), List.<Field>of(orderQty), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(price), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(symbol), List.<Field>of(capacity), List.<Field>of(account), preventMatch.fields(), List.<Field>of(expireTime), List.<Field>of(maturityDate), List.<Field>of(openClose), List.<Field>of(cmtaNumber), List.<Field>of(stopPx), List.<Field>of(customGroupId), List.<Field>of(ctiCode), List.<Field>of(manualOrderIndicator), List.<Field>of(oeoId), List.<Field>of(frequentTraderId), List.<Field>of(custOrderHandlingInst), List.<Field>of(countryCode)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(clOrdId), List.<Field>of(side), List.<Field>of(orderQty), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(price), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(mappedSymbol), List.<Field>of(symbolFill), List.<Field>of(capacity), List.<Field>of(account), preventMatch.fields(), List.<Field>of(expireTime), List.<Field>of(maturityDate), List.<Field>of(openClose), List.<Field>of(cmtaNumber), List.<Field>of(stopPx), List.<Field>of(customGroupId), List.<Field>of(ctiCode), List.<Field>of(manualOrderIndicator), List.<Field>of(oeoId), List.<Field>of(frequentTraderId), List.<Field>of(custOrderHandlingInst), List.<Field>of(countryCode)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -269,12 +275,21 @@ public final class NewOrder implements Message {
     }
 
     /**
-     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     * The instrument's mapped symbol, or its product's name
      *
-     * @return the Symbol field
+     * @return the MappedSymbol field
      */
-    public SymbolField symbol() {
-        return symbol;
+    public MappedSymbolField mappedSymbol() {
+        return mappedSymbol;
+    }
+
+    /**
+     * The two bytes that fill a symbol's eight
+     *
+     * @return the SymbolFill field
+     */
+    public SymbolFillField symbolFill() {
+        return symbolFill;
     }
 
     /**
@@ -495,10 +510,14 @@ public final class NewOrder implements Message {
             return false;
         }
         cursor += MinQtyField.BYTE_LENGTH;
-        if (!symbol.parse(data, cursor)) {
+        if (!mappedSymbol.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolField.BYTE_LENGTH;
+        cursor += MappedSymbolField.BYTE_LENGTH;
+        if (!symbolFill.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SymbolFillField.BYTE_LENGTH;
         if (!capacity.parse(data, cursor)) {
             return false;
         }
@@ -571,7 +590,8 @@ public final class NewOrder implements Message {
         cursor = ordType.encode(data, cursor);
         cursor = timeInForce.encode(data, cursor);
         cursor = minQty.encode(data, cursor);
-        cursor = symbol.encode(data, cursor);
+        cursor = mappedSymbol.encode(data, cursor);
+        cursor = symbolFill.encode(data, cursor);
         cursor = capacity.encode(data, cursor);
         cursor = account.encode(data, cursor);
         cursor = preventMatch.encode(data, cursor);
@@ -677,7 +697,8 @@ public final class NewOrder implements Message {
             case "OrdType" -> Optional.of(ordType);
             case "TimeInForce" -> Optional.of(timeInForce);
             case "MinQty" -> Optional.of(minQty);
-            case "Symbol" -> Optional.of(symbol);
+            case "MappedSymbol" -> Optional.of(mappedSymbol);
+            case "SymbolFill" -> Optional.of(symbolFill);
             case "Capacity" -> Optional.of(capacity);
             case "Account" -> Optional.of(account);
             case "ExpireTime" -> Optional.of(expireTime);

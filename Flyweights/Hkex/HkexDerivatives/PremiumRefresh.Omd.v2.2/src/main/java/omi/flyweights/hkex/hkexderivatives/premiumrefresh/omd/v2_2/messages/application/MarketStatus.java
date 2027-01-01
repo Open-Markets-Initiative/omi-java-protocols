@@ -8,7 +8,6 @@ import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v2_2.enums.Trading
 import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v2_2.types.Codec;
 import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v2_2.types.Flyweight;
 import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v2_2.types.Message;
-import omi.flyweights.hkex.hkexderivatives.premiumrefresh.omd.v2_2.types.TextView;
 
 /**
  * Represents the MarketStatus message from the PremiumRefresh protocol.
@@ -86,14 +85,6 @@ public final class MarketStatus extends Flyweight implements Message {
      * Where {@link #state()} starts, from the message's start.
      */
     public static final int STATE_OFFSET = 50;
-
-    private final TextView actualStartDateView = new TextView(8, (byte) ' ', false, true);
-
-    private final TextView actualStartTimeView = new TextView(6, (byte) ' ', false, true);
-
-    private final TextView plannedStartDateView = new TextView(8, (byte) ' ', false, true);
-
-    private final TextView plannedStartTimeView = new TextView(6, (byte) ' ', false, true);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -186,45 +177,37 @@ public final class MarketStatus extends Flyweight implements Message {
     /**
      * UTC Start Date
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView actualStartDate() {
-        return actualStartDateView.wrap(buffer, offset + ACTUAL_START_DATE_OFFSET);
+    public long actualStartDate() {
+        return Codec.getClock(buffer, offset + ACTUAL_START_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
      * Actual start time
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView actualStartTime() {
-        return actualStartTimeView.wrap(buffer, offset + ACTUAL_START_TIME_OFFSET);
+    public long actualStartTime() {
+        return Codec.getClock(buffer, offset + ACTUAL_START_TIME_OFFSET, 6, "hhiiss");
     }
 
     /**
      * UTC next planned Date
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView plannedStartDate() {
-        return plannedStartDateView.wrap(buffer, offset + PLANNED_START_DATE_OFFSET);
+    public long plannedStartDate() {
+        return Codec.getClock(buffer, offset + PLANNED_START_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
      * Next planned time
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView plannedStartTime() {
-        return plannedStartTimeView.wrap(buffer, offset + PLANNED_START_TIME_OFFSET);
+    public long plannedStartTime() {
+        return Codec.getClock(buffer, offset + PLANNED_START_TIME_OFFSET, 6, "hhiiss");
     }
 
     /**
@@ -289,10 +272,14 @@ public final class MarketStatus extends Flyweight implements Message {
             builder.append(", instrumentGroup=").append(instrumentGroup.name());
         }
         builder.append(", commodityCode=").append(commodityCode());
-        builder.append(", actualStartDate=").append(actualStartDate());
-        builder.append(", actualStartTime=").append(actualStartTime());
-        builder.append(", plannedStartDate=").append(plannedStartDate());
-        builder.append(", plannedStartTime=").append(plannedStartTime());
+        builder.append(", actualStartDate=");
+        Codec.appendText(builder, buffer, offset + ACTUAL_START_DATE_OFFSET, 8);
+        builder.append(", actualStartTime=");
+        Codec.appendText(builder, buffer, offset + ACTUAL_START_TIME_OFFSET, 6);
+        builder.append(", plannedStartDate=");
+        Codec.appendText(builder, buffer, offset + PLANNED_START_DATE_OFFSET, 8);
+        builder.append(", plannedStartTime=");
+        Codec.appendText(builder, buffer, offset + PLANNED_START_TIME_OFFSET, 6);
         TradingSession tradingSession = tradingSession();
         if (tradingSession == null) {
             builder.append(", tradingSession=").append(tradingSessionRaw());

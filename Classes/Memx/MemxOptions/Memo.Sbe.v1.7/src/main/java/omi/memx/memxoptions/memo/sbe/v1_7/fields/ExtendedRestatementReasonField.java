@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_7.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_7.types.PrintOptions;
 
 /**
- * This field provides more RestatementReason info when applicable/available.
+ * More RestatementReason info when applicable/available.
  */
 public final class ExtendedRestatementReasonField extends Field {
 

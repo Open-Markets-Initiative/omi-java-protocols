@@ -4,7 +4,6 @@ import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.A
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.AddOrderNonCustomerMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeepTradeBreakMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeleteOrderMessage;
-import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.HeartbeatMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.InstrumentClearMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventCancelMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventExecutionMessage;
@@ -17,9 +16,8 @@ import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.Q
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.QuoteUpdateNoCustomerInterestMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionRequestMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionResponseMessage;
-import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SequenceNumberResetMessage;
-import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SessionShutdownMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SnapshotHeaderMessage;
+import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SymbolMappingMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.TopsTradeBreakMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.TradeCorrectionMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_04.messages.application.TradeMessage;
@@ -37,6 +35,8 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final UnderlyingRefDataMessage underlyingRefDataMessage = new UnderlyingRefDataMessage();
+
+    private final SymbolMappingMessage symbolMappingMessage = new SymbolMappingMessage();
 
     private final InstrumentClearMessage instrumentClearMessage = new InstrumentClearMessage();
 
@@ -74,12 +74,6 @@ public final class PayloadDecoder {
 
     private final TopsTradeBreakMessage topsTradeBreakMessage = new TopsTradeBreakMessage();
 
-    private final HeartbeatMessage heartbeatMessage = new HeartbeatMessage();
-
-    private final SessionShutdownMessage sessionShutdownMessage = new SessionShutdownMessage();
-
-    private final SequenceNumberResetMessage sequenceNumberResetMessage = new SequenceNumberResetMessage();
-
     private final RetransmissionRequestMessage retransmissionRequestMessage = new RetransmissionRequestMessage();
 
     private final RetransmissionResponseMessage retransmissionResponseMessage = new RetransmissionResponseMessage();
@@ -106,6 +100,10 @@ public final class PayloadDecoder {
         if (templateId == 1L) {
             underlyingRefDataMessage.wrap(buffer, offset, end);
             return underlyingRefDataMessage;
+        }
+        if (templateId == 2L) {
+            symbolMappingMessage.wrap(buffer, offset, end);
+            return symbolMappingMessage;
         }
         if (templateId == 3L) {
             instrumentClearMessage.wrap(buffer, offset, end);
@@ -178,18 +176,6 @@ public final class PayloadDecoder {
         if (templateId == 204L) {
             topsTradeBreakMessage.wrap(buffer, offset, end);
             return topsTradeBreakMessage;
-        }
-        if (templateId == 300L) {
-            heartbeatMessage.wrap(buffer, offset, end);
-            return heartbeatMessage;
-        }
-        if (templateId == 302L) {
-            sessionShutdownMessage.wrap(buffer, offset, end);
-            return sessionShutdownMessage;
-        }
-        if (templateId == 303L) {
-            sequenceNumberResetMessage.wrap(buffer, offset, end);
-            return sequenceNumberResetMessage;
         }
         if (templateId == 402L) {
             retransmissionRequestMessage.wrap(buffer, offset, end);

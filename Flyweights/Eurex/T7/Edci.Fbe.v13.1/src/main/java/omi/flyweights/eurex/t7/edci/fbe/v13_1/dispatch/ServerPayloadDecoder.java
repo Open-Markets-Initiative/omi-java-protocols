@@ -1,11 +1,13 @@
 package omi.flyweights.eurex.t7.edci.fbe.v13_1.dispatch;
 
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.DeleteOrderBroadcast;
+import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.ForcedLogoutNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.HeartbeatNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.LogonResponse;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.LogoutResponse;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.OrderExecReportBroadcast;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.PartitionListNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.Reject;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.SessionListNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.messages.application.SessionStatusBroadcast;
 import omi.flyweights.eurex.t7.edci.fbe.v13_1.types.Message;
@@ -21,6 +23,8 @@ public final class ServerPayloadDecoder {
 
     private final DeleteOrderBroadcast deleteOrderBroadcast = new DeleteOrderBroadcast();
 
+    private final ForcedLogoutNotification forcedLogoutNotification = new ForcedLogoutNotification();
+
     private final HeartbeatNotification heartbeatNotification = new HeartbeatNotification();
 
     private final LogonResponse logonResponse = new LogonResponse();
@@ -30,6 +34,8 @@ public final class ServerPayloadDecoder {
     private final OrderExecReportBroadcast orderExecReportBroadcast = new OrderExecReportBroadcast();
 
     private final PartitionListNotification partitionListNotification = new PartitionListNotification();
+
+    private final Reject reject = new Reject();
 
     private final SessionListNotification sessionListNotification = new SessionListNotification();
 
@@ -56,6 +62,10 @@ public final class ServerPayloadDecoder {
             deleteOrderBroadcast.wrap(buffer, offset, end);
             return deleteOrderBroadcast;
         }
+        if (templateId == 10012L) {
+            forcedLogoutNotification.wrap(buffer, offset, end);
+            return forcedLogoutNotification;
+        }
         if (templateId == 10023L) {
             heartbeatNotification.wrap(buffer, offset, end);
             return heartbeatNotification;
@@ -75,6 +85,10 @@ public final class ServerPayloadDecoder {
         if (templateId == 10037L) {
             partitionListNotification.wrap(buffer, offset, end);
             return partitionListNotification;
+        }
+        if (templateId == 10010L) {
+            reject.wrap(buffer, offset, end);
+            return reject;
         }
         if (templateId == 10036L) {
             sessionListNotification.wrap(buffer, offset, end);

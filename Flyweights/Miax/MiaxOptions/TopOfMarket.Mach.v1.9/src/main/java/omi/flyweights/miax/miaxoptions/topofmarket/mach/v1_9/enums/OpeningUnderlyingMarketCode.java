@@ -20,7 +20,7 @@ public enum OpeningUnderlyingMarketCode {
     /**
      * National Stock Exchange
      */
-    NSE('C'),
+    NSE_INDIA('C'),
 
     /**
      * Finra Adf

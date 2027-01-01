@@ -7,7 +7,7 @@ import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.FieldKind;
 import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.PrintOptions;
 
 /**
- * Underlying stock mapping index
+ * Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

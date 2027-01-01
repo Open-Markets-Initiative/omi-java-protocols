@@ -12,12 +12,12 @@ public enum SessionMode {
     /**
      * ETI HF
      */
-    ETIHF((short) 1, "ETI HF"),
+    ETI_HF((short) 1, "ETI HF"),
 
     /**
      * ETI LF
      */
-    ETILF((short) 2, "ETI LF"),
+    ETI_LF((short) 2, "ETI LF"),
 
     /**
      * GUI
@@ -27,7 +27,7 @@ public enum SessionMode {
     /**
      * FIX LF
      */
-    FIXLF((short) 4, "FIX LF"),
+    FIX_LF((short) 4, "FIX LF"),
 
     /**
      * No Value
@@ -69,10 +69,10 @@ public enum SessionMode {
      */
     public static Optional<SessionMode> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(ETIHF);
-            case 2 -> Optional.of(ETILF);
+            case 1 -> Optional.of(ETI_HF);
+            case 2 -> Optional.of(ETI_LF);
             case 3 -> Optional.of(GUI);
-            case 4 -> Optional.of(FIXLF);
+            case 4 -> Optional.of(FIX_LF);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -1,6 +1,8 @@
 package omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.dispatch;
 
 import omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.messages.application.InstrumentDirectoryMessage;
+import omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.messages.application.InstrumentStatusMessage;
+import omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.messages.application.MifidIiTradeMessage;
 import omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.lse.mifid2posttrade.gtp.v27_3.types.Message;
 import org.agrona.DirectBuffer;
@@ -16,6 +18,10 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
+    private final MifidIiTradeMessage mifidIiTradeMessage = new MifidIiTradeMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -41,6 +47,14 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
+        if (messageType == 81L) {
+            mifidIiTradeMessage.wrap(buffer, offset, end);
+            return mifidIiTradeMessage;
         }
         return null;
     }

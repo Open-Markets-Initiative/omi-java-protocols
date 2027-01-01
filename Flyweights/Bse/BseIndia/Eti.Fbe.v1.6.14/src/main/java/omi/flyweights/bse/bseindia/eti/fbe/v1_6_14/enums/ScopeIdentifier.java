@@ -10,27 +10,27 @@ public enum ScopeIdentifier {
     /**
      * MEMBER SUSPENSION
      */
-    MEMBERSUSPENSION((short) 1),
+    MEMBER_SUSPENSION((short) 1),
 
     /**
      * POSITION LIMIT SUSPENSION
      */
-    POSITIONLIMITSUSPENSION((short) 2),
+    POSITION_LIMIT_SUSPENSION((short) 2),
 
     /**
      * COLLATERAL_SUSPENSION
      */
-    COLLATERALSUSPENSION((short) 3),
+    COLLATERAL_SUSPENSION((short) 3),
 
     /**
      * COOLINGOFF_SUSPENSION
      */
-    COOLINGOFFSUSPENSION((short) 4),
+    COOLING_OFF_SUSPENSION((short) 4),
 
     /**
      * POSITION LIMIT RRM
      */
-    POSITIONLIMITRRM((short) 5),
+    POSITION_LIMIT_RRM((short) 5),
 
     /**
      * MARKET
@@ -40,17 +40,17 @@ public enum ScopeIdentifier {
     /**
      * COOLINGOFF RRM
      */
-    COOLINGOFFRRM((short) 7),
+    COOLING_OFF_RRM((short) 7),
 
     /**
      * COLLATERAL RRM
      */
-    COLLATERALRRM((short) 8),
+    COLLATERAL_RRM((short) 8),
 
     /**
      * POSITION LIMIT RRM(NEAR MONTH CONTRACT)
      */
-    POSITIONLIMITRRMNEAR((short) 9),
+    POSITION_LIMIT_RRM_NEAR((short) 9),
 
     /**
      * No Value

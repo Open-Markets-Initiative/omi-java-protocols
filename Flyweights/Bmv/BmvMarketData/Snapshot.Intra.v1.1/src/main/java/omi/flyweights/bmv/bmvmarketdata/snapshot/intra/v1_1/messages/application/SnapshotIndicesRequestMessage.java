@@ -91,6 +91,18 @@ public final class SnapshotIndicesRequestMessage extends Flyweight implements Me
     }
 
     /**
+     * Component
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long componentRaw() {
+        return (Codec.getShortBE(buffer, offset + COMPONENT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Hour from which to recover the index; zero sends all the information of the sample of the day
      *
      * @return the value

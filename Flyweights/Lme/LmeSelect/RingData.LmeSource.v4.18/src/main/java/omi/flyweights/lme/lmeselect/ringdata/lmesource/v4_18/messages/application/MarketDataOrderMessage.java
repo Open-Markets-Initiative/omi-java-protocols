@@ -167,6 +167,18 @@ public final class MarketDataOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * This identifies the ring trading session.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -175,6 +187,18 @@ public final class MarketDataOrderMessage extends Flyweight implements Message {
      */
     public TextView ringSession() {
         return ringSessionView.wrap(buffer, offset + RING_SESSION_OFFSET);
+    }
+
+    /**
+     * This identifies the ring trading session.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ringSessionRaw() {
+        return (Codec.getShortBE(buffer, offset + RING_SESSION_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -189,6 +213,18 @@ public final class MarketDataOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Indicates that the event relates to an order cancellation. Space if not applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cancellationReasonRaw() {
+        return (Codec.getShortBE(buffer, offset + CANCELLATION_REASON_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Product code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -197,6 +233,18 @@ public final class MarketDataOrderMessage extends Flyweight implements Message {
      */
     public TextView productCode() {
         return productCodeView.wrap(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
+     * Product code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

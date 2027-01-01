@@ -2,6 +2,7 @@ package omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.mess
 
 import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.enums.HaltStatus;
 import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.enums.RegShoAction;
+import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.types.Codec;
 import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.types.Flyweight;
 import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.types.Message;
 import omi.flyweights.cboe.edgxequities.tcpdepthofbook.asciipitch.v1_15_16.types.TextView;
@@ -80,6 +81,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView stockSymbolLong() {
         return stockSymbolLongView.wrap(buffer, offset + STOCK_SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockSymbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_SYMBOL_LONG_OFFSET);
     }
 
     /**

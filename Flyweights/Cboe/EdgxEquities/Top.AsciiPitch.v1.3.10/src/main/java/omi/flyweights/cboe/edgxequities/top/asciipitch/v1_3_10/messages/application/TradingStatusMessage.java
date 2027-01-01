@@ -2,6 +2,7 @@ package omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.messages.applica
 
 import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.enums.HaltStatus;
 import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.enums.RegShoAction;
+import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.types.Codec;
 import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.types.Flyweight;
 import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.types.Message;
 import omi.flyweights.cboe.edgxequities.top.asciipitch.v1_3_10.types.TextView;
@@ -80,6 +81,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView symbolExtended() {
         return symbolExtendedView.wrap(buffer, offset + SYMBOL_EXTENDED_OFFSET);
+    }
+
+    /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolExtendedRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_EXTENDED_OFFSET);
     }
 
     /**

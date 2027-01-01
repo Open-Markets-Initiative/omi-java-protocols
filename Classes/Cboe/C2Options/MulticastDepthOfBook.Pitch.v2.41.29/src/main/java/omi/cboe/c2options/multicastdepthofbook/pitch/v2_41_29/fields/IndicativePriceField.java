@@ -10,7 +10,7 @@ import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Collared VMIM price computed on the combined queueing book and the continuous book. Equal to Reference Price for options that do not have a GTH trading session
+ * Collared VMIM price computed on the combined queueing book and the continuous book. Equal to Reference Price for options that do not have a GTH trading session.
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
  */

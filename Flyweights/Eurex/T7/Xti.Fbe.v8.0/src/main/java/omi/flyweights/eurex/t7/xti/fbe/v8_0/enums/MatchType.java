@@ -15,7 +15,7 @@ public enum MatchType {
     /**
      * Auto-match incoming order
      */
-    AUTOMATCHINCOMING((short) 4),
+    AUTO_MATCH_INCOMING((short) 4),
 
     /**
      * Cross Auction
@@ -35,12 +35,12 @@ public enum MatchType {
     /**
      * Auto match resting order
      */
-    AUTOMATCHRESTING((short) 11),
+    AUTO_MATCH_RESTING((short) 11),
 
     /**
      * Auto match at midpoint
      */
-    AUTOMATCHATMIDPOINT((short) 12),
+    AUTO_MATCH_AT_MID_POINT((short) 12),
 
     /**
      * Continuous Aution

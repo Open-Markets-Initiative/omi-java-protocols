@@ -463,6 +463,18 @@ public final class RiskNotificationBroadcast extends Flyweight implements Messag
         return businessUnitSymbolView.wrap(buffer, offset + BUSINESS_UNIT_SYMBOL_OFFSET);
     }
 
+    /**
+     * Business Unit Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long businessUnitSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + BUSINESS_UNIT_SYMBOL_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

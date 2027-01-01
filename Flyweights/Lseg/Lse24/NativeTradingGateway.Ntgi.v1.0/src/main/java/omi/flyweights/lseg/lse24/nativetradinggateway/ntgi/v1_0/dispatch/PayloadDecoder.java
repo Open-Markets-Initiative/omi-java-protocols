@@ -2,9 +2,6 @@ package omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.dispatch;
 
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.BusinessRejectMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.ExecutionReportMessage;
-import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogonMessage;
-import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogonReplyMessage;
-import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogoutMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.NewOrderMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.NewQuoteMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.OrderCancelRejectMessage;
@@ -17,10 +14,13 @@ import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.applica
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteRequestRejectMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteResponseMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteStatusReportMessage;
-import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RejectMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RfqExecutionReportMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RfqQuoteMessage;
-import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.SystemStatusMessage;
+import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogonMessage;
+import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogonReplyMessage;
+import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogoutMessage;
+import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.RejectMessage;
+import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.SystemStatusMessage;
 import omi.flyweights.lseg.lse24.nativetradinggateway.ntgi.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 

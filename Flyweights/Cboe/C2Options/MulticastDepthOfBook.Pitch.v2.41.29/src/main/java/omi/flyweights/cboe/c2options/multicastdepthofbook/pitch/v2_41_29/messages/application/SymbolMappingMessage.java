@@ -1,6 +1,7 @@
 package omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.messages.application;
 
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.enums.SymbolCondition;
+import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Codec;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Flyweight;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Message;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.TextView;
@@ -81,6 +82,18 @@ public final class SymbolMappingMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feedSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
      * OSI Symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -118,6 +131,18 @@ public final class SymbolMappingMessage extends Flyweight implements Message {
      */
     public TextView underlying() {
         return underlyingView.wrap(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    /**
+     * Underlying right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingRaw() {
+        return Codec.getLongBE(buffer, offset + UNDERLYING_OFFSET);
     }
 
     @Override

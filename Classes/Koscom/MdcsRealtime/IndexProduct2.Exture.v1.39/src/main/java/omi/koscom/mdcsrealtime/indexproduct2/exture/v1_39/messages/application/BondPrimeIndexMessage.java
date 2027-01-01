@@ -43,7 +43,7 @@ public final class BondPrimeIndexMessage implements Message {
     public static final String NAME = "Bond Prime Index Message";
 
     /**
-     * Calculation date in YYYYMMDD format.
+     * Calculating Date. YYYYMMDD.
      */
     private final CalculatingDateField calculatingDate = new CalculatingDateField();
 
@@ -68,7 +68,7 @@ public final class BondPrimeIndexMessage implements Message {
     private final CleanPriceIndexKrxField cleanPriceIndexKrx = new CleanPriceIndexKrxField();
 
     /**
-     * Total earnings index value (16 ASCII digits with 6 implied decimal places).
+     * Total Earnings Index.
      */
     private final TotalEarningsIndexField totalEarningsIndex = new TotalEarningsIndexField();
 
@@ -93,17 +93,17 @@ public final class BondPrimeIndexMessage implements Message {
     private final WeightOfSumIndexValueForIntegrityIndexWeightField weightOfSumIndexValueForIntegrityIndexWeight = new WeightOfSumIndexValueForIntegrityIndexWeightField();
 
     /**
-     * Average duration across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Duration.
      */
     private final AverageDurationField averageDuration = new AverageDurationField();
 
     /**
-     * Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Convexity.
      */
     private final AverageConvexityField averageConvexity = new AverageConvexityField();
 
     /**
-     * Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent.
+     * Average YLD. Unit: percent.
      */
     private final AverageYldField averageYld = new AverageYldField();
 
@@ -127,7 +127,7 @@ public final class BondPrimeIndexMessage implements Message {
     private boolean decoded;
 
     /**
-     * Calculation date in YYYYMMDD format.
+     * Calculating Date. YYYYMMDD.
      *
      * @return the CalculatingDate field
      */
@@ -172,7 +172,7 @@ public final class BondPrimeIndexMessage implements Message {
     }
 
     /**
-     * Total earnings index value (16 ASCII digits with 6 implied decimal places).
+     * Total Earnings Index.
      *
      * @return the TotalEarningsIndex field
      */
@@ -217,7 +217,7 @@ public final class BondPrimeIndexMessage implements Message {
     }
 
     /**
-     * Average duration across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Duration.
      *
      * @return the AverageDuration field
      */
@@ -226,7 +226,7 @@ public final class BondPrimeIndexMessage implements Message {
     }
 
     /**
-     * Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Convexity.
      *
      * @return the AverageConvexity field
      */
@@ -235,7 +235,7 @@ public final class BondPrimeIndexMessage implements Message {
     }
 
     /**
-     * Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent.
+     * Average YLD. Unit: percent.
      *
      * @return the AverageYld field
      */

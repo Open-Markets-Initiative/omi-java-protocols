@@ -380,6 +380,18 @@ public final class OrderExecutionCaEquitiesV extends Flyweight implements Messag
     }
 
     /**
+     * Identifier for self-trade prevention
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long noTradeKeyRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + NO_TRADE_KEY_OFFSET);
+    }
+
+    /**
      * Used by regulators to identify directional neutral accounts
      *
      * @return the value, or null when the protocol declares none for {@link #shortMarkingExemptRaw()}
@@ -442,6 +454,18 @@ public final class OrderExecutionCaEquitiesV extends Flyweight implements Messag
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Fee code of the transaction
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

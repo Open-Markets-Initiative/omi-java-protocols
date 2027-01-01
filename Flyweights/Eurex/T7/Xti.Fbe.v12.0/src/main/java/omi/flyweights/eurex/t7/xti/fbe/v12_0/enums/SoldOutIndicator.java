@@ -10,12 +10,12 @@ public enum SoldOutIndicator {
     /**
      * Revert Sold-out
      */
-    REVERTSOLDOUT((short) 0),
+    REVERT_SOLD_OUT((short) 0),
 
     /**
      * Sold-out
      */
-    SOLDOUT((short) 1),
+    SOLD_OUT((short) 1),
 
     /**
      * No Value

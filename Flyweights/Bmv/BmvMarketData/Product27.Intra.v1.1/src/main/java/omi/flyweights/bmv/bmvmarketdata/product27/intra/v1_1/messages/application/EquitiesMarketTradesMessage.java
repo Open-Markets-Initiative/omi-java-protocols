@@ -267,6 +267,18 @@ public final class EquitiesMarketTradesMessage extends Flyweight implements Mess
     }
 
     /**
+     * Short code of the Purchasing Exchange (BMV and BIVA)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long purchasesRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PURCHASES_OFFSET);
+    }
+
+    /**
      * Short code of the Selling Exchange (BMV and BIVA)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -275,6 +287,18 @@ public final class EquitiesMarketTradesMessage extends Flyweight implements Mess
      */
     public TextView sells() {
         return sellsView.wrap(buffer, offset + SELLS_OFFSET);
+    }
+
+    /**
+     * Short code of the Selling Exchange (BMV and BIVA)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellsRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SELLS_OFFSET);
     }
 
     /**

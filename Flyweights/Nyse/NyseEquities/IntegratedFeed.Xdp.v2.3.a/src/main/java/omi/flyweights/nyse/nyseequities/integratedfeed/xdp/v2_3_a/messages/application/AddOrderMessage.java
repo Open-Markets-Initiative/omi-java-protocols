@@ -175,6 +175,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * The market participant’s firm ID. Blank-filled if a firm ID was not specified.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * Resulting number of splits at this price level Defaulted to 0. Future use by NYSE only.
      *
      * @return the value

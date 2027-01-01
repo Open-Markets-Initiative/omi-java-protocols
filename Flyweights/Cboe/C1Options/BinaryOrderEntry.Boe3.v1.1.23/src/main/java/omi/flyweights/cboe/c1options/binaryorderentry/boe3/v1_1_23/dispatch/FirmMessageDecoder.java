@@ -14,7 +14,6 @@ import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.appl
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.application.NewOrderShortMessage;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.application.QuoteUpdateMessage;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.application.QuoteUpdateShortMessage;
-import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.application.ResetRiskMessage;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.messages.session.LoginRequestMessage;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_23.types.Message;
 import org.agrona.DirectBuffer;
@@ -50,8 +49,6 @@ public final class FirmMessageDecoder {
     private final ComplexQuoteUpdateMessage complexQuoteUpdateMessage = new ComplexQuoteUpdateMessage();
 
     private final ComplexQuoteUpdateShortMessage complexQuoteUpdateShortMessage = new ComplexQuoteUpdateShortMessage();
-
-    private final ResetRiskMessage resetRiskMessage = new ResetRiskMessage();
 
     private final FloorTradeConfirmationMessage floorTradeConfirmationMessage = new FloorTradeConfirmationMessage();
 
@@ -123,10 +120,6 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 2018L) {
             complexQuoteUpdateShortMessage.wrap(buffer, offset, end);
             return complexQuoteUpdateShortMessage;
-        }
-        if (firmMessageType == 2014L) {
-            resetRiskMessage.wrap(buffer, offset, end);
-            return resetRiskMessage;
         }
         if (firmMessageType == 2020L) {
             floorTradeConfirmationMessage.wrap(buffer, offset, end);

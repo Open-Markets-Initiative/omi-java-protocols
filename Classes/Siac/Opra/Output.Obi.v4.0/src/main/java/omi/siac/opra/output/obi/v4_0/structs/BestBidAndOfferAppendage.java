@@ -40,7 +40,7 @@ public final class BestBidAndOfferAppendage implements GroupEntry {
     private final BestBidParticipantIdField bestBidParticipantId = new BestBidParticipantIdField();
 
     /**
-     * The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
+     * The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
      */
     private final BestBidDenominatorCodeField bestBidDenominatorCode = new BestBidDenominatorCodeField();
 
@@ -60,7 +60,7 @@ public final class BestBidAndOfferAppendage implements GroupEntry {
     private final BestOfferParticipantIdField bestOfferParticipantId = new BestOfferParticipantIdField();
 
     /**
-     * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+     * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
      */
     private final BestOfferDenominatorCodeField bestOfferDenominatorCode = new BestOfferDenominatorCodeField();
 
@@ -93,7 +93,7 @@ public final class BestBidAndOfferAppendage implements GroupEntry {
     }
 
     /**
-     * The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
+     * The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
      *
      * @return the BestBidDenominatorCode field
      */
@@ -129,7 +129,7 @@ public final class BestBidAndOfferAppendage implements GroupEntry {
     }
 
     /**
-     * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+     * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
      *
      * @return the BestOfferDenominatorCode field
      */

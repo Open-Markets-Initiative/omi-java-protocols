@@ -1,5 +1,8 @@
 package omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.dispatch;
 
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.messages.application.AddOrderMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.messages.application.LongFormAddOrderMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.messages.application.StockStatusMessage;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.glimpse.v1_0.types.Message;
 import org.agrona.DirectBuffer;
@@ -13,6 +16,12 @@ import org.agrona.DirectBuffer;
 public final class SequencedMessageDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final StockStatusMessage stockStatusMessage = new StockStatusMessage();
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final LongFormAddOrderMessage longFormAddOrderMessage = new LongFormAddOrderMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -35,6 +44,15 @@ public final class SequencedMessageDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'H':
+                stockStatusMessage.wrap(buffer, offset, end);
+                return stockStatusMessage;
+            case 'A':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'a':
+                longFormAddOrderMessage.wrap(buffer, offset, end);
+                return longFormAddOrderMessage;
             default:
                 return null;
         }

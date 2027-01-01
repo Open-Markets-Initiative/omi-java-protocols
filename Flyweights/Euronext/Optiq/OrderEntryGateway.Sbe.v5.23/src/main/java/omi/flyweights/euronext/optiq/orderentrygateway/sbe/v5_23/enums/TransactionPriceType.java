@@ -20,7 +20,7 @@ public enum TransactionPriceType {
     /**
      * Trade_Not_Contributing_to_Price_Discovery_Process
      */
-    TRADE_NOT_CONTRIBUTINGTO_PRICE_DISCOVERY_PROCESS((short) 3),
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS((short) 3),
 
     /**
      * Dark_Trade

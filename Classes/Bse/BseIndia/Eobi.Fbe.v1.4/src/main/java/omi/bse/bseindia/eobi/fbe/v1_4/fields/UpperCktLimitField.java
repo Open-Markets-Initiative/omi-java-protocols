@@ -11,7 +11,7 @@ import omi.bse.bseindia.eobi.fbe.v1_4.types.PrintOptions;
 /**
  * Upper Circuit Limit Price
  *
- * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-6.</p>
+ * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-8.</p>
  */
 public final class UpperCktLimitField extends Field {
 
@@ -33,7 +33,7 @@ public final class UpperCktLimitField extends Field {
     /**
      * The number of implied decimal places the wire integer is scaled by.
      */
-    public static final int SCALE = 6;
+    public static final int SCALE = 8;
 
     private BigDecimal value;
 

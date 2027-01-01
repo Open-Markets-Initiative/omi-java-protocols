@@ -143,6 +143,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Orderbook group identifier Blank if system wide event
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Number of shares that represent a round lot
      *
      * @return the value

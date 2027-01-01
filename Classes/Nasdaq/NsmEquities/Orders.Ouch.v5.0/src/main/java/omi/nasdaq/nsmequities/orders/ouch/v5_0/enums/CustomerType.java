@@ -10,6 +10,11 @@ import java.util.Optional;
 public enum CustomerType {
 
     /**
+     * use port default
+     */
+    USE_PORT_DEFAULT(' ', "use port default"),
+
+    /**
      * Retail Designated Order
      */
     RETAIL_DESIGNATED_ORDER('R', "Retail Designated Order"),
@@ -54,6 +59,7 @@ public enum CustomerType {
      */
     public static Optional<CustomerType> fromWire(char wire) {
         return switch (wire) {
+            case ' ' -> Optional.of(USE_PORT_DEFAULT);
             case 'R' -> Optional.of(RETAIL_DESIGNATED_ORDER);
             case 'N' -> Optional.of(NOT_RETAIL_DESIGNATED);
             default -> Optional.empty();

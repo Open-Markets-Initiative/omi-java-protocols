@@ -26,7 +26,7 @@ public final class MassSubscriptionRequestMessage extends Flyweight implements M
     /**
      * The fixed length of the message in bytes.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 9;
 
     /**
      * Where {@link #sessionId()} starts, from the message's start.
@@ -44,14 +44,19 @@ public final class MassSubscriptionRequestMessage extends Flyweight implements M
     public static final int SUBSCRIBE_TO_NOW_DEPTH_OF_BOOK_OFFSET = 5;
 
     /**
+     * Where {@link #subscribeToNowPaidGivenWithBucketedSize()} starts, from the message's start.
+     */
+    public static final int SUBSCRIBE_TO_NOW_PAID_GIVEN_WITH_BUCKETED_SIZE_OFFSET = 6;
+
+    /**
      * Where {@link #subscribeToNowWamrWithConfidenceFactor()} starts, from the message's start.
      */
-    public static final int SUBSCRIBE_TO_NOW_WAMR_WITH_CONFIDENCE_FACTOR_OFFSET = 6;
+    public static final int SUBSCRIBE_TO_NOW_WAMR_WITH_CONFIDENCE_FACTOR_OFFSET = 7;
 
     /**
      * Where {@link #subscribeToNowMidActivityIndicator()} starts, from the message's start.
      */
-    public static final int SUBSCRIBE_TO_NOW_MID_ACTIVITY_INDICATOR_OFFSET = 7;
+    public static final int SUBSCRIBE_TO_NOW_MID_ACTIVITY_INDICATOR_OFFSET = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -115,6 +120,15 @@ public final class MassSubscriptionRequestMessage extends Flyweight implements M
     }
 
     /**
+     * Subscribe to now paid/given with bucketed size
+     *
+     * @return the character
+     */
+    public char subscribeToNowPaidGivenWithBucketedSize() {
+        return (char) (buffer.getByte(offset + SUBSCRIBE_TO_NOW_PAID_GIVEN_WITH_BUCKETED_SIZE_OFFSET) & 0xFF);
+    }
+
+    /**
      * Subscribe to WAMR updates with confidence factor
      *
      * @return the character
@@ -150,6 +164,7 @@ public final class MassSubscriptionRequestMessage extends Flyweight implements M
         else {
             builder.append(", subscribeToNowDepthOfBook=").append(subscribeToNowDepthOfBook.name());
         }
+        builder.append(", subscribeToNowPaidGivenWithBucketedSize=").append(subscribeToNowPaidGivenWithBucketedSize());
         builder.append(", subscribeToNowWamrWithConfidenceFactor=").append(subscribeToNowWamrWithConfidenceFactor());
         builder.append(", subscribeToNowMidActivityIndicator=").append(subscribeToNowMidActivityIndicator());
         return builder.append('}');

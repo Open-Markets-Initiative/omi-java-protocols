@@ -125,6 +125,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Day specific identifier assigned to this auction
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -205,6 +217,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
      */
     public TextView participantId() {
         return participantIdView.wrap(buffer, offset + PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
+     * Executing Broker (optional) of firm attributed to this quote
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

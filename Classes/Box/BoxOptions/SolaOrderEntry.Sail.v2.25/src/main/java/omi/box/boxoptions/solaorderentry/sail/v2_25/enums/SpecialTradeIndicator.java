@@ -40,9 +40,9 @@ public enum SpecialTradeIndicator {
     FLOOR_TRADE('R', "Floor Trade"),
 
     /**
-     * Customer Cross Order Or Qualified Contingent Cross Order Applies To Solicitation Facilitation And Floor Trade Only
+     * Customer Cross Order Or Qualified Contingent Cross Order
      */
-    CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER_APPLIES_TO_SOLICITATION_FACILITATION_AND_FLOOR_TRADE_ONLY('D', "Customer Cross Order Or Qualified Contingent Cross Order Applies To Solicitation Facilitation And Floor Trade Only"),
+    CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER('D', "Customer Cross Order Or Qualified Contingent Cross Order"),
 
     /**
      * Contingent Trade Trade Was Not Controlled Against The Nbbo
@@ -90,7 +90,7 @@ public enum SpecialTradeIndicator {
             case 'O' -> Optional.of(HIDDEN_TRADE);
             case 'S' -> Optional.of(SIZE_ADJUSTMENT_TRADE);
             case 'R' -> Optional.of(FLOOR_TRADE);
-            case 'D' -> Optional.of(CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER_APPLIES_TO_SOLICITATION_FACILITATION_AND_FLOOR_TRADE_ONLY);
+            case 'D' -> Optional.of(CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER);
             case 'g' -> Optional.of(CONTINGENT_TRADE_TRADE_WAS_NOT_CONTROLLED_AGAINST_THE_NBBO);
             default -> Optional.empty();
         };

@@ -54,7 +54,7 @@ public final class KrxIndexMessage implements Message {
     private final IsinCodeField isinCode = new IsinCodeField();
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ. End of the off-hours session: EXTJJJ.
      */
     private final CalculationTimeField calculationTime = new CalculationTimeField();
 
@@ -116,7 +116,7 @@ public final class KrxIndexMessage implements Message {
     }
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ. End of the off-hours session: EXTJJJ.
      *
      * @return the CalculationTime field
      */

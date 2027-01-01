@@ -88,6 +88,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Complex Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexSymbolIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_SYMBOL_ID_OFFSET);
+    }
+
+    /**
      * H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, T = RTH Trading.
      *
      * @return the value, or null when the protocol declares none for {@link #tradingStatusRaw()}

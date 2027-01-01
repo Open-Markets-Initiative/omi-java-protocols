@@ -13,24 +13,24 @@ public enum PriceFormationDiscoveryProcess {
     STANDARD_TRADE_FOR_THE_SPECIFIED_MARKET_MECHANISM_OR_TRADING_MODE('P'),
 
     /**
-     * Non Price Forming Trade
+     * Npft Non Price Forming Trade Formerly Known As Technical Trade
      */
     NON_PRICE_FORMING_TRADE('T'),
 
     /**
-     * Trade Not Contributing To Price Discovery Process
+     * Tncp Trade Not Contributing To Price Discovery Process Formerly Technical Trade
      */
     TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS('J'),
 
     /**
-     * Price Is Currently Not Available But Pending
+     * Pndg Price Is Currently Not Available But Pending
      */
     PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('N'),
 
     /**
      * Noap Price Is Not Applicable
      */
-    NOAP_PRICE_IS_NOT_APPLICABLE('Z');
+    PRICE_IS_NOT_APPLICABLE('Z');
 
     private static final PriceFormationDiscoveryProcess[] BY_WIRE = new PriceFormationDiscoveryProcess[256];
 

@@ -12,7 +12,7 @@ public enum TaxDescriptionAttachingToADividend {
     /**
      * Deduced_at_Source
      */
-    DEDUCEDAT_SOURCE('D', "Deduced_at_Source"),
+    DEDUCED_AT_SOURCE('D', "Deduced_at_Source"),
 
     /**
      * taxDescriptionAttachingToADividend
@@ -54,7 +54,7 @@ public enum TaxDescriptionAttachingToADividend {
      */
     public static Optional<TaxDescriptionAttachingToADividend> fromWire(char wire) {
         return switch (wire) {
-            case 'D' -> Optional.of(DEDUCEDAT_SOURCE);
+            case 'D' -> Optional.of(DEDUCED_AT_SOURCE);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

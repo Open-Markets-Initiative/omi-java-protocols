@@ -22,7 +22,7 @@ public enum QuoteEntryStatus {
     /**
      * Removed from Market
      */
-    REMOVEDAND_REJECTED((short) 6, "Removed from Market"),
+    REMOVED_AND_REJECTED((short) 6, "Removed from Market"),
 
     /**
      * Pending
@@ -71,7 +71,7 @@ public enum QuoteEntryStatus {
         return switch (wire) {
             case 0 -> Optional.of(ACCEPTED);
             case 5 -> Optional.of(REJECTED);
-            case 6 -> Optional.of(REMOVEDAND_REJECTED);
+            case 6 -> Optional.of(REMOVED_AND_REJECTED);
             case 10 -> Optional.of(PENDING);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

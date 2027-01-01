@@ -1,7 +1,11 @@
 package omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.dispatch;
 
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.EndOfSpinMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.ExtendedSecurityMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.ExtendedSecurityNoCusipMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.ExtendedTradeMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.FractionalExtendedSecurityMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.FractionalExtendedSecurityNoCusipMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.FractionalInsideMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.FractionalInsideUpdateMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_13.messages.application.FractionalQuoteMessage;
@@ -51,6 +55,10 @@ public final class PayloadDecoder {
 
     private final ReferencePriceUpdateMessage referencePriceUpdateMessage = new ReferencePriceUpdateMessage();
 
+    private final ExtendedSecurityMessage extendedSecurityMessage = new ExtendedSecurityMessage();
+
+    private final ExtendedSecurityNoCusipMessage extendedSecurityNoCusipMessage = new ExtendedSecurityNoCusipMessage();
+
     private final TradeMessage tradeMessage = new TradeMessage();
 
     private final ExtendedTradeMessage extendedTradeMessage = new ExtendedTradeMessage();
@@ -64,6 +72,10 @@ public final class PayloadDecoder {
     private final FractionalInsideUpdateMessage fractionalInsideUpdateMessage = new FractionalInsideUpdateMessage();
 
     private final FractionalSecurityMessage fractionalSecurityMessage = new FractionalSecurityMessage();
+
+    private final FractionalExtendedSecurityMessage fractionalExtendedSecurityMessage = new FractionalExtendedSecurityMessage();
+
+    private final FractionalExtendedSecurityNoCusipMessage fractionalExtendedSecurityNoCusipMessage = new FractionalExtendedSecurityNoCusipMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -126,6 +138,14 @@ public final class PayloadDecoder {
             referencePriceUpdateMessage.wrap(buffer, offset, end);
             return referencePriceUpdateMessage;
         }
+        if (messageType == 15L) {
+            extendedSecurityMessage.wrap(buffer, offset, end);
+            return extendedSecurityMessage;
+        }
+        if (messageType == 16L) {
+            extendedSecurityNoCusipMessage.wrap(buffer, offset, end);
+            return extendedSecurityNoCusipMessage;
+        }
         if (messageType == 17L) {
             tradeMessage.wrap(buffer, offset, end);
             return tradeMessage;
@@ -153,6 +173,14 @@ public final class PayloadDecoder {
         if (messageType == 23L) {
             fractionalSecurityMessage.wrap(buffer, offset, end);
             return fractionalSecurityMessage;
+        }
+        if (messageType == 24L) {
+            fractionalExtendedSecurityMessage.wrap(buffer, offset, end);
+            return fractionalExtendedSecurityMessage;
+        }
+        if (messageType == 25L) {
+            fractionalExtendedSecurityNoCusipMessage.wrap(buffer, offset, end);
+            return fractionalExtendedSecurityNoCusipMessage;
         }
         return null;
     }

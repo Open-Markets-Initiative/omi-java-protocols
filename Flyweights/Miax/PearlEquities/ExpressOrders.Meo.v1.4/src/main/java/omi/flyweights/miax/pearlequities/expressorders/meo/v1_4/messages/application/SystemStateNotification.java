@@ -87,6 +87,18 @@ public final class SystemStateNotification extends Flyweight implements Message 
     }
 
     /**
+     * MEO interface version Eg: MEO1 0
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long meoVersionRaw() {
+        return Codec.getLongBE(buffer, offset + MEO_VERSION_OFFSET);
+    }
+
+    /**
      * MIAX PEARL Equities assigned ID for the current
      *
      * @return the value

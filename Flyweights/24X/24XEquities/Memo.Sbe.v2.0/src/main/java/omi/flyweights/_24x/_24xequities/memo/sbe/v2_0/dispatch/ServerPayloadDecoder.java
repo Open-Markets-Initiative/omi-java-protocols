@@ -1,5 +1,15 @@
 package omi.flyweights._24x._24xequities.memo.sbe.v2_0.dispatch;
 
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportCanceledMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportNewMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportPendingCancelMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportPendingReplaceMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportRejectedMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportReplacedMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportRestatementMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportTradeBreakMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportTradeCorrectionMessage;
+import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.ExecutionReportTradeMessage;
 import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.MassCancelDoneMessage;
 import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.MassCancelRejectMessage;
 import omi.flyweights._24x._24xequities.memo.sbe.v2_0.messages.application.OrderCancelRejectMessage;
@@ -15,9 +25,29 @@ import org.agrona.DirectBuffer;
  */
 public final class ServerPayloadDecoder {
 
+    private final ExecutionReportNewMessage executionReportNewMessage = new ExecutionReportNewMessage();
+
+    private final ExecutionReportRejectedMessage executionReportRejectedMessage = new ExecutionReportRejectedMessage();
+
+    private final ExecutionReportTradeMessage executionReportTradeMessage = new ExecutionReportTradeMessage();
+
+    private final ExecutionReportPendingCancelMessage executionReportPendingCancelMessage = new ExecutionReportPendingCancelMessage();
+
     private final PendingMassCancelMessage pendingMassCancelMessage = new PendingMassCancelMessage();
 
+    private final ExecutionReportCanceledMessage executionReportCanceledMessage = new ExecutionReportCanceledMessage();
+
     private final MassCancelDoneMessage massCancelDoneMessage = new MassCancelDoneMessage();
+
+    private final ExecutionReportPendingReplaceMessage executionReportPendingReplaceMessage = new ExecutionReportPendingReplaceMessage();
+
+    private final ExecutionReportReplacedMessage executionReportReplacedMessage = new ExecutionReportReplacedMessage();
+
+    private final ExecutionReportTradeCorrectionMessage executionReportTradeCorrectionMessage = new ExecutionReportTradeCorrectionMessage();
+
+    private final ExecutionReportTradeBreakMessage executionReportTradeBreakMessage = new ExecutionReportTradeBreakMessage();
+
+    private final ExecutionReportRestatementMessage executionReportRestatementMessage = new ExecutionReportRestatementMessage();
 
     private final OrderCancelRejectMessage orderCancelRejectMessage = new OrderCancelRejectMessage();
 
@@ -40,13 +70,53 @@ public final class ServerPayloadDecoder {
      * @throws omi.flyweights._24x._24xequities.memo.sbe.v2_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 6L) {
+            executionReportNewMessage.wrap(buffer, offset, end);
+            return executionReportNewMessage;
+        }
+        if (templateId == 7L) {
+            executionReportRejectedMessage.wrap(buffer, offset, end);
+            return executionReportRejectedMessage;
+        }
+        if (templateId == 8L) {
+            executionReportTradeMessage.wrap(buffer, offset, end);
+            return executionReportTradeMessage;
+        }
+        if (templateId == 9L) {
+            executionReportPendingCancelMessage.wrap(buffer, offset, end);
+            return executionReportPendingCancelMessage;
+        }
         if (templateId == 10L) {
             pendingMassCancelMessage.wrap(buffer, offset, end);
             return pendingMassCancelMessage;
         }
+        if (templateId == 11L) {
+            executionReportCanceledMessage.wrap(buffer, offset, end);
+            return executionReportCanceledMessage;
+        }
         if (templateId == 12L) {
             massCancelDoneMessage.wrap(buffer, offset, end);
             return massCancelDoneMessage;
+        }
+        if (templateId == 13L) {
+            executionReportPendingReplaceMessage.wrap(buffer, offset, end);
+            return executionReportPendingReplaceMessage;
+        }
+        if (templateId == 14L) {
+            executionReportReplacedMessage.wrap(buffer, offset, end);
+            return executionReportReplacedMessage;
+        }
+        if (templateId == 15L) {
+            executionReportTradeCorrectionMessage.wrap(buffer, offset, end);
+            return executionReportTradeCorrectionMessage;
+        }
+        if (templateId == 16L) {
+            executionReportTradeBreakMessage.wrap(buffer, offset, end);
+            return executionReportTradeBreakMessage;
+        }
+        if (templateId == 17L) {
+            executionReportRestatementMessage.wrap(buffer, offset, end);
+            return executionReportRestatementMessage;
         }
         if (templateId == 18L) {
             orderCancelRejectMessage.wrap(buffer, offset, end);

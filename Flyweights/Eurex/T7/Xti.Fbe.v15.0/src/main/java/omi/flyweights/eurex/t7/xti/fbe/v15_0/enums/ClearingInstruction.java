@@ -10,12 +10,12 @@ public enum ClearingInstruction {
     /**
      * Bilateral netting only
      */
-    BILATERALNETTINGONLY((short) 2),
+    BILATERAL_NETTING_ONLY((short) 2),
 
     /**
      * Self clearing
      */
-    SELFCLEARING((short) 13),
+    SELF_CLEARING((short) 13),
 
     /**
      * Broker Internalized Auction Volume Discovery

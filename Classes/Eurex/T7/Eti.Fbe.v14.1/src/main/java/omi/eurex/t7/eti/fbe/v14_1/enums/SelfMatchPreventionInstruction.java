@@ -12,12 +12,12 @@ public enum SelfMatchPreventionInstruction {
     /**
      * Reject cross on business unit level
      */
-    CROSSREJECTED_BU((short) 100, "Reject cross on business unit level"),
+    CROSS_REJECTED_BU((short) 100, "Reject cross on business unit level"),
 
     /**
      * Reject cross on market level
      */
-    CROSSREJECTED_MARKET((short) 101, "Reject cross on market level"),
+    CROSS_REJECTED_MARKET((short) 101, "Reject cross on market level"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum SelfMatchPreventionInstruction {
      */
     public static Optional<SelfMatchPreventionInstruction> fromWire(short wire) {
         return switch (wire) {
-            case 100 -> Optional.of(CROSSREJECTED_BU);
-            case 101 -> Optional.of(CROSSREJECTED_MARKET);
+            case 100 -> Optional.of(CROSS_REJECTED_BU);
+            case 101 -> Optional.of(CROSS_REJECTED_MARKET);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

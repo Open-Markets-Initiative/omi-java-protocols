@@ -5,9 +5,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.fields.LegProductIdField;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.fields.LegRatioQtyField;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.fields.LegSideField;
-import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.fields.ProductIdField;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.types.Field;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.types.GroupEntry;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.types.PrintOptions;
@@ -37,9 +37,9 @@ public final class LegDefinitionEntry implements GroupEntry {
     private static final int[] PADDING = { 9, 8 };
 
     /**
-     * Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session.
+     * Product ID of this individual leg, 0 for a stock leg
      */
-    private final ProductIdField productId = new ProductIdField();
+    private final LegProductIdField legProductId = new LegProductIdField();
 
     /**
      * The ratio of this individual leg. Number of option contracts or Number of stock shares for this leg is: LegRatioQty * OrderQty
@@ -54,19 +54,19 @@ public final class LegDefinitionEntry implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = List.of(productId, legRatioQty, legSide);
+    private final List<Field> fields = List.of(legProductId, legRatioQty, legSide);
 
     private byte[] buffer;
 
     private boolean decoded;
 
     /**
-     * Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session.
+     * Product ID of this individual leg, 0 for a stock leg
      *
-     * @return the ProductId field
+     * @return the LegProductId field
      */
-    public ProductIdField productId() {
-        return productId;
+    public LegProductIdField legProductId() {
+        return legProductId;
     }
 
     /**
@@ -124,10 +124,10 @@ public final class LegDefinitionEntry implements GroupEntry {
         }
 
         int cursor = offset;
-        if (!productId.parse(data, cursor)) {
+        if (!legProductId.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIdField.BYTE_LENGTH;
+        cursor += LegProductIdField.BYTE_LENGTH;
         if (!legRatioQty.parse(data, cursor)) {
             return false;
         }
@@ -144,7 +144,7 @@ public final class LegDefinitionEntry implements GroupEntry {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = productId.encode(data, cursor);
+        cursor = legProductId.encode(data, cursor);
         cursor = legRatioQty.encode(data, cursor);
         cursor = legSide.encode(data, cursor);
         if (buffer != null && buffer.length >= 17) {
@@ -233,7 +233,7 @@ public final class LegDefinitionEntry implements GroupEntry {
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "ProductId" -> Optional.of(productId);
+            case "LegProductId" -> Optional.of(legProductId);
             case "LegRatioQty" -> Optional.of(legRatioQty);
             case "LegSide" -> Optional.of(legSide);
             default -> Optional.empty();

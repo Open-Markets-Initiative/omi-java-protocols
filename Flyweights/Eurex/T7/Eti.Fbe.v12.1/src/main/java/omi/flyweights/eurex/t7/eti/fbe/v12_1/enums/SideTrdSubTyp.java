@@ -15,7 +15,7 @@ public enum SideTrdSubTyp {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(2004),
+    TRADE_AT_MARKET(2004),
 
     /**
      * No Value

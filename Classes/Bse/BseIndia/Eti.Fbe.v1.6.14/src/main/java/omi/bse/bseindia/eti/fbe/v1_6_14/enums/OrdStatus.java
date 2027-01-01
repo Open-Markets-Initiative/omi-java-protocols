@@ -17,7 +17,7 @@ public enum OrdStatus {
     /**
      * Partially Filled
      */
-    PARTIALLYFILLED('1', "Partially Filled"),
+    PARTIALLY_FILLED('1', "Partially Filled"),
 
     /**
      * Filled
@@ -75,7 +75,7 @@ public enum OrdStatus {
     public static Optional<OrdStatus> fromWire(char wire) {
         return switch (wire) {
             case '0' -> Optional.of(NEW);
-            case '1' -> Optional.of(PARTIALLYFILLED);
+            case '1' -> Optional.of(PARTIALLY_FILLED);
             case '2' -> Optional.of(FILLED);
             case '4' -> Optional.of(CANCELED);
             case '6' -> Optional.of(PENDING_CANCEL);

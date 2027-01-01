@@ -17,7 +17,7 @@ public enum InstUnitExp {
     /**
      * Percentage_of_Nominal_Excluding_Accrued_Interest_Clean
      */
-    PERCENTAGEOF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN((short) 2, "Percentage_of_Nominal_Excluding_Accrued_Interest_Clean"),
+    PERCENTAGE_OF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN((short) 2, "Percentage_of_Nominal_Excluding_Accrued_Interest_Clean"),
 
     /**
      * Basis_Points
@@ -32,7 +32,7 @@ public enum InstUnitExp {
     /**
      * Percentage_of_Nominal_Including_Accrued_Interest_Dirty
      */
-    PERCENTAGEOF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY((short) 5, "Percentage_of_Nominal_Including_Accrued_Interest_Dirty"),
+    PERCENTAGE_OF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY((short) 5, "Percentage_of_Nominal_Including_Accrued_Interest_Dirty"),
 
     /**
      * Yield
@@ -90,10 +90,10 @@ public enum InstUnitExp {
     public static Optional<InstUnitExp> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(UNITS);
-            case 2 -> Optional.of(PERCENTAGEOF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN);
+            case 2 -> Optional.of(PERCENTAGE_OF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN);
             case 3 -> Optional.of(BASIS_POINTS);
             case 4 -> Optional.of(PERCENTAGE_MIXED);
-            case 5 -> Optional.of(PERCENTAGEOF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY);
+            case 5 -> Optional.of(PERCENTAGE_OF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY);
             case 7 -> Optional.of(YIELD);
             case 8 -> Optional.of(KILOGRAMS);
             case 9 -> Optional.of(OUNCES);

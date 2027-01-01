@@ -156,6 +156,18 @@ public final class AddOrderExpandedMessage extends Flyweight implements Message 
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
      * The limit order price.
      *
      * @return the raw integer, the value times ten to the power of PRICE_LONG_DECIMALS
@@ -209,6 +221,18 @@ public final class AddOrderExpandedMessage extends Flyweight implements Message 
      */
     public TextView participantId() {
         return participantIdView.wrap(buffer, offset + PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
+     * Optionally specified. If specified, the MPID (equities) of firm attributed to this quote. Alternatively "RTAL" for retail specified orders (equities). Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

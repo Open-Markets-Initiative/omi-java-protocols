@@ -43,9 +43,9 @@ public final class ConsolidatedSymbolClearMessage extends Flyweight implements M
     public static final int SYMBOL_INDEX_OFFSET = 8;
 
     /**
-     * Where {@link #nextSourceSeqNum()} starts, from the message's start.
+     * Where {@link #nextSourceSeqNumber()} starts, from the message's start.
      */
-    public static final int NEXT_SOURCE_SEQ_NUM_OFFSET = 12;
+    public static final int NEXT_SOURCE_SEQ_NUMBER_OFFSET = 12;
 
     /**
      * Where {@link #marketId()} starts, from the message's start.
@@ -96,12 +96,12 @@ public final class ConsolidatedSymbolClearMessage extends Flyweight implements M
     }
 
     /**
-     * The sequence number in the next message for this symbol
+     * The source sequence number value that the recipient should expect in the immediately succeeding data packet for the specified symbol.
      *
      * @return the value
      */
-    public long nextSourceSeqNum() {
-        return Codec.getIntLE(buffer, offset + NEXT_SOURCE_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    public long nextSourceSeqNumber() {
+        return Codec.getIntLE(buffer, offset + NEXT_SOURCE_SEQ_NUMBER_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
@@ -128,7 +128,7 @@ public final class ConsolidatedSymbolClearMessage extends Flyweight implements M
         builder.append("sourceTime=").append(sourceTime());
         builder.append(", sourceTimeNs=").append(sourceTimeNs());
         builder.append(", symbolIndex=").append(symbolIndex());
-        builder.append(", nextSourceSeqNum=").append(nextSourceSeqNum());
+        builder.append(", nextSourceSeqNumber=").append(nextSourceSeqNumber());
         MarketId marketId = marketId();
         if (marketId == null) {
             builder.append(", marketId=").append(marketIdRaw());

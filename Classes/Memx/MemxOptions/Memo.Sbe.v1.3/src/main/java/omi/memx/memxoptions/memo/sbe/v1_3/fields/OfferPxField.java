@@ -9,7 +9,7 @@ import omi.memx.memxoptions.memo.sbe.v1_3.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_3.types.PrintOptions;
 
 /**
- * Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by a RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+ * Ask side price of the quote. Price per unit of quantity.
  *
  * <p>Fixed-point decimal: a raw 2-byte big-endian unsigned integer scaled by 10^-2.</p>
  */

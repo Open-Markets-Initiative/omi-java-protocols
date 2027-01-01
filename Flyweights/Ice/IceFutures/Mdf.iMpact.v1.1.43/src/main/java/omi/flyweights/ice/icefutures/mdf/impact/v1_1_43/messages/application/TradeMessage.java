@@ -315,6 +315,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Only for off market trade. The first character is ‘ ‘ when it is a regular trade. One or two null characters (‘\0’) will be appended to the end of this field when applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long offMarketTradeTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + OFF_MARKET_TRADE_TYPE_OFFSET);
+    }
+
+    /**
      * Can be used in conjunction with TransactDateTime field for sequence of deals within same milliseconds time.
      *
      * @return the value

@@ -152,6 +152,18 @@ public final class RealTimeMarketStatusMessage extends Flyweight implements Mess
     }
 
     /**
+     * Market code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdRaw() {
+        return Codec.getLongBE(buffer, offset + MARKET_ID_OFFSET);
+    }
+
+    /**
      * Market segment ID, reserved
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -160,6 +172,18 @@ public final class RealTimeMarketStatusMessage extends Flyweight implements Mess
      */
     public TextView marketSegmentId() {
         return marketSegmentIdView.wrap(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Market segment ID, reserved
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return Codec.getLongBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
     }
 
     /**
@@ -174,6 +198,18 @@ public final class RealTimeMarketStatusMessage extends Flyweight implements Mess
     }
 
     /**
+     * Trading session ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingSessionIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TRADING_SESSION_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trading session sub-ID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -182,6 +218,18 @@ public final class RealTimeMarketStatusMessage extends Flyweight implements Mess
      */
     public TextView tradingSessionSubId() {
         return tradingSessionSubIdView.wrap(buffer, offset + TRADING_SESSION_SUB_ID_OFFSET);
+    }
+
+    /**
+     * Trading session sub-ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingSessionSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TRADING_SESSION_SUB_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

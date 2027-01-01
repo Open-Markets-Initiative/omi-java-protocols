@@ -122,6 +122,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Indicates trading status
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long statusFlagRaw() {
+        return (Codec.getShortBE(buffer, offset + STATUS_FLAG_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Indicates application of the Short Selling Regulation
      *
      * @return the value, or null when the protocol declares none for {@link #shortSellingStatusRaw()}

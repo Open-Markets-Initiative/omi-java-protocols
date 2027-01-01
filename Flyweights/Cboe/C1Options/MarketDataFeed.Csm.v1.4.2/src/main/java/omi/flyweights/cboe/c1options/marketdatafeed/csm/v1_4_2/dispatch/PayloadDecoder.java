@@ -3,9 +3,11 @@ package omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.dispatch;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.CurrentMarketRefreshMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.CurrentMarketUpdateMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.ExpectedOpeningPriceAndSizeMessage;
+import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.IndexValueMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.MarketDataControlMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.MarketDataRefreshMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.RecapUpdateMessage;
+import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.SettlementValueMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.messages.application.SummaryMessage;
 import omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.types.Message;
@@ -19,6 +21,8 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
+
     private final CurrentMarketRefreshMessage currentMarketRefreshMessage = new CurrentMarketRefreshMessage();
 
     private final MarketDataRefreshMessage marketDataRefreshMessage = new MarketDataRefreshMessage();
@@ -28,6 +32,8 @@ public final class PayloadDecoder {
     private final RecapUpdateMessage recapUpdateMessage = new RecapUpdateMessage();
 
     private final ExpectedOpeningPriceAndSizeMessage expectedOpeningPriceAndSizeMessage = new ExpectedOpeningPriceAndSizeMessage();
+
+    private final IndexValueMessage indexValueMessage = new IndexValueMessage();
 
     private final SettlementValueMessage settlementValueMessage = new SettlementValueMessage();
 
@@ -52,6 +58,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.cboe.c1options.marketdatafeed.csm.v1_4_2.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 13L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
         if (templateId == 11L) {
             currentMarketRefreshMessage.wrap(buffer, offset, end);
             return currentMarketRefreshMessage;
@@ -71,6 +81,10 @@ public final class PayloadDecoder {
         if (templateId == 15L) {
             expectedOpeningPriceAndSizeMessage.wrap(buffer, offset, end);
             return expectedOpeningPriceAndSizeMessage;
+        }
+        if (templateId == 22L) {
+            indexValueMessage.wrap(buffer, offset, end);
+            return indexValueMessage;
         }
         if (templateId == 23L) {
             settlementValueMessage.wrap(buffer, offset, end);

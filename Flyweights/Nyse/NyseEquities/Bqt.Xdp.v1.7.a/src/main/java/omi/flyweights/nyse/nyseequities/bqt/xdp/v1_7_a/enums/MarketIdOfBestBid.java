@@ -23,9 +23,9 @@ public enum MarketIdOfBestBid {
     NYSE_ARCA(3),
 
     /**
-     * NYSE American
+     * NYSE MKT
      */
-    NYSE_AMERICAN(9);
+    NYSE_MKT(9);
 
     private static final MarketIdOfBestBid[] VALUES = values();
 

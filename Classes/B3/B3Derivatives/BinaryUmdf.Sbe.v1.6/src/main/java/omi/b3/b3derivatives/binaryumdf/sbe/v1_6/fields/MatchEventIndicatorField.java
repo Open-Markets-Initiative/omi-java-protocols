@@ -99,11 +99,11 @@ public final class MatchEventIndicatorField extends Field {
     }
 
     /**
-     * Unused
+     * 1 reserved bit
      *
      * @return bit 6 of the container
      */
-    public boolean unused() {
+    public boolean reserved() {
         return ((value >>> 6) & 1L) != 0L;
     }
 

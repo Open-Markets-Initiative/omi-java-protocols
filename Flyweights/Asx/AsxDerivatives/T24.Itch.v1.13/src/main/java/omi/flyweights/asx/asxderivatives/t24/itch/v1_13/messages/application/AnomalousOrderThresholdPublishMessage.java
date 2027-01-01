@@ -47,19 +47,9 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     public static final int AOT_PRICE_OFFSET = 10;
 
     /**
-     * The decimal places of {@link #aotPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int AOT_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #aotUpperPrice()} starts, from the message's start.
      */
     public static final int AOT_UPPER_PRICE_OFFSET = 14;
-
-    /**
-     * The decimal places of {@link #aotUpperPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int AOT_UPPER_PRICE_DECIMALS = 2;
 
     /**
      * Where {@link #aotLowerPrice()} starts, from the message's start.
@@ -67,19 +57,9 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     public static final int AOT_LOWER_PRICE_OFFSET = 18;
 
     /**
-     * The decimal places of {@link #aotLowerPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int AOT_LOWER_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #etrPrice()} starts, from the message's start.
      */
     public static final int ETR_PRICE_OFFSET = 22;
-
-    /**
-     * The decimal places of {@link #etrPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int ETR_PRICE_DECIMALS = 2;
 
     /**
      * Where {@link #etrUpperPrice()} starts, from the message's start.
@@ -87,19 +67,9 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     public static final int ETR_UPPER_PRICE_OFFSET = 26;
 
     /**
-     * The decimal places of {@link #etrUpperPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int ETR_UPPER_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #etrLowerPrice()} starts, from the message's start.
      */
     public static final int ETR_LOWER_PRICE_OFFSET = 30;
-
-    /**
-     * The decimal places of {@link #etrLowerPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int ETR_LOWER_PRICE_DECIMALS = 2;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -147,7 +117,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Anomalous Order Threshold price (AOT).
      *
-     * @return the raw integer, the value times ten to the power of AOT_PRICE_DECIMALS
+     * @return the value
      */
     public int aotPrice() {
         return Codec.getIntBE(buffer, offset + AOT_PRICE_OFFSET);
@@ -156,7 +126,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Upper range of the AOT.
      *
-     * @return the raw integer, the value times ten to the power of AOT_UPPER_PRICE_DECIMALS
+     * @return the value
      */
     public int aotUpperPrice() {
         return Codec.getIntBE(buffer, offset + AOT_UPPER_PRICE_OFFSET);
@@ -165,7 +135,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Lower range of the AOT.
      *
-     * @return the raw integer, the value times ten to the power of AOT_LOWER_PRICE_DECIMALS
+     * @return the value
      */
     public int aotLowerPrice() {
         return Codec.getIntBE(buffer, offset + AOT_LOWER_PRICE_OFFSET);
@@ -174,7 +144,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Extreme Trade Range price (ETR); if zero, MIR is not enforced.
      *
-     * @return the raw integer, the value times ten to the power of ETR_PRICE_DECIMALS
+     * @return the value
      */
     public int etrPrice() {
         return Codec.getIntBE(buffer, offset + ETR_PRICE_OFFSET);
@@ -183,7 +153,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Upper range of the ETR.
      *
-     * @return the raw integer, the value times ten to the power of ETR_UPPER_PRICE_DECIMALS
+     * @return the value
      */
     public int etrUpperPrice() {
         return Codec.getIntBE(buffer, offset + ETR_UPPER_PRICE_OFFSET);
@@ -192,7 +162,7 @@ public final class AnomalousOrderThresholdPublishMessage extends Flyweight imple
     /**
      * Lower range of the ETR.
      *
-     * @return the raw integer, the value times ten to the power of ETR_LOWER_PRICE_DECIMALS
+     * @return the value
      */
     public int etrLowerPrice() {
         return Codec.getIntBE(buffer, offset + ETR_LOWER_PRICE_OFFSET);

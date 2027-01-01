@@ -3,16 +3,16 @@ package omi.nyse.nyseequities.bqt.xdp.v1_7_a.enums;
 import java.util.Optional;
 
 /**
- * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+ * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum SsrTriggeringExchangeId {
 
     /**
-     * NYSE American
+     * NYSE MKT
      */
-    NYSE_AMERICAN('A', "NYSE American"),
+    NYSE_MKT('A', "NYSE MKT"),
 
     /**
      * NASDAQ OMX BX
@@ -20,9 +20,9 @@ public enum SsrTriggeringExchangeId {
     NASDAQ_OMX_BX('B', "NASDAQ OMX BX"),
 
     /**
-     * NYSE National
+     * NSX
      */
-    NYSE_NATIONAL('C', "NYSE National"),
+    NSX('C', "NSX"),
 
     /**
      * FINRA
@@ -73,11 +73,6 @@ public enum SsrTriggeringExchangeId {
      * NASDAQ OMX
      */
     NASDAQ_OMX('T', "NASDAQ OMX"),
-
-    /**
-     * IEX
-     */
-    IEX('V', "IEX"),
 
     /**
      * CBSX
@@ -139,9 +134,9 @@ public enum SsrTriggeringExchangeId {
      */
     public static Optional<SsrTriggeringExchangeId> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(NYSE_AMERICAN);
+            case 'A' -> Optional.of(NYSE_MKT);
             case 'B' -> Optional.of(NASDAQ_OMX_BX);
-            case 'C' -> Optional.of(NYSE_NATIONAL);
+            case 'C' -> Optional.of(NSX);
             case 'D' -> Optional.of(FINRA);
             case 'I' -> Optional.of(ISE);
             case 'J' -> Optional.of(EDGA);
@@ -152,7 +147,6 @@ public enum SsrTriggeringExchangeId {
             case 'Q' -> Optional.of(NASDAQ);
             case 'S' -> Optional.of(CTS);
             case 'T' -> Optional.of(NASDAQ_OMX);
-            case 'V' -> Optional.of(IEX);
             case 'W' -> Optional.of(CBSX);
             case 'X' -> Optional.of(NASDAQ_OMX_PSX);
             case 'Y' -> Optional.of(BATS_Y);

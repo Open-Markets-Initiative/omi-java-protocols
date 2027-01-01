@@ -1,5 +1,6 @@
 package omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.session;
 
+import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.types.Codec;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.types.Flyweight;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.types.Message;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.types.TextView;
@@ -104,6 +105,18 @@ public final class LoginMessage extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * Username authenticating the session
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getLongBE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**

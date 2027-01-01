@@ -5,16 +5,11 @@ import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.AddAttr
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.AddOrderMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.AuctionInfoMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.AuctionTradeMessage;
-import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.LoginRequestMessage;
-import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.LoginResponseMessage;
-import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.LogoutRequestMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderBookClearMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderDeletedMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderExecutedMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderExecutedWithPriceSizeMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderModifiedMessage;
-import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.ReplayRequestMessage;
-import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.ReplayResponseMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.StatisticsMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.SymbolDirectoryMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.SymbolStatusMessage;
@@ -22,6 +17,11 @@ import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.SystemE
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.TimeMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.TopOfBookMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.messages.application.TradeMessage;
+import omi.lseg.millennium.level2replay.mitch.v11_9.messages.session.LoginRequestMessage;
+import omi.lseg.millennium.level2replay.mitch.v11_9.messages.session.LoginResponseMessage;
+import omi.lseg.millennium.level2replay.mitch.v11_9.messages.session.LogoutRequestMessage;
+import omi.lseg.millennium.level2replay.mitch.v11_9.messages.session.ReplayRequestMessage;
+import omi.lseg.millennium.level2replay.mitch.v11_9.messages.session.ReplayResponseMessage;
 import omi.lseg.millennium.level2replay.mitch.v11_9.types.Message;
 
 /**

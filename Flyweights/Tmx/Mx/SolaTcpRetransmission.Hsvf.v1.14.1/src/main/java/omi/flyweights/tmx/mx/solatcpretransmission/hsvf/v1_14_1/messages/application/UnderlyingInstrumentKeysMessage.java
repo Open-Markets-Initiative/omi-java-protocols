@@ -1,6 +1,7 @@
 package omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.messages.application;
 
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.enums.ExchangeId;
+import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Codec;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Flyweight;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Message;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.TextView;
@@ -106,6 +107,18 @@ public final class UnderlyingInstrumentKeysMessage extends Flyweight implements 
     }
 
     /**
+     * group of the instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupInstrumentRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_INSTRUMENT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Instrument
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -114,6 +127,18 @@ public final class UnderlyingInstrumentKeysMessage extends Flyweight implements 
      */
     public TextView instrument() {
         return instrumentView.wrap(buffer, offset + INSTRUMENT_OFFSET);
+    }
+
+    /**
+     * Instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -136,6 +161,18 @@ public final class UnderlyingInstrumentKeysMessage extends Flyweight implements 
      */
     public TextView marketFlowIndicator() {
         return marketFlowIndicatorView.wrap(buffer, offset + MARKET_FLOW_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Defines the type of instruments
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketFlowIndicatorRaw() {
+        return (Codec.getShortBE(buffer, offset + MARKET_FLOW_INDICATOR_OFFSET) & 0xFFFFL);
     }
 
     @Override

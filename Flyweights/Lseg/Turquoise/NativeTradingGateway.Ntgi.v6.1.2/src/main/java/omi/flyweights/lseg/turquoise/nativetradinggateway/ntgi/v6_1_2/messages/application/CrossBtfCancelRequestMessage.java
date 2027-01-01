@@ -193,6 +193,18 @@ public final class CrossBtfCancelRequestMessage extends Flyweight implements Mes
     }
 
     /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mtfCommonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + MTF_COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
      * Participant specified identifier of the rejected message if it is available.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

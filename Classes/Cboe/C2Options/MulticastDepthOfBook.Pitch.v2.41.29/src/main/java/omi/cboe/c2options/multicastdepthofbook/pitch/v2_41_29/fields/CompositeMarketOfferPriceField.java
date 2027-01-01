@@ -10,7 +10,7 @@ import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Offer Price of the prevailing Composite Market
+ * Offer Price of the prevailing Composite Market.
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
  */

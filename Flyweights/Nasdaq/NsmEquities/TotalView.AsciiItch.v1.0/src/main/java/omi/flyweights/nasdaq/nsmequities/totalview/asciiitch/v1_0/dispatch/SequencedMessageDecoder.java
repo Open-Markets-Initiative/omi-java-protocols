@@ -1,6 +1,11 @@
 package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.AddOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.BrokenTradeMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.OrderCancelMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.OrderExecutedMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.messages.application.TradeMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +18,16 @@ import org.agrona.DirectBuffer;
 public final class SequencedMessageDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderCancelMessage orderCancelMessage = new OrderCancelMessage();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final BrokenTradeMessage brokenTradeMessage = new BrokenTradeMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -35,6 +50,21 @@ public final class SequencedMessageDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'A':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'E':
+                orderExecutedMessage.wrap(buffer, offset, end);
+                return orderExecutedMessage;
+            case 'X':
+                orderCancelMessage.wrap(buffer, offset, end);
+                return orderCancelMessage;
+            case 'P':
+                tradeMessage.wrap(buffer, offset, end);
+                return tradeMessage;
+            case 'B':
+                brokenTradeMessage.wrap(buffer, offset, end);
+                return brokenTradeMessage;
             default:
                 return null;
         }

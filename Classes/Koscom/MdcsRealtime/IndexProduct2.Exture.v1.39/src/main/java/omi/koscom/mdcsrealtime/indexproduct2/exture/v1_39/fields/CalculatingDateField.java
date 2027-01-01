@@ -10,7 +10,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * Calculation date in YYYYMMDD format.
+ * Calculating Date. YYYYMMDD.
  *
  * <p>A date spelled in 8 ASCII characters as YYYYMMDD. The bytes re-encode as they arrived.</p>
  */

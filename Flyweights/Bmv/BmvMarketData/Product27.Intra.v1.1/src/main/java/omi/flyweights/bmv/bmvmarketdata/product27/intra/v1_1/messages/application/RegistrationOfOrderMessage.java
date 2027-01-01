@@ -184,6 +184,18 @@ public final class RegistrationOfOrderMessage extends Flyweight implements Messa
         return participantView.wrap(buffer, offset + PARTICIPANT_OFFSET);
     }
 
+    /**
+     * Short key of the aggressive Brokerage House (only when the order comes from BIVA)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTICIPANT_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

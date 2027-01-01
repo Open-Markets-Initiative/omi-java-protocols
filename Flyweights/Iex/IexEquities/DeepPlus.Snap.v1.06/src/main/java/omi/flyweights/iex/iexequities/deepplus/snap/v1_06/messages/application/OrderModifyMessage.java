@@ -90,21 +90,21 @@ public final class OrderModifyMessage extends Flyweight implements Message {
     }
 
     /**
-     * Unused
+     * Order Priority
      *
-     * @return bits 0 through 6 of {@link #modifyFlags()}
+     * @return bit 0 of {@link #modifyFlags()}
      */
-    public int modifyFlagsUnused() {
-        return (int) (modifyFlags() & 0x7FL);
+    public boolean modifyFlagsPriority() {
+        return (modifyFlags() & 1L) != 0L;
     }
 
     /**
-     * Order Priority
+     * Unused
      *
-     * @return bit 7 of {@link #modifyFlags()}
+     * @return bits 1 through 7 of {@link #modifyFlags()}
      */
-    public boolean modifyFlagsPriority() {
-        return ((modifyFlags() >>> 7) & 1L) != 0L;
+    public int modifyFlagsUnused() {
+        return (int) ((modifyFlags() >>> 1) & 0x7FL);
     }
 
     /**
@@ -125,6 +125,18 @@ public final class OrderModifyMessage extends Flyweight implements Message {
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Security identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**

@@ -15,12 +15,12 @@ public enum SessionRejectReason {
     /**
      * Value Is Incorrect
      */
-    VALUEISINCORRECT(0x5L),
+    VALUE_IS_INCORRECT(0x5L),
 
     /**
      * Decryption Problem
      */
-    DECRYPTIONPROBLEM(0x7L),
+    DECRYPTION_PROBLEM(0x7L),
 
     /**
      * Invalid Msg ID
@@ -30,7 +30,7 @@ public enum SessionRejectReason {
     /**
      * Incorrect Num In Group Count
      */
-    INCORRECT_NUM_IN_GROUPCOUNT(0x10L),
+    INCORRECT_NUM_IN_GROUP_COUNT(0x10L),
 
     /**
      * Other
@@ -65,7 +65,7 @@ public enum SessionRejectReason {
     /**
      * Outbound Conversion Error
      */
-    OUTBOUNDCONVERSIONERROR(0x69L),
+    OUTBOUND_CONVERSION_ERROR(0x69L),
 
     /**
      * Heartbeat Violation
@@ -75,7 +75,7 @@ public enum SessionRejectReason {
     /**
      * Internal Technical Error
      */
-    INTERNALTECHNICALERROR(0xC8L),
+    INTERNAL_TECHNICAL_ERROR(0xC8L),
 
     /**
      * Validation Error

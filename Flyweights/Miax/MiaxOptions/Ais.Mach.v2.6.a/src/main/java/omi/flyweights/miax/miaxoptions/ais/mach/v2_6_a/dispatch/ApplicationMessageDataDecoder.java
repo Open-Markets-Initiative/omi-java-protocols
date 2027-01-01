@@ -3,9 +3,11 @@ package omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.dispatch;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.ComplexLiquiditySeekingEventNotificationMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.ComplexStrategyDefinitionUpdateMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.SimpleLiquiditySeekingEventNotificationMessage;
+import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.SimpleSeriesUpdateMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.SystemStateMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.SystemTimeMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.TheoreticalSettlementPriceNotificationMessage;
+import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.TheoreticalSettlementReferencePriceNotificationMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.messages.application.UnderlyingTradingStatusNotificationMessage;
 import omi.flyweights.miax.miaxoptions.ais.mach.v2_6_a.types.Message;
 import org.agrona.DirectBuffer;
@@ -20,6 +22,8 @@ public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
 
+    private final SimpleSeriesUpdateMessage simpleSeriesUpdateMessage = new SimpleSeriesUpdateMessage();
+
     private final ComplexStrategyDefinitionUpdateMessage complexStrategyDefinitionUpdateMessage = new ComplexStrategyDefinitionUpdateMessage();
 
     private final SystemStateMessage systemStateMessage = new SystemStateMessage();
@@ -29,6 +33,8 @@ public final class ApplicationMessageDataDecoder {
     private final ComplexLiquiditySeekingEventNotificationMessage complexLiquiditySeekingEventNotificationMessage = new ComplexLiquiditySeekingEventNotificationMessage();
 
     private final UnderlyingTradingStatusNotificationMessage underlyingTradingStatusNotificationMessage = new UnderlyingTradingStatusNotificationMessage();
+
+    private final TheoreticalSettlementReferencePriceNotificationMessage theoreticalSettlementReferencePriceNotificationMessage = new TheoreticalSettlementReferencePriceNotificationMessage();
 
     private final TheoreticalSettlementPriceNotificationMessage theoreticalSettlementPriceNotificationMessage = new TheoreticalSettlementPriceNotificationMessage();
 
@@ -53,6 +59,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 'P':
+                simpleSeriesUpdateMessage.wrap(buffer, offset, end);
+                return simpleSeriesUpdateMessage;
             case 'C':
                 complexStrategyDefinitionUpdateMessage.wrap(buffer, offset, end);
                 return complexStrategyDefinitionUpdateMessage;
@@ -68,6 +77,9 @@ public final class ApplicationMessageDataDecoder {
             case 'H':
                 underlyingTradingStatusNotificationMessage.wrap(buffer, offset, end);
                 return underlyingTradingStatusNotificationMessage;
+            case 'M':
+                theoreticalSettlementReferencePriceNotificationMessage.wrap(buffer, offset, end);
+                return theoreticalSettlementReferencePriceNotificationMessage;
             case 'N':
                 theoreticalSettlementPriceNotificationMessage.wrap(buffer, offset, end);
                 return theoreticalSettlementPriceNotificationMessage;

@@ -276,6 +276,18 @@ public final class PreTradeRiskLimitResponse extends Flyweight implements Messag
     }
 
     /**
+     * Party Detail Executing Unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyDetailExecutingUnitRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_DETAIL_EXECUTING_UNIT_OFFSET);
+    }
+
+    /**
      * Risk Limits Rpt Grp Comp
      *
      * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>

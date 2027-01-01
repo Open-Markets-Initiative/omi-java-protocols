@@ -95,6 +95,18 @@ public final class ModifyAccountCurrencySettingMessage extends Flyweight impleme
     }
 
     /**
+     * PRM Account in which the settings apply
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long prmAccountRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRM_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Currency in which the settings apply
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -103,6 +115,18 @@ public final class ModifyAccountCurrencySettingMessage extends Flyweight impleme
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Currency in which the settings apply
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

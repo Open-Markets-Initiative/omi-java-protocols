@@ -7,7 +7,7 @@ import omi.memx.memxoptions.memo.sbe.v1_9.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_9.types.PrintOptions;
 
 /**
- * Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as a result of a mass cancel request the cancels will be reported back to customers as Unsolicited cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8 ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to OrderCancelReplaceRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 18
+ * Original list sequence number
  */
 public final class OrigListSeqNoField extends Field {
 

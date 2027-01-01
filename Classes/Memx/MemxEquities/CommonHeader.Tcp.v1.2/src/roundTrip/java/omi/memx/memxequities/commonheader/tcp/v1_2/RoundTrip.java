@@ -4,6 +4,8 @@ import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.function.Supplier;
+import omi.memx.memxequities.commonheader.tcp.v1_2.messages.session.EndOfSessionMessage;
+import omi.memx.memxequities.commonheader.tcp.v1_2.messages.session.HeartbeatMessage;
 import omi.memx.memxequities.commonheader.tcp.v1_2.messages.session.LoginAcceptedMessage;
 import omi.memx.memxequities.commonheader.tcp.v1_2.messages.session.LoginRejectedMessage;
 import omi.memx.memxequities.commonheader.tcp.v1_2.messages.session.LoginRequestMessage;
@@ -33,19 +35,21 @@ public final class RoundTrip {
     public static void main(String[] args) {
         check(LoginAcceptedMessage::new);
         check(LoginRejectedMessage::new);
-        check(LoginRequestMessage::new);
+        checkGrouped(LoginRequestMessage::new, RoundTrip::wire0, true, false, false, 1, 0);
         check(ReplayAllRequestMessage::new);
         check(ReplayBeginMessage::new);
         check(ReplayCompleteMessage::new);
         check(ReplayRejectedMessage::new);
         check(ReplayRequestMessage::new);
-        checkGrouped(SequencedMessage::new, RoundTrip::wire0, true, false, false, 1, 0);
+        checkGrouped(SequencedMessage::new, RoundTrip::wire1, true, false, false, 1, 0);
         check(StartOfSessionMessage::new);
         check(StreamBeginMessage::new);
         check(StreamCompleteMessage::new);
         check(StreamRejectedMessage::new);
         check(StreamRequestMessage::new);
-        checkGrouped(UnsequencedMessage::new, RoundTrip::wire1, true, false, false, 1, 0);
+        checkGrouped(UnsequencedMessage::new, RoundTrip::wire2, true, false, false, 1, 0);
+        check(HeartbeatMessage::new);
+        check(EndOfSessionMessage::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -146,11 +150,18 @@ public final class RoundTrip {
 
     private static byte[] wire0(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
         random(wire, random, entries);
         return wire.toByteArray();
     }
 
     private static byte[] wire1(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, entries);
         return wire.toByteArray();

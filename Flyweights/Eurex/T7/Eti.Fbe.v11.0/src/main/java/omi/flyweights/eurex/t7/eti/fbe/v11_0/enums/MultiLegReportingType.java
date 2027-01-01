@@ -10,12 +10,12 @@ public enum MultiLegReportingType {
     /**
      * Single instrument
      */
-    SINGLESECURITY((short) 1),
+    SINGLE_SECURITY((short) 1),
 
     /**
      * Complex instrument
      */
-    INDIVIDUALLEGOFAMULTILEGSECURITY((short) 2),
+    INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY((short) 2),
 
     /**
      * No Value

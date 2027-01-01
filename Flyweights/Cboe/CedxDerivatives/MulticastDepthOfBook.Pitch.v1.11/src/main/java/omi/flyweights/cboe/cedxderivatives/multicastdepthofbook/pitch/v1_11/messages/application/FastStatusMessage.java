@@ -82,6 +82,18 @@ public final class FastStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Product
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRODUCT_CODE_SHORT_OFFSET);
+    }
+
+    /**
      * LPP obligations
      *
      * @return the value, or null when the protocol declares none for {@link #isFastRaw()}

@@ -17,7 +17,7 @@ public enum SwapClearer {
     /**
      * Non-Eurex Clearing
      */
-    NONECAG((short) 1, "Non-Eurex Clearing"),
+    NON_ECAG((short) 1, "Non-Eurex Clearing"),
 
     /**
      * No Value
@@ -60,7 +60,7 @@ public enum SwapClearer {
     public static Optional<SwapClearer> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(ECAG);
-            case 1 -> Optional.of(NONECAG);
+            case 1 -> Optional.of(NON_ECAG);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

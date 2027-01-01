@@ -12,12 +12,12 @@ public enum OwnershipIndicator {
     /**
      * Do not change ownership
      */
-    NO_CHANGEOF_OWNERSHIP((short) 0, "Do not change ownership"),
+    NO_CHANGE_OF_OWNERSHIP((short) 0, "Do not change ownership"),
 
     /**
      * Change ownership to executing party (User ID)
      */
-    CHANGETO_EXECUTING_TRADER((short) 1, "Change ownership to executing party (User ID)"),
+    CHANGE_TO_EXECUTING_TRADER((short) 1, "Change ownership to executing party (User ID)"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum OwnershipIndicator {
      */
     public static Optional<OwnershipIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NO_CHANGEOF_OWNERSHIP);
-            case 1 -> Optional.of(CHANGETO_EXECUTING_TRADER);
+            case 0 -> Optional.of(NO_CHANGE_OF_OWNERSHIP);
+            case 1 -> Optional.of(CHANGE_TO_EXECUTING_TRADER);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

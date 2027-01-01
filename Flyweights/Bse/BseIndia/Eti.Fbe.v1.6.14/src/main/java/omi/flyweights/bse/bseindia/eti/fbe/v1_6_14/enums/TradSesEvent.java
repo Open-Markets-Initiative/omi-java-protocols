@@ -10,7 +10,7 @@ public enum TradSesEvent {
     /**
      * Start Of Service
      */
-    STARTOF_SERVICE((short) 101),
+    START_OF_SERVICE((short) 101),
 
     /**
      * Market Reset
@@ -20,12 +20,12 @@ public enum TradSesEvent {
     /**
      * End Of Restatement
      */
-    ENDOF_RESTATEMENT((short) 103),
+    END_OF_RESTATEMENT((short) 103),
 
     /**
      * End Of Day Service
      */
-    ENDOF_DAY_SERVICE((short) 104),
+    END_OF_DAY_SERVICE((short) 104),
 
     /**
      * No Value

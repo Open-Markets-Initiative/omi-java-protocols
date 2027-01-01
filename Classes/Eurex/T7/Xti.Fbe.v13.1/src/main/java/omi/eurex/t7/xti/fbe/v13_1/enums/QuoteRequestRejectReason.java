@@ -12,7 +12,7 @@ public enum QuoteRequestRejectReason {
     /**
      * Exchange (Security) Closed
      */
-    EXCHANGECLOSED((short) 2, "Exchange (Security) Closed"),
+    EXCHANGE_CLOSED((short) 2, "Exchange (Security) Closed"),
 
     /**
      * Other
@@ -22,32 +22,32 @@ public enum QuoteRequestRejectReason {
     /**
      * Requested size too small
      */
-    REQUESTEDSIZETOOSMALL((short) 100, "Requested size too small"),
+    REQUESTED_SIZE_TOO_SMALL((short) 100, "Requested size too small"),
 
     /**
      * Requested size too big
      */
-    REQUESTEDSIZETOOBIG((short) 101, "Requested size too big"),
+    REQUESTED_SIZE_TOO_BIG((short) 101, "Requested size too big"),
 
     /**
      * No valid quote from issuer
      */
-    NOVALIDQUOTEFROMISSUER((short) 102, "No valid quote from issuer"),
+    NO_VALID_QUOTE_FROM_ISSUER((short) 102, "No valid quote from issuer"),
 
     /**
      * Sold out
      */
-    SOLDOUT((short) 103, "Sold out"),
+    SOLD_OUT((short) 103, "Sold out"),
 
     /**
      * Trading restriction
      */
-    TRADINGRESTRICTION((short) 104, "Trading restriction"),
+    TRADING_RESTRICTION((short) 104, "Trading restriction"),
 
     /**
      * RequestForQuote request timed out
      */
-    PENDINGREQUESTTIMEDOUT((short) 105, "RequestForQuote request timed out"),
+    PENDING_REQUEST_TIMED_OUT((short) 105, "RequestForQuote request timed out"),
 
     /**
      * No Value
@@ -89,14 +89,14 @@ public enum QuoteRequestRejectReason {
      */
     public static Optional<QuoteRequestRejectReason> fromWire(short wire) {
         return switch (wire) {
-            case 2 -> Optional.of(EXCHANGECLOSED);
+            case 2 -> Optional.of(EXCHANGE_CLOSED);
             case 99 -> Optional.of(OTHER);
-            case 100 -> Optional.of(REQUESTEDSIZETOOSMALL);
-            case 101 -> Optional.of(REQUESTEDSIZETOOBIG);
-            case 102 -> Optional.of(NOVALIDQUOTEFROMISSUER);
-            case 103 -> Optional.of(SOLDOUT);
-            case 104 -> Optional.of(TRADINGRESTRICTION);
-            case 105 -> Optional.of(PENDINGREQUESTTIMEDOUT);
+            case 100 -> Optional.of(REQUESTED_SIZE_TOO_SMALL);
+            case 101 -> Optional.of(REQUESTED_SIZE_TOO_BIG);
+            case 102 -> Optional.of(NO_VALID_QUOTE_FROM_ISSUER);
+            case 103 -> Optional.of(SOLD_OUT);
+            case 104 -> Optional.of(TRADING_RESTRICTION);
+            case 105 -> Optional.of(PENDING_REQUEST_TIMED_OUT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

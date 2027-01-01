@@ -8,7 +8,7 @@ import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_80.types.FieldKind;
 import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_80.types.PrintOptions;
 
 /**
- * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
+ * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
  */
 public final class AuctionTypeField extends Field {
 

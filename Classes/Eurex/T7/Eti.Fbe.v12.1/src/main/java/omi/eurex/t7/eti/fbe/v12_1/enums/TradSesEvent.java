@@ -12,7 +12,7 @@ public enum TradSesEvent {
     /**
      * Start of Service
      */
-    STARTOF_SERVICE((short) 101, "Start of Service"),
+    START_OF_SERVICE((short) 101, "Start of Service"),
 
     /**
      * Market Reset
@@ -22,12 +22,12 @@ public enum TradSesEvent {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 103, "End of Restatement"),
+    END_OF_RESTATEMENT((short) 103, "End of Restatement"),
 
     /**
      * End of Service
      */
-    ENDOF_DAY_SERVICE((short) 104, "End of Service"),
+    END_OF_DAY_SERVICE((short) 104, "End of Service"),
 
     /**
      * Service Resumed
@@ -74,10 +74,10 @@ public enum TradSesEvent {
      */
     public static Optional<TradSesEvent> fromWire(short wire) {
         return switch (wire) {
-            case 101 -> Optional.of(STARTOF_SERVICE);
+            case 101 -> Optional.of(START_OF_SERVICE);
             case 102 -> Optional.of(MARKET_RESET);
-            case 103 -> Optional.of(ENDOF_RESTATEMENT);
-            case 104 -> Optional.of(ENDOF_DAY_SERVICE);
+            case 103 -> Optional.of(END_OF_RESTATEMENT);
+            case 104 -> Optional.of(END_OF_DAY_SERVICE);
             case 105 -> Optional.of(SERVICE_RESUMED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -10,37 +10,37 @@ public enum TypeOfMarketAdmission {
     /**
      * Instruments_traded_on_the_primary_market
      */
-    INSTRUMENTSTRADEDONTHEPRIMARYMARKET('A'),
+    INSTRUMENTS_TRADED_ON_THE_PRIMARY_MARKET('A'),
 
     /**
      * Instruments_traded_on_the_secondary_market
      */
-    INSTRUMENTSTRADEDONTHESECONDARYMARKET('B'),
+    INSTRUMENTS_TRADED_ON_THE_SECONDARY_MARKET('B'),
 
     /**
      * Instruments_traded_on_the_New_Market
      */
-    INSTRUMENTSTRADEDONTHE_NEW_MARKET('C'),
+    INSTRUMENTS_TRADED_ON_THE_NEW_MARKET('C'),
 
     /**
      * Non_regulated_market_instruments_traded_on_the_free_market
      */
-    NONREGULATEDMARKETINSTRUMENTSTRADEDONTHEFREEMARKET('D'),
+    NON_REGULATED_MARKET_INSTRUMENTS_TRADED_ON_THE_FREE_MARKET('D'),
 
     /**
      * Non_regulated_market_Alternext
      */
-    NONREGULATEDMARKET_ALTERNEXT('E'),
+    NON_REGULATED_MARKET_ALTERNEXT('E'),
 
     /**
      * Non_listed
      */
-    NONLISTED('F'),
+    NON_LISTED('F'),
 
     /**
      * Regulated_Market_Non_equities
      */
-    REGULATED_MARKET_NONEQUITIES('G'),
+    REGULATED_MARKET_NON_EQUITIES('G'),
 
     /**
      * Regulated_Market_Equities_Segment_A
@@ -60,17 +60,17 @@ public enum TypeOfMarketAdmission {
     /**
      * Regulated_Market_All_securities_Special_Segment
      */
-    REGULATED_MARKET_ALLSECURITIES_SPECIAL_SEGMENT('K'),
+    REGULATED_MARKET_ALL_SECURITIES_SPECIAL_SEGMENT('K'),
 
     /**
      * Regulated_Market_Equities_Other_instruments
      */
-    REGULATED_MARKET_EQUITIES_OTHERINSTRUMENTS('L'),
+    REGULATED_MARKET_EQUITIES_OTHER_INSTRUMENTS('L'),
 
     /**
      * OPCVM_SICOMI_non_listed_French_Investment_Funds
      */
-    OPCVMSICOM_INONLISTED_FRENCH_INVESTMENT_FUNDS('S'),
+    OPCVM_SICOMI_NON_LISTED_FRENCH_INVESTMENT_FUNDS('S'),
 
     /**
      * Off_Market
@@ -80,7 +80,7 @@ public enum TypeOfMarketAdmission {
     /**
      * Gold_Currencies_and_Indices
      */
-    GOLD_CURRENCIESAND_INDICES('7'),
+    GOLD_CURRENCIES_AND_INDICES('7'),
 
     /**
      * Foreign

@@ -9,7 +9,7 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
  * Represents the ConsolidatedTradingSessionChangeMessage message from the Bqt protocol.
  *
  * <p>
- * This message is sent on both the BBO feed and the Trades feed from the Arca market only.
+ * This message is sent on both the BBO feed and the Trades feed.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -43,9 +43,9 @@ public final class ConsolidatedTradingSessionChangeMessage extends Flyweight imp
     public static final int SYMBOL_INDEX_OFFSET = 8;
 
     /**
-     * Where {@link #symbolSeqNum()} starts, from the message's start.
+     * Where {@link #symbolSeqNumber()} starts, from the message's start.
      */
-    public static final int SYMBOL_SEQ_NUM_OFFSET = 12;
+    public static final int SYMBOL_SEQ_NUMBER_OFFSET = 12;
 
     /**
      * Where {@link #tradeSession()} starts, from the message's start.
@@ -105,12 +105,12 @@ public final class ConsolidatedTradingSessionChangeMessage extends Flyweight imp
      *
      * @return the value
      */
-    public long symbolSeqNum() {
-        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    public long symbolSeqNumber() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUMBER_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
-     * A trading session value
+     * A Trading Session can be a combination of the three-bit values
      *
      * @return the whole container; prefer the named bit accessors
      */
@@ -178,7 +178,7 @@ public final class ConsolidatedTradingSessionChangeMessage extends Flyweight imp
         builder.append("sourceTime=").append(sourceTime());
         builder.append(", sourceTimeNs=").append(sourceTimeNs());
         builder.append(", symbolIndex=").append(symbolIndex());
-        builder.append(", symbolSeqNum=").append(symbolSeqNum());
+        builder.append(", symbolSeqNumber=").append(symbolSeqNumber());
         builder.append(", tradeSession=").append(tradeSession());
         MarketId marketId = marketId();
         if (marketId == null) {

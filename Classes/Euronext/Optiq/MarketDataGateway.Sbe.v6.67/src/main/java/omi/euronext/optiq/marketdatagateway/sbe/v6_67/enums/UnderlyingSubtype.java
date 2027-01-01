@@ -92,7 +92,7 @@ public enum UnderlyingSubtype {
     /**
      * Industrial_products
      */
-    INDUSTRIALPRODUCTS((short) 16, "Industrial_products"),
+    INDUSTRIAL_PRODUCTS((short) 16, "Industrial_products"),
 
     /**
      * Inflation
@@ -117,7 +117,7 @@ public enum UnderlyingSubtype {
     /**
      * Official_economic_statistics
      */
-    OFFICIALECONOMICSTATISTICS((short) 21, "Official_economic_statistics"),
+    OFFICIAL_ECONOMIC_STATISTICS((short) 21, "Official_economic_statistics"),
 
     /**
      * Other_C10
@@ -200,12 +200,12 @@ public enum UnderlyingSubtype {
             case 13 -> Optional.of(ENVIRONMENTAL);
             case 14 -> Optional.of(FREIGHT);
             case 15 -> Optional.of(FERTILIZER);
-            case 16 -> Optional.of(INDUSTRIALPRODUCTS);
+            case 16 -> Optional.of(INDUSTRIAL_PRODUCTS);
             case 17 -> Optional.of(INFLATION);
             case 18 -> Optional.of(MULTI_COMMODITY_EXOTIC);
             case 19 -> Optional.of(METALS);
             case 20 -> Optional.of(ENERGY);
-            case 21 -> Optional.of(OFFICIALECONOMICSTATISTICS);
+            case 21 -> Optional.of(OFFICIAL_ECONOMIC_STATISTICS);
             case 22 -> Optional.of(OTHER_C10);
             case 23 -> Optional.of(OTHER);
             case 24 -> Optional.of(PAPER);

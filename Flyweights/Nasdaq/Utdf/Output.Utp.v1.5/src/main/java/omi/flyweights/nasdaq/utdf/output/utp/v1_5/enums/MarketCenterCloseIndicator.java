@@ -1,0 +1,54 @@
+package omi.flyweights.nasdaq.utdf.output.utp.v1_5.enums;
+
+/**
+ * Market Center Close Indicator
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum MarketCenterCloseIndicator {
+
+    /**
+     * Based on M sale Condition
+     */
+    BASED_ON_M_SALE_CONDITION('M'),
+
+    /**
+     * Not Based on M sale Condition
+     */
+    NOT_BASED_ON_M_SALE_CONDITION(' ');
+
+    private static final MarketCenterCloseIndicator[] BY_WIRE = new MarketCenterCloseIndicator[256];
+
+    static {
+        for (MarketCenterCloseIndicator value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    MarketCenterCloseIndicator(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static MarketCenterCloseIndicator get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

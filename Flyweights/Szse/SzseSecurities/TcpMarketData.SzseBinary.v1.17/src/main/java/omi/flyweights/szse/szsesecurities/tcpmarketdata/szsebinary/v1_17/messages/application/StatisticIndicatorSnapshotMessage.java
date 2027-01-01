@@ -151,6 +151,18 @@ public final class StatisticIndicatorSnapshotMessage extends Flyweight implement
     }
 
     /**
+     * Category of market data
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mdStreamIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + MD_STREAM_ID_OFFSET);
+    }
+
+    /**
      * Security code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -159,6 +171,18 @@ public final class StatisticIndicatorSnapshotMessage extends Flyweight implement
      */
     public TextView securityId() {
         return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Security code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
     }
 
     /**
@@ -173,6 +197,18 @@ public final class StatisticIndicatorSnapshotMessage extends Flyweight implement
     }
 
     /**
+     * Source of security code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdSourceRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_ID_SOURCE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -181,6 +217,18 @@ public final class StatisticIndicatorSnapshotMessage extends Flyweight implement
      */
     public TextView tradingPhaseCode() {
         return tradingPhaseCodeView.wrap(buffer, offset + TRADING_PHASE_CODE_OFFSET);
+    }
+
+    /**
+     * Trading phase code of the product. The No.0 digit carries the trading phase, S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed, C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing, V=Volatility interruption. The No.1 digit carries the sub phase, 0=normal status, 1=All day suspension
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingPhaseCodeRaw() {
+        return Codec.getLongBE(buffer, offset + TRADING_PHASE_CODE_OFFSET);
     }
 
     /**

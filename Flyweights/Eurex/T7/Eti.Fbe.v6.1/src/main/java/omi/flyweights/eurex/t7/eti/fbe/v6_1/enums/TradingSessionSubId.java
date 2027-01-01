@@ -10,7 +10,7 @@ public enum TradingSessionSubId {
     /**
      * Closing or closing auction
      */
-    CLOSINGAUCTION((short) 4),
+    CLOSING_AUCTION((short) 4),
 
     /**
      * No Value

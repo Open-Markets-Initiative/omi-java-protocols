@@ -10,12 +10,12 @@ public enum ProductComplex {
     /**
      * Simple Instrument
      */
-    SIMPLEINSTRUMENT((short) 1),
+    SIMPLE_INSTRUMENT((short) 1),
 
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2),
+    STANDARD_OPTION_STRATEGY((short) 2),
 
     /**
      * Futures Spread

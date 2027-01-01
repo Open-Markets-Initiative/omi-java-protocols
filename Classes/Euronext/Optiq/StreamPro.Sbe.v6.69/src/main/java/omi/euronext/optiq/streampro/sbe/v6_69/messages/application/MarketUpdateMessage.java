@@ -10,7 +10,7 @@ import omi.euronext.optiq.streampro.sbe.v6_69.fields.EmmField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.EventTimeField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.RebroadcastIndicatorField;
-import omi.euronext.optiq.streampro.sbe.v6_69.structs.MarketUpdateMessageUpdatesGroups;
+import omi.euronext.optiq.streampro.sbe.v6_69.structs.MarketUpdatesGroups;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.PrintOptions;
@@ -55,7 +55,7 @@ public final class MarketUpdateMessage implements Message {
     /**
      * Updates Block
      */
-    private final MarketUpdateMessageUpdatesGroups marketUpdateMessageUpdatesGroups = new MarketUpdateMessageUpdatesGroups();
+    private final MarketUpdatesGroups marketUpdatesGroups = new MarketUpdatesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -105,10 +105,10 @@ public final class MarketUpdateMessage implements Message {
     /**
      * Updates Block
      *
-     * @return the MarketUpdateMessageUpdatesGroups record
+     * @return the MarketUpdatesGroups record
      */
-    public MarketUpdateMessageUpdatesGroups marketUpdateMessageUpdatesGroups() {
-        return marketUpdateMessageUpdatesGroups;
+    public MarketUpdatesGroups marketUpdatesGroups() {
+        return marketUpdatesGroups;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class MarketUpdateMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketUpdateMessageUpdatesGroups.byteLength() - MarketUpdateMessageUpdatesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + marketUpdatesGroups.byteLength() - MarketUpdatesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -174,10 +174,10 @@ public final class MarketUpdateMessage implements Message {
             return false;
         }
         cursor += EventTimeField.BYTE_LENGTH;
-        if (!marketUpdateMessageUpdatesGroups.parseFrom(data, cursor, end)) {
+        if (!marketUpdatesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += marketUpdateMessageUpdatesGroups.byteLength();
+        cursor += marketUpdatesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -190,7 +190,7 @@ public final class MarketUpdateMessage implements Message {
         cursor = rebroadcastIndicator.encode(data, cursor);
         cursor = emm.encode(data, cursor);
         cursor = eventTime.encode(data, cursor);
-        cursor = marketUpdateMessageUpdatesGroups.encode(data, cursor);
+        cursor = marketUpdatesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -206,7 +206,7 @@ public final class MarketUpdateMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketUpdateMessageUpdatesGroups.clear();
+        marketUpdatesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -226,7 +226,7 @@ public final class MarketUpdateMessage implements Message {
                 return false;
             }
         }
-        return marketUpdateMessageUpdatesGroups.isRecognized();
+        return marketUpdatesGroups.isRecognized();
     }
 
     @Override
@@ -239,7 +239,7 @@ public final class MarketUpdateMessage implements Message {
                 return false;
             }
         }
-        if (!marketUpdateMessageUpdatesGroups.isValid()) {
+        if (!marketUpdatesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -277,8 +277,8 @@ public final class MarketUpdateMessage implements Message {
         if (!eventTime.isDecoded()) {
             return Optional.of(eventTime);
         }
-        if (!marketUpdateMessageUpdatesGroups.isDecoded()) {
-            return marketUpdateMessageUpdatesGroups.failedAt();
+        if (!marketUpdatesGroups.isDecoded()) {
+            return marketUpdatesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -310,7 +310,7 @@ public final class MarketUpdateMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketUpdateMessageUpdatesGroups.diffFields(message.marketUpdateMessageUpdatesGroups));
+        changed.addAll(marketUpdatesGroups.diffFields(message.marketUpdatesGroups));
         return changed;
     }
 
@@ -345,7 +345,7 @@ public final class MarketUpdateMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketUpdateMessageUpdatesGroups.toFormattedString(builder, options);
+            marketUpdatesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -357,7 +357,7 @@ public final class MarketUpdateMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketUpdateMessageUpdatesGroups.toFormattedString(builder, nested);
+        marketUpdatesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -373,11 +373,11 @@ public final class MarketUpdateMessage implements Message {
         if (!(other instanceof MarketUpdateMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketUpdateMessageUpdatesGroups.equals(message.marketUpdateMessageUpdatesGroups);
+        return fields.equals(message.fields) && marketUpdatesGroups.equals(message.marketUpdatesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketUpdateMessageUpdatesGroups);
+        return Objects.hash(fields, marketUpdatesGroups);
     }
 }

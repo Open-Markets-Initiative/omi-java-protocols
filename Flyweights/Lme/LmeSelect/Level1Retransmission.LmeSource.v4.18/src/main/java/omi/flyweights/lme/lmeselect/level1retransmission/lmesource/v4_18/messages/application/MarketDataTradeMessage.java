@@ -175,6 +175,18 @@ public final class MarketDataTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Time the trade was matched in LMEsmart. Null until such time.
      *
      * @return nanoseconds since the Unix epoch
@@ -192,6 +204,18 @@ public final class MarketDataTradeMessage extends Flyweight implements Message {
      */
     public TextView ringSession() {
         return ringSessionView.wrap(buffer, offset + RING_SESSION_OFFSET);
+    }
+
+    /**
+     * This identifies the ring trading session. Space if not applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ringSessionRaw() {
+        return (Codec.getShortBE(buffer, offset + RING_SESSION_OFFSET) & 0xFFFFL);
     }
 
     /**

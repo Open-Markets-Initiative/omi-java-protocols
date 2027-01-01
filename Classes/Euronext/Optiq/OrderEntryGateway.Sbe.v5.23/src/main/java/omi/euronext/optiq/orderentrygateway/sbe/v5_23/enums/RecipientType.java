@@ -17,7 +17,7 @@ public enum RecipientType {
     /**
      * RFQ_recipient__LP_
      */
-    RF_QRECIPIENT_LP((short) 2, "RFQ_recipient__LP_");
+    RFQ_RECIPIENT_LP((short) 2, "RFQ_recipient__LP_");
 
     private final short wire;
 
@@ -55,7 +55,7 @@ public enum RecipientType {
     public static Optional<RecipientType> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(RFQ_ISSUER);
-            case 2 -> Optional.of(RF_QRECIPIENT_LP);
+            case 2 -> Optional.of(RFQ_RECIPIENT_LP);
             default -> Optional.empty();
         };
     }

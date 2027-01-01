@@ -12,12 +12,12 @@ public enum MarketPhaseFlag {
     /**
      * Continuous_trading_only__default_
      */
-    CONTINUOUSTRADINGONLYDEFAULT((short) 1, "Continuous_trading_only__default_"),
+    CONTINUOUS_TRADING_ONLY_DEFAULT((short) 1, "Continuous_trading_only__default_"),
 
     /**
      * Trading_At_Last__TAL__trading_only
      */
-    TRADING_AT_LAST_TA_LTRADINGONLY((short) 2, "Trading_At_Last__TAL__trading_only"),
+    TRADING_AT_LAST_TAL_TRADING_ONLY((short) 2, "Trading_At_Last__TAL__trading_only"),
 
     /**
      * Both
@@ -64,8 +64,8 @@ public enum MarketPhaseFlag {
      */
     public static Optional<MarketPhaseFlag> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(CONTINUOUSTRADINGONLYDEFAULT);
-            case 2 -> Optional.of(TRADING_AT_LAST_TA_LTRADINGONLY);
+            case 1 -> Optional.of(CONTINUOUS_TRADING_ONLY_DEFAULT);
+            case 2 -> Optional.of(TRADING_AT_LAST_TAL_TRADING_ONLY);
             case 3 -> Optional.of(BOTH);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

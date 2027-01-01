@@ -60,7 +60,7 @@ public enum OrderEventType {
     /**
      * GTC_GTD_Reload
      */
-    GTCGTD_RELOAD((short) 11),
+    GTC_GTD_RELOAD((short) 11),
 
     /**
      * Open_Order_Request
@@ -75,7 +75,7 @@ public enum OrderEventType {
     /**
      * Killed_by_Corporate_Event_Reload
      */
-    KILLEDBY_CORPORATE_EVENT_RELOAD((short) 14),
+    KILLED_BY_CORPORATE_EVENT_RELOAD((short) 14),
 
     /**
      * Ownership_Request
@@ -110,7 +110,7 @@ public enum OrderEventType {
     /**
      * Move_Dark_to_COB
      */
-    MOVE_DARKTO_COB((short) 23),
+    MOVE_DARK_TO_COB((short) 23),
 
     /**
      * Parked

@@ -1,14 +1,13 @@
 package omi.iex.iexequities.tops.iextp.v1_64.fields;
 
 import java.util.Objects;
+import omi.iex.iexequities.tops.iextp.v1_64.types.ByteOps;
 import omi.iex.iexequities.tops.iextp.v1_64.types.Field;
 import omi.iex.iexequities.tops.iextp.v1_64.types.FieldKind;
 import omi.iex.iexequities.tops.iextp.v1_64.types.PrintOptions;
 
 /**
  * Number of extensions an auction received
- *
- * <p>A single ASCII character stored as one byte.</p>
  */
 public final class ExtensionNumberField extends Field {
 
@@ -22,14 +21,14 @@ public final class ExtensionNumberField extends Field {
      */
     public static final String NAME = "ExtensionNumber";
 
-    private char value;
+    private short value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public char value() {
+    public short value() {
         return value;
     }
 
@@ -38,7 +37,7 @@ public final class ExtensionNumberField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(char value) {
+    public void value(short value) {
         this.value = value;
         markSet(true);
     }
@@ -50,7 +49,7 @@ public final class ExtensionNumberField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.CHAR;
+        return FieldKind.UNSIGNED_INTEGER;
     }
 
     @Override
@@ -64,7 +63,7 @@ public final class ExtensionNumberField extends Field {
             return false;
         }
 
-        this.value = (char) (data[offset] & 0xFF);
+        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -72,14 +71,14 @@ public final class ExtensionNumberField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        data[offset] = (byte) value;
+        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = '\0';
+        this.value = (short) 0;
     }
 
     @Override
@@ -90,7 +89,7 @@ public final class ExtensionNumberField extends Field {
             return;
         }
 
-        builder.append('\'').append(value).append('\'');
+        builder.append(value);
     }
 
     @Override

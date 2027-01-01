@@ -37,22 +37,22 @@ public enum PriceQualifier {
     /**
      * Average_of_BBO
      */
-    AVERAGEOF_BBO((short) 6, "Average_of_BBO"),
+    AVERAGE_OF_BBO((short) 6, "Average_of_BBO"),
 
     /**
      * Average_of_Best_Bid
      */
-    AVERAGEOF_BEST_BID((short) 7, "Average_of_Best_Bid"),
+    AVERAGE_OF_BEST_BID((short) 7, "Average_of_Best_Bid"),
 
     /**
      * Updated_by_Market_Operations
      */
-    UPDATEDBY_MARKET_OPERATIONS((short) 8, "Updated_by_Market_Operations"),
+    UPDATED_BY_MARKET_OPERATIONS((short) 8, "Updated_by_Market_Operations"),
 
     /**
      * Closing_Price_of_Reference_Market
      */
-    CLOSING_PRICEOF_REFERENCE_MARKET((short) 9, "Closing_Price_of_Reference_Market"),
+    CLOSING_PRICE_OF_REFERENCE_MARKET((short) 9, "Closing_Price_of_Reference_Market"),
 
     /**
      * priceQualifier
@@ -99,10 +99,10 @@ public enum PriceQualifier {
             case 3 -> Optional.of(VOLUME_WEIGHTED_AVERAGE_PRICE);
             case 4 -> Optional.of(CLOSING_UNCROSSING_PRICE);
             case 5 -> Optional.of(VALUATION_PRICE);
-            case 6 -> Optional.of(AVERAGEOF_BBO);
-            case 7 -> Optional.of(AVERAGEOF_BEST_BID);
-            case 8 -> Optional.of(UPDATEDBY_MARKET_OPERATIONS);
-            case 9 -> Optional.of(CLOSING_PRICEOF_REFERENCE_MARKET);
+            case 6 -> Optional.of(AVERAGE_OF_BBO);
+            case 7 -> Optional.of(AVERAGE_OF_BEST_BID);
+            case 8 -> Optional.of(UPDATED_BY_MARKET_OPERATIONS);
+            case 9 -> Optional.of(CLOSING_PRICE_OF_REFERENCE_MARKET);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

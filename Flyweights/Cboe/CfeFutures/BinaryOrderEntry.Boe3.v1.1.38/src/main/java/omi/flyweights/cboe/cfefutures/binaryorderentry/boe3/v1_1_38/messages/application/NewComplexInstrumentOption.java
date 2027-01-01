@@ -2,6 +2,7 @@ package omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.messages.ap
 
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.groups.OptionLegEntry;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.groups.OptionLegList;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.types.Codec;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.types.Message;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_38.types.TextView;
@@ -101,6 +102,18 @@ public final class NewComplexInstrumentOption extends Flyweight implements Messa
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

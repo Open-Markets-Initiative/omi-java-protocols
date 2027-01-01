@@ -229,8 +229,6 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
 
     private final TextView miCofSecondaryListingView = new TextView(4, (byte) '\u0000', false, true);
 
-    private final TextView centralisationDateView = new TextView(10, (byte) '\u0000', false, true);
-
     private final TextView clearingFirmIdView = new TextView(8, (byte) '\u0000', false, true);
 
     private final TextView principalCodeView = new TextView(8, (byte) '\u0000', false, true);
@@ -279,6 +277,18 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
      */
     public TextView firmId() {
         return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
     }
 
     /**
@@ -374,6 +384,18 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
     }
 
     /**
+     * enteringCounterparty
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long enteringCounterpartyRaw() {
+        return Codec.getLongBE(buffer, offset + ENTERING_COUNTERPARTY_OFFSET);
+    }
+
+    /**
      * side
      *
      * @return the value, or null when the protocol declares none for {@link #sideOptionalRaw()}
@@ -430,7 +452,7 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
     /**
      * tradeTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long tradeTimeOptional() {
         return Codec.getLongLE(buffer, offset + TRADE_TIME_OPTIONAL_OFFSET);
@@ -448,14 +470,24 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
     }
 
     /**
+     * mICofSecondaryListing
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long miCofSecondaryListingRaw() {
+        return (Codec.getIntBE(buffer, offset + MI_COF_SECONDARY_LISTING_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * centralisationDate
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView centralisationDate() {
-        return centralisationDateView.wrap(buffer, offset + CENTRALISATION_DATE_OFFSET);
+    public long centralisationDate() {
+        return Codec.getClock(buffer, offset + CENTRALISATION_DATE_OFFSET, 10, "yyyy-oo-dd");
     }
 
     /**
@@ -467,6 +499,18 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
      */
     public TextView clearingFirmId() {
         return clearingFirmIdView.wrap(buffer, offset + CLEARING_FIRM_ID_OFFSET);
+    }
+
+    /**
+     * clearingFirmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmIdRaw() {
+        return Codec.getLongBE(buffer, offset + CLEARING_FIRM_ID_OFFSET);
     }
 
     /**
@@ -607,6 +651,18 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
     }
 
     /**
+     * principalCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long principalCodeRaw() {
+        return Codec.getLongBE(buffer, offset + PRINCIPAL_CODE_OFFSET);
+    }
+
+    /**
      * principalCodeCross
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -615,6 +671,18 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
      */
     public TextView principalCodeCross() {
         return principalCodeCrossView.wrap(buffer, offset + PRINCIPAL_CODE_CROSS_OFFSET);
+    }
+
+    /**
+     * principalCodeCross
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long principalCodeCrossRaw() {
+        return Codec.getLongBE(buffer, offset + PRINCIPAL_CODE_CROSS_OFFSET);
     }
 
     /**
@@ -833,9 +901,10 @@ public final class DeclarationNoticeMessage extends Flyweight implements Message
         else {
             builder.append(", preMatchingType=").append(preMatchingType.name());
         }
-        builder.append(", tradeTimeOptional=").append(Long.toUnsignedString(tradeTimeOptional()));
+        builder.append(", tradeTimeOptional=").append(tradeTimeOptional());
         builder.append(", miCofSecondaryListing=").append(miCofSecondaryListing());
-        builder.append(", centralisationDate=").append(centralisationDate());
+        builder.append(", centralisationDate=");
+        Codec.appendText(builder, buffer, offset + CENTRALISATION_DATE_OFFSET, 10);
         builder.append(", clearingFirmId=").append(clearingFirmId());
         AccountTypeOptional accountTypeOptional = accountTypeOptional();
         if (accountTypeOptional == null) {

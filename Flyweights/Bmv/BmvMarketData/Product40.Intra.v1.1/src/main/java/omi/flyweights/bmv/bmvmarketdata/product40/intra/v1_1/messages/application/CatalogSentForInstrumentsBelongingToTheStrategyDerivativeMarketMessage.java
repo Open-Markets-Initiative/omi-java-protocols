@@ -136,6 +136,18 @@ public final class CatalogSentForInstrumentsBelongingToTheStrategyDerivativeMark
     }
 
     /**
+     * Value type code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long valueTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + VALUE_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Class name
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -147,6 +159,18 @@ public final class CatalogSentForInstrumentsBelongingToTheStrategyDerivativeMark
     }
 
     /**
+     * Class name
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long classValueRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + CLASS_OFFSET);
+    }
+
+    /**
      * Maturity code. Blank space for swaps.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -155,6 +179,18 @@ public final class CatalogSentForInstrumentsBelongingToTheStrategyDerivativeMark
      */
     public TextView maturity() {
         return maturityView.wrap(buffer, offset + MATURITY_OFFSET);
+    }
+
+    /**
+     * Maturity code. Blank space for swaps.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + MATURITY_OFFSET);
     }
 
     /**

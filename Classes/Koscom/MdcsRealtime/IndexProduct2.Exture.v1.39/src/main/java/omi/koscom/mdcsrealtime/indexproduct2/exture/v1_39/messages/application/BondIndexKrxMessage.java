@@ -67,7 +67,7 @@ public final class BondIndexKrxMessage implements Message {
     private final MessageSequenceNumberField messageSequenceNumber = new MessageSequenceNumberField();
 
     /**
-     * Calculation date in YYYYMMDD format.
+     * Calculating Date. YYYYMMDD.
      */
     private final CalculatingDateField calculatingDate = new CalculatingDateField();
 
@@ -82,7 +82,7 @@ public final class BondIndexKrxMessage implements Message {
     private final CleanPriceIndexKrxField cleanPriceIndexKrx = new CleanPriceIndexKrxField();
 
     /**
-     * Total earnings index value (16 ASCII digits with 6 implied decimal places).
+     * Total Earnings Index.
      */
     private final TotalEarningsIndexField totalEarningsIndex = new TotalEarningsIndexField();
 
@@ -147,27 +147,27 @@ public final class BondIndexKrxMessage implements Message {
     private final WeightOfCallReInvestmentIndexValueForIntegrityIndexWeightField weightOfCallReInvestmentIndexValueForIntegrityIndexWeight = new WeightOfCallReInvestmentIndexValueForIntegrityIndexWeightField();
 
     /**
-     * Average duration across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Duration.
      */
     private final AverageDurationField averageDuration = new AverageDurationField();
 
     /**
-     * Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Convexity.
      */
     private final AverageConvexityField averageConvexity = new AverageConvexityField();
 
     /**
-     * Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent.
+     * Average YLD. Unit: percent.
      */
     private final AverageYldField averageYld = new AverageYldField();
 
     /**
-     * Average coupon price (16 ASCII digits with 6 implied decimal places).
+     * Average Coupon Price. Unit: percent.
      */
     private final AverageCouponPriceField averageCouponPrice = new AverageCouponPriceField();
 
     /**
-     * Average remaining maturity (16 ASCII digits with 6 implied decimal places). Unit: year.
+     * Average Remaining Maturity Price. Unit: year.
      */
     private final AverageRemainingMaturityPriceField averageRemainingMaturityPrice = new AverageRemainingMaturityPriceField();
 
@@ -250,7 +250,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Calculation date in YYYYMMDD format.
+     * Calculating Date. YYYYMMDD.
      *
      * @return the CalculatingDate field
      */
@@ -277,7 +277,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Total earnings index value (16 ASCII digits with 6 implied decimal places).
+     * Total Earnings Index.
      *
      * @return the TotalEarningsIndex field
      */
@@ -394,7 +394,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Average duration across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Duration.
      *
      * @return the AverageDuration field
      */
@@ -403,7 +403,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).
+     * Average Convexity.
      *
      * @return the AverageConvexity field
      */
@@ -412,7 +412,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent.
+     * Average YLD. Unit: percent.
      *
      * @return the AverageYld field
      */
@@ -421,7 +421,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Average coupon price (16 ASCII digits with 6 implied decimal places).
+     * Average Coupon Price. Unit: percent.
      *
      * @return the AverageCouponPrice field
      */
@@ -430,7 +430,7 @@ public final class BondIndexKrxMessage implements Message {
     }
 
     /**
-     * Average remaining maturity (16 ASCII digits with 6 implied decimal places). Unit: year.
+     * Average Remaining Maturity Price. Unit: year.
      *
      * @return the AverageRemainingMaturityPrice field
      */

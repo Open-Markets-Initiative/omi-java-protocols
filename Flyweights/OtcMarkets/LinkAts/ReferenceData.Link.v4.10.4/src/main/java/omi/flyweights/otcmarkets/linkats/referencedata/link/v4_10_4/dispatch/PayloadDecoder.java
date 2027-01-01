@@ -1,6 +1,7 @@
 package omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.dispatch;
 
 import omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.messages.application.EndOfSpinMessage;
+import omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.messages.application.ExtendedSecurityMessage;
 import omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.messages.application.MarketCloseMessage;
 import omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.messages.application.MarketOpenMessage;
 import omi.flyweights.otcmarkets.linkats.referencedata.link.v4_10_4.messages.application.StartOfSpinMessage;
@@ -22,6 +23,8 @@ public final class PayloadDecoder {
     private final MarketOpenMessage marketOpenMessage = new MarketOpenMessage();
 
     private final MarketCloseMessage marketCloseMessage = new MarketCloseMessage();
+
+    private final ExtendedSecurityMessage extendedSecurityMessage = new ExtendedSecurityMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -55,6 +58,10 @@ public final class PayloadDecoder {
         if (messageType == 14L) {
             marketCloseMessage.wrap(buffer, offset, end);
             return marketCloseMessage;
+        }
+        if (messageType == 15L) {
+            extendedSecurityMessage.wrap(buffer, offset, end);
+            return extendedSecurityMessage;
         }
         return null;
     }

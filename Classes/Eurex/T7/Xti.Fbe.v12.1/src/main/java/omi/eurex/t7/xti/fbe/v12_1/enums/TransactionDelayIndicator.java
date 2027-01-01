@@ -12,7 +12,7 @@ public enum TransactionDelayIndicator {
     /**
      * Transaction not delayed
      */
-    NOTDELAYED((short) 0, "Transaction not delayed"),
+    NOT_DELAYED((short) 0, "Transaction not delayed"),
 
     /**
      * Transaction delayed
@@ -59,7 +59,7 @@ public enum TransactionDelayIndicator {
      */
     public static Optional<TransactionDelayIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOTDELAYED);
+            case 0 -> Optional.of(NOT_DELAYED);
             case 1 -> Optional.of(DELAYED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

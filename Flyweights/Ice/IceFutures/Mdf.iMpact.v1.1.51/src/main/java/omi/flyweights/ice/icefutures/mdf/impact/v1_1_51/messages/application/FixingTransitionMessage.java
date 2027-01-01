@@ -9,7 +9,7 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_51.types.Message;
  * Represents the FixingTransitionMessage message from the Mdf protocol.
  *
  * <p>
- * This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.
+ * This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is

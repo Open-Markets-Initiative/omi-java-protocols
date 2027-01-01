@@ -173,6 +173,18 @@ public final class SimpleExecutionNotification extends Flyweight implements Mess
     }
 
     /**
+     * Five character MPID of the Firm whose order is sent
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MP_ID_OFFSET);
+    }
+
+    /**
      * This must contain a 2 to 18 character Operator.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -192,6 +204,18 @@ public final class SimpleExecutionNotification extends Flyweight implements Mess
      */
     public TextView operatorLocation() {
         return operatorLocationView.wrap(buffer, offset + OPERATOR_LOCATION_OFFSET);
+    }
+
+    /**
+     * The location associated with Operator ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long operatorLocationRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OPERATOR_LOCATION_OFFSET);
     }
 
     /**
@@ -360,6 +384,18 @@ public final class SimpleExecutionNotification extends Flyweight implements Mess
      */
     public TextView liquidityIndicator() {
         return liquidityIndicatorView.wrap(buffer, offset + LIQUIDITY_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Please refer to MIAX Onyx Futures Liquidity Indicator Codes document (available on the MIAX website) for the list of codes.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long liquidityIndicatorRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + LIQUIDITY_INDICATOR_OFFSET);
     }
 
     @Override

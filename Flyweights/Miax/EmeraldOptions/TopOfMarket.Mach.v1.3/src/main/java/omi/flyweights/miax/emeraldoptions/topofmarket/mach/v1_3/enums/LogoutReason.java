@@ -1,26 +1,26 @@
 package omi.flyweights.miax.emeraldoptions.topofmarket.mach.v1_3.enums;
 
 /**
- * Logout Request Reason
+ * Reason
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum LogoutReason {
 
     /**
-     * Graceful Logout
+     * Graceful Logout (Done for now)
      */
     GRACEFUL_LOGOUT(' '),
 
     /**
-     * Bad SesM packet
+     * Bad SesM Packet
      */
-    BAD_PACKET('B'),
+    BAD_SESM_PACKET('B'),
 
     /**
      * Timed out waiting for Login Packet
      */
-    TIMED_OUT('L'),
+    TIMED_OUT_WAITING_FOR_LOGIN_PACKET('L'),
 
     /**
      * Application terminating connection

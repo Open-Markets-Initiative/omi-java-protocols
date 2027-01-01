@@ -2,7 +2,9 @@ package omi.flyweights.memx.memxoptions.memo.sbe.v1_3.dispatch;
 
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.AllocationInstructionAckMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportBulkQuoteComponentNewMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportBulkQuotePendingNewMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportCanceledMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportNewMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportPendingCancelMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportPendingReplaceMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportRejectedMessage;
@@ -10,6 +12,7 @@ import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.Execut
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportRestatementMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportTradeBreakMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportTradeCorrectionMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.ExecutionReportTradeMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.MassCancelClearLockoutDoneMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.MassCancelClearLockoutRejectMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_3.messages.application.MassCancelDoneMessage;
@@ -28,9 +31,15 @@ import org.agrona.DirectBuffer;
  */
 public final class ServerPayloadDecoder {
 
+    private final ExecutionReportNewMessage executionReportNewMessage = new ExecutionReportNewMessage();
+
+    private final ExecutionReportBulkQuotePendingNewMessage executionReportBulkQuotePendingNewMessage = new ExecutionReportBulkQuotePendingNewMessage();
+
     private final ExecutionReportBulkQuoteComponentNewMessage executionReportBulkQuoteComponentNewMessage = new ExecutionReportBulkQuoteComponentNewMessage();
 
     private final ExecutionReportRejectedMessage executionReportRejectedMessage = new ExecutionReportRejectedMessage();
+
+    private final ExecutionReportTradeMessage executionReportTradeMessage = new ExecutionReportTradeMessage();
 
     private final ExecutionReportPendingCancelMessage executionReportPendingCancelMessage = new ExecutionReportPendingCancelMessage();
 
@@ -79,6 +88,14 @@ public final class ServerPayloadDecoder {
      * @throws omi.flyweights.memx.memxoptions.memo.sbe.v1_3.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 11L) {
+            executionReportNewMessage.wrap(buffer, offset, end);
+            return executionReportNewMessage;
+        }
+        if (templateId == 12L) {
+            executionReportBulkQuotePendingNewMessage.wrap(buffer, offset, end);
+            return executionReportBulkQuotePendingNewMessage;
+        }
         if (templateId == 13L) {
             executionReportBulkQuoteComponentNewMessage.wrap(buffer, offset, end);
             return executionReportBulkQuoteComponentNewMessage;
@@ -86,6 +103,10 @@ public final class ServerPayloadDecoder {
         if (templateId == 14L) {
             executionReportRejectedMessage.wrap(buffer, offset, end);
             return executionReportRejectedMessage;
+        }
+        if (templateId == 15L) {
+            executionReportTradeMessage.wrap(buffer, offset, end);
+            return executionReportTradeMessage;
         }
         if (templateId == 16L) {
             executionReportPendingCancelMessage.wrap(buffer, offset, end);

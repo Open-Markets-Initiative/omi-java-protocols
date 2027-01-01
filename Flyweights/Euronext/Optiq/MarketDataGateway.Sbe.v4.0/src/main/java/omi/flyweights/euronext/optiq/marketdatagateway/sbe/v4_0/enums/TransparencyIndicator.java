@@ -15,12 +15,12 @@ public enum TransparencyIndicator {
     /**
      * Dark_Trade_and_Immediate_Publication
      */
-    DARK_TRADEAND_IMMEDIATE_PUBLICATION((short) 1),
+    DARK_TRADE_AND_IMMEDIATE_PUBLICATION((short) 1),
 
     /**
      * Dark_Trade_and_Deferred_Publication
      */
-    DARK_TRADEAND_DEFERRED_PUBLICATION((short) 2),
+    DARK_TRADE_AND_DEFERRED_PUBLICATION((short) 2),
 
     /**
      * transparencyIndicator

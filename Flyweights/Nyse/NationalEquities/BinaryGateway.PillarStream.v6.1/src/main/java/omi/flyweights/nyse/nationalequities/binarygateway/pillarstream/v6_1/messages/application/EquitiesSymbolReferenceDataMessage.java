@@ -129,6 +129,18 @@ public final class EquitiesSymbolReferenceDataMessage extends Flyweight implemen
     }
 
     /**
+     * Market Identifier Code (MIC) of primary market.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long listedMicRaw() {
+        return (Codec.getIntBE(buffer, offset + LISTED_MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Round lot size.
      *
      * @return the value

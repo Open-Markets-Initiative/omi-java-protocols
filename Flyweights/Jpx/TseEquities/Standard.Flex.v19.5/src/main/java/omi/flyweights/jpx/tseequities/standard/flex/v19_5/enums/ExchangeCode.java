@@ -33,9 +33,9 @@ public enum ExchangeCode {
     OTHER('0'),
 
     /**
-     * This section is a space in Control Message
+     * This section is a space in Control Message.
      */
-    CONTROL_MESSAGE(' ');
+    NOT_APPLICABLE(' ');
 
     private static final ExchangeCode[] BY_WIRE = new ExchangeCode[256];
 

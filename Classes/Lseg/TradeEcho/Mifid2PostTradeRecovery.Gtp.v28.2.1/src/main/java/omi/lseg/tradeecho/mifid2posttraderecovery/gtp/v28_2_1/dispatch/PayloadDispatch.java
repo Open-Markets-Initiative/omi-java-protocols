@@ -3,14 +3,14 @@ package omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.dispatch;
 import java.util.Optional;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.InstrumentStatusMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.LoginRequestMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.LoginResponseMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.MifidIiTradeReportMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.RecoveryRequestMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.RecoveryResponseMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.SystemEventMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.LoginRequestMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.LoginResponseMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.RecoveryRequestMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.RecoveryResponseMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.types.Message;
 
 /**

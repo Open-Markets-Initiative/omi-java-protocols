@@ -74,7 +74,7 @@ public final class SynchronizationTimeMessage extends Flyweight implements Messa
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMemberOptional() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
@@ -92,7 +92,7 @@ public final class SynchronizationTimeMessage extends Flyweight implements Messa
     /**
      * lastBookInTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long lastBookInTime() {
         return Codec.getLongLE(buffer, offset + LAST_BOOK_IN_TIME_OFFSET);
@@ -102,9 +102,9 @@ public final class SynchronizationTimeMessage extends Flyweight implements Messa
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("msgSeqNum=").append(msgSeqNum());
-        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
         builder.append(", resynchronizationId=").append(resynchronizationId());
-        builder.append(", lastBookInTime=").append(Long.toUnsignedString(lastBookInTime()));
+        builder.append(", lastBookInTime=").append(lastBookInTime());
         return builder.append('}');
     }
 

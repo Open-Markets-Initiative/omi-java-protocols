@@ -38,9 +38,9 @@ public enum SpecialTradeIndicator {
     FLOOR_TRADE('R'),
 
     /**
-     * Customer Cross Order Or Qualified Contingent Cross Order Applies To Solicitation Facilitation And Floor Trade Only
+     * Customer Cross Order Or Qualified Contingent Cross Order
      */
-    CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER_APPLIES_TO_SOLICITATION_FACILITATION_AND_FLOOR_TRADE_ONLY('D'),
+    CUSTOMER_CROSS_ORDER_OR_QUALIFIED_CONTINGENT_CROSS_ORDER('D'),
 
     /**
      * Contingent Trade Trade Was Not Controlled Against The Nbbo

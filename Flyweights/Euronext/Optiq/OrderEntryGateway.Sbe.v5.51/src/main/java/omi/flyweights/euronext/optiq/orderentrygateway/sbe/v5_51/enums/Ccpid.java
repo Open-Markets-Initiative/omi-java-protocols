@@ -25,7 +25,7 @@ public enum Ccpid {
     /**
      * SIX_X_Clear
      */
-    SIXX_CLEAR((short) 5),
+    SIX_X_CLEAR((short) 5),
 
     /**
      * EuroCCP

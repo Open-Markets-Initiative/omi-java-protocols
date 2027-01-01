@@ -35,9 +35,9 @@ public enum ExchangeCode {
     OTHER('0', "Do not use for the time being"),
 
     /**
-     * This section is a space in Control Message
+     * This section is a space in Control Message.
      */
-    CONTROL_MESSAGE(' ', "This section is a space in Control Message");
+    NOT_APPLICABLE(' ', "This section is a space in Control Message.");
 
     private final char wire;
 
@@ -79,7 +79,7 @@ public enum ExchangeCode {
             case '6' -> Optional.of(FUKUOKA_STOCK_EXCHANGE);
             case '8' -> Optional.of(SAPPORO_SECURITIES_EXCHANGE);
             case '0' -> Optional.of(OTHER);
-            case ' ' -> Optional.of(CONTROL_MESSAGE);
+            case ' ' -> Optional.of(NOT_APPLICABLE);
             default -> Optional.empty();
         };
     }

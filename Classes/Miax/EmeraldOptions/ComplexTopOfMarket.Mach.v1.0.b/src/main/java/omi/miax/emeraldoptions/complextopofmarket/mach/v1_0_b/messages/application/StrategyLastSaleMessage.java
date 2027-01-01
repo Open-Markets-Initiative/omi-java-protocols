@@ -6,11 +6,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.ConditionField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.NanosecondsField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.NetPriceField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.SizeLongField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.StrategyIdField;
+import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.TradeConditionField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.fields.TradeIdField;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.types.Field;
 import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_b.types.Message;
@@ -71,14 +71,14 @@ public final class StrategyLastSaleMessage implements Message {
     private final SizeLongField sizeLong = new SizeLongField();
 
     /**
-     * Top of Strategy Market Quote Conditions
+     * Trade Condition Type
      */
-    private final ConditionField condition = new ConditionField();
+    private final TradeConditionField tradeCondition = new TradeConditionField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(nanoseconds, strategyId, tradeId, netPrice, sizeLong, condition);
+    private final List<Field> fields = List.of(nanoseconds, strategyId, tradeId, netPrice, sizeLong, tradeCondition);
 
     private byte[] buffer;
 
@@ -130,12 +130,12 @@ public final class StrategyLastSaleMessage implements Message {
     }
 
     /**
-     * Top of Strategy Market Quote Conditions
+     * Trade Condition Type
      *
-     * @return the Condition field
+     * @return the TradeCondition field
      */
-    public ConditionField condition() {
-        return condition;
+    public TradeConditionField tradeCondition() {
+        return tradeCondition;
     }
 
     @Override
@@ -205,10 +205,10 @@ public final class StrategyLastSaleMessage implements Message {
             return false;
         }
         cursor += SizeLongField.BYTE_LENGTH;
-        if (!condition.parse(data, cursor)) {
+        if (!tradeCondition.parse(data, cursor)) {
             return false;
         }
-        cursor += ConditionField.BYTE_LENGTH;
+        cursor += TradeConditionField.BYTE_LENGTH;
 
         return true;
     }
@@ -222,7 +222,7 @@ public final class StrategyLastSaleMessage implements Message {
         cursor = tradeId.encode(data, cursor);
         cursor = netPrice.encode(data, cursor);
         cursor = sizeLong.encode(data, cursor);
-        cursor = condition.encode(data, cursor);
+        cursor = tradeCondition.encode(data, cursor);
         if (buffer != null && buffer.length >= 41) {
             System.arraycopy(buffer, 25, data, cursor, 16); // padding
         } else {
@@ -314,7 +314,7 @@ public final class StrategyLastSaleMessage implements Message {
             case "TradeId" -> Optional.of(tradeId);
             case "NetPrice" -> Optional.of(netPrice);
             case "SizeLong" -> Optional.of(sizeLong);
-            case "Condition" -> Optional.of(condition);
+            case "TradeCondition" -> Optional.of(tradeCondition);
             default -> Optional.empty();
         };
     }

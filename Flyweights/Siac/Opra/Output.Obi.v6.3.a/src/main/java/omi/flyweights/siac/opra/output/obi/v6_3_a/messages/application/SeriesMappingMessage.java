@@ -11,7 +11,7 @@ import omi.flyweights.siac.opra.output.obi.v6_3_a.types.TextView;
  * Represents the SeriesMappingMessage message from the Output protocol.
  *
  * <p>
- * Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'R ' (R + space).
+ * Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'RA' (R + A).
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -133,6 +133,18 @@ public final class SeriesMappingMessage extends Flyweight implements Message {
      */
     public TextView securitySymbol() {
         return securitySymbolView.wrap(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Identifies the unique symbol assigned to the underlying security.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
     }
 
     /**

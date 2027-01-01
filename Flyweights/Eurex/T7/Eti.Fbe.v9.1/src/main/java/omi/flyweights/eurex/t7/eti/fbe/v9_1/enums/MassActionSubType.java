@@ -10,7 +10,7 @@ public enum MassActionSubType {
     /**
      * Book or cancel
      */
-    BOOKOR_CANCEL((short) 1),
+    BOOK_OR_CANCEL((short) 1),
 
     /**
      * No Value

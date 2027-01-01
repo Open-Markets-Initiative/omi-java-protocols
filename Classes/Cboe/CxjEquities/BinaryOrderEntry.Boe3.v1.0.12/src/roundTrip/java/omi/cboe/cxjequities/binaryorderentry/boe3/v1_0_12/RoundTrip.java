@@ -186,7 +186,9 @@ public final class RoundTrip {
     private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 4);
-        random(wire, random, 16);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 14);
         random(wire, random, 20);
         random(wire, random, 8);
         count(wire, count, 1, false);

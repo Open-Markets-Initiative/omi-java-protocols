@@ -298,6 +298,18 @@ public final class OptionsSymbolDirectoryMessage extends Flyweight implements Me
     }
 
     /**
+     * Denotes the exchange identifier of the contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
      * Denotes the instrument identifier of the contract.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -309,6 +321,18 @@ public final class OptionsSymbolDirectoryMessage extends Flyweight implements Me
     }
 
     /**
+     * Denotes the instrument identifier of the contract.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + INSTRUMENT_OFFSET);
+    }
+
+    /**
      * Indicates the type of security using ISO 10962 standard, CFI code values.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -317,6 +341,18 @@ public final class OptionsSymbolDirectoryMessage extends Flyweight implements Me
      */
     public TextView cfiCode() {
         return cfiCodeView.wrap(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
+     * Indicates the type of security using ISO 10962 standard, CFI code values.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
     }
 
     /**
@@ -472,6 +508,18 @@ public final class OptionsSymbolDirectoryMessage extends Flyweight implements Me
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Currency of contract.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

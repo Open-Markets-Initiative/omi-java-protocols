@@ -1,6 +1,7 @@
 package omi.flyweights.imperative.intelligentcross.snapshot.aspen.v1_08.dispatch;
 
 import omi.flyweights.imperative.intelligentcross.snapshot.aspen.v1_08.messages.session.LoginRejectMessage;
+import omi.flyweights.imperative.intelligentcross.snapshot.aspen.v1_08.messages.session.SuccessfulLoginMessage;
 import omi.flyweights.imperative.intelligentcross.snapshot.aspen.v1_08.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -11,6 +12,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ServerPayloadDecoder {
+
+    private final SuccessfulLoginMessage successfulLoginMessage = new SuccessfulLoginMessage();
 
     private final LoginRejectMessage loginRejectMessage = new LoginRejectMessage();
 
@@ -32,6 +35,9 @@ public final class ServerPayloadDecoder {
      */
     public Message decode(char serverMessageType, DirectBuffer buffer, int offset, int end) {
         switch (serverMessageType) {
+            case 'A':
+                successfulLoginMessage.wrap(buffer, offset, end);
+                return successfulLoginMessage;
             case 'J':
                 loginRejectMessage.wrap(buffer, offset, end);
                 return loginRejectMessage;

@@ -2,10 +2,13 @@ package omi.flyweights.nasdaq.index.gids.itch.v1_0_i.dispatch;
 
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.CommoditySummaryMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.EquitiesSummaryMessage;
+import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.EtpDirectoryAndDailyValuationMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.EtpIntraDayValuationMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.EtpSummaryMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.FixedIncomeSummaryMessage;
+import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.IndexDirectoryMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.IntradayIndexValueMessage;
+import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.IssueSymbolParticipationMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.SettlementValueMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.index.gids.itch.v1_0_i.messages.application.TimestampSecondsMessage;
@@ -24,6 +27,10 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final IndexDirectoryMessage indexDirectoryMessage = new IndexDirectoryMessage();
+
+    private final IssueSymbolParticipationMessage issueSymbolParticipationMessage = new IssueSymbolParticipationMessage();
+
     private final IntradayIndexValueMessage intradayIndexValueMessage = new IntradayIndexValueMessage();
 
     private final SettlementValueMessage settlementValueMessage = new SettlementValueMessage();
@@ -33,6 +40,8 @@ public final class PayloadDecoder {
     private final FixedIncomeSummaryMessage fixedIncomeSummaryMessage = new FixedIncomeSummaryMessage();
 
     private final CommoditySummaryMessage commoditySummaryMessage = new CommoditySummaryMessage();
+
+    private final EtpDirectoryAndDailyValuationMessage etpDirectoryAndDailyValuationMessage = new EtpDirectoryAndDailyValuationMessage();
 
     private final EtpIntraDayValuationMessage etpIntraDayValuationMessage = new EtpIntraDayValuationMessage();
 
@@ -62,6 +71,12 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'R':
+                indexDirectoryMessage.wrap(buffer, offset, end);
+                return indexDirectoryMessage;
+            case 'P':
+                issueSymbolParticipationMessage.wrap(buffer, offset, end);
+                return issueSymbolParticipationMessage;
             case 'I':
                 intradayIndexValueMessage.wrap(buffer, offset, end);
                 return intradayIndexValueMessage;
@@ -77,6 +92,9 @@ public final class PayloadDecoder {
             case 'C':
                 commoditySummaryMessage.wrap(buffer, offset, end);
                 return commoditySummaryMessage;
+            case 'D':
+                etpDirectoryAndDailyValuationMessage.wrap(buffer, offset, end);
+                return etpDirectoryAndDailyValuationMessage;
             case 'E':
                 etpIntraDayValuationMessage.wrap(buffer, offset, end);
                 return etpIntraDayValuationMessage;

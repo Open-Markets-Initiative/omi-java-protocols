@@ -40,7 +40,12 @@ public enum MarketId {
     /**
      * NYSE Texas Equities
      */
-    NYSE_TEXAS_EQUITIES(11);
+    NYSE_TEXAS_EQUITIES(11),
+
+    /**
+     * NYSE Options Select
+     */
+    NYSE_OPTIONS_SELECT(200);
 
     private static final MarketId[] VALUES = values();
 

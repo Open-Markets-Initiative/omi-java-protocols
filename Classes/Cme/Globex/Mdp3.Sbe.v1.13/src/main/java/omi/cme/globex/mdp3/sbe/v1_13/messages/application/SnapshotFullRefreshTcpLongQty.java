@@ -12,7 +12,7 @@ import omi.cme.globex.mdp3.sbe.v1_13.fields.MatchEventIndicatorField;
 import omi.cme.globex.mdp3.sbe.v1_13.fields.MaxPriceVariationField;
 import omi.cme.globex.mdp3.sbe.v1_13.fields.SecurityIdField;
 import omi.cme.globex.mdp3.sbe.v1_13.fields.TransactTimeField;
-import omi.cme.globex.mdp3.sbe.v1_13.structs.SnapshotfullRefreshTcpLongGroups;
+import omi.cme.globex.mdp3.sbe.v1_13.structs.SnapshotFullRefreshLongGroups;
 import omi.cme.globex.mdp3.sbe.v1_13.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_13.types.Message;
 import omi.cme.globex.mdp3.sbe.v1_13.types.PrintOptions;
@@ -67,7 +67,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
     /**
      * NoMDEntries Block
      */
-    private final SnapshotfullRefreshTcpLongGroups snapshotfullRefreshTcpLongGroups = new SnapshotfullRefreshTcpLongGroups();
+    private final SnapshotFullRefreshLongGroups snapshotFullRefreshLongGroups = new SnapshotFullRefreshLongGroups();
 
     /**
      * This message's fields, in wire order.
@@ -135,10 +135,10 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the SnapshotfullRefreshTcpLongGroups record
+     * @return the SnapshotFullRefreshLongGroups record
      */
-    public SnapshotfullRefreshTcpLongGroups snapshotfullRefreshTcpLongGroups() {
-        return snapshotfullRefreshTcpLongGroups;
+    public SnapshotFullRefreshLongGroups snapshotFullRefreshLongGroups() {
+        return snapshotFullRefreshLongGroups;
     }
 
     @Override
@@ -148,7 +148,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + snapshotfullRefreshTcpLongGroups.byteLength() - SnapshotfullRefreshTcpLongGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + snapshotFullRefreshLongGroups.byteLength() - SnapshotFullRefreshLongGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -212,10 +212,10 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
             return false;
         }
         cursor += MaxPriceVariationField.BYTE_LENGTH;
-        if (!snapshotfullRefreshTcpLongGroups.parseFrom(data, cursor, end)) {
+        if (!snapshotFullRefreshLongGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += snapshotfullRefreshTcpLongGroups.byteLength();
+        cursor += snapshotFullRefreshLongGroups.byteLength();
 
         return cursor <= end;
     }
@@ -230,7 +230,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
         cursor = highLimitPrice.encode(data, cursor);
         cursor = lowLimitPrice.encode(data, cursor);
         cursor = maxPriceVariation.encode(data, cursor);
-        cursor = snapshotfullRefreshTcpLongGroups.encode(data, cursor);
+        cursor = snapshotFullRefreshLongGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -246,7 +246,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        snapshotfullRefreshTcpLongGroups.clear();
+        snapshotFullRefreshLongGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -266,7 +266,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
                 return false;
             }
         }
-        return snapshotfullRefreshTcpLongGroups.isRecognized();
+        return snapshotFullRefreshLongGroups.isRecognized();
     }
 
     @Override
@@ -279,7 +279,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
                 return false;
             }
         }
-        if (!snapshotfullRefreshTcpLongGroups.isValid()) {
+        if (!snapshotFullRefreshLongGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -323,8 +323,8 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
         if (!maxPriceVariation.isDecoded()) {
             return Optional.of(maxPriceVariation);
         }
-        if (!snapshotfullRefreshTcpLongGroups.isDecoded()) {
-            return snapshotfullRefreshTcpLongGroups.failedAt();
+        if (!snapshotFullRefreshLongGroups.isDecoded()) {
+            return snapshotFullRefreshLongGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -358,7 +358,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(snapshotfullRefreshTcpLongGroups.diffFields(message.snapshotfullRefreshTcpLongGroups));
+        changed.addAll(snapshotFullRefreshLongGroups.diffFields(message.snapshotFullRefreshLongGroups));
         return changed;
     }
 
@@ -393,7 +393,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            snapshotfullRefreshTcpLongGroups.toFormattedString(builder, options);
+            snapshotFullRefreshLongGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -405,7 +405,7 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        snapshotfullRefreshTcpLongGroups.toFormattedString(builder, nested);
+        snapshotFullRefreshLongGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -421,11 +421,11 @@ public final class SnapshotFullRefreshTcpLongQty implements Message {
         if (!(other instanceof SnapshotFullRefreshTcpLongQty message)) {
             return false;
         }
-        return fields.equals(message.fields) && snapshotfullRefreshTcpLongGroups.equals(message.snapshotfullRefreshTcpLongGroups);
+        return fields.equals(message.fields) && snapshotFullRefreshLongGroups.equals(message.snapshotFullRefreshLongGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, snapshotfullRefreshTcpLongGroups);
+        return Objects.hash(fields, snapshotFullRefreshLongGroups);
     }
 }

@@ -20,7 +20,7 @@ public enum EfficientMmtOffBookAutomatedIndicator {
     /**
      * Unspecified_or_does_not_apply
      */
-    UNSPECIFIEDORDOESNOTAPPLY('-'),
+    UNSPECIFIED_OR_DOES_NOT_APPLY('-'),
 
     /**
      * efficientMMTOffBookAutomatedIndicator

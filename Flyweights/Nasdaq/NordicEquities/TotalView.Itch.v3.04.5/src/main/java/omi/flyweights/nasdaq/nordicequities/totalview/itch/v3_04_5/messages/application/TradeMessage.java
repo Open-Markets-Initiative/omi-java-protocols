@@ -196,6 +196,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * The Mpid of the buyer, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdBuyerRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_BUYER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The Mpid of the seller, if public
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -204,6 +216,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView participantIdSeller() {
         return participantIdSellerView.wrap(buffer, offset + PARTICIPANT_ID_SELLER_OFFSET);
+    }
+
+    /**
+     * The Mpid of the seller, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdSellerRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_SELLER_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

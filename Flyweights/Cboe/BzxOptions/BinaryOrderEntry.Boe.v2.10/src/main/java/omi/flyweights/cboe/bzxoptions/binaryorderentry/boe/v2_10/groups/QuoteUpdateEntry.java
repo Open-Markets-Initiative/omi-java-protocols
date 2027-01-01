@@ -5,6 +5,7 @@ import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe.v2_10.enums.Side;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe.v2_10.types.Codec;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe.v2_10.types.Flyweight;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe.v2_10.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Quote Update.
@@ -63,6 +64,28 @@ public final class QuoteUpdateEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Cboe native identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -71,6 +94,18 @@ public final class QuoteUpdateEntry extends Flyweight {
      */
     public TextView symbolShort() {
         return symbolShortView.wrap(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * Cboe native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
     }
 
     /**

@@ -10,22 +10,22 @@ public enum SessionSubMode {
     /**
      * Regular Trading Session
      */
-    REGULARTRADINGSESSION((short) 0),
+    REGULAR_TRADING_SESSION((short) 0),
 
     /**
      * Regular Back Office Session
      */
-    REGULAR_BACK_OFFICESESSION((short) 2),
+    REGULAR_BACK_OFFICE_SESSION((short) 2),
 
     /**
      * Sponsored Access Trading Session
      */
-    SPONSORED_ACCESS_TRADINGSESSION((short) 4),
+    SPONSORED_ACCESS_TRADING_SESSION((short) 4),
 
     /**
      * Sponsored Access Back Office Session
      */
-    SPONSORED_ACCESS_BACK_OFFICESESSION((short) 5),
+    SPONSORED_ACCESS_BACK_OFFICE_SESSION((short) 5),
 
     /**
      * No Value

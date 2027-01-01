@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum MessageType {
 
     /**
-     * Reflects the number of seconds past midnight that the Timestamp message was generated.
+     * The system event message type is used to signal a market or data feed handler event.
      */
-    SYSTEM_EVENT_MESSAGE('S', "Reflects the number of seconds past midnight that the Timestamp message was generated."),
+    SYSTEM_EVENT_MESSAGE('S', "The system event message type is used to signal a market or data feed handler event."),
 
     /**
      * Market data redistributors should process this message to populate the Financial Status Indicator (required display field) and the Market Category (recommended display field) for NASDAQ-listed issues.

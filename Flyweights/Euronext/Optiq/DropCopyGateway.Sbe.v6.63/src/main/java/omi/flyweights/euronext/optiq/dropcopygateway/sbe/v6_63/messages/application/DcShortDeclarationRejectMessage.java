@@ -162,7 +162,7 @@ public final class DcShortDeclarationRejectMessage extends Flyweight implements 
     /**
      * messageSendingTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long messageSendingTime() {
         return Codec.getLongLE(buffer, offset + MESSAGE_SENDING_TIME_OFFSET);
@@ -243,6 +243,18 @@ public final class DcShortDeclarationRejectMessage extends Flyweight implements 
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * clientOrderID
      *
      * @return the value
@@ -311,7 +323,7 @@ public final class DcShortDeclarationRejectMessage extends Flyweight implements 
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", produceTime=").append(produceTime());
         builder.append(", consumeTime=").append(consumeTime());
-        builder.append(", messageSendingTime=").append(Long.toUnsignedString(messageSendingTime()));
+        builder.append(", messageSendingTime=").append(messageSendingTime());
         builder.append(", bookIn=").append(bookIn());
         builder.append(", bookOutTime=").append(bookOutTime());
         builder.append(", oeginFromMember=").append(oeginFromMember());

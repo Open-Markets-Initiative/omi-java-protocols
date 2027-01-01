@@ -1,5 +1,6 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -64,6 +65,18 @@ public final class StandardAcknowledgement extends Flyweight implements Message 
     }
 
     /**
+     * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderIdRaw() {
+        return Codec.getLongBE(buffer, offset + TRADER_ID_OFFSET);
+    }
+
+    /**
      * Type of Message
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -72,6 +85,18 @@ public final class StandardAcknowledgement extends Flyweight implements Message 
      */
     public TextView originalMessageType() {
         return originalMessageTypeView.wrap(buffer, offset + ORIGINAL_MESSAGE_TYPE_OFFSET);
+    }
+
+    /**
+     * Type of Message
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long originalMessageTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIGINAL_MESSAGE_TYPE_OFFSET) & 0xFFFFL);
     }
 
     @Override

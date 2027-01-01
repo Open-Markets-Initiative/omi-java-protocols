@@ -221,6 +221,18 @@ public final class CrossSroTradingActionMessage extends Flyweight implements Mes
         return reasonForTheTradingActionView.wrap(buffer, offset + REASON_FOR_THE_TRADING_ACTION_OFFSET);
     }
 
+    /**
+     * Trading Action Reason Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonForTheTradingActionRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + REASON_FOR_THE_TRADING_ACTION_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

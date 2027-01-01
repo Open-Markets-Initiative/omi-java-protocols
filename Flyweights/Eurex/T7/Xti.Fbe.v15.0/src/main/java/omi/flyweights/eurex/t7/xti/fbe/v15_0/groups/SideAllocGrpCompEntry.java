@@ -4,6 +4,7 @@ import omi.flyweights.eurex.t7.xti.fbe.v15_0.enums.Side;
 import omi.flyweights.eurex.t7.xti.fbe.v15_0.types.Codec;
 import omi.flyweights.eurex.t7.xti.fbe.v15_0.types.Flyweight;
 import omi.flyweights.eurex.t7.xti.fbe.v15_0.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Side Alloc Grp Comp.
@@ -69,6 +70,28 @@ public final class SideAllocGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Alloc Qty
      *
      * @return the raw integer, the value times ten to the power of ALLOC_QTY_DECIMALS
@@ -125,6 +148,18 @@ public final class SideAllocGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -133,6 +168,18 @@ public final class SideAllocGrpCompEntry extends Flyweight {
      */
     public TextView partyExecutingTrader() {
         return partyExecutingTraderView.wrap(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**

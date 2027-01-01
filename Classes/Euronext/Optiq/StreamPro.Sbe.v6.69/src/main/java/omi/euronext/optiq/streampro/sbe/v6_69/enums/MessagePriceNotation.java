@@ -17,7 +17,7 @@ public enum MessagePriceNotation {
     /**
      * Spread_in_basis_points
      */
-    SPREADINBASISPOINTS((short) 2, "Spread_in_basis_points"),
+    SPREAD_IN_BASIS_POINTS((short) 2, "Spread_in_basis_points"),
 
     /**
      * Spread
@@ -65,7 +65,7 @@ public enum MessagePriceNotation {
     public static Optional<MessagePriceNotation> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(PRICE);
-            case 2 -> Optional.of(SPREADINBASISPOINTS);
+            case 2 -> Optional.of(SPREAD_IN_BASIS_POINTS);
             case 3 -> Optional.of(SPREAD);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

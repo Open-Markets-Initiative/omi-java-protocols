@@ -1,5 +1,6 @@
 package omi.flyweights.moex.spectra.orderslogsnapshot.simba.v3_1_0.dispatch;
 
+import omi.flyweights.moex.spectra.orderslogsnapshot.simba.v3_1_0.messages.application.OrderBookSnapshotMessage;
 import omi.flyweights.moex.spectra.orderslogsnapshot.simba.v3_1_0.messages.application.SequenceResetMessage;
 import omi.flyweights.moex.spectra.orderslogsnapshot.simba.v3_1_0.types.Message;
 import org.agrona.DirectBuffer;
@@ -13,6 +14,8 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SequenceResetMessage sequenceResetMessage = new SequenceResetMessage();
+
+    private final OrderBookSnapshotMessage orderBookSnapshotMessage = new OrderBookSnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -34,6 +37,10 @@ public final class PayloadDecoder {
         if (templateId == 2L) {
             sequenceResetMessage.wrap(buffer, offset, end);
             return sequenceResetMessage;
+        }
+        if (templateId == 17L) {
+            orderBookSnapshotMessage.wrap(buffer, offset, end);
+            return orderBookSnapshotMessage;
         }
         return null;
     }

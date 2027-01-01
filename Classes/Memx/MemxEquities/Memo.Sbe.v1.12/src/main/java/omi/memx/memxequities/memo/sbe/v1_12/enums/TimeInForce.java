@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_12.enums;
 import java.util.Optional;
 
 /**
- * Defines the time during which an order is eligible for execution.
+ * Time during which an order is eligible for execution.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

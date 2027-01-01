@@ -194,6 +194,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Instrument Group / Class Identification
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET);
+    }
+
+    /**
      * Market Session
      *
      * @return the value, or null when the protocol declares none for {@link #sessionTypeRaw()}
@@ -223,6 +235,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Indicates the pre-opening time of the Class / Instrument Group for the session
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timePreOpening1Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_PRE_OPENING_1_OFFSET);
+    }
+
+    /**
      * Indicates the opening time of the Class / Instrument Group for the session
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -231,6 +255,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
      */
     public TextView timeOpening1() {
         return timeOpening1View.wrap(buffer, offset + TIME_OPENING_1_OFFSET);
+    }
+
+    /**
+     * Indicates the opening time of the Class / Instrument Group for the session
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeOpening1Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_OPENING_1_OFFSET);
     }
 
     /**
@@ -245,6 +281,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Indicates the closing time of the Class / Instrument Group for the session nd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeClosing1Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_CLOSING_1_OFFSET);
+    }
+
+    /**
      * Indicates, if applicable, the pre-opening time of 2 auction nd
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -253,6 +301,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
      */
     public TextView timePreOpening2() {
         return timePreOpening2View.wrap(buffer, offset + TIME_PRE_OPENING_2_OFFSET);
+    }
+
+    /**
+     * Indicates, if applicable, the pre-opening time of 2 auction nd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timePreOpening2Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_PRE_OPENING_2_OFFSET);
     }
 
     /**
@@ -267,6 +327,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Indicates, if applicable, the opening time of 2 auction nd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeOpening2Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_OPENING_2_OFFSET);
+    }
+
+    /**
      * Indicates, if applicable, the closing time of 2 auction rd
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -275,6 +347,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
      */
     public TextView timeClosing2() {
         return timeClosing2View.wrap(buffer, offset + TIME_CLOSING_2_OFFSET);
+    }
+
+    /**
+     * Indicates, if applicable, the closing time of 2 auction rd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeClosing2Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_CLOSING_2_OFFSET);
     }
 
     /**
@@ -289,6 +373,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Indicates, if applicable, the pre-opening time of 3 auction rd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timePreOpening3Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_PRE_OPENING_3_OFFSET);
+    }
+
+    /**
      * Indicates, if applicable, the opening time of 3 auction rd
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -297,6 +393,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
      */
     public TextView timeOpening3() {
         return timeOpening3View.wrap(buffer, offset + TIME_OPENING_3_OFFSET);
+    }
+
+    /**
+     * Indicates, if applicable, the opening time of 3 auction rd
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeOpening3Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_OPENING_3_OFFSET);
     }
 
     /**
@@ -311,6 +419,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
     }
 
     /**
+     * Indicates, if applicable, the closing time of 3 auction
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long timeClosing3Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + TIME_CLOSING_3_OFFSET);
+    }
+
+    /**
      * Time of End of day inquiry / Late Monitoring
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -319,6 +439,18 @@ public final class SessionTimetableMessage extends Flyweight implements Message 
      */
     public TextView eodTime() {
         return eodTimeView.wrap(buffer, offset + EOD_TIME_OFFSET);
+    }
+
+    /**
+     * Time of End of day inquiry / Late Monitoring
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long eodTimeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + EOD_TIME_OFFSET);
     }
 
     @Override

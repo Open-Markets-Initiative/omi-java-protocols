@@ -39,7 +39,7 @@ public final class LppRangeMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #upperExecLimit()}: its raw integer is the value times ten to this power.
      */
-    public static final int UPPER_EXEC_LIMIT_DECIMALS = 6;
+    public static final int UPPER_EXEC_LIMIT_DECIMALS = 8;
 
     /**
      * Where {@link #lowerExecLimit()} starts, from the message's start.
@@ -49,7 +49,7 @@ public final class LppRangeMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #lowerExecLimit()}: its raw integer is the value times ten to this power.
      */
-    public static final int LOWER_EXEC_LIMIT_DECIMALS = 6;
+    public static final int LOWER_EXEC_LIMIT_DECIMALS = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

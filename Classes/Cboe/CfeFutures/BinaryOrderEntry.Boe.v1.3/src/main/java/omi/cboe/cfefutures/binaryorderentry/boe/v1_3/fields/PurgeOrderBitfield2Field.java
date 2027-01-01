@@ -45,20 +45,20 @@ public final class PurgeOrderBitfield2Field extends Field {
     }
 
     /**
-     * Purge Order Bitfield 2 Reserved 1
+     * Purge Order Bitfield 2 Symbol
      *
      * @return bit 0 of the container
      */
-    public boolean purgeOrderBitfield2Reserved1() {
+    public boolean purgeOrderBitfield2Symbol() {
         return (value & 1L) != 0L;
     }
 
     /**
-     * Purge Order Bitfield 2 Reserved 2
+     * Purge Order Bitfield 2 Symbol Sfx
      *
      * @return bit 1 of the container
      */
-    public boolean purgeOrderBitfield2Reserved2() {
+    public boolean purgeOrderBitfield2SymbolSfx() {
         return ((value >>> 1) & 1L) != 0L;
     }
 

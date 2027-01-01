@@ -1,8 +1,21 @@
 package omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.dispatch;
 
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.AddOrderExtendedMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.AddOrderLongMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.AddOrderShortMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.AuctionSummaryMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.AuctionUpdateMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.ExtendedAuctionSummaryMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.ExtendedAuctionUpdateMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.OrderCancelMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.OrderExecutedMessage;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.RetailPriceImprovementMessage;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.SymbolClearMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TimeReferenceMessage;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TradeBreakMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TradeExtendedMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TradeLongMessage;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TradeShortMessage;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_16.types.Message;
 import org.agrona.DirectBuffer;
@@ -17,9 +30,35 @@ public final class SequencedMessageDecoder {
 
     private final SymbolClearMessage symbolClearMessage = new SymbolClearMessage();
 
+    private final AddOrderShortMessage addOrderShortMessage = new AddOrderShortMessage();
+
+    private final AddOrderLongMessage addOrderLongMessage = new AddOrderLongMessage();
+
+    private final AddOrderExtendedMessage addOrderExtendedMessage = new AddOrderExtendedMessage();
+
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderCancelMessage orderCancelMessage = new OrderCancelMessage();
+
+    private final TimeReferenceMessage timeReferenceMessage = new TimeReferenceMessage();
+
+    private final TradeShortMessage tradeShortMessage = new TradeShortMessage();
+
+    private final TradeLongMessage tradeLongMessage = new TradeLongMessage();
+
+    private final TradeExtendedMessage tradeExtendedMessage = new TradeExtendedMessage();
+
     private final TradeBreakMessage tradeBreakMessage = new TradeBreakMessage();
 
     private final TradingStatusMessage tradingStatusMessage = new TradingStatusMessage();
+
+    private final AuctionUpdateMessage auctionUpdateMessage = new AuctionUpdateMessage();
+
+    private final ExtendedAuctionUpdateMessage extendedAuctionUpdateMessage = new ExtendedAuctionUpdateMessage();
+
+    private final AuctionSummaryMessage auctionSummaryMessage = new AuctionSummaryMessage();
+
+    private final ExtendedAuctionSummaryMessage extendedAuctionSummaryMessage = new ExtendedAuctionSummaryMessage();
 
     private final RetailPriceImprovementMessage retailPriceImprovementMessage = new RetailPriceImprovementMessage();
 
@@ -44,12 +83,51 @@ public final class SequencedMessageDecoder {
             case 's':
                 symbolClearMessage.wrap(buffer, offset, end);
                 return symbolClearMessage;
+            case 'A':
+                addOrderShortMessage.wrap(buffer, offset, end);
+                return addOrderShortMessage;
+            case 'd':
+                addOrderLongMessage.wrap(buffer, offset, end);
+                return addOrderLongMessage;
+            case '1':
+                addOrderExtendedMessage.wrap(buffer, offset, end);
+                return addOrderExtendedMessage;
+            case 'E':
+                orderExecutedMessage.wrap(buffer, offset, end);
+                return orderExecutedMessage;
+            case 'X':
+                orderCancelMessage.wrap(buffer, offset, end);
+                return orderCancelMessage;
+            case 'T':
+                timeReferenceMessage.wrap(buffer, offset, end);
+                return timeReferenceMessage;
+            case 'P':
+                tradeShortMessage.wrap(buffer, offset, end);
+                return tradeShortMessage;
+            case 'r':
+                tradeLongMessage.wrap(buffer, offset, end);
+                return tradeLongMessage;
+            case '2':
+                tradeExtendedMessage.wrap(buffer, offset, end);
+                return tradeExtendedMessage;
             case 'B':
                 tradeBreakMessage.wrap(buffer, offset, end);
                 return tradeBreakMessage;
             case 'H':
                 tradingStatusMessage.wrap(buffer, offset, end);
                 return tradingStatusMessage;
+            case 'I':
+                auctionUpdateMessage.wrap(buffer, offset, end);
+                return auctionUpdateMessage;
+            case '3':
+                extendedAuctionUpdateMessage.wrap(buffer, offset, end);
+                return extendedAuctionUpdateMessage;
+            case 'J':
+                auctionSummaryMessage.wrap(buffer, offset, end);
+                return auctionSummaryMessage;
+            case '4':
+                extendedAuctionSummaryMessage.wrap(buffer, offset, end);
+                return extendedAuctionSummaryMessage;
             case 'R':
                 retailPriceImprovementMessage.wrap(buffer, offset, end);
                 return retailPriceImprovementMessage;

@@ -152,6 +152,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the security symbol for the issue in the Nasdaq execution system.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * The display price of the new order
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS

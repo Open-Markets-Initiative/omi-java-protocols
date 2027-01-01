@@ -10,17 +10,17 @@ public enum RespondentType {
     /**
      * Respondents specified by requestor
      */
-    SPECIFIEDMARKETPARTICIPANTS((short) 2),
+    SPECIFIED_MARKET_PARTICIPANTS((short) 2),
 
     /**
      * Respondents specified by requestor and SmartRfQ processing
      */
-    SPECIFIEDAND_SMART_RF_QSELECTEDPARTICIPANTS((short) 100),
+    SPECIFIED_AND_SMART_RFQ_SELECTED_PARTICIPANTS((short) 100),
 
     /**
      * Respondents specified by SmartRfQ processing
      */
-    SMART_RF_QSELECTEDPARTICIPANTS((short) 101),
+    SMART_RFQ_SELECTED_PARTICIPANTS((short) 101),
 
     /**
      * No Value

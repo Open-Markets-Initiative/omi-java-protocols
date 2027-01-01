@@ -111,6 +111,18 @@ public final class LogonMessage extends Flyweight implements Message {
         return applveridView.wrap(buffer, offset + APPLVERID_OFFSET);
     }
 
+    /**
+     * Protocol version, in the format mm.nn, where mm is the major version number and nn is the minor version number, for example 0.30, 12.22
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applveridRaw() {
+        return Codec.getLongBE(buffer, offset + APPLVERID_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

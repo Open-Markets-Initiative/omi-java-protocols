@@ -178,6 +178,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feedSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
      * OSI Root right padded with spaces.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -186,6 +198,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
      */
     public TextView osiRoot() {
         return osiRootView.wrap(buffer, offset + OSI_ROOT_OFFSET);
+    }
+
+    /**
+     * OSI Root right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long osiRootRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OSI_ROOT_OFFSET);
     }
 
     /**
@@ -200,6 +224,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
     }
 
     /**
+     * Two digit year
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long yearRaw() {
+        return (Codec.getShortBE(buffer, offset + YEAR_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Two digit month
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -211,6 +247,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
     }
 
     /**
+     * Two digit month
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long monthRaw() {
+        return (Codec.getShortBE(buffer, offset + MONTH_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Two digit day
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -219,6 +267,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
      */
     public TextView day() {
         return dayView.wrap(buffer, offset + DAY_OFFSET);
+    }
+
+    /**
+     * Two digit day
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long dayRaw() {
+        return (Codec.getShortBE(buffer, offset + DAY_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -251,6 +311,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
     }
 
     /**
+     * Dollar strike (if not percentage) left padded with zero. If percentage, field is space padded.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long dollarStrikeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + DOLLAR_STRIKE_OFFSET);
+    }
+
+    /**
      * Decimal strike (if not percentage) left padded with zero. If percentage, field is space padded.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -259,6 +331,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
      */
     public TextView decimalStrike() {
         return decimalStrikeView.wrap(buffer, offset + DECIMAL_STRIKE_OFFSET);
+    }
+
+    /**
+     * Decimal strike (if not percentage) left padded with zero. If percentage, field is space padded.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long decimalStrikeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + DECIMAL_STRIKE_OFFSET);
     }
 
     /**
@@ -288,6 +372,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
      */
     public TextView underlying() {
         return underlyingView.wrap(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    /**
+     * Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingRaw() {
+        return Codec.getLongBE(buffer, offset + UNDERLYING_OFFSET);
     }
 
     /**
@@ -347,6 +443,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
     }
 
     /**
+     * Two digit observation day of month. Valid only for Asian and Cliquet options, otherwise space padded.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long observationDayRaw() {
+        return (Codec.getShortBE(buffer, offset + OBSERVATION_DAY_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Return cap percentage (implied 2 decimal places). Valid only for Cliquet, otherwise zero.
      *
      * @return the value
@@ -364,6 +472,18 @@ public final class FlexInstrumentDefinitionMessage extends Flyweight implements 
      */
     public TextView creationDay() {
         return creationDayView.wrap(buffer, offset + CREATION_DAY_OFFSET);
+    }
+
+    /**
+     * Two digit creation day of the month. Valid only for Cliquet, otherwise space padded.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long creationDayRaw() {
+        return (Codec.getShortBE(buffer, offset + CREATION_DAY_OFFSET) & 0xFFFFL);
     }
 
     /**

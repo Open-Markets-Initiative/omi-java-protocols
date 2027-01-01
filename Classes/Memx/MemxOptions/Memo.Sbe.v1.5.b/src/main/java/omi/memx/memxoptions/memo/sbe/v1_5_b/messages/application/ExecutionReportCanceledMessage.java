@@ -61,7 +61,7 @@ public final class ExecutionReportCanceledMessage implements Message {
     private final ListSeqNoField listSeqNo = new ListSeqNoField();
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer.
      */
     private final OrigclordidOptionalField origclordidOptional = new OrigclordidOptionalField();
 
@@ -147,7 +147,7 @@ public final class ExecutionReportCanceledMessage implements Message {
     }
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer.
      *
      * @return the OrigclordidOptional field
      */

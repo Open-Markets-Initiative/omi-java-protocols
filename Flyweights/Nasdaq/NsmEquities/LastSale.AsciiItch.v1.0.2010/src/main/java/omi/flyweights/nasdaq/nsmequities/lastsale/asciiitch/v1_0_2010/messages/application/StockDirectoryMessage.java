@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.messages.
 
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.enums.FinancialStatusIndicator;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.enums.MarketCategory;
+import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.types.Message;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_0_2010.types.TextView;
@@ -70,6 +71,18 @@ public final class StockDirectoryMessage extends Flyweight implements Message {
      */
     public TextView issueSymbol() {
         return issueSymbolView.wrap(buffer, offset + ISSUE_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the NASDAQ-assigned issue symbol of the security for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ISSUE_SYMBOL_OFFSET);
     }
 
     /**

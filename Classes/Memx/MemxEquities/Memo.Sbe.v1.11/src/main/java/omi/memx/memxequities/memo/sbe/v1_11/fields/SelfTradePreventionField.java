@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_11.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_11.types.PrintOptions;
 
 /**
- * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+ * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
  */
 public final class SelfTradePreventionField extends Field {
 

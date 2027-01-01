@@ -3,11 +3,16 @@ package omi.box.boxoptions.solaorderentry.sail.v2_25.enums;
 import java.util.Optional;
 
 /**
- * Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a 'Directed/Routed Order' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill &amp; Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+ * Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a 'Directed/Routed Order' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill &amp; Kill)
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum Status {
+
+    /**
+     * Order Put In The Order Book Having Possibly Been Partially Executed
+     */
+    ORDER_PUT_IN_THE_ORDER_BOOK_HAVING_POSSIBLY_BEEN_PARTIALLY_EXECUTED(' ', "Order Put In The Order Book Having Possibly Been Partially Executed"),
 
     /**
      * Order Cancelled By The Trader Or At The End Of The Exposition Phase
@@ -85,9 +90,9 @@ public enum Status {
     CANCEL_PENDING('W', "Cancel Pending"),
 
     /**
-     * Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide
+     * Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill
      */
-    ORDER_EXECUTED_IN_FULL_OR_PARTIALLY_AND_THE_REMAINING_PART_COULD_NOT_BE_PUT_IN_THE_ORDER_BOOK_FILL_KILL_THE_GUIDE_STATES_NO_WIDTH_FOR_THIS_TYPE_ONE_CHARACTER_IS_INFERRED_FROM_THE_VALUES_IT_STATES_EACH_OF_WHICH_IS_ONE_CHARACTER_WIDE('X', "Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide");
+    ORDER_EXECUTED_IN_FULL_OR_PARTIALLY_AND_THE_REMAINING_PART_COULD_NOT_BE_PUT_IN_THE_ORDER_BOOK_FILL_KILL('X', "Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill");
 
     private final char wire;
 
@@ -124,6 +129,7 @@ public enum Status {
      */
     public static Optional<Status> fromWire(char wire) {
         return switch (wire) {
+            case ' ' -> Optional.of(ORDER_PUT_IN_THE_ORDER_BOOK_HAVING_POSSIBLY_BEEN_PARTIALLY_EXECUTED);
             case 'A' -> Optional.of(ORDER_CANCELLED_BY_THE_TRADER_OR_AT_THE_END_OF_THE_EXPOSITION_PHASE);
             case 'B' -> Optional.of(ORDER_HAS_BEEN_ELIMINATED_BY_THE_TRADING_SYSTEM_DUE_TO_INVALID_OUT_OF_LIMITS_PRICE);
             case 'D' -> Optional.of(THE_ORDER_IS_A_DIRECTED_ROUTED_ORDER_AND_HAS_BEEN_RECEIVED_BY_EXECUTING_PARTICIPANT);
@@ -139,7 +145,7 @@ public enum Status {
             case 'R' -> Optional.of(ORDER_IS_ELIMINATED_DUE_TO_TRADING_RESTRICTION);
             case 'T' -> Optional.of(ELIMINATED_DUE_TO_TRADE_LIMIT_EXCEEDED);
             case 'W' -> Optional.of(CANCEL_PENDING);
-            case 'X' -> Optional.of(ORDER_EXECUTED_IN_FULL_OR_PARTIALLY_AND_THE_REMAINING_PART_COULD_NOT_BE_PUT_IN_THE_ORDER_BOOK_FILL_KILL_THE_GUIDE_STATES_NO_WIDTH_FOR_THIS_TYPE_ONE_CHARACTER_IS_INFERRED_FROM_THE_VALUES_IT_STATES_EACH_OF_WHICH_IS_ONE_CHARACTER_WIDE);
+            case 'X' -> Optional.of(ORDER_EXECUTED_IN_FULL_OR_PARTIALLY_AND_THE_REMAINING_PART_COULD_NOT_BE_PUT_IN_THE_ORDER_BOOK_FILL_KILL);
             default -> Optional.empty();
         };
     }

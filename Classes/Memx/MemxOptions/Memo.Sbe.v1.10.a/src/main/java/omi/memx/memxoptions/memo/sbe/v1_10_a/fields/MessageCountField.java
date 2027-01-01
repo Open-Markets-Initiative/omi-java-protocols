@@ -9,14 +9,14 @@ import omi.memx.memxoptions.memo.sbe.v1_10_a.types.PrintOptions;
 /**
  * The number of messages which were sent in the replay
  *
- * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
+ * <p>An unsigned 32-bit big-endian integer, widened to long.</p>
  */
 public final class MessageCountField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 4;
 
     /**
      * This field's declared name.
@@ -32,8 +32,6 @@ public final class MessageCountField extends Field {
 
     /**
      * Returns the decoded value.
-     *
-     * <p>This field is 64 bits wide and unsigned, and Java has no wider type to widen into, so the returned {@code long} carries the raw bit pattern: a value above {@link Long#MAX_VALUE} reads as negative. Compare it with {@link Long#compareUnsigned} and format it with {@link Long#toUnsignedString}. Widths of one to seven bytes return the mathematical value and need none of this.</p>
      *
      * @return the decoded value, zero when the field has not decoded
      */
@@ -98,7 +96,7 @@ public final class MessageCountField extends Field {
             return;
         }
 
-        builder.append(Long.toUnsignedString(value));
+        builder.append(value);
     }
 
     @Override

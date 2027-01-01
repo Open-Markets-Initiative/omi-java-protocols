@@ -267,6 +267,18 @@ public final class NewOrderIcebergMessage extends Flyweight implements Message {
         return accountView.wrap(buffer, offset + ACCOUNT_OFFSET);
     }
 
+    /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

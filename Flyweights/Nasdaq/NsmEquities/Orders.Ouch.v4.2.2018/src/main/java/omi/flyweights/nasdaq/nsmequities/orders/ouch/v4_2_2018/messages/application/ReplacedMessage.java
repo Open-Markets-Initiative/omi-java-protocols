@@ -204,6 +204,18 @@ public final class ReplacedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Stock Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * The price of the order. Please refer to the section in Data Types for more clarification.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -239,6 +251,18 @@ public final class ReplacedMessage extends Flyweight implements Message {
      */
     public TextView firm() {
         return firmView.wrap(buffer, offset + FIRM_OFFSET);
+    }
+
+    /**
+     * This field should contain all caps. Firm Identifier for the order entry firm. One logical OUCH Account can potentially enter orders for multiple firms in a Service Bureau configuration. If this field is blank-filled, the default firm for the OUCH Account will be used.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

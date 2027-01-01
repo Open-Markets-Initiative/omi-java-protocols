@@ -1,5 +1,6 @@
 package omi.flyweights.jpx.fseequities.standard.flex.v19_5.messages.application;
 
+import omi.flyweights.jpx.fseequities.standard.flex.v19_5.types.Codec;
 import omi.flyweights.jpx.fseequities.standard.flex.v19_5.types.Flyweight;
 import omi.flyweights.jpx.fseequities.standard.flex.v19_5.types.Message;
 import omi.flyweights.jpx.fseequities.standard.flex.v19_5.types.TextView;
@@ -58,6 +59,18 @@ public final class UpdateNoMessage extends Flyweight implements Message {
      */
     public TextView updateNo() {
         return updateNoView.wrap(buffer, offset + UPDATE_NO_OFFSET);
+    }
+
+    /**
+     * Indicates the update number. Larger update number indicates newer data.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long updateNoRaw() {
+        return Codec.getLongBE(buffer, offset + UPDATE_NO_OFFSET);
     }
 
     @Override

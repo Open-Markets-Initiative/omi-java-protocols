@@ -9,6 +9,7 @@ import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ConfirmConnectionMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ConnectionConfirmedMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ErrorReportMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FinalSequentialNumberNotificationForGroupMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexBulletinReportMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexBulletinRequestMessage;
@@ -18,6 +19,16 @@ import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.LogonNoticeMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.LogoutConfirmedMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.LogoutMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.OrderInputLongFormatMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.OrderInputMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.OrderStatusReportLongFormatMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.OrderStatusReportMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.PriceInquiryInputLongFormatMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.PriceInquiryInputMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.PriceInquiryReplyLongFormatMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.PriceInquiryReplyMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.QuoteInputLongFormatMessage;
+import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.QuoteInputMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.RequestForSupplementaryFlexGroupReportMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.RequestLogonMessage;
 import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ResendReportConfirmedMessage;
@@ -35,7 +46,7 @@ import omi.taifex.taifexderivatives.orderentry.tmp.v2_18_7.types.Message;
 /**
  * Selects the message a Payload branch holds by its Message Type.
  *
- * <p>Messages it may select that this library does not decode: OrderInputMessage, OrderInputLongFormatMessage, OrderStatusReportMessage, OrderStatusReportLongFormatMessage, PriceInquiryInputMessage, PriceInquiryInputLongFormatMessage, PriceInquiryReplyMessage, PriceInquiryReplyLongFormatMessage, QuoteInputMessage, QuoteInputLongFormatMessage, ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage, FlexOrderInputSingleMessage, FlexPriceInquiryInputMessage, FlexQuoteInputMessage, FlexOrderStatusReportMessage, FlexPriceInquiryReplyMessage.</p>
+ * <p>Messages it may select that this library does not decode: FlexOrderInputSingleMessage, FlexPriceInquiryInputMessage, FlexQuoteInputMessage, FlexOrderStatusReportMessage, FlexPriceInquiryReplyMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -83,10 +94,32 @@ public final class PayloadDispatch {
             message = new TradeSessionStatusRequestMessage();
         } else if (messageType == 112L) {
             message = new TradeSessionStatusReportMessage();
+        } else if (messageType == 101L) {
+            message = new OrderInputMessage();
+        } else if (messageType == 131L) {
+            message = new OrderInputLongFormatMessage();
+        } else if (messageType == 102L) {
+            message = new OrderStatusReportMessage();
+        } else if (messageType == 132L) {
+            message = new OrderStatusReportLongFormatMessage();
         } else if (messageType == 103L) {
             message = new ErrorReportMessage();
+        } else if (messageType == 107L) {
+            message = new PriceInquiryInputMessage();
+        } else if (messageType == 137L) {
+            message = new PriceInquiryInputLongFormatMessage();
+        } else if (messageType == 108L) {
+            message = new PriceInquiryReplyMessage();
+        } else if (messageType == 138L) {
+            message = new PriceInquiryReplyLongFormatMessage();
+        } else if (messageType == 109L) {
+            message = new QuoteInputMessage();
+        } else if (messageType == 139L) {
+            message = new QuoteInputLongFormatMessage();
         } else if (messageType == 122L) {
             message = new CondensedVersionOrderStatusReportMessage();
+        } else if (messageType == 106L) {
+            message = new ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage();
         } else if (messageType == 113L) {
             message = new BulletinRequestMessage();
         } else if (messageType == 114L) {

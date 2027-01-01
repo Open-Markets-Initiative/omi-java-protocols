@@ -1,12 +1,15 @@
 package omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.dispatch;
 
-import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.LoginResponseMessage;
-import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.RecoveryRequestMessage;
-import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.RecoveryResponseMessage;
-import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.ReplayAndRecoveryCompleteMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.InstrumentDirectoryExtendedMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.InstrumentStatusMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.MifidIiTradeMessage;
 import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.StatisticsSnapshotMessage;
 import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.application.SystemEventMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.session.RecoveryRequestMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.session.RecoveryResponseMessage;
+import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.lse24.mifid2posttraderecovery.gtp.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -29,6 +32,12 @@ public final class PayloadDecoder {
     private final ReplayAndRecoveryCompleteMessage replayAndRecoveryCompleteMessage = new ReplayAndRecoveryCompleteMessage();
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
+    private final MifidIiTradeMessage mifidIiTradeMessage = new MifidIiTradeMessage();
+
+    private final InstrumentDirectoryExtendedMessage instrumentDirectoryExtendedMessage = new InstrumentDirectoryExtendedMessage();
 
     private final StatisticsSnapshotMessage statisticsSnapshotMessage = new StatisticsSnapshotMessage();
 
@@ -72,6 +81,18 @@ public final class PayloadDecoder {
         if (messageType == 83L) {
             systemEventMessage.wrap(buffer, offset, end);
             return systemEventMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
+        if (messageType == 81L) {
+            mifidIiTradeMessage.wrap(buffer, offset, end);
+            return mifidIiTradeMessage;
+        }
+        if (messageType == 82L) {
+            instrumentDirectoryExtendedMessage.wrap(buffer, offset, end);
+            return instrumentDirectoryExtendedMessage;
         }
         if (messageType == 107L) {
             statisticsSnapshotMessage.wrap(buffer, offset, end);

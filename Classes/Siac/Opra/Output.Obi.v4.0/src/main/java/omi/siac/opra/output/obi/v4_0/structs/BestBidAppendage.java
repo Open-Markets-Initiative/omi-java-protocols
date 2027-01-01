@@ -36,7 +36,7 @@ public final class BestBidAppendage implements GroupEntry {
     private final ParticipantIdField participantId = new ParticipantIdField();
 
     /**
-     * The Bid Size identifies the number of contracts being bought for an option at the Bid Price.
+     * The following Denominator Codes are used for all Denominator Code fields. These are Best Bid Price Denominator Code, Best Offer Price Denominator Code, Index Value Denominator Code, Premium Price Denominator Code, Strike Price Denominator Code, and Underlying Price Denominator Code.
      */
     private final DenominatorCodeField denominatorCode = new DenominatorCodeField();
 
@@ -69,7 +69,7 @@ public final class BestBidAppendage implements GroupEntry {
     }
 
     /**
-     * The Bid Size identifies the number of contracts being bought for an option at the Bid Price.
+     * The following Denominator Codes are used for all Denominator Code fields. These are Best Bid Price Denominator Code, Best Offer Price Denominator Code, Index Value Denominator Code, Premium Price Denominator Code, Strike Price Denominator Code, and Underlying Price Denominator Code.
      *
      * @return the DenominatorCode field
      */

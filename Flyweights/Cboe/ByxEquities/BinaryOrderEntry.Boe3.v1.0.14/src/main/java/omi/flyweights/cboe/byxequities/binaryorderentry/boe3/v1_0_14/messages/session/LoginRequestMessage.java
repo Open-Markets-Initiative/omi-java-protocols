@@ -3,6 +3,7 @@ package omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.messages.s
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.enums.ReplayInstruction;
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.groups.UnitSequenceEntry;
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.groups.UnitSequenceList;
+import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.types.Codec;
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.types.Flyweight;
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.types.Message;
 import omi.flyweights.cboe.byxequities.binaryorderentry.boe3.v1_0_14.types.TextView;
@@ -106,6 +107,18 @@ public final class LoginRequestMessage extends Flyweight implements Message {
     }
 
     /**
+     * Session Id as supplied by CFE
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SESSION_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Session Sub Id as supplied by CFE
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -114,6 +127,18 @@ public final class LoginRequestMessage extends Flyweight implements Message {
      */
     public TextView sessionSubId() {
         return sessionSubIdView.wrap(buffer, offset + SESSION_SUB_ID_OFFSET);
+    }
+
+    /**
+     * Session Sub Id as supplied by CFE
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SESSION_SUB_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

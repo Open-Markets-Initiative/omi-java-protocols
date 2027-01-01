@@ -5,16 +5,11 @@ import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.AddOrderIncremen
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.AnalyticsMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.InstrumentStatusMessage;
-import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.LoginResponseMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.MiFidIiTradeCrossMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.MifidIiTradeMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderBookClearMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderDeleteMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderModifyMessage;
-import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayRequestMessage;
-import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayResponseMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.StatisticsMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.StatisticsUpdateMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.SystemEventMessage;
@@ -22,6 +17,11 @@ import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.TopOfBookMessage
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeCrossMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeSummaryMessage;
+import omi.lseg.turquoise.replay.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.lseg.turquoise.replay.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayRequestMessage;
+import omi.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayResponseMessage;
 import omi.lseg.turquoise.replay.gtp.v24_4.types.Message;
 
 /**

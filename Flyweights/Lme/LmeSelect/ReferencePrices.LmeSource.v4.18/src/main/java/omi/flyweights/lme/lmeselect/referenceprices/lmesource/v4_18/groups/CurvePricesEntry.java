@@ -3,6 +3,7 @@ package omi.flyweights.lme.lmeselect.referenceprices.lmesource.v4_18.groups;
 import omi.flyweights.lme.lmeselect.referenceprices.lmesource.v4_18.types.Codec;
 import omi.flyweights.lme.lmeselect.referenceprices.lmesource.v4_18.types.Flyweight;
 import omi.flyweights.lme.lmeselect.referenceprices.lmesource.v4_18.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Curve Prices.
@@ -67,6 +68,28 @@ public final class CurvePricesEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * A reference price, in implicit six decimal place format. For an Average represents the mean of bid ask averages.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -96,6 +119,18 @@ public final class CurvePricesEntry extends Flyweight {
     }
 
     /**
+     * The label representing date1. Not applicable for all dates.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long promptDateLabel1Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROMPT_DATE_LABEL_1_OFFSET);
+    }
+
+    /**
      * The date to which the price relates, as YYYYMMDD. For a spread this is the second leg. Null if not applicable.
      *
      * @return the value
@@ -113,6 +148,18 @@ public final class CurvePricesEntry extends Flyweight {
      */
     public TextView promptDateLabel2() {
         return promptDateLabel2View.wrap(buffer, offset + PROMPT_DATE_LABEL_2_OFFSET);
+    }
+
+    /**
+     * The label representing date2. For a spread the date label associated with the second leg, if there is one. Not applicable for all dates.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long promptDateLabel2Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROMPT_DATE_LABEL_2_OFFSET);
     }
 
     /**

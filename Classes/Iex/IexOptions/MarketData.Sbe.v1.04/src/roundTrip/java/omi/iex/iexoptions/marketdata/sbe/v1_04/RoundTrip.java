@@ -7,7 +7,6 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.AddOrderCust
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.AddOrderNonCustomerMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeepTradeBreakMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeleteOrderMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.HeartbeatMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.InstrumentClearMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventCancelMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventExecutionMessage;
@@ -20,8 +19,6 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.QuoteUpdateC
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.QuoteUpdateNoCustomerInterestMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionRequestMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionResponseMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SequenceNumberResetMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SessionShutdownMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SnapshotHeaderMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SymbolMappingMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.TopsTradeBreakMessage;
@@ -47,7 +44,6 @@ public final class RoundTrip {
         check(AddOrderNonCustomerMessage::new);
         check(DeepTradeBreakMessage::new);
         check(DeleteOrderMessage::new);
-        check(HeartbeatMessage::new);
         check(InstrumentClearMessage::new);
         check(LiquidityEventCancelMessage::new);
         check(LiquidityEventExecutionMessage::new);
@@ -60,8 +56,6 @@ public final class RoundTrip {
         check(QuoteUpdateNoCustomerInterestMessage::new);
         check(RetransmissionRequestMessage::new);
         check(RetransmissionResponseMessage::new);
-        check(SequenceNumberResetMessage::new);
-        check(SessionShutdownMessage::new);
         check(SnapshotHeaderMessage::new);
         check(SymbolMappingMessage::new);
         check(TopsTradeBreakMessage::new);

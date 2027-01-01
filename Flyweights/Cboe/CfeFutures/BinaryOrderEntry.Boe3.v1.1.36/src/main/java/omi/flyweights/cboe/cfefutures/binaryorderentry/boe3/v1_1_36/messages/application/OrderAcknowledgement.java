@@ -352,6 +352,18 @@ public final class OrderAcknowledgement extends Flyweight implements Message {
     }
 
     /**
+     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Capacity
      *
      * @return the value, or null when the protocol declares none for {@link #capacityRaw()}
@@ -392,6 +404,18 @@ public final class OrderAcknowledgement extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Supplemental identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -400,6 +424,18 @@ public final class OrderAcknowledgement extends Flyweight implements Message {
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Supplemental identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -620,6 +656,18 @@ public final class OrderAcknowledgement extends Flyweight implements Message {
      */
     public TextView frequentTraderId() {
         return frequentTraderIdView.wrap(buffer, offset + FREQUENT_TRADER_ID_OFFSET);
+    }
+
+    /**
+     * Supplemental customer identifier used for billing related programs
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long frequentTraderIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FREQUENT_TRADER_ID_OFFSET);
     }
 
     /**

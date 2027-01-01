@@ -70,6 +70,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TickValueField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingSymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.BlockDetailsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ClearedAlias;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HomeExchange;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HubAlias;
@@ -77,8 +78,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.structs.HubName;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PhysicalCode;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PriceDenomination;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PriceUnit;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionReportMessageNoBlockDetailsGroups;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionReportMessageNoSecurityAltIDGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityAltIdGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDesc;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityExchange;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityId;
@@ -423,12 +423,12 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * noBlockDetails Block
      */
-    private final SecurityDefinitionReportMessageNoBlockDetailsGroups securityDefinitionReportMessageNoBlockDetailsGroups = new SecurityDefinitionReportMessageNoBlockDetailsGroups();
+    private final BlockDetailsGroups blockDetailsGroups = new BlockDetailsGroups();
 
     /**
      * noSecurityAltID Block
      */
-    private final SecurityDefinitionReportMessageNoSecurityAltIDGroups securityDefinitionReportMessageNoSecurityAltIDGroups = new SecurityDefinitionReportMessageNoSecurityAltIDGroups();
+    private final SecurityAltIdGroups securityAltIdGroups = new SecurityAltIdGroups();
 
     /**
      * securityID data struct
@@ -1069,19 +1069,19 @@ public final class SecurityDefinitionReportMessage implements Message {
     /**
      * noBlockDetails Block
      *
-     * @return the SecurityDefinitionReportMessageNoBlockDetailsGroups record
+     * @return the BlockDetailsGroups record
      */
-    public SecurityDefinitionReportMessageNoBlockDetailsGroups securityDefinitionReportMessageNoBlockDetailsGroups() {
-        return securityDefinitionReportMessageNoBlockDetailsGroups;
+    public BlockDetailsGroups blockDetailsGroups() {
+        return blockDetailsGroups;
     }
 
     /**
      * noSecurityAltID Block
      *
-     * @return the SecurityDefinitionReportMessageNoSecurityAltIDGroups record
+     * @return the SecurityAltIdGroups record
      */
-    public SecurityDefinitionReportMessageNoSecurityAltIDGroups securityDefinitionReportMessageNoSecurityAltIDGroups() {
-        return securityDefinitionReportMessageNoSecurityAltIDGroups;
+    public SecurityAltIdGroups securityAltIdGroups() {
+        return securityAltIdGroups;
     }
 
     /**
@@ -1199,7 +1199,7 @@ public final class SecurityDefinitionReportMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionReportMessageNoBlockDetailsGroups.byteLength() - SecurityDefinitionReportMessageNoBlockDetailsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionReportMessageNoSecurityAltIDGroups.byteLength() - SecurityDefinitionReportMessageNoSecurityAltIDGroups.MINIMUM_BYTE_LENGTH + securityId.byteLength() - SecurityId.MINIMUM_BYTE_LENGTH + unitOfMeasure.byteLength() - UnitOfMeasure.MINIMUM_BYTE_LENGTH + priceDenomination.byteLength() - PriceDenomination.MINIMUM_BYTE_LENGTH + clearedAlias.byteLength() - ClearedAlias.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + priceUnit.byteLength() - PriceUnit.MINIMUM_BYTE_LENGTH + stripName.byteLength() - StripName.MINIMUM_BYTE_LENGTH + hubName.byteLength() - HubName.MINIMUM_BYTE_LENGTH + hubAlias.byteLength() - HubAlias.MINIMUM_BYTE_LENGTH + securityExchange.byteLength() - SecurityExchange.MINIMUM_BYTE_LENGTH + physicalCode.byteLength() - PhysicalCode.MINIMUM_BYTE_LENGTH + homeExchange.byteLength() - HomeExchange.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + blockDetailsGroups.byteLength() - BlockDetailsGroups.MINIMUM_BYTE_LENGTH + securityAltIdGroups.byteLength() - SecurityAltIdGroups.MINIMUM_BYTE_LENGTH + securityId.byteLength() - SecurityId.MINIMUM_BYTE_LENGTH + unitOfMeasure.byteLength() - UnitOfMeasure.MINIMUM_BYTE_LENGTH + priceDenomination.byteLength() - PriceDenomination.MINIMUM_BYTE_LENGTH + clearedAlias.byteLength() - ClearedAlias.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + priceUnit.byteLength() - PriceUnit.MINIMUM_BYTE_LENGTH + stripName.byteLength() - StripName.MINIMUM_BYTE_LENGTH + hubName.byteLength() - HubName.MINIMUM_BYTE_LENGTH + hubAlias.byteLength() - HubAlias.MINIMUM_BYTE_LENGTH + securityExchange.byteLength() - SecurityExchange.MINIMUM_BYTE_LENGTH + physicalCode.byteLength() - PhysicalCode.MINIMUM_BYTE_LENGTH + homeExchange.byteLength() - HomeExchange.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1491,17 +1491,17 @@ public final class SecurityDefinitionReportMessage implements Message {
             return false;
         }
         cursor += NonCommoditizedMarketField.BYTE_LENGTH;
-        if (!securityDefinitionReportMessageNoBlockDetailsGroups.parseFrom(data, cursor, end - 28)) {
+        if (!blockDetailsGroups.parseFrom(data, cursor, end - 28)) {
             return false;
         }
-        cursor += securityDefinitionReportMessageNoBlockDetailsGroups.byteLength();
+        cursor += blockDetailsGroups.byteLength();
         if (end - cursor < 28) {
             return false;
         }
-        if (!securityDefinitionReportMessageNoSecurityAltIDGroups.parseFrom(data, cursor, end - 24)) {
+        if (!securityAltIdGroups.parseFrom(data, cursor, end - 24)) {
             return false;
         }
-        cursor += securityDefinitionReportMessageNoSecurityAltIDGroups.byteLength();
+        cursor += securityAltIdGroups.byteLength();
         if (end - cursor < 24) {
             return false;
         }
@@ -1657,8 +1657,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         cursor = refSprdProductId.encode(data, cursor);
         cursor = marketTransparencyType.encode(data, cursor);
         cursor = nonCommoditizedMarket.encode(data, cursor);
-        cursor = securityDefinitionReportMessageNoBlockDetailsGroups.encode(data, cursor);
-        cursor = securityDefinitionReportMessageNoSecurityAltIDGroups.encode(data, cursor);
+        cursor = blockDetailsGroups.encode(data, cursor);
+        cursor = securityAltIdGroups.encode(data, cursor);
         cursor = securityId.encode(data, cursor);
         cursor = unitOfMeasure.encode(data, cursor);
         cursor = priceDenomination.encode(data, cursor);
@@ -1686,8 +1686,8 @@ public final class SecurityDefinitionReportMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionReportMessageNoBlockDetailsGroups.clear();
-        securityDefinitionReportMessageNoSecurityAltIDGroups.clear();
+        blockDetailsGroups.clear();
+        securityAltIdGroups.clear();
         securityId.clear();
         unitOfMeasure.clear();
         priceDenomination.clear();
@@ -1719,10 +1719,10 @@ public final class SecurityDefinitionReportMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionReportMessageNoBlockDetailsGroups.isRecognized()) {
+        if (!blockDetailsGroups.isRecognized()) {
             return false;
         }
-        return securityDefinitionReportMessageNoSecurityAltIDGroups.isRecognized();
+        return securityAltIdGroups.isRecognized();
     }
 
     @Override
@@ -1735,10 +1735,10 @@ public final class SecurityDefinitionReportMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionReportMessageNoBlockDetailsGroups.isValid()) {
+        if (!blockDetailsGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionReportMessageNoSecurityAltIDGroups.isValid()) {
+        if (!securityAltIdGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1953,11 +1953,11 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!nonCommoditizedMarket.isDecoded()) {
             return Optional.of(nonCommoditizedMarket);
         }
-        if (!securityDefinitionReportMessageNoBlockDetailsGroups.isDecoded()) {
-            return securityDefinitionReportMessageNoBlockDetailsGroups.failedAt();
+        if (!blockDetailsGroups.isDecoded()) {
+            return blockDetailsGroups.failedAt();
         }
-        if (!securityDefinitionReportMessageNoSecurityAltIDGroups.isDecoded()) {
-            return securityDefinitionReportMessageNoSecurityAltIDGroups.failedAt();
+        if (!securityAltIdGroups.isDecoded()) {
+            return securityAltIdGroups.failedAt();
         }
         if (!securityId.isDecoded()) {
             return securityId.failedAt();
@@ -2084,8 +2084,8 @@ public final class SecurityDefinitionReportMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionReportMessageNoBlockDetailsGroups.diffFields(message.securityDefinitionReportMessageNoBlockDetailsGroups));
-        changed.addAll(securityDefinitionReportMessageNoSecurityAltIDGroups.diffFields(message.securityDefinitionReportMessageNoSecurityAltIDGroups));
+        changed.addAll(blockDetailsGroups.diffFields(message.blockDetailsGroups));
+        changed.addAll(securityAltIdGroups.diffFields(message.securityAltIdGroups));
         return changed;
     }
 
@@ -2120,9 +2120,9 @@ public final class SecurityDefinitionReportMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionReportMessageNoBlockDetailsGroups.toFormattedString(builder, options);
+            blockDetailsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionReportMessageNoSecurityAltIDGroups.toFormattedString(builder, options);
+            securityAltIdGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -2134,8 +2134,8 @@ public final class SecurityDefinitionReportMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionReportMessageNoBlockDetailsGroups.toFormattedString(builder, nested);
-        securityDefinitionReportMessageNoSecurityAltIDGroups.toFormattedString(builder, nested);
+        blockDetailsGroups.toFormattedString(builder, nested);
+        securityAltIdGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -2151,11 +2151,11 @@ public final class SecurityDefinitionReportMessage implements Message {
         if (!(other instanceof SecurityDefinitionReportMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionReportMessageNoBlockDetailsGroups.equals(message.securityDefinitionReportMessageNoBlockDetailsGroups) && securityDefinitionReportMessageNoSecurityAltIDGroups.equals(message.securityDefinitionReportMessageNoSecurityAltIDGroups);
+        return fields.equals(message.fields) && blockDetailsGroups.equals(message.blockDetailsGroups) && securityAltIdGroups.equals(message.securityAltIdGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionReportMessageNoBlockDetailsGroups, securityDefinitionReportMessageNoSecurityAltIDGroups);
+        return Objects.hash(fields, blockDetailsGroups, securityAltIdGroups);
     }
 }

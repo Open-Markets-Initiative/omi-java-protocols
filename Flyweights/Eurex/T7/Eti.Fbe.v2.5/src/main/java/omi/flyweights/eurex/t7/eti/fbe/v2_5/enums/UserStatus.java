@@ -10,12 +10,12 @@ public enum UserStatus {
     /**
      * Admission to trading suspended
      */
-    USERSTOPPED((short) 10),
+    USER_STOPPED((short) 10),
 
     /**
      * Suspension revoked
      */
-    USERRELEASED((short) 11),
+    USER_RELEASED((short) 11),
 
     /**
      * No Value

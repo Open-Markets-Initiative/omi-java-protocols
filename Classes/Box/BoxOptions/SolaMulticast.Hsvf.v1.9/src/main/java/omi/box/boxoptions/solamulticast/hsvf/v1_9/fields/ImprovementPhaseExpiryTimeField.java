@@ -12,7 +12,7 @@ import omi.box.boxoptions.solamulticast.hsvf.v1_9.types.PrintOptions;
 /**
  * Indicates the expiry time of the Improvement Phase (value is in HHMMSSCC)
  *
- * <p>A time of day spelled in 8 ASCII characters as HHMMSSMM. The bytes re-encode as they arrived.</p>
+ * <p>A time of day spelled in 8 ASCII characters as HHMMSScc. The bytes re-encode as they arrived.</p>
  */
 public final class ImprovementPhaseExpiryTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class ImprovementPhaseExpiryTimeField extends Field {
     /**
      * The format the time of day is spelled in.
      */
-    public static final String TOKEN = "HHMMSSMM";
+    public static final String TOKEN = "HHMMSScc";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

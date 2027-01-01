@@ -57,7 +57,7 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
     public static final int CL_ORD_ID_OFFSET = 26;
 
     /**
-     * Where {@link #marketTypeIDOptional()} starts, from the message's start.
+     * Where {@link #marketTypeIdOptional()} starts, from the message's start.
      */
     public static final int MARKET_TYPE_ID_OPTIONAL_OFFSET = 34;
 
@@ -82,13 +82,13 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
     public static final int TIME_IN_FORCE_OPTIONAL_OFFSET = 47;
 
     /**
-     * Where {@link #onBehalfOfSubIDOptional()} starts, from the message's start.
+     * Where {@link #onBehalfOfSubIdOptional()} starts, from the message's start.
      */
     public static final int ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET = 48;
 
     private final TextView originatorUserIdView = new TextView(20, (byte) '\u0000', false, true);
 
-    private final TextView onBehalfOfSubIDOptionalView = new TextView(41, (byte) '\u0000', false, true);
+    private final TextView onBehalfOfSubIdOptionalView = new TextView(41, (byte) '\u0000', false, true);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -176,7 +176,7 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
      *
      * @return the value
      */
-    public int marketTypeIDOptional() {
+    public int marketTypeIdOptional() {
         return Codec.getIntLE(buffer, offset + MARKET_TYPE_ID_OPTIONAL_OFFSET);
     }
 
@@ -232,8 +232,8 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
      *
      * @return the text, its padding left out
      */
-    public TextView onBehalfOfSubIDOptional() {
-        return onBehalfOfSubIDOptionalView.wrap(buffer, offset + ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET);
+    public TextView onBehalfOfSubIdOptional() {
+        return onBehalfOfSubIdOptionalView.wrap(buffer, offset + ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET);
     }
 
     @Override
@@ -256,7 +256,7 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
         }
         builder.append(", symbolOptional=").append(symbolOptional());
         builder.append(", clOrdId=").append(clOrdId());
-        builder.append(", marketTypeIDOptional=").append(marketTypeIDOptional());
+        builder.append(", marketTypeIdOptional=").append(marketTypeIdOptional());
         builder.append(", priceOptional=").append(priceOptional());
         MassCancelRequestType massCancelRequestType = massCancelRequestType();
         if (massCancelRequestType == null) {
@@ -272,7 +272,7 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
         else {
             builder.append(", timeInForceOptional=").append(timeInForceOptional.name());
         }
-        builder.append(", onBehalfOfSubIDOptional=").append(onBehalfOfSubIDOptional());
+        builder.append(", onBehalfOfSubIdOptional=").append(onBehalfOfSubIdOptional());
         return builder.append('}');
     }
 

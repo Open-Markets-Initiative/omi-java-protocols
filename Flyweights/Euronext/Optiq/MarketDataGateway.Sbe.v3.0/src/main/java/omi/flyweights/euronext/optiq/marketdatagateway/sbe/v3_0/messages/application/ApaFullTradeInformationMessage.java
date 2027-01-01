@@ -238,10 +238,6 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
      */
     public static final int MIFID_EMISSION_ALLOWANCE_TYPE_OFFSET = 329;
 
-    private final TextView tradingDateTimeView = new TextView(27, (byte) '\u0000', false, true);
-
-    private final TextView publicationDateTimeView = new TextView(27, (byte) '\u0000', false, true);
-
     private final TextView mifidInstrumentIdTypeOptionalView = new TextView(4, (byte) '\u0000', false, true);
 
     private final TextView mifidInstrumentIdOptionalView = new TextView(12, (byte) '\u0000', false, true);
@@ -336,23 +332,19 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
     /**
      * tradingDateTime
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since 1970-01-01T00:00, the date and time read as though at UTC, or {@link Codec#NOT_SPELLED} when the characters are not a valid date and time or one outside the years 1677 to 2262 a long of nanoseconds reaches
      */
-    public TextView tradingDateTime() {
-        return tradingDateTimeView.wrap(buffer, offset + TRADING_DATE_TIME_OFFSET);
+    public long tradingDateTime() {
+        return Codec.getClock(buffer, offset + TRADING_DATE_TIME_OFFSET, 27, "yyyy-oo-ddThh:ii:ss.ffffffZ");
     }
 
     /**
      * publicationDateTime
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since 1970-01-01T00:00, the date and time read as though at UTC, or {@link Codec#NOT_SPELLED} when the characters are not a valid date and time or one outside the years 1677 to 2262 a long of nanoseconds reaches
      */
-    public TextView publicationDateTime() {
-        return publicationDateTimeView.wrap(buffer, offset + PUBLICATION_DATE_TIME_OFFSET);
+    public long publicationDateTime() {
+        return Codec.getClock(buffer, offset + PUBLICATION_DATE_TIME_OFFSET, 27, "yyyy-oo-ddThh:ii:ss.ffffffZ");
     }
 
     /**
@@ -382,6 +374,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
      */
     public TextView mifidInstrumentIdTypeOptional() {
         return mifidInstrumentIdTypeOptionalView.wrap(buffer, offset + MIFID_INSTRUMENT_ID_TYPE_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * mifidInstrumentIdType
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidInstrumentIdTypeOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + MIFID_INSTRUMENT_ID_TYPE_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -440,6 +444,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
     }
 
     /**
+     * mifidPriceNotation
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidPriceNotationRaw() {
+        return (Codec.getIntBE(buffer, offset + MIFID_PRICE_NOTATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mifidCurrency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -448,6 +464,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
      */
     public TextView mifidCurrency() {
         return mifidCurrencyView.wrap(buffer, offset + MIFID_CURRENCY_OFFSET);
+    }
+
+    /**
+     * mifidCurrency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + MIFID_CURRENCY_OFFSET);
     }
 
     /**
@@ -495,6 +523,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
     }
 
     /**
+     * notionalCurrency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long notionalCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + NOTIONAL_CURRENCY_OFFSET);
+    }
+
+    /**
      * miFIDClearingFlag
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -503,6 +543,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
      */
     public TextView mifidClearingFlag() {
         return mifidClearingFlagView.wrap(buffer, offset + MIFID_CLEARING_FLAG_OFFSET);
+    }
+
+    /**
+     * miFIDClearingFlag
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidClearingFlagRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MIFID_CLEARING_FLAG_OFFSET);
     }
 
     /**
@@ -817,6 +869,18 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
         return mifidEmissionAllowanceTypeView.wrap(buffer, offset + MIFID_EMISSION_ALLOWANCE_TYPE_OFFSET);
     }
 
+    /**
+     * miFIDEmissionAllowanceType
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidEmissionAllowanceTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + MIFID_EMISSION_ALLOWANCE_TYPE_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
@@ -830,8 +894,10 @@ public final class ApaFullTradeInformationMessage extends Flyweight implements M
             builder.append(", emm=").append(emm.name());
         }
         builder.append(", eventTime=").append(eventTime());
-        builder.append(", tradingDateTime=").append(tradingDateTime());
-        builder.append(", publicationDateTime=").append(publicationDateTime());
+        builder.append(", tradingDateTime=");
+        Codec.appendText(builder, buffer, offset + TRADING_DATE_TIME_OFFSET, 27);
+        builder.append(", publicationDateTime=");
+        Codec.appendText(builder, buffer, offset + PUBLICATION_DATE_TIME_OFFSET, 27);
         TradeType tradeType = tradeType();
         if (tradeType == null) {
             builder.append(", tradeType=").append(tradeTypeRaw());

@@ -250,6 +250,18 @@ public final class TradeUnknownSymbolMessage extends Flyweight implements Messag
     }
 
     /**
+     * The venue on which the trade executed, when applicable. This will contain the MIC representing the venue on which the trade occurred, where applicable. e.g. for Bats NT trades, this shall be BATE or CHIX as applicable. This will contain SINT if the trade occurred on a Systematic Internaliser or XOFF if OTC. Bats LIS trades have the value LISX.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long executionVenueRaw() {
+        return (Codec.getIntBE(buffer, offset + EXECUTION_VENUE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Traded currency.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -261,7 +273,19 @@ public final class TradeUnknownSymbolMessage extends Flyweight implements Messag
     }
 
     /**
-     * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+     * Traded currency.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
      *
      * @return the value, or null when the protocol declares none for {@link #batsTradeTimingIndicatorRaw()}
      */
@@ -270,7 +294,7 @@ public final class TradeUnknownSymbolMessage extends Flyweight implements Messag
     }
 
     /**
-     * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+     * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
      *
      * @return the value as it was sent
      */

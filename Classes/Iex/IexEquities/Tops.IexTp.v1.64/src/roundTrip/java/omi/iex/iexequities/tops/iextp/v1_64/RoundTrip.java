@@ -8,7 +8,6 @@ import omi.iex.iexequities.tops.iextp.v1_64.messages.application.OfficialPriceMe
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.OperationalHaltStatusMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.QuoteUpdateMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityDirectoryMessage;
-import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityEventMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.ShortSalePriceTestStatusMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SystemEventMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.TradeBreakMessage;
@@ -31,7 +30,6 @@ public final class RoundTrip {
         check(OperationalHaltStatusMessage::new);
         check(QuoteUpdateMessage::new);
         check(SecurityDirectoryMessage::new);
-        check(SecurityEventMessage::new);
         check(ShortSalePriceTestStatusMessage::new);
         check(SystemEventMessage::new);
         check(TradeBreakMessage::new);

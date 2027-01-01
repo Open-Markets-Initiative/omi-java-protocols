@@ -220,7 +220,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the value, or null when the protocol declares none for {@link #lastLiquidityIndRaw()}
      */
@@ -229,7 +229,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the value as it was sent
      */

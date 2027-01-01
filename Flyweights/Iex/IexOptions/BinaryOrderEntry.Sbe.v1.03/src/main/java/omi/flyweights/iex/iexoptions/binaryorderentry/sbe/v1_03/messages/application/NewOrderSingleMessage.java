@@ -213,6 +213,18 @@ public final class NewOrderSingleMessage extends Flyweight implements Message {
     }
 
     /**
+     * marketParticipantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_PARTICIPANT_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * clOrdId
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -230,6 +242,18 @@ public final class NewOrderSingleMessage extends Flyweight implements Message {
      */
     public TextView clearingAccountOptional() {
         return clearingAccountOptionalView.wrap(buffer, offset + CLEARING_ACCOUNT_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * clearingAccount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -388,6 +412,18 @@ public final class NewOrderSingleMessage extends Flyweight implements Message {
     }
 
     /**
+     * targetPartyId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_PARTY_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * auctionId
      *
      * @return the value
@@ -428,6 +464,18 @@ public final class NewOrderSingleMessage extends Flyweight implements Message {
     }
 
     /**
+     * routingFirmId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * aiq
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -436,6 +484,18 @@ public final class NewOrderSingleMessage extends Flyweight implements Message {
      */
     public TextView aiq() {
         return aiqView.wrap(buffer, offset + AIQ_OFFSET);
+    }
+
+    /**
+     * aiq
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long aiqRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + AIQ_OFFSET);
     }
 
     /**

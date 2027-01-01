@@ -22,12 +22,12 @@ public enum OrderType {
     /**
      * Stop_market_or_Stop_market_on_quote
      */
-    STOPMARKETOR_STOPMARKETONQUOTE((short) 3, "Stop_market_or_Stop_market_on_quote"),
+    STOP_MARKET_OR_STOP_MARKET_ON_QUOTE((short) 3, "Stop_market_or_Stop_market_on_quote"),
 
     /**
      * Stop_limit_or_Stop_limit_on_quote
      */
-    STOPLIMITOR_STOPLIMITONQUOTE((short) 4, "Stop_limit_or_Stop_limit_on_quote"),
+    STOP_LIMIT_OR_STOP_LIMIT_ON_QUOTE((short) 4, "Stop_limit_or_Stop_limit_on_quote"),
 
     /**
      * Primary_Peg
@@ -37,7 +37,7 @@ public enum OrderType {
     /**
      * Market_to_limit
      */
-    MARKETTOLIMIT((short) 6, "Market_to_limit"),
+    MARKET_TO_LIMIT((short) 6, "Market_to_limit"),
 
     /**
      * Market_Peg
@@ -106,10 +106,10 @@ public enum OrderType {
         return switch (wire) {
             case 1 -> Optional.of(MARKET);
             case 2 -> Optional.of(LIMIT);
-            case 3 -> Optional.of(STOPMARKETOR_STOPMARKETONQUOTE);
-            case 4 -> Optional.of(STOPLIMITOR_STOPLIMITONQUOTE);
+            case 3 -> Optional.of(STOP_MARKET_OR_STOP_MARKET_ON_QUOTE);
+            case 4 -> Optional.of(STOP_LIMIT_OR_STOP_LIMIT_ON_QUOTE);
             case 5 -> Optional.of(PRIMARY_PEG);
-            case 6 -> Optional.of(MARKETTOLIMIT);
+            case 6 -> Optional.of(MARKET_TO_LIMIT);
             case 7 -> Optional.of(MARKET_PEG);
             case 8 -> Optional.of(MID_POINT_PEG);
             case 9 -> Optional.of(AVERAGE_PRICE);

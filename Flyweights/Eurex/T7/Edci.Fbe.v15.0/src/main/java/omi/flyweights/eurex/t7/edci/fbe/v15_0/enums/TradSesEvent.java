@@ -10,32 +10,32 @@ public enum TradSesEvent {
     /**
      * Start of Service
      */
-    STARTOF_SERVICE((short) 101),
+    START_OF_SERVICE((short) 101),
 
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 103),
+    END_OF_RESTATEMENT((short) 103),
 
     /**
      * End of Service
      */
-    ENDOF_DAY_SERVICE((short) 104),
+    END_OF_DAY_SERVICE((short) 104),
 
     /**
      * End of Order book synchronization
      */
-    ENDOF_ORDERBOOKSYNCH((short) 107),
+    END_OF_ORDER_BOOK_SYNCH((short) 107),
 
     /**
      * Start of Order book synchronization
      */
-    STARTOF_ORDERBOOKSYNCH((short) 108),
+    START_OF_ORDER_BOOK_SYNCH((short) 108),
 
     /**
      * Order book reset
      */
-    ORDERBOOKRESET((short) 109),
+    ORDER_BOOK_RESET((short) 109),
 
     /**
      * No Value

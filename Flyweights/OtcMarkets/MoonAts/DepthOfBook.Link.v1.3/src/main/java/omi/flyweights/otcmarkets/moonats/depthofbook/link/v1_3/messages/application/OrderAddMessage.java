@@ -180,6 +180,18 @@ public final class OrderAddMessage extends Flyweight implements Message {
     }
 
     /**
+     * Firm's MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * "Y" = Unsolicited, "N" = Not Unsolicited.
      *
      * @return the value, or null when the protocol declares none for {@link #unsolicitedRaw()}

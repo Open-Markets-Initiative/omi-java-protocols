@@ -1,6 +1,19 @@
 package omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.dispatch;
 
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.AddOrderMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.AddOrderMessageLongForm;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.AuctionSummaryMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.AuctionUpdateMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.OrderCancelMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.OrderCancelMessageLongForm;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.OrderExecutedMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.OrderExecutedMessageLongForm;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.StatisticsMessage;
 import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.SymbolClearMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.TradeMessage;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.TradeMessageExtendedForm;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.TradeMessageLongForm;
+import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.TradeMessageUnknownSymbol;
 import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.bxeequities.tcpdepthofbook.asciipitch.v4_34.types.Message;
 import org.agrona.DirectBuffer;
@@ -15,7 +28,33 @@ public final class SequencedMessageDecoder {
 
     private final SymbolClearMessage symbolClearMessage = new SymbolClearMessage();
 
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final AddOrderMessageLongForm addOrderMessageLongForm = new AddOrderMessageLongForm();
+
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderExecutedMessageLongForm orderExecutedMessageLongForm = new OrderExecutedMessageLongForm();
+
+    private final OrderCancelMessage orderCancelMessage = new OrderCancelMessage();
+
+    private final OrderCancelMessageLongForm orderCancelMessageLongForm = new OrderCancelMessageLongForm();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final TradeMessageLongForm tradeMessageLongForm = new TradeMessageLongForm();
+
+    private final TradeMessageExtendedForm tradeMessageExtendedForm = new TradeMessageExtendedForm();
+
+    private final TradeMessageUnknownSymbol tradeMessageUnknownSymbol = new TradeMessageUnknownSymbol();
+
     private final TradingStatusMessage tradingStatusMessage = new TradingStatusMessage();
+
+    private final StatisticsMessage statisticsMessage = new StatisticsMessage();
+
+    private final AuctionUpdateMessage auctionUpdateMessage = new AuctionUpdateMessage();
+
+    private final AuctionSummaryMessage auctionSummaryMessage = new AuctionSummaryMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -38,9 +77,48 @@ public final class SequencedMessageDecoder {
             case 'h':
                 symbolClearMessage.wrap(buffer, offset, end);
                 return symbolClearMessage;
+            case 'K':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'M':
+                addOrderMessageLongForm.wrap(buffer, offset, end);
+                return addOrderMessageLongForm;
+            case 'N':
+                orderExecutedMessage.wrap(buffer, offset, end);
+                return orderExecutedMessage;
+            case 'g':
+                orderExecutedMessageLongForm.wrap(buffer, offset, end);
+                return orderExecutedMessageLongForm;
+            case 'F':
+                orderCancelMessage.wrap(buffer, offset, end);
+                return orderCancelMessage;
+            case 'G':
+                orderCancelMessageLongForm.wrap(buffer, offset, end);
+                return orderCancelMessageLongForm;
+            case 'V':
+                tradeMessage.wrap(buffer, offset, end);
+                return tradeMessage;
+            case 'W':
+                tradeMessageLongForm.wrap(buffer, offset, end);
+                return tradeMessageLongForm;
+            case 'v':
+                tradeMessageExtendedForm.wrap(buffer, offset, end);
+                return tradeMessageExtendedForm;
+            case 'w':
+                tradeMessageUnknownSymbol.wrap(buffer, offset, end);
+                return tradeMessageUnknownSymbol;
             case 'a':
                 tradingStatusMessage.wrap(buffer, offset, end);
                 return tradingStatusMessage;
+            case 'Y':
+                statisticsMessage.wrap(buffer, offset, end);
+                return statisticsMessage;
+            case 'b':
+                auctionUpdateMessage.wrap(buffer, offset, end);
+                return auctionUpdateMessage;
+            case 'f':
+                auctionSummaryMessage.wrap(buffer, offset, end);
+                return auctionSummaryMessage;
             default:
                 return null;
         }

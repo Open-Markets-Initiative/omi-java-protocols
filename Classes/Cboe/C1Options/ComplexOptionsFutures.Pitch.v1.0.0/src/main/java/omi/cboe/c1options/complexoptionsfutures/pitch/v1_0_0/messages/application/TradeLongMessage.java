@@ -36,7 +36,7 @@ public final class TradeLongMessage implements Message {
     public static final String NAME = "Trade Long Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -85,7 +85,7 @@ public final class TradeLongMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

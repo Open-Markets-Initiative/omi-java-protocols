@@ -124,7 +124,7 @@ public final class OrderCancelRequestMessage extends Flyweight implements Messag
     }
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
@@ -143,6 +143,18 @@ public final class OrderCancelRequestMessage extends Flyweight implements Messag
      */
     public TextView securityId() {
         return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
     }
 
     /**

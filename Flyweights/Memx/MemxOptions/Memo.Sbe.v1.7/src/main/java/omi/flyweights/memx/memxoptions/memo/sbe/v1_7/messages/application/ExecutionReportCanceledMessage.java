@@ -152,7 +152,7 @@ public final class ExecutionReportCanceledMessage extends Flyweight implements M
     }
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
@@ -219,6 +219,18 @@ public final class ExecutionReportCanceledMessage extends Flyweight implements M
     }
 
     /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Side of the quote.
      *
      * @return the value, or null when the protocol declares none for {@link #sideOptionalRaw()}
@@ -273,7 +285,7 @@ public final class ExecutionReportCanceledMessage extends Flyweight implements M
     }
 
     /**
-     * Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as a result of a mass cancel request the cancels will be reported back to customers as Unsolicited cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8 ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to OrderCancelReplaceRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 18
+     * Original list sequence number
      *
      * @return the value
      */

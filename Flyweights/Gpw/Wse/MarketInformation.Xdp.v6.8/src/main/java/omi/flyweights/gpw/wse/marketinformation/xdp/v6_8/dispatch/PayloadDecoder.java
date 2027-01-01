@@ -4,7 +4,9 @@ import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.Cl
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.CollarsMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.EndReferentialMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.IndicativeMatchingPriceMessage;
+import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.InstrumentStateChangeMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.MailMessage;
+import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.OpenPositionMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.SessionSummaryMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.ShortSaleChangeMessage;
 import omi.flyweights.gpw.wse.marketinformation.xdp.v6_8.messages.application.StartReferentialMessage;
@@ -31,9 +33,13 @@ public final class PayloadDecoder {
 
     private final SessionSummaryMessage sessionSummaryMessage = new SessionSummaryMessage();
 
+    private final InstrumentStateChangeMessage instrumentStateChangeMessage = new InstrumentStateChangeMessage();
+
     private final IndicativeMatchingPriceMessage indicativeMatchingPriceMessage = new IndicativeMatchingPriceMessage();
 
     private final ShortSaleChangeMessage shortSaleChangeMessage = new ShortSaleChangeMessage();
+
+    private final OpenPositionMessage openPositionMessage = new OpenPositionMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -76,6 +82,10 @@ public final class PayloadDecoder {
             sessionSummaryMessage.wrap(buffer, offset, end);
             return sessionSummaryMessage;
         }
+        if (messageType == 505L) {
+            instrumentStateChangeMessage.wrap(buffer, offset, end);
+            return instrumentStateChangeMessage;
+        }
         if (messageType == 530L) {
             indicativeMatchingPriceMessage.wrap(buffer, offset, end);
             return indicativeMatchingPriceMessage;
@@ -83,6 +93,10 @@ public final class PayloadDecoder {
         if (messageType == 560L) {
             shortSaleChangeMessage.wrap(buffer, offset, end);
             return shortSaleChangeMessage;
+        }
+        if (messageType == 595L) {
+            openPositionMessage.wrap(buffer, offset, end);
+            return openPositionMessage;
         }
         return null;
     }

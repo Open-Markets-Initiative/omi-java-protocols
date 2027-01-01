@@ -63,7 +63,7 @@ public final class TwoSidedQuotesGroupEntry implements GroupEntry {
     private final OfferSizeField offerSize = new OfferSizeField();
 
     /**
-     * Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by a RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Ask side price of the quote. Price per unit of quantity.
      */
     private final OfferPxField offerPx = new OfferPxField();
 
@@ -122,7 +122,7 @@ public final class TwoSidedQuotesGroupEntry implements GroupEntry {
     }
 
     /**
-     * Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by a RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Ask side price of the quote. Price per unit of quantity.
      *
      * @return the OfferPx field
      */

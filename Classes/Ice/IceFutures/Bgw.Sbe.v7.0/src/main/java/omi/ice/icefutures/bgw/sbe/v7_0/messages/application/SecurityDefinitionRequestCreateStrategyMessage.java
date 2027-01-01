@@ -8,13 +8,13 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.EndDateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecuritySubTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.StartDateField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.CreateStrategyLegsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -59,7 +59,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * productID
      */
-    private final ProductIDOptionalField productIDOptional = new ProductIDOptionalField();
+    private final ProductIdOptionalField productIdOptional = new ProductIdOptionalField();
 
     /**
      * startDate
@@ -79,12 +79,12 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * noLegs Block
      */
-    private final SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups securityDefinitionRequestCreateStrategyMessageNoLegsGroups = new SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups();
+    private final CreateStrategyLegsGroups createStrategyLegsGroups = new CreateStrategyLegsGroups();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securitySubTypeOptional, productIDOptional, startDate, endDate, securityType);
+    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securitySubTypeOptional, productIdOptional, startDate, endDate, securityType);
 
     private byte[] buffer;
 
@@ -129,10 +129,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * productID
      *
-     * @return the ProductIDOptional field
+     * @return the ProductIdOptional field
      */
-    public ProductIDOptionalField productIDOptional() {
-        return productIDOptional;
+    public ProductIdOptionalField productIdOptional() {
+        return productIdOptional;
     }
 
     /**
@@ -165,10 +165,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
     /**
      * noLegs Block
      *
-     * @return the SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups record
+     * @return the CreateStrategyLegsGroups record
      */
-    public SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups securityDefinitionRequestCreateStrategyMessageNoLegsGroups() {
-        return securityDefinitionRequestCreateStrategyMessageNoLegsGroups;
+    public CreateStrategyLegsGroups createStrategyLegsGroups() {
+        return createStrategyLegsGroups;
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionRequestCreateStrategyMessageNoLegsGroups.byteLength() - SecurityDefinitionRequestCreateStrategyMessageNoLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + createStrategyLegsGroups.byteLength() - CreateStrategyLegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -234,10 +234,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             return false;
         }
         cursor += SecuritySubTypeOptionalField.BYTE_LENGTH;
-        if (!productIDOptional.parse(data, cursor)) {
+        if (!productIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDOptionalField.BYTE_LENGTH;
+        cursor += ProductIdOptionalField.BYTE_LENGTH;
         if (!startDate.parse(data, cursor)) {
             return false;
         }
@@ -250,10 +250,10 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             return false;
         }
         cursor += SecurityTypeField.BYTE_LENGTH;
-        if (!securityDefinitionRequestCreateStrategyMessageNoLegsGroups.parseFrom(data, cursor, end)) {
+        if (!createStrategyLegsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += securityDefinitionRequestCreateStrategyMessageNoLegsGroups.byteLength();
+        cursor += createStrategyLegsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -266,11 +266,11 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         cursor = securityRequestType.encode(data, cursor);
         cursor = marketTypeId.encode(data, cursor);
         cursor = securitySubTypeOptional.encode(data, cursor);
-        cursor = productIDOptional.encode(data, cursor);
+        cursor = productIdOptional.encode(data, cursor);
         cursor = startDate.encode(data, cursor);
         cursor = endDate.encode(data, cursor);
         cursor = securityType.encode(data, cursor);
-        cursor = securityDefinitionRequestCreateStrategyMessageNoLegsGroups.encode(data, cursor);
+        cursor = createStrategyLegsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -286,7 +286,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionRequestCreateStrategyMessageNoLegsGroups.clear();
+        createStrategyLegsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -306,7 +306,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
                 return false;
             }
         }
-        return securityDefinitionRequestCreateStrategyMessageNoLegsGroups.isRecognized();
+        return createStrategyLegsGroups.isRecognized();
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
                 return false;
             }
         }
-        if (!securityDefinitionRequestCreateStrategyMessageNoLegsGroups.isValid()) {
+        if (!createStrategyLegsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -357,8 +357,8 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         if (!securitySubTypeOptional.isDecoded()) {
             return Optional.of(securitySubTypeOptional);
         }
-        if (!productIDOptional.isDecoded()) {
-            return Optional.of(productIDOptional);
+        if (!productIdOptional.isDecoded()) {
+            return Optional.of(productIdOptional);
         }
         if (!startDate.isDecoded()) {
             return Optional.of(startDate);
@@ -369,8 +369,8 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         if (!securityType.isDecoded()) {
             return Optional.of(securityType);
         }
-        if (!securityDefinitionRequestCreateStrategyMessageNoLegsGroups.isDecoded()) {
-            return securityDefinitionRequestCreateStrategyMessageNoLegsGroups.failedAt();
+        if (!createStrategyLegsGroups.isDecoded()) {
+            return createStrategyLegsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -387,7 +387,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             case "SecurityRequestType" -> Optional.of(securityRequestType);
             case "MarketTypeId" -> Optional.of(marketTypeId);
             case "SecuritySubTypeOptional" -> Optional.of(securitySubTypeOptional);
-            case "ProductIDOptional" -> Optional.of(productIDOptional);
+            case "ProductIdOptional" -> Optional.of(productIdOptional);
             case "StartDate" -> Optional.of(startDate);
             case "EndDate" -> Optional.of(endDate);
             case "SecurityType" -> Optional.of(securityType);
@@ -406,7 +406,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionRequestCreateStrategyMessageNoLegsGroups.diffFields(message.securityDefinitionRequestCreateStrategyMessageNoLegsGroups));
+        changed.addAll(createStrategyLegsGroups.diffFields(message.createStrategyLegsGroups));
         return changed;
     }
 
@@ -441,7 +441,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionRequestCreateStrategyMessageNoLegsGroups.toFormattedString(builder, options);
+            createStrategyLegsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -453,7 +453,7 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionRequestCreateStrategyMessageNoLegsGroups.toFormattedString(builder, nested);
+        createStrategyLegsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -469,11 +469,11 @@ public final class SecurityDefinitionRequestCreateStrategyMessage implements Mes
         if (!(other instanceof SecurityDefinitionRequestCreateStrategyMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionRequestCreateStrategyMessageNoLegsGroups.equals(message.securityDefinitionRequestCreateStrategyMessageNoLegsGroups);
+        return fields.equals(message.fields) && createStrategyLegsGroups.equals(message.createStrategyLegsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionRequestCreateStrategyMessageNoLegsGroups);
+        return Objects.hash(fields, createStrategyLegsGroups);
     }
 }

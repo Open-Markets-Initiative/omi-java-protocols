@@ -12,17 +12,17 @@ public enum MassActionType {
     /**
      * Suspend quotes
      */
-    SUSPENDQUOTES((short) 1, "Suspend quotes"),
+    SUSPEND_QUOTES((short) 1, "Suspend quotes"),
 
     /**
      * Release quotes from suspension
      */
-    RELEASEQUOTES((short) 2, "Release quotes from suspension"),
+    RELEASE_QUOTES((short) 2, "Release quotes from suspension"),
 
     /**
      * Suspend and delete Quotes
      */
-    SUSPENDDELETEQUOTES((short) 3, "Suspend and delete Quotes"),
+    SUSPEND_DELETE_QUOTES((short) 3, "Suspend and delete Quotes"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum MassActionType {
      */
     public static Optional<MassActionType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(SUSPENDQUOTES);
-            case 2 -> Optional.of(RELEASEQUOTES);
-            case 3 -> Optional.of(SUSPENDDELETEQUOTES);
+            case 1 -> Optional.of(SUSPEND_QUOTES);
+            case 2 -> Optional.of(RELEASE_QUOTES);
+            case 3 -> Optional.of(SUSPEND_DELETE_QUOTES);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

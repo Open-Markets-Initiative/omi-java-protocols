@@ -1,6 +1,16 @@
 package omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.dispatch;
 
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.CancelOrderV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.CancelRejectedV2Message;
 import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.LogoutMessage;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.ModifyOrderV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.OrderAcknowledgmentV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.OrderCancelledV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.OrderModifiedV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.OrderRejectedV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.OrderRestatedV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.TradeCancelOrCorrectV2Message;
+import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.messages.application.UserModifyRejectedV2Message;
 import omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_30.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +23,26 @@ import org.agrona.DirectBuffer;
 public final class MessageDecoder {
 
     private final LogoutMessage logoutMessage = new LogoutMessage();
+
+    private final CancelOrderV2Message cancelOrderV2Message = new CancelOrderV2Message();
+
+    private final ModifyOrderV2Message modifyOrderV2Message = new ModifyOrderV2Message();
+
+    private final OrderAcknowledgmentV2Message orderAcknowledgmentV2Message = new OrderAcknowledgmentV2Message();
+
+    private final OrderRejectedV2Message orderRejectedV2Message = new OrderRejectedV2Message();
+
+    private final OrderModifiedV2Message orderModifiedV2Message = new OrderModifiedV2Message();
+
+    private final OrderRestatedV2Message orderRestatedV2Message = new OrderRestatedV2Message();
+
+    private final UserModifyRejectedV2Message userModifyRejectedV2Message = new UserModifyRejectedV2Message();
+
+    private final OrderCancelledV2Message orderCancelledV2Message = new OrderCancelledV2Message();
+
+    private final CancelRejectedV2Message cancelRejectedV2Message = new CancelRejectedV2Message();
+
+    private final TradeCancelOrCorrectV2Message tradeCancelOrCorrectV2Message = new TradeCancelOrCorrectV2Message();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -34,6 +64,46 @@ public final class MessageDecoder {
         if (messageType == 8L) {
             logoutMessage.wrap(buffer, offset, end);
             return logoutMessage;
+        }
+        if (messageType == 57L) {
+            cancelOrderV2Message.wrap(buffer, offset, end);
+            return cancelOrderV2Message;
+        }
+        if (messageType == 58L) {
+            modifyOrderV2Message.wrap(buffer, offset, end);
+            return modifyOrderV2Message;
+        }
+        if (messageType == 37L) {
+            orderAcknowledgmentV2Message.wrap(buffer, offset, end);
+            return orderAcknowledgmentV2Message;
+        }
+        if (messageType == 38L) {
+            orderRejectedV2Message.wrap(buffer, offset, end);
+            return orderRejectedV2Message;
+        }
+        if (messageType == 39L) {
+            orderModifiedV2Message.wrap(buffer, offset, end);
+            return orderModifiedV2Message;
+        }
+        if (messageType == 40L) {
+            orderRestatedV2Message.wrap(buffer, offset, end);
+            return orderRestatedV2Message;
+        }
+        if (messageType == 41L) {
+            userModifyRejectedV2Message.wrap(buffer, offset, end);
+            return userModifyRejectedV2Message;
+        }
+        if (messageType == 42L) {
+            orderCancelledV2Message.wrap(buffer, offset, end);
+            return orderCancelledV2Message;
+        }
+        if (messageType == 43L) {
+            cancelRejectedV2Message.wrap(buffer, offset, end);
+            return cancelRejectedV2Message;
+        }
+        if (messageType == 45L) {
+            tradeCancelOrCorrectV2Message.wrap(buffer, offset, end);
+            return tradeCancelOrCorrectV2Message;
         }
         return null;
     }

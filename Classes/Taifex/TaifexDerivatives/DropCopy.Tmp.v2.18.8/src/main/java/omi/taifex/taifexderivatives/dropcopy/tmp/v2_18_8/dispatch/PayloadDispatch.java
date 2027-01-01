@@ -15,6 +15,8 @@ import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.Fl
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.LogonNoticeMessage;
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.LogoutConfirmedMessage;
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.LogoutMessage;
+import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.OrderStatusReportLongFormatMessage;
+import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.OrderStatusReportMessage;
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.RequestLogonMessage;
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.WakeUpCallConfirmedMessage;
 import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.messages.application.WakeUpCallMessage;
@@ -23,7 +25,7 @@ import omi.taifex.taifexderivatives.dropcopy.tmp.v2_18_8.types.Message;
 /**
  * Selects the message a Payload branch holds by its Message Type.
  *
- * <p>Messages it may select that this library does not decode: OrderStatusReportMessage, OrderStatusReportLongFormatMessage, FlexOrderStatusReportMessage.</p>
+ * <p>Messages it may select that this library does not decode: FlexOrderStatusReportMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -63,6 +65,10 @@ public final class PayloadDispatch {
             message = new ConfirmConnectionMessage();
         } else if (messageType == 105L) {
             message = new ConnectionConfirmedMessage();
+        } else if (messageType == 102L) {
+            message = new OrderStatusReportMessage();
+        } else if (messageType == 132L) {
+            message = new OrderStatusReportLongFormatMessage();
         } else if (messageType == 103L) {
             message = new ErrorReportMessage();
         } else if (messageType == 203L) {

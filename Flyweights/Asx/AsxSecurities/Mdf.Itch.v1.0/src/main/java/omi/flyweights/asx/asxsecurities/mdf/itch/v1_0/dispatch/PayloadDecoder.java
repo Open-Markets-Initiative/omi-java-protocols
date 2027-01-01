@@ -8,6 +8,7 @@ import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.Equil
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.ExchangeDirectoryMessage;
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.IndexMessage;
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.InstrumentStatusMessage;
+import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.MarketAnnouncementMessage;
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.MarketByPriceMessage;
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.MarketDirectoryMessage;
 import omi.flyweights.asx.asxsecurities.mdf.itch.v1_0.messages.application.OpenInterestMessage;
@@ -71,6 +72,8 @@ public final class PayloadDecoder {
     private final TradeTickerMessage tradeTickerMessage = new TradeTickerMessage();
 
     private final PriceLimitsMessage priceLimitsMessage = new PriceLimitsMessage();
+
+    private final MarketAnnouncementMessage marketAnnouncementMessage = new MarketAnnouncementMessage();
 
     private final EndOfSnapshotMessage endOfSnapshotMessage = new EndOfSnapshotMessage();
 
@@ -152,6 +155,9 @@ public final class PayloadDecoder {
             case 'k':
                 priceLimitsMessage.wrap(buffer, offset, end);
                 return priceLimitsMessage;
+            case 'N':
+                marketAnnouncementMessage.wrap(buffer, offset, end);
+                return marketAnnouncementMessage;
             case 'G':
                 endOfSnapshotMessage.wrap(buffer, offset, end);
                 return endOfSnapshotMessage;

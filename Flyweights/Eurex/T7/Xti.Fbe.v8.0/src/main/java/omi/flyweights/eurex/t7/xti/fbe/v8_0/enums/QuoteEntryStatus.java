@@ -20,7 +20,7 @@ public enum QuoteEntryStatus {
     /**
      * Removed from Market
      */
-    REMOVEDAND_REJECTED((short) 6),
+    REMOVED_AND_REJECTED((short) 6),
 
     /**
      * Pending

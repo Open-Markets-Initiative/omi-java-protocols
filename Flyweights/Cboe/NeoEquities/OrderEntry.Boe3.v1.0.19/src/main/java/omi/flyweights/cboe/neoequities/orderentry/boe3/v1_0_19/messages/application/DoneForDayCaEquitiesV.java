@@ -107,6 +107,18 @@ public final class DoneForDayCaEquitiesV extends Flyweight implements Message {
         return symbolShortView.wrap(buffer, offset + SYMBOL_SHORT_OFFSET);
     }
 
+    /**
+     * Symbol (upper case)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

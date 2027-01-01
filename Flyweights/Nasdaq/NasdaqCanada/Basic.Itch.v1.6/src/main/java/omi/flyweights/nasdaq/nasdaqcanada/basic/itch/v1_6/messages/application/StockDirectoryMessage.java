@@ -142,6 +142,18 @@ public final class StockDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the Board Lot Size of the Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardLotSizeRaw() {
+        return (Codec.getIntBE(buffer, offset + BOARD_LOT_SIZE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Denotes the Currency of the Symbol
      *
      * @return the value, or null when the protocol declares none for {@link #currencyRaw()}

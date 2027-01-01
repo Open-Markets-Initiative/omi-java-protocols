@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
+import omi.finra.trace.spds144a.dfi.v2_1.fields.AllocationsField;
 import omi.finra.trace.spds144a.dfi.v2_1.fields.AsOfIndicatorField;
 import omi.finra.trace.spds144a.dfi.v2_1.fields.AtsIndicatorField;
 import omi.finra.trace.spds144a.dfi.v2_1.fields.ContraPartyTypeField;
@@ -36,7 +37,7 @@ public final class OriginalTradeInformation implements GroupEntry {
     /**
      * This entry's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 71;
+    public static final int BYTE_LENGTH = 76;
 
     /**
      * This entry's declared name.
@@ -114,6 +115,11 @@ public final class OriginalTradeInformation implements GroupEntry {
     private final AtsIndicatorField atsIndicator = new AtsIndicatorField();
 
     /**
+     * The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported
+     */
+    private final AllocationsField allocations = new AllocationsField();
+
+    /**
      * Execution Datetime
      */
     private final ExecutionDatetime executionDatetime = new ExecutionDatetime();
@@ -126,7 +132,7 @@ public final class OriginalTradeInformation implements GroupEntry {
     /**
      * This entry's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(quantityIndicator), List.<Field>of(quantity), List.<Field>of(price), List.<Field>of(remuneration), List.<Field>of(specialPriceIndicator), List.<Field>of(side), List.<Field>of(asOfIndicator), executionDatetime.fields(), List.<Field>of(futureUse), List.<Field>of(saleCondition3), List.<Field>of(saleCondition4), settlementDate.fields(), List.<Field>of(factor), List.<Field>of(reportingPartyType), List.<Field>of(contraPartyType), List.<Field>of(atsIndicator)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(quantityIndicator), List.<Field>of(quantity), List.<Field>of(price), List.<Field>of(remuneration), List.<Field>of(specialPriceIndicator), List.<Field>of(side), List.<Field>of(asOfIndicator), executionDatetime.fields(), List.<Field>of(futureUse), List.<Field>of(saleCondition3), List.<Field>of(saleCondition4), settlementDate.fields(), List.<Field>of(factor), List.<Field>of(reportingPartyType), List.<Field>of(contraPartyType), List.<Field>of(atsIndicator), List.<Field>of(allocations)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -259,6 +265,15 @@ public final class OriginalTradeInformation implements GroupEntry {
     }
 
     /**
+     * The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported
+     *
+     * @return the Allocations field
+     */
+    public AllocationsField allocations() {
+        return allocations;
+    }
+
+    /**
      * Execution Datetime
      *
      * @return the ExecutionDatetime record
@@ -341,7 +356,7 @@ public final class OriginalTradeInformation implements GroupEntry {
             return false;
         }
         cursor += AsOfIndicatorField.BYTE_LENGTH;
-        if (!executionDatetime.parseFrom(data, cursor, end - 27)) {
+        if (!executionDatetime.parseFrom(data, cursor, end - 32)) {
             return false;
         }
         cursor += executionDatetime.byteLength();
@@ -357,7 +372,7 @@ public final class OriginalTradeInformation implements GroupEntry {
             return false;
         }
         cursor += SaleCondition4Field.BYTE_LENGTH;
-        if (!settlementDate.parseFrom(data, cursor, end - 15)) {
+        if (!settlementDate.parseFrom(data, cursor, end - 20)) {
             return false;
         }
         cursor += settlementDate.byteLength();
@@ -373,7 +388,11 @@ public final class OriginalTradeInformation implements GroupEntry {
             return false;
         }
         cursor += ContraPartyTypeField.BYTE_LENGTH;
-        return atsIndicator.parse(data, cursor);
+        if (!atsIndicator.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AtsIndicatorField.BYTE_LENGTH;
+        return allocations.parse(data, cursor);
     }
 
     @Override
@@ -396,6 +415,7 @@ public final class OriginalTradeInformation implements GroupEntry {
         cursor = reportingPartyType.encode(data, cursor);
         cursor = contraPartyType.encode(data, cursor);
         cursor = atsIndicator.encode(data, cursor);
+        cursor = allocations.encode(data, cursor);
         return cursor;
     }
 
@@ -492,6 +512,7 @@ public final class OriginalTradeInformation implements GroupEntry {
             case "ReportingPartyType" -> Optional.of(reportingPartyType);
             case "ContraPartyType" -> Optional.of(contraPartyType);
             case "AtsIndicator" -> Optional.of(atsIndicator);
+            case "Allocations" -> Optional.of(allocations);
             default -> Optional.empty();
         };
     }

@@ -5,10 +5,8 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.app
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.ModifyOrder;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.NewComplexInstrumentOption;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.NewOrder;
-import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.PurgeOrders;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.QuoteUpdate;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.QuoteUpdateOption;
-import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.application.ResetRisk;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.messages.session.LoginRequestMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_18.types.Message;
 import org.agrona.DirectBuffer;
@@ -31,13 +29,9 @@ public final class FirmMessageDecoder {
 
     private final MassCancelOrder massCancelOrder = new MassCancelOrder();
 
-    private final PurgeOrders purgeOrders = new PurgeOrders();
-
     private final QuoteUpdate quoteUpdate = new QuoteUpdate();
 
     private final QuoteUpdateOption quoteUpdateOption = new QuoteUpdateOption();
-
-    private final ResetRisk resetRisk = new ResetRisk();
 
     private final NewComplexInstrumentOption newComplexInstrumentOption = new NewComplexInstrumentOption();
 
@@ -78,10 +72,6 @@ public final class FirmMessageDecoder {
             massCancelOrder.wrap(buffer, offset, end);
             return massCancelOrder;
         }
-        if (firmMessageType == 1005L) {
-            purgeOrders.wrap(buffer, offset, end);
-            return purgeOrders;
-        }
         if (firmMessageType == 1006L) {
             quoteUpdate.wrap(buffer, offset, end);
             return quoteUpdate;
@@ -89,10 +79,6 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 1010L) {
             quoteUpdateOption.wrap(buffer, offset, end);
             return quoteUpdateOption;
-        }
-        if (firmMessageType == 1007L) {
-            resetRisk.wrap(buffer, offset, end);
-            return resetRisk;
         }
         if (firmMessageType == 1011L) {
             newComplexInstrumentOption.wrap(buffer, offset, end);

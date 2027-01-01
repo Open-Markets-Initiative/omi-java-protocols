@@ -187,6 +187,18 @@ public final class TradeWithBrokerIdMessage extends Flyweight implements Message
     }
 
     /**
+     * Broker identifier of the buy side of the trade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long buyBrokerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + BUY_BROKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Broker identifier of the sell side of the trade.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -195,6 +207,18 @@ public final class TradeWithBrokerIdMessage extends Flyweight implements Message
      */
     public TextView sellBrokerId() {
         return sellBrokerIdView.wrap(buffer, offset + SELL_BROKER_ID_OFFSET);
+    }
+
+    /**
+     * Broker identifier of the sell side of the trade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellBrokerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SELL_BROKER_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

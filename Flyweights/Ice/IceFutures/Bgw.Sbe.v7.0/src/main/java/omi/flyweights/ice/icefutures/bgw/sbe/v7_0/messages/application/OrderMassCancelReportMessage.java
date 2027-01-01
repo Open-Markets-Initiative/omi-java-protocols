@@ -51,7 +51,7 @@ public final class OrderMassCancelReportMessage extends Flyweight implements Mes
     public static final int TRANSACT_TIME_OFFSET = 32;
 
     /**
-     * Where {@link #marketTypeIDOptional()} starts, from the message's start.
+     * Where {@link #marketTypeIdOptional()} starts, from the message's start.
      */
     public static final int MARKET_TYPE_ID_OPTIONAL_OFFSET = 40;
 
@@ -143,7 +143,7 @@ public final class OrderMassCancelReportMessage extends Flyweight implements Mes
      *
      * @return the value
      */
-    public int marketTypeIDOptional() {
+    public int marketTypeIdOptional() {
         return Codec.getIntLE(buffer, offset + MARKET_TYPE_ID_OPTIONAL_OFFSET);
     }
 
@@ -228,7 +228,7 @@ public final class OrderMassCancelReportMessage extends Flyweight implements Mes
         builder.append(", symbolOptional=").append(symbolOptional());
         builder.append(", clOrdId=").append(clOrdId());
         builder.append(", transactTime=").append(transactTime());
-        builder.append(", marketTypeIDOptional=").append(marketTypeIDOptional());
+        builder.append(", marketTypeIdOptional=").append(marketTypeIdOptional());
         MassCancelRequestType massCancelRequestType = massCancelRequestType();
         if (massCancelRequestType == null) {
             builder.append(", massCancelRequestType=").append(massCancelRequestTypeRaw());

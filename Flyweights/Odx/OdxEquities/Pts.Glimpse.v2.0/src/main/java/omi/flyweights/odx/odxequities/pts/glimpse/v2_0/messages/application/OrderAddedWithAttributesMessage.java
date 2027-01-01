@@ -158,6 +158,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
     }
 
     /**
+     * 4 digit Quick code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long orderbookIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ORDERBOOK_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Orderbook group identifier Blank if system wide event
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -166,6 +178,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
      */
     public TextView group() {
         return groupView.wrap(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
+     * Orderbook group identifier Blank if system wide event
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -186,6 +210,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
      */
     public TextView attribution() {
         return attributionView.wrap(buffer, offset + ATTRIBUTION_OFFSET);
+    }
+
+    /**
+     * Reserved Always blank
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

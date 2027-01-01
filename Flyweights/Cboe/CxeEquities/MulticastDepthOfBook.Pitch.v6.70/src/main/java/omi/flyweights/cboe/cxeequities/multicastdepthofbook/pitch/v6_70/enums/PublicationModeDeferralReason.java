@@ -13,39 +13,39 @@ public enum PublicationModeDeferralReason {
     TRADE_REPORT_REPORTED_LATE_WITHOUT_PERMITTED_DEFERRAL('1'),
 
     /**
-     * Deferral Trade For Large In Scale
+     * Lrgs
      */
     DEFERRAL_TRADE_FOR_LARGE_IN_SCALE('2'),
 
     /**
-     * Deferral Trade For Illiquid Instrument
+     * Ilqd
      */
     DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT('3'),
 
     /**
-     * Deferral Trade For Size Specific
+     * Size
      */
     DEFERRAL_TRADE_FOR_SIZE_SPECIFIC('4'),
 
     /**
-     * Deferral Trade For Illiquid Instrument And Size Specific
+     * Ilqd Size
      */
     DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC('5'),
 
     /**
-     * Deferral Trade For Illiquid Instrument And Large In Scale
+     * Lrgs Ilqd
      */
     DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE('6'),
 
     /**
-     * Not Specified
+     * Not Specified Immediate Publication
      */
-    NOT_SPECIFIED('-'),
+    NOT_SPECIFIED_IMMEDIATE_PUBLICATION('-'),
 
     /**
      * Deff
      */
-    DEFF('G');
+    DEFERRAL_TRADE_FOR_ETCS_AND_ETNS('G');
 
     private static final PublicationModeDeferralReason[] BY_WIRE = new PublicationModeDeferralReason[256];
 

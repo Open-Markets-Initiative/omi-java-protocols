@@ -8,8 +8,10 @@ import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.CrossTy
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.EquityTradeVenue;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.ExecInst;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.LastPriority;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.MtpModifier;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.OrderRouterSubsidy;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.PutOrCall;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.enums.UniqueIdLevel;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.groups.AllocationEntry;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.groups.AllocationList;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.Codec;
@@ -334,6 +336,18 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
     }
 
     /**
+     * Entire Cboe format symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * When sending Cboe native symbology, set MaturityDate to zero
      *
      * @return the value
@@ -417,20 +431,50 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
     }
 
     /**
+     * A valid Parent ID of the Directed Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyIdRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_PARTY_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Instrument type filter
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #mtpModifierRaw()}
      */
-    public char mtpModifier() {
+    public MtpModifier mtpModifier() {
+        return MtpModifier.get(mtpModifierRaw());
+    }
+
+    /**
+     * Instrument type filter
+     *
+     * @return the value as it was sent
+     */
+    public char mtpModifierRaw() {
         return (char) (buffer.getByte(offset + MTP_MODIFIER_OFFSET) & 0xFF);
     }
 
     /**
      * Gtc Order Filter
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #uniqueIdLevelRaw()}
      */
-    public char uniqueIdLevel() {
+    public UniqueIdLevel uniqueIdLevel() {
+        return UniqueIdLevel.get(uniqueIdLevelRaw());
+    }
+
+    /**
+     * Gtc Order Filter
+     *
+     * @return the value as it was sent
+     */
+    public char uniqueIdLevelRaw() {
         return (char) (buffer.getByte(offset + UNIQUE_ID_LEVEL_OFFSET) & 0xFF);
     }
 
@@ -500,6 +544,18 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
     }
 
     /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * User defined identifier for quote attribution
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -508,6 +564,18 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
      */
     public TextView clientIdAttr() {
         return clientIdAttrView.wrap(buffer, offset + CLIENT_ID_ATTR_OFFSET);
+    }
+
+    /**
+     * User defined identifier for quote attribution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdAttrRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_ATTR_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -567,6 +635,18 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
     }
 
     /**
+     * Clearing firm on buy side of the equity trade associated with a QCC
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long equityBuyClearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + EQUITY_BUY_CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Clearing firm on sell side of the equity trade associated with a QCC
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -575,6 +655,18 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
      */
     public TextView equitySellClearingFirm() {
         return equitySellClearingFirmView.wrap(buffer, offset + EQUITY_SELL_CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Clearing firm on sell side of the equity trade associated with a QCC
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long equitySellClearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + EQUITY_SELL_CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -687,8 +779,20 @@ public final class NewOrderCrossMessage extends Flyweight implements Message {
             builder.append(", attributedQuote=").append(attributedQuote.name());
         }
         builder.append(", targetPartyId=").append(targetPartyId());
-        builder.append(", mtpModifier=").append(mtpModifier());
-        builder.append(", uniqueIdLevel=").append(uniqueIdLevel());
+        MtpModifier mtpModifier = mtpModifier();
+        if (mtpModifier == null) {
+            builder.append(", mtpModifier=").append(mtpModifierRaw());
+        }
+        else {
+            builder.append(", mtpModifier=").append(mtpModifier.name());
+        }
+        UniqueIdLevel uniqueIdLevel = uniqueIdLevel();
+        if (uniqueIdLevel == null) {
+            builder.append(", uniqueIdLevel=").append(uniqueIdLevelRaw());
+        }
+        else {
+            builder.append(", uniqueIdLevel=").append(uniqueIdLevel.name());
+        }
         builder.append(", tradingGroupId=").append(tradingGroupId());
         AutoMatch autoMatch = autoMatch();
         if (autoMatch == null) {

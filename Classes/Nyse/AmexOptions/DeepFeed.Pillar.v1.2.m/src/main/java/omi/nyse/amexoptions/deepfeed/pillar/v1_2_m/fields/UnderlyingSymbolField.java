@@ -7,7 +7,7 @@ import omi.nyse.amexoptions.deepfeed.pillar.v1_2_m.types.FieldKind;
 import omi.nyse.amexoptions.deepfeed.pillar.v1_2_m.types.PrintOptions;
 
 /**
- * Underlying symbol for options in NYSE symbology (EX. BRK B)
+ * Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>A 11-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

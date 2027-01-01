@@ -2,15 +2,17 @@ package omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.dispatch;
 
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.AddOrderMbpMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.AddOrderShortMbpMessage;
-import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.InstrumentDirectoryExtendedMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.RecoveryRequestMessage;
-import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.RecoveryResponseMessage;
-import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.StatisticsSnapshotMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.application.TradeMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.session.RecoveryRequestMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.session.RecoveryResponseMessage;
+import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.lse.level2mbprecovery.gtp.v27_3.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -34,6 +36,8 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
     private final AddOrderMbpMessage addOrderMbpMessage = new AddOrderMbpMessage();
 
     private final AddOrderShortMbpMessage addOrderShortMbpMessage = new AddOrderShortMbpMessage();
@@ -41,6 +45,8 @@ public final class PayloadDecoder {
     private final OrderBookClearMessage orderBookClearMessage = new OrderBookClearMessage();
 
     private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final InstrumentDirectoryExtendedMessage instrumentDirectoryExtendedMessage = new InstrumentDirectoryExtendedMessage();
 
     private final StatisticsSnapshotMessage statisticsSnapshotMessage = new StatisticsSnapshotMessage();
 
@@ -85,6 +91,10 @@ public final class PayloadDecoder {
             systemEventMessage.wrap(buffer, offset, end);
             return systemEventMessage;
         }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
         if (messageType == 102L) {
             addOrderMbpMessage.wrap(buffer, offset, end);
             return addOrderMbpMessage;
@@ -100,6 +110,10 @@ public final class PayloadDecoder {
         if (messageType == 80L) {
             tradeMessage.wrap(buffer, offset, end);
             return tradeMessage;
+        }
+        if (messageType == 82L) {
+            instrumentDirectoryExtendedMessage.wrap(buffer, offset, end);
+            return instrumentDirectoryExtendedMessage;
         }
         if (messageType == 107L) {
             statisticsSnapshotMessage.wrap(buffer, offset, end);

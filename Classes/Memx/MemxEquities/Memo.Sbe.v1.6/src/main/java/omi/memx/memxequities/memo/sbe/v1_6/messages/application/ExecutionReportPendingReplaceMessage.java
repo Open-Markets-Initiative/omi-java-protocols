@@ -94,7 +94,7 @@ public final class ExecutionReportPendingReplaceMessage implements Message {
     private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      */
     private final OrdTypeField ordType = new OrdTypeField();
 
@@ -219,7 +219,7 @@ public final class ExecutionReportPendingReplaceMessage implements Message {
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the OrdType field
      */

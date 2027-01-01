@@ -121,6 +121,18 @@ public final class TwoSideUpdateExpandedShortMessage extends Flyweight implement
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Reserved bit field used in Single Side Update and Two Side Update messages. All 8 bits are reserved for Complex Multicast TOP.
      *
      * @return the whole container; prefer the named bit accessors

@@ -19,7 +19,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.RiskProtectionResetField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SelfMatchPreventionInstructionField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradingCapacityField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.MassQuoteRequestMessageNoQuoteSetsGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.RequestQuoteSetsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -109,7 +109,7 @@ public final class MassQuoteRequestMessage implements Message {
     /**
      * noQuoteSets Block
      */
-    private final MassQuoteRequestMessageNoQuoteSetsGroups massQuoteRequestMessageNoQuoteSetsGroups = new MassQuoteRequestMessageNoQuoteSetsGroups();
+    private final RequestQuoteSetsGroups requestQuoteSetsGroups = new RequestQuoteSetsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -240,10 +240,10 @@ public final class MassQuoteRequestMessage implements Message {
     /**
      * noQuoteSets Block
      *
-     * @return the MassQuoteRequestMessageNoQuoteSetsGroups record
+     * @return the RequestQuoteSetsGroups record
      */
-    public MassQuoteRequestMessageNoQuoteSetsGroups massQuoteRequestMessageNoQuoteSetsGroups() {
-        return massQuoteRequestMessageNoQuoteSetsGroups;
+    public RequestQuoteSetsGroups requestQuoteSetsGroups() {
+        return requestQuoteSetsGroups;
     }
 
     @Override
@@ -253,7 +253,7 @@ public final class MassQuoteRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + massQuoteRequestMessageNoQuoteSetsGroups.byteLength() - MassQuoteRequestMessageNoQuoteSetsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + requestQuoteSetsGroups.byteLength() - RequestQuoteSetsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -345,10 +345,10 @@ public final class MassQuoteRequestMessage implements Message {
             return false;
         }
         cursor += MifidIdField.BYTE_LENGTH;
-        if (!massQuoteRequestMessageNoQuoteSetsGroups.parseFrom(data, cursor, end)) {
+        if (!requestQuoteSetsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += massQuoteRequestMessageNoQuoteSetsGroups.byteLength();
+        cursor += requestQuoteSetsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -370,7 +370,7 @@ public final class MassQuoteRequestMessage implements Message {
         cursor = executionDecision.encode(data, cursor);
         cursor = clientIdCode.encode(data, cursor);
         cursor = mifidId.encode(data, cursor);
-        cursor = massQuoteRequestMessageNoQuoteSetsGroups.encode(data, cursor);
+        cursor = requestQuoteSetsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -386,7 +386,7 @@ public final class MassQuoteRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        massQuoteRequestMessageNoQuoteSetsGroups.clear();
+        requestQuoteSetsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -406,7 +406,7 @@ public final class MassQuoteRequestMessage implements Message {
                 return false;
             }
         }
-        return massQuoteRequestMessageNoQuoteSetsGroups.isRecognized();
+        return requestQuoteSetsGroups.isRecognized();
     }
 
     @Override
@@ -419,7 +419,7 @@ public final class MassQuoteRequestMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteRequestMessageNoQuoteSetsGroups.isValid()) {
+        if (!requestQuoteSetsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -484,8 +484,8 @@ public final class MassQuoteRequestMessage implements Message {
         if (!mifidId.isDecoded()) {
             return Optional.of(mifidId);
         }
-        if (!massQuoteRequestMessageNoQuoteSetsGroups.isDecoded()) {
-            return massQuoteRequestMessageNoQuoteSetsGroups.failedAt();
+        if (!requestQuoteSetsGroups.isDecoded()) {
+            return requestQuoteSetsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -526,7 +526,7 @@ public final class MassQuoteRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(massQuoteRequestMessageNoQuoteSetsGroups.diffFields(message.massQuoteRequestMessageNoQuoteSetsGroups));
+        changed.addAll(requestQuoteSetsGroups.diffFields(message.requestQuoteSetsGroups));
         return changed;
     }
 
@@ -561,7 +561,7 @@ public final class MassQuoteRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            massQuoteRequestMessageNoQuoteSetsGroups.toFormattedString(builder, options);
+            requestQuoteSetsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -573,7 +573,7 @@ public final class MassQuoteRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        massQuoteRequestMessageNoQuoteSetsGroups.toFormattedString(builder, nested);
+        requestQuoteSetsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -589,11 +589,11 @@ public final class MassQuoteRequestMessage implements Message {
         if (!(other instanceof MassQuoteRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && massQuoteRequestMessageNoQuoteSetsGroups.equals(message.massQuoteRequestMessageNoQuoteSetsGroups);
+        return fields.equals(message.fields) && requestQuoteSetsGroups.equals(message.requestQuoteSetsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, massQuoteRequestMessageNoQuoteSetsGroups);
+        return Objects.hash(fields, requestQuoteSetsGroups);
     }
 }

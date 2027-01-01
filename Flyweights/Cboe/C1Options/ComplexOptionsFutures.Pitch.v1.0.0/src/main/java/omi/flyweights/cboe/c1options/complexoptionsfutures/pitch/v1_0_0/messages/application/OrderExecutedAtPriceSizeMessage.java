@@ -84,7 +84,7 @@ public final class OrderExecutedAtPriceSizeMessage extends Flyweight implements 
     }
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the value
      */

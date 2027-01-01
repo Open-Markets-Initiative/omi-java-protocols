@@ -1,7 +1,6 @@
 package omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.fields;
 
 import java.util.Objects;
-import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.enums.PriceScaleCode;
 import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.ByteOps;
 import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.Field;
 import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.FieldKind;
@@ -22,40 +21,25 @@ public final class PriceScaleCodeField extends Field {
      */
     public static final String NAME = "PriceScaleCode";
 
-    private PriceScaleCode value;
+    private short value;
 
     /**
-     * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
-     */
-    private short rawValue;
-
-    /**
-     * Returns the declared value this field decoded to.
+     * Returns the decoded value.
      *
-     * @return the decoded value, or null when the field has not decoded or holds an undeclared value
+     * @return the decoded value, zero when the field has not decoded
      */
-    public PriceScaleCode value() {
+    public short value() {
         return value;
     }
 
     /**
-     * Sets the value, deriving the wire encoding from it.
+     * Sets the value to encode.
      *
-     * @param value the value to encode, or null to clear the field
+     * @param value the value to encode
      */
-    public void value(PriceScaleCode value) {
+    public void value(short value) {
         this.value = value;
-        this.rawValue = value == null ? (short) 0 : value.wire();
-        markSet(value != null);
-    }
-
-    /**
-     * Returns the undecoded wire value.
-     *
-     * @return the value exactly as it appeared on the wire
-     */
-    public short rawValue() {
-        return rawValue;
+        markSet(true);
     }
 
     @Override
@@ -65,7 +49,7 @@ public final class PriceScaleCodeField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.ENUM;
+        return FieldKind.UNSIGNED_INTEGER;
     }
 
     @Override
@@ -79,8 +63,7 @@ public final class PriceScaleCodeField extends Field {
             return false;
         }
 
-        this.rawValue = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
-        this.value = PriceScaleCode.fromWire(rawValue).orElse(null);
+        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -88,27 +71,14 @@ public final class PriceScaleCodeField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, rawValue, false);
+        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = null;
-        this.rawValue = (short) 0;
-    }
-
-    /**
-     * Returns whether the decoded wire value is one the protocol declares.
-     *
-     * <p>An undeclared value still decodes: the wire encoding is available from {@link #rawValue()} and re-encodes unchanged.</p>
-     *
-     * @return true when the value is a declared one
-     */
-    @Override
-    public boolean isRecognized() {
-        return hasValue() && value != null;
+        this.value = (short) 0;
     }
 
     @Override
@@ -119,11 +89,7 @@ public final class PriceScaleCodeField extends Field {
             return;
         }
 
-        if (value == null) {
-            builder.append("<undeclared ").append(rawValue).append('>');
-        } else {
-            builder.append(value.name());
-        }
+        builder.append(value);
     }
 
     @Override
@@ -134,11 +100,11 @@ public final class PriceScaleCodeField extends Field {
         if (!(other instanceof PriceScaleCodeField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && rawValue == field.rawValue;
+        return hasValue() == field.hasValue() && value == field.value;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), rawValue);
+        return Objects.hash(hasValue(), value);
     }
 }

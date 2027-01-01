@@ -60,9 +60,9 @@ public enum MessageType {
     CONSOLIDATED_TRADING_SESSION_CHANGE_MESSAGE(33, "This message is sent on both the BBO feed and the Trades feed from the Arca market only."),
 
     /**
-     * This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.
+     * This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.
      */
-    CONSOLIDATED_SECURITY_STATUS_MESSAGE(34, "This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc."),
+    CONSOLIDATED_SECURITY_STATUS_MESSAGE(34, "This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved."),
 
     /**
      * The first message in each packet of refresh messages published over the Refresh multicast channels is of this type.
@@ -87,7 +87,7 @@ public enum MessageType {
     /**
      * This message is sent when a trade is cancelled
      */
-    CONSOLIDATED_TRADE_CANCEL_MESSAGE(221, "This message is sent when a trade is cancelled"),
+    CONSOLIDATED_TRADE_CANCEL_BUST_MESSAGE(221, "This message is sent when a trade is cancelled"),
 
     /**
      * This message is sent when a trade is corrected
@@ -154,7 +154,7 @@ public enum MessageType {
             case 142 -> Optional.of(BQT_MESSAGE);
             case 143 -> Optional.of(CONSOLIDATED_SINGLE_SIDED_QUOTE_MESSAGE);
             case 220 -> Optional.of(CONSOLIDATED_TRADE_MESSAGE);
-            case 221 -> Optional.of(CONSOLIDATED_TRADE_CANCEL_MESSAGE);
+            case 221 -> Optional.of(CONSOLIDATED_TRADE_CANCEL_BUST_MESSAGE);
             case 222 -> Optional.of(CONSOLIDATED_TRADE_CORRECTION_MESSAGE);
             case 229 -> Optional.of(CONSOLIDATED_STOCK_SUMMARY_MESSAGE);
             case 240 -> Optional.of(CONSOLIDATED_VOLUME_MESSAGE);

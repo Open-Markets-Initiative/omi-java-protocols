@@ -15,9 +15,11 @@ import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.Order
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.PriceUpdateMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.QuotesMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.RealTimeIndexMessage;
+import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.ReferentialMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.SessionTimetableMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.StartReferentialMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.StartRefreshMessage;
+import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.StockStateChangeMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.TradeCancellationMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.TradeCreationMessage;
 import omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.messages.application.TradeFullInformationMessage;
@@ -32,6 +34,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final StockStateChangeMessage stockStateChangeMessage = new StockStateChangeMessage();
 
     private final ClassStateChangeMessage classStateChangeMessage = new ClassStateChangeMessage();
 
@@ -48,6 +52,8 @@ public final class PayloadDecoder {
     private final StartReferentialMessage startReferentialMessage = new StartReferentialMessage();
 
     private final EndReferentialMessage endReferentialMessage = new EndReferentialMessage();
+
+    private final ReferentialMessage referentialMessage = new ReferentialMessage();
 
     private final TradeCreationMessage tradeCreationMessage = new TradeCreationMessage();
 
@@ -94,6 +100,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.qse.qsecash.marketdata.xdp.v2_6.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 505L) {
+            stockStateChangeMessage.wrap(buffer, offset, end);
+            return stockStateChangeMessage;
+        }
         if (messageType == 516L) {
             classStateChangeMessage.wrap(buffer, offset, end);
             return classStateChangeMessage;
@@ -125,6 +135,10 @@ public final class PayloadDecoder {
         if (messageType == 551L) {
             endReferentialMessage.wrap(buffer, offset, end);
             return endReferentialMessage;
+        }
+        if (messageType == 555L) {
+            referentialMessage.wrap(buffer, offset, end);
+            return referentialMessage;
         }
         if (messageType == 220L) {
             tradeCreationMessage.wrap(buffer, offset, end);

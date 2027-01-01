@@ -174,6 +174,18 @@ public final class SymbolDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Segment the instrument is assigned to.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SEGMENT_OFFSET);
+    }
+
+    /**
      * Reserved for future use
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -185,6 +197,18 @@ public final class SymbolDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Reserved for future use
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    /**
      * ISO Currency Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -193,6 +217,18 @@ public final class SymbolDirectoryMessage extends Flyweight implements Message {
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * ISO Currency Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

@@ -117,6 +117,18 @@ public final class SymbolDynamicsMessage extends Flyweight implements Message {
     }
 
     /**
+     * Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" = Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default settlement.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlementTermRaw() {
+        return Codec.getLongBE(buffer, offset + SETTLEMENT_TERM_OFFSET);
+    }
+
+    /**
      * "Y" for GMF enabled, "N" for GMF disabled.
      *
      * @return the value, or null when the protocol declares none for {@link #gmfSettingRaw()}

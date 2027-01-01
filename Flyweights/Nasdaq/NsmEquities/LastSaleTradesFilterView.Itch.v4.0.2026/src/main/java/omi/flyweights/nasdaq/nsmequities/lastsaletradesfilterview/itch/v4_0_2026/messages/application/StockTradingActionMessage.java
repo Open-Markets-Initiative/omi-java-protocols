@@ -94,7 +94,7 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -106,6 +106,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView issueSymbol() {
         return issueSymbolView.wrap(buffer, offset + ISSUE_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the Nasdaq-assigned issue symbol of the security for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + ISSUE_SYMBOL_OFFSET);
     }
 
     /**
@@ -153,6 +165,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Reflects the Market Ops or Market Watch code for the trading state change.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_03.dispatch;
 
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.GatewayHeartbeatMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.LoginResponseMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.SequencedMessageHeaderMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_03.messages.application.SubsessionJoinResponseMessage;
@@ -17,6 +18,8 @@ import org.agrona.DirectBuffer;
 public final class ServerSessionPayloadDecoder {
 
     private final LoginResponseMessage loginResponseMessage = new LoginResponseMessage();
+
+    private final GatewayHeartbeatMessage gatewayHeartbeatMessage = new GatewayHeartbeatMessage();
 
     private final TerminateMessage terminateMessage = new TerminateMessage();
 
@@ -46,6 +49,10 @@ public final class ServerSessionPayloadDecoder {
         if (templateId == 2L) {
             loginResponseMessage.wrap(buffer, offset, end);
             return loginResponseMessage;
+        }
+        if (templateId == 3L) {
+            gatewayHeartbeatMessage.wrap(buffer, offset, end);
+            return gatewayHeartbeatMessage;
         }
         if (templateId == 6L) {
             terminateMessage.wrap(buffer, offset, end);

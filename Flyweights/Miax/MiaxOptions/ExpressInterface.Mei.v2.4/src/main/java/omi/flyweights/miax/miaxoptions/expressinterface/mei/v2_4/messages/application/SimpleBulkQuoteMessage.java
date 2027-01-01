@@ -101,6 +101,18 @@ public final class SimpleBulkQuoteMessage extends Flyweight implements Message {
     }
 
     /**
+     * MIAX assigned ID of the Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Number of quotes in this bulk quote message.
      *
      * @return the value

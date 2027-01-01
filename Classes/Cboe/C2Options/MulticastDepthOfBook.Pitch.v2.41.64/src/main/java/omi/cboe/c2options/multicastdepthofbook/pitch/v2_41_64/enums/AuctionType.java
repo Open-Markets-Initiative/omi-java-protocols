@@ -3,7 +3,7 @@ package omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_64.enums;
 import java.util.Optional;
 
 /**
- * Auction Type
+ * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

@@ -6,22 +6,22 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.BlockVolumeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.EfpVolumeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.EfsVolumeField;
 import omi.ice.icefutures.mdf.impact.v1_1_24.fields.EventCodeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.HighField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.LowField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OffMarketTradeIndicatorField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OptionTypeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.PriceField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleBlockVolumeField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleEfpVolumeField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleEfsVolumeField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleHighField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleLowField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleOffMarketTradeTypeField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleOptionTypeField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStylePriceField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleStrikePriceField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleTradeIdField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleUnderlyingMarketIdField;
+import omi.ice.icefutures.mdf.impact.v1_1_24.fields.OldStyleVwapField;
 import omi.ice.icefutures.mdf.impact.v1_1_24.fields.QuantityField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.StrikePriceField;
 import omi.ice.icefutures.mdf.impact.v1_1_24.fields.TotalVolumeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.TradeIdField;
 import omi.ice.icefutures.mdf.impact.v1_1_24.fields.TransactDateTimeField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.UnderlyingMarketIdField;
-import omi.ice.icefutures.mdf.impact.v1_1_24.fields.VwapField;
 import omi.ice.icefutures.mdf.impact.v1_1_24.types.Field;
 import omi.ice.icefutures.mdf.impact.v1_1_24.types.Message;
 import omi.ice.icefutures.mdf.impact.v1_1_24.types.PrintOptions;
@@ -29,7 +29,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_24.types.PrintOptions;
 /**
  * Represents the OldStyleOptionsTradeAndMarketStatsMessage message from the Mdf protocol.
  *
- * <p>Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.</p>
+ * <p>Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub).</p>
  */
 public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message {
 
@@ -49,19 +49,19 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     public static final String NAME = "Old Style Options Trade And Market Stats Message";
 
     /**
-     * Unique identifier of the underlying market
+     * The underlying market ID of this options market
      */
-    private final UnderlyingMarketIdField underlyingMarketId = new UnderlyingMarketIdField();
+    private final OldStyleUnderlyingMarketIdField oldStyleUnderlyingMarketId = new OldStyleUnderlyingMarketIdField();
 
     /**
-     * Unique identifier of the trade message, unique per market.
+     * Old Style Trade Id
      */
-    private final TradeIdField tradeId = new TradeIdField();
+    private final OldStyleTradeIdField oldStyleTradeId = new OldStyleTradeIdField();
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price.
      */
-    private final PriceField price = new PriceField();
+    private final OldStylePriceField oldStylePrice = new OldStylePriceField();
 
     /**
      * Quantity
@@ -69,9 +69,9 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     private final QuantityField quantity = new QuantityField();
 
     /**
-     * Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field.
+     * Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions.
      */
-    private final OffMarketTradeIndicatorField offMarketTradeIndicator = new OffMarketTradeIndicatorField();
+    private final OldStyleOffMarketTradeTypeField oldStyleOffMarketTradeType = new OldStyleOffMarketTradeTypeField();
 
     /**
      * Deal date time
@@ -79,17 +79,17 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     private final TransactDateTimeField transactDateTime = new TransactDateTimeField();
 
     /**
-     * “C” – Call, “P” – Put
+     * ‘1’ – Call, ‘2’ – Put
      */
-    private final OptionTypeField optionType = new OptionTypeField();
+    private final OldStyleOptionTypeField oldStyleOptionType = new OldStyleOptionTypeField();
 
     /**
-     * Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice. This is often different from the premium price decimals.
+     * NumDecimalsStrikePrice from the underlying market should be applied to get the real strike price
      */
-    private final StrikePriceField strikePrice = new StrikePriceField();
+    private final OldStyleStrikePriceField oldStyleStrikePrice = new OldStyleStrikePriceField();
 
     /**
-     * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+     * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
      */
     private final EventCodeField eventCode = new EventCodeField();
 
@@ -99,69 +99,69 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     private final TotalVolumeField totalVolume = new TotalVolumeField();
 
     /**
-     * Block Volume
+     * N/A if set to -1
      */
-    private final BlockVolumeField blockVolume = new BlockVolumeField();
+    private final OldStyleBlockVolumeField oldStyleBlockVolume = new OldStyleBlockVolumeField();
 
     /**
-     * Efs Volume
+     * N/A if set to -1
      */
-    private final EfsVolumeField efsVolume = new EfsVolumeField();
+    private final OldStyleEfsVolumeField oldStyleEfsVolume = new OldStyleEfsVolumeField();
 
     /**
-     * Efp Volume
+     * N/A if set to -1
      */
-    private final EfpVolumeField efpVolume = new EfpVolumeField();
+    private final OldStyleEfpVolumeField oldStyleEfpVolume = new OldStyleEfpVolumeField();
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      */
-    private final HighField high = new HighField();
+    private final OldStyleHighField oldStyleHigh = new OldStyleHighField();
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      */
-    private final LowField low = new LowField();
+    private final OldStyleLowField oldStyleLow = new OldStyleLowField();
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      */
-    private final VwapField vwap = new VwapField();
+    private final OldStyleVwapField oldStyleVwap = new OldStyleVwapField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(underlyingMarketId, tradeId, price, quantity, offMarketTradeIndicator, transactDateTime, optionType, strikePrice, eventCode, totalVolume, blockVolume, efsVolume, efpVolume, high, low, vwap);
+    private final List<Field> fields = List.of(oldStyleUnderlyingMarketId, oldStyleTradeId, oldStylePrice, quantity, oldStyleOffMarketTradeType, transactDateTime, oldStyleOptionType, oldStyleStrikePrice, eventCode, totalVolume, oldStyleBlockVolume, oldStyleEfsVolume, oldStyleEfpVolume, oldStyleHigh, oldStyleLow, oldStyleVwap);
 
     private byte[] buffer;
 
     private boolean decoded;
 
     /**
-     * Unique identifier of the underlying market
+     * The underlying market ID of this options market
      *
-     * @return the UnderlyingMarketId field
+     * @return the OldStyleUnderlyingMarketId field
      */
-    public UnderlyingMarketIdField underlyingMarketId() {
-        return underlyingMarketId;
+    public OldStyleUnderlyingMarketIdField oldStyleUnderlyingMarketId() {
+        return oldStyleUnderlyingMarketId;
     }
 
     /**
-     * Unique identifier of the trade message, unique per market.
+     * Old Style Trade Id
      *
-     * @return the TradeId field
+     * @return the OldStyleTradeId field
      */
-    public TradeIdField tradeId() {
-        return tradeId;
+    public OldStyleTradeIdField oldStyleTradeId() {
+        return oldStyleTradeId;
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price.
      *
-     * @return the Price field
+     * @return the OldStylePrice field
      */
-    public PriceField price() {
-        return price;
+    public OldStylePriceField oldStylePrice() {
+        return oldStylePrice;
     }
 
     /**
@@ -174,12 +174,12 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     }
 
     /**
-     * Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field.
+     * Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions.
      *
-     * @return the OffMarketTradeIndicator field
+     * @return the OldStyleOffMarketTradeType field
      */
-    public OffMarketTradeIndicatorField offMarketTradeIndicator() {
-        return offMarketTradeIndicator;
+    public OldStyleOffMarketTradeTypeField oldStyleOffMarketTradeType() {
+        return oldStyleOffMarketTradeType;
     }
 
     /**
@@ -192,25 +192,25 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     }
 
     /**
-     * “C” – Call, “P” – Put
+     * ‘1’ – Call, ‘2’ – Put
      *
-     * @return the OptionType field
+     * @return the OldStyleOptionType field
      */
-    public OptionTypeField optionType() {
-        return optionType;
+    public OldStyleOptionTypeField oldStyleOptionType() {
+        return oldStyleOptionType;
     }
 
     /**
-     * Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice. This is often different from the premium price decimals.
+     * NumDecimalsStrikePrice from the underlying market should be applied to get the real strike price
      *
-     * @return the StrikePrice field
+     * @return the OldStyleStrikePrice field
      */
-    public StrikePriceField strikePrice() {
-        return strikePrice;
+    public OldStyleStrikePriceField oldStyleStrikePrice() {
+        return oldStyleStrikePrice;
     }
 
     /**
-     * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+     * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
      *
      * @return the EventCode field
      */
@@ -228,57 +228,57 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     }
 
     /**
-     * Block Volume
+     * N/A if set to -1
      *
-     * @return the BlockVolume field
+     * @return the OldStyleBlockVolume field
      */
-    public BlockVolumeField blockVolume() {
-        return blockVolume;
+    public OldStyleBlockVolumeField oldStyleBlockVolume() {
+        return oldStyleBlockVolume;
     }
 
     /**
-     * Efs Volume
+     * N/A if set to -1
      *
-     * @return the EfsVolume field
+     * @return the OldStyleEfsVolume field
      */
-    public EfsVolumeField efsVolume() {
-        return efsVolume;
+    public OldStyleEfsVolumeField oldStyleEfsVolume() {
+        return oldStyleEfsVolume;
     }
 
     /**
-     * Efp Volume
+     * N/A if set to -1
      *
-     * @return the EfpVolume field
+     * @return the OldStyleEfpVolume field
      */
-    public EfpVolumeField efpVolume() {
-        return efpVolume;
+    public OldStyleEfpVolumeField oldStyleEfpVolume() {
+        return oldStyleEfpVolume;
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
-     * @return the High field
+     * @return the OldStyleHigh field
      */
-    public HighField high() {
-        return high;
+    public OldStyleHighField oldStyleHigh() {
+        return oldStyleHigh;
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
-     * @return the Low field
+     * @return the OldStyleLow field
      */
-    public LowField low() {
-        return low;
+    public OldStyleLowField oldStyleLow() {
+        return oldStyleLow;
     }
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
-     * @return the Vwap field
+     * @return the OldStyleVwap field
      */
-    public VwapField vwap() {
-        return vwap;
+    public OldStyleVwapField oldStyleVwap() {
+        return oldStyleVwap;
     }
 
     @Override
@@ -328,38 +328,38 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
         }
 
         int cursor = offset;
-        if (!underlyingMarketId.parse(data, cursor)) {
+        if (!oldStyleUnderlyingMarketId.parse(data, cursor)) {
             return false;
         }
-        cursor += UnderlyingMarketIdField.BYTE_LENGTH;
-        if (!tradeId.parse(data, cursor)) {
+        cursor += OldStyleUnderlyingMarketIdField.BYTE_LENGTH;
+        if (!oldStyleTradeId.parse(data, cursor)) {
             return false;
         }
-        cursor += TradeIdField.BYTE_LENGTH;
-        if (!price.parse(data, cursor)) {
+        cursor += OldStyleTradeIdField.BYTE_LENGTH;
+        if (!oldStylePrice.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceField.BYTE_LENGTH;
+        cursor += OldStylePriceField.BYTE_LENGTH;
         if (!quantity.parse(data, cursor)) {
             return false;
         }
         cursor += QuantityField.BYTE_LENGTH;
-        if (!offMarketTradeIndicator.parse(data, cursor)) {
+        if (!oldStyleOffMarketTradeType.parse(data, cursor)) {
             return false;
         }
-        cursor += OffMarketTradeIndicatorField.BYTE_LENGTH;
+        cursor += OldStyleOffMarketTradeTypeField.BYTE_LENGTH;
         if (!transactDateTime.parse(data, cursor)) {
             return false;
         }
         cursor += TransactDateTimeField.BYTE_LENGTH;
-        if (!optionType.parse(data, cursor)) {
+        if (!oldStyleOptionType.parse(data, cursor)) {
             return false;
         }
-        cursor += OptionTypeField.BYTE_LENGTH;
-        if (!strikePrice.parse(data, cursor)) {
+        cursor += OldStyleOptionTypeField.BYTE_LENGTH;
+        if (!oldStyleStrikePrice.parse(data, cursor)) {
             return false;
         }
-        cursor += StrikePriceField.BYTE_LENGTH;
+        cursor += OldStyleStrikePriceField.BYTE_LENGTH;
         if (!eventCode.parse(data, cursor)) {
             return false;
         }
@@ -368,49 +368,49 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
             return false;
         }
         cursor += TotalVolumeField.BYTE_LENGTH;
-        if (!blockVolume.parse(data, cursor)) {
+        if (!oldStyleBlockVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += BlockVolumeField.BYTE_LENGTH;
-        if (!efsVolume.parse(data, cursor)) {
+        cursor += OldStyleBlockVolumeField.BYTE_LENGTH;
+        if (!oldStyleEfsVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += EfsVolumeField.BYTE_LENGTH;
-        if (!efpVolume.parse(data, cursor)) {
+        cursor += OldStyleEfsVolumeField.BYTE_LENGTH;
+        if (!oldStyleEfpVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += EfpVolumeField.BYTE_LENGTH;
-        if (!high.parse(data, cursor)) {
+        cursor += OldStyleEfpVolumeField.BYTE_LENGTH;
+        if (!oldStyleHigh.parse(data, cursor)) {
             return false;
         }
-        cursor += HighField.BYTE_LENGTH;
-        if (!low.parse(data, cursor)) {
+        cursor += OldStyleHighField.BYTE_LENGTH;
+        if (!oldStyleLow.parse(data, cursor)) {
             return false;
         }
-        cursor += LowField.BYTE_LENGTH;
-        return vwap.parse(data, cursor);
+        cursor += OldStyleLowField.BYTE_LENGTH;
+        return oldStyleVwap.parse(data, cursor);
     }
 
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
-        cursor = underlyingMarketId.encode(data, cursor);
-        cursor = tradeId.encode(data, cursor);
-        cursor = price.encode(data, cursor);
+        cursor = oldStyleUnderlyingMarketId.encode(data, cursor);
+        cursor = oldStyleTradeId.encode(data, cursor);
+        cursor = oldStylePrice.encode(data, cursor);
         cursor = quantity.encode(data, cursor);
-        cursor = offMarketTradeIndicator.encode(data, cursor);
+        cursor = oldStyleOffMarketTradeType.encode(data, cursor);
         cursor = transactDateTime.encode(data, cursor);
-        cursor = optionType.encode(data, cursor);
-        cursor = strikePrice.encode(data, cursor);
+        cursor = oldStyleOptionType.encode(data, cursor);
+        cursor = oldStyleStrikePrice.encode(data, cursor);
         cursor = eventCode.encode(data, cursor);
         cursor = totalVolume.encode(data, cursor);
-        cursor = blockVolume.encode(data, cursor);
-        cursor = efsVolume.encode(data, cursor);
-        cursor = efpVolume.encode(data, cursor);
-        cursor = high.encode(data, cursor);
-        cursor = low.encode(data, cursor);
-        cursor = vwap.encode(data, cursor);
+        cursor = oldStyleBlockVolume.encode(data, cursor);
+        cursor = oldStyleEfsVolume.encode(data, cursor);
+        cursor = oldStyleEfpVolume.encode(data, cursor);
+        cursor = oldStyleHigh.encode(data, cursor);
+        cursor = oldStyleLow.encode(data, cursor);
+        cursor = oldStyleVwap.encode(data, cursor);
         return cursor;
     }
 
@@ -491,22 +491,22 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage implements Message 
     @Override
     public Optional<Field> field(String name) {
         return switch (name) {
-            case "UnderlyingMarketId" -> Optional.of(underlyingMarketId);
-            case "TradeId" -> Optional.of(tradeId);
-            case "Price" -> Optional.of(price);
+            case "OldStyleUnderlyingMarketId" -> Optional.of(oldStyleUnderlyingMarketId);
+            case "OldStyleTradeId" -> Optional.of(oldStyleTradeId);
+            case "OldStylePrice" -> Optional.of(oldStylePrice);
             case "Quantity" -> Optional.of(quantity);
-            case "OffMarketTradeIndicator" -> Optional.of(offMarketTradeIndicator);
+            case "OldStyleOffMarketTradeType" -> Optional.of(oldStyleOffMarketTradeType);
             case "TransactDateTime" -> Optional.of(transactDateTime);
-            case "OptionType" -> Optional.of(optionType);
-            case "StrikePrice" -> Optional.of(strikePrice);
+            case "OldStyleOptionType" -> Optional.of(oldStyleOptionType);
+            case "OldStyleStrikePrice" -> Optional.of(oldStyleStrikePrice);
             case "EventCode" -> Optional.of(eventCode);
             case "TotalVolume" -> Optional.of(totalVolume);
-            case "BlockVolume" -> Optional.of(blockVolume);
-            case "EfsVolume" -> Optional.of(efsVolume);
-            case "EfpVolume" -> Optional.of(efpVolume);
-            case "High" -> Optional.of(high);
-            case "Low" -> Optional.of(low);
-            case "Vwap" -> Optional.of(vwap);
+            case "OldStyleBlockVolume" -> Optional.of(oldStyleBlockVolume);
+            case "OldStyleEfsVolume" -> Optional.of(oldStyleEfsVolume);
+            case "OldStyleEfpVolume" -> Optional.of(oldStyleEfpVolume);
+            case "OldStyleHigh" -> Optional.of(oldStyleHigh);
+            case "OldStyleLow" -> Optional.of(oldStyleLow);
+            case "OldStyleVwap" -> Optional.of(oldStyleVwap);
             default -> Optional.empty();
         };
     }

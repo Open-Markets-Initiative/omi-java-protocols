@@ -11,7 +11,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.LowPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.MarketIdOfHighPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.MarketIdOfLowPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.MarketIdOfOpenPriceField;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.NumberOfClosePricesField;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.NumClosePricesField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.OpenField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeNsField;
@@ -93,7 +93,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     /**
      * The number of Market ID/Closing Price pairs. Values can be 0-3
      */
-    private final NumberOfClosePricesField numberOfClosePrices = new NumberOfClosePricesField();
+    private final NumClosePricesField numClosePrices = new NumClosePricesField();
 
     /**
      * Market ID/Closing Price pairs
@@ -103,7 +103,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, highPrice, lowPrice, open, totalVolume, marketIdOfHighPrice, marketIdOfLowPrice, marketIdOfOpenPrice, numberOfClosePrices);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, highPrice, lowPrice, open, totalVolume, marketIdOfHighPrice, marketIdOfLowPrice, marketIdOfOpenPrice, numClosePrices);
 
     private byte[] buffer;
 
@@ -202,16 +202,16 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     /**
      * The number of Market ID/Closing Price pairs. Values can be 0-3
      *
-     * @return the NumberOfClosePrices field
+     * @return the NumClosePrices field
      */
-    public NumberOfClosePricesField numberOfClosePrices() {
-        return numberOfClosePrices;
+    public NumClosePricesField numClosePrices() {
+        return numClosePrices;
     }
 
     /**
      * Market ID/Closing Price pairs
      *
-     * <p>Encode writes this list's size to the NumberOfClosePrices field.</p>
+     * <p>Encode writes this list's size to the NumClosePrices field.</p>
      *
      * @return the ClosePrice entries
      */
@@ -306,11 +306,11 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             return false;
         }
         cursor += MarketIdOfOpenPriceField.BYTE_LENGTH;
-        if (!numberOfClosePrices.parse(data, cursor)) {
+        if (!numClosePrices.parse(data, cursor)) {
             return false;
         }
-        cursor += NumberOfClosePricesField.BYTE_LENGTH;
-        if (!closePrice.parse(data, cursor, end, numberOfClosePrices.value())) {
+        cursor += NumClosePricesField.BYTE_LENGTH;
+        if (!closePrice.parse(data, cursor, end, numClosePrices.value())) {
             return false;
         }
         cursor += closePrice.byteLength();
@@ -324,7 +324,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         if (closePrice.size() > 255) {
             throw new IllegalStateException("closePrice holds " + closePrice.size() + " entries, more than its count field can state");
         }
-        numberOfClosePrices.value((short) closePrice.size());
+        numClosePrices.value((short) closePrice.size());
         int cursor = offset;
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
@@ -336,7 +336,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         cursor = marketIdOfHighPrice.encode(data, cursor);
         cursor = marketIdOfLowPrice.encode(data, cursor);
         cursor = marketIdOfOpenPrice.encode(data, cursor);
-        cursor = numberOfClosePrices.encode(data, cursor);
+        cursor = numClosePrices.encode(data, cursor);
         cursor = closePrice.encode(data, cursor);
         return cursor;
     }
@@ -369,7 +369,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             return false;
         }
         for (Field field : fields) {
-            if (field != numberOfClosePrices && !field.isRecognized()) {
+            if (field != numClosePrices && !field.isRecognized()) {
                 return false;
             }
         }
@@ -382,7 +382,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             return false;
         }
         for (Field field : fields) {
-            if (field != numberOfClosePrices && !field.isValid()) {
+            if (field != numClosePrices && !field.isValid()) {
                 return false;
             }
         }
@@ -442,11 +442,11 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         if (!marketIdOfOpenPrice.isDecoded()) {
             return Optional.of(marketIdOfOpenPrice);
         }
-        if (!numberOfClosePrices.isDecoded()) {
-            return Optional.of(numberOfClosePrices);
+        if (!numClosePrices.isDecoded()) {
+            return Optional.of(numClosePrices);
         }
         if (!closePrice.isDecoded()) {
-            return Optional.of(closePrice.failedEntry().flatMap(ClosePriceEntry::failedAt).orElse(numberOfClosePrices));
+            return Optional.of(closePrice.failedEntry().flatMap(ClosePriceEntry::failedAt).orElse(numClosePrices));
         }
         return Optional.empty();
     }
@@ -469,7 +469,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             case "MarketIdOfHighPrice" -> Optional.of(marketIdOfHighPrice);
             case "MarketIdOfLowPrice" -> Optional.of(marketIdOfLowPrice);
             case "MarketIdOfOpenPrice" -> Optional.of(marketIdOfOpenPrice);
-            case "NumberOfClosePrices" -> Optional.of(numberOfClosePrices);
+            case "NumClosePrices" -> Optional.of(numClosePrices);
             default -> Optional.empty();
         };
     }

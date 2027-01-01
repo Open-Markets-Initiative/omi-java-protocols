@@ -54,12 +54,19 @@ public final class QuoteRequestMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 157;
+    public static final int BYTE_LENGTH = 180;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Quote Request Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 157, 23 };
 
     /**
      * The server will stamp the identifier of the matching partition for the instrument
@@ -494,7 +501,7 @@ public final class QuoteRequestMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -635,7 +642,12 @@ public final class QuoteRequestMessage implements Message {
             return false;
         }
         cursor += NumOfCompetitorsField.BYTE_LENGTH;
-        return marketMakerRank.parse(data, cursor);
+        if (!marketMakerRank.parse(data, cursor)) {
+            return false;
+        }
+        cursor += MarketMakerRankField.BYTE_LENGTH;
+
+        return true;
     }
 
     @Override
@@ -671,6 +683,12 @@ public final class QuoteRequestMessage implements Message {
         cursor = autoRfqExecStrategy.encode(data, cursor);
         cursor = numOfCompetitors.encode(data, cursor);
         cursor = marketMakerRank.encode(data, cursor);
+        if (buffer != null && buffer.length >= 180) {
+            System.arraycopy(buffer, 157, data, cursor, 23); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 23, (byte) 0); // padding
+        }
+        cursor += 23;
         return cursor;
     }
 

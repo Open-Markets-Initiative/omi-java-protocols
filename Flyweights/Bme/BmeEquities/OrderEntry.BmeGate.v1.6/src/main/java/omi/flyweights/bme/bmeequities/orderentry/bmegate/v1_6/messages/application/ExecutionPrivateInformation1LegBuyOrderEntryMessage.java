@@ -254,6 +254,18 @@ public final class ExecutionPrivateInformation1LegBuyOrderEntryMessage extends F
     }
 
     /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trading mode
      *
      * @return the value, or null when the protocol declares none for {@link #tradingSessionIdRaw()}

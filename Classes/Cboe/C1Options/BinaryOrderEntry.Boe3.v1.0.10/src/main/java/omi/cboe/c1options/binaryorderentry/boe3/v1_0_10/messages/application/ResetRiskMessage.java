@@ -8,11 +8,11 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.ClearingFirmField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.CustomGroupIdField;
-import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.RiskResetField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.RiskRootField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.RiskStatusIdField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.ScratchPadField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.fields.TargetMatchingUnitField;
+import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.structs.RiskReset;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.types.Field;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.types.Message;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_0_10.types.PrintOptions;
@@ -40,11 +40,6 @@ public final class ResetRiskMessage implements Message {
     private final RiskStatusIdField riskStatusId = new RiskStatusIdField();
 
     /**
-     * For use by customers using Cboe's Risk Management tools to reset or release EFID Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages
-     */
-    private final RiskResetField riskReset = new RiskResetField();
-
-    /**
      * EFID that will clear the trade
      */
     private final ClearingFirmField clearingFirm = new ClearingFirmField();
@@ -70,9 +65,14 @@ public final class ResetRiskMessage implements Message {
     private final ScratchPadField scratchPad = new ScratchPadField();
 
     /**
+     * Risk Reset
+     */
+    private final RiskReset riskReset = new RiskReset();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(riskStatusId, riskReset, clearingFirm, riskRoot, targetMatchingUnit, customGroupId, scratchPad);
+    private final List<Field> fields = List.of(riskStatusId, clearingFirm, riskRoot, targetMatchingUnit, customGroupId, scratchPad);
 
     private byte[] buffer;
 
@@ -85,15 +85,6 @@ public final class ResetRiskMessage implements Message {
      */
     public RiskStatusIdField riskStatusId() {
         return riskStatusId;
-    }
-
-    /**
-     * For use by customers using Cboe's Risk Management tools to reset or release EFID Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages
-     *
-     * @return the RiskReset field
-     */
-    public RiskResetField riskReset() {
-        return riskReset;
     }
 
     /**
@@ -139,6 +130,15 @@ public final class ResetRiskMessage implements Message {
      */
     public ScratchPadField scratchPad() {
         return scratchPad;
+    }
+
+    /**
+     * Risk Reset
+     *
+     * @return the RiskReset record
+     */
+    public RiskReset riskReset() {
+        return riskReset;
     }
 
     @Override
@@ -192,10 +192,10 @@ public final class ResetRiskMessage implements Message {
             return false;
         }
         cursor += RiskStatusIdField.BYTE_LENGTH;
-        if (!riskReset.parse(data, cursor)) {
+        if (!riskReset.parseFrom(data, cursor, end - 15)) {
             return false;
         }
-        cursor += RiskResetField.BYTE_LENGTH;
+        cursor += riskReset.byteLength();
         if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
@@ -241,6 +241,7 @@ public final class ResetRiskMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        riskReset.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -252,20 +253,29 @@ public final class ResetRiskMessage implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return riskReset.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isValid()) {
                 return false;
             }
+        }
+        if (!riskReset.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -290,10 +300,26 @@ public final class ResetRiskMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!riskStatusId.isDecoded()) {
+            return Optional.of(riskStatusId);
+        }
+        if (!riskReset.isDecoded()) {
+            return riskReset.failedAt();
+        }
+        if (!clearingFirm.isDecoded()) {
+            return Optional.of(clearingFirm);
+        }
+        if (!riskRoot.isDecoded()) {
+            return Optional.of(riskRoot);
+        }
+        if (!targetMatchingUnit.isDecoded()) {
+            return Optional.of(targetMatchingUnit);
+        }
+        if (!customGroupId.isDecoded()) {
+            return Optional.of(customGroupId);
+        }
+        if (!scratchPad.isDecoded()) {
+            return Optional.of(scratchPad);
         }
         return Optional.empty();
     }
@@ -307,7 +333,6 @@ public final class ResetRiskMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "RiskStatusId" -> Optional.of(riskStatusId);
-            case "RiskReset" -> Optional.of(riskReset);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "RiskRoot" -> Optional.of(riskRoot);
             case "TargetMatchingUnit" -> Optional.of(targetMatchingUnit);
@@ -328,6 +353,7 @@ public final class ResetRiskMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(riskReset.diffFields(message.riskReset));
         return changed;
     }
 
@@ -341,7 +367,7 @@ public final class ResetRiskMessage implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -361,6 +387,8 @@ public final class ResetRiskMessage implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            riskReset.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -372,6 +400,7 @@ public final class ResetRiskMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        riskReset.toFormattedString(builder, nested);
     }
 
     @Override
@@ -387,11 +416,11 @@ public final class ResetRiskMessage implements Message {
         if (!(other instanceof ResetRiskMessage message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && riskReset.equals(message.riskReset);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, riskReset);
     }
 }

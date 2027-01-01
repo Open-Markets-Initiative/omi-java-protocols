@@ -8,7 +8,7 @@ import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_20.types.FieldKind;
 import omi.cboe.cxeequities.multicastdepthofbook.pitch.v6_20.types.PrintOptions;
 
 /**
- * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+ * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
  */
 public final class BatsTradeTimingIndicatorField extends Field {
 

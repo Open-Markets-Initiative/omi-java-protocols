@@ -1,5 +1,6 @@
 package omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.dispatch;
 
+import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.messages.application.AnnouncementsMessage;
 import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.messages.application.BusinessRejectMessage;
 import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.messages.application.ChannelHeartbeatMessage;
 import omi.flyweights.szse.szsesecurities.tcpmarketdata.szsebinary.v1_17.messages.application.ClientUserInformationReportingMessage;
@@ -44,6 +45,8 @@ public final class PayloadDecoder {
     private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
 
     private final RealTimeMarketStatusMessage realTimeMarketStatusMessage = new RealTimeMarketStatusMessage();
+
+    private final AnnouncementsMessage announcementsMessage = new AnnouncementsMessage();
 
     private final StatisticIndicatorSnapshotMessage statisticIndicatorSnapshotMessage = new StatisticIndicatorSnapshotMessage();
 
@@ -115,6 +118,10 @@ public final class PayloadDecoder {
         if (msgType == 390019L) {
             realTimeMarketStatusMessage.wrap(buffer, offset, end);
             return realTimeMarketStatusMessage;
+        }
+        if (msgType == 390012L) {
+            announcementsMessage.wrap(buffer, offset, end);
+            return announcementsMessage;
         }
         if (msgType == 309111L) {
             statisticIndicatorSnapshotMessage.wrap(buffer, offset, end);

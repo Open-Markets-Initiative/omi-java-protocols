@@ -87,6 +87,18 @@ public final class SystemStateNotificationMessage extends Flyweight implements M
     }
 
     /**
+     * FEI version
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long versionRaw() {
+        return Codec.getLongBE(buffer, offset + VERSION_OFFSET);
+    }
+
+    /**
      * MIAX Futures Onyx assigned ID for the current trading session for the Matching Engine
      *
      * @return the value

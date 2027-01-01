@@ -224,7 +224,7 @@ public final class NewOrderCross implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(sendingTimeEpoch.value());
+        return Optional.ofNullable(transBkdTime.value());
     }
 
     @Override

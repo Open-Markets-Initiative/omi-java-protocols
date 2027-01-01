@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClientIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.IPRequestMessageNoUsersGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.IpRequestUsersGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -37,7 +37,7 @@ public final class IpRequestMessage implements Message {
     /**
      * noUsers Block
      */
-    private final IPRequestMessageNoUsersGroups iPRequestMessageNoUsersGroups = new IPRequestMessageNoUsersGroups();
+    private final IpRequestUsersGroups ipRequestUsersGroups = new IpRequestUsersGroups();
 
     /**
      * This message's fields, in wire order.
@@ -60,10 +60,10 @@ public final class IpRequestMessage implements Message {
     /**
      * noUsers Block
      *
-     * @return the IPRequestMessageNoUsersGroups record
+     * @return the IpRequestUsersGroups record
      */
-    public IPRequestMessageNoUsersGroups iPRequestMessageNoUsersGroups() {
-        return iPRequestMessageNoUsersGroups;
+    public IpRequestUsersGroups ipRequestUsersGroups() {
+        return ipRequestUsersGroups;
     }
 
     @Override
@@ -73,7 +73,7 @@ public final class IpRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + iPRequestMessageNoUsersGroups.byteLength() - IPRequestMessageNoUsersGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + ipRequestUsersGroups.byteLength() - IpRequestUsersGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -117,10 +117,10 @@ public final class IpRequestMessage implements Message {
             return false;
         }
         cursor += ClientIdField.BYTE_LENGTH;
-        if (!iPRequestMessageNoUsersGroups.parseFrom(data, cursor, end)) {
+        if (!ipRequestUsersGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += iPRequestMessageNoUsersGroups.byteLength();
+        cursor += ipRequestUsersGroups.byteLength();
 
         return cursor <= end;
     }
@@ -130,7 +130,7 @@ public final class IpRequestMessage implements Message {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
         cursor = clientId.encode(data, cursor);
-        cursor = iPRequestMessageNoUsersGroups.encode(data, cursor);
+        cursor = ipRequestUsersGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -146,7 +146,7 @@ public final class IpRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        iPRequestMessageNoUsersGroups.clear();
+        ipRequestUsersGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -166,7 +166,7 @@ public final class IpRequestMessage implements Message {
                 return false;
             }
         }
-        return iPRequestMessageNoUsersGroups.isRecognized();
+        return ipRequestUsersGroups.isRecognized();
     }
 
     @Override
@@ -179,7 +179,7 @@ public final class IpRequestMessage implements Message {
                 return false;
             }
         }
-        if (!iPRequestMessageNoUsersGroups.isValid()) {
+        if (!ipRequestUsersGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -208,8 +208,8 @@ public final class IpRequestMessage implements Message {
         if (!clientId.isDecoded()) {
             return Optional.of(clientId);
         }
-        if (!iPRequestMessageNoUsersGroups.isDecoded()) {
-            return iPRequestMessageNoUsersGroups.failedAt();
+        if (!ipRequestUsersGroups.isDecoded()) {
+            return ipRequestUsersGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -235,7 +235,7 @@ public final class IpRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(iPRequestMessageNoUsersGroups.diffFields(message.iPRequestMessageNoUsersGroups));
+        changed.addAll(ipRequestUsersGroups.diffFields(message.ipRequestUsersGroups));
         return changed;
     }
 
@@ -270,7 +270,7 @@ public final class IpRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            iPRequestMessageNoUsersGroups.toFormattedString(builder, options);
+            ipRequestUsersGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -282,7 +282,7 @@ public final class IpRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        iPRequestMessageNoUsersGroups.toFormattedString(builder, nested);
+        ipRequestUsersGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -298,11 +298,11 @@ public final class IpRequestMessage implements Message {
         if (!(other instanceof IpRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && iPRequestMessageNoUsersGroups.equals(message.iPRequestMessageNoUsersGroups);
+        return fields.equals(message.fields) && ipRequestUsersGroups.equals(message.ipRequestUsersGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, iPRequestMessageNoUsersGroups);
+        return Objects.hash(fields, ipRequestUsersGroups);
     }
 }

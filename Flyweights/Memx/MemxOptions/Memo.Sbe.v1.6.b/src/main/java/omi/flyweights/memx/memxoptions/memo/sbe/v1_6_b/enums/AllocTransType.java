@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_6_b.enums;
 
 /**
- * Identifies allocation transaction type being requested (New or Replace) RefAllocID 37 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID of the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 51 Field Offset Length Type Tag Ref Num Req'd Description allocation unit being changed.
+ * Allocation transaction type being requested (New or Replace)
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 import omi.binance.binancespot.fixapi.sbe.v1_2.fields.LastBookUpdateIdOptionalField;
 import omi.binance.binancespot.fixapi.sbe.v1_2.fields.PriceExponentField;
 import omi.binance.binancespot.fixapi.sbe.v1_2.fields.QtyExponentField;
-import omi.binance.binancespot.fixapi.sbe.v1_2.structs.MarketDataSnapshotMessageMDEntriesAsksGroups;
-import omi.binance.binancespot.fixapi.sbe.v1_2.structs.MarketDataSnapshotMessageMDEntriesBidsGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_2.structs.SnapshotMdEntriesAsksGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_2.structs.SnapshotMdEntriesBidsGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_2.structs.Symbol;
 import omi.binance.binancespot.fixapi.sbe.v1_2.types.Field;
 import omi.binance.binancespot.fixapi.sbe.v1_2.types.Message;
@@ -52,12 +52,12 @@ public final class MarketDataSnapshotMessage implements Message {
     /**
      * MDEntriesBids Block
      */
-    private final MarketDataSnapshotMessageMDEntriesBidsGroups marketDataSnapshotMessageMDEntriesBidsGroups = new MarketDataSnapshotMessageMDEntriesBidsGroups();
+    private final SnapshotMdEntriesBidsGroups snapshotMdEntriesBidsGroups = new SnapshotMdEntriesBidsGroups();
 
     /**
      * MDEntriesAsks Block
      */
-    private final MarketDataSnapshotMessageMDEntriesAsksGroups marketDataSnapshotMessageMDEntriesAsksGroups = new MarketDataSnapshotMessageMDEntriesAsksGroups();
+    private final SnapshotMdEntriesAsksGroups snapshotMdEntriesAsksGroups = new SnapshotMdEntriesAsksGroups();
 
     /**
      * Symbol data struct
@@ -103,19 +103,19 @@ public final class MarketDataSnapshotMessage implements Message {
     /**
      * MDEntriesBids Block
      *
-     * @return the MarketDataSnapshotMessageMDEntriesBidsGroups record
+     * @return the SnapshotMdEntriesBidsGroups record
      */
-    public MarketDataSnapshotMessageMDEntriesBidsGroups marketDataSnapshotMessageMDEntriesBidsGroups() {
-        return marketDataSnapshotMessageMDEntriesBidsGroups;
+    public SnapshotMdEntriesBidsGroups snapshotMdEntriesBidsGroups() {
+        return snapshotMdEntriesBidsGroups;
     }
 
     /**
      * MDEntriesAsks Block
      *
-     * @return the MarketDataSnapshotMessageMDEntriesAsksGroups record
+     * @return the SnapshotMdEntriesAsksGroups record
      */
-    public MarketDataSnapshotMessageMDEntriesAsksGroups marketDataSnapshotMessageMDEntriesAsksGroups() {
-        return marketDataSnapshotMessageMDEntriesAsksGroups;
+    public SnapshotMdEntriesAsksGroups snapshotMdEntriesAsksGroups() {
+        return snapshotMdEntriesAsksGroups;
     }
 
     /**
@@ -134,7 +134,7 @@ public final class MarketDataSnapshotMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketDataSnapshotMessageMDEntriesBidsGroups.byteLength() - MarketDataSnapshotMessageMDEntriesBidsGroups.MINIMUM_BYTE_LENGTH + marketDataSnapshotMessageMDEntriesAsksGroups.byteLength() - MarketDataSnapshotMessageMDEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + snapshotMdEntriesBidsGroups.byteLength() - SnapshotMdEntriesBidsGroups.MINIMUM_BYTE_LENGTH + snapshotMdEntriesAsksGroups.byteLength() - SnapshotMdEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -186,17 +186,17 @@ public final class MarketDataSnapshotMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!marketDataSnapshotMessageMDEntriesBidsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!snapshotMdEntriesBidsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += marketDataSnapshotMessageMDEntriesBidsGroups.byteLength();
+        cursor += snapshotMdEntriesBidsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!marketDataSnapshotMessageMDEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
+        if (!snapshotMdEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += marketDataSnapshotMessageMDEntriesAsksGroups.byteLength();
+        cursor += snapshotMdEntriesAsksGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -215,8 +215,8 @@ public final class MarketDataSnapshotMessage implements Message {
         cursor = lastBookUpdateIdOptional.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = marketDataSnapshotMessageMDEntriesBidsGroups.encode(data, cursor);
-        cursor = marketDataSnapshotMessageMDEntriesAsksGroups.encode(data, cursor);
+        cursor = snapshotMdEntriesBidsGroups.encode(data, cursor);
+        cursor = snapshotMdEntriesAsksGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -233,8 +233,8 @@ public final class MarketDataSnapshotMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketDataSnapshotMessageMDEntriesBidsGroups.clear();
-        marketDataSnapshotMessageMDEntriesAsksGroups.clear();
+        snapshotMdEntriesBidsGroups.clear();
+        snapshotMdEntriesAsksGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -255,10 +255,10 @@ public final class MarketDataSnapshotMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataSnapshotMessageMDEntriesBidsGroups.isRecognized()) {
+        if (!snapshotMdEntriesBidsGroups.isRecognized()) {
             return false;
         }
-        return marketDataSnapshotMessageMDEntriesAsksGroups.isRecognized();
+        return snapshotMdEntriesAsksGroups.isRecognized();
     }
 
     @Override
@@ -271,10 +271,10 @@ public final class MarketDataSnapshotMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataSnapshotMessageMDEntriesBidsGroups.isValid()) {
+        if (!snapshotMdEntriesBidsGroups.isValid()) {
             return false;
         }
-        if (!marketDataSnapshotMessageMDEntriesAsksGroups.isValid()) {
+        if (!snapshotMdEntriesAsksGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -309,11 +309,11 @@ public final class MarketDataSnapshotMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!marketDataSnapshotMessageMDEntriesBidsGroups.isDecoded()) {
-            return marketDataSnapshotMessageMDEntriesBidsGroups.failedAt();
+        if (!snapshotMdEntriesBidsGroups.isDecoded()) {
+            return snapshotMdEntriesBidsGroups.failedAt();
         }
-        if (!marketDataSnapshotMessageMDEntriesAsksGroups.isDecoded()) {
-            return marketDataSnapshotMessageMDEntriesAsksGroups.failedAt();
+        if (!snapshotMdEntriesAsksGroups.isDecoded()) {
+            return snapshotMdEntriesAsksGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -347,8 +347,8 @@ public final class MarketDataSnapshotMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketDataSnapshotMessageMDEntriesBidsGroups.diffFields(message.marketDataSnapshotMessageMDEntriesBidsGroups));
-        changed.addAll(marketDataSnapshotMessageMDEntriesAsksGroups.diffFields(message.marketDataSnapshotMessageMDEntriesAsksGroups));
+        changed.addAll(snapshotMdEntriesBidsGroups.diffFields(message.snapshotMdEntriesBidsGroups));
+        changed.addAll(snapshotMdEntriesAsksGroups.diffFields(message.snapshotMdEntriesAsksGroups));
         return changed;
     }
 
@@ -383,9 +383,9 @@ public final class MarketDataSnapshotMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketDataSnapshotMessageMDEntriesBidsGroups.toFormattedString(builder, options);
+            snapshotMdEntriesBidsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            marketDataSnapshotMessageMDEntriesAsksGroups.toFormattedString(builder, options);
+            snapshotMdEntriesAsksGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -397,8 +397,8 @@ public final class MarketDataSnapshotMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketDataSnapshotMessageMDEntriesBidsGroups.toFormattedString(builder, nested);
-        marketDataSnapshotMessageMDEntriesAsksGroups.toFormattedString(builder, nested);
+        snapshotMdEntriesBidsGroups.toFormattedString(builder, nested);
+        snapshotMdEntriesAsksGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -414,11 +414,11 @@ public final class MarketDataSnapshotMessage implements Message {
         if (!(other instanceof MarketDataSnapshotMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketDataSnapshotMessageMDEntriesBidsGroups.equals(message.marketDataSnapshotMessageMDEntriesBidsGroups) && marketDataSnapshotMessageMDEntriesAsksGroups.equals(message.marketDataSnapshotMessageMDEntriesAsksGroups);
+        return fields.equals(message.fields) && snapshotMdEntriesBidsGroups.equals(message.snapshotMdEntriesBidsGroups) && snapshotMdEntriesAsksGroups.equals(message.snapshotMdEntriesAsksGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketDataSnapshotMessageMDEntriesBidsGroups, marketDataSnapshotMessageMDEntriesAsksGroups);
+        return Objects.hash(fields, snapshotMdEntriesBidsGroups, snapshotMdEntriesAsksGroups);
     }
 }

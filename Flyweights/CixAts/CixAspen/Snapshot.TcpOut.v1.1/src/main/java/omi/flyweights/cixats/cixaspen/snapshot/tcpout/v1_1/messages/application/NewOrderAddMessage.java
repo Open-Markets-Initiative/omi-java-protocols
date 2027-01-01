@@ -189,6 +189,18 @@ public final class NewOrderAddMessage extends Flyweight implements Message {
     }
 
     /**
+     * Three digit number Broker Number or 001 for anonymous
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BROKER_OFFSET);
+    }
+
+    /**
      * Reserved for future use
      *
      * @return the character

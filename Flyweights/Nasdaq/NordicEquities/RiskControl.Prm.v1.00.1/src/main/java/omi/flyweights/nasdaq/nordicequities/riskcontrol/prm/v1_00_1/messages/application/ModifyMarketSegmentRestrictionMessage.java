@@ -87,6 +87,18 @@ public final class ModifyMarketSegmentRestrictionMessage extends Flyweight imple
     }
 
     /**
+     * PRM Account in which the settings apply
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long prmAccountRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRM_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Market Segment to be restricted
      *
      * @return the value

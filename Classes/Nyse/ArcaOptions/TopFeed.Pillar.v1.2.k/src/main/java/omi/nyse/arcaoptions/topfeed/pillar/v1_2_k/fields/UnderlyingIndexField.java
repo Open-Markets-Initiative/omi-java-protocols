@@ -7,7 +7,7 @@ import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.types.FieldKind;
 import omi.nyse.arcaoptions.topfeed.pillar.v1_2_k.types.PrintOptions;
 
 /**
- * Underlying stock mapping index
+ * Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

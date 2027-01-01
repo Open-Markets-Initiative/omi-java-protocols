@@ -1,6 +1,10 @@
 package omi.flyweights.cme.globex.derived.sbe.v12_0.dispatch;
 
 import omi.flyweights.cme.globex.derived.sbe.v12_0.messages.application.GlobalDayRoll;
+import omi.flyweights.cme.globex.derived.sbe.v12_0.messages.application.MdIncrementalRefreshSpectrum;
+import omi.flyweights.cme.globex.derived.sbe.v12_0.messages.application.MdIncrementalRefreshTicker;
+import omi.flyweights.cme.globex.derived.sbe.v12_0.messages.application.MdSnapshotRefreshSpectrum;
+import omi.flyweights.cme.globex.derived.sbe.v12_0.messages.application.MdSnapshotRefreshTicker;
 import omi.flyweights.cme.globex.derived.sbe.v12_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -11,6 +15,14 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class Mdp3MessagePayloadDecoder {
+
+    private final MdIncrementalRefreshSpectrum mdIncrementalRefreshSpectrum = new MdIncrementalRefreshSpectrum();
+
+    private final MdIncrementalRefreshTicker mdIncrementalRefreshTicker = new MdIncrementalRefreshTicker();
+
+    private final MdSnapshotRefreshSpectrum mdSnapshotRefreshSpectrum = new MdSnapshotRefreshSpectrum();
+
+    private final MdSnapshotRefreshTicker mdSnapshotRefreshTicker = new MdSnapshotRefreshTicker();
 
     private final GlobalDayRoll globalDayRoll = new GlobalDayRoll();
 
@@ -31,6 +43,22 @@ public final class Mdp3MessagePayloadDecoder {
      * @throws omi.flyweights.cme.globex.derived.sbe.v12_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 303L) {
+            mdIncrementalRefreshSpectrum.wrap(buffer, offset, end);
+            return mdIncrementalRefreshSpectrum;
+        }
+        if (templateId == 304L) {
+            mdIncrementalRefreshTicker.wrap(buffer, offset, end);
+            return mdIncrementalRefreshTicker;
+        }
+        if (templateId == 305L) {
+            mdSnapshotRefreshSpectrum.wrap(buffer, offset, end);
+            return mdSnapshotRefreshSpectrum;
+        }
+        if (templateId == 306L) {
+            mdSnapshotRefreshTicker.wrap(buffer, offset, end);
+            return mdSnapshotRefreshTicker;
+        }
         if (templateId == 307L) {
             globalDayRoll.wrap(buffer, offset, end);
             return globalDayRoll;

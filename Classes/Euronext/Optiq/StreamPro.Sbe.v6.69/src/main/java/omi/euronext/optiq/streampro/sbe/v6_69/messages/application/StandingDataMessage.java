@@ -73,7 +73,7 @@ import omi.euronext.optiq.streampro.sbe.v6_69.fields.TypeOfCorporateEventField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.TypeOfMarketAdmissionField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.UnderlyingIsinCodeField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.UnderlyingMicField;
-import omi.euronext.optiq.streampro.sbe.v6_69.structs.StandingDataMessageEmMPatternRepGroups;
+import omi.euronext.optiq.streampro.sbe.v6_69.structs.EmmPatternRepGroups;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.PrintOptions;
@@ -433,7 +433,7 @@ public final class StandingDataMessage implements Message {
     /**
      * EMMPatternRep Block
      */
-    private final StandingDataMessageEmMPatternRepGroups standingDataMessageEmMPatternRepGroups = new StandingDataMessageEmMPatternRepGroups();
+    private final EmmPatternRepGroups emmPatternRepGroups = new EmmPatternRepGroups();
 
     /**
      * This message's fields, in wire order.
@@ -1050,10 +1050,10 @@ public final class StandingDataMessage implements Message {
     /**
      * EMMPatternRep Block
      *
-     * @return the StandingDataMessageEmMPatternRepGroups record
+     * @return the EmmPatternRepGroups record
      */
-    public StandingDataMessageEmMPatternRepGroups standingDataMessageEmMPatternRepGroups() {
-        return standingDataMessageEmMPatternRepGroups;
+    public EmmPatternRepGroups emmPatternRepGroups() {
+        return emmPatternRepGroups;
     }
 
     @Override
@@ -1063,7 +1063,7 @@ public final class StandingDataMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + standingDataMessageEmMPatternRepGroups.byteLength() - StandingDataMessageEmMPatternRepGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + emmPatternRepGroups.byteLength() - EmmPatternRepGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1371,10 +1371,10 @@ public final class StandingDataMessage implements Message {
             return false;
         }
         cursor += PoolFactorField.BYTE_LENGTH;
-        if (!standingDataMessageEmMPatternRepGroups.parseFrom(data, cursor, end)) {
+        if (!emmPatternRepGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += standingDataMessageEmMPatternRepGroups.byteLength();
+        cursor += emmPatternRepGroups.byteLength();
 
         return cursor <= end;
     }
@@ -1450,7 +1450,7 @@ public final class StandingDataMessage implements Message {
         cursor = maxOrderQuantityCall.encode(data, cursor);
         cursor = maxOrderQuantityContinuous.encode(data, cursor);
         cursor = poolFactor.encode(data, cursor);
-        cursor = standingDataMessageEmMPatternRepGroups.encode(data, cursor);
+        cursor = emmPatternRepGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -1466,7 +1466,7 @@ public final class StandingDataMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        standingDataMessageEmMPatternRepGroups.clear();
+        emmPatternRepGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1486,7 +1486,7 @@ public final class StandingDataMessage implements Message {
                 return false;
             }
         }
-        return standingDataMessageEmMPatternRepGroups.isRecognized();
+        return emmPatternRepGroups.isRecognized();
     }
 
     @Override
@@ -1499,7 +1499,7 @@ public final class StandingDataMessage implements Message {
                 return false;
             }
         }
-        if (!standingDataMessageEmMPatternRepGroups.isValid()) {
+        if (!emmPatternRepGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1726,8 +1726,8 @@ public final class StandingDataMessage implements Message {
         if (!poolFactor.isDecoded()) {
             return Optional.of(poolFactor);
         }
-        if (!standingDataMessageEmMPatternRepGroups.isDecoded()) {
-            return standingDataMessageEmMPatternRepGroups.failedAt();
+        if (!emmPatternRepGroups.isDecoded()) {
+            return emmPatternRepGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -1822,7 +1822,7 @@ public final class StandingDataMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(standingDataMessageEmMPatternRepGroups.diffFields(message.standingDataMessageEmMPatternRepGroups));
+        changed.addAll(emmPatternRepGroups.diffFields(message.emmPatternRepGroups));
         return changed;
     }
 
@@ -1857,7 +1857,7 @@ public final class StandingDataMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            standingDataMessageEmMPatternRepGroups.toFormattedString(builder, options);
+            emmPatternRepGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1869,7 +1869,7 @@ public final class StandingDataMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        standingDataMessageEmMPatternRepGroups.toFormattedString(builder, nested);
+        emmPatternRepGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1885,11 +1885,11 @@ public final class StandingDataMessage implements Message {
         if (!(other instanceof StandingDataMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && standingDataMessageEmMPatternRepGroups.equals(message.standingDataMessageEmMPatternRepGroups);
+        return fields.equals(message.fields) && emmPatternRepGroups.equals(message.emmPatternRepGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, standingDataMessageEmMPatternRepGroups);
+        return Objects.hash(fields, emmPatternRepGroups);
     }
 }

@@ -1,17 +1,21 @@
 package omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.dispatch;
 
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.AddOrderIncrementalMessage;
-import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.InstrumentDirectoryEquitiesMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.InstrumentStatusMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.MiFidIiTradeCrossMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.MifidIiTradeMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.RecoveryRequestMessage;
-import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.RecoveryResponseMessage;
-import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.StatisticsSnapshotMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.TopOfBookMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.TradeCrossMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.application.TradeMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.session.RecoveryRequestMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.session.RecoveryResponseMessage;
+import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.turquoise.recovery.gtp.v24_4.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -35,6 +39,8 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
     private final AddOrderIncrementalMessage addOrderIncrementalMessage = new AddOrderIncrementalMessage();
 
     private final TopOfBookMessage topOfBookMessage = new TopOfBookMessage();
@@ -44,6 +50,12 @@ public final class PayloadDecoder {
     private final TradeMessage tradeMessage = new TradeMessage();
 
     private final TradeCrossMessage tradeCrossMessage = new TradeCrossMessage();
+
+    private final MifidIiTradeMessage mifidIiTradeMessage = new MifidIiTradeMessage();
+
+    private final MiFidIiTradeCrossMessage miFidIiTradeCrossMessage = new MiFidIiTradeCrossMessage();
+
+    private final InstrumentDirectoryEquitiesMessage instrumentDirectoryEquitiesMessage = new InstrumentDirectoryEquitiesMessage();
 
     private final StatisticsSnapshotMessage statisticsSnapshotMessage = new StatisticsSnapshotMessage();
 
@@ -88,6 +100,10 @@ public final class PayloadDecoder {
             systemEventMessage.wrap(buffer, offset, end);
             return systemEventMessage;
         }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
         if (messageType == 70L) {
             addOrderIncrementalMessage.wrap(buffer, offset, end);
             return addOrderIncrementalMessage;
@@ -107,6 +123,18 @@ public final class PayloadDecoder {
         if (messageType == 113L) {
             tradeCrossMessage.wrap(buffer, offset, end);
             return tradeCrossMessage;
+        }
+        if (messageType == 81L) {
+            mifidIiTradeMessage.wrap(buffer, offset, end);
+            return mifidIiTradeMessage;
+        }
+        if (messageType == 86L) {
+            miFidIiTradeCrossMessage.wrap(buffer, offset, end);
+            return miFidIiTradeCrossMessage;
+        }
+        if (messageType == 82L) {
+            instrumentDirectoryEquitiesMessage.wrap(buffer, offset, end);
+            return instrumentDirectoryEquitiesMessage;
         }
         if (messageType == 107L) {
             statisticsSnapshotMessage.wrap(buffer, offset, end);

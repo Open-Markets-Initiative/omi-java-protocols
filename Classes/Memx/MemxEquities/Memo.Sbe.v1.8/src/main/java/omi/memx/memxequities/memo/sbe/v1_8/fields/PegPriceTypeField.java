@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_8.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_8.types.PrintOptions;
 
 /**
- * Defines the type of peg.
+ * Type of peg.
  */
 public final class PegPriceTypeField extends Field {
 

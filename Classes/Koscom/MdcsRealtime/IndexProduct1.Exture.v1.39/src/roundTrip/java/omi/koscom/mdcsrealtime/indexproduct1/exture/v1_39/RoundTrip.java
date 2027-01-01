@@ -10,7 +10,7 @@ import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.application.B
 import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.application.GlobalIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.application.KrxEstimatedIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.application.KrxIndexMessage;
-import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.application.PollingDataMessage;
+import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.messages.session.PollingDataMessage;
 import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

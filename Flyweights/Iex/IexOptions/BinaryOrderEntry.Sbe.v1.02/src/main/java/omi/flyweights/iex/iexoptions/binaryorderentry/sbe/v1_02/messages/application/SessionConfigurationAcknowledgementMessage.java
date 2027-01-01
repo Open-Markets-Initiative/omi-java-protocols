@@ -180,6 +180,18 @@ public final class SessionConfigurationAcknowledgementMessage extends Flyweight 
     }
 
     /**
+     * member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberRaw() {
+        return Codec.getLongBE(buffer, offset + MEMBER_OFFSET);
+    }
+
+    /**
      * defaultMpid
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -191,6 +203,18 @@ public final class SessionConfigurationAcknowledgementMessage extends Flyweight 
     }
 
     /**
+     * defaultMpid
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long defaultMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + DEFAULT_MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mic
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -199,6 +223,18 @@ public final class SessionConfigurationAcknowledgementMessage extends Flyweight 
      */
     public TextView mic() {
         return micView.wrap(buffer, offset + MIC_OFFSET);
+    }
+
+    /**
+     * mic
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -228,6 +264,18 @@ public final class SessionConfigurationAcknowledgementMessage extends Flyweight 
      */
     public TextView aiqDefault() {
         return aiqDefaultView.wrap(buffer, offset + AIQ_DEFAULT_OFFSET);
+    }
+
+    /**
+     * aiqDefault
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long aiqDefaultRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + AIQ_DEFAULT_OFFSET);
     }
 
     /**

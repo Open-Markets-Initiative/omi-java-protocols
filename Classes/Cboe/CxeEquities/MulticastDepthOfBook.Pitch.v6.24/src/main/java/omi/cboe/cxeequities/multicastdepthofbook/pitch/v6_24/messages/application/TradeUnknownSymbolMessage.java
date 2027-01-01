@@ -79,7 +79,7 @@ public final class TradeUnknownSymbolMessage implements Message {
     private final CurrencyField currency = new CurrencyField();
 
     /**
-     * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+     * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
      */
     private final CboeTradeTimingIndicatorField cboeTradeTimingIndicator = new CboeTradeTimingIndicatorField();
 
@@ -170,7 +170,7 @@ public final class TradeUnknownSymbolMessage implements Message {
     }
 
     /**
-     * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+     * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
      *
      * @return the CboeTradeTimingIndicator field
      */

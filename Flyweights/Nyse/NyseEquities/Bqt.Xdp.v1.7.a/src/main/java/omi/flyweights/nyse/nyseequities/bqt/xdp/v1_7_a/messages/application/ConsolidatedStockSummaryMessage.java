@@ -3,7 +3,8 @@ package omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfHighPrice;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfLowPrice;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfOpenPrice;
-import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfTheClose;
+import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.groups.ClosePriceEntry;
+import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.groups.ClosePriceList;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Codec;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Flyweight;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -26,9 +27,9 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
     public static final String NAME = "Consolidated Stock Summary Message";
 
     /**
-     * The fixed length of the message in bytes.
+     * The least length of the message in bytes, with no Close Price entries.
      */
-    public static final int BYTE_LENGTH = 41;
+    public static final int MINIMUM_BYTE_LENGTH = 35;
 
     /**
      * Where {@link #sourceTime()} starts, from the message's start.
@@ -86,14 +87,11 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
     public static final int NUM_CLOSE_PRICES_OFFSET = 34;
 
     /**
-     * Where {@link #marketIdOfTheClose()} starts, from the message's start.
+     * Where {@link #closePrice()} starts, from the message's start.
      */
-    public static final int MARKET_ID_OF_THE_CLOSE_OFFSET = 35;
+    public static final int CLOSE_PRICE_OFFSET = 35;
 
-    /**
-     * Where {@link #close()} starts, from the message's start.
-     */
-    public static final int CLOSE_OFFSET = 37;
+    private final ClosePriceList closePriceList = new ClosePriceList();
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -106,9 +104,20 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
         return NAME;
     }
 
+    /**
+     * Gets the message's length: its fixed members and as many Close Price entries as {@link #numClosePrices()} counts.
+     *
+     * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
+     */
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        long length = CLOSE_PRICE_OFFSET + (long) numClosePrices() * ClosePriceEntry.BYTE_LENGTH;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -238,30 +247,14 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
     }
 
     /**
-     * The ID of the Originating Market
+     * Market ID/Closing Price pairs
      *
-     * @return the value, or null when the protocol declares none for {@link #marketIdOfTheCloseRaw()}
-     */
-    public MarketIdOfTheClose marketIdOfTheClose() {
-        return MarketIdOfTheClose.get(marketIdOfTheCloseRaw());
-    }
-
-    /**
-     * The ID of the Originating Market
+     * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
      *
-     * @return the value as it was sent
+     * @return the entries, as many as {@link #numClosePrices()} counts
      */
-    public int marketIdOfTheCloseRaw() {
-        return Codec.getShortLE(buffer, offset + MARKET_ID_OF_THE_CLOSE_OFFSET) & 0xFFFF;
-    }
-
-    /**
-     * The Closing price of the stock for the day.
-     *
-     * @return the value
-     */
-    public long close() {
-        return Codec.getIntLE(buffer, offset + CLOSE_OFFSET) & 0xFFFFFFFFL;
+    public ClosePriceList closePrice() {
+        return closePriceList.wrap(buffer, offset + CLOSE_PRICE_OFFSET, (int) numClosePrices());
     }
 
     @Override
@@ -296,14 +289,15 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
             builder.append(", marketIdOfOpenPrice=").append(marketIdOfOpenPrice.name());
         }
         builder.append(", numClosePrices=").append(numClosePrices());
-        MarketIdOfTheClose marketIdOfTheClose = marketIdOfTheClose();
-        if (marketIdOfTheClose == null) {
-            builder.append(", marketIdOfTheClose=").append(marketIdOfTheCloseRaw());
+        builder.append(", closePrice=[");
+        ClosePriceList entries = closePrice();
+        for (int index = 0; index < entries.count(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            entries.get(index).dump(builder);
         }
-        else {
-            builder.append(", marketIdOfTheClose=").append(marketIdOfTheClose.name());
-        }
-        builder.append(", close=").append(close());
+        builder.append(']');
         return builder.append('}');
     }
 

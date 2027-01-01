@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MaturityDateField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ProductIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityReqIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityRequestTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SecurityTypeField;
@@ -63,7 +63,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * productID
      */
-    private final ProductIDOptionalField productIDOptional = new ProductIDOptionalField();
+    private final ProductIdOptionalField productIdOptional = new ProductIdOptionalField();
 
     /**
      * symbol
@@ -78,7 +78,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securityType, maturityDate, productIDOptional, symbolOptional, strikePrice);
+    private final List<Field> fields = List.of(securityReqId, securityRequestType, marketTypeId, securityType, maturityDate, productIdOptional, symbolOptional, strikePrice);
 
     private byte[] buffer;
 
@@ -132,10 +132,10 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
     /**
      * productID
      *
-     * @return the ProductIDOptional field
+     * @return the ProductIdOptional field
      */
-    public ProductIDOptionalField productIDOptional() {
-        return productIDOptional;
+    public ProductIdOptionalField productIdOptional() {
+        return productIdOptional;
     }
 
     /**
@@ -223,10 +223,10 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
             return false;
         }
         cursor += MaturityDateField.BYTE_LENGTH;
-        if (!productIDOptional.parse(data, cursor)) {
+        if (!productIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += ProductIDOptionalField.BYTE_LENGTH;
+        cursor += ProductIdOptionalField.BYTE_LENGTH;
         if (!symbolOptional.parse(data, cursor)) {
             return false;
         }
@@ -243,7 +243,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
         cursor = marketTypeId.encode(data, cursor);
         cursor = securityType.encode(data, cursor);
         cursor = maturityDate.encode(data, cursor);
-        cursor = productIDOptional.encode(data, cursor);
+        cursor = productIdOptional.encode(data, cursor);
         cursor = symbolOptional.encode(data, cursor);
         cursor = strikePrice.encode(data, cursor);
         return cursor;
@@ -331,7 +331,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage implements Message
             case "MarketTypeId" -> Optional.of(marketTypeId);
             case "SecurityType" -> Optional.of(securityType);
             case "MaturityDate" -> Optional.of(maturityDate);
-            case "ProductIDOptional" -> Optional.of(productIDOptional);
+            case "ProductIdOptional" -> Optional.of(productIdOptional);
             case "SymbolOptional" -> Optional.of(symbolOptional);
             case "StrikePrice" -> Optional.of(strikePrice);
             default -> Optional.empty();

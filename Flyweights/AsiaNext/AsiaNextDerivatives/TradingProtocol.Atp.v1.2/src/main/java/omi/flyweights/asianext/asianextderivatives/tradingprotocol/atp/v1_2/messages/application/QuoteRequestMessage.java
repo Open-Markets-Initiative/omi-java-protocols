@@ -158,12 +158,36 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
     /**
      * Market Maker code of recipient of Quote Request
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketMakerCode1Raw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_MAKER_CODE_1_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * Market Maker code of recipient of Quote Request
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
     public TextView marketMakerCode2() {
         return marketMakerCode2View.wrap(buffer, offset + MARKET_MAKER_CODE_2_OFFSET);
+    }
+
+    /**
+     * Market Maker code of recipient of Quote Request
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketMakerCode2Raw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_MAKER_CODE_2_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -180,6 +204,18 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
     /**
      * Market Maker code of recipient of Quote Request
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketMakerCode3Raw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_MAKER_CODE_3_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * Market Maker code of recipient of Quote Request
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
@@ -191,12 +227,36 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
     /**
      * Market Maker code of recipient of Quote Request
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketMakerCode4Raw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_MAKER_CODE_4_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * Market Maker code of recipient of Quote Request
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
     public TextView marketMakerCode5() {
         return marketMakerCode5View.wrap(buffer, offset + MARKET_MAKER_CODE_5_OFFSET);
+    }
+
+    /**
+     * Market Maker code of recipient of Quote Request
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketMakerCode5Raw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_MAKER_CODE_5_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

@@ -17,12 +17,12 @@ public enum DynamicCollarLogic {
     /**
      * No_Halt_with_Reject
      */
-    NO_HALTWITH_REJECT((short) 2, "No_Halt_with_Reject"),
+    NO_HALT_WITH_REJECT((short) 2, "No_Halt_with_Reject"),
 
     /**
      * Halt_with_Acceptation
      */
-    HALTWITH_ACCEPTATION((short) 3, "Halt_with_Acceptation"),
+    HALT_WITH_ACCEPTATION((short) 3, "Halt_with_Acceptation"),
 
     /**
      * dynamicCollarLogic
@@ -65,8 +65,8 @@ public enum DynamicCollarLogic {
     public static Optional<DynamicCollarLogic> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(NOT_ACTIVE);
-            case 2 -> Optional.of(NO_HALTWITH_REJECT);
-            case 3 -> Optional.of(HALTWITH_ACCEPTATION);
+            case 2 -> Optional.of(NO_HALT_WITH_REJECT);
+            case 3 -> Optional.of(HALT_WITH_ACCEPTATION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -96,6 +96,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Reserved
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -104,6 +116,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView reserved2() {
         return reserved2View.wrap(buffer, offset + RESERVED_2_OFFSET);
+    }
+
+    /**
+     * Reserved
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reserved2Raw() {
+        return (Codec.getShortBE(buffer, offset + RESERVED_2_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -133,6 +157,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView reserved3() {
         return reserved3View.wrap(buffer, offset + RESERVED_3_OFFSET);
+    }
+
+    /**
+     * Reserved
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reserved3Raw() {
+        return Codec.getUnsigned3BE(buffer, offset + RESERVED_3_OFFSET);
     }
 
     @Override

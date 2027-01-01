@@ -20,11 +20,11 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.BidSizeField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.ExchangeIdField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.NetChangeSignField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.OpenInterestDateField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.OptionMarkerField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.ReasonField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.TickField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.VolumeField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.fields.VolumeField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.structs.OptionSymbol;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Field;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Message;
@@ -65,7 +65,7 @@ public final class OptionSummaryMessage implements Message {
     /**
      * This field contains current outstanding number of contracts in the series Updated on a trade by trade basis Refer to Indicator Code
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Open interest date
@@ -80,7 +80,7 @@ public final class OptionSummaryMessage implements Message {
     /**
      * Number of contracts for the trade
      */
-    private final VolumeField volume = new VolumeField();
+    private final VolumeField2 volume = new VolumeField2();
 
     /**
      * For the net change field
@@ -188,7 +188,7 @@ public final class OptionSummaryMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -215,7 +215,7 @@ public final class OptionSummaryMessage implements Message {
      *
      * @return the Volume field
      */
-    public VolumeField volume() {
+    public VolumeField2 volume() {
         return volume;
     }
 
@@ -414,7 +414,7 @@ public final class OptionSummaryMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         if (!openInterestDate.parse(data, cursor)) {
             return false;
         }
@@ -426,7 +426,7 @@ public final class OptionSummaryMessage implements Message {
         if (!volume.parse(data, cursor)) {
             return false;
         }
-        cursor += VolumeField.BYTE_LENGTH;
+        cursor += VolumeField2.BYTE_LENGTH;
         if (!netChangeSign.parse(data, cursor)) {
             return false;
         }

@@ -136,6 +136,18 @@ public final class EtpIntraDayValuationMessage extends Flyweight implements Mess
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
     }
 
+    /**
+     * The ISO 4217 Currency Code for the Instrument ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

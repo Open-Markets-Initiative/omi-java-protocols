@@ -8,7 +8,7 @@ import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_64.types.FieldKind;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_64.types.PrintOptions;
 
 /**
- * Auction Type
+ * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
  */
 public final class AuctionTypeField extends Field {
 

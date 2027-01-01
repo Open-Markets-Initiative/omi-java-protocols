@@ -12,7 +12,7 @@ public enum EfficientMmtTradingMode {
     /**
      * Undefined_Auction_equal_Uncrossing
      */
-    UNDEFINED_AUCTIONEQUAL_UNCROSSING('1', "Undefined_Auction_equal_Uncrossing"),
+    UNDEFINED_AUCTION_EQUAL_UNCROSSING('1', "Undefined_Auction_equal_Uncrossing"),
 
     /**
      * Continuous_Trading
@@ -27,7 +27,7 @@ public enum EfficientMmtTradingMode {
     /**
      * Out_of_Main_Session_Trading
      */
-    OUTOF_MAIN_SESSION_TRADING('4', "Out_of_Main_Session_Trading"),
+    OUT_OF_MAIN_SESSION_TRADING('4', "Out_of_Main_Session_Trading"),
 
     /**
      * Trade_Reporting_On_Exchange
@@ -47,27 +47,27 @@ public enum EfficientMmtTradingMode {
     /**
      * Scheduled_Intraday_Auction_equal_Uncrossing
      */
-    SCHEDULED_INTRADAY_AUCTIONEQUAL_UNCROSSING('I', "Scheduled_Intraday_Auction_equal_Uncrossing"),
+    SCHEDULED_INTRADAY_AUCTION_EQUAL_UNCROSSING('I', "Scheduled_Intraday_Auction_equal_Uncrossing"),
 
     /**
      * Scheduled_Closing_Auction_equal_Uncrossing
      */
-    SCHEDULED_CLOSING_AUCTIONEQUAL_UNCROSSING('K', "Scheduled_Closing_Auction_equal_Uncrossing"),
+    SCHEDULED_CLOSING_AUCTION_EQUAL_UNCROSSING('K', "Scheduled_Closing_Auction_equal_Uncrossing"),
 
     /**
      * Scheduled_Opening_Auction_equal_Uncrossing
      */
-    SCHEDULED_OPENING_AUCTIONEQUAL_UNCROSSING('O', "Scheduled_Opening_Auction_equal_Uncrossing"),
+    SCHEDULED_OPENING_AUCTION_EQUAL_UNCROSSING('O', "Scheduled_Opening_Auction_equal_Uncrossing"),
 
     /**
      * Unscheduled_Auction_equal_Uncrossing
      */
-    UNSCHEDULED_AUCTIONEQUAL_UNCROSSING('U', "Unscheduled_Auction_equal_Uncrossing"),
+    UNSCHEDULED_AUCTION_EQUAL_UNCROSSING('U', "Unscheduled_Auction_equal_Uncrossing"),
 
     /**
      * On_Demand_Auction_equal_Frequent_Batched_Auction
      */
-    ON_DEMAND_AUCTIONEQUAL_FREQUENT_BATCHED_AUCTION('P', "On_Demand_Auction_equal_Frequent_Batched_Auction"),
+    ON_DEMAND_AUCTION_EQUAL_FREQUENT_BATCHED_AUCTION('P', "On_Demand_Auction_equal_Frequent_Batched_Auction"),
 
     /**
      * efficientMMTTradingMode
@@ -109,18 +109,18 @@ public enum EfficientMmtTradingMode {
      */
     public static Optional<EfficientMmtTradingMode> fromWire(char wire) {
         return switch (wire) {
-            case '1' -> Optional.of(UNDEFINED_AUCTIONEQUAL_UNCROSSING);
+            case '1' -> Optional.of(UNDEFINED_AUCTION_EQUAL_UNCROSSING);
             case '2' -> Optional.of(CONTINUOUS_TRADING);
             case '3' -> Optional.of(AT_MARKET_CLOSE_TRADING);
-            case '4' -> Optional.of(OUTOF_MAIN_SESSION_TRADING);
+            case '4' -> Optional.of(OUT_OF_MAIN_SESSION_TRADING);
             case '5' -> Optional.of(TRADE_REPORTING_ON_EXCHANGE);
             case '6' -> Optional.of(TRADE_REPORTING_OFF_EXCHANGE);
             case '7' -> Optional.of(TRADE_REPORTING_SYSTEMATIC_INTERNALISER);
-            case 'I' -> Optional.of(SCHEDULED_INTRADAY_AUCTIONEQUAL_UNCROSSING);
-            case 'K' -> Optional.of(SCHEDULED_CLOSING_AUCTIONEQUAL_UNCROSSING);
-            case 'O' -> Optional.of(SCHEDULED_OPENING_AUCTIONEQUAL_UNCROSSING);
-            case 'U' -> Optional.of(UNSCHEDULED_AUCTIONEQUAL_UNCROSSING);
-            case 'P' -> Optional.of(ON_DEMAND_AUCTIONEQUAL_FREQUENT_BATCHED_AUCTION);
+            case 'I' -> Optional.of(SCHEDULED_INTRADAY_AUCTION_EQUAL_UNCROSSING);
+            case 'K' -> Optional.of(SCHEDULED_CLOSING_AUCTION_EQUAL_UNCROSSING);
+            case 'O' -> Optional.of(SCHEDULED_OPENING_AUCTION_EQUAL_UNCROSSING);
+            case 'U' -> Optional.of(UNSCHEDULED_AUCTION_EQUAL_UNCROSSING);
+            case 'P' -> Optional.of(ON_DEMAND_AUCTION_EQUAL_FREQUENT_BATCHED_AUCTION);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

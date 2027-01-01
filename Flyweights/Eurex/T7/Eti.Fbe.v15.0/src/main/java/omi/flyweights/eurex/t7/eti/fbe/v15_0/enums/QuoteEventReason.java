@@ -10,22 +10,22 @@ public enum QuoteEventReason {
     /**
      * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14),
+    PENDING_CANCELLATION_EXECUTED((short) 14),
 
     /**
      * Invalid Price
      */
-    INVALIDPRICE((short) 15),
+    INVALID_PRICE((short) 15),
 
     /**
      * Quote subject to crossing and match prevented
      */
-    CROSSREJECTED((short) 16),
+    CROSS_REJECTED((short) 16),
 
     /**
      * Quote deleted due to Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL((short) 17),
+    BOOK_OR_CANCEL((short) 17),
 
     /**
      * Quote deleted due to passive liquidity protection

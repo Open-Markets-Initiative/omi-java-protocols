@@ -20,8 +20,8 @@ import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.StrikePriceField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.TickSizeField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.TypeField;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.fields.UnderlyingField;
-import omi.coinbase.deribit.marketdataapi.sbe.v1_0.structs.InstrumentDefinitionMessageLargeTickSizesGroups;
-import omi.coinbase.deribit.marketdataapi.sbe.v1_0.structs.InstrumentDefinitionMessageLegsGroups;
+import omi.coinbase.deribit.marketdataapi.sbe.v1_0.structs.LargeTickSizesGroups;
+import omi.coinbase.deribit.marketdataapi.sbe.v1_0.structs.LegsGroups;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.Field;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.Message;
 import omi.coinbase.deribit.marketdataapi.sbe.v1_0.types.PrintOptions;
@@ -116,12 +116,12 @@ public final class InstrumentDefinitionMessage implements Message {
     /**
      * largeTickSizes Block
      */
-    private final InstrumentDefinitionMessageLargeTickSizesGroups instrumentDefinitionMessageLargeTickSizesGroups = new InstrumentDefinitionMessageLargeTickSizesGroups();
+    private final LargeTickSizesGroups largeTickSizesGroups = new LargeTickSizesGroups();
 
     /**
      * legs Block
      */
-    private final InstrumentDefinitionMessageLegsGroups instrumentDefinitionMessageLegsGroups = new InstrumentDefinitionMessageLegsGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -261,19 +261,19 @@ public final class InstrumentDefinitionMessage implements Message {
     /**
      * largeTickSizes Block
      *
-     * @return the InstrumentDefinitionMessageLargeTickSizesGroups record
+     * @return the LargeTickSizesGroups record
      */
-    public InstrumentDefinitionMessageLargeTickSizesGroups instrumentDefinitionMessageLargeTickSizesGroups() {
-        return instrumentDefinitionMessageLargeTickSizesGroups;
+    public LargeTickSizesGroups largeTickSizesGroups() {
+        return largeTickSizesGroups;
     }
 
     /**
      * legs Block
      *
-     * @return the InstrumentDefinitionMessageLegsGroups record
+     * @return the LegsGroups record
      */
-    public InstrumentDefinitionMessageLegsGroups instrumentDefinitionMessageLegsGroups() {
-        return instrumentDefinitionMessageLegsGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     @Override
@@ -283,7 +283,7 @@ public final class InstrumentDefinitionMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + instrumentDefinitionMessageLargeTickSizesGroups.byteLength() - InstrumentDefinitionMessageLargeTickSizesGroups.MINIMUM_BYTE_LENGTH + instrumentDefinitionMessageLegsGroups.byteLength() - InstrumentDefinitionMessageLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + largeTickSizesGroups.byteLength() - LargeTickSizesGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -379,17 +379,17 @@ public final class InstrumentDefinitionMessage implements Message {
             return false;
         }
         cursor += StatusField.BYTE_LENGTH;
-        if (!instrumentDefinitionMessageLargeTickSizesGroups.parseFrom(data, cursor, end - 4)) {
+        if (!largeTickSizesGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += instrumentDefinitionMessageLargeTickSizesGroups.byteLength();
+        cursor += largeTickSizesGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!instrumentDefinitionMessageLegsGroups.parseFrom(data, cursor, end)) {
+        if (!legsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += instrumentDefinitionMessageLegsGroups.byteLength();
+        cursor += legsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -412,8 +412,8 @@ public final class InstrumentDefinitionMessage implements Message {
         cursor = typeField.encode(data, cursor);
         cursor = flags.encode(data, cursor);
         cursor = status.encode(data, cursor);
-        cursor = instrumentDefinitionMessageLargeTickSizesGroups.encode(data, cursor);
-        cursor = instrumentDefinitionMessageLegsGroups.encode(data, cursor);
+        cursor = largeTickSizesGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -429,8 +429,8 @@ public final class InstrumentDefinitionMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        instrumentDefinitionMessageLargeTickSizesGroups.clear();
-        instrumentDefinitionMessageLegsGroups.clear();
+        largeTickSizesGroups.clear();
+        legsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -450,10 +450,10 @@ public final class InstrumentDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!instrumentDefinitionMessageLargeTickSizesGroups.isRecognized()) {
+        if (!largeTickSizesGroups.isRecognized()) {
             return false;
         }
-        return instrumentDefinitionMessageLegsGroups.isRecognized();
+        return legsGroups.isRecognized();
     }
 
     @Override
@@ -466,10 +466,10 @@ public final class InstrumentDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!instrumentDefinitionMessageLargeTickSizesGroups.isValid()) {
+        if (!largeTickSizesGroups.isValid()) {
             return false;
         }
-        if (!instrumentDefinitionMessageLegsGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -537,11 +537,11 @@ public final class InstrumentDefinitionMessage implements Message {
         if (!status.isDecoded()) {
             return Optional.of(status);
         }
-        if (!instrumentDefinitionMessageLargeTickSizesGroups.isDecoded()) {
-            return instrumentDefinitionMessageLargeTickSizesGroups.failedAt();
+        if (!largeTickSizesGroups.isDecoded()) {
+            return largeTickSizesGroups.failedAt();
         }
-        if (!instrumentDefinitionMessageLegsGroups.isDecoded()) {
-            return instrumentDefinitionMessageLegsGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -583,8 +583,8 @@ public final class InstrumentDefinitionMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(instrumentDefinitionMessageLargeTickSizesGroups.diffFields(message.instrumentDefinitionMessageLargeTickSizesGroups));
-        changed.addAll(instrumentDefinitionMessageLegsGroups.diffFields(message.instrumentDefinitionMessageLegsGroups));
+        changed.addAll(largeTickSizesGroups.diffFields(message.largeTickSizesGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
         return changed;
     }
 
@@ -619,9 +619,9 @@ public final class InstrumentDefinitionMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            instrumentDefinitionMessageLargeTickSizesGroups.toFormattedString(builder, options);
+            largeTickSizesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            instrumentDefinitionMessageLegsGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -633,8 +633,8 @@ public final class InstrumentDefinitionMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        instrumentDefinitionMessageLargeTickSizesGroups.toFormattedString(builder, nested);
-        instrumentDefinitionMessageLegsGroups.toFormattedString(builder, nested);
+        largeTickSizesGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -650,11 +650,11 @@ public final class InstrumentDefinitionMessage implements Message {
         if (!(other instanceof InstrumentDefinitionMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && instrumentDefinitionMessageLargeTickSizesGroups.equals(message.instrumentDefinitionMessageLargeTickSizesGroups) && instrumentDefinitionMessageLegsGroups.equals(message.instrumentDefinitionMessageLegsGroups);
+        return fields.equals(message.fields) && largeTickSizesGroups.equals(message.largeTickSizesGroups) && legsGroups.equals(message.legsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, instrumentDefinitionMessageLargeTickSizesGroups, instrumentDefinitionMessageLegsGroups);
+        return Objects.hash(fields, largeTickSizesGroups, legsGroups);
     }
 }

@@ -12,7 +12,7 @@ public enum OrderOrigination {
     /**
      * (DEA). Indicates DEA activity (as deemed by MiFID II) is involved in this order.
      */
-    DEA_INDICATES_DEA_ACTIVITY_AS_DEEMED_BY_MI_FID_II('5', "(DEA). Indicates DEA activity (as deemed by MiFID II) is involved in this order."),
+    DEA('5', "(DEA). Indicates DEA activity (as deemed by MiFID II) is involved in this order."),
 
     /**
      * Non-DEA. (default) Other values are unsupported and will be rejected.
@@ -54,7 +54,7 @@ public enum OrderOrigination {
      */
     public static Optional<OrderOrigination> fromWire(char wire) {
         return switch (wire) {
-            case '5' -> Optional.of(DEA_INDICATES_DEA_ACTIVITY_AS_DEEMED_BY_MI_FID_II);
+            case '5' -> Optional.of(DEA);
             case '0' -> Optional.of(NON_DEA);
             default -> Optional.empty();
         };

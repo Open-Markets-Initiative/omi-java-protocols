@@ -67,7 +67,7 @@ public enum MassActionReason {
     /**
      * Product temporarily not tradeable
      */
-    PRODUCTTEMPORARILYNOTTRADEABLE((short) 111, "Product temporarily not tradeable"),
+    PRODUCT_TEMPORARILY_NOT_TRADEABLE((short) 111, "Product temporarily not tradeable"),
 
     /**
      * Instrument Stopped
@@ -150,7 +150,7 @@ public enum MassActionReason {
             case 106 -> Optional.of(PRODUCT_STATE_HOLIDAY);
             case 107 -> Optional.of(INSTRUMENT_SUSPENDED);
             case 110 -> Optional.of(VOLATILITY_INTERRUPTION);
-            case 111 -> Optional.of(PRODUCTTEMPORARILYNOTTRADEABLE);
+            case 111 -> Optional.of(PRODUCT_TEMPORARILY_NOT_TRADEABLE);
             case 113 -> Optional.of(INSTRUMENT_STOPPED);
             case 115 -> Optional.of(INSTRUMENT_KNOCK_OUT);
             case 116 -> Optional.of(INSTRUMENT_SOLD_OUT);

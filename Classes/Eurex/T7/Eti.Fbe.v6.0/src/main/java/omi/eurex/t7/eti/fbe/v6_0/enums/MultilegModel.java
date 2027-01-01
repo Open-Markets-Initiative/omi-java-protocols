@@ -17,7 +17,7 @@ public enum MultilegModel {
     /**
      * User-defined Multleg Security
      */
-    USERDEFINED_MULTLEG((short) 1, "User-defined Multleg Security"),
+    USER_DEFINED_MULTILEG((short) 1, "User-defined Multleg Security"),
 
     /**
      * No Value
@@ -60,7 +60,7 @@ public enum MultilegModel {
     public static Optional<MultilegModel> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(PREDEFINED_MULTILEG_SECURITY);
-            case 1 -> Optional.of(USERDEFINED_MULTLEG);
+            case 1 -> Optional.of(USER_DEFINED_MULTILEG);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

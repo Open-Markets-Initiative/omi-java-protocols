@@ -49,7 +49,7 @@ public final class OxOptionsAuctionUpdateMessage implements Message {
     private final ExpandedSymbolField expandedSymbol = new ExpandedSymbolField();
 
     /**
-     * Auction Type
+     * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
      */
     private final AuctionTypeField auctionType = new AuctionTypeField();
 
@@ -121,7 +121,7 @@ public final class OxOptionsAuctionUpdateMessage implements Message {
     }
 
     /**
-     * Auction Type
+     * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
      *
      * @return the AuctionType field
      */

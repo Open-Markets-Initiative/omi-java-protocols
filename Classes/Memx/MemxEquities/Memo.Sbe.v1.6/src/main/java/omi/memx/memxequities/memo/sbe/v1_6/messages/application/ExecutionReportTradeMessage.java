@@ -96,7 +96,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      */
     private final LastLiquidityIndField lastLiquidityInd = new LastLiquidityIndField();
 
@@ -210,7 +210,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the LastLiquidityInd field
      */

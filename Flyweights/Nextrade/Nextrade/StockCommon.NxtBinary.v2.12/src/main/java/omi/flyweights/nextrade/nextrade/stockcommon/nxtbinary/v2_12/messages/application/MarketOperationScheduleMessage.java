@@ -157,6 +157,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
     }
 
     /**
+     * The ID refers to a group of products that are traded with the same trading schedule control.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketOperationProductIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + MARKET_OPERATION_PRODUCT_ID_OFFSET);
+    }
+
+    /**
      * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -168,6 +180,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
     }
 
     /**
+     * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardIdRaw() {
+        return (Codec.getShortBE(buffer, offset + BOARD_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * An ID indicates an event that occurs on a Board in a designated time.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -176,6 +200,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
      */
     public TextView boardEventId() {
         return boardEventIdView.wrap(buffer, offset + BOARD_EVENT_ID_OFFSET);
+    }
+
+    /**
+     * An ID indicates an event that occurs on a Board in a designated time.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardEventIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BOARD_EVENT_ID_OFFSET);
     }
 
     /**
@@ -210,6 +246,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
     }
 
     /**
+     * A code refers to the start/end of session. Board will end when the last session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt SR: Session Resumption.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionStartEndCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + SESSION_START_END_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * A Session is a subordinate concept of a Board and each session follows different trading methods and rules.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -218,6 +266,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
      */
     public TextView sessionId() {
         return sessionIdView.wrap(buffer, offset + SESSION_ID_OFFSET);
+    }
+
+    /**
+     * A Session is a subordinate concept of a Board and each session follows different trading methods and rules.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionIdRaw() {
+        return (Codec.getShortBE(buffer, offset + SESSION_ID_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -262,6 +322,18 @@ public final class MarketOperationScheduleMessage extends Flyweight implements M
      */
     public TextView tradingHaltReasonCode() {
         return tradingHaltReasonCodeView.wrap(buffer, offset + TRADING_HALT_REASON_CODE_OFFSET);
+    }
+
+    /**
+     * Trading Halt Reason Code X01: Market Administrative from NXT X99: Request from KRX 1XX~301: KOSPI 6XX: KOSDAQ.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingHaltReasonCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_HALT_REASON_CODE_OFFSET);
     }
 
     /**

@@ -8,8 +8,8 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.MdReqIdField;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.SubscriptionRequestTypeSubscriptionRequestTypeEnumField;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.MarketDataRequestMessageMDEntryTypeGrpGroups;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.MarketDataRequestMessageRelatedSymGrpGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.MdEntryTypeGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.RelatedSymGroups;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.Field;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.Message;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.PrintOptions;
@@ -44,12 +44,12 @@ public final class MarketDataRequestMessage implements Message {
     /**
      * MDEntryTypeGrp Block
      */
-    private final MarketDataRequestMessageMDEntryTypeGrpGroups marketDataRequestMessageMDEntryTypeGrpGroups = new MarketDataRequestMessageMDEntryTypeGrpGroups();
+    private final MdEntryTypeGroups mdEntryTypeGroups = new MdEntryTypeGroups();
 
     /**
      * RelatedSymGrp Block
      */
-    private final MarketDataRequestMessageRelatedSymGrpGroups marketDataRequestMessageRelatedSymGrpGroups = new MarketDataRequestMessageRelatedSymGrpGroups();
+    private final RelatedSymGroups relatedSymGroups = new RelatedSymGroups();
 
     /**
      * This message's fields, in wire order.
@@ -81,19 +81,19 @@ public final class MarketDataRequestMessage implements Message {
     /**
      * MDEntryTypeGrp Block
      *
-     * @return the MarketDataRequestMessageMDEntryTypeGrpGroups record
+     * @return the MdEntryTypeGroups record
      */
-    public MarketDataRequestMessageMDEntryTypeGrpGroups marketDataRequestMessageMDEntryTypeGrpGroups() {
-        return marketDataRequestMessageMDEntryTypeGrpGroups;
+    public MdEntryTypeGroups mdEntryTypeGroups() {
+        return mdEntryTypeGroups;
     }
 
     /**
      * RelatedSymGrp Block
      *
-     * @return the MarketDataRequestMessageRelatedSymGrpGroups record
+     * @return the RelatedSymGroups record
      */
-    public MarketDataRequestMessageRelatedSymGrpGroups marketDataRequestMessageRelatedSymGrpGroups() {
-        return marketDataRequestMessageRelatedSymGrpGroups;
+    public RelatedSymGroups relatedSymGroups() {
+        return relatedSymGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class MarketDataRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketDataRequestMessageMDEntryTypeGrpGroups.byteLength() - MarketDataRequestMessageMDEntryTypeGrpGroups.MINIMUM_BYTE_LENGTH + marketDataRequestMessageRelatedSymGrpGroups.byteLength() - MarketDataRequestMessageRelatedSymGrpGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + mdEntryTypeGroups.byteLength() - MdEntryTypeGroups.MINIMUM_BYTE_LENGTH + relatedSymGroups.byteLength() - RelatedSymGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -151,17 +151,17 @@ public final class MarketDataRequestMessage implements Message {
             return false;
         }
         cursor += SubscriptionRequestTypeSubscriptionRequestTypeEnumField.BYTE_LENGTH;
-        if (!marketDataRequestMessageMDEntryTypeGrpGroups.parseFrom(data, cursor, end - 8)) {
+        if (!mdEntryTypeGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += marketDataRequestMessageMDEntryTypeGrpGroups.byteLength();
+        cursor += mdEntryTypeGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
-        if (!marketDataRequestMessageRelatedSymGrpGroups.parseFrom(data, cursor, end)) {
+        if (!relatedSymGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += marketDataRequestMessageRelatedSymGrpGroups.byteLength();
+        cursor += relatedSymGroups.byteLength();
 
         return cursor <= end;
     }
@@ -172,8 +172,8 @@ public final class MarketDataRequestMessage implements Message {
         int cursor = offset;
         cursor = mdReqId.encode(data, cursor);
         cursor = subscriptionRequestTypeSubscriptionRequestTypeEnum.encode(data, cursor);
-        cursor = marketDataRequestMessageMDEntryTypeGrpGroups.encode(data, cursor);
-        cursor = marketDataRequestMessageRelatedSymGrpGroups.encode(data, cursor);
+        cursor = mdEntryTypeGroups.encode(data, cursor);
+        cursor = relatedSymGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -189,8 +189,8 @@ public final class MarketDataRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketDataRequestMessageMDEntryTypeGrpGroups.clear();
-        marketDataRequestMessageRelatedSymGrpGroups.clear();
+        mdEntryTypeGroups.clear();
+        relatedSymGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -210,10 +210,10 @@ public final class MarketDataRequestMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataRequestMessageMDEntryTypeGrpGroups.isRecognized()) {
+        if (!mdEntryTypeGroups.isRecognized()) {
             return false;
         }
-        return marketDataRequestMessageRelatedSymGrpGroups.isRecognized();
+        return relatedSymGroups.isRecognized();
     }
 
     @Override
@@ -226,10 +226,10 @@ public final class MarketDataRequestMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataRequestMessageMDEntryTypeGrpGroups.isValid()) {
+        if (!mdEntryTypeGroups.isValid()) {
             return false;
         }
-        if (!marketDataRequestMessageRelatedSymGrpGroups.isValid()) {
+        if (!relatedSymGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -261,11 +261,11 @@ public final class MarketDataRequestMessage implements Message {
         if (!subscriptionRequestTypeSubscriptionRequestTypeEnum.isDecoded()) {
             return Optional.of(subscriptionRequestTypeSubscriptionRequestTypeEnum);
         }
-        if (!marketDataRequestMessageMDEntryTypeGrpGroups.isDecoded()) {
-            return marketDataRequestMessageMDEntryTypeGrpGroups.failedAt();
+        if (!mdEntryTypeGroups.isDecoded()) {
+            return mdEntryTypeGroups.failedAt();
         }
-        if (!marketDataRequestMessageRelatedSymGrpGroups.isDecoded()) {
-            return marketDataRequestMessageRelatedSymGrpGroups.failedAt();
+        if (!relatedSymGroups.isDecoded()) {
+            return relatedSymGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -295,8 +295,8 @@ public final class MarketDataRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketDataRequestMessageMDEntryTypeGrpGroups.diffFields(message.marketDataRequestMessageMDEntryTypeGrpGroups));
-        changed.addAll(marketDataRequestMessageRelatedSymGrpGroups.diffFields(message.marketDataRequestMessageRelatedSymGrpGroups));
+        changed.addAll(mdEntryTypeGroups.diffFields(message.mdEntryTypeGroups));
+        changed.addAll(relatedSymGroups.diffFields(message.relatedSymGroups));
         return changed;
     }
 
@@ -331,9 +331,9 @@ public final class MarketDataRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketDataRequestMessageMDEntryTypeGrpGroups.toFormattedString(builder, options);
+            mdEntryTypeGroups.toFormattedString(builder, options);
             builder.append(", ");
-            marketDataRequestMessageRelatedSymGrpGroups.toFormattedString(builder, options);
+            relatedSymGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -345,8 +345,8 @@ public final class MarketDataRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketDataRequestMessageMDEntryTypeGrpGroups.toFormattedString(builder, nested);
-        marketDataRequestMessageRelatedSymGrpGroups.toFormattedString(builder, nested);
+        mdEntryTypeGroups.toFormattedString(builder, nested);
+        relatedSymGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -362,11 +362,11 @@ public final class MarketDataRequestMessage implements Message {
         if (!(other instanceof MarketDataRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketDataRequestMessageMDEntryTypeGrpGroups.equals(message.marketDataRequestMessageMDEntryTypeGrpGroups) && marketDataRequestMessageRelatedSymGrpGroups.equals(message.marketDataRequestMessageRelatedSymGrpGroups);
+        return fields.equals(message.fields) && mdEntryTypeGroups.equals(message.mdEntryTypeGroups) && relatedSymGroups.equals(message.relatedSymGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketDataRequestMessageMDEntryTypeGrpGroups, marketDataRequestMessageRelatedSymGrpGroups);
+        return Objects.hash(fields, mdEntryTypeGroups, relatedSymGroups);
     }
 }

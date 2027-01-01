@@ -17,7 +17,7 @@ public enum TrdType {
     /**
      * Exchange for Swap
      */
-    EXCHANGEFOR_SWAP(12, "Exchange for Swap"),
+    EXCHANGE_FOR_SWAP(12, "Exchange for Swap"),
 
     /**
      * Compression
@@ -42,7 +42,7 @@ public enum TrdType {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(1004, "Trade at Market"),
+    TRADE_AT_MARKET(1004, "Trade at Market"),
 
     /**
      * Eurex/Xetra Enlight triggered trade
@@ -52,7 +52,7 @@ public enum TrdType {
     /**
      * QTPIP BLOCK TRADE
      */
-    BLOCKQTPIP(1007, "QTPIP BLOCK TRADE"),
+    BLOCK_QTPIP(1007, "QTPIP BLOCK TRADE"),
 
     /**
      * Basket of Equity Total Return Futures
@@ -105,14 +105,14 @@ public enum TrdType {
     public static Optional<TrdType> fromWire(int wire) {
         return switch (wire) {
             case 1 -> Optional.of(BLOCK_TRADE);
-            case 12 -> Optional.of(EXCHANGEFOR_SWAP);
+            case 12 -> Optional.of(EXCHANGE_FOR_SWAP);
             case 50 -> Optional.of(COMPRESSION);
             case 1000 -> Optional.of(VOLA_TRADE);
             case 1001 -> Optional.of(EFP_FIN_TRADE);
             case 1002 -> Optional.of(EFP_INDEX_FUTURES_TRADE);
-            case 1004 -> Optional.of(TRADEAT_MARKET);
+            case 1004 -> Optional.of(TRADE_AT_MARKET);
             case 1006 -> Optional.of(ENLIGHT);
-            case 1007 -> Optional.of(BLOCKQTPIP);
+            case 1007 -> Optional.of(BLOCK_QTPIP);
             case 1010 -> Optional.of(BTRF);
             case 1011 -> Optional.of(EBB);
             case 65535 -> Optional.of(NO_VALUE);

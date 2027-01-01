@@ -7,7 +7,7 @@ import omi.memx.memxoptions.memo.sbe.v1_6_a.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_6_a.types.PrintOptions;
 
 /**
- * Identifier assigned to the Trade by the matching system.
+ * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
  *
  * <p>An unsigned 64-bit integer. The long holds the raw bits: compare with Long.compareUnsigned and format with Long.toUnsignedString.</p>
  */

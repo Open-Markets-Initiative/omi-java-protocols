@@ -25,7 +25,7 @@ public enum ExecType {
     /**
      * Pending Cancel
      */
-    PENDING_CANCELE('6'),
+    PENDING_CANCEL('6'),
 
     /**
      * Suspended

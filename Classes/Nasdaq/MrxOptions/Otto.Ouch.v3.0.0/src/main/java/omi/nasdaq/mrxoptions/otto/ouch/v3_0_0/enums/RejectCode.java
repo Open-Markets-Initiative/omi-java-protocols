@@ -215,6 +215,11 @@ public enum RejectCode {
     INVALID_SESSION(50, "InvalidSession"),
 
     /**
+     * Not Authorized for ETH
+     */
+    NOT_AUTHORIZED_FOR_ETH(51, "Not Authorized for ETH"),
+
+    /**
      * Not Free Trading
      */
     NOT_FREE_TRADING(101, "Not Free Trading"),
@@ -515,6 +520,7 @@ public enum RejectCode {
             case 48 -> Optional.of(POST_ONLY_REPRICE);
             case 49 -> Optional.of(UN_AUTHORIZED_GIVE_UP);
             case 50 -> Optional.of(INVALID_SESSION);
+            case 51 -> Optional.of(NOT_AUTHORIZED_FOR_ETH);
             case 101 -> Optional.of(NOT_FREE_TRADING);
             case 102 -> Optional.of(PREF_NOT_ALLOWED);
             case 103 -> Optional.of(STOCK_COMBO_NOT_ALLOWED);

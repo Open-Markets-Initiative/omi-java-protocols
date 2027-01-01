@@ -3,7 +3,7 @@ package omi.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums;
 import java.util.Optional;
 
 /**
- * Closing Only Indicator.
+ * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

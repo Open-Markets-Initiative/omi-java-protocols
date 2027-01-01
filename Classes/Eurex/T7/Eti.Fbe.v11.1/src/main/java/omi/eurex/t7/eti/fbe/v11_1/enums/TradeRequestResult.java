@@ -12,17 +12,17 @@ public enum TradeRequestResult {
     /**
      * Deal cancellation pending
      */
-    CANCELPENDING((short) 100, "Deal cancellation pending"),
+    CANCEL_PENDING((short) 100, "Deal cancellation pending"),
 
     /**
      * Deal cancellation declined
      */
-    CANCELDECLINED((short) 101, "Deal cancellation declined"),
+    CANCEL_DECLINED((short) 101, "Deal cancellation declined"),
 
     /**
      * Deal cancellation approved
      */
-    CANCELAPPROVED((short) 102, "Deal cancellation approved"),
+    CANCEL_APPROVED((short) 102, "Deal cancellation approved"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum TradeRequestResult {
      */
     public static Optional<TradeRequestResult> fromWire(short wire) {
         return switch (wire) {
-            case 100 -> Optional.of(CANCELPENDING);
-            case 101 -> Optional.of(CANCELDECLINED);
-            case 102 -> Optional.of(CANCELAPPROVED);
+            case 100 -> Optional.of(CANCEL_PENDING);
+            case 101 -> Optional.of(CANCEL_DECLINED);
+            case 102 -> Optional.of(CANCEL_APPROVED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

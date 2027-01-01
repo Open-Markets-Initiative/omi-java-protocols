@@ -1,0 +1,449 @@
+package omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.messages.application;
+
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.enums.ActionType;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.enums.AuctionTradeType;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.enums.AuctionType;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.enums.SubBook;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.types.Codec;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.types.Flyweight;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.types.Message;
+import omi.flyweights.nsekenya.nairobiequities.replay.mitch.v1_22.types.TextView;
+
+/**
+ * Represents the RecoveryTradeMessage message from the Replay protocol.
+ *
+ * <p>
+ * Sent on the Snapshot channel to retransmit the trades published on the Real-Time channel.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RecoveryTradeMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Recovery Trade Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 92;
+
+    /**
+     * Where {@link #nanosecond()} starts, from the message's start.
+     */
+    public static final int NANOSECOND_OFFSET = 0;
+
+    /**
+     * Where {@link #executedQuantity()} starts, from the message's start.
+     */
+    public static final int EXECUTED_QUANTITY_OFFSET = 4;
+
+    /**
+     * Where {@link #symbol()} starts, from the message's start.
+     */
+    public static final int SYMBOL_OFFSET = 8;
+
+    /**
+     * Where {@link #price()} starts, from the message's start.
+     */
+    public static final int PRICE_OFFSET = 20;
+
+    /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 4;
+
+    /**
+     * Where {@link #tradeId()} starts, from the message's start.
+     */
+    public static final int TRADE_ID_OFFSET = 24;
+
+    /**
+     * Where {@link #auctionType()} starts, from the message's start.
+     */
+    public static final int AUCTION_TYPE_OFFSET = 32;
+
+    /**
+     * Where {@link #offBookTradeType()} starts, from the message's start.
+     */
+    public static final int OFF_BOOK_TRADE_TYPE_OFFSET = 33;
+
+    /**
+     * Where {@link #tradeTime()} starts, from the message's start.
+     */
+    public static final int TRADE_TIME_OFFSET = 37;
+
+    /**
+     * Where {@link #tradeDate()} starts, from the message's start.
+     */
+    public static final int TRADE_DATE_OFFSET = 45;
+
+    /**
+     * Where {@link #actionType()} starts, from the message's start.
+     */
+    public static final int ACTION_TYPE_OFFSET = 53;
+
+    /**
+     * Where {@link #subBook()} starts, from the message's start.
+     */
+    public static final int SUB_BOOK_OFFSET = 54;
+
+    /**
+     * Where {@link #buyFirm()} starts, from the message's start.
+     */
+    public static final int BUY_FIRM_OFFSET = 55;
+
+    /**
+     * Where {@link #sellFirm()} starts, from the message's start.
+     */
+    public static final int SELL_FIRM_OFFSET = 61;
+
+    /**
+     * Where {@link #lastOptPx()} starts, from the message's start.
+     */
+    public static final int LAST_OPT_PX_OFFSET = 67;
+
+    /**
+     * The decimal places of {@link #lastOptPx()}: its raw integer is the value times ten to this power.
+     */
+    public static final int LAST_OPT_PX_DECIMALS = 8;
+
+    /**
+     * Where {@link #volatility()} starts, from the message's start.
+     */
+    public static final int VOLATILITY_OFFSET = 75;
+
+    /**
+     * The decimal places of {@link #volatility()}: its raw integer is the value times ten to this power.
+     */
+    public static final int VOLATILITY_DECIMALS = 8;
+
+    /**
+     * Where {@link #underlyingReferencePrice()} starts, from the message's start.
+     */
+    public static final int UNDERLYING_REFERENCE_PRICE_OFFSET = 83;
+
+    /**
+     * The decimal places of {@link #underlyingReferencePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int UNDERLYING_REFERENCE_PRICE_DECIMALS = 8;
+
+    /**
+     * Where {@link #auctionTradeType()} starts, from the message's start.
+     */
+    public static final int AUCTION_TRADE_TYPE_OFFSET = 91;
+
+    private final TextView symbolView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView offBookTradeTypeView = new TextView(4, (byte) ' ', false, true);
+
+    private final TextView buyFirmView = new TextView(6, (byte) ' ', false, true);
+
+    private final TextView sellFirmView = new TextView(6, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RecoveryTradeMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Nanoseconds offset from the last Time message.
+     *
+     * @return the value
+     */
+    public long nanosecond() {
+        return Codec.getIntLE(buffer, offset + NANOSECOND_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Quantity executed.
+     *
+     * @return the value
+     */
+    public long executedQuantity() {
+        return Codec.getIntLE(buffer, offset + EXECUTED_QUANTITY_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Instrument's symbol.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView symbol() {
+        return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Limit price of the order.
+     *
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     */
+    public int price() {
+        return Codec.getIntLE(buffer, offset + PRICE_OFFSET);
+    }
+
+    /**
+     * Unique identifier of the trade.
+     *
+     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     */
+    public long tradeId() {
+        return Codec.getLongLE(buffer, offset + TRADE_ID_OFFSET);
+    }
+
+    /**
+     * Type of auction.
+     *
+     * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
+     */
+    public AuctionType auctionType() {
+        return AuctionType.get(auctionTypeRaw());
+    }
+
+    /**
+     * Type of auction.
+     *
+     * @return the value as it was sent
+     */
+    public char auctionTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Type of off-book trade.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView offBookTradeType() {
+        return offBookTradeTypeView.wrap(buffer, offset + OFF_BOOK_TRADE_TYPE_OFFSET);
+    }
+
+    /**
+     * Type of off-book trade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long offBookTradeTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + OFF_BOOK_TRADE_TYPE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * Time off-book trade was executed. The time is specified in terms of the local time for the server (i.e. not UTC).
+     *
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
+     */
+    public long tradeTime() {
+        return Codec.getClock(buffer, offset + TRADE_TIME_OFFSET, 8, "hh:ii:ss");
+    }
+
+    /**
+     * Date off-book trade was executed.
+     *
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
+     */
+    public long tradeDate() {
+        return Codec.getClock(buffer, offset + TRADE_DATE_OFFSET, 8, "yyyyoodd");
+    }
+
+    /**
+     * Action on the trade.
+     *
+     * @return the value, or null when the protocol declares none for {@link #actionTypeRaw()}
+     */
+    public ActionType actionType() {
+        return ActionType.get(actionTypeRaw());
+    }
+
+    /**
+     * Action on the trade.
+     *
+     * @return the value as it was sent
+     */
+    public char actionTypeRaw() {
+        return (char) (buffer.getByte(offset + ACTION_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Order book the status relates to.
+     *
+     * @return the value, or null when the protocol declares none for {@link #subBookRaw()}
+     */
+    public SubBook subBook() {
+        return SubBook.get(subBookRaw());
+    }
+
+    /**
+     * Order book the status relates to.
+     *
+     * @return the value as it was sent
+     */
+    public short subBookRaw() {
+        return (short) (buffer.getByte(offset + SUB_BOOK_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifier of the firm which submitted the buy order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView buyFirm() {
+        return buyFirmView.wrap(buffer, offset + BUY_FIRM_OFFSET);
+    }
+
+    /**
+     * Identifier of the firm which submitted the buy order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long buyFirmRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + BUY_FIRM_OFFSET);
+    }
+
+    /**
+     * Identifier of the firm which submitted the sell order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView sellFirm() {
+        return sellFirmView.wrap(buffer, offset + SELL_FIRM_OFFSET);
+    }
+
+    /**
+     * Identifier of the firm which submitted the sell order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellFirmRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SELL_FIRM_OFFSET);
+    }
+
+    /**
+     * Converted price of the executed volatility of the options instrument.
+     *
+     * @return the raw integer, the value times ten to the power of LAST_OPT_PX_DECIMALS
+     */
+    public long lastOptPx() {
+        return Codec.getLongLE(buffer, offset + LAST_OPT_PX_OFFSET);
+    }
+
+    /**
+     * Converted volatility of the executed price of the options instrument.
+     *
+     * @return the raw integer, the value times ten to the power of VOLATILITY_DECIMALS
+     */
+    public long volatility() {
+        return Codec.getLongLE(buffer, offset + VOLATILITY_OFFSET);
+    }
+
+    /**
+     * Underlying Reference Price related to converted value calculated upon an options instrument trade execution.
+     *
+     * @return the raw integer, the value times ten to the power of UNDERLYING_REFERENCE_PRICE_DECIMALS
+     */
+    public long underlyingReferencePrice() {
+        return Codec.getLongLE(buffer, offset + UNDERLYING_REFERENCE_PRICE_OFFSET);
+    }
+
+    /**
+     * Denotes the type of the auction trade being disseminated. For regular trades this field will be unset.
+     *
+     * @return the value, or null when the protocol declares none for {@link #auctionTradeTypeRaw()}
+     */
+    public AuctionTradeType auctionTradeType() {
+        return AuctionTradeType.get(auctionTradeTypeRaw());
+    }
+
+    /**
+     * Denotes the type of the auction trade being disseminated. For regular trades this field will be unset.
+     *
+     * @return the value as it was sent
+     */
+    public char auctionTradeTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_TRADE_TYPE_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("nanosecond=").append(nanosecond());
+        builder.append(", executedQuantity=").append(executedQuantity());
+        builder.append(", symbol=").append(symbol());
+        builder.append(", price=").append(price());
+        builder.append(", tradeId=").append(Long.toUnsignedString(tradeId()));
+        AuctionType auctionType = auctionType();
+        if (auctionType == null) {
+            builder.append(", auctionType=").append(auctionTypeRaw());
+        }
+        else {
+            builder.append(", auctionType=").append(auctionType.name());
+        }
+        builder.append(", offBookTradeType=").append(offBookTradeType());
+        builder.append(", tradeTime=");
+        Codec.appendText(builder, buffer, offset + TRADE_TIME_OFFSET, 8);
+        builder.append(", tradeDate=");
+        Codec.appendText(builder, buffer, offset + TRADE_DATE_OFFSET, 8);
+        ActionType actionType = actionType();
+        if (actionType == null) {
+            builder.append(", actionType=").append(actionTypeRaw());
+        }
+        else {
+            builder.append(", actionType=").append(actionType.name());
+        }
+        SubBook subBook = subBook();
+        if (subBook == null) {
+            builder.append(", subBook=").append(subBookRaw());
+        }
+        else {
+            builder.append(", subBook=").append(subBook.name());
+        }
+        builder.append(", buyFirm=").append(buyFirm());
+        builder.append(", sellFirm=").append(sellFirm());
+        builder.append(", lastOptPx=").append(lastOptPx());
+        builder.append(", volatility=").append(volatility());
+        builder.append(", underlyingReferencePrice=").append(underlyingReferencePrice());
+        AuctionTradeType auctionTradeType = auctionTradeType();
+        if (auctionTradeType == null) {
+            builder.append(", auctionTradeType=").append(auctionTradeTypeRaw());
+        }
+        else {
+            builder.append(", auctionTradeType=").append(auctionTradeType.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

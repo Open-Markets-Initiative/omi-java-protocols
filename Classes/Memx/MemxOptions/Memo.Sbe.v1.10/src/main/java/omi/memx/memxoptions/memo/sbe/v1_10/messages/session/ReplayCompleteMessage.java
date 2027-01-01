@@ -26,7 +26,7 @@ public final class ReplayCompleteMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 4;
 
     /**
      * This message's declared name.

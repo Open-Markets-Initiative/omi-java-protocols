@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_1.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_1.types.PrintOptions;
 
 /**
- * Capacity of the customer placing the order.
+ * Capacity of the customer placing the order. Must always be '1'.
  */
 public final class CustOrderCapacityField extends Field {
 

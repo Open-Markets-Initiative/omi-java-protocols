@@ -1,6 +1,9 @@
 package omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.dispatch;
 
 import omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.messages.application.LogoutMessage;
+import omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.messages.application.QuoteRejectV2Message;
+import omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.messages.application.QuoteStatusV2Message;
+import omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.messages.application.QuoteV2Message;
 import omi.flyweights.cboe.cboeeurope.tradereporting.boe.v2_0_24.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +16,12 @@ import org.agrona.DirectBuffer;
 public final class MessageDecoder {
 
     private final LogoutMessage logoutMessage = new LogoutMessage();
+
+    private final QuoteV2Message quoteV2Message = new QuoteV2Message();
+
+    private final QuoteStatusV2Message quoteStatusV2Message = new QuoteStatusV2Message();
+
+    private final QuoteRejectV2Message quoteRejectV2Message = new QuoteRejectV2Message();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -34,6 +43,18 @@ public final class MessageDecoder {
         if (messageType == 8L) {
             logoutMessage.wrap(buffer, offset, end);
             return logoutMessage;
+        }
+        if (messageType == 61L) {
+            quoteV2Message.wrap(buffer, offset, end);
+            return quoteV2Message;
+        }
+        if (messageType == 63L) {
+            quoteStatusV2Message.wrap(buffer, offset, end);
+            return quoteStatusV2Message;
+        }
+        if (messageType == 64L) {
+            quoteRejectV2Message.wrap(buffer, offset, end);
+            return quoteRejectV2Message;
         }
         return null;
     }

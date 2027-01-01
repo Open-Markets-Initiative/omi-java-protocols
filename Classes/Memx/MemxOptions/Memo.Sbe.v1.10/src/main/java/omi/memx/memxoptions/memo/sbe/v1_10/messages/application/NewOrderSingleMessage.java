@@ -81,12 +81,12 @@ public final class NewOrderSingleMessage implements Message {
     private final OrdTypeField ordType = new OrdTypeField();
 
     /**
-     * Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price per unit of quantity (e.g. per contract).
      */
     private final PriceOptionalField priceOptional = new PriceOptionalField();
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      */
     private final TimeInForceField timeInForce = new TimeInForceField();
 
@@ -106,12 +106,12 @@ public final class NewOrderSingleMessage implements Message {
     private final TradingCapacityField tradingCapacity = new TradingCapacityField();
 
     /**
-     * Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      */
     private final RepriceFrequencyField repriceFrequency = new RepriceFrequencyField();
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      */
     private final RepriceBehaviorField repriceBehavior = new RepriceBehaviorField();
 
@@ -121,7 +121,7 @@ public final class NewOrderSingleMessage implements Message {
     private final MtpGroupIdField mtpGroupId = new MtpGroupIdField();
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
      */
     private final MatchTradePreventionField matchTradePrevention = new MatchTradePreventionField();
 
@@ -131,7 +131,7 @@ public final class NewOrderSingleMessage implements Message {
     private final CancelGroupIdField cancelGroupId = new CancelGroupIdField();
 
     /**
-     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req'd Description
+     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.
      */
     private final RiskGroupIdField riskGroupId = new RiskGroupIdField();
 
@@ -204,7 +204,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price per unit of quantity (e.g. per contract).
      *
      * @return the PriceOptional field
      */
@@ -213,7 +213,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      *
      * @return the TimeInForce field
      */
@@ -249,7 +249,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      *
      * @return the RepriceFrequency field
      */
@@ -258,7 +258,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      *
      * @return the RepriceBehavior field
      */
@@ -276,7 +276,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
      *
      * @return the MatchTradePrevention field
      */
@@ -294,7 +294,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req'd Description
+     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.
      *
      * @return the RiskGroupId field
      */

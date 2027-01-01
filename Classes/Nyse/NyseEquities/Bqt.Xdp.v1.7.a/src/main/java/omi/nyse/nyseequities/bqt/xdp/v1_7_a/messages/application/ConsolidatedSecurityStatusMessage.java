@@ -19,7 +19,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SsrStateField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SsrTriggeringExchangeIdField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SsrTriggeringVolumeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolIndexField;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumberField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TimeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -28,7 +28,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 /**
  * Represents the ConsolidatedSecurityStatusMessage message from the Bqt protocol.
  *
- * <p>This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.</p>
+ * <p>This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.</p>
  */
 public final class ConsolidatedSecurityStatusMessage implements Message {
 
@@ -67,7 +67,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      */
-    private final SymbolSeqNumField symbolSeqNum = new SymbolSeqNumField();
+    private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
      * The new status that this security is transitioning to.
@@ -95,12 +95,12 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     private final Price2Field price2 = new Price2Field();
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+     * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
      */
     private final SsrTriggeringExchangeIdField ssrTriggeringExchangeId = new SsrTriggeringExchangeIdField();
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange
+     * Default value is 0. This field is only populated when securityStatus = ‘A’
      */
     private final SsrTriggeringVolumeField ssrTriggeringVolume = new SsrTriggeringVolumeField();
 
@@ -110,7 +110,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     private final TimeField time = new TimeField();
 
     /**
-     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
      */
     private final SsrStateField ssrState = new SsrStateField();
 
@@ -120,14 +120,14 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     private final MarketStateField marketState = new MarketStateField();
 
     /**
-     * Unused. Defaulted to 0x00.
+     * The current Session State.
      */
     private final SessionStateField sessionState = new SessionStateField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNum, securityStatus, haltCondition, marketId, price1, price2, ssrTriggeringExchangeId, ssrTriggeringVolume, time, ssrState, marketState, sessionState);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, securityStatus, haltCondition, marketId, price1, price2, ssrTriggeringExchangeId, ssrTriggeringVolume, time, ssrState, marketState, sessionState);
 
     private byte[] buffer;
 
@@ -163,10 +163,10 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      *
-     * @return the SymbolSeqNum field
+     * @return the SymbolSeqNumber field
      */
-    public SymbolSeqNumField symbolSeqNum() {
-        return symbolSeqNum;
+    public SymbolSeqNumberField symbolSeqNumber() {
+        return symbolSeqNumber;
     }
 
     /**
@@ -215,7 +215,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     }
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+     * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
      *
      * @return the SsrTriggeringExchangeId field
      */
@@ -224,7 +224,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     }
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange
+     * Default value is 0. This field is only populated when securityStatus = ‘A’
      *
      * @return the SsrTriggeringVolume field
      */
@@ -242,7 +242,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     }
 
     /**
-     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
      *
      * @return the SsrState field
      */
@@ -260,7 +260,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
     }
 
     /**
-     * Unused. Defaulted to 0x00.
+     * The current Session State.
      *
      * @return the SessionState field
      */
@@ -327,10 +327,10 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!symbolSeqNum.parse(data, cursor)) {
+        if (!symbolSeqNumber.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolSeqNumField.BYTE_LENGTH;
+        cursor += SymbolSeqNumberField.BYTE_LENGTH;
         if (!securityStatus.parse(data, cursor)) {
             return false;
         }
@@ -382,7 +382,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = symbolSeqNum.encode(data, cursor);
+        cursor = symbolSeqNumber.encode(data, cursor);
         cursor = securityStatus.encode(data, cursor);
         cursor = haltCondition.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
@@ -483,7 +483,7 @@ public final class ConsolidatedSecurityStatusMessage implements Message {
             case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SymbolIndex" -> Optional.of(symbolIndex);
-            case "SymbolSeqNum" -> Optional.of(symbolSeqNum);
+            case "SymbolSeqNumber" -> Optional.of(symbolSeqNumber);
             case "SecurityStatus" -> Optional.of(securityStatus);
             case "HaltCondition" -> Optional.of(haltCondition);
             case "MarketId" -> Optional.of(marketId);

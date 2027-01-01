@@ -22,17 +22,17 @@ public enum ApplId {
     /**
      * Service Availability
      */
-    SERVICEAVAILABILITY((short) 3, "Service Availability"),
+    SERVICE_AVAILABILITY((short) 3, "Service Availability"),
 
     /**
      * Session Data
      */
-    SESSIONDATA((short) 4, "Session Data"),
+    SESSION_DATA((short) 4, "Session Data"),
 
     /**
      * Listener Data
      */
-    LISTENERDATA((short) 5, "Listener Data"),
+    LISTENER_DATA((short) 5, "Listener Data"),
 
     /**
      * Risk Control
@@ -81,9 +81,9 @@ public enum ApplId {
         return switch (wire) {
             case 1 -> Optional.of(TRADE);
             case 2 -> Optional.of(NEWS);
-            case 3 -> Optional.of(SERVICEAVAILABILITY);
-            case 4 -> Optional.of(SESSIONDATA);
-            case 5 -> Optional.of(LISTENERDATA);
+            case 3 -> Optional.of(SERVICE_AVAILABILITY);
+            case 4 -> Optional.of(SESSION_DATA);
+            case 5 -> Optional.of(LISTENER_DATA);
             case 6 -> Optional.of(RISK_CONTROL);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -1,5 +1,6 @@
 package omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application;
 
+import omi.flyweights.eurex.t7.xti.fbe.v14_0.types.Codec;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.types.Flyweight;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.types.Message;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.types.TextView;
@@ -54,6 +55,18 @@ public final class Heartbeat extends Flyweight implements Message {
      */
     public TextView networkMsgId() {
         return networkMsgIdView.wrap(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
+     * Network Msg Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long networkMsgIdRaw() {
+        return Codec.getLongBE(buffer, offset + NETWORK_MSG_ID_OFFSET);
     }
 
     @Override

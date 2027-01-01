@@ -7,11 +7,15 @@ import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.applica
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.LogoutMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.MissedMessageRequestAckMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.MissedMessageRequestMessage;
+import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.NewOrderMessage;
+import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.NewsMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.OrderCancelRejectMessage;
+import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.OrderCancelReplaceRequestMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.OrderCancelRequestMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.OrderMassCancelRequestMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.RejectMessage;
+import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.SecurityDefinitionRequestMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.SecurityDefinitionResponseMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.SystemStatusMessage;
 import omi.flyweights.jse.itac.enhancednativetrading.ntgi.v4_04.messages.application.TransmissionCompleteMessage;
@@ -42,9 +46,15 @@ public final class PayloadDecoder {
 
     private final SystemStatusMessage systemStatusMessage = new SystemStatusMessage();
 
+    private final NewOrderMessage newOrderMessage = new NewOrderMessage();
+
     private final OrderCancelRequestMessage orderCancelRequestMessage = new OrderCancelRequestMessage();
 
     private final OrderMassCancelRequestMessage orderMassCancelRequestMessage = new OrderMassCancelRequestMessage();
+
+    private final OrderCancelReplaceRequestMessage orderCancelReplaceRequestMessage = new OrderCancelReplaceRequestMessage();
+
+    private final SecurityDefinitionRequestMessage securityDefinitionRequestMessage = new SecurityDefinitionRequestMessage();
 
     private final ExecutionReportMessage executionReportMessage = new ExecutionReportMessage();
 
@@ -53,6 +63,8 @@ public final class PayloadDecoder {
     private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
 
     private final SecurityDefinitionResponseMessage securityDefinitionResponseMessage = new SecurityDefinitionResponseMessage();
+
+    private final NewsMessage newsMessage = new NewsMessage();
 
     private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
 
@@ -98,12 +110,21 @@ public final class PayloadDecoder {
             case 'n':
                 systemStatusMessage.wrap(buffer, offset, end);
                 return systemStatusMessage;
+            case 'D':
+                newOrderMessage.wrap(buffer, offset, end);
+                return newOrderMessage;
             case 'F':
                 orderCancelRequestMessage.wrap(buffer, offset, end);
                 return orderCancelRequestMessage;
             case 'q':
                 orderMassCancelRequestMessage.wrap(buffer, offset, end);
                 return orderMassCancelRequestMessage;
+            case 'G':
+                orderCancelReplaceRequestMessage.wrap(buffer, offset, end);
+                return orderCancelReplaceRequestMessage;
+            case 'O':
+                securityDefinitionRequestMessage.wrap(buffer, offset, end);
+                return securityDefinitionRequestMessage;
             case '8':
                 executionReportMessage.wrap(buffer, offset, end);
                 return executionReportMessage;
@@ -116,6 +137,9 @@ public final class PayloadDecoder {
             case 'R':
                 securityDefinitionResponseMessage.wrap(buffer, offset, end);
                 return securityDefinitionResponseMessage;
+            case 'Z':
+                newsMessage.wrap(buffer, offset, end);
+                return newsMessage;
             case 'j':
                 businessRejectMessage.wrap(buffer, offset, end);
                 return businessRejectMessage;

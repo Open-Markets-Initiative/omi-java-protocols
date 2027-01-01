@@ -12,7 +12,7 @@ public enum MatchType {
     /**
      * Auto Match Incoming
      */
-    AUTOMATCHINCOMING((short) 4, "Auto Match Incoming"),
+    AUTO_MATCH_INCOMING((short) 4, "Auto Match Incoming"),
 
     /**
      * Call Auction
@@ -22,7 +22,7 @@ public enum MatchType {
     /**
      * Auto Match Resting
      */
-    AUTOMATCHRESTING((short) 11, "Auto Match Resting"),
+    AUTO_MATCH_RESTING((short) 11, "Auto Match Resting"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum MatchType {
      */
     public static Optional<MatchType> fromWire(short wire) {
         return switch (wire) {
-            case 4 -> Optional.of(AUTOMATCHINCOMING);
+            case 4 -> Optional.of(AUTO_MATCH_INCOMING);
             case 7 -> Optional.of(CALL_AUCTION);
-            case 11 -> Optional.of(AUTOMATCHRESTING);
+            case 11 -> Optional.of(AUTO_MATCH_RESTING);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

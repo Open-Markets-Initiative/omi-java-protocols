@@ -26,7 +26,7 @@ import omi.euronext.optiq.streampro.sbe.v6_69.fields.SymbolIndexField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.TradingUnitField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.UnderlyingDerivativesInstrumentTradingCodeField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.UnderlyingSymbolIndexField;
-import omi.euronext.optiq.streampro.sbe.v6_69.structs.OutrightStandingDataMessageOutrightRepGroups;
+import omi.euronext.optiq.streampro.sbe.v6_69.structs.OutrightRepGroups;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.PrintOptions;
@@ -151,7 +151,7 @@ public final class OutrightStandingDataMessage implements Message {
     /**
      * OutrightRep Block
      */
-    private final OutrightStandingDataMessageOutrightRepGroups outrightStandingDataMessageOutrightRepGroups = new OutrightStandingDataMessageOutrightRepGroups();
+    private final OutrightRepGroups outrightRepGroups = new OutrightRepGroups();
 
     /**
      * This message's fields, in wire order.
@@ -345,10 +345,10 @@ public final class OutrightStandingDataMessage implements Message {
     /**
      * OutrightRep Block
      *
-     * @return the OutrightStandingDataMessageOutrightRepGroups record
+     * @return the OutrightRepGroups record
      */
-    public OutrightStandingDataMessageOutrightRepGroups outrightStandingDataMessageOutrightRepGroups() {
-        return outrightStandingDataMessageOutrightRepGroups;
+    public OutrightRepGroups outrightRepGroups() {
+        return outrightRepGroups;
     }
 
     @Override
@@ -358,7 +358,7 @@ public final class OutrightStandingDataMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + outrightStandingDataMessageOutrightRepGroups.byteLength() - OutrightStandingDataMessageOutrightRepGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + outrightRepGroups.byteLength() - OutrightRepGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -478,10 +478,10 @@ public final class OutrightStandingDataMessage implements Message {
             return false;
         }
         cursor += ExpirationDateField.BYTE_LENGTH;
-        if (!outrightStandingDataMessageOutrightRepGroups.parseFrom(data, cursor, end)) {
+        if (!outrightRepGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += outrightStandingDataMessageOutrightRepGroups.byteLength();
+        cursor += outrightRepGroups.byteLength();
 
         return cursor <= end;
     }
@@ -510,7 +510,7 @@ public final class OutrightStandingDataMessage implements Message {
         cursor = tradingUnit.encode(data, cursor);
         cursor = lotMultiplier.encode(data, cursor);
         cursor = expirationDate.encode(data, cursor);
-        cursor = outrightStandingDataMessageOutrightRepGroups.encode(data, cursor);
+        cursor = outrightRepGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -526,7 +526,7 @@ public final class OutrightStandingDataMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        outrightStandingDataMessageOutrightRepGroups.clear();
+        outrightRepGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -546,7 +546,7 @@ public final class OutrightStandingDataMessage implements Message {
                 return false;
             }
         }
-        return outrightStandingDataMessageOutrightRepGroups.isRecognized();
+        return outrightRepGroups.isRecognized();
     }
 
     @Override
@@ -559,7 +559,7 @@ public final class OutrightStandingDataMessage implements Message {
                 return false;
             }
         }
-        if (!outrightStandingDataMessageOutrightRepGroups.isValid()) {
+        if (!outrightRepGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -645,8 +645,8 @@ public final class OutrightStandingDataMessage implements Message {
         if (!expirationDate.isDecoded()) {
             return Optional.of(expirationDate);
         }
-        if (!outrightStandingDataMessageOutrightRepGroups.isDecoded()) {
-            return outrightStandingDataMessageOutrightRepGroups.failedAt();
+        if (!outrightRepGroups.isDecoded()) {
+            return outrightRepGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -694,7 +694,7 @@ public final class OutrightStandingDataMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(outrightStandingDataMessageOutrightRepGroups.diffFields(message.outrightStandingDataMessageOutrightRepGroups));
+        changed.addAll(outrightRepGroups.diffFields(message.outrightRepGroups));
         return changed;
     }
 
@@ -729,7 +729,7 @@ public final class OutrightStandingDataMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            outrightStandingDataMessageOutrightRepGroups.toFormattedString(builder, options);
+            outrightRepGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -741,7 +741,7 @@ public final class OutrightStandingDataMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        outrightStandingDataMessageOutrightRepGroups.toFormattedString(builder, nested);
+        outrightRepGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -757,11 +757,11 @@ public final class OutrightStandingDataMessage implements Message {
         if (!(other instanceof OutrightStandingDataMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && outrightStandingDataMessageOutrightRepGroups.equals(message.outrightStandingDataMessageOutrightRepGroups);
+        return fields.equals(message.fields) && outrightRepGroups.equals(message.outrightRepGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, outrightStandingDataMessageOutrightRepGroups);
+        return Objects.hash(fields, outrightRepGroups);
     }
 }

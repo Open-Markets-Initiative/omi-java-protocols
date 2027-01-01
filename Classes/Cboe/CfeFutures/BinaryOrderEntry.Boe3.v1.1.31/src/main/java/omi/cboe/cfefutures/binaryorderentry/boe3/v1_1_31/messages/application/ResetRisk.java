@@ -9,8 +9,8 @@ import java.util.Optional;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.fields.ClearingFirmField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.fields.CustomGroupIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.fields.ProductNameField;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.fields.RiskResetField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.fields.RiskStatusIdField;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.structs.RiskReset;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.Message;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.PrintOptions;
@@ -38,11 +38,6 @@ public final class ResetRisk implements Message {
     private final RiskStatusIdField riskStatusId = new RiskStatusIdField();
 
     /**
-     * Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset
-     */
-    private final RiskResetField riskReset = new RiskResetField();
-
-    /**
      * EFID that will clear the trade
      */
     private final ClearingFirmField clearingFirm = new ClearingFirmField();
@@ -58,9 +53,14 @@ public final class ResetRisk implements Message {
     private final CustomGroupIdField customGroupId = new CustomGroupIdField();
 
     /**
+     * Risk Reset
+     */
+    private final RiskReset riskReset = new RiskReset();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(riskStatusId, riskReset, clearingFirm, productName, customGroupId);
+    private final List<Field> fields = List.of(riskStatusId, clearingFirm, productName, customGroupId);
 
     private byte[] buffer;
 
@@ -73,15 +73,6 @@ public final class ResetRisk implements Message {
      */
     public RiskStatusIdField riskStatusId() {
         return riskStatusId;
-    }
-
-    /**
-     * Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset
-     *
-     * @return the RiskReset field
-     */
-    public RiskResetField riskReset() {
-        return riskReset;
     }
 
     /**
@@ -109,6 +100,15 @@ public final class ResetRisk implements Message {
      */
     public CustomGroupIdField customGroupId() {
         return customGroupId;
+    }
+
+    /**
+     * Risk Reset
+     *
+     * @return the RiskReset record
+     */
+    public RiskReset riskReset() {
+        return riskReset;
     }
 
     @Override
@@ -162,10 +162,10 @@ public final class ResetRisk implements Message {
             return false;
         }
         cursor += RiskStatusIdField.BYTE_LENGTH;
-        if (!riskReset.parse(data, cursor)) {
+        if (!riskReset.parseFrom(data, cursor, end - 12)) {
             return false;
         }
-        cursor += RiskResetField.BYTE_LENGTH;
+        cursor += riskReset.byteLength();
         if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
@@ -201,6 +201,7 @@ public final class ResetRisk implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        riskReset.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -212,20 +213,29 @@ public final class ResetRisk implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return riskReset.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isValid()) {
                 return false;
             }
+        }
+        if (!riskReset.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -250,10 +260,20 @@ public final class ResetRisk implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!riskStatusId.isDecoded()) {
+            return Optional.of(riskStatusId);
+        }
+        if (!riskReset.isDecoded()) {
+            return riskReset.failedAt();
+        }
+        if (!clearingFirm.isDecoded()) {
+            return Optional.of(clearingFirm);
+        }
+        if (!productName.isDecoded()) {
+            return Optional.of(productName);
+        }
+        if (!customGroupId.isDecoded()) {
+            return Optional.of(customGroupId);
         }
         return Optional.empty();
     }
@@ -267,7 +287,6 @@ public final class ResetRisk implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "RiskStatusId" -> Optional.of(riskStatusId);
-            case "RiskReset" -> Optional.of(riskReset);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "ProductName" -> Optional.of(productName);
             case "CustomGroupId" -> Optional.of(customGroupId);
@@ -286,6 +305,7 @@ public final class ResetRisk implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(riskReset.diffFields(message.riskReset));
         return changed;
     }
 
@@ -299,7 +319,7 @@ public final class ResetRisk implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -319,6 +339,8 @@ public final class ResetRisk implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            riskReset.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -330,6 +352,7 @@ public final class ResetRisk implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        riskReset.toFormattedString(builder, nested);
     }
 
     @Override
@@ -345,11 +368,11 @@ public final class ResetRisk implements Message {
         if (!(other instanceof ResetRisk message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && riskReset.equals(message.riskReset);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, riskReset);
     }
 }

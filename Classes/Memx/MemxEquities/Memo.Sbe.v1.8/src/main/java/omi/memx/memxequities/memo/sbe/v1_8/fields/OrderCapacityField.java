@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_8.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_8.types.PrintOptions;
 
 /**
- * Designates the capacity of the firm placing the order.
+ * Capacity of the firm placing the order.
  */
 public final class OrderCapacityField extends Field {
 

@@ -15,7 +15,7 @@ public enum InstUnitExp {
     /**
      * Percentage_of_Nominal_Excluding_Accrued_Interest_Clean
      */
-    PERCENTAGEOF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN((short) 2),
+    PERCENTAGE_OF_NOMINAL_EXCLUDING_ACCRUED_INTEREST_CLEAN((short) 2),
 
     /**
      * Basis_Points
@@ -30,7 +30,7 @@ public enum InstUnitExp {
     /**
      * Percentage_of_Nominal_Including_Accrued_Interest_Dirty
      */
-    PERCENTAGEOF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY((short) 5),
+    PERCENTAGE_OF_NOMINAL_INCLUDING_ACCRUED_INTEREST_DIRTY((short) 5),
 
     /**
      * Yield

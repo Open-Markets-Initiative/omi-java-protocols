@@ -137,6 +137,18 @@ public final class ClassStateChangeMessage extends Flyweight implements Message 
     }
 
     /**
+     * Instrument Group / Class Identification
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET);
+    }
+
+    /**
      * For NSC traded instrument-groups only
      *
      * @return the value, or null when the protocol declares none for {@link #instrumentGroupStateRaw()}
@@ -181,6 +193,18 @@ public final class ClassStateChangeMessage extends Flyweight implements Message 
      */
     public TextView classState() {
         return classStateView.wrap(buffer, offset + CLASS_STATE_OFFSET);
+    }
+
+    /**
+     * For UTP traded instruments only
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long classStateRaw() {
+        return (Codec.getIntBE(buffer, offset + CLASS_STATE_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

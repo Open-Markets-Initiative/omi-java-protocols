@@ -15,11 +15,11 @@ import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.MpvField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.PrevClosePriceField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.PrevCloseVolumeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.PriceResolutionField;
-import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.PriceScaleCodeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.RoundLotField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.SecurityTypeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.SymbolField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.SymbolIndexField;
+import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.SymbolPriceScaleCodeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.SystemIdField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.fields.UnitOfTradeField;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.types.Field;
@@ -78,7 +78,7 @@ public final class SymbolIndexMappingMessage implements Message {
     /**
      * Specifies placement of the decimal point in price fields for this security.
      */
-    private final PriceScaleCodeField priceScaleCode = new PriceScaleCodeField();
+    private final SymbolPriceScaleCodeField symbolPriceScaleCode = new SymbolPriceScaleCodeField();
 
     /**
      * Type of Security used by Pillar markets.
@@ -133,7 +133,7 @@ public final class SymbolIndexMappingMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolIndex, symbol, marketId, systemId, exchangeCode, priceScaleCode, securityType, lotSize, prevClosePrice, prevCloseVolume, priceResolution, roundLot, mpv, unitOfTrade, lateCloseEligible, ethEligible);
+    private final List<Field> fields = List.of(symbolIndex, symbol, marketId, systemId, exchangeCode, symbolPriceScaleCode, securityType, lotSize, prevClosePrice, prevCloseVolume, priceResolution, roundLot, mpv, unitOfTrade, lateCloseEligible, ethEligible);
 
     private byte[] buffer;
 
@@ -187,10 +187,10 @@ public final class SymbolIndexMappingMessage implements Message {
     /**
      * Specifies placement of the decimal point in price fields for this security.
      *
-     * @return the PriceScaleCode field
+     * @return the SymbolPriceScaleCode field
      */
-    public PriceScaleCodeField priceScaleCode() {
-        return priceScaleCode;
+    public SymbolPriceScaleCodeField symbolPriceScaleCode() {
+        return symbolPriceScaleCode;
     }
 
     /**
@@ -351,10 +351,10 @@ public final class SymbolIndexMappingMessage implements Message {
             return false;
         }
         cursor += ExchangeCodeField.BYTE_LENGTH;
-        if (!priceScaleCode.parse(data, cursor)) {
+        if (!symbolPriceScaleCode.parse(data, cursor)) {
             return false;
         }
-        cursor += PriceScaleCodeField.BYTE_LENGTH;
+        cursor += SymbolPriceScaleCodeField.BYTE_LENGTH;
         if (!securityType.parse(data, cursor)) {
             return false;
         }
@@ -409,7 +409,7 @@ public final class SymbolIndexMappingMessage implements Message {
         cursor = marketId.encode(data, cursor);
         cursor = systemId.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
-        cursor = priceScaleCode.encode(data, cursor);
+        cursor = symbolPriceScaleCode.encode(data, cursor);
         cursor = securityType.encode(data, cursor);
         cursor = lotSize.encode(data, cursor);
         cursor = prevClosePrice.encode(data, cursor);
@@ -505,7 +505,7 @@ public final class SymbolIndexMappingMessage implements Message {
             case "MarketId" -> Optional.of(marketId);
             case "SystemId" -> Optional.of(systemId);
             case "ExchangeCode" -> Optional.of(exchangeCode);
-            case "PriceScaleCode" -> Optional.of(priceScaleCode);
+            case "SymbolPriceScaleCode" -> Optional.of(symbolPriceScaleCode);
             case "SecurityType" -> Optional.of(securityType);
             case "LotSize" -> Optional.of(lotSize);
             case "PrevClosePrice" -> Optional.of(prevClosePrice);

@@ -201,6 +201,18 @@ public final class SymbolDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Trading currency.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Stock Group.
      *
      * @return the value, or null when the protocol declares none for {@link #stockGroupRaw()}
@@ -254,6 +266,18 @@ public final class SymbolDirectoryMessage extends Flyweight implements Message {
      */
     public TextView settlementTerm() {
         return settlementTermView.wrap(buffer, offset + SETTLEMENT_TERM_OFFSET);
+    }
+
+    /**
+     * Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" = Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default settlement.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlementTermRaw() {
+        return Codec.getLongBE(buffer, offset + SETTLEMENT_TERM_OFFSET);
     }
 
     /**

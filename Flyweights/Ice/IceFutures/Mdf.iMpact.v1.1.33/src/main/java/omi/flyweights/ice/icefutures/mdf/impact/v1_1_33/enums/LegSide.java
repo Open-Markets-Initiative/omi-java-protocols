@@ -8,19 +8,14 @@ package omi.flyweights.ice.icefutures.mdf.impact.v1_1_33.enums;
 public enum LegSide {
 
     /**
-     * None
+     * Buy
      */
-    NONE(' '),
+    BUY('1'),
 
     /**
-     * Bid
+     * Sell
      */
-    BID('1'),
-
-    /**
-     * Offer
-     */
-    OFFER('2');
+    SELL('2');
 
     private static final LegSide[] BY_WIRE = new LegSide[256];
 

@@ -1,7 +1,7 @@
 package omi.flyweights.siac.opra.output.obi.v4_0.enums;
 
 /**
- * The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
+ * The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

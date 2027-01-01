@@ -165,6 +165,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
     }
 
     /**
+     * Orderbook group identifier.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Price of the order; for a reference price message, a value of 214,748,364.7 (7FFFFFFF hex) denotes no reference price available.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -182,6 +194,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
      */
     public TextView attribution() {
         return attributionView.wrap(buffer, offset + ATTRIBUTION_OFFSET);
+    }
+
+    /**
+     * Reserved; always blank.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

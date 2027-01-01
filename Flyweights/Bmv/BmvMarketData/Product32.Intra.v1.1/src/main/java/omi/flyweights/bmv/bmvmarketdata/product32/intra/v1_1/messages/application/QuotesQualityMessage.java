@@ -170,6 +170,18 @@ public final class QuotesQualityMessage extends Flyweight implements Message {
         return indicesView.wrap(buffer, offset + INDICES_OFFSET);
     }
 
+    /**
+     * See Indices Samples Catalog on the Connections and Appendix document
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indicesRaw() {
+        return (Codec.getShortBE(buffer, offset + INDICES_OFFSET) & 0xFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

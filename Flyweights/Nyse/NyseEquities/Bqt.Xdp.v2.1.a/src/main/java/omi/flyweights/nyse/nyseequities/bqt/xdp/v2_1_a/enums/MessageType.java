@@ -58,7 +58,7 @@ public enum MessageType {
     CONSOLIDATED_TRADING_SESSION_CHANGE_MESSAGE(33),
 
     /**
-     * This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.
+     * This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.
      */
     CONSOLIDATED_SECURITY_STATUS_MESSAGE(34),
 
@@ -85,7 +85,7 @@ public enum MessageType {
     /**
      * This message is sent when a trade is cancelled
      */
-    CONSOLIDATED_TRADE_CANCEL_MESSAGE(221),
+    CONSOLIDATED_TRADE_CANCEL_BUST_MESSAGE(221),
 
     /**
      * This message is sent when a trade is corrected

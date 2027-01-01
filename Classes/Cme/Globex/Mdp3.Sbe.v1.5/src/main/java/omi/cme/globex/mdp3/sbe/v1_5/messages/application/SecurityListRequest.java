@@ -8,8 +8,8 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cme.globex.mdp3.sbe.v1_5.fields.MdReqIdField;
 import omi.cme.globex.mdp3.sbe.v1_5.fields.SubscriptionReqTypeField;
-import omi.cme.globex.mdp3.sbe.v1_5.structs.SecurityListRequestRelatedSymbolGroups;
-import omi.cme.globex.mdp3.sbe.v1_5.structs.SecurityListRequestSecurityGroups;
+import omi.cme.globex.mdp3.sbe.v1_5.structs.RelatedSymbolGroups;
+import omi.cme.globex.mdp3.sbe.v1_5.structs.RequestedSecurityGroups;
 import omi.cme.globex.mdp3.sbe.v1_5.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_5.types.Message;
 import omi.cme.globex.mdp3.sbe.v1_5.types.PrintOptions;
@@ -44,12 +44,12 @@ public final class SecurityListRequest implements Message {
     /**
      * NoSecurityGroups Block
      */
-    private final SecurityListRequestSecurityGroups securityListRequestSecurityGroups = new SecurityListRequestSecurityGroups();
+    private final RequestedSecurityGroups requestedSecurityGroups = new RequestedSecurityGroups();
 
     /**
      * NoRelatedSym Block
      */
-    private final SecurityListRequestRelatedSymbolGroups securityListRequestRelatedSymbolGroups = new SecurityListRequestRelatedSymbolGroups();
+    private final RelatedSymbolGroups relatedSymbolGroups = new RelatedSymbolGroups();
 
     /**
      * This message's fields, in wire order.
@@ -81,19 +81,19 @@ public final class SecurityListRequest implements Message {
     /**
      * NoSecurityGroups Block
      *
-     * @return the SecurityListRequestSecurityGroups record
+     * @return the RequestedSecurityGroups record
      */
-    public SecurityListRequestSecurityGroups securityListRequestSecurityGroups() {
-        return securityListRequestSecurityGroups;
+    public RequestedSecurityGroups requestedSecurityGroups() {
+        return requestedSecurityGroups;
     }
 
     /**
      * NoRelatedSym Block
      *
-     * @return the SecurityListRequestRelatedSymbolGroups record
+     * @return the RelatedSymbolGroups record
      */
-    public SecurityListRequestRelatedSymbolGroups securityListRequestRelatedSymbolGroups() {
-        return securityListRequestRelatedSymbolGroups;
+    public RelatedSymbolGroups relatedSymbolGroups() {
+        return relatedSymbolGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class SecurityListRequest implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityListRequestSecurityGroups.byteLength() - SecurityListRequestSecurityGroups.MINIMUM_BYTE_LENGTH + securityListRequestRelatedSymbolGroups.byteLength() - SecurityListRequestRelatedSymbolGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + requestedSecurityGroups.byteLength() - RequestedSecurityGroups.MINIMUM_BYTE_LENGTH + relatedSymbolGroups.byteLength() - RelatedSymbolGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -151,17 +151,17 @@ public final class SecurityListRequest implements Message {
             return false;
         }
         cursor += SubscriptionReqTypeField.BYTE_LENGTH;
-        if (!securityListRequestSecurityGroups.parseFrom(data, cursor, end - 3)) {
+        if (!requestedSecurityGroups.parseFrom(data, cursor, end - 3)) {
             return false;
         }
-        cursor += securityListRequestSecurityGroups.byteLength();
+        cursor += requestedSecurityGroups.byteLength();
         if (end - cursor < 3) {
             return false;
         }
-        if (!securityListRequestRelatedSymbolGroups.parseFrom(data, cursor, end)) {
+        if (!relatedSymbolGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += securityListRequestRelatedSymbolGroups.byteLength();
+        cursor += relatedSymbolGroups.byteLength();
 
         return cursor <= end;
     }
@@ -172,8 +172,8 @@ public final class SecurityListRequest implements Message {
         int cursor = offset;
         cursor = mdReqId.encode(data, cursor);
         cursor = subscriptionReqType.encode(data, cursor);
-        cursor = securityListRequestSecurityGroups.encode(data, cursor);
-        cursor = securityListRequestRelatedSymbolGroups.encode(data, cursor);
+        cursor = requestedSecurityGroups.encode(data, cursor);
+        cursor = relatedSymbolGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -189,8 +189,8 @@ public final class SecurityListRequest implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityListRequestSecurityGroups.clear();
-        securityListRequestRelatedSymbolGroups.clear();
+        requestedSecurityGroups.clear();
+        relatedSymbolGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -210,10 +210,10 @@ public final class SecurityListRequest implements Message {
                 return false;
             }
         }
-        if (!securityListRequestSecurityGroups.isRecognized()) {
+        if (!requestedSecurityGroups.isRecognized()) {
             return false;
         }
-        return securityListRequestRelatedSymbolGroups.isRecognized();
+        return relatedSymbolGroups.isRecognized();
     }
 
     @Override
@@ -226,10 +226,10 @@ public final class SecurityListRequest implements Message {
                 return false;
             }
         }
-        if (!securityListRequestSecurityGroups.isValid()) {
+        if (!requestedSecurityGroups.isValid()) {
             return false;
         }
-        if (!securityListRequestRelatedSymbolGroups.isValid()) {
+        if (!relatedSymbolGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -261,11 +261,11 @@ public final class SecurityListRequest implements Message {
         if (!subscriptionReqType.isDecoded()) {
             return Optional.of(subscriptionReqType);
         }
-        if (!securityListRequestSecurityGroups.isDecoded()) {
-            return securityListRequestSecurityGroups.failedAt();
+        if (!requestedSecurityGroups.isDecoded()) {
+            return requestedSecurityGroups.failedAt();
         }
-        if (!securityListRequestRelatedSymbolGroups.isDecoded()) {
-            return securityListRequestRelatedSymbolGroups.failedAt();
+        if (!relatedSymbolGroups.isDecoded()) {
+            return relatedSymbolGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -295,8 +295,8 @@ public final class SecurityListRequest implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityListRequestSecurityGroups.diffFields(message.securityListRequestSecurityGroups));
-        changed.addAll(securityListRequestRelatedSymbolGroups.diffFields(message.securityListRequestRelatedSymbolGroups));
+        changed.addAll(requestedSecurityGroups.diffFields(message.requestedSecurityGroups));
+        changed.addAll(relatedSymbolGroups.diffFields(message.relatedSymbolGroups));
         return changed;
     }
 
@@ -331,9 +331,9 @@ public final class SecurityListRequest implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityListRequestSecurityGroups.toFormattedString(builder, options);
+            requestedSecurityGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityListRequestRelatedSymbolGroups.toFormattedString(builder, options);
+            relatedSymbolGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -345,8 +345,8 @@ public final class SecurityListRequest implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityListRequestSecurityGroups.toFormattedString(builder, nested);
-        securityListRequestRelatedSymbolGroups.toFormattedString(builder, nested);
+        requestedSecurityGroups.toFormattedString(builder, nested);
+        relatedSymbolGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -362,11 +362,11 @@ public final class SecurityListRequest implements Message {
         if (!(other instanceof SecurityListRequest message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityListRequestSecurityGroups.equals(message.securityListRequestSecurityGroups) && securityListRequestRelatedSymbolGroups.equals(message.securityListRequestRelatedSymbolGroups);
+        return fields.equals(message.fields) && requestedSecurityGroups.equals(message.requestedSecurityGroups) && relatedSymbolGroups.equals(message.relatedSymbolGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityListRequestSecurityGroups, securityListRequestRelatedSymbolGroups);
+        return Objects.hash(fields, requestedSecurityGroups, relatedSymbolGroups);
     }
 }

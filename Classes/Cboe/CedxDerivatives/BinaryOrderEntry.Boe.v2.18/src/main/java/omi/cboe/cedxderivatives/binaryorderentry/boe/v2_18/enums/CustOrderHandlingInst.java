@@ -30,9 +30,9 @@ public enum CustOrderHandlingInst {
     SPONSORED_ACCESS_VIA_EXCHANGE_API_OR_FIX_PROVIDED_BY_EXECUTING_BROKER('G', "Sponsored Access via Exchange API or FIX, provided by Executing Broker (For complex)"),
 
     /**
-     * Premium Algorithmic Trading Provider, billed by Execut- ing Broker (For complex)
+     * Premium Algorithmic Trading Provider, billed by Executing Broker (For complex)
      */
-    PREMIUM_ALGORITHMIC_TRADING_PROVIDER_BILLED_BY_EXECUTING_BROKER('H', "Premium Algorithmic Trading Provider, billed by Execut- ing Broker (For complex)"),
+    PREMIUM_ALGORITHMIC_TRADING_PROVIDER_BILLED_BY_EXECUTING_BROKER('H', "Premium Algorithmic Trading Provider, billed by Executing Broker (For complex)"),
 
     /**
      * Other, including other-provided screen (For complex)

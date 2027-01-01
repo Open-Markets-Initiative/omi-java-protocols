@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_5_b.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_5_b.types.PrintOptions;
 
 /**
- * Identifies the request that this cancel reject is responding to.
+ * Type of request that this cancel reject is responding to.
  */
 public final class CxlRejResponseToField extends Field {
 

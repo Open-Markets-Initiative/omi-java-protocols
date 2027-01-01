@@ -190,6 +190,18 @@ public final class AddFloorTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol Long
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
      * Put Or Call
      *
      * @return the value, or null when the protocol declares none for {@link #putOrCallRaw()}
@@ -295,6 +307,18 @@ public final class AddFloorTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Clearing Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Cmta Number
      *
      * @return the value
@@ -312,6 +336,18 @@ public final class AddFloorTradeMessage extends Flyweight implements Message {
      */
     public TextView floorTraderAcronym() {
         return floorTraderAcronymView.wrap(buffer, offset + FLOOR_TRADER_ACRONYM_OFFSET);
+    }
+
+    /**
+     * Floor acronym of participant submitting trade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long floorTraderAcronymRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + FLOOR_TRADER_ACRONYM_OFFSET);
     }
 
     /**
@@ -395,6 +431,18 @@ public final class AddFloorTradeMessage extends Flyweight implements Message {
      */
     public TextView contraTrader() {
         return contraTraderView.wrap(buffer, offset + CONTRA_TRADER_OFFSET);
+    }
+
+    /**
+     * Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraTraderRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_TRADER_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

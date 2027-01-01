@@ -10,7 +10,7 @@ public enum MmtTradingMode {
     /**
      * Undefined_Auction_equal_Uncrossing
      */
-    UNDEFINED_AUCTIONEQUAL_UNCROSSING('1'),
+    UNDEFINED_AUCTION_EQUAL_UNCROSSING('1'),
 
     /**
      * Continuous_Trading
@@ -25,7 +25,7 @@ public enum MmtTradingMode {
     /**
      * Out_of_Main_Session_Trading
      */
-    OUTOF_MAIN_SESSION_TRADING('4'),
+    OUT_OF_MAIN_SESSION_TRADING('4'),
 
     /**
      * Trade_Reporting_On_Exchange
@@ -45,27 +45,27 @@ public enum MmtTradingMode {
     /**
      * Scheduled_Intraday_Auction_equal_Uncrossing
      */
-    SCHEDULED_INTRADAY_AUCTIONEQUAL_UNCROSSING('I'),
+    SCHEDULED_INTRADAY_AUCTION_EQUAL_UNCROSSING('I'),
 
     /**
      * Scheduled_Closing_Auction_equal_Uncrossing
      */
-    SCHEDULED_CLOSING_AUCTIONEQUAL_UNCROSSING('K'),
+    SCHEDULED_CLOSING_AUCTION_EQUAL_UNCROSSING('K'),
 
     /**
      * Scheduled_Opening_Auction_equal_Uncrossing
      */
-    SCHEDULED_OPENING_AUCTIONEQUAL_UNCROSSING('O'),
+    SCHEDULED_OPENING_AUCTION_EQUAL_UNCROSSING('O'),
 
     /**
      * Unscheduled_Auction_equal_Uncrossing
      */
-    UNSCHEDULED_AUCTIONEQUAL_UNCROSSING('U'),
+    UNSCHEDULED_AUCTION_EQUAL_UNCROSSING('U'),
 
     /**
      * On_Demand_Auction_equal_Frequent_Batched_Auction
      */
-    ON_DEMAND_AUCTIONEQUAL_FREQUENT_BATCHED_AUCTION('P'),
+    ON_DEMAND_AUCTION_EQUAL_FREQUENT_BATCHED_AUCTION('P'),
 
     /**
      * mMTTradingMode

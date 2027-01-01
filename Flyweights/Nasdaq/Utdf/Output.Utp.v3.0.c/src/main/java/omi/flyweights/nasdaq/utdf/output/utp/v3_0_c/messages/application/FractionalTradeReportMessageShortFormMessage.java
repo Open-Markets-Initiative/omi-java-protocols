@@ -216,6 +216,18 @@ public final class FractionalTradeReportMessageShortFormMessage extends Flyweigh
     }
 
     /**
+     * Security symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Trade Id, unique per participant per sub market center per symbol per session
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -251,6 +263,18 @@ public final class FractionalTradeReportMessageShortFormMessage extends Flyweigh
      */
     public TextView saleCondition() {
         return saleConditionView.wrap(buffer, offset + SALE_CONDITION_OFFSET);
+    }
+
+    /**
+     * Sale Condition, Level1/Level2/Level3/Level4 byte values
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long saleConditionRaw() {
+        return (Codec.getIntBE(buffer, offset + SALE_CONDITION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

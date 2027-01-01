@@ -117,6 +117,18 @@ public final class FuturesVarianceSymbolMappingMessage extends Flyweight impleme
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feedSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
      * Twelve character textual definition of the symbol where the first six characters contain the product symbol, left justified, and padded on the right with spaces, and the right most six characters are the expiration date in YYMMDD format.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

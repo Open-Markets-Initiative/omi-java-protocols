@@ -76,10 +76,6 @@ public final class SymbolUpdateMessage extends Flyweight implements Message {
 
     private final TextView tickerSymbolView = new TextView(11, (byte) ' ', false, true);
 
-    private final TextView openingTimeView = new TextView(8, (byte) ' ', false, true);
-
-    private final TextView closingTimeView = new TextView(8, (byte) ' ', false, true);
-
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
@@ -164,23 +160,19 @@ public final class SymbolUpdateMessage extends Flyweight implements Message {
     /**
      * Expressed in HH:MM:SS format. Eg: 09:30:00
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView openingTime() {
-        return openingTimeView.wrap(buffer, offset + OPENING_TIME_OFFSET);
+    public long openingTime() {
+        return Codec.getClock(buffer, offset + OPENING_TIME_OFFSET, 8, "hh:ii:ss");
     }
 
     /**
      * Expressed in HH:MM:SS format. Eg: 16:00:00
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView closingTime() {
-        return closingTimeView.wrap(buffer, offset + CLOSING_TIME_OFFSET);
+    public long closingTime() {
+        return Codec.getClock(buffer, offset + CLOSING_TIME_OFFSET, 8, "hh:ii:ss");
     }
 
     /**
@@ -216,8 +208,10 @@ public final class SymbolUpdateMessage extends Flyweight implements Message {
         }
         builder.append(", spare=").append(spare());
         builder.append(", lotSize=").append(lotSize());
-        builder.append(", openingTime=").append(openingTime());
-        builder.append(", closingTime=").append(closingTime());
+        builder.append(", openingTime=");
+        Codec.appendText(builder, buffer, offset + OPENING_TIME_OFFSET, 8);
+        builder.append(", closingTime=");
+        Codec.appendText(builder, buffer, offset + CLOSING_TIME_OFFSET, 8);
         PrimaryMarketCode primaryMarketCode = primaryMarketCode();
         if (primaryMarketCode == null) {
             builder.append(", primaryMarketCode=").append(primaryMarketCodeRaw());

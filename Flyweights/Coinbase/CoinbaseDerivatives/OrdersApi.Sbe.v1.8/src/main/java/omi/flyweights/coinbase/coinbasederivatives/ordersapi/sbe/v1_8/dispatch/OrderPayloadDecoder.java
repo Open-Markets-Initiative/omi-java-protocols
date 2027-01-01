@@ -20,6 +20,8 @@ import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.a
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.OrderFilledMessage;
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.OrderRejectMessage;
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.OrderReplacedMessage;
+import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.PingMessage;
+import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.PongMessage;
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.ReplaceOrderMessage;
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.ResetOptionsFillProtectionAckMessage;
 import omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.messages.application.ResetOptionsFillProtectionMessage;
@@ -41,6 +43,10 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class OrderPayloadDecoder {
+
+    private final PingMessage pingMessage = new PingMessage();
+
+    private final PongMessage pongMessage = new PongMessage();
 
     private final InstrumentInfoRequestMessage instrumentInfoRequestMessage = new InstrumentInfoRequestMessage();
 
@@ -121,6 +127,14 @@ public final class OrderPayloadDecoder {
      * @throws omi.flyweights.coinbase.coinbasederivatives.ordersapi.sbe.v1_8.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 102L) {
+            pingMessage.wrap(buffer, offset, end);
+            return pingMessage;
+        }
+        if (templateId == 202L) {
+            pongMessage.wrap(buffer, offset, end);
+            return pongMessage;
+        }
         if (templateId == 103L) {
             instrumentInfoRequestMessage.wrap(buffer, offset, end);
             return instrumentInfoRequestMessage;

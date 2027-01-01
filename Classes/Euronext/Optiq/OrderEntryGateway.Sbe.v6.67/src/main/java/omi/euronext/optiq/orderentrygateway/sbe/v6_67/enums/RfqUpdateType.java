@@ -17,7 +17,7 @@ public enum RfqUpdateType {
     /**
      * Cancelled_by_the_RFQ_issuer
      */
-    CANCELLEDBYTHE_RF_QISSUER((short) 2, "Cancelled_by_the_RFQ_issuer"),
+    CANCELLED_BY_THE_RFQ_ISSUER((short) 2, "Cancelled_by_the_RFQ_issuer"),
 
     /**
      * Expired
@@ -27,7 +27,7 @@ public enum RfqUpdateType {
     /**
      * Partially_or_Fully_Matched
      */
-    PARTIALLYOR_FULLY_MATCHED((short) 4, "Partially_or_Fully_Matched");
+    PARTIALLY_OR_FULLY_MATCHED((short) 4, "Partially_or_Fully_Matched");
 
     private final short wire;
 
@@ -65,9 +65,9 @@ public enum RfqUpdateType {
     public static Optional<RfqUpdateType> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(NEW);
-            case 2 -> Optional.of(CANCELLEDBYTHE_RF_QISSUER);
+            case 2 -> Optional.of(CANCELLED_BY_THE_RFQ_ISSUER);
             case 3 -> Optional.of(EXPIRED);
-            case 4 -> Optional.of(PARTIALLYOR_FULLY_MATCHED);
+            case 4 -> Optional.of(PARTIALLY_OR_FULLY_MATCHED);
             default -> Optional.empty();
         };
     }

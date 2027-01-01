@@ -273,6 +273,18 @@ public final class OrderExecution extends Flyweight implements Message {
     }
 
     /**
+     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * EFID that will clear the trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -281,6 +293,18 @@ public final class OrderExecution extends Flyweight implements Message {
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -301,6 +325,18 @@ public final class OrderExecution extends Flyweight implements Message {
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

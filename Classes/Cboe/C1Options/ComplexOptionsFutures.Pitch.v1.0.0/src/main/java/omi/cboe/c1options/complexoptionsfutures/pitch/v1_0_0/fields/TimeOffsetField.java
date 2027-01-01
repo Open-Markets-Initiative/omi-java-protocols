@@ -7,7 +7,7 @@ import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.types.FieldKind;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.types.PrintOptions;
 
 /**
- * Nanosecond offset from last unit timestamp
+ * Nanosecond offset from last unit timestamp.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

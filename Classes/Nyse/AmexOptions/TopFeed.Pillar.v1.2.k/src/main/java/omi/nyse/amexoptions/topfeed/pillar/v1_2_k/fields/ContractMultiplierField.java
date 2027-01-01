@@ -7,7 +7,7 @@ import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.types.FieldKind;
 import omi.nyse.amexoptions.topfeed.pillar.v1_2_k.types.PrintOptions;
 
 /**
- * Number of Underlying shares per option contract
+ * Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>An unsigned 16-bit little-endian integer, widened to int.</p>
  */

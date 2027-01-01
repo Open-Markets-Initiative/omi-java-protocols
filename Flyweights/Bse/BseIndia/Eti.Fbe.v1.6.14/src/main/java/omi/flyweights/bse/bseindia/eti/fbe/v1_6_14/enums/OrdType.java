@@ -25,7 +25,7 @@ public enum OrdType {
     /**
      * Market
      */
-    MARKETTO_LIMIT((short) 5),
+    MARKET_TO_LIMIT((short) 5),
 
     /**
      * Block Deal

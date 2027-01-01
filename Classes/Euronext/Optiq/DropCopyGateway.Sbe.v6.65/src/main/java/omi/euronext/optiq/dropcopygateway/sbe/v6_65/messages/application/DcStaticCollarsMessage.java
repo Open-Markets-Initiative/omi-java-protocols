@@ -11,7 +11,7 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.EmmField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.MsgSeqNumField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.ProduceTimeField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.SymbolIndexField;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCStaticCollarsMessageStaticCollarsrepGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.StaticCollarsRepGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.PrintOptions;
@@ -61,7 +61,7 @@ public final class DcStaticCollarsMessage implements Message {
     /**
      * StaticCollarsrep Block
      */
-    private final DCStaticCollarsMessageStaticCollarsrepGroups dCStaticCollarsMessageStaticCollarsrepGroups = new DCStaticCollarsMessageStaticCollarsrepGroups();
+    private final StaticCollarsRepGroups staticCollarsRepGroups = new StaticCollarsRepGroups();
 
     /**
      * This message's fields, in wire order.
@@ -120,10 +120,10 @@ public final class DcStaticCollarsMessage implements Message {
     /**
      * StaticCollarsrep Block
      *
-     * @return the DCStaticCollarsMessageStaticCollarsrepGroups record
+     * @return the StaticCollarsRepGroups record
      */
-    public DCStaticCollarsMessageStaticCollarsrepGroups dCStaticCollarsMessageStaticCollarsrepGroups() {
-        return dCStaticCollarsMessageStaticCollarsrepGroups;
+    public StaticCollarsRepGroups staticCollarsRepGroups() {
+        return staticCollarsRepGroups;
     }
 
     @Override
@@ -133,7 +133,7 @@ public final class DcStaticCollarsMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + dCStaticCollarsMessageStaticCollarsrepGroups.byteLength() - DCStaticCollarsMessageStaticCollarsrepGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + staticCollarsRepGroups.byteLength() - StaticCollarsRepGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -193,10 +193,10 @@ public final class DcStaticCollarsMessage implements Message {
             return false;
         }
         cursor += EmmField.BYTE_LENGTH;
-        if (!dCStaticCollarsMessageStaticCollarsrepGroups.parseFrom(data, cursor, end)) {
+        if (!staticCollarsRepGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += dCStaticCollarsMessageStaticCollarsrepGroups.byteLength();
+        cursor += staticCollarsRepGroups.byteLength();
 
         return cursor <= end;
     }
@@ -210,7 +210,7 @@ public final class DcStaticCollarsMessage implements Message {
         cursor = consumeTime.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
         cursor = emm.encode(data, cursor);
-        cursor = dCStaticCollarsMessageStaticCollarsrepGroups.encode(data, cursor);
+        cursor = staticCollarsRepGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -226,7 +226,7 @@ public final class DcStaticCollarsMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        dCStaticCollarsMessageStaticCollarsrepGroups.clear();
+        staticCollarsRepGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -246,7 +246,7 @@ public final class DcStaticCollarsMessage implements Message {
                 return false;
             }
         }
-        return dCStaticCollarsMessageStaticCollarsrepGroups.isRecognized();
+        return staticCollarsRepGroups.isRecognized();
     }
 
     @Override
@@ -259,7 +259,7 @@ public final class DcStaticCollarsMessage implements Message {
                 return false;
             }
         }
-        if (!dCStaticCollarsMessageStaticCollarsrepGroups.isValid()) {
+        if (!staticCollarsRepGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -300,8 +300,8 @@ public final class DcStaticCollarsMessage implements Message {
         if (!emm.isDecoded()) {
             return Optional.of(emm);
         }
-        if (!dCStaticCollarsMessageStaticCollarsrepGroups.isDecoded()) {
-            return dCStaticCollarsMessageStaticCollarsrepGroups.failedAt();
+        if (!staticCollarsRepGroups.isDecoded()) {
+            return staticCollarsRepGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -334,7 +334,7 @@ public final class DcStaticCollarsMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(dCStaticCollarsMessageStaticCollarsrepGroups.diffFields(message.dCStaticCollarsMessageStaticCollarsrepGroups));
+        changed.addAll(staticCollarsRepGroups.diffFields(message.staticCollarsRepGroups));
         return changed;
     }
 
@@ -369,7 +369,7 @@ public final class DcStaticCollarsMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            dCStaticCollarsMessageStaticCollarsrepGroups.toFormattedString(builder, options);
+            staticCollarsRepGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -381,7 +381,7 @@ public final class DcStaticCollarsMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        dCStaticCollarsMessageStaticCollarsrepGroups.toFormattedString(builder, nested);
+        staticCollarsRepGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -397,11 +397,11 @@ public final class DcStaticCollarsMessage implements Message {
         if (!(other instanceof DcStaticCollarsMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && dCStaticCollarsMessageStaticCollarsrepGroups.equals(message.dCStaticCollarsMessageStaticCollarsrepGroups);
+        return fields.equals(message.fields) && staticCollarsRepGroups.equals(message.staticCollarsRepGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, dCStaticCollarsMessageStaticCollarsrepGroups);
+        return Objects.hash(fields, staticCollarsRepGroups);
     }
 }

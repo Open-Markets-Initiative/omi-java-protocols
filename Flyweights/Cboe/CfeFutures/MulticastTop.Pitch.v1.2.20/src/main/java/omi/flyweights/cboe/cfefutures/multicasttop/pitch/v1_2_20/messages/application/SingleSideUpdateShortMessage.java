@@ -97,6 +97,18 @@ public final class SingleSideUpdateShortMessage extends Flyweight implements Mes
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Side Values
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}

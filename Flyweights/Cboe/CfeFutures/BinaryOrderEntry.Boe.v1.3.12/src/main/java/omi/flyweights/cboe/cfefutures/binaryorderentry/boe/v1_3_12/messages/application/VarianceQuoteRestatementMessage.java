@@ -130,6 +130,18 @@ public final class VarianceQuoteRestatementMessage extends Flyweight implements 
     }
 
     /**
+     * CFE native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Clearing Symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -138,6 +150,18 @@ public final class VarianceQuoteRestatementMessage extends Flyweight implements 
      */
     public TextView clearingSymbol() {
         return clearingSymbolView.wrap(buffer, offset + CLEARING_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Clearing Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + CLEARING_SYMBOL_OFFSET);
     }
 
     /**

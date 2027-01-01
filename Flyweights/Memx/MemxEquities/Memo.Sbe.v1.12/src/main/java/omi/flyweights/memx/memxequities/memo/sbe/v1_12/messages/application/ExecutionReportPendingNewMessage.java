@@ -302,6 +302,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
+     * The MPID associated with the new order, if it is not supplied, the MPID assigned as the default MPID for the Port/Account is associated with the new order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The status of the order.
      *
      * @return the value, or null when the protocol declares none for {@link #ordStatusRaw()}
@@ -331,6 +343,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
+     * CMS symbol tradable instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -339,6 +363,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
      */
     public TextView symbolSfx() {
         return symbolSfxView.wrap(buffer, offset + SYMBOL_SFX_OFFSET);
+    }
+
+    /**
+     * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolSfxRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SFX_OFFSET);
     }
 
     /**
@@ -360,7 +396,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the value, or null when the protocol declares none for {@link #ordTypeRaw()}
      */
@@ -369,7 +405,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the value as it was sent
      */
@@ -396,7 +432,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      *
      * @return the value, or null when the protocol declares none for {@link #timeInForceRaw()}
      */
@@ -405,7 +441,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      *
      * @return the value as it was sent
      */
@@ -414,7 +450,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Designates the capacity of the firm placing the order.
+     * Capacity of the firm placing the order.
      *
      * @return the value, or null when the protocol declares none for {@link #orderCapacityRaw()}
      */
@@ -423,7 +459,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Designates the capacity of the firm placing the order.
+     * Capacity of the firm placing the order.
      *
      * @return the value as it was sent
      */
@@ -504,7 +540,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the type of peg.
+     * Type of peg.
      *
      * @return the value, or null when the protocol declares none for {@link #pegPriceTypeRaw()}
      */
@@ -513,7 +549,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the type of peg.
+     * Type of peg.
      *
      * @return the value as it was sent
      */
@@ -549,7 +585,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.
+     * Replenishment size behavior for a reserve order. This should be null for a fully displayed order.
      *
      * @return the value, or null when the protocol declares none for {@link #displayMethodRaw()}
      */
@@ -558,7 +594,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.
+     * Replenishment size behavior for a reserve order. This should be null for a fully displayed order.
      *
      * @return the value as it was sent
      */
@@ -567,7 +603,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the replenishment timing behavior for a reserve order.
+     * Replenishment timing behavior for a reserve order.
      *
      * @return the value, or null when the protocol declares none for {@link #reserveReplenishTimingRaw()}
      */
@@ -576,7 +612,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the replenishment timing behavior for a reserve order.
+     * Replenishment timing behavior for a reserve order.
      *
      * @return the value as it was sent
      */
@@ -585,7 +621,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the minimum increment to be used when calculating a random refresh of DisplayQty.
+     * Minimum increment to be used when calculating a random refresh of DisplayQty.
      *
      * @return the value
      */
@@ -603,7 +639,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      *
      * @return the value, or null when the protocol declares none for {@link #repriceFrequencyRaw()}
      */
@@ -612,7 +648,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      *
      * @return the value as it was sent
      */
@@ -621,7 +657,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      *
      * @return the value, or null when the protocol declares none for {@link #repriceBehaviorRaw()}
      */
@@ -630,7 +666,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      *
      * @return the value as it was sent
      */
@@ -657,7 +693,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
      *
      * @return the value, or null when the protocol declares none for {@link #selfTradePreventionRaw()}
      */
@@ -666,7 +702,7 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
      *
      * @return the value as it was sent
      */
@@ -713,7 +749,19 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
-     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req'd Description SBE
+     * LnkId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long linkIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LINK_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
@@ -721,6 +769,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
      */
     public TextView locateBrokerOptional() {
         return locateBrokerOptionalView.wrap(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

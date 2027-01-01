@@ -119,6 +119,18 @@ public final class GeneralIndicesMessage extends Flyweight implements Message {
     }
 
     /**
+     * See Indices Components Catalog on the Connections and Appendix document
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long componentRaw() {
+        return (Codec.getShortBE(buffer, offset + COMPONENT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * See Industry Classification on the Connections and Appendix document
      *
      * @return the value

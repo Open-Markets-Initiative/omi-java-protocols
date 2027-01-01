@@ -12,7 +12,7 @@ import omi.lseg.turquoise.mifid2pretrade.gtp.v26_3.types.PrintOptions;
 /**
  * Date and time when the information was published by the trading venue.
  *
- * <p>A date and time spelled in 30 ASCII characters as YYYY-MM-DDThh:mm:ss.dddddddddZ. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 30 ASCII characters as YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ. The bytes re-encode as they arrived.</p>
  */
 public final class PublicationDateAndTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class PublicationDateAndTimeField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYY-MM-DDThh:mm:ss.dddddddddZ";
+    public static final String TOKEN = "YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

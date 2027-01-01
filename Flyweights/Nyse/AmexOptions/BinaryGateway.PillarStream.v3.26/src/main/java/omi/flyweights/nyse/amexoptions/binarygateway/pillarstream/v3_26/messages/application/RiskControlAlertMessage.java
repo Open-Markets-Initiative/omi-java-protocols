@@ -207,6 +207,18 @@ public final class RiskControlAlertMessage extends Flyweight implements Message 
     }
 
     /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Market maker identifier required for market maker capacity
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -229,6 +241,18 @@ public final class RiskControlAlertMessage extends Flyweight implements Message 
     }
 
     /**
+     * Customer-defined trading desk or entity identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MP_SUB_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Risk entity clearing number associated with the MPID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -237,6 +261,18 @@ public final class RiskControlAlertMessage extends Flyweight implements Message 
      */
     public TextView clearingNumber() {
         return clearingNumberView.wrap(buffer, offset + CLEARING_NUMBER_OFFSET);
+    }
+
+    /**
+     * Risk entity clearing number associated with the MPID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingNumberRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CLEARING_NUMBER_OFFSET);
     }
 
     /**

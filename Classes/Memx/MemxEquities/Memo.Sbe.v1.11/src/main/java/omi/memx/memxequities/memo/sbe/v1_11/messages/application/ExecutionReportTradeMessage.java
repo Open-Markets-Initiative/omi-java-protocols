@@ -98,7 +98,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      */
     private final LastLiquidityIndField lastLiquidityInd = new LastLiquidityIndField();
 
@@ -118,7 +118,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final LinkIdOptionalField linkIdOptional = new LinkIdOptionalField();
 
     /**
-     * Security Listing Tape indicator (“A”, “B”, “C”). MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 38 5.2.1.5 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE
+     * Security Listing Tape indicator (“A”, “B”, “C”).
      */
     private final SecurityGroupField securityGroup = new SecurityGroupField();
 
@@ -222,7 +222,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the LastLiquidityInd field
      */
@@ -258,7 +258,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * Security Listing Tape indicator (“A”, “B”, “C”). MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 38 5.2.1.5 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE
+     * Security Listing Tape indicator (“A”, “B”, “C”).
      *
      * @return the SecurityGroup field
      */

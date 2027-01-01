@@ -4,6 +4,7 @@ import omi.flyweights.nasdaq.iseoptions.otto.ouch.v2_2.enums.Capacity;
 import omi.flyweights.nasdaq.iseoptions.otto.ouch.v2_2.types.Codec;
 import omi.flyweights.nasdaq.iseoptions.otto.ouch.v2_2.types.Flyweight;
 import omi.flyweights.nasdaq.iseoptions.otto.ouch.v2_2.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Trade Splits.
@@ -80,6 +81,28 @@ public final class TradeSplitsEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Quantity being allocated to the specified clearing configuration
      *
      * @return the value
@@ -106,6 +129,18 @@ public final class TradeSplitsEntry extends Flyweight {
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Sub-account/MM Identifier at the registered exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -137,6 +172,18 @@ public final class TradeSplitsEntry extends Flyweight {
      */
     public TextView stockLegMpid() {
         return stockLegMpidView.wrap(buffer, offset + STOCK_LEG_MPID_OFFSET);
+    }
+
+    /**
+     * Give-up for the stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockLegMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + STOCK_LEG_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

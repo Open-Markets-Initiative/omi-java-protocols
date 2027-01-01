@@ -12,12 +12,12 @@ public enum TradingSessionSubId {
     /**
      * Opening or opening auction
      */
-    OPENINGAUCTION((short) 2, "Opening or opening auction"),
+    OPENING_AUCTION((short) 2, "Opening or opening auction"),
 
     /**
      * Closing or closing auction
      */
-    CLOSINGAUCTION((short) 4, "Closing or closing auction"),
+    CLOSING_AUCTION((short) 4, "Closing or closing auction"),
 
     /**
      * Intraday Auction
@@ -69,8 +69,8 @@ public enum TradingSessionSubId {
      */
     public static Optional<TradingSessionSubId> fromWire(short wire) {
         return switch (wire) {
-            case 2 -> Optional.of(OPENINGAUCTION);
-            case 4 -> Optional.of(CLOSINGAUCTION);
+            case 2 -> Optional.of(OPENING_AUCTION);
+            case 4 -> Optional.of(CLOSING_AUCTION);
             case 6 -> Optional.of(INTRADAY_AUCTION);
             case 8 -> Optional.of(ANY_AUCTION);
             case 255 -> Optional.of(NO_VALUE);

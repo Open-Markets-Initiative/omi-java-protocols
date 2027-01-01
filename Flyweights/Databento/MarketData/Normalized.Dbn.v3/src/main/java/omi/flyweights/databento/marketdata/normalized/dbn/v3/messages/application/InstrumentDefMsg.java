@@ -847,6 +847,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
     }
 
     /**
+     * The currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return (Codec.getIntBE(buffer, offset + CURRENCY_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The settl currency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -858,6 +870,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
     }
 
     /**
+     * The settl currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlCurrencyRaw() {
+        return (Codec.getIntBE(buffer, offset + SETTL_CURRENCY_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The secsubtype
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -866,6 +890,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
      */
     public TextView secsubtype() {
         return secsubtypeView.wrap(buffer, offset + SECSUBTYPE_OFFSET);
+    }
+
+    /**
+     * The secsubtype
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long secsubtypeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECSUBTYPE_OFFSET);
     }
 
     /**
@@ -902,6 +938,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
     }
 
     /**
+     * The exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
      * The asset
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -924,6 +972,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
     }
 
     /**
+     * The cfi
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + CFI_OFFSET);
+    }
+
+    /**
      * The security type
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -932,6 +992,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
      */
     public TextView securityType() {
         return securityTypeView.wrap(buffer, offset + SECURITY_TYPE_OFFSET);
+    }
+
+    /**
+     * The security type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityTypeRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + SECURITY_TYPE_OFFSET);
     }
 
     /**
@@ -965,6 +1037,18 @@ public final class InstrumentDefMsg extends Flyweight implements Message {
      */
     public TextView strikePriceCurrency() {
         return strikePriceCurrencyView.wrap(buffer, offset + STRIKE_PRICE_CURRENCY_OFFSET);
+    }
+
+    /**
+     * The strike price currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long strikePriceCurrencyRaw() {
+        return (Codec.getIntBE(buffer, offset + STRIKE_PRICE_CURRENCY_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

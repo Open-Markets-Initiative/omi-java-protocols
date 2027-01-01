@@ -1,7 +1,7 @@
 package omi.flyweights.nyse.nyseequities.bqt.xdp.v2_1_a.enums;
 
 /**
- * Unused. Defaulted to 0x00.
+ * The current Session State.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

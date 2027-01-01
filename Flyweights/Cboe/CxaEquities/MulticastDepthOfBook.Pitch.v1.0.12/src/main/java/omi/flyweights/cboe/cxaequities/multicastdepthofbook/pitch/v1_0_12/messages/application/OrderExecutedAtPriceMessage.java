@@ -153,6 +153,18 @@ public final class OrderExecutedAtPriceMessage extends Flyweight implements Mess
     }
 
     /**
+     * Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraPidRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_PID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Type of auction execution.
      *
      * @return the value, or null when the protocol declares none for {@link #executionTypeRaw()}

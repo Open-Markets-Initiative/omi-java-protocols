@@ -1,8 +1,7 @@
 package omi.cboe.cxeequities.lastsale.asciipitch.v1_9.fields;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.Objects;
+import omi.cboe.cxeequities.lastsale.asciipitch.v1_9.types.ByteOps;
 import omi.cboe.cxeequities.lastsale.asciipitch.v1_9.types.Field;
 import omi.cboe.cxeequities.lastsale.asciipitch.v1_9.types.FieldKind;
 import omi.cboe.cxeequities.lastsale.asciipitch.v1_9.types.PrintOptions;
@@ -10,7 +9,7 @@ import omi.cboe.cxeequities.lastsale.asciipitch.v1_9.types.PrintOptions;
 /**
  * Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field
  *
- * <p>A 18-digit whole number spelled in right-justified ASCII digits. The bytes re-encode as they arrived.</p>
+ * <p>A 18-byte ASCII field, right-justified and padded with zeros. Decode keeps every character, as a zero may be part of the text.</p>
  */
 public final class PriceField extends Field {
 
@@ -25,45 +24,28 @@ public final class PriceField extends Field {
     public static final String NAME = "Price";
 
     /**
-     * The character the digits are right-justified behind.
+     * The byte this field is left-padded with (zeros).
      */
-    public static final byte FILL = (byte) '0';
+    public static final byte PADDING = (byte) '0';
 
-    private Long value;
+    private String value = "";
 
     /**
-     * The characters on the wire, retained so the field re-encodes exactly as it arrived.
-     */
-    private final byte[] text = " ".repeat(BYTE_LENGTH).getBytes(StandardCharsets.US_ASCII);
-
-    /**
-     * Returns the number the digits spell.
+     * Returns the decoded value.
      *
-     * @return the decoded value, or null when the field has not decoded or its bytes are not digits
+     * @return the decoded value, empty when the field has not decoded
      */
-    public Long value() {
+    public String value() {
         return value;
     }
 
     /**
-     * Sets the value, spelling its digits right-justified behind the fill.
+     * Sets the value to encode.
      *
      * @param value the value to encode, or null to clear the field
-     * @throws IllegalArgumentException when the value is negative, as digits are unsigned
-     * @throws ArithmeticException when the value has more digits than the field's width
      */
-    public void value(Long value) {
-        if (value != null && value < 0) {
-            throw new IllegalArgumentException(NAME + " holds digits only, not " + value);
-        }
-        String digits = value == null ? "" : value.toString();
-        if (digits.length() > BYTE_LENGTH) {
-            throw new ArithmeticException(NAME + " holds " + BYTE_LENGTH + " digits, not " + digits.length());
-        }
-        Arrays.fill(text, value == null ? (byte) ' ' : FILL);
-        byte[] spelled = digits.getBytes(StandardCharsets.US_ASCII);
-        System.arraycopy(spelled, 0, text, BYTE_LENGTH - spelled.length, spelled.length);
-        this.value = value;
+    public void value(String value) {
+        this.value = value == null ? "" : value;
         markSet(value != null);
     }
 
@@ -74,7 +56,7 @@ public final class PriceField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.STRING;
     }
 
     @Override
@@ -88,9 +70,7 @@ public final class PriceField extends Field {
             return false;
         }
 
-        System.arraycopy(data, offset, text, 0, BYTE_LENGTH);
-        String digits = new String(text, StandardCharsets.US_ASCII).strip();
-        this.value = digits.matches("[0-9]+") ? Long.valueOf(digits) : null;
+        this.value = ByteOps.ascii(data, offset, BYTE_LENGTH);
         markDecoded(data, offset);
         return true;
     }
@@ -98,15 +78,14 @@ public final class PriceField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        System.arraycopy(text, 0, data, offset, BYTE_LENGTH);
+        ByteOps.putAsciiRightJustified(data, offset, BYTE_LENGTH, value, PADDING);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = null;
-        Arrays.fill(text, (byte) ' ');
+        this.value = "";
     }
 
     @Override
@@ -117,7 +96,7 @@ public final class PriceField extends Field {
             return;
         }
 
-        builder.append(value == null ? "'" + new String(text, StandardCharsets.US_ASCII) + "'" : value.toString());
+        builder.append('\'').append(value).append('\'');
     }
 
     @Override
@@ -128,11 +107,11 @@ public final class PriceField extends Field {
         if (!(other instanceof PriceField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && Arrays.equals(text, field.text);
+        return hasValue() == field.hasValue() && Objects.equals(value, field.value);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), Arrays.hashCode(text));
+        return Objects.hash(hasValue(), value);
     }
 }

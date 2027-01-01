@@ -97,6 +97,18 @@ public final class TextMessage extends Flyweight implements Message {
     }
 
     /**
+     * Indicates source of message.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sourceIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SOURCE_ID_OFFSET);
+    }
+
+    /**
      * Message being communicated.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

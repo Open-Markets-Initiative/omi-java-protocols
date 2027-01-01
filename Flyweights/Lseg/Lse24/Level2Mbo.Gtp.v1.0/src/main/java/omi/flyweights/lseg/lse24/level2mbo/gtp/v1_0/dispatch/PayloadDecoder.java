@@ -3,6 +3,7 @@ package omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.dispatch;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.AddOrderMboMessage;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.AddOrderShortMboMessage;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.InstrumentDirectoryMessage;
+import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.OrderBookClearMessage;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.StatisticsMessage;
 import omi.flyweights.lseg.lse24.level2mbo.gtp.v1_0.messages.application.StatisticsUpdateMessage;
@@ -22,6 +23,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final AddOrderMboMessage addOrderMboMessage = new AddOrderMboMessage();
 
@@ -59,6 +62,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 65L) {
             addOrderMboMessage.wrap(buffer, offset, end);

@@ -7,9 +7,6 @@ import omi.jse.itac.marketdata.mitch.v4_07.messages.application.AuctionInfoMessa
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.AuctionTradeMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.ExtendedStatisticsMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.IndicativeQuoteInfoMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.LoginRequestMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.LoginResponseMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.LogoutRequestMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.NewsMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.OffBookTradeMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.OrderBookClearMessage;
@@ -18,17 +15,20 @@ import omi.jse.itac.marketdata.mitch.v4_07.messages.application.OrderExecutedMes
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.OrderExecutedWithPriceSizeMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.OrderModifiedMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.RecoveryTradeMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.ReplayRequestMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.ReplayResponseMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotCompleteMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotRequestMessage;
-import omi.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotResponseMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.StatisticsMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.SymbolStatusMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.SystemEventMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.TimeMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.TopOfBookMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.messages.application.TradeMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.LoginRequestMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.LoginResponseMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.LogoutRequestMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.ReplayRequestMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.ReplayResponseMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotCompleteMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotRequestMessage;
+import omi.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotResponseMessage;
 import omi.jse.itac.marketdata.mitch.v4_07.types.Message;
 
 /**

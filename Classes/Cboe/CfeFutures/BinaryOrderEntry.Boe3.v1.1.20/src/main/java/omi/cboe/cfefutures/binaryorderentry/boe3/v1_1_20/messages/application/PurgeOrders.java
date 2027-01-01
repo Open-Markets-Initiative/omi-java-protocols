@@ -9,11 +9,12 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.ClearingFirmField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.CustomGroupIdCntField;
-import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.CustomGroupIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.ManualOrderIndicatorField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.MassCancelIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.OeoIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.fields.ProductNameField;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.groups.CustomGroupIdEntry;
+import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.groups.CustomGroupIdList;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.structs.MassCancelInst;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Message;
@@ -27,9 +28,9 @@ import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.PrintOptions;
 public final class PurgeOrders implements Message {
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 68;
+    public static final int MINIMUM_BYTE_LENGTH = 66;
 
     /**
      * This message's declared name.
@@ -69,7 +70,7 @@ public final class PurgeOrders implements Message {
     /**
      * Used to group orders for use in mass cancels where multiple orders can be cancelled by specifying a list of CustomGroupIds
      */
-    private final CustomGroupIdField customGroupId = new CustomGroupIdField();
+    private final CustomGroupIdList customGroupId = new CustomGroupIdList();
 
     /**
      * Mass Cancel Inst
@@ -79,7 +80,7 @@ public final class PurgeOrders implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(massCancelId), List.<Field>of(clearingFirm), List.<Field>of(productName), massCancelInst.fields(), List.<Field>of(manualOrderIndicator), List.<Field>of(oeoId), List.<Field>of(customGroupIdCnt), List.<Field>of(customGroupId)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(massCancelId), List.<Field>of(clearingFirm), List.<Field>of(productName), massCancelInst.fields(), List.<Field>of(manualOrderIndicator), List.<Field>of(oeoId), List.<Field>of(customGroupIdCnt)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -142,9 +143,11 @@ public final class PurgeOrders implements Message {
     /**
      * Used to group orders for use in mass cancels where multiple orders can be cancelled by specifying a list of CustomGroupIds
      *
-     * @return the CustomGroupId field
+     * <p>Encode writes this list's size to the CustomGroupIdCnt field.</p>
+     *
+     * @return the CustomGroupId entries
      */
-    public CustomGroupIdField customGroupId() {
+    public CustomGroupIdList customGroupId() {
         return customGroupId;
     }
 
@@ -164,17 +167,17 @@ public final class PurgeOrders implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + customGroupId.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -193,13 +196,13 @@ public final class PurgeOrders implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -216,7 +219,7 @@ public final class PurgeOrders implements Message {
             return false;
         }
         cursor += ProductNameField.BYTE_LENGTH;
-        if (!massCancelInst.parseFrom(data, cursor, end - 22)) {
+        if (!massCancelInst.parseFrom(data, cursor, end - 20)) {
             return false;
         }
         cursor += massCancelInst.byteLength();
@@ -232,12 +235,21 @@ public final class PurgeOrders implements Message {
             return false;
         }
         cursor += CustomGroupIdCntField.BYTE_LENGTH;
-        return customGroupId.parse(data, cursor);
+        if (!customGroupId.parse(data, cursor, end, customGroupIdCnt.value())) {
+            return false;
+        }
+        cursor += customGroupId.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (customGroupId.size() > 255) {
+            throw new IllegalStateException("customGroupId holds " + customGroupId.size() + " entries, more than its count field can state");
+        }
+        customGroupIdCnt.value((short) customGroupId.size());
         int cursor = offset;
         cursor = massCancelId.encode(data, cursor);
         cursor = clearingFirm.encode(data, cursor);
@@ -252,7 +264,7 @@ public final class PurgeOrders implements Message {
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -263,6 +275,7 @@ public final class PurgeOrders implements Message {
             field.reset();
         }
         massCancelInst.clear();
+        customGroupId.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -274,20 +287,29 @@ public final class PurgeOrders implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != customGroupIdCnt && !field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return customGroupId.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != customGroupIdCnt && !field.isValid()) {
                 return false;
             }
+        }
+        if (!customGroupId.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -312,10 +334,29 @@ public final class PurgeOrders implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!massCancelId.isDecoded()) {
+            return Optional.of(massCancelId);
+        }
+        if (!clearingFirm.isDecoded()) {
+            return Optional.of(clearingFirm);
+        }
+        if (!productName.isDecoded()) {
+            return Optional.of(productName);
+        }
+        if (!massCancelInst.isDecoded()) {
+            return massCancelInst.failedAt();
+        }
+        if (!manualOrderIndicator.isDecoded()) {
+            return Optional.of(manualOrderIndicator);
+        }
+        if (!oeoId.isDecoded()) {
+            return Optional.of(oeoId);
+        }
+        if (!customGroupIdCnt.isDecoded()) {
+            return Optional.of(customGroupIdCnt);
+        }
+        if (!customGroupId.isDecoded()) {
+            return Optional.of(customGroupId.failedEntry().flatMap(CustomGroupIdEntry::failedAt).orElse(customGroupIdCnt));
         }
         return Optional.empty();
     }
@@ -334,7 +375,6 @@ public final class PurgeOrders implements Message {
             case "ManualOrderIndicator" -> Optional.of(manualOrderIndicator);
             case "OeoId" -> Optional.of(oeoId);
             case "CustomGroupIdCnt" -> Optional.of(customGroupIdCnt);
-            case "CustomGroupId" -> Optional.of(customGroupId);
             default -> Optional.empty();
         };
     }
@@ -350,6 +390,7 @@ public final class PurgeOrders implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(customGroupId.diffFields(message.customGroupId));
         return changed;
     }
 
@@ -363,7 +404,7 @@ public final class PurgeOrders implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -383,6 +424,8 @@ public final class PurgeOrders implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            customGroupId.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -394,6 +437,7 @@ public final class PurgeOrders implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        customGroupId.toFormattedString(builder, nested);
     }
 
     @Override
@@ -409,11 +453,11 @@ public final class PurgeOrders implements Message {
         if (!(other instanceof PurgeOrders message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && customGroupId.equals(message.customGroupId);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, customGroupId);
     }
 }

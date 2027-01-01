@@ -35,11 +35,6 @@ public enum MessageType {
     SHORT_SALE_PRICE_TEST_STATUS_MESSAGE('P', "The Short Sale Price Test Message is used to indicate when a short sale price test restriction is in effect for a security."),
 
     /**
-     * The Security Event Message is used to indicate events that apply to a security
-     */
-    SECURITY_EVENT_MESSAGE('E', "The Security Event Message is used to indicate events that apply to a security"),
-
-    /**
      * Tops broadcasts a real-time Quote Update Message each time IEX's best bid or offer quotation is updated during the trading day
      */
     QUOTE_UPDATE_MESSAGE('Q', "Tops broadcasts a real-time Quote Update Message each time IEX's best bid or offer quotation is updated during the trading day"),
@@ -104,7 +99,6 @@ public enum MessageType {
             case 'H' -> Optional.of(TRADING_STATUS_MESSAGE);
             case 'O' -> Optional.of(OPERATIONAL_HALT_STATUS_MESSAGE);
             case 'P' -> Optional.of(SHORT_SALE_PRICE_TEST_STATUS_MESSAGE);
-            case 'E' -> Optional.of(SECURITY_EVENT_MESSAGE);
             case 'Q' -> Optional.of(QUOTE_UPDATE_MESSAGE);
             case 'T' -> Optional.of(TRADE_REPORT_MESSAGE);
             case 'X' -> Optional.of(OFFICIAL_PRICE_MESSAGE);

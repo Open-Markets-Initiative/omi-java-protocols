@@ -27,7 +27,7 @@ public enum WaiverType {
     /**
      * Negotiated Trade Subject to Conditions Other Than the Current Market Price (PRIC)
      */
-    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE('2', "Negotiated Trade Subject to Conditions Other Than the Current Market Price (PRIC)"),
+    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE('2', "Negotiated Trade Subject to Conditions Other Than the Current Market Price (PRIC)"),
 
     /**
      * Reference Price (Dark Book) (RFPT) (Pre-Trade Trans- parency Waiver)
@@ -82,7 +82,7 @@ public enum WaiverType {
             case '-' -> Optional.of(NO_WAIVER_TYPE);
             case '0' -> Optional.of(NEGOTIATED_TRADE_IN_LIQUID_INSTRUMENT);
             case '1' -> Optional.of(NEGOTIATED_TRADE_IN_ILLIQUID_INSTRUMENT);
-            case '2' -> Optional.of(NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE);
+            case '2' -> Optional.of(NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE);
             case '3' -> Optional.of(REFERENCE_PRICE);
             case 'A' -> Optional.of(ORDER_MANAGEMENT_FACILITY);
             case '9' -> Optional.of(LARGE_IN_SCALE);

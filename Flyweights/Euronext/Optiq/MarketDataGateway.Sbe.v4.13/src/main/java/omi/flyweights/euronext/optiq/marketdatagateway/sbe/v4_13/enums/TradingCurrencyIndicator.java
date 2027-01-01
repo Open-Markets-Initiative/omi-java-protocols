@@ -10,12 +10,12 @@ public enum TradingCurrencyIndicator {
     /**
      * Change_rate_not_applied_to_the_traded_price
      */
-    CHANGERATENOTAPPLIEDTOTHETRADEDPRICE((short) 0),
+    CHANGE_RATE_NOT_APPLIED_TO_THE_TRADED_PRICE((short) 0),
 
     /**
      * Change_rate_applied_to_the_traded_price
      */
-    CHANGERATEAPPLIEDTOTHETRADEDPRICE((short) 1),
+    CHANGE_RATE_APPLIED_TO_THE_TRADED_PRICE((short) 1),
 
     /**
      * tradingCurrencyIndicator

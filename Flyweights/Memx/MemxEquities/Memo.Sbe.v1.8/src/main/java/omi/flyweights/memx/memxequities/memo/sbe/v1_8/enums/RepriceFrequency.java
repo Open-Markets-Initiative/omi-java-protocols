@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_8.enums;
 
 /**
- * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+ * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -8,7 +8,7 @@ import omi.siac.opra.output.obi.v4_0.types.FieldKind;
 import omi.siac.opra.output.obi.v4_0.types.PrintOptions;
 
 /**
- * Contains the index value using last sale values of index components.
+ * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
  */
 public final class IndexValueDenominatorCodeField extends Field {
 

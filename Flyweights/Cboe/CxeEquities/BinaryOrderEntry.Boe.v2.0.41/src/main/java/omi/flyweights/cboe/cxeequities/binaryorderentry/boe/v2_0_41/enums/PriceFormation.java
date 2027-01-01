@@ -8,9 +8,14 @@ package omi.flyweights.cboe.cxeequities.binaryorderentry.boe.v2_0_41.enums;
 public enum PriceFormation {
 
     /**
-     * Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC) For MMT Level 3.8 ’Contribution to Price Formation or the Price Discovery Process’, supported values are: Not specified or P = Plain-Vanilla Trade
+     * Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC)
      */
-    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE('3'),
+    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE('3'),
+
+    /**
+     * Plain-Vanilla Trade
+     */
+    PLAIN_VANILLA_TRADE('P'),
 
     /**
      * Non-Price Forming Trade (NPFT)

@@ -81,6 +81,18 @@ public final class LogonMessage extends Flyweight implements Message {
     }
 
     /**
+     * Interface User ID (CompID) assigned to the client
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long compIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMP_ID_OFFSET);
+    }
+
+    /**
      * Password assigned to the Interface User ID (CompID)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

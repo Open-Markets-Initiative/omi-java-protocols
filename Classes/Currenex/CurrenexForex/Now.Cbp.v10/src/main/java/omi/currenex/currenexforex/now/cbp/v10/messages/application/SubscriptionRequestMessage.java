@@ -10,6 +10,7 @@ import omi.currenex.currenexforex.now.cbp.v10.fields.InstrumentIndexField;
 import omi.currenex.currenexforex.now.cbp.v10.fields.SessionIdField;
 import omi.currenex.currenexforex.now.cbp.v10.fields.SubscribeToNowDepthOfBookField;
 import omi.currenex.currenexforex.now.cbp.v10.fields.SubscribeToNowMidActivityIndicatorField;
+import omi.currenex.currenexforex.now.cbp.v10.fields.SubscribeToNowPaidGivenWithBucketedSizeField;
 import omi.currenex.currenexforex.now.cbp.v10.fields.SubscribeToNowWamrWithConfidenceFactorField;
 import omi.currenex.currenexforex.now.cbp.v10.fields.SubscriptionTypeField;
 import omi.currenex.currenexforex.now.cbp.v10.types.Field;
@@ -31,7 +32,7 @@ public final class SubscriptionRequestMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 10;
+    public static final int BYTE_LENGTH = 11;
 
     /**
      * This message's declared name.
@@ -59,6 +60,11 @@ public final class SubscriptionRequestMessage implements Message {
     private final SubscribeToNowDepthOfBookField subscribeToNowDepthOfBook = new SubscribeToNowDepthOfBookField();
 
     /**
+     * Subscribe to now paid/given with bucketed size
+     */
+    private final SubscribeToNowPaidGivenWithBucketedSizeField subscribeToNowPaidGivenWithBucketedSize = new SubscribeToNowPaidGivenWithBucketedSizeField();
+
+    /**
      * Subscribe to WAMR updates with confidence factor
      */
     private final SubscribeToNowWamrWithConfidenceFactorField subscribeToNowWamrWithConfidenceFactor = new SubscribeToNowWamrWithConfidenceFactorField();
@@ -71,7 +77,7 @@ public final class SubscriptionRequestMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sessionId, subscriptionType, instrumentIndex, subscribeToNowDepthOfBook, subscribeToNowWamrWithConfidenceFactor, subscribeToNowMidActivityIndicator);
+    private final List<Field> fields = List.of(sessionId, subscriptionType, instrumentIndex, subscribeToNowDepthOfBook, subscribeToNowPaidGivenWithBucketedSize, subscribeToNowWamrWithConfidenceFactor, subscribeToNowMidActivityIndicator);
 
     private byte[] buffer;
 
@@ -111,6 +117,15 @@ public final class SubscriptionRequestMessage implements Message {
      */
     public SubscribeToNowDepthOfBookField subscribeToNowDepthOfBook() {
         return subscribeToNowDepthOfBook;
+    }
+
+    /**
+     * Subscribe to now paid/given with bucketed size
+     *
+     * @return the SubscribeToNowPaidGivenWithBucketedSize field
+     */
+    public SubscribeToNowPaidGivenWithBucketedSizeField subscribeToNowPaidGivenWithBucketedSize() {
+        return subscribeToNowPaidGivenWithBucketedSize;
     }
 
     /**
@@ -194,6 +209,10 @@ public final class SubscriptionRequestMessage implements Message {
             return false;
         }
         cursor += SubscribeToNowDepthOfBookField.BYTE_LENGTH;
+        if (!subscribeToNowPaidGivenWithBucketedSize.parse(data, cursor)) {
+            return false;
+        }
+        cursor += SubscribeToNowPaidGivenWithBucketedSizeField.BYTE_LENGTH;
         if (!subscribeToNowWamrWithConfidenceFactor.parse(data, cursor)) {
             return false;
         }
@@ -209,6 +228,7 @@ public final class SubscriptionRequestMessage implements Message {
         cursor = subscriptionType.encode(data, cursor);
         cursor = instrumentIndex.encode(data, cursor);
         cursor = subscribeToNowDepthOfBook.encode(data, cursor);
+        cursor = subscribeToNowPaidGivenWithBucketedSize.encode(data, cursor);
         cursor = subscribeToNowWamrWithConfidenceFactor.encode(data, cursor);
         cursor = subscribeToNowMidActivityIndicator.encode(data, cursor);
         return cursor;
@@ -295,6 +315,7 @@ public final class SubscriptionRequestMessage implements Message {
             case "SubscriptionType" -> Optional.of(subscriptionType);
             case "InstrumentIndex" -> Optional.of(instrumentIndex);
             case "SubscribeToNowDepthOfBook" -> Optional.of(subscribeToNowDepthOfBook);
+            case "SubscribeToNowPaidGivenWithBucketedSize" -> Optional.of(subscribeToNowPaidGivenWithBucketedSize);
             case "SubscribeToNowWamrWithConfidenceFactor" -> Optional.of(subscribeToNowWamrWithConfidenceFactor);
             case "SubscribeToNowMidActivityIndicator" -> Optional.of(subscribeToNowMidActivityIndicator);
             default -> Optional.empty();

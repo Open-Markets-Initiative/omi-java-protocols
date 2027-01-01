@@ -50,7 +50,7 @@ public final class OrderCancelRejectMessage implements Message {
     private final ListSeqNoField listSeqNo = new ListSeqNoField();
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      */
     private final CxlRejResponseToField cxlRejResponseTo = new CxlRejResponseToField();
 
@@ -102,7 +102,7 @@ public final class OrderCancelRejectMessage implements Message {
     }
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      *
      * @return the CxlRejResponseTo field
      */

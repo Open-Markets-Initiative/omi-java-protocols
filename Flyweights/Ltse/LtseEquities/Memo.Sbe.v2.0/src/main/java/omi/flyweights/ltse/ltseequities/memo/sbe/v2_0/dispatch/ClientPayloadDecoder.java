@@ -1,6 +1,7 @@
 package omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.dispatch;
 
 import omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.messages.application.MassCancelRequestMessage;
+import omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.messages.application.NewOrderSingleMessage;
 import omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.messages.application.OrderCancelReplaceRequestMessage;
 import omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.messages.application.OrderCancelRequestMessage;
 import omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.types.Message;
@@ -13,6 +14,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ClientPayloadDecoder {
+
+    private final NewOrderSingleMessage newOrderSingleMessage = new NewOrderSingleMessage();
 
     private final OrderCancelReplaceRequestMessage orderCancelReplaceRequestMessage = new OrderCancelReplaceRequestMessage();
 
@@ -37,6 +40,10 @@ public final class ClientPayloadDecoder {
      * @throws omi.flyweights.ltse.ltseequities.memo.sbe.v2_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 1L) {
+            newOrderSingleMessage.wrap(buffer, offset, end);
+            return newOrderSingleMessage;
+        }
         if (templateId == 2L) {
             orderCancelReplaceRequestMessage.wrap(buffer, offset, end);
             return orderCancelReplaceRequestMessage;

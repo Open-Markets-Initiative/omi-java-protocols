@@ -8,11 +8,6 @@ package omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.enums;
 public enum UniqueIdLevel {
 
     /**
-     * Do not prevent match at any level
-     */
-    NONE('N'),
-
-    /**
      * Tph
      */
     TPH('F'),

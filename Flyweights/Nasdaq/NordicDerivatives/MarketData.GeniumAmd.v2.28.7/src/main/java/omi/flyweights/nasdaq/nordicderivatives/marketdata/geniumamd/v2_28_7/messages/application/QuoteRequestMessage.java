@@ -109,6 +109,18 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
     }
 
     /**
+     * Reserved Alpha 7
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reservedAlpha7Raw() {
+        return Codec.getUnsigned7BE(buffer, offset + RESERVED_ALPHA_7_OFFSET);
+    }
+
+    /**
      * Reserved Alpha 5
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -117,6 +129,18 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
      */
     public TextView reservedAlpha5() {
         return reservedAlpha5View.wrap(buffer, offset + RESERVED_ALPHA_5_OFFSET);
+    }
+
+    /**
+     * Reserved Alpha 5
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reservedAlpha5Raw() {
+        return Codec.getUnsigned5BE(buffer, offset + RESERVED_ALPHA_5_OFFSET);
     }
 
     /**

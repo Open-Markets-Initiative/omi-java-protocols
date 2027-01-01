@@ -12,12 +12,12 @@ public enum EffectiveDateIndicator {
     /**
      * Seller_declaration_is_received_on_the_cur_trading_session_day
      */
-    SELLERDECLARATIONISRECEIVEDONTHECURTRADINGSESSIONDAY((short) 0, "Seller_declaration_is_received_on_the_cur_trading_session_day"),
+    SELLER_DECLARATION_IS_RECEIVED_ON_THE_CUR_TRADING_SESSION_DAY((short) 0, "Seller_declaration_is_received_on_the_cur_trading_session_day"),
 
     /**
      * Seller_declaration_received_before_the_cur_trading_session_day
      */
-    SELLERDECLARATIONRECEIVEDBEFORETHECURTRADINGSESSIONDAY((short) 1, "Seller_declaration_received_before_the_cur_trading_session_day"),
+    SELLER_DECLARATION_RECEIVED_BEFORE_THE_CUR_TRADING_SESSION_DAY((short) 1, "Seller_declaration_received_before_the_cur_trading_session_day"),
 
     /**
      * effectiveDateIndicator
@@ -59,8 +59,8 @@ public enum EffectiveDateIndicator {
      */
     public static Optional<EffectiveDateIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(SELLERDECLARATIONISRECEIVEDONTHECURTRADINGSESSIONDAY);
-            case 1 -> Optional.of(SELLERDECLARATIONRECEIVEDBEFORETHECURTRADINGSESSIONDAY);
+            case 0 -> Optional.of(SELLER_DECLARATION_IS_RECEIVED_ON_THE_CUR_TRADING_SESSION_DAY);
+            case 1 -> Optional.of(SELLER_DECLARATION_RECEIVED_BEFORE_THE_CUR_TRADING_SESSION_DAY);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

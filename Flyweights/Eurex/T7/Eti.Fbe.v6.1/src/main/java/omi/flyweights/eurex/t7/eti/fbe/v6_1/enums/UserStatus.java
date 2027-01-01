@@ -10,17 +10,17 @@ public enum UserStatus {
     /**
      * Forced user logout by exchange
      */
-    USERFORCEDLOGOUT((short) 7),
+    USER_FORCED_LOGOUT((short) 7),
 
     /**
      * Admission to trading suspended
      */
-    USERSTOPPED((short) 10),
+    USER_STOPPED((short) 10),
 
     /**
      * Suspension revoked
      */
-    USERRELEASED((short) 11),
+    USER_RELEASED((short) 11),
 
     /**
      * No Value

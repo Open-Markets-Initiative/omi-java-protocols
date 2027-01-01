@@ -170,6 +170,18 @@ public final class TradeCorrectionForNextSharesMessage extends Flyweight impleme
     }
 
     /**
+     * Denotes the security symbol for the issue of the security for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + ISSUE_SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the primary listing market for the issue.
      *
      * @return the value, or null when the protocol declares none for {@link #securityClassRaw()}
@@ -237,6 +249,18 @@ public final class TradeCorrectionForNextSharesMessage extends Flyweight impleme
     }
 
     /**
+     * Defines the sale condition modifiers as reported on the original trade transaction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long originalSaleConditionModifierRaw() {
+        return (Codec.getIntBE(buffer, offset + ORIGINAL_SALE_CONDITION_MODIFIER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Indicates the PSX internal control number associated with the adjusted trade transaction.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -283,6 +307,18 @@ public final class TradeCorrectionForNextSharesMessage extends Flyweight impleme
      */
     public TextView correctedSaleConditionModifier() {
         return correctedSaleConditionModifierView.wrap(buffer, offset + CORRECTED_SALE_CONDITION_MODIFIER_OFFSET);
+    }
+
+    /**
+     * Denotes the sale condition modifiers associated with the corrected trade transaction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long correctedSaleConditionModifierRaw() {
+        return (Codec.getIntBE(buffer, offset + CORRECTED_SALE_CONDITION_MODIFIER_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

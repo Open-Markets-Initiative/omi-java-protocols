@@ -27,7 +27,7 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryDayField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryMonthSwapFutureField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryYearField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.NetChangeSignField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ReasonField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.RootSymbolField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.TenorField;
@@ -106,7 +106,7 @@ public final class SwapFutureSummaryMessage implements Message {
     /**
      * This field contains the outstanding number of contracts in the swap Updated on a trade by trade basis Refer to Indicator Code
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Indicates the reason of the summary message
@@ -287,7 +287,7 @@ public final class SwapFutureSummaryMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -572,7 +572,7 @@ public final class SwapFutureSummaryMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         return reason.parse(data, cursor);
     }
 

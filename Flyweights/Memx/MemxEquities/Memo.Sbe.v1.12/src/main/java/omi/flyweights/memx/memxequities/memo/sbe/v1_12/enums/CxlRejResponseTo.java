@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_12.enums;
 
 /**
- * Identifies the request that this cancel reject is responding to.
+ * Type of request that this cancel reject is responding to.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

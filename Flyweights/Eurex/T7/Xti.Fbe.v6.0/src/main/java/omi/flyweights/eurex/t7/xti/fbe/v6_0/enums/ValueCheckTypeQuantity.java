@@ -10,7 +10,7 @@ public enum ValueCheckTypeQuantity {
     /**
      * Do not check
      */
-    DONOTCHECK((short) 0),
+    DO_NOT_CHECK((short) 0),
 
     /**
      * Check

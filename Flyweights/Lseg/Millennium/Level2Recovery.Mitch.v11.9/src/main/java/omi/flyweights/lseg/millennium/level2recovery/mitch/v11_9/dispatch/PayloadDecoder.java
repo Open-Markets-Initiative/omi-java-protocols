@@ -2,13 +2,13 @@ package omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.dispatch;
 
 import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.AddAttributedOrderMessage;
 import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.AddOrderMessage;
-import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.LoginResponseMessage;
-import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotCompleteMessage;
-import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotRequestMessage;
-import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotResponseMessage;
 import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SymbolStatusMessage;
 import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.application.TimeMessage;
+import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotCompleteMessage;
+import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotRequestMessage;
+import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotResponseMessage;
 import omi.flyweights.lseg.millennium.level2recovery.mitch.v11_9.types.Message;
 import org.agrona.DirectBuffer;
 

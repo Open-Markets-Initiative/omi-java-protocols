@@ -1,0 +1,425 @@
+package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
+
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.AccountType;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.ClearingOperationMode;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.HedgeSpec;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.OpenClose;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
+
+/**
+ * Represents the BulkQuoteData message from the SolaOrderEntry protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class BulkQuoteData extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Bulk Quote Data";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 203;
+
+    /**
+     * Where {@link #group()} starts, from the message's start.
+     */
+    public static final int GROUP_OFFSET = 0;
+
+    /**
+     * Where {@link #clearingInstruction()} starts, from the message's start.
+     */
+    public static final int CLEARING_INSTRUCTION_OFFSET = 2;
+
+    /**
+     * Where {@link #accountType()} starts, from the message's start.
+     */
+    public static final int ACCOUNT_TYPE_OFFSET = 14;
+
+    /**
+     * Where {@link #openClose()} starts, from the message's start.
+     */
+    public static final int OPEN_CLOSE_OFFSET = 15;
+
+    /**
+     * Where {@link #hedgeSpec()} starts, from the message's start.
+     */
+    public static final int HEDGE_SPEC_OFFSET = 16;
+
+    /**
+     * Where {@link #clearingOperationMode()} starts, from the message's start.
+     */
+    public static final int CLEARING_OPERATION_MODE_OFFSET = 17;
+
+    /**
+     * Where {@link #clearingDestination()} starts, from the message's start.
+     */
+    public static final int CLEARING_DESTINATION_OFFSET = 18;
+
+    /**
+     * Where {@link #clientOrderId()} starts, from the message's start.
+     */
+    public static final int CLIENT_ORDER_ID_OFFSET = 22;
+
+    /**
+     * Where {@link #poundSign()} starts, from the message's start.
+     */
+    public static final int POUND_SIGN_OFFSET = 42;
+
+    /**
+     * Where {@link #memo()} starts, from the message's start.
+     */
+    public static final int MEMO_OFFSET = 43;
+
+    /**
+     * Where {@link #calculationTimeInterval()} starts, from the message's start.
+     */
+    public static final int CALCULATION_TIME_INTERVAL_OFFSET = 105;
+
+    /**
+     * Where {@link #maximumTotalVolume()} starts, from the message's start.
+     */
+    public static final int MAXIMUM_TOTAL_VOLUME_OFFSET = 113;
+
+    /**
+     * Where {@link #maximumTotalValue()} starts, from the message's start.
+     */
+    public static final int MAXIMUM_TOTAL_VALUE_OFFSET = 121;
+
+    /**
+     * Where {@link #maximumDeltaVolume()} starts, from the message's start.
+     */
+    public static final int MAXIMUM_DELTA_VOLUME_OFFSET = 129;
+
+    /**
+     * Where {@link #maximumDeltaValue()} starts, from the message's start.
+     */
+    public static final int MAXIMUM_DELTA_VALUE_OFFSET = 137;
+
+    /**
+     * Where {@link #percentOfQuote()} starts, from the message's start.
+     */
+    public static final int PERCENT_OF_QUOTE_OFFSET = 145;
+
+    /**
+     * Where {@link #postTradingInstructions()} starts, from the message's start.
+     */
+    public static final int POST_TRADING_INSTRUCTIONS_OFFSET = 153;
+
+    private final TextView groupView = new TextView(2, (byte) '0', true, false);
+
+    private final TextView clearingInstructionView = new TextView(12, (byte) '0', true, false);
+
+    private final TextView clearingDestinationView = new TextView(4, (byte) '0', true, false);
+
+    private final TextView clientOrderIdView = new TextView(20, (byte) ' ', false, true);
+
+    private final TextView memoView = new TextView(50, (byte) ' ', false, true);
+
+    private final TextView postTradingInstructionsView = new TextView(50, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public BulkQuoteData() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView group() {
+        return groupView.wrap(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
+     * Client Account Number Following characters are accepted but are not transferred to OCC on trade submissions: &gt; (greater than), &lt; (less than), ‘ (single quote), “ (double quote), &amp; (ampersand)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clearingInstruction() {
+        return clearingInstructionView.wrap(buffer, offset + CLEARING_INSTRUCTION_OFFSET);
+    }
+
+    /**
+     * 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional Customer W: Broker Dealer cleared as Customer X: Away Market Maker
+     *
+     * @return the value, or null when the protocol declares none for {@link #accountTypeRaw()}
+     */
+    public AccountType accountType() {
+        return AccountType.get(accountTypeRaw());
+    }
+
+    /**
+     * 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional Customer W: Broker Dealer cleared as Customer X: Away Market Maker
+     *
+     * @return the value as it was sent
+     */
+    public char accountTypeRaw() {
+        return (char) (buffer.getByte(offset + ACCOUNT_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates how the Participant's position will be handled by the clearing system. Valid Values for options and individual leg of a Complex Order instrument: C: Close (all legs or single instrument) O: Open (all legs or single instrument) For Complex Orders, ' ' must be used. It indicates that the OpenClose positions are specified in the Post Trading Instruction field. For Legacy support, the following values are still supported for Complex Orders: 1: 1st leg Open, 2nd leg Close 2: 1st leg Close, 2nd leg Open 3: 1st leg Open, 2nd leg Open, 3rd leg Close 4: 1st leg Open, 2nd leg Close, 3rd leg Open 5: 1st leg Open, 2nd leg Close, 3rd leg Close 6: 1st leg Close, 2nd leg Open, 3rd leg Open 7: 1st leg Close, 2nd leg Open, 3rd leg Close 8: 1st leg Close, 2nd leg Close, 3rd leg Open A: 1st leg Open, 2nd leg Open, 3rd leg Open, 4th leg Close B: 1st leg Open, 2nd leg Open, 3rd leg Close, 4th leg Open D: 1st leg Open, 2nd leg Open, 3rd leg Close, 4th leg Close E: 1st leg Open, 2nd leg Close, 3rd leg Open, 4th leg Open F: 1st leg Open, 2nd leg Close, 3rd leg Open, 4th leg Close G: 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Open H: 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Close I: 1st leg Close, 2nd leg Open, 3rd leg Open, 4th leg Open J: 1st leg Close, 2nd leg Open, 3rd leg Open, 4th leg Close K: 1st leg Close, 2nd leg Open, 3rd leg Close, 4th leg Open L: 1st leg Close, 2nd leg Open, 3rd leg Close, 4th leg Close M: 1st leg Close, 2nd leg Close, 3rd leg Open, 4th leg Open N: 1st leg Close, 2nd leg Close, 3rd leg Open, 4th leg Close P: 1st leg Close, 2nd leg Close, 3rd leg Close, 4th leg Open
+     *
+     * @return the value, or null when the protocol declares none for {@link #openCloseRaw()}
+     */
+    public OpenClose openClose() {
+        return OpenClose.get(openCloseRaw());
+    }
+
+    /**
+     * Indicates how the Participant's position will be handled by the clearing system. Valid Values for options and individual leg of a Complex Order instrument: C: Close (all legs or single instrument) O: Open (all legs or single instrument) For Complex Orders, ' ' must be used. It indicates that the OpenClose positions are specified in the Post Trading Instruction field. For Legacy support, the following values are still supported for Complex Orders: 1: 1st leg Open, 2nd leg Close 2: 1st leg Close, 2nd leg Open 3: 1st leg Open, 2nd leg Open, 3rd leg Close 4: 1st leg Open, 2nd leg Close, 3rd leg Open 5: 1st leg Open, 2nd leg Close, 3rd leg Close 6: 1st leg Close, 2nd leg Open, 3rd leg Open 7: 1st leg Close, 2nd leg Open, 3rd leg Close 8: 1st leg Close, 2nd leg Close, 3rd leg Open A: 1st leg Open, 2nd leg Open, 3rd leg Open, 4th leg Close B: 1st leg Open, 2nd leg Open, 3rd leg Close, 4th leg Open D: 1st leg Open, 2nd leg Open, 3rd leg Close, 4th leg Close E: 1st leg Open, 2nd leg Close, 3rd leg Open, 4th leg Open F: 1st leg Open, 2nd leg Close, 3rd leg Open, 4th leg Close G: 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Open H: 1st leg Open, 2nd leg Close, 3rd leg Close, 4th leg Close I: 1st leg Close, 2nd leg Open, 3rd leg Open, 4th leg Open J: 1st leg Close, 2nd leg Open, 3rd leg Open, 4th leg Close K: 1st leg Close, 2nd leg Open, 3rd leg Close, 4th leg Open L: 1st leg Close, 2nd leg Open, 3rd leg Close, 4th leg Close M: 1st leg Close, 2nd leg Close, 3rd leg Open, 4th leg Open N: 1st leg Close, 2nd leg Close, 3rd leg Open, 4th leg Close P: 1st leg Close, 2nd leg Close, 3rd leg Close, 4th leg Open
+     *
+     * @return the value as it was sent
+     */
+    public char openCloseRaw() {
+        return (char) (buffer.getByte(offset + OPEN_CLOSE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * H: Hedger S: Speculator
+     *
+     * @return the value, or null when the protocol declares none for {@link #hedgeSpecRaw()}
+     */
+    public HedgeSpec hedgeSpec() {
+        return HedgeSpec.get(hedgeSpecRaw());
+    }
+
+    /**
+     * H: Hedger S: Speculator
+     *
+     * @return the value as it was sent
+     */
+    public char hedgeSpecRaw() {
+        return (char) (buffer.getByte(offset + HEDGE_SPEC_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field
+     *
+     * @return the value, or null when the protocol declares none for {@link #clearingOperationModeRaw()}
+     */
+    public ClearingOperationMode clearingOperationMode() {
+        return ClearingOperationMode.get(clearingOperationModeRaw());
+    }
+
+    /**
+     * Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field
+     *
+     * @return the value as it was sent
+     */
+    public char clearingOperationModeRaw() {
+        return (char) (buffer.getByte(offset + CLEARING_OPERATION_MODE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Identifies a firm referenced in the SOLA® database
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clearingDestination() {
+        return clearingDestinationView.wrap(buffer, offset + CLEARING_DESTINATION_OFFSET);
+    }
+
+    /**
+     * Identifies a firm referenced in the SOLA® database
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingDestinationRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_DESTINATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
+     * Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView clientOrderId() {
+        return clientOrderIdView.wrap(buffer, offset + CLIENT_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Printed by the guide as a field named #. Separates the ClientOrderId from the Memo within Owner Data: anything before it is the ClientOrderId, anything after it the Memo. # Pound sign
+     *
+     * @return the character
+     */
+    public char poundSign() {
+        return (char) (buffer.getByte(offset + POUND_SIGN_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Free text zone can be used to transmit additional information for processing. No validations are carried out on this field.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView memo() {
+        return memoView.wrap(buffer, offset + MEMO_OFFSET);
+    }
+
+    /**
+     * Expressed in number of milliseconds
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long calculationTimeInterval() {
+        return Codec.getDigits(buffer, offset + CALCULATION_TIME_INTERVAL_OFFSET, 8);
+    }
+
+    /**
+     * Stated inline as Numeric (8)
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long maximumTotalVolume() {
+        return Codec.getDigits(buffer, offset + MAXIMUM_TOTAL_VOLUME_OFFSET, 8);
+    }
+
+    /**
+     * Stated inline as Numeric (8)
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long maximumTotalValue() {
+        return Codec.getDigits(buffer, offset + MAXIMUM_TOTAL_VALUE_OFFSET, 8);
+    }
+
+    /**
+     * Stated inline as Numeric (8)
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long maximumDeltaVolume() {
+        return Codec.getDigits(buffer, offset + MAXIMUM_DELTA_VOLUME_OFFSET, 8);
+    }
+
+    /**
+     * Stated inline as Numeric (8)
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long maximumDeltaValue() {
+        return Codec.getDigits(buffer, offset + MAXIMUM_DELTA_VALUE_OFFSET, 8);
+    }
+
+    /**
+     * Stated inline as Numeric (8)
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long percentOfQuote() {
+        return Codec.getDigits(buffer, offset + PERCENT_OF_QUOTE_OFFSET, 8);
+    }
+
+    /**
+     * String of characters This field is used for 4 reasons: Specify a CMTA Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market Maker ID (MMID) at OCC. Specify the Open Close of a Complex Order The information can be specified as follows: To specify a CMTA, enclose the CMTA Firm ID (up to 4 digits) between 2 'C' To specify a Give-Up Firm, enclose the Give-Up Firm ID (up to 4 digits) between 2 'G' To specify a SubAccount (ClearingAccount at OCC), enclose the SubAccount between 2 ‘#’ (pound sign). SubAccount is defined as a string up to 3 AlphaNumeric as is currently supported by OCC). Any preceeding space is allowed, but any trailing space is ignored. o #ABC# means ‘ABC’ will be sent to OCC (Sent as is) o # AB# means ‘ AB’ will be sent to OCC (Preceding space conserved) o #AB # means ‘AB’ will be sent to OCC (Trailing space removed) o #ABCD# means ‘ABC’ (truncated to 3) will be sent to OCC To specify the OpenClose of a Complex Order, enclose the Open (O) or Close (C) position of each leg between 2 'P' - up to 16 legs Open/Close are supported. For example: "C950CG980G#ABC#POOCCOCOCCCP" is interpreted as follows: The CMTA is 950 The Give-Up is 980 The SubAccount is ABC The Open/Close of the 10 legs of the strategy is as follows: . Leg 1: Open . Leg 2: Open . Leg 3: Close . Leg 4: Close . Leg 5: Open . Leg 6: Close . Leg 7: Open . Leg 8: Close . Leg 9: Close . Leg 10: Close
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView postTradingInstructions() {
+        return postTradingInstructionsView.wrap(buffer, offset + POST_TRADING_INSTRUCTIONS_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("group=").append(group());
+        builder.append(", clearingInstruction=").append(clearingInstruction());
+        AccountType accountType = accountType();
+        if (accountType == null) {
+            builder.append(", accountType=").append(accountTypeRaw());
+        }
+        else {
+            builder.append(", accountType=").append(accountType.name());
+        }
+        OpenClose openClose = openClose();
+        if (openClose == null) {
+            builder.append(", openClose=").append(openCloseRaw());
+        }
+        else {
+            builder.append(", openClose=").append(openClose.name());
+        }
+        HedgeSpec hedgeSpec = hedgeSpec();
+        if (hedgeSpec == null) {
+            builder.append(", hedgeSpec=").append(hedgeSpecRaw());
+        }
+        else {
+            builder.append(", hedgeSpec=").append(hedgeSpec.name());
+        }
+        ClearingOperationMode clearingOperationMode = clearingOperationMode();
+        if (clearingOperationMode == null) {
+            builder.append(", clearingOperationMode=").append(clearingOperationModeRaw());
+        }
+        else {
+            builder.append(", clearingOperationMode=").append(clearingOperationMode.name());
+        }
+        builder.append(", clearingDestination=").append(clearingDestination());
+        builder.append(", clientOrderId=").append(clientOrderId());
+        builder.append(", poundSign=").append(poundSign());
+        builder.append(", memo=").append(memo());
+        builder.append(", calculationTimeInterval=");
+        Codec.appendText(builder, buffer, offset + CALCULATION_TIME_INTERVAL_OFFSET, 8);
+        builder.append(", maximumTotalVolume=");
+        Codec.appendText(builder, buffer, offset + MAXIMUM_TOTAL_VOLUME_OFFSET, 8);
+        builder.append(", maximumTotalValue=");
+        Codec.appendText(builder, buffer, offset + MAXIMUM_TOTAL_VALUE_OFFSET, 8);
+        builder.append(", maximumDeltaVolume=");
+        Codec.appendText(builder, buffer, offset + MAXIMUM_DELTA_VOLUME_OFFSET, 8);
+        builder.append(", maximumDeltaValue=");
+        Codec.appendText(builder, buffer, offset + MAXIMUM_DELTA_VALUE_OFFSET, 8);
+        builder.append(", percentOfQuote=");
+        Codec.appendText(builder, buffer, offset + PERCENT_OF_QUOTE_OFFSET, 8);
+        builder.append(", postTradingInstructions=").append(postTradingInstructions());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

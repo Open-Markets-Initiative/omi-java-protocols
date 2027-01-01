@@ -23,7 +23,7 @@ public final class SeriesMappingMessagePayloadDispatch {
      */
     public static Optional<Message> decode(char seriesMappingMessageType, byte[] data, int offset, int end) {
         Message message;
-        if (seriesMappingMessageType == ' ') {
+        if (seriesMappingMessageType == 'A') {
             message = new SeriesMappingMessage();
         } else {
             return Optional.empty();

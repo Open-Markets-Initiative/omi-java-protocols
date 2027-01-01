@@ -94,6 +94,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol (right padded with spaces).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Trading status of the session for the symbol.
      *
      * @return the value, or null when the protocol declares none for {@link #tradingStatusRaw()}
@@ -120,6 +132,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView marketIdCode() {
         return marketIdCodeView.wrap(buffer, offset + MARKET_ID_CODE_OFFSET);
+    }
+
+    /**
+     * Market Identifier Code (right padded with spaces).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_ID_CODE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

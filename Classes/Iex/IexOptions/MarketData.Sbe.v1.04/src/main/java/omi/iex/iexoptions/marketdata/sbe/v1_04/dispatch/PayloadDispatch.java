@@ -5,7 +5,6 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.AddOrderCust
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.AddOrderNonCustomerMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeepTradeBreakMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.DeleteOrderMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.HeartbeatMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.InstrumentClearMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventCancelMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.LiquidityEventExecutionMessage;
@@ -18,8 +17,6 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.QuoteUpdateC
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.QuoteUpdateNoCustomerInterestMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionRequestMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.RetransmissionResponseMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SequenceNumberResetMessage;
-import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SessionShutdownMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SnapshotHeaderMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.SymbolMappingMessage;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.messages.application.TopsTradeBreakMessage;
@@ -33,8 +30,6 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Template Id.
- *
- * <p>Messages it may select that this library does not decode: SequencedPacketMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -92,12 +87,6 @@ public final class PayloadDispatch {
             message = new TradeCorrectionMessage();
         } else if (templateId == 204L) {
             message = new TopsTradeBreakMessage();
-        } else if (templateId == 300L) {
-            message = new HeartbeatMessage();
-        } else if (templateId == 302L) {
-            message = new SessionShutdownMessage();
-        } else if (templateId == 303L) {
-            message = new SequenceNumberResetMessage();
         } else if (templateId == 400L) {
             message = new ServerHeartbeatMessage();
         } else if (templateId == 401L) {

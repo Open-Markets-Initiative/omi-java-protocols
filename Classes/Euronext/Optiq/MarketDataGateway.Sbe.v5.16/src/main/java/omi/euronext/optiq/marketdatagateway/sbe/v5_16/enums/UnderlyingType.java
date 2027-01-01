@@ -12,7 +12,7 @@ public enum UnderlyingType {
     /**
      * Basket_with_Commodity
      */
-    BASKETWITH_COMMODITY('A', "Basket_with_Commodity"),
+    BASKET_WITH_COMMODITY('A', "Basket_with_Commodity"),
 
     /**
      * Basket
@@ -159,7 +159,7 @@ public enum UnderlyingType {
      */
     public static Optional<UnderlyingType> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(BASKETWITH_COMMODITY);
+            case 'A' -> Optional.of(BASKET_WITH_COMMODITY);
             case 'B' -> Optional.of(BASKET);
             case 'C' -> Optional.of(COMMODITY);
             case 'D' -> Optional.of(DEPOSITARY_RECEIPT);

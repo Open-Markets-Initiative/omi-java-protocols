@@ -1,7 +1,9 @@
 package omi.sse.ssesecurities.mdgw.is120.v0_63.dispatch;
 
 import java.util.Optional;
+import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.application.MarketDataSnapshotMessage;
 import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.application.MarketStatusMessage;
+import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.application.TickbytickMarketDataMessage;
 import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.public_.ChannelHeartbeat;
 import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.public_.RetransmissionMessage;
 import omi.sse.ssesecurities.mdgw.is120.v0_63.messages.session.HeartbeatMessage;
@@ -11,8 +13,6 @@ import omi.sse.ssesecurities.mdgw.is120.v0_63.types.Message;
 
 /**
  * Selects the message a Message Body branch holds by its MsgType.
- *
- * <p>Messages it may select that this library does not decode: MarketDataSnapshotMessage, TickbytickMarketDataMessage.</p>
  */
 public final class MessageBodyDispatch {
 
@@ -42,6 +42,10 @@ public final class MessageBodyDispatch {
             message = new RetransmissionMessage();
         } else if ("M101".equals(msgtype)) {
             message = new MarketStatusMessage();
+        } else if ("M102".equals(msgtype)) {
+            message = new MarketDataSnapshotMessage();
+        } else if ("M201".equals(msgtype)) {
+            message = new TickbytickMarketDataMessage();
         } else {
             return Optional.empty();
         }

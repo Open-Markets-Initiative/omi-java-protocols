@@ -2,13 +2,12 @@ package omi.miax.pearloptions.topofmarket.mach.v1_2_a.dispatch;
 
 import java.util.Optional;
 import omi.miax.pearloptions.topofmarket.mach.v1_2_a.messages.application.EndOfRefreshNotificationMessage;
-import omi.miax.pearloptions.topofmarket.mach.v1_2_a.messages.application.RefreshRequestMessage;
 import omi.miax.pearloptions.topofmarket.mach.v1_2_a.types.Message;
 
 /**
  * Selects the message a Unsequenced Message branch holds by its Unsequenced Message Type.
  *
- * <p>Messages it may select that this library does not decode: RefreshResponseMessage.</p>
+ * <p>Messages it may select that this library does not decode: RefreshMessage.</p>
  */
 public final class UnsequencedMessageDispatch {
 
@@ -26,9 +25,7 @@ public final class UnsequencedMessageDispatch {
      */
     public static Optional<Message> decode(char unsequencedMessageType, byte[] data, int offset, int end) {
         Message message;
-        if (unsequencedMessageType == 'R') {
-            message = new RefreshRequestMessage();
-        } else if (unsequencedMessageType == 'E') {
+        if (unsequencedMessageType == 'E') {
             message = new EndOfRefreshNotificationMessage();
         } else {
             return Optional.empty();

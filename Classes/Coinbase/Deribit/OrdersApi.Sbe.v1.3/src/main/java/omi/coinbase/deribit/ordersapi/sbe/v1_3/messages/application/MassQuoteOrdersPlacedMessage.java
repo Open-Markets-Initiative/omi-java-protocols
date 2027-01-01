@@ -9,9 +9,9 @@ import java.util.Optional;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.ExecIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.MmpGroupIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.fields.TimestampField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.MassQuoteOrdersPlacedMessageFillsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.MassQuoteOrdersPlacedMessageLegsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.MassQuoteOrdersPlacedMessageOrdersGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.LegsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.OrdersPlacedFillsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_3.structs.OrdersPlacedGroups;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.types.Message;
 import omi.coinbase.deribit.ordersapi.sbe.v1_3.types.PrintOptions;
@@ -51,17 +51,17 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
     /**
      * orders Block
      */
-    private final MassQuoteOrdersPlacedMessageOrdersGroups massQuoteOrdersPlacedMessageOrdersGroups = new MassQuoteOrdersPlacedMessageOrdersGroups();
+    private final OrdersPlacedGroups ordersPlacedGroups = new OrdersPlacedGroups();
 
     /**
      * fills Block
      */
-    private final MassQuoteOrdersPlacedMessageFillsGroups massQuoteOrdersPlacedMessageFillsGroups = new MassQuoteOrdersPlacedMessageFillsGroups();
+    private final OrdersPlacedFillsGroups ordersPlacedFillsGroups = new OrdersPlacedFillsGroups();
 
     /**
      * legs Block
      */
-    private final MassQuoteOrdersPlacedMessageLegsGroups massQuoteOrdersPlacedMessageLegsGroups = new MassQuoteOrdersPlacedMessageLegsGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -102,28 +102,28 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
     /**
      * orders Block
      *
-     * @return the MassQuoteOrdersPlacedMessageOrdersGroups record
+     * @return the OrdersPlacedGroups record
      */
-    public MassQuoteOrdersPlacedMessageOrdersGroups massQuoteOrdersPlacedMessageOrdersGroups() {
-        return massQuoteOrdersPlacedMessageOrdersGroups;
+    public OrdersPlacedGroups ordersPlacedGroups() {
+        return ordersPlacedGroups;
     }
 
     /**
      * fills Block
      *
-     * @return the MassQuoteOrdersPlacedMessageFillsGroups record
+     * @return the OrdersPlacedFillsGroups record
      */
-    public MassQuoteOrdersPlacedMessageFillsGroups massQuoteOrdersPlacedMessageFillsGroups() {
-        return massQuoteOrdersPlacedMessageFillsGroups;
+    public OrdersPlacedFillsGroups ordersPlacedFillsGroups() {
+        return ordersPlacedFillsGroups;
     }
 
     /**
      * legs Block
      *
-     * @return the MassQuoteOrdersPlacedMessageLegsGroups record
+     * @return the LegsGroups record
      */
-    public MassQuoteOrdersPlacedMessageLegsGroups massQuoteOrdersPlacedMessageLegsGroups() {
-        return massQuoteOrdersPlacedMessageLegsGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     @Override
@@ -133,7 +133,7 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + massQuoteOrdersPlacedMessageOrdersGroups.byteLength() - MassQuoteOrdersPlacedMessageOrdersGroups.MINIMUM_BYTE_LENGTH + massQuoteOrdersPlacedMessageFillsGroups.byteLength() - MassQuoteOrdersPlacedMessageFillsGroups.MINIMUM_BYTE_LENGTH + massQuoteOrdersPlacedMessageLegsGroups.byteLength() - MassQuoteOrdersPlacedMessageLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + ordersPlacedGroups.byteLength() - OrdersPlacedGroups.MINIMUM_BYTE_LENGTH + ordersPlacedFillsGroups.byteLength() - OrdersPlacedFillsGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -185,24 +185,24 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
             return false;
         }
         cursor += MmpGroupIdField.BYTE_LENGTH;
-        if (!massQuoteOrdersPlacedMessageOrdersGroups.parseFrom(data, cursor, end - 8)) {
+        if (!ordersPlacedGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += massQuoteOrdersPlacedMessageOrdersGroups.byteLength();
+        cursor += ordersPlacedGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
-        if (!massQuoteOrdersPlacedMessageFillsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!ordersPlacedFillsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += massQuoteOrdersPlacedMessageFillsGroups.byteLength();
+        cursor += ordersPlacedFillsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!massQuoteOrdersPlacedMessageLegsGroups.parseFrom(data, cursor, end)) {
+        if (!legsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += massQuoteOrdersPlacedMessageLegsGroups.byteLength();
+        cursor += legsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -214,9 +214,9 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
         cursor = timestampField.encode(data, cursor);
         cursor = execId.encode(data, cursor);
         cursor = mmpGroupId.encode(data, cursor);
-        cursor = massQuoteOrdersPlacedMessageOrdersGroups.encode(data, cursor);
-        cursor = massQuoteOrdersPlacedMessageFillsGroups.encode(data, cursor);
-        cursor = massQuoteOrdersPlacedMessageLegsGroups.encode(data, cursor);
+        cursor = ordersPlacedGroups.encode(data, cursor);
+        cursor = ordersPlacedFillsGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -232,9 +232,9 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        massQuoteOrdersPlacedMessageOrdersGroups.clear();
-        massQuoteOrdersPlacedMessageFillsGroups.clear();
-        massQuoteOrdersPlacedMessageLegsGroups.clear();
+        ordersPlacedGroups.clear();
+        ordersPlacedFillsGroups.clear();
+        legsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -254,13 +254,13 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteOrdersPlacedMessageOrdersGroups.isRecognized()) {
+        if (!ordersPlacedGroups.isRecognized()) {
             return false;
         }
-        if (!massQuoteOrdersPlacedMessageFillsGroups.isRecognized()) {
+        if (!ordersPlacedFillsGroups.isRecognized()) {
             return false;
         }
-        return massQuoteOrdersPlacedMessageLegsGroups.isRecognized();
+        return legsGroups.isRecognized();
     }
 
     @Override
@@ -273,13 +273,13 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteOrdersPlacedMessageOrdersGroups.isValid()) {
+        if (!ordersPlacedGroups.isValid()) {
             return false;
         }
-        if (!massQuoteOrdersPlacedMessageFillsGroups.isValid()) {
+        if (!ordersPlacedFillsGroups.isValid()) {
             return false;
         }
-        if (!massQuoteOrdersPlacedMessageLegsGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -314,14 +314,14 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
         if (!mmpGroupId.isDecoded()) {
             return Optional.of(mmpGroupId);
         }
-        if (!massQuoteOrdersPlacedMessageOrdersGroups.isDecoded()) {
-            return massQuoteOrdersPlacedMessageOrdersGroups.failedAt();
+        if (!ordersPlacedGroups.isDecoded()) {
+            return ordersPlacedGroups.failedAt();
         }
-        if (!massQuoteOrdersPlacedMessageFillsGroups.isDecoded()) {
-            return massQuoteOrdersPlacedMessageFillsGroups.failedAt();
+        if (!ordersPlacedFillsGroups.isDecoded()) {
+            return ordersPlacedFillsGroups.failedAt();
         }
-        if (!massQuoteOrdersPlacedMessageLegsGroups.isDecoded()) {
-            return massQuoteOrdersPlacedMessageLegsGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -352,9 +352,9 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(massQuoteOrdersPlacedMessageOrdersGroups.diffFields(message.massQuoteOrdersPlacedMessageOrdersGroups));
-        changed.addAll(massQuoteOrdersPlacedMessageFillsGroups.diffFields(message.massQuoteOrdersPlacedMessageFillsGroups));
-        changed.addAll(massQuoteOrdersPlacedMessageLegsGroups.diffFields(message.massQuoteOrdersPlacedMessageLegsGroups));
+        changed.addAll(ordersPlacedGroups.diffFields(message.ordersPlacedGroups));
+        changed.addAll(ordersPlacedFillsGroups.diffFields(message.ordersPlacedFillsGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
         return changed;
     }
 
@@ -389,11 +389,11 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            massQuoteOrdersPlacedMessageOrdersGroups.toFormattedString(builder, options);
+            ordersPlacedGroups.toFormattedString(builder, options);
             builder.append(", ");
-            massQuoteOrdersPlacedMessageFillsGroups.toFormattedString(builder, options);
+            ordersPlacedFillsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            massQuoteOrdersPlacedMessageLegsGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -405,9 +405,9 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        massQuoteOrdersPlacedMessageOrdersGroups.toFormattedString(builder, nested);
-        massQuoteOrdersPlacedMessageFillsGroups.toFormattedString(builder, nested);
-        massQuoteOrdersPlacedMessageLegsGroups.toFormattedString(builder, nested);
+        ordersPlacedGroups.toFormattedString(builder, nested);
+        ordersPlacedFillsGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -423,11 +423,11 @@ public final class MassQuoteOrdersPlacedMessage implements Message {
         if (!(other instanceof MassQuoteOrdersPlacedMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && massQuoteOrdersPlacedMessageOrdersGroups.equals(message.massQuoteOrdersPlacedMessageOrdersGroups) && massQuoteOrdersPlacedMessageFillsGroups.equals(message.massQuoteOrdersPlacedMessageFillsGroups) && massQuoteOrdersPlacedMessageLegsGroups.equals(message.massQuoteOrdersPlacedMessageLegsGroups);
+        return fields.equals(message.fields) && ordersPlacedGroups.equals(message.ordersPlacedGroups) && ordersPlacedFillsGroups.equals(message.ordersPlacedFillsGroups) && legsGroups.equals(message.legsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, massQuoteOrdersPlacedMessageOrdersGroups, massQuoteOrdersPlacedMessageFillsGroups, massQuoteOrdersPlacedMessageLegsGroups);
+        return Objects.hash(fields, ordersPlacedGroups, ordersPlacedFillsGroups, legsGroups);
     }
 }

@@ -45,21 +45,21 @@ public final class ModifyFlagsField extends Field {
     }
 
     /**
-     * Unused
+     * Order Priority
      *
-     * @return bits 0 through 6 of the container
+     * @return bit 0 of the container
      */
-    public int unused() {
-        return (int) (value & 0x7FL);
+    public boolean priority() {
+        return (value & 1L) != 0L;
     }
 
     /**
-     * Order Priority
+     * Unused
      *
-     * @return bit 7 of the container
+     * @return bits 1 through 7 of the container
      */
-    public boolean priority() {
-        return ((value >>> 7) & 1L) != 0L;
+    public int unused() {
+        return (int) ((value >>> 1) & 0x7FL);
     }
 
     @Override

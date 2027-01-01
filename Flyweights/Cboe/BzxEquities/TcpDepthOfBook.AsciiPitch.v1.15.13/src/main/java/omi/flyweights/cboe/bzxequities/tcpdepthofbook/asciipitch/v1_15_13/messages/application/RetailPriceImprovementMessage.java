@@ -1,6 +1,7 @@
 package omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.messages.application;
 
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.enums.RetailPriceImprovement;
+import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.types.Codec;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.types.Flyweight;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.types.Message;
 import omi.flyweights.cboe.bzxequities.tcpdepthofbook.asciipitch.v1_15_13.types.TextView;
@@ -64,6 +65,18 @@ public final class RetailPriceImprovementMessage extends Flyweight implements Me
      */
     public TextView stockSymbolLong() {
         return stockSymbolLongView.wrap(buffer, offset + STOCK_SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockSymbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_SYMBOL_LONG_OFFSET);
     }
 
     /**

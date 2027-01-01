@@ -13,7 +13,7 @@ public enum IsFinal {
     YES('Y'),
 
     /**
-     * Final
+     * Not Final
      */
     NO('N');
 

@@ -48,8 +48,8 @@ import omi.euronext.optiq.dropcopygateway.sbe.v5_36.fields.TimeInForceOptionalFi
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.fields.TradeQualifierField;
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.fields.TradeUniqueIdentifierField;
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.fields.TradingCapacityField;
-import omi.euronext.optiq.dropcopygateway.sbe.v5_36.structs.TradeBustNotificationShortCodesDetailsModifiableGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v5_36.structs.TradeBustNotificationShortCodesDetailsNonModifiableGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v5_36.structs.ShortCodesDetailsModifiableGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v5_36.structs.ShortCodesDetailsNonModifiableGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v5_36.types.PrintOptions;
@@ -284,12 +284,12 @@ public final class TradeBustNotificationMessage implements Message {
     /**
      * ShortCodesDetailsNonModifiable Block
      */
-    private final TradeBustNotificationShortCodesDetailsNonModifiableGroups tradeBustNotificationShortCodesDetailsNonModifiableGroups = new TradeBustNotificationShortCodesDetailsNonModifiableGroups();
+    private final ShortCodesDetailsNonModifiableGroups shortCodesDetailsNonModifiableGroups = new ShortCodesDetailsNonModifiableGroups();
 
     /**
      * ShortCodesDetailsModifiable Block
      */
-    private final TradeBustNotificationShortCodesDetailsModifiableGroups tradeBustNotificationShortCodesDetailsModifiableGroups = new TradeBustNotificationShortCodesDetailsModifiableGroups();
+    private final ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups = new ShortCodesDetailsModifiableGroups();
 
     /**
      * This message's fields, in wire order.
@@ -681,19 +681,19 @@ public final class TradeBustNotificationMessage implements Message {
     /**
      * ShortCodesDetailsNonModifiable Block
      *
-     * @return the TradeBustNotificationShortCodesDetailsNonModifiableGroups record
+     * @return the ShortCodesDetailsNonModifiableGroups record
      */
-    public TradeBustNotificationShortCodesDetailsNonModifiableGroups tradeBustNotificationShortCodesDetailsNonModifiableGroups() {
-        return tradeBustNotificationShortCodesDetailsNonModifiableGroups;
+    public ShortCodesDetailsNonModifiableGroups shortCodesDetailsNonModifiableGroups() {
+        return shortCodesDetailsNonModifiableGroups;
     }
 
     /**
      * ShortCodesDetailsModifiable Block
      *
-     * @return the TradeBustNotificationShortCodesDetailsModifiableGroups record
+     * @return the ShortCodesDetailsModifiableGroups record
      */
-    public TradeBustNotificationShortCodesDetailsModifiableGroups tradeBustNotificationShortCodesDetailsModifiableGroups() {
-        return tradeBustNotificationShortCodesDetailsModifiableGroups;
+    public ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups() {
+        return shortCodesDetailsModifiableGroups;
     }
 
     @Override
@@ -703,7 +703,7 @@ public final class TradeBustNotificationMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + tradeBustNotificationShortCodesDetailsNonModifiableGroups.byteLength() - TradeBustNotificationShortCodesDetailsNonModifiableGroups.MINIMUM_BYTE_LENGTH + tradeBustNotificationShortCodesDetailsModifiableGroups.byteLength() - TradeBustNotificationShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + shortCodesDetailsNonModifiableGroups.byteLength() - ShortCodesDetailsNonModifiableGroups.MINIMUM_BYTE_LENGTH + shortCodesDetailsModifiableGroups.byteLength() - ShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -911,17 +911,17 @@ public final class TradeBustNotificationMessage implements Message {
             return false;
         }
         cursor += ParentTradeUniqueIdentifierField.BYTE_LENGTH;
-        if (!tradeBustNotificationShortCodesDetailsNonModifiableGroups.parseFrom(data, cursor, end - 2)) {
+        if (!shortCodesDetailsNonModifiableGroups.parseFrom(data, cursor, end - 2)) {
             return false;
         }
-        cursor += tradeBustNotificationShortCodesDetailsNonModifiableGroups.byteLength();
+        cursor += shortCodesDetailsNonModifiableGroups.byteLength();
         if (end - cursor < 2) {
             return false;
         }
-        if (!tradeBustNotificationShortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
+        if (!shortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += tradeBustNotificationShortCodesDetailsModifiableGroups.byteLength();
+        cursor += shortCodesDetailsModifiableGroups.byteLength();
 
         return cursor <= end;
     }
@@ -972,8 +972,8 @@ public final class TradeBustNotificationMessage implements Message {
         cursor = parentSymbolIndex.encode(data, cursor);
         cursor = tradeUniqueIdentifier.encode(data, cursor);
         cursor = parentTradeUniqueIdentifier.encode(data, cursor);
-        cursor = tradeBustNotificationShortCodesDetailsNonModifiableGroups.encode(data, cursor);
-        cursor = tradeBustNotificationShortCodesDetailsModifiableGroups.encode(data, cursor);
+        cursor = shortCodesDetailsNonModifiableGroups.encode(data, cursor);
+        cursor = shortCodesDetailsModifiableGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -989,8 +989,8 @@ public final class TradeBustNotificationMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        tradeBustNotificationShortCodesDetailsNonModifiableGroups.clear();
-        tradeBustNotificationShortCodesDetailsModifiableGroups.clear();
+        shortCodesDetailsNonModifiableGroups.clear();
+        shortCodesDetailsModifiableGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1010,10 +1010,10 @@ public final class TradeBustNotificationMessage implements Message {
                 return false;
             }
         }
-        if (!tradeBustNotificationShortCodesDetailsNonModifiableGroups.isRecognized()) {
+        if (!shortCodesDetailsNonModifiableGroups.isRecognized()) {
             return false;
         }
-        return tradeBustNotificationShortCodesDetailsModifiableGroups.isRecognized();
+        return shortCodesDetailsModifiableGroups.isRecognized();
     }
 
     @Override
@@ -1026,10 +1026,10 @@ public final class TradeBustNotificationMessage implements Message {
                 return false;
             }
         }
-        if (!tradeBustNotificationShortCodesDetailsNonModifiableGroups.isValid()) {
+        if (!shortCodesDetailsNonModifiableGroups.isValid()) {
             return false;
         }
-        if (!tradeBustNotificationShortCodesDetailsModifiableGroups.isValid()) {
+        if (!shortCodesDetailsModifiableGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1181,11 +1181,11 @@ public final class TradeBustNotificationMessage implements Message {
         if (!parentTradeUniqueIdentifier.isDecoded()) {
             return Optional.of(parentTradeUniqueIdentifier);
         }
-        if (!tradeBustNotificationShortCodesDetailsNonModifiableGroups.isDecoded()) {
-            return tradeBustNotificationShortCodesDetailsNonModifiableGroups.failedAt();
+        if (!shortCodesDetailsNonModifiableGroups.isDecoded()) {
+            return shortCodesDetailsNonModifiableGroups.failedAt();
         }
-        if (!tradeBustNotificationShortCodesDetailsModifiableGroups.isDecoded()) {
-            return tradeBustNotificationShortCodesDetailsModifiableGroups.failedAt();
+        if (!shortCodesDetailsModifiableGroups.isDecoded()) {
+            return shortCodesDetailsModifiableGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -1255,8 +1255,8 @@ public final class TradeBustNotificationMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(tradeBustNotificationShortCodesDetailsNonModifiableGroups.diffFields(message.tradeBustNotificationShortCodesDetailsNonModifiableGroups));
-        changed.addAll(tradeBustNotificationShortCodesDetailsModifiableGroups.diffFields(message.tradeBustNotificationShortCodesDetailsModifiableGroups));
+        changed.addAll(shortCodesDetailsNonModifiableGroups.diffFields(message.shortCodesDetailsNonModifiableGroups));
+        changed.addAll(shortCodesDetailsModifiableGroups.diffFields(message.shortCodesDetailsModifiableGroups));
         return changed;
     }
 
@@ -1291,9 +1291,9 @@ public final class TradeBustNotificationMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            tradeBustNotificationShortCodesDetailsNonModifiableGroups.toFormattedString(builder, options);
+            shortCodesDetailsNonModifiableGroups.toFormattedString(builder, options);
             builder.append(", ");
-            tradeBustNotificationShortCodesDetailsModifiableGroups.toFormattedString(builder, options);
+            shortCodesDetailsModifiableGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1305,8 +1305,8 @@ public final class TradeBustNotificationMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        tradeBustNotificationShortCodesDetailsNonModifiableGroups.toFormattedString(builder, nested);
-        tradeBustNotificationShortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
+        shortCodesDetailsNonModifiableGroups.toFormattedString(builder, nested);
+        shortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1322,11 +1322,11 @@ public final class TradeBustNotificationMessage implements Message {
         if (!(other instanceof TradeBustNotificationMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && tradeBustNotificationShortCodesDetailsNonModifiableGroups.equals(message.tradeBustNotificationShortCodesDetailsNonModifiableGroups) && tradeBustNotificationShortCodesDetailsModifiableGroups.equals(message.tradeBustNotificationShortCodesDetailsModifiableGroups);
+        return fields.equals(message.fields) && shortCodesDetailsNonModifiableGroups.equals(message.shortCodesDetailsNonModifiableGroups) && shortCodesDetailsModifiableGroups.equals(message.shortCodesDetailsModifiableGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, tradeBustNotificationShortCodesDetailsNonModifiableGroups, tradeBustNotificationShortCodesDetailsModifiableGroups);
+        return Objects.hash(fields, shortCodesDetailsNonModifiableGroups, shortCodesDetailsModifiableGroups);
     }
 }

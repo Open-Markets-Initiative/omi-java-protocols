@@ -209,7 +209,7 @@ public final class AttributedAddOrderMessage extends Flyweight implements Messag
      * @return the value
      */
     public long firmId() {
-        return Codec.getUnsignedLE(buffer, offset + FIRM_ID_OFFSET, 5);
+        return Codec.getUnsigned5LE(buffer, offset + FIRM_ID_OFFSET);
     }
 
     @Override

@@ -408,6 +408,18 @@ public final class OrderAcceptedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Execution venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long executionVenueRaw() {
+        return (Codec.getIntBE(buffer, offset + EXECUTION_VENUE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Intermediary identifier for agency orders and transactions.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -438,6 +450,18 @@ public final class OrderAcceptedMessage extends Flyweight implements Message {
      */
     public TextView filler() {
         return fillerView.wrap(buffer, offset + FILLER_OFFSET);
+    }
+
+    /**
+     * Ignore, not currently used.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerRaw() {
+        return Codec.getLongBE(buffer, offset + FILLER_OFFSET);
     }
 
     /**

@@ -130,6 +130,18 @@ public final class BulkCancelRequestMessage extends Flyweight implements Message
     }
 
     /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Market maker identifier required for market maker capacity
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -241,6 +253,18 @@ public final class BulkCancelRequestMessage extends Flyweight implements Message
      */
     public TextView targetCancelMpid() {
         return targetCancelMpidView.wrap(buffer, offset + TARGET_CANCEL_MPID_OFFSET);
+    }
+
+    /**
+     * Optional MPID to scope cancellations to a specific firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetCancelMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_CANCEL_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

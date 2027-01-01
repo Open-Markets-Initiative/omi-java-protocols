@@ -84,33 +84,169 @@ public final class Codec {
     /**
      * Reads an unsigned integer of one to eight bytes, least significant byte first.
      *
-     * @param buffer the bytes
-     * @param index where the integer starts
-     * @param width how many bytes it spans
-     * @return the integer, its bits as they arrived when it spans eight bytes
-     */
-    public static long getUnsignedLE(DirectBuffer buffer, int index, int width) {
-        long value = 0L;
-        for (int at = width - 1; at >= 0; at--) {
-            value = (value << 8) | (buffer.getByte(index + at) & 0xFFL);
-        }
-        return value;
-    }
-
-    /**
-     * Reads an unsigned integer of one to eight bytes, most significant byte first.
+     * <p>Each width is read in at most three reads rather than byte by byte, as the buffer checks the bounds of each
+     * read; a read of one width calls its own method, which is small enough for the JIT to inline freely.</p>
      *
      * @param buffer the bytes
      * @param index where the integer starts
      * @param width how many bytes it spans
      * @return the integer, its bits as they arrived when it spans eight bytes
+     * @throws IllegalArgumentException when the width is not one to eight
+     */
+    public static long getUnsignedLE(DirectBuffer buffer, int index, int width) {
+        switch (width) {
+            case 1:
+                return buffer.getByte(index) & 0xFFL;
+            case 2:
+                return buffer.getShort(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFL;
+            case 3:
+                return getUnsigned3LE(buffer, index);
+            case 4:
+                return buffer.getInt(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFFFFFL;
+            case 5:
+                return getUnsigned5LE(buffer, index);
+            case 6:
+                return getUnsigned6LE(buffer, index);
+            case 7:
+                return getUnsigned7LE(buffer, index);
+            case 8:
+                return buffer.getLong(index, ByteOrder.LITTLE_ENDIAN);
+            default:
+                throw new IllegalArgumentException("an integer of " + width + " bytes");
+        }
+    }
+
+    /**
+     * Reads an unsigned integer of one to eight bytes, most significant byte first.
+     *
+     * <p>Each width is read in at most three reads rather than byte by byte, as the buffer checks the bounds of each
+     * read; a read of one width calls its own method, which is small enough for the JIT to inline freely.</p>
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @param width how many bytes it spans
+     * @return the integer, its bits as they arrived when it spans eight bytes
+     * @throws IllegalArgumentException when the width is not one to eight
      */
     public static long getUnsignedBE(DirectBuffer buffer, int index, int width) {
-        long value = 0L;
-        for (int at = 0; at < width; at++) {
-            value = (value << 8) | (buffer.getByte(index + at) & 0xFFL);
+        switch (width) {
+            case 1:
+                return buffer.getByte(index) & 0xFFL;
+            case 2:
+                return buffer.getShort(index, ByteOrder.BIG_ENDIAN) & 0xFFFFL;
+            case 3:
+                return getUnsigned3BE(buffer, index);
+            case 4:
+                return buffer.getInt(index, ByteOrder.BIG_ENDIAN) & 0xFFFFFFFFL;
+            case 5:
+                return getUnsigned5BE(buffer, index);
+            case 6:
+                return getUnsigned6BE(buffer, index);
+            case 7:
+                return getUnsigned7BE(buffer, index);
+            case 8:
+                return buffer.getLong(index, ByteOrder.BIG_ENDIAN);
+            default:
+                throw new IllegalArgumentException("an integer of " + width + " bytes");
         }
-        return value;
+    }
+
+    /**
+     * Reads an unsigned integer of 3 bytes, least significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned3LE(DirectBuffer buffer, int index) {
+        return (buffer.getShort(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFL)
+            | (buffer.getByte(index + 2) & 0xFFL) << 16;
+    }
+
+    /**
+     * Reads an unsigned integer of 5 bytes, least significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned5LE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFFFFFL)
+            | (buffer.getByte(index + 4) & 0xFFL) << 32;
+    }
+
+    /**
+     * Reads an unsigned integer of 6 bytes, least significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned6LE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFFFFFL)
+            | (buffer.getShort(index + 4, ByteOrder.LITTLE_ENDIAN) & 0xFFFFL) << 32;
+    }
+
+    /**
+     * Reads an unsigned integer of 7 bytes, least significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned7LE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.LITTLE_ENDIAN) & 0xFFFFFFFFL)
+            | (buffer.getShort(index + 4, ByteOrder.LITTLE_ENDIAN) & 0xFFFFL) << 32
+            | (buffer.getByte(index + 6) & 0xFFL) << 48;
+    }
+
+    /**
+     * Reads an unsigned integer of 3 bytes, most significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned3BE(DirectBuffer buffer, int index) {
+        return (buffer.getShort(index, ByteOrder.BIG_ENDIAN) & 0xFFFFL) << 8
+            | buffer.getByte(index + 2) & 0xFFL;
+    }
+
+    /**
+     * Reads an unsigned integer of 5 bytes, most significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned5BE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.BIG_ENDIAN) & 0xFFFFFFFFL) << 8
+            | buffer.getByte(index + 4) & 0xFFL;
+    }
+
+    /**
+     * Reads an unsigned integer of 6 bytes, most significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned6BE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.BIG_ENDIAN) & 0xFFFFFFFFL) << 16
+            | buffer.getShort(index + 4, ByteOrder.BIG_ENDIAN) & 0xFFFFL;
+    }
+
+    /**
+     * Reads an unsigned integer of 7 bytes, most significant byte first.
+     *
+     * @param buffer the bytes
+     * @param index where the integer starts
+     * @return the integer
+     */
+    public static long getUnsigned7BE(DirectBuffer buffer, int index) {
+        return (buffer.getInt(index, ByteOrder.BIG_ENDIAN) & 0xFFFFFFFFL) << 24
+            | (buffer.getShort(index + 4, ByteOrder.BIG_ENDIAN) & 0xFFFFL) << 8
+            | buffer.getByte(index + 6) & 0xFFL;
     }
 
     /**

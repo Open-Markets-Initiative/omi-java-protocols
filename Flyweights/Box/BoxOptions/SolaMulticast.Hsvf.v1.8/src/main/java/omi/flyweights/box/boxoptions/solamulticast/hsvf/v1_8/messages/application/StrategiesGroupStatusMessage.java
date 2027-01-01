@@ -1,6 +1,7 @@
 package omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.messages.application;
 
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.enums.GroupStatus;
+import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.types.Codec;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.types.Flyweight;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.types.Message;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_8.types.TextView;
@@ -78,6 +79,18 @@ public final class StrategiesGroupStatusMessage extends Flyweight implements Mes
      */
     public TextView groupOfTheComplexOrderInstrument() {
         return groupOfTheComplexOrderInstrumentView.wrap(buffer, offset + GROUP_OF_THE_COMPLEX_ORDER_INSTRUMENT_OFFSET);
+    }
+
+    /**
+     * Group of the Complex Order Instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupOfTheComplexOrderInstrumentRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OF_THE_COMPLEX_ORDER_INSTRUMENT_OFFSET) & 0xFFFFL);
     }
 
     /**

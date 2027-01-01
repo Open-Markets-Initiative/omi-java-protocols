@@ -11,7 +11,7 @@ import omi.euronext.optiq.streampro.sbe.v6_67.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.PatternIdField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.RebroadcastIndicatorField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.SymbolIndexOptionalField;
-import omi.euronext.optiq.streampro.sbe.v6_67.structs.TimetableMessageTimetablesGroups;
+import omi.euronext.optiq.streampro.sbe.v6_67.structs.TimetablesGroups;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.PrintOptions;
@@ -61,7 +61,7 @@ public final class TimetableMessage implements Message {
     /**
      * Timetables Block
      */
-    private final TimetableMessageTimetablesGroups timetableMessageTimetablesGroups = new TimetableMessageTimetablesGroups();
+    private final TimetablesGroups timetablesGroups = new TimetablesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -120,10 +120,10 @@ public final class TimetableMessage implements Message {
     /**
      * Timetables Block
      *
-     * @return the TimetableMessageTimetablesGroups record
+     * @return the TimetablesGroups record
      */
-    public TimetableMessageTimetablesGroups timetableMessageTimetablesGroups() {
-        return timetableMessageTimetablesGroups;
+    public TimetablesGroups timetablesGroups() {
+        return timetablesGroups;
     }
 
     @Override
@@ -133,7 +133,7 @@ public final class TimetableMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + timetableMessageTimetablesGroups.byteLength() - TimetableMessageTimetablesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + timetablesGroups.byteLength() - TimetablesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -193,10 +193,10 @@ public final class TimetableMessage implements Message {
             return false;
         }
         cursor += SymbolIndexOptionalField.BYTE_LENGTH;
-        if (!timetableMessageTimetablesGroups.parseFrom(data, cursor, end)) {
+        if (!timetablesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += timetableMessageTimetablesGroups.byteLength();
+        cursor += timetablesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -210,7 +210,7 @@ public final class TimetableMessage implements Message {
         cursor = emmOptional.encode(data, cursor);
         cursor = patternId.encode(data, cursor);
         cursor = symbolIndexOptional.encode(data, cursor);
-        cursor = timetableMessageTimetablesGroups.encode(data, cursor);
+        cursor = timetablesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -226,7 +226,7 @@ public final class TimetableMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        timetableMessageTimetablesGroups.clear();
+        timetablesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -246,7 +246,7 @@ public final class TimetableMessage implements Message {
                 return false;
             }
         }
-        return timetableMessageTimetablesGroups.isRecognized();
+        return timetablesGroups.isRecognized();
     }
 
     @Override
@@ -259,7 +259,7 @@ public final class TimetableMessage implements Message {
                 return false;
             }
         }
-        if (!timetableMessageTimetablesGroups.isValid()) {
+        if (!timetablesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -300,8 +300,8 @@ public final class TimetableMessage implements Message {
         if (!symbolIndexOptional.isDecoded()) {
             return Optional.of(symbolIndexOptional);
         }
-        if (!timetableMessageTimetablesGroups.isDecoded()) {
-            return timetableMessageTimetablesGroups.failedAt();
+        if (!timetablesGroups.isDecoded()) {
+            return timetablesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -334,7 +334,7 @@ public final class TimetableMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(timetableMessageTimetablesGroups.diffFields(message.timetableMessageTimetablesGroups));
+        changed.addAll(timetablesGroups.diffFields(message.timetablesGroups));
         return changed;
     }
 
@@ -369,7 +369,7 @@ public final class TimetableMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            timetableMessageTimetablesGroups.toFormattedString(builder, options);
+            timetablesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -381,7 +381,7 @@ public final class TimetableMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        timetableMessageTimetablesGroups.toFormattedString(builder, nested);
+        timetablesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -397,11 +397,11 @@ public final class TimetableMessage implements Message {
         if (!(other instanceof TimetableMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && timetableMessageTimetablesGroups.equals(message.timetableMessageTimetablesGroups);
+        return fields.equals(message.fields) && timetablesGroups.equals(message.timetablesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, timetableMessageTimetablesGroups);
+        return Objects.hash(fields, timetablesGroups);
     }
 }

@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_8.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_8.types.PrintOptions;
 
 /**
- * Defines the time during which an order is eligible for execution.
+ * Time during which an order is eligible for execution.
  */
 public final class TimeInForceField extends Field {
 

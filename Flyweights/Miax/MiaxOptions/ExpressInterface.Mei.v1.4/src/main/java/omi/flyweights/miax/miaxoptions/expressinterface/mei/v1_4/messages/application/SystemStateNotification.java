@@ -87,6 +87,18 @@ public final class SystemStateNotification extends Flyweight implements Message 
     }
 
     /**
+     * Eg:MEI1.02
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long meiVersionRaw() {
+        return Codec.getLongBE(buffer, offset + MEI_VERSION_OFFSET);
+    }
+
+    /**
      * MIAX assigned ID for the current trading session
      *
      * @return the value

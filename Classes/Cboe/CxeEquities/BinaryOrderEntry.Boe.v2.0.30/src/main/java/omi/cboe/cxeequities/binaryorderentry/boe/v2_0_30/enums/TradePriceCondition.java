@@ -15,9 +15,14 @@ public enum TradePriceCondition {
     CUM_DIVIDEND((short) 0, "Cum Dividend (deprecated)"),
 
     /**
-     * Ex Dividend (deprecated) 13 = Special Dividend (SDIV)
+     * Ex Dividend (deprecated)
      */
-    EX_DIVIDEND((short) 2, "Ex Dividend (deprecated) 13 = Special Dividend (SDIV)");
+    EX_DIVIDEND((short) 2, "Ex Dividend (deprecated)"),
+
+    /**
+     * Special Dividend (SDIV)
+     */
+    SPECIAL_DIVIDEND((short) 13, "Special Dividend (SDIV)");
 
     private final short wire;
 
@@ -56,6 +61,7 @@ public enum TradePriceCondition {
         return switch (wire) {
             case 0 -> Optional.of(CUM_DIVIDEND);
             case 2 -> Optional.of(EX_DIVIDEND);
+            case 13 -> Optional.of(SPECIAL_DIVIDEND);
             default -> Optional.empty();
         };
     }

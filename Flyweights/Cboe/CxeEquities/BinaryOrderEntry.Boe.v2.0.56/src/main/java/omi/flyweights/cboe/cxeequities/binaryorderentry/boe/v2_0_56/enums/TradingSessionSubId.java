@@ -38,9 +38,14 @@ public enum TradingSessionSubId {
     CONTINUOUS_TRADING((short) 3),
 
     /**
-     * Post Trading 10 = Out of Main Session Trading
+     * Post Trading
      */
-    POST_TRADING((short) 5);
+    POST_TRADING((short) 5),
+
+    /**
+     * Out of Main Session Trading
+     */
+    OUT_OF_MAIN_SESSION_TRADING((short) 10);
 
     private static final TradingSessionSubId[] BY_WIRE = new TradingSessionSubId[256];
 

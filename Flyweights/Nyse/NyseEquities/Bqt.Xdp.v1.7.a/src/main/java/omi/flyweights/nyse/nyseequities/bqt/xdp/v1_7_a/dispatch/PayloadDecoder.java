@@ -5,7 +5,7 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.Cons
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedSingleSidedQuoteMessage;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedStockSummaryMessage;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedSymbolClearMessage;
-import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCancelMessage;
+import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCancelBustMessage;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCorrectionMessage;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeMessage;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradingSessionChangeMessage;
@@ -57,7 +57,7 @@ public final class PayloadDecoder {
 
     private final ConsolidatedTradeMessage consolidatedTradeMessage = new ConsolidatedTradeMessage();
 
-    private final ConsolidatedTradeCancelMessage consolidatedTradeCancelMessage = new ConsolidatedTradeCancelMessage();
+    private final ConsolidatedTradeCancelBustMessage consolidatedTradeCancelBustMessage = new ConsolidatedTradeCancelBustMessage();
 
     private final ConsolidatedTradeCorrectionMessage consolidatedTradeCorrectionMessage = new ConsolidatedTradeCorrectionMessage();
 
@@ -139,8 +139,8 @@ public final class PayloadDecoder {
             return consolidatedTradeMessage;
         }
         if (messageType == 221L) {
-            consolidatedTradeCancelMessage.wrap(buffer, offset, end);
-            return consolidatedTradeCancelMessage;
+            consolidatedTradeCancelBustMessage.wrap(buffer, offset, end);
+            return consolidatedTradeCancelBustMessage;
         }
         if (messageType == 222L) {
             consolidatedTradeCorrectionMessage.wrap(buffer, offset, end);

@@ -99,6 +99,18 @@ public final class ReplaceOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Client Order Identifier of the order to be replaced. If no open order with such identifier is found, request is rejected.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

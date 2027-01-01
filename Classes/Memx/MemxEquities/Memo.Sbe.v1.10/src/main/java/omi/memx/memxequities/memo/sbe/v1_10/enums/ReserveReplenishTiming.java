@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_10.enums;
 import java.util.Optional;
 
 /**
- * Defines the replenishment timing behavior for a reserve order.
+ * Replenishment timing behavior for a reserve order.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

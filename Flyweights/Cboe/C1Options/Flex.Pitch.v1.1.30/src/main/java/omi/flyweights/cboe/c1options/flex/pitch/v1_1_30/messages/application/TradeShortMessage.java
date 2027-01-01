@@ -138,6 +138,18 @@ public final class TradeShortMessage extends Flyweight implements Message {
     }
 
     /**
+     * FLEX Instrument ID right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long flexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Trade price. If instrument trades in percentage terms, then this represents the traded percentage with two implied decimals.
      *
      * @return the raw integer, the value times ten to the power of SIGNED_PRICE_SHORT_DECIMALS

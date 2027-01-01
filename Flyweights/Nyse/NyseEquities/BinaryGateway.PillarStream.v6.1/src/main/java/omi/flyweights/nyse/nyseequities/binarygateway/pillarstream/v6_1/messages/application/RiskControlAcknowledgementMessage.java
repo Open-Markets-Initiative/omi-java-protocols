@@ -234,6 +234,18 @@ public final class RiskControlAcknowledgementMessage extends Flyweight implement
     }
 
     /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Risk Entity. Options Market Maker identifier – alphanumeric MMID associated with the specified MPID. Populate if applicable.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -256,6 +268,18 @@ public final class RiskControlAcknowledgementMessage extends Flyweight implement
     }
 
     /**
+     * Risk Entity – SubID associated with the specified MPID. Populate if applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpsubidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPSUBID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Reserved for future use. Risk Entity – Clearing Number associated with the specified MPID. Populate if applicable.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -264,6 +288,18 @@ public final class RiskControlAcknowledgementMessage extends Flyweight implement
      */
     public TextView clearingNumber() {
         return clearingNumberView.wrap(buffer, offset + CLEARING_NUMBER_OFFSET);
+    }
+
+    /**
+     * Reserved for future use. Risk Entity – Clearing Number associated with the specified MPID. Populate if applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingNumberRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CLEARING_NUMBER_OFFSET);
     }
 
     /**

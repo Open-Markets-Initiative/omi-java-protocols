@@ -40,9 +40,9 @@ public enum WaiverType {
     PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ILLIQUID_INSTRUMENT('4', "Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD)"),
 
     /**
-     * Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)
+     * Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE)
      */
-    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE('5', "Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)"),
+    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE('5', "Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE)"),
 
     /**
      * Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD) AND Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE) Negotiated Trade Indicators and Pre-Trade Transparency Waivers are MMT Level 3.2 values. Reference Price is a MMT Level 3.5 value. ALL values are mutually exclusive and so only one may be requested. The Negotiated Trade Indicators (NLIQ, OILQ and PRIC) and Reference Price Waiver (RFPT) are MTF Only. The Pre-Trade Transparency Waivers ILQD and SIZE are SI Only. If both ILQD and SIZE are required then the discrete value B must be used. The business confirmation contains the waiver(s) that have been appplied.

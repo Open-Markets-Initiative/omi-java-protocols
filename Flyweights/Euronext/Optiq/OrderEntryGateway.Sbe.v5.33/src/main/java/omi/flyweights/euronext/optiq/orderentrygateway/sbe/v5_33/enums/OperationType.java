@@ -10,27 +10,27 @@ public enum OperationType {
     /**
      * Declaration_of_a_trade_outside_the_book
      */
-    DECLARATIONOFATRADEOUTSIDETHEBOOK((short) 1),
+    DECLARATION_OF_A_TRADE_OUTSIDE_THE_BOOK((short) 1),
 
     /**
      * Fund_order__quantity_
      */
-    FUNDORDERQUANTITY((short) 4),
+    FUND_ORDER_QUANTITY((short) 4),
 
     /**
      * Declaration_of_a_VWAP_transaction
      */
-    DECLARATIONOFA_VWA_PTRANSACTION((short) 5),
+    DECLARATION_OF_A_VWAP_TRANSACTION((short) 5),
 
     /**
      * Fund_order__cash_amount_
      */
-    FUNDORDERCASHAMOUNT((short) 6),
+    FUND_ORDER_CASH_AMOUNT((short) 6),
 
     /**
      * Declaration_of_a_trade_on_a_Secondary_listing_place
      */
-    DECLARATIONOFATRADEONA_SECONDARYLISTINGPLACE((short) 7);
+    DECLARATION_OF_A_TRADE_ON_A_SECONDARY_LISTING_PLACE((short) 7);
 
     private static final OperationType[] BY_WIRE = new OperationType[256];
 

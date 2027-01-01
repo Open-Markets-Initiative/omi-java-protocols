@@ -233,6 +233,18 @@ public final class SimpleLiquiditySeekingEventNotificationMessage extends Flywei
     }
 
     /**
+     * MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributableIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTABLE_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Origin of either the single liquidity which initiated the event or origins of multiple liquidities which initiated the event if they are all of identical origin.
      *
      * @return the value, or null when the protocol declares none for {@link #originRaw()}

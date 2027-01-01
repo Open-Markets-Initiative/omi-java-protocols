@@ -139,7 +139,7 @@ public final class ExecutionReportTradeBreakMessage extends Flyweight implements
     }
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
      */
@@ -192,6 +192,18 @@ public final class ExecutionReportTradeBreakMessage extends Flyweight implements
      */
     public TextView securityId() {
         return securityIdView.wrap(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
     }
 
     /**

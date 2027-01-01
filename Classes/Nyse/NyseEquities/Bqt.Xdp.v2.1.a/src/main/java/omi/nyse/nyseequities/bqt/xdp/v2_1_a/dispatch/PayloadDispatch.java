@@ -6,7 +6,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSec
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSingleSidedQuoteMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedStockSummaryMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSymbolClearMessage;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCancelMessage;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCancelBustMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCorrectionMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradingSessionChangeMessage;
@@ -72,7 +72,7 @@ public final class PayloadDispatch {
         } else if (messageType == 220L) {
             message = new ConsolidatedTradeMessage();
         } else if (messageType == 221L) {
-            message = new ConsolidatedTradeCancelMessage();
+            message = new ConsolidatedTradeCancelBustMessage();
         } else if (messageType == 222L) {
             message = new ConsolidatedTradeCorrectionMessage();
         } else if (messageType == 229L) {

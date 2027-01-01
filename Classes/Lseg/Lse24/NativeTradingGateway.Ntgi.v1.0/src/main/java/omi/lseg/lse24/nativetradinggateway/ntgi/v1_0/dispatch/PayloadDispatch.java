@@ -3,10 +3,6 @@ package omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.dispatch;
 import java.util.Optional;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.BusinessRejectMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.ExecutionReportMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.HeartbeatMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogonMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogonReplyMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.LogoutMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.NewOrderMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.NewQuoteMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.OrderCancelRejectMessage;
@@ -19,10 +15,14 @@ import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteR
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteRequestRejectMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteResponseMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.QuoteStatusReportMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RejectMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RfqExecutionReportMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.RfqQuoteMessage;
-import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.application.SystemStatusMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.HeartbeatMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogonMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogonReplyMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.LogoutMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.RejectMessage;
+import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.messages.session.SystemStatusMessage;
 import omi.lseg.lse24.nativetradinggateway.ntgi.v1_0.types.Message;
 
 /**

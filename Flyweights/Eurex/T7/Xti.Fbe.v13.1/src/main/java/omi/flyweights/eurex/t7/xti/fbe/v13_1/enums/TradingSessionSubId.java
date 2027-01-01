@@ -10,12 +10,12 @@ public enum TradingSessionSubId {
     /**
      * Opening or opening auction
      */
-    OPENINGAUCTION((short) 2),
+    OPENING_AUCTION((short) 2),
 
     /**
      * Closing or closing auction
      */
-    CLOSINGAUCTION((short) 4),
+    CLOSING_AUCTION((short) 4),
 
     /**
      * Intraday Auction

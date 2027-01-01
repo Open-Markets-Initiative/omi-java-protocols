@@ -86,6 +86,18 @@ public final class MmoRefreshRequestMessage extends Flyweight implements Message
     }
 
     /**
+     * The accepted firm for the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmValueRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_VALUE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Order book id
      *
      * @return the value

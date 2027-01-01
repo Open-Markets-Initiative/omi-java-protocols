@@ -1,0 +1,160 @@
+# Eurex Exchange Enhanced Trading Interface Fbe v7.1
+
+Generated Java Flyweights parser for Eurex Enhanced Trading Interface Fbe v7.1.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [T7](..).
+
+## Usage
+
+Gradle project `:flyweights-eurex-t7-eti-fbe-v7-1` builds package `omi.flyweights.eurex.t7.eti.fbe.v7_1`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message whose length varies carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below: one holding repeating groups reads their entries through lists of entry flyweights in `groups`, each group found where the one before it ends when the message is wrapped, an optional field says whether it is on the wire through `has<Field>()`, a field after one finds where it starts rather than carrying a constant, and a payload of the rest of the frame, or as wide as an earlier field states, is read through a view.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `AddComplexInstrumentRequest` | `messages.application` |  | 50+ |
+| `AddComplexInstrumentResponse` | `messages.application` |  | 106+ |
+| `AddFlexibleInstrumentRequest` | `messages.application` |  | 58 |
+| `AddFlexibleInstrumentResponse` | `messages.application` |  | 98 |
+| `AmendBasketTradeRequest` | `messages.application` |  | 90+ |
+| `ApproveBasketTradeRequest` | `messages.application` |  | 106+ |
+| `ApproveTesTradeRequest` | `messages.application` |  | 226 |
+| `BasketApproveBroadcast` | `messages.application` |  | 114+ |
+| `BasketBroadcast` | `messages.application` |  | 114+ |
+| `BasketDeleteBroadcast` | `messages.application` |  | 122 |
+| `BasketExecutionBroadcast` | `messages.application` |  | 90+ |
+| `BasketResponse` | `messages.application` |  | 50 |
+| `BroadcastErrorNotification` | `messages.application` |  | 26+ |
+| `ClipDeletionNotification` | `messages.application` |  | 106 |
+| `ClipExecutionNotification` | `messages.application` |  | 122+ |
+| `ClipResponse` | `messages.application` |  | 82+ |
+| `CrossRequest` | `messages.application` |  | 58 |
+| `CrossRequestResponse` | `messages.application` |  | 58 |
+| `DeleteAllOrderBroadcast` | `messages.application` |  | 106+ |
+| `DeleteAllOrderNrResponse` | `messages.application` |  | 58 |
+| `DeleteAllOrderQuoteEventBroadcast` | `messages.application` |  | 82 |
+| `DeleteAllOrderRequest` | `messages.application` |  | 66 |
+| `DeleteAllOrderResponse` | `messages.application` |  | 82+ |
+| `DeleteAllQuoteBroadcast` | `messages.application` |  | 98+ |
+| `DeleteAllQuoteRequest` | `messages.application` |  | 50 |
+| `DeleteAllQuoteResponse` | `messages.application` |  | 66+ |
+| `DeleteBasketTradeRequest` | `messages.application` |  | 58 |
+| `DeleteClipRequest` | `messages.application` |  | 66 |
+| `DeleteOrderBroadcast` | `messages.application` |  | 154 |
+| `DeleteOrderComplexRequest` | `messages.application` |  | 98 |
+| `DeleteOrderNrResponse` | `messages.application` |  | 114 |
+| `DeleteOrderResponse` | `messages.application` |  | 130 |
+| `DeleteOrderSingleRequest` | `messages.application` |  | 98 |
+| `DeleteTesTradeRequest` | `messages.application` |  | 58 |
+| `EnterBasketTradeRequest` | `messages.application` |  | 74+ |
+| `EnterClipRequest` | `messages.application` |  | 74+ |
+| `EnterTesTradeRequest` | `messages.application` |  | 234+ |
+| `ForcedLogoutNotification` | `messages.application` |  | 18+ |
+| `ForcedUserLogoutNotification` | `messages.application` |  | 26+ |
+| `Heartbeat` | `messages.application` |  | 10 |
+| `HeartbeatNotification` | `messages.application` |  | 10 |
+| `InquireEnrichmentRuleIdListRequest` | `messages.application` |  | 34 |
+| `InquireEnrichmentRuleIdListResponse` | `messages.application` |  | 50+ |
+| `InquireMmParameterRequest` | `messages.application` |  | 26 |
+| `InquireMmParameterResponse` | `messages.application` |  | 66+ |
+| `InquirePreTradeRiskLimitsRequest` | `messages.application` |  | 34 |
+| `InquireSessionListRequest` | `messages.application` |  | 18 |
+| `InquireSessionListResponse` | `messages.application` |  | 34+ |
+| `InquireUserRequest` | `messages.application` |  | 34 |
+| `InquireUserResponse` | `messages.application` |  | 50+ |
+| `LegalNotificationBroadcast` | `messages.application` |  | 50+ |
+| `LogonRequest` | `messages.application` |  | 274 |
+| `LogonResponse` | `messages.application` |  | 90 |
+| `LogoutRequest` | `messages.application` |  | 18 |
+| `LogoutResponse` | `messages.application` |  | 26 |
+| `MassQuoteRequest` | `messages.application` |  | 66+ |
+| `MassQuoteResponse` | `messages.application` |  | 74+ |
+| `MmParameterDefinitionRequest` | `messages.application` |  | 66 |
+| `MmParameterDefinitionResponse` | `messages.application` |  | 58 |
+| `ModifyBasketTradeRequest` | `messages.application` |  | 90+ |
+| `ModifyOrderComplexRequest` | `messages.application` |  | 258+ |
+| `ModifyOrderComplexShortRequest` | `messages.application` |  | 106 |
+| `ModifyOrderNrResponse` | `messages.application` |  | 122 |
+| `ModifyOrderResponse` | `messages.application` |  | 146 |
+| `ModifyOrderSingleRequest` | `messages.application` |  | 258 |
+| `ModifyOrderSingleShortRequest` | `messages.application` |  | 98 |
+| `ModifyTesTradeRequest` | `messages.application` |  | 106+ |
+| `NewOrderComplexRequest` | `messages.application` |  | 234+ |
+| `NewOrderComplexShortRequest` | `messages.application` |  | 98 |
+| `NewOrderNrResponse` | `messages.application` |  | 90 |
+| `NewOrderResponse` | `messages.application` |  | 122 |
+| `NewOrderSingleRequest` | `messages.application` |  | 242 |
+| `NewOrderSingleShortRequest` | `messages.application` |  | 90 |
+| `NewsBroadcast` | `messages.application` |  | 306+ |
+| `OrderExecNotification` | `messages.application` |  | 162+ |
+| `OrderExecReportBroadcast` | `messages.application` |  | 346+ |
+| `OrderExecResponse` | `messages.application` |  | 162+ |
+| `PartyActionReport` | `messages.application` |  | 66 |
+| `PartyEntitlementsUpdateReport` | `messages.application` |  | 82 |
+| `PreTradeRiskLimitResponse` | `messages.application` |  | 74+ |
+| `PreTradeRiskLimitsDefinitionRequest` | `messages.application` |  | 34+ |
+| `QuoteActivationNotification` | `messages.application` |  | 82+ |
+| `QuoteActivationRequest` | `messages.application` |  | 50 |
+| `QuoteActivationResponse` | `messages.application` |  | 66+ |
+| `QuoteExecutionReport` | `messages.application` |  | 74+ |
+| `Reject` | `messages.application` |  | 58+ |
+| `RetransmitMeMessageRequest` | `messages.application` |  | 58 |
+| `RetransmitMeMessageResponse` | `messages.application` |  | 66 |
+| `RetransmitRequest` | `messages.application` |  | 42 |
+| `RetransmitResponse` | `messages.application` |  | 50 |
+| `RfqRequest` | `messages.application` |  | 66 |
+| `RfqResponse` | `messages.application` |  | 58 |
+| `RiskNotificationBroadcast` | `messages.application` |  | 82 |
+| `ServiceAvailabilityBroadcast` | `messages.application` |  | 50 |
+| `ServiceAvailabilityMarketBroadcast` | `messages.application` |  | 26 |
+| `SrqsCreateDealNotification` | `messages.application` |  | 354+ |
+| `SrqsDealNotification` | `messages.application` |  | 290 |
+| `SrqsDealResponse` | `messages.application` |  | 98 |
+| `SrqsEnterQuoteRequest` | `messages.application` |  | 234 |
+| `SrqsHitQuoteRequest` | `messages.application` |  | 250 |
+| `SrqsNegotiationNotification` | `messages.application` |  | 298 |
+| `SrqsNegotiationRequesterNotification` | `messages.application` |  | 298+ |
+| `SrqsNegotiationStatusNotification` | `messages.application` |  | 74 |
+| `SrqsOpenNegotiationNotification` | `messages.application` |  | 322+ |
+| `SrqsOpenNegotiationRequest` | `messages.application` |  | 250+ |
+| `SrqsOpenNegotiationRequesterNotification` | `messages.application` |  | 306+ |
+| `SrqsQuoteNotification` | `messages.application` |  | 298 |
+| `SrqsQuoteResponse` | `messages.application` |  | 58 |
+| `SrqsQuotingStatusRequest` | `messages.application` |  | 170 |
+| `SrqsStatusBroadcast` | `messages.application` |  | 42 |
+| `SrqsUpdateDealStatusRequest` | `messages.application` |  | 202 |
+| `SrqsUpdateNegotiationRequest` | `messages.application` |  | 218+ |
+| `SubscribeRequest` | `messages.application` |  | 26 |
+| `SubscribeResponse` | `messages.application` |  | 34 |
+| `TesApproveBroadcast` | `messages.application` |  | 402+ |
+| `TesBroadcast` | `messages.application` |  | 274+ |
+| `TesDeleteBroadcast` | `messages.application` |  | 82 |
+| `TesExecutionBroadcast` | `messages.application` |  | 66 |
+| `TesResponse` | `messages.application` |  | 50 |
+| `TesTradeBroadcast` | `messages.application` |  | 386+ |
+| `TesTradingSessionStatusBroadcast` | `messages.application` |  | 42 |
+| `TesUploadBroadcast` | `messages.application` |  | 258+ |
+| `ThrottleUpdateNotification` | `messages.application` |  | 26 |
+| `TmTradingSessionStatusBroadcast` | `messages.application` |  | 42 |
+| `TradeBroadcast` | `messages.application` |  | 410 |
+| `TradingSessionStatusBroadcast` | `messages.application` |  | 90 |
+| `UnsubscribeRequest` | `messages.application` |  | 26 |
+| `UnsubscribeResponse` | `messages.application` |  | 26 |
+| `UploadTesTradeRequest` | `messages.application` |  | 234+ |
+| `UserLoginRequest` | `messages.application` |  | 58 |
+| `UserLoginResponse` | `messages.application` |  | 26 |
+| `UserLogoutRequest` | `messages.application` |  | 26 |
+| `UserLogoutResponse` | `messages.application` |  | 26 |
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-eurex-t7-eti-fbe-v7-1:build
+```
+

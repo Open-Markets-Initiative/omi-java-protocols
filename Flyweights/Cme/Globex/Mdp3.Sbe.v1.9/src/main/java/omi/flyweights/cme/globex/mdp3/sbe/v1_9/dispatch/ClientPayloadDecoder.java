@@ -1,6 +1,9 @@
 package omi.flyweights.cme.globex.mdp3.sbe.v1_9.dispatch;
 
+import omi.flyweights.cme.globex.mdp3.sbe.v1_9.messages.application.MarketDataRequest;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_9.messages.application.Negotiate;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_9.messages.application.SecurityListRequest;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_9.messages.application.SecurityStatusRequest;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_9.messages.application.Terminate;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_9.types.Message;
 import org.agrona.DirectBuffer;
@@ -16,6 +19,12 @@ public final class ClientPayloadDecoder {
     private final Negotiate negotiate = new Negotiate();
 
     private final Terminate terminate = new Terminate();
+
+    private final MarketDataRequest marketDataRequest = new MarketDataRequest();
+
+    private final SecurityListRequest securityListRequest = new SecurityListRequest();
+
+    private final SecurityStatusRequest securityStatusRequest = new SecurityStatusRequest();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -41,6 +50,18 @@ public final class ClientPayloadDecoder {
         if (templateId == 203L) {
             terminate.wrap(buffer, offset, end);
             return terminate;
+        }
+        if (templateId == 205L) {
+            marketDataRequest.wrap(buffer, offset, end);
+            return marketDataRequest;
+        }
+        if (templateId == 208L) {
+            securityListRequest.wrap(buffer, offset, end);
+            return securityListRequest;
+        }
+        if (templateId == 209L) {
+            securityStatusRequest.wrap(buffer, offset, end);
+            return securityStatusRequest;
         }
         return null;
     }

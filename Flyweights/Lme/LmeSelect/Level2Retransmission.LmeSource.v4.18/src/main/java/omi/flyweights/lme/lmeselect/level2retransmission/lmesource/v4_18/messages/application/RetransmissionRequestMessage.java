@@ -86,6 +86,18 @@ public final class RetransmissionRequestMessage extends Flyweight implements Mes
     }
 
     /**
+     * Filler.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerStringRaw() {
+        return (Codec.getShortBE(buffer, offset + FILLER_STRING_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Beginning of sequence.
      *
      * @return the value

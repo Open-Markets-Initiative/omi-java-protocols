@@ -30,7 +30,7 @@ public enum MidPointType {
     /**
      * Midpoint order - Book Only and Counterparty Resting Time Restriction
      */
-    MID_POINT_CRTMBO((short) 5),
+    MID_POINT_CRT_MBO((short) 5),
 
     /**
      * No Value

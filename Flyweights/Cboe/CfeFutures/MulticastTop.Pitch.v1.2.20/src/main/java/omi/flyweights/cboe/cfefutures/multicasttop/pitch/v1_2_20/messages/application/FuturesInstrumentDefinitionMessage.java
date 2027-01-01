@@ -159,6 +159,18 @@ public final class FuturesInstrumentDefinitionMessage extends Flyweight implemen
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Unit timestamp expressed as number of whole seconds since the Epoch (Midnight, January 1, 1970 UTC).
      *
      * @return the value
@@ -176,6 +188,18 @@ public final class FuturesInstrumentDefinitionMessage extends Flyweight implemen
      */
     public TextView reportSymbol() {
         return reportSymbolView.wrap(buffer, offset + REPORT_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Symbol for product or underlying security.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reportSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + REPORT_SYMBOL_OFFSET);
     }
 
     /**

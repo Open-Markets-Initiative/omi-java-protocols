@@ -117,7 +117,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL(0x80L, "Book-or-Cancel quote type"),
+    BOOK_OR_CANCEL(0x80L, "Book-or-Cancel quote type"),
 
     /**
      * Instrument state does not allow processing
@@ -227,7 +227,7 @@ public enum QuoteEntryRejectReason {
             return Optional.of(INVALID_QUOTE_SPREAD);
         }
         if (wire == 128L) {
-            return Optional.of(BOOKOR_CANCEL);
+            return Optional.of(BOOK_OR_CANCEL);
         }
         if (wire == 131L) {
             return Optional.of(CANT_PROC_IN_CURR_INSTR_STATE);

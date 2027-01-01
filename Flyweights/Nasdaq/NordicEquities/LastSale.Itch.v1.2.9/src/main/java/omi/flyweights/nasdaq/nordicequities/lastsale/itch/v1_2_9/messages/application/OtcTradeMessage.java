@@ -222,6 +222,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Type of instrument identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentIdentificationCodeTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_IDENTIFICATION_CODE_TYPE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Isin code identifying the instrument
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -280,6 +292,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * How the price is expressed
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceNotationRaw() {
+        return (Codec.getIntBE(buffer, offset + PRICE_NOTATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Iso currency code of the price
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -288,6 +312,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
      */
     public TextView priceCurrency() {
         return priceCurrencyView.wrap(buffer, offset + PRICE_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Iso currency code of the price
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PRICE_CURRENCY_OFFSET);
     }
 
     /**
@@ -349,6 +385,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Mic code of the execution venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueOfExecutionRaw() {
+        return (Codec.getIntBE(buffer, offset + VENUE_OF_EXECUTION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Notional amount with runtime decimal places
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -378,6 +426,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Iso currency code of the notional amount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long notionalCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + NOTIONAL_CURRENCY_OFFSET);
+    }
+
+    /**
      * Emission allowance type, for emission allowance derivatives only
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -386,6 +446,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
      */
     public TextView type() {
         return typeView.wrap(buffer, offset + TYPE_OFFSET);
+    }
+
+    /**
+     * Emission allowance type, for emission allowance derivatives only
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long typeRaw() {
+        return (Codec.getIntBE(buffer, offset + TYPE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -455,6 +527,18 @@ public final class OtcTradeMessage extends Flyweight implements Message {
      */
     public TextView thirdCountryTradingVenueOfExecution() {
         return thirdCountryTradingVenueOfExecutionView.wrap(buffer, offset + THIRD_COUNTRY_TRADING_VENUE_OF_EXECUTION_OFFSET);
+    }
+
+    /**
+     * Mic code of a third country execution venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long thirdCountryTradingVenueOfExecutionRaw() {
+        return (Codec.getIntBE(buffer, offset + THIRD_COUNTRY_TRADING_VENUE_OF_EXECUTION_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

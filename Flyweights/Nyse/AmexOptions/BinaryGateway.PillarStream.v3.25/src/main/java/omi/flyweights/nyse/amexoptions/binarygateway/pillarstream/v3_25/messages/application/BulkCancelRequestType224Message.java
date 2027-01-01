@@ -114,6 +114,18 @@ public final class BulkCancelRequestType224Message extends Flyweight implements 
     }
 
     /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Customer-defined trading desk or entity identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -122,6 +134,18 @@ public final class BulkCancelRequestType224Message extends Flyweight implements 
      */
     public TextView mpSubId() {
         return mpSubIdView.wrap(buffer, offset + MP_SUB_ID_OFFSET);
+    }
+
+    /**
+     * Customer-defined trading desk or entity identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MP_SUB_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -189,6 +213,18 @@ public final class BulkCancelRequestType224Message extends Flyweight implements 
      */
     public TextView targetCancelMpid() {
         return targetCancelMpidView.wrap(buffer, offset + TARGET_CANCEL_MPID_OFFSET);
+    }
+
+    /**
+     * Optional MPID to scope cancellations to a specific firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetCancelMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + TARGET_CANCEL_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

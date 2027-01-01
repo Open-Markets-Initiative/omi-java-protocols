@@ -97,6 +97,18 @@ public final class CalculatedValueMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol (right padded with spaces).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Category of the calculated value.
      *
      * @return the value, or null when the protocol declares none for {@link #valueCategoryRaw()}

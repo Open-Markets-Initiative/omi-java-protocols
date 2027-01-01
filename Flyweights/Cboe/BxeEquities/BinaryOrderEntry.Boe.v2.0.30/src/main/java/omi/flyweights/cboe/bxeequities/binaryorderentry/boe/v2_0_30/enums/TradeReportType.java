@@ -13,9 +13,9 @@ public enum TradeReportType {
     SUBMIT_FOR_ALL_NEW_TRADE_REPORTS((short) 0),
 
     /**
-     * (Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHan- dlingInstruction = 2
+     * (Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHandlingInstruction = 2
      */
-    TRADE_REPORT_CANCEL_TO_CANCEL_ANY_ACKNOWLEDGED_BUT((short) 6);
+    TRADE_REPORT_CANCEL((short) 6);
 
     private static final TradeReportType[] BY_WIRE = new TradeReportType[256];
 

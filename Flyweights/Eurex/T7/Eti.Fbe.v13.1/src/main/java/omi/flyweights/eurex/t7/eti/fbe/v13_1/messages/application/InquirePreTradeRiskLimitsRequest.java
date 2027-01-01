@@ -93,6 +93,18 @@ public final class InquirePreTradeRiskLimitsRequest extends Flyweight implements
     }
 
     /**
+     * Network Msg Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long networkMsgIdRaw() {
+        return Codec.getLongBE(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
      * Msg Seq Num
      *
      * @return the value
@@ -149,6 +161,18 @@ public final class InquirePreTradeRiskLimitsRequest extends Flyweight implements
     }
 
     /**
+     * Party Executing Unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingUnitRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_UNIT_OFFSET);
+    }
+
+    /**
      * Risk Limit Group
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -157,6 +181,18 @@ public final class InquirePreTradeRiskLimitsRequest extends Flyweight implements
      */
     public TextView riskLimitGroup() {
         return riskLimitGroupView.wrap(buffer, offset + RISK_LIMIT_GROUP_OFFSET);
+    }
+
+    /**
+     * Risk Limit Group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long riskLimitGroupRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + RISK_LIMIT_GROUP_OFFSET);
     }
 
     @Override

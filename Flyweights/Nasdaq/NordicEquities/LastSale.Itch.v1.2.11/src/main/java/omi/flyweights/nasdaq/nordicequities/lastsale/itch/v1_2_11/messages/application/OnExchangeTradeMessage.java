@@ -233,6 +233,18 @@ public final class OnExchangeTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Mic code of the execution venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueOfExecutionRaw() {
+        return (Codec.getIntBE(buffer, offset + VENUE_OF_EXECUTION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trade match id assigned to each trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -284,6 +296,18 @@ public final class OnExchangeTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * The Mpid of the buyer, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidBuyerRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_BUYER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The Mpid of the seller, if public
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -292,6 +316,18 @@ public final class OnExchangeTradeMessage extends Flyweight implements Message {
      */
     public TextView mpidSeller() {
         return mpidSellerView.wrap(buffer, offset + MPID_SELLER_OFFSET);
+    }
+
+    /**
+     * The Mpid of the seller, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidSellerRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_SELLER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

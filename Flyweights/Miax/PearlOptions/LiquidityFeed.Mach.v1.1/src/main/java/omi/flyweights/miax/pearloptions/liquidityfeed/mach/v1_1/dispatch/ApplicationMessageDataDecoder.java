@@ -2,6 +2,7 @@ package omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.dispatch;
 
 import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.OrderCloseMessage;
 import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.OrderMessage;
+import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.SeriesUpdateMessage;
 import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.SystemStateMessage;
 import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.SystemTimeMessage;
 import omi.flyweights.miax.pearloptions.liquidityfeed.mach.v1_1.messages.application.UnderlyingTradingStatusNotificationMessage;
@@ -17,6 +18,8 @@ import org.agrona.DirectBuffer;
 public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final SeriesUpdateMessage seriesUpdateMessage = new SeriesUpdateMessage();
 
     private final SystemStateMessage systemStateMessage = new SystemStateMessage();
 
@@ -47,6 +50,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 'P':
+                seriesUpdateMessage.wrap(buffer, offset, end);
+                return seriesUpdateMessage;
             case 'S':
                 systemStateMessage.wrap(buffer, offset, end);
                 return systemStateMessage;

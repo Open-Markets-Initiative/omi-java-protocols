@@ -12,7 +12,7 @@ import omi.jpx.tseequities.tostnet.flex.v19_5.types.PrintOptions;
 /**
  * Indicates the time at which the trade was established.
  *
- * <p>A time of day spelled in 12 ASCII characters as HHMMSSMM. The bytes re-encode as they arrived.</p>
+ * <p>A time of day spelled in 12 ASCII characters as HHMMSScc. The bytes re-encode as they arrived.</p>
  */
 public final class PreciseTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class PreciseTimeField extends Field {
     /**
      * The format the time of day is spelled in.
      */
-    public static final String TOKEN = "HHMMSSMM";
+    public static final String TOKEN = "HHMMSScc";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

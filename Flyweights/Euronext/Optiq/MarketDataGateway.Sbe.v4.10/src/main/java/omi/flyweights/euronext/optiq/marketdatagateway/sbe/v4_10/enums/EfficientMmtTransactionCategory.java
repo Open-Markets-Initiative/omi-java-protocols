@@ -30,7 +30,7 @@ public enum EfficientMmtTransactionCategory {
     /**
      * None_apply
      */
-    NONEAPPLY('-'),
+    NONE_APPLY('-'),
 
     /**
      * efficientMMTTransactionCategory

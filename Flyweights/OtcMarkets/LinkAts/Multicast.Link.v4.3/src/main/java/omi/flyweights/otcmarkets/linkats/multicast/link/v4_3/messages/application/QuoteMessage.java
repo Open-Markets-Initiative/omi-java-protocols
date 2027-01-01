@@ -264,6 +264,18 @@ public final class QuoteMessage extends Flyweight implements Message {
     }
 
     /**
+     * Market Participant ID owning the quote (always 4 characters).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Ask price, with 6 decimal places assumed.
      *
      * @return the raw integer, the value times ten to the power of ASK_PRICE_DECIMALS

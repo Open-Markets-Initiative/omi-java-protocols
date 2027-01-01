@@ -10,6 +10,7 @@ import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.Hear
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.IndicativePriceQuantityMessage;
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.LoginRequestMessage;
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.LoginResponseMessage;
+import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.MocImbalanceNotificationMessage;
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.OrderDeleteMessage;
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.OrderExecutedMessage;
 import omi.flyweights.cnsx.cse.retransmission.mmd.v2_8.messages.application.OrderExecutedWithPriceMessage;
@@ -66,6 +67,8 @@ public final class PayloadDecoder {
     private final ClosingPriceMessage closingPriceMessage = new ClosingPriceMessage();
 
     private final GeneralMessage generalMessage = new GeneralMessage();
+
+    private final MocImbalanceNotificationMessage mocImbalanceNotificationMessage = new MocImbalanceNotificationMessage();
 
     private final EopMocImbalanceMessage eopMocImbalanceMessage = new EopMocImbalanceMessage();
 
@@ -149,6 +152,9 @@ public final class PayloadDecoder {
             case 'G':
                 generalMessage.wrap(buffer, offset, end);
                 return generalMessage;
+            case 'M':
+                mocImbalanceNotificationMessage.wrap(buffer, offset, end);
+                return mocImbalanceNotificationMessage;
             case 'L':
                 eopMocImbalanceMessage.wrap(buffer, offset, end);
                 return eopMocImbalanceMessage;

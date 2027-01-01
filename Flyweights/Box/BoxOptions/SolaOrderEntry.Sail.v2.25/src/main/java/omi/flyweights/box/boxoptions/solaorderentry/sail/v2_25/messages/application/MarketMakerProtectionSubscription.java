@@ -1,6 +1,7 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.ProtectionTypeAdvancedNormal;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -60,6 +61,18 @@ public final class MarketMakerProtectionSubscription extends Flyweight implement
      */
     public TextView group() {
         return groupView.wrap(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
     }
 
     /**

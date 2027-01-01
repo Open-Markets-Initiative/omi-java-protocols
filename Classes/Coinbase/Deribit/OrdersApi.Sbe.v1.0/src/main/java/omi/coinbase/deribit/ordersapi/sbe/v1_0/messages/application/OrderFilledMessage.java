@@ -8,8 +8,8 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.ExecIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.TimestampField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.OrderFilledMessageFillsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.OrderFilledMessageLegsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.OrderFilledFillsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.OrderFilledLegsGroups;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.Message;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.PrintOptions;
@@ -44,12 +44,12 @@ public final class OrderFilledMessage implements Message {
     /**
      * fills Block
      */
-    private final OrderFilledMessageFillsGroups orderFilledMessageFillsGroups = new OrderFilledMessageFillsGroups();
+    private final OrderFilledFillsGroups orderFilledFillsGroups = new OrderFilledFillsGroups();
 
     /**
      * legs Block
      */
-    private final OrderFilledMessageLegsGroups orderFilledMessageLegsGroups = new OrderFilledMessageLegsGroups();
+    private final OrderFilledLegsGroups orderFilledLegsGroups = new OrderFilledLegsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -81,19 +81,19 @@ public final class OrderFilledMessage implements Message {
     /**
      * fills Block
      *
-     * @return the OrderFilledMessageFillsGroups record
+     * @return the OrderFilledFillsGroups record
      */
-    public OrderFilledMessageFillsGroups orderFilledMessageFillsGroups() {
-        return orderFilledMessageFillsGroups;
+    public OrderFilledFillsGroups orderFilledFillsGroups() {
+        return orderFilledFillsGroups;
     }
 
     /**
      * legs Block
      *
-     * @return the OrderFilledMessageLegsGroups record
+     * @return the OrderFilledLegsGroups record
      */
-    public OrderFilledMessageLegsGroups orderFilledMessageLegsGroups() {
-        return orderFilledMessageLegsGroups;
+    public OrderFilledLegsGroups orderFilledLegsGroups() {
+        return orderFilledLegsGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class OrderFilledMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + orderFilledMessageFillsGroups.byteLength() - OrderFilledMessageFillsGroups.MINIMUM_BYTE_LENGTH + orderFilledMessageLegsGroups.byteLength() - OrderFilledMessageLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + orderFilledFillsGroups.byteLength() - OrderFilledFillsGroups.MINIMUM_BYTE_LENGTH + orderFilledLegsGroups.byteLength() - OrderFilledLegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -151,17 +151,17 @@ public final class OrderFilledMessage implements Message {
             return false;
         }
         cursor += ExecIdField.BYTE_LENGTH;
-        if (!orderFilledMessageFillsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!orderFilledFillsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += orderFilledMessageFillsGroups.byteLength();
+        cursor += orderFilledFillsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!orderFilledMessageLegsGroups.parseFrom(data, cursor, end)) {
+        if (!orderFilledLegsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += orderFilledMessageLegsGroups.byteLength();
+        cursor += orderFilledLegsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -172,8 +172,8 @@ public final class OrderFilledMessage implements Message {
         int cursor = offset;
         cursor = timestampField.encode(data, cursor);
         cursor = execId.encode(data, cursor);
-        cursor = orderFilledMessageFillsGroups.encode(data, cursor);
-        cursor = orderFilledMessageLegsGroups.encode(data, cursor);
+        cursor = orderFilledFillsGroups.encode(data, cursor);
+        cursor = orderFilledLegsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -189,8 +189,8 @@ public final class OrderFilledMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        orderFilledMessageFillsGroups.clear();
-        orderFilledMessageLegsGroups.clear();
+        orderFilledFillsGroups.clear();
+        orderFilledLegsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -210,10 +210,10 @@ public final class OrderFilledMessage implements Message {
                 return false;
             }
         }
-        if (!orderFilledMessageFillsGroups.isRecognized()) {
+        if (!orderFilledFillsGroups.isRecognized()) {
             return false;
         }
-        return orderFilledMessageLegsGroups.isRecognized();
+        return orderFilledLegsGroups.isRecognized();
     }
 
     @Override
@@ -226,10 +226,10 @@ public final class OrderFilledMessage implements Message {
                 return false;
             }
         }
-        if (!orderFilledMessageFillsGroups.isValid()) {
+        if (!orderFilledFillsGroups.isValid()) {
             return false;
         }
-        if (!orderFilledMessageLegsGroups.isValid()) {
+        if (!orderFilledLegsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -261,11 +261,11 @@ public final class OrderFilledMessage implements Message {
         if (!execId.isDecoded()) {
             return Optional.of(execId);
         }
-        if (!orderFilledMessageFillsGroups.isDecoded()) {
-            return orderFilledMessageFillsGroups.failedAt();
+        if (!orderFilledFillsGroups.isDecoded()) {
+            return orderFilledFillsGroups.failedAt();
         }
-        if (!orderFilledMessageLegsGroups.isDecoded()) {
-            return orderFilledMessageLegsGroups.failedAt();
+        if (!orderFilledLegsGroups.isDecoded()) {
+            return orderFilledLegsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -295,8 +295,8 @@ public final class OrderFilledMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(orderFilledMessageFillsGroups.diffFields(message.orderFilledMessageFillsGroups));
-        changed.addAll(orderFilledMessageLegsGroups.diffFields(message.orderFilledMessageLegsGroups));
+        changed.addAll(orderFilledFillsGroups.diffFields(message.orderFilledFillsGroups));
+        changed.addAll(orderFilledLegsGroups.diffFields(message.orderFilledLegsGroups));
         return changed;
     }
 
@@ -331,9 +331,9 @@ public final class OrderFilledMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            orderFilledMessageFillsGroups.toFormattedString(builder, options);
+            orderFilledFillsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            orderFilledMessageLegsGroups.toFormattedString(builder, options);
+            orderFilledLegsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -345,8 +345,8 @@ public final class OrderFilledMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        orderFilledMessageFillsGroups.toFormattedString(builder, nested);
-        orderFilledMessageLegsGroups.toFormattedString(builder, nested);
+        orderFilledFillsGroups.toFormattedString(builder, nested);
+        orderFilledLegsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -362,11 +362,11 @@ public final class OrderFilledMessage implements Message {
         if (!(other instanceof OrderFilledMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && orderFilledMessageFillsGroups.equals(message.orderFilledMessageFillsGroups) && orderFilledMessageLegsGroups.equals(message.orderFilledMessageLegsGroups);
+        return fields.equals(message.fields) && orderFilledFillsGroups.equals(message.orderFilledFillsGroups) && orderFilledLegsGroups.equals(message.orderFilledLegsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, orderFilledMessageFillsGroups, orderFilledMessageLegsGroups);
+        return Objects.hash(fields, orderFilledFillsGroups, orderFilledLegsGroups);
     }
 }

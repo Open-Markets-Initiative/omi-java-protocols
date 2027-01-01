@@ -25,7 +25,7 @@ public enum Side {
     /**
      * Early return
      */
-    EARLYRETURN((short) 4),
+    EARLY_RETURN((short) 4),
 
     /**
      * No Value

@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.messages.application;
 
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.enums.TradingState;
+import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.types.Message;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.types.TextView;
@@ -69,6 +70,18 @@ public final class StockTradingAction extends Flyweight implements Message {
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**

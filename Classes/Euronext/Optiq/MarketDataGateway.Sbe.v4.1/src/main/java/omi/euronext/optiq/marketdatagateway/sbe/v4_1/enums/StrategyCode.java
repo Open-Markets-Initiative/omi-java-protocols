@@ -22,7 +22,7 @@ public enum StrategyCode {
     /**
      * Call_or_Put_Cabinet
      */
-    CALLOR_PUT_CABINET('C', "Call_or_Put_Cabinet"),
+    CALL_OR_PUT_CABINET('C', "Call_or_Put_Cabinet"),
 
     /**
      * Spread
@@ -47,7 +47,7 @@ public enum StrategyCode {
     /**
      * Two_by_One_Ratio_Spread
      */
-    TWOBY_ONE_RATIO_SPREAD('H', "Two_by_One_Ratio_Spread"),
+    TWO_BY_ONE_RATIO_SPREAD('H', "Two_by_One_Ratio_Spread"),
 
     /**
      * Iron_Butterfly
@@ -132,77 +132,77 @@ public enum StrategyCode {
     /**
      * Ladder_versus_Underlying
      */
-    LADDERVERSUS_UNDERLYING('a', "Ladder_versus_Underlying"),
+    LADDER_VERSUS_UNDERLYING('a', "Ladder_versus_Underlying"),
 
     /**
      * Butterfly_versus_Underlying
      */
-    BUTTERFLYVERSUS_UNDERLYING('b', "Butterfly_versus_Underlying"),
+    BUTTERFLY_VERSUS_UNDERLYING('b', "Butterfly_versus_Underlying"),
 
     /**
      * Call_Spread_versus_Put_versus_Underlying
      */
-    CALL_SPREADVERSUS_PUTVERSUS_UNDERLYING('c', "Call_Spread_versus_Put_versus_Underlying"),
+    CALL_SPREAD_VERSUS_PUT_VERSUS_UNDERLYING('c', "Call_Spread_versus_Put_versus_Underlying"),
 
     /**
      * Call_or_Put_Spread_versus_Underlying
      */
-    CALLOR_PUT_SPREADVERSUS_UNDERLYING('d', "Call_or_Put_Spread_versus_Underlying"),
+    CALL_OR_PUT_SPREAD_VERSUS_UNDERLYING('d', "Call_or_Put_Spread_versus_Underlying"),
 
     /**
      * Call_or_Put_Calendar_Spread_versus_Underlying
      */
-    CALLOR_PUT_CALENDAR_SPREADVERSUS_UNDERLYING('e', "Call_or_Put_Calendar_Spread_versus_Underlying"),
+    CALL_OR_PUT_CALENDAR_SPREAD_VERSUS_UNDERLYING('e', "Call_or_Put_Calendar_Spread_versus_Underlying"),
 
     /**
      * CallPut_Diagonal_Calendar_Spread_versus_Underlying
      */
-    CALL_PUT_DIAGONAL_CALENDAR_SPREADVERSUS_UNDERLYING('f', "CallPut_Diagonal_Calendar_Spread_versus_Underlying"),
+    CALL_PUT_DIAGONAL_CALENDAR_SPREAD_VERSUS_UNDERLYING('f', "CallPut_Diagonal_Calendar_Spread_versus_Underlying"),
 
     /**
      * Guts_versus_Underlying
      */
-    GUTSVERSUS_UNDERLYING('g', "Guts_versus_Underlying"),
+    GUTS_VERSUS_UNDERLYING('g', "Guts_versus_Underlying"),
 
     /**
      * Two_by_One_Call_or_Put_Ratio_Spread_versus_Underlying
      */
-    TWOBY_ONE_CALLOR_PUT_RATIO_SPREADVERSUS_UNDERLYING('h', "Two_by_One_Call_or_Put_Ratio_Spread_versus_Underlying"),
+    TWO_BY_ONE_CALL_OR_PUT_RATIO_SPREAD_VERSUS_UNDERLYING('h', "Two_by_One_Call_or_Put_Ratio_Spread_versus_Underlying"),
 
     /**
      * Iron_Butterfly_versus_Underlying
      */
-    IRON_BUTTERFLYVERSUS_UNDERLYING('i', "Iron_Butterfly_versus_Underlying"),
+    IRON_BUTTERFLY_VERSUS_UNDERLYING('i', "Iron_Butterfly_versus_Underlying"),
 
     /**
      * Combo_versus_Underlying
      */
-    COMBOVERSUS_UNDERLYING('j', "Combo_versus_Underlying"),
+    COMBO_VERSUS_UNDERLYING('j', "Combo_versus_Underlying"),
 
     /**
      * Strangle_versus_Underlying
      */
-    STRANGLEVERSUS_UNDERLYING('k', "Strangle_versus_Underlying"),
+    STRANGLE_VERSUS_UNDERLYING('k', "Strangle_versus_Underlying"),
 
     /**
      * Exchange_for_Physical
      */
-    EXCHANGEFOR_PHYSICAL('m', "Exchange_for_Physical"),
+    EXCHANGE_FOR_PHYSICAL('m', "Exchange_for_Physical"),
 
     /**
      * Straddle_Calendar_Spread_versus_Underlying
      */
-    STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING('n', "Straddle_Calendar_Spread_versus_Underlying"),
+    STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING('n', "Straddle_Calendar_Spread_versus_Underlying"),
 
     /**
      * Put_Spread_versus_Call_versus_Underlying
      */
-    PUT_SPREADVERSUS_CALLVERSUS_UNDERLYING('p', "Put_Spread_versus_Call_versus_Underlying"),
+    PUT_SPREAD_VERSUS_CALL_VERSUS_UNDERLYING('p', "Put_Spread_versus_Call_versus_Underlying"),
 
     /**
      * Diagonal_Straddle_Calendar_Spread_versus_Underlying
      */
-    DIAGONAL_STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING('q', "Diagonal_Straddle_Calendar_Spread_versus_Underlying"),
+    DIAGONAL_STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING('q', "Diagonal_Straddle_Calendar_Spread_versus_Underlying"),
 
     /**
      * Synthetic
@@ -212,12 +212,12 @@ public enum StrategyCode {
     /**
      * Straddle_versus_Underlying
      */
-    STRADDLEVERSUS_UNDERLYING('s', "Straddle_versus_Underlying"),
+    STRADDLE_VERSUS_UNDERLYING('s', "Straddle_versus_Underlying"),
 
     /**
      * Condor_versus_Underlying
      */
-    CONDORVERSUS_UNDERLYING('t', "Condor_versus_Underlying"),
+    CONDOR_VERSUS_UNDERLYING('t', "Condor_versus_Underlying"),
 
     /**
      * Buy_Write
@@ -227,7 +227,7 @@ public enum StrategyCode {
     /**
      * Iron_Condor_versus_Underlying
      */
-    IRON_CONDORVERSUS_UNDERLYING('v', "Iron_Condor_versus_Underlying"),
+    IRON_CONDOR_VERSUS_UNDERLYING('v', "Iron_Condor_versus_Underlying"),
 
     /**
      * Iron_Condor
@@ -237,17 +237,17 @@ public enum StrategyCode {
     /**
      * Call_Spread_versus_Sell_a_Put
      */
-    CALL_SPREADVERSUS_SELLA_PUT('x', "Call_Spread_versus_Sell_a_Put"),
+    CALL_SPREAD_VERSUS_SELL_A_PUT('x', "Call_Spread_versus_Sell_a_Put"),
 
     /**
      * Put_Spread_versus_Sell_a_Call
      */
-    PUT_SPREADVERSUS_SELLA_CALL('y', "Put_Spread_versus_Sell_a_Call"),
+    PUT_SPREAD_VERSUS_SELL_A_CALL('y', "Put_Spread_versus_Sell_a_Call"),
 
     /**
      * Put_Straddle_versus_Sell_a_Call_or_a_Put
      */
-    PUT_STRADDLEVERSUS_SELLA_CALLORA_PUT('z', "Put_Straddle_versus_Sell_a_Call_or_a_Put");
+    PUT_STRADDLE_VERSUS_SELL_A_CALL_OR_A_PUT('z', "Put_Straddle_versus_Sell_a_Call_or_a_Put");
 
     private final char wire;
 
@@ -286,12 +286,12 @@ public enum StrategyCode {
         return switch (wire) {
             case 'A' -> Optional.of(JELLY_ROLL);
             case 'B' -> Optional.of(BUTTERFLY);
-            case 'C' -> Optional.of(CALLOR_PUT_CABINET);
+            case 'C' -> Optional.of(CALL_OR_PUT_CABINET);
             case 'D' -> Optional.of(SPREAD);
             case 'E' -> Optional.of(CALENDAR_SPREAD);
             case 'F' -> Optional.of(DIAGONAL_CALENDAR_SPREAD);
             case 'G' -> Optional.of(GUTS);
-            case 'H' -> Optional.of(TWOBY_ONE_RATIO_SPREAD);
+            case 'H' -> Optional.of(TWO_BY_ONE_RATIO_SPREAD);
             case 'I' -> Optional.of(IRON_BUTTERFLY);
             case 'J' -> Optional.of(COMBO);
             case 'K' -> Optional.of(STRANGLE);
@@ -308,30 +308,30 @@ public enum StrategyCode {
             case 'X' -> Optional.of(BOX);
             case 'Y' -> Optional.of(BUNDLE);
             case 'Z' -> Optional.of(REDUCED_TICK_SPREAD);
-            case 'a' -> Optional.of(LADDERVERSUS_UNDERLYING);
-            case 'b' -> Optional.of(BUTTERFLYVERSUS_UNDERLYING);
-            case 'c' -> Optional.of(CALL_SPREADVERSUS_PUTVERSUS_UNDERLYING);
-            case 'd' -> Optional.of(CALLOR_PUT_SPREADVERSUS_UNDERLYING);
-            case 'e' -> Optional.of(CALLOR_PUT_CALENDAR_SPREADVERSUS_UNDERLYING);
-            case 'f' -> Optional.of(CALL_PUT_DIAGONAL_CALENDAR_SPREADVERSUS_UNDERLYING);
-            case 'g' -> Optional.of(GUTSVERSUS_UNDERLYING);
-            case 'h' -> Optional.of(TWOBY_ONE_CALLOR_PUT_RATIO_SPREADVERSUS_UNDERLYING);
-            case 'i' -> Optional.of(IRON_BUTTERFLYVERSUS_UNDERLYING);
-            case 'j' -> Optional.of(COMBOVERSUS_UNDERLYING);
-            case 'k' -> Optional.of(STRANGLEVERSUS_UNDERLYING);
-            case 'm' -> Optional.of(EXCHANGEFOR_PHYSICAL);
-            case 'n' -> Optional.of(STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING);
-            case 'p' -> Optional.of(PUT_SPREADVERSUS_CALLVERSUS_UNDERLYING);
-            case 'q' -> Optional.of(DIAGONAL_STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING);
+            case 'a' -> Optional.of(LADDER_VERSUS_UNDERLYING);
+            case 'b' -> Optional.of(BUTTERFLY_VERSUS_UNDERLYING);
+            case 'c' -> Optional.of(CALL_SPREAD_VERSUS_PUT_VERSUS_UNDERLYING);
+            case 'd' -> Optional.of(CALL_OR_PUT_SPREAD_VERSUS_UNDERLYING);
+            case 'e' -> Optional.of(CALL_OR_PUT_CALENDAR_SPREAD_VERSUS_UNDERLYING);
+            case 'f' -> Optional.of(CALL_PUT_DIAGONAL_CALENDAR_SPREAD_VERSUS_UNDERLYING);
+            case 'g' -> Optional.of(GUTS_VERSUS_UNDERLYING);
+            case 'h' -> Optional.of(TWO_BY_ONE_CALL_OR_PUT_RATIO_SPREAD_VERSUS_UNDERLYING);
+            case 'i' -> Optional.of(IRON_BUTTERFLY_VERSUS_UNDERLYING);
+            case 'j' -> Optional.of(COMBO_VERSUS_UNDERLYING);
+            case 'k' -> Optional.of(STRANGLE_VERSUS_UNDERLYING);
+            case 'm' -> Optional.of(EXCHANGE_FOR_PHYSICAL);
+            case 'n' -> Optional.of(STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING);
+            case 'p' -> Optional.of(PUT_SPREAD_VERSUS_CALL_VERSUS_UNDERLYING);
+            case 'q' -> Optional.of(DIAGONAL_STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING);
             case 'r' -> Optional.of(SYNTHETIC);
-            case 's' -> Optional.of(STRADDLEVERSUS_UNDERLYING);
-            case 't' -> Optional.of(CONDORVERSUS_UNDERLYING);
+            case 's' -> Optional.of(STRADDLE_VERSUS_UNDERLYING);
+            case 't' -> Optional.of(CONDOR_VERSUS_UNDERLYING);
             case 'u' -> Optional.of(BUY_WRITE);
-            case 'v' -> Optional.of(IRON_CONDORVERSUS_UNDERLYING);
+            case 'v' -> Optional.of(IRON_CONDOR_VERSUS_UNDERLYING);
             case 'w' -> Optional.of(IRON_CONDOR);
-            case 'x' -> Optional.of(CALL_SPREADVERSUS_SELLA_PUT);
-            case 'y' -> Optional.of(PUT_SPREADVERSUS_SELLA_CALL);
-            case 'z' -> Optional.of(PUT_STRADDLEVERSUS_SELLA_CALLORA_PUT);
+            case 'x' -> Optional.of(CALL_SPREAD_VERSUS_SELL_A_PUT);
+            case 'y' -> Optional.of(PUT_SPREAD_VERSUS_SELL_A_CALL);
+            case 'z' -> Optional.of(PUT_STRADDLE_VERSUS_SELL_A_CALL_OR_A_PUT);
             default -> Optional.empty();
         };
     }

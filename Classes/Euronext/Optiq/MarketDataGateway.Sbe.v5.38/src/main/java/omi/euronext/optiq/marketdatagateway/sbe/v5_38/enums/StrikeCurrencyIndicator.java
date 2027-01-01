@@ -12,12 +12,12 @@ public enum StrikeCurrencyIndicator {
     /**
      * Change_rate_not_applied_to_the_strike_price
      */
-    CHANGERATENOTAPPLIEDTOTHESTRIKEPRICE((short) 0, "Change_rate_not_applied_to_the_strike_price"),
+    CHANGE_RATE_NOT_APPLIED_TO_THE_STRIKE_PRICE((short) 0, "Change_rate_not_applied_to_the_strike_price"),
 
     /**
      * Change_rate_applied_to_the_strike_price
      */
-    CHANGERATEAPPLIEDTOTHESTRIKEPRICE((short) 1, "Change_rate_applied_to_the_strike_price"),
+    CHANGE_RATE_APPLIED_TO_THE_STRIKE_PRICE((short) 1, "Change_rate_applied_to_the_strike_price"),
 
     /**
      * strikeCurrencyIndicator
@@ -59,8 +59,8 @@ public enum StrikeCurrencyIndicator {
      */
     public static Optional<StrikeCurrencyIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(CHANGERATENOTAPPLIEDTOTHESTRIKEPRICE);
-            case 1 -> Optional.of(CHANGERATEAPPLIEDTOTHESTRIKEPRICE);
+            case 0 -> Optional.of(CHANGE_RATE_NOT_APPLIED_TO_THE_STRIKE_PRICE);
+            case 1 -> Optional.of(CHANGE_RATE_APPLIED_TO_THE_STRIKE_PRICE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

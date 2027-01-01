@@ -10,22 +10,22 @@ public enum RiskLimitType {
     /**
      * Gross limit
      */
-    GROSSLIMIT((short) 1),
+    GROSS_LIMIT((short) 1),
 
     /**
      * Net limit
      */
-    NETLIMIT((short) 2),
+    NET_LIMIT((short) 2),
 
     /**
      * Long limit
      */
-    LONGLIMIT((short) 4),
+    LONG_LIMIT((short) 4),
 
     /**
      * Short limit
      */
-    SHORTLIMIT((short) 5),
+    SHORT_LIMIT((short) 5),
 
     /**
      * No Value

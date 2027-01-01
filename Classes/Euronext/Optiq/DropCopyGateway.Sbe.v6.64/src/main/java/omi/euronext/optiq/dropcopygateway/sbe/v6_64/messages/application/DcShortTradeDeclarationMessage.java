@@ -21,7 +21,7 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_64.fields.SettlementPeriodOptio
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.fields.SymbolIndexField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.fields.TradeTimeField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.fields.TradeTypeField;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_64.structs.DCShortTradeDeclarationMessageShortTradeDeclarationsGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_64.structs.ShortTradeDeclarationsGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_64.types.PrintOptions;
@@ -121,7 +121,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
     /**
      * ShortTradeDeclarations Block
      */
-    private final DCShortTradeDeclarationMessageShortTradeDeclarationsGroups dCShortTradeDeclarationMessageShortTradeDeclarationsGroups = new DCShortTradeDeclarationMessageShortTradeDeclarationsGroups();
+    private final ShortTradeDeclarationsGroups shortTradeDeclarationsGroups = new ShortTradeDeclarationsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -270,10 +270,10 @@ public final class DcShortTradeDeclarationMessage implements Message {
     /**
      * ShortTradeDeclarations Block
      *
-     * @return the DCShortTradeDeclarationMessageShortTradeDeclarationsGroups record
+     * @return the ShortTradeDeclarationsGroups record
      */
-    public DCShortTradeDeclarationMessageShortTradeDeclarationsGroups dCShortTradeDeclarationMessageShortTradeDeclarationsGroups() {
-        return dCShortTradeDeclarationMessageShortTradeDeclarationsGroups;
+    public ShortTradeDeclarationsGroups shortTradeDeclarationsGroups() {
+        return shortTradeDeclarationsGroups;
     }
 
     @Override
@@ -283,7 +283,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.byteLength() - DCShortTradeDeclarationMessageShortTradeDeclarationsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + shortTradeDeclarationsGroups.byteLength() - ShortTradeDeclarationsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -383,10 +383,10 @@ public final class DcShortTradeDeclarationMessage implements Message {
             return false;
         }
         cursor += GuaranteeFlagOptionalField.BYTE_LENGTH;
-        if (!dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.parseFrom(data, cursor, end)) {
+        if (!shortTradeDeclarationsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.byteLength();
+        cursor += shortTradeDeclarationsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -410,7 +410,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
         cursor = settlementPeriodOptional.encode(data, cursor);
         cursor = settlementFlagOptional.encode(data, cursor);
         cursor = guaranteeFlagOptional.encode(data, cursor);
-        cursor = dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.encode(data, cursor);
+        cursor = shortTradeDeclarationsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -426,7 +426,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.clear();
+        shortTradeDeclarationsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -446,7 +446,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
                 return false;
             }
         }
-        return dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.isRecognized();
+        return shortTradeDeclarationsGroups.isRecognized();
     }
 
     @Override
@@ -459,7 +459,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
                 return false;
             }
         }
-        if (!dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.isValid()) {
+        if (!shortTradeDeclarationsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -530,8 +530,8 @@ public final class DcShortTradeDeclarationMessage implements Message {
         if (!guaranteeFlagOptional.isDecoded()) {
             return Optional.of(guaranteeFlagOptional);
         }
-        if (!dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.isDecoded()) {
-            return dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.failedAt();
+        if (!shortTradeDeclarationsGroups.isDecoded()) {
+            return shortTradeDeclarationsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -574,7 +574,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.diffFields(message.dCShortTradeDeclarationMessageShortTradeDeclarationsGroups));
+        changed.addAll(shortTradeDeclarationsGroups.diffFields(message.shortTradeDeclarationsGroups));
         return changed;
     }
 
@@ -609,7 +609,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.toFormattedString(builder, options);
+            shortTradeDeclarationsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -621,7 +621,7 @@ public final class DcShortTradeDeclarationMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.toFormattedString(builder, nested);
+        shortTradeDeclarationsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -637,11 +637,11 @@ public final class DcShortTradeDeclarationMessage implements Message {
         if (!(other instanceof DcShortTradeDeclarationMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && dCShortTradeDeclarationMessageShortTradeDeclarationsGroups.equals(message.dCShortTradeDeclarationMessageShortTradeDeclarationsGroups);
+        return fields.equals(message.fields) && shortTradeDeclarationsGroups.equals(message.shortTradeDeclarationsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, dCShortTradeDeclarationMessageShortTradeDeclarationsGroups);
+        return Objects.hash(fields, shortTradeDeclarationsGroups);
     }
 }

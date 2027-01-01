@@ -115,6 +115,18 @@ public final class MarketStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Market data status: this field is an 8-character string; each position, counted from the left, has a specific meaning; a position with no definition is filled with a space.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingsessionidRaw() {
+        return Codec.getLongBE(buffer, offset + TRADINGSESSIONID_OFFSET);
+    }
+
+    /**
      * Maximum number of products (including indices)
      *
      * @return the value

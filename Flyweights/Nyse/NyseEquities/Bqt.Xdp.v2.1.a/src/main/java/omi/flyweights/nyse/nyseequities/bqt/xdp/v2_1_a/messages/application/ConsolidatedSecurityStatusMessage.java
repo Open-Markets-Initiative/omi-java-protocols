@@ -15,7 +15,7 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v2_1_a.types.Message;
  * Represents the ConsolidatedSecurityStatusMessage message from the Bqt protocol.
  *
  * <p>
- * This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.
+ * This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -49,9 +49,9 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     public static final int SYMBOL_INDEX_OFFSET = 8;
 
     /**
-     * Where {@link #symbolSeqNum()} starts, from the message's start.
+     * Where {@link #symbolSeqNumber()} starts, from the message's start.
      */
-    public static final int SYMBOL_SEQ_NUM_OFFSET = 12;
+    public static final int SYMBOL_SEQ_NUMBER_OFFSET = 12;
 
     /**
      * Where {@link #securityStatus()} starts, from the message's start.
@@ -161,8 +161,8 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
      *
      * @return the value
      */
-    public long symbolSeqNum() {
-        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    public long symbolSeqNumber() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUMBER_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
@@ -247,7 +247,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+     * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
      *
      * @return the value, or null when the protocol declares none for {@link #ssrTriggeringExchangeIdRaw()}
      */
@@ -256,7 +256,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+     * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
      *
      * @return the value as it was sent
      */
@@ -265,7 +265,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * This field is only populated when securityStatus = A and this security is listed on this exchange
+     * Default value is 0. This field is only populated when securityStatus = ‘A’
      *
      * @return the value
      */
@@ -283,7 +283,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
      *
      * @return the value, or null when the protocol declares none for {@link #ssrStateRaw()}
      */
@@ -292,7 +292,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+     * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
      *
      * @return the value as it was sent
      */
@@ -319,7 +319,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * Unused. Defaulted to 0x00.
+     * The current Session State.
      *
      * @return the value, or null when the protocol declares none for {@link #sessionStateRaw()}
      */
@@ -328,7 +328,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
     }
 
     /**
-     * Unused. Defaulted to 0x00.
+     * The current Session State.
      *
      * @return the value as it was sent
      */
@@ -342,7 +342,7 @@ public final class ConsolidatedSecurityStatusMessage extends Flyweight implement
         builder.append("sourceTime=").append(sourceTime());
         builder.append(", sourceTimeNs=").append(sourceTimeNs());
         builder.append(", symbolIndex=").append(symbolIndex());
-        builder.append(", symbolSeqNum=").append(symbolSeqNum());
+        builder.append(", symbolSeqNumber=").append(symbolSeqNumber());
         SecurityStatus securityStatus = securityStatus();
         if (securityStatus == null) {
             builder.append(", securityStatus=").append(securityStatusRaw());

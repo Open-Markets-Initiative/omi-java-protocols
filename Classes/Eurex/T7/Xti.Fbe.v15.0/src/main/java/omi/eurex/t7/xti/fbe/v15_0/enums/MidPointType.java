@@ -32,7 +32,7 @@ public enum MidPointType {
     /**
      * Midpoint order - Book Only and Counterparty Resting Time Restriction
      */
-    MID_POINT_CRTMBO((short) 5, "Midpoint order - Book Only and Counterparty Resting Time Restriction"),
+    MID_POINT_CRT_MBO((short) 5, "Midpoint order - Book Only and Counterparty Resting Time Restriction"),
 
     /**
      * No Value
@@ -78,7 +78,7 @@ public enum MidPointType {
             case 2 -> Optional.of(MID_POINT_SWEEP);
             case 3 -> Optional.of(MID_POINT_MBO);
             case 4 -> Optional.of(MID_POINT_CRT);
-            case 5 -> Optional.of(MID_POINT_CRTMBO);
+            case 5 -> Optional.of(MID_POINT_CRT_MBO);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

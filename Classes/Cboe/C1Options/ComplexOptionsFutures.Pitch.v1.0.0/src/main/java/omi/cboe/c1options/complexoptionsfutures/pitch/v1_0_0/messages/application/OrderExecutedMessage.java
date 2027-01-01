@@ -33,7 +33,7 @@ public final class OrderExecutedMessage implements Message {
     public static final String NAME = "Order Executed Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -67,7 +67,7 @@ public final class OrderExecutedMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

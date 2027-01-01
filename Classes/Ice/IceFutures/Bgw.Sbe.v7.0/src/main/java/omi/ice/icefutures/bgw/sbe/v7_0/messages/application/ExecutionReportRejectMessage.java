@@ -12,14 +12,14 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MemoField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrderStatusField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RejectResponseToField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIdOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -70,7 +70,7 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * origClOrdID
      */
-    private final OrigClOrdIDOptionalField origClOrdIDOptional = new OrigClOrdIDOptionalField();
+    private final OrigClOrdIdOptionalField origClOrdIdOptional = new OrigClOrdIdOptionalField();
 
     /**
      * orderStatus
@@ -105,7 +105,7 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * ExecutionReport_NewMessage
      */
-    private final ExecIDOrderExecId execIDOrderExecId = new ExecIDOrderExecId();
+    private final ExecIdOrderExecId execIdOrderExecId = new ExecIdOrderExecId();
 
     /**
      * ExecutionReport_NewMessage
@@ -115,7 +115,7 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordTypeOptional), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIDOptional), List.<Field>of(orderStatus), List.<Field>of(rejectResponseTo), List.<Field>of(rejectReason), List.<Field>of(exchangeCode), List.<Field>of(memo), List.<Field>of(text)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIdOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordTypeOptional), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIdOptional), List.<Field>of(orderStatus), List.<Field>of(rejectResponseTo), List.<Field>of(rejectReason), List.<Field>of(exchangeCode), List.<Field>of(memo), List.<Field>of(text)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -169,10 +169,10 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * origClOrdID
      *
-     * @return the OrigClOrdIDOptional field
+     * @return the OrigClOrdIdOptional field
      */
-    public OrigClOrdIDOptionalField origClOrdIDOptional() {
-        return origClOrdIDOptional;
+    public OrigClOrdIdOptionalField origClOrdIdOptional() {
+        return origClOrdIdOptional;
     }
 
     /**
@@ -232,10 +232,10 @@ public final class ExecutionReportRejectMessage implements Message {
     /**
      * ExecutionReport_NewMessage
      *
-     * @return the ExecIDOrderExecId record
+     * @return the ExecIdOrderExecId record
      */
-    public ExecIDOrderExecId execIDOrderExecId() {
-        return execIDOrderExecId;
+    public ExecIdOrderExecId execIdOrderExecId() {
+        return execIdOrderExecId;
     }
 
     /**
@@ -270,7 +270,7 @@ public final class ExecutionReportRejectMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
+        return Optional.ofNullable(execIdOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -298,10 +298,10 @@ public final class ExecutionReportRejectMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!execIDOrderExecId.parseFrom(data, cursor, end - 175)) {
+        if (!execIdOrderExecId.parseFrom(data, cursor, end - 175)) {
             return false;
         }
-        cursor += execIDOrderExecId.byteLength();
+        cursor += execIdOrderExecId.byteLength();
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
@@ -322,10 +322,10 @@ public final class ExecutionReportRejectMessage implements Message {
             return false;
         }
         cursor += origOrderId.byteLength();
-        if (!origClOrdIDOptional.parse(data, cursor)) {
+        if (!origClOrdIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrigClOrdIDOptionalField.BYTE_LENGTH;
+        cursor += OrigClOrdIdOptionalField.BYTE_LENGTH;
         if (!orderStatus.parse(data, cursor)) {
             return false;
         }
@@ -354,13 +354,13 @@ public final class ExecutionReportRejectMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = execIDOrderExecId.encode(data, cursor);
+        cursor = execIdOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = ordTypeOptional.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
-        cursor = origClOrdIDOptional.encode(data, cursor);
+        cursor = origClOrdIdOptional.encode(data, cursor);
         cursor = orderStatus.encode(data, cursor);
         cursor = rejectResponseTo.encode(data, cursor);
         cursor = rejectReason.encode(data, cursor);
@@ -382,7 +382,7 @@ public final class ExecutionReportRejectMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        execIDOrderExecId.clear();
+        execIdOrderExecId.clear();
         origOrderId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -454,7 +454,7 @@ public final class ExecutionReportRejectMessage implements Message {
             case "Symbol" -> Optional.of(symbol);
             case "OrdTypeOptional" -> Optional.of(ordTypeOptional);
             case "Side" -> Optional.of(side);
-            case "OrigClOrdIDOptional" -> Optional.of(origClOrdIDOptional);
+            case "OrigClOrdIdOptional" -> Optional.of(origClOrdIdOptional);
             case "OrderStatus" -> Optional.of(orderStatus);
             case "RejectResponseTo" -> Optional.of(rejectResponseTo);
             case "RejectReason" -> Optional.of(rejectReason);

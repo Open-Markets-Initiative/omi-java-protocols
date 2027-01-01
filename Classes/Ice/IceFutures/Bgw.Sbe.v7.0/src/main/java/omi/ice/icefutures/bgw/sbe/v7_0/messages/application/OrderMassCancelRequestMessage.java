@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.MarketTypeIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MassCancelRequestTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OnBehalfOfSubIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.PriceOptionalField;
@@ -65,7 +65,7 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * marketTypeID
      */
-    private final MarketTypeIDOptionalField marketTypeIDOptional = new MarketTypeIDOptionalField();
+    private final MarketTypeIdOptionalField marketTypeIdOptional = new MarketTypeIdOptionalField();
 
     /**
      * price
@@ -85,12 +85,12 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      */
-    private final OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional = new OnBehalfOfSubIDOptionalField();
+    private final OnBehalfOfSubIdOptionalField onBehalfOfSubIdOptional = new OnBehalfOfSubIdOptionalField();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(originatorUserId, ordTypeOptional, sideOptional, symbolOptional, clOrdId, marketTypeIDOptional, priceOptional, massCancelRequestType, timeInForceOptional, onBehalfOfSubIDOptional);
+    private final List<Field> fields = List.of(originatorUserId, ordTypeOptional, sideOptional, symbolOptional, clOrdId, marketTypeIdOptional, priceOptional, massCancelRequestType, timeInForceOptional, onBehalfOfSubIdOptional);
 
     private byte[] buffer;
 
@@ -144,10 +144,10 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * marketTypeID
      *
-     * @return the MarketTypeIDOptional field
+     * @return the MarketTypeIdOptional field
      */
-    public MarketTypeIDOptionalField marketTypeIDOptional() {
-        return marketTypeIDOptional;
+    public MarketTypeIdOptionalField marketTypeIdOptional() {
+        return marketTypeIdOptional;
     }
 
     /**
@@ -180,10 +180,10 @@ public final class OrderMassCancelRequestMessage implements Message {
     /**
      * onBehalfOfSubID
      *
-     * @return the OnBehalfOfSubIDOptional field
+     * @return the OnBehalfOfSubIdOptional field
      */
-    public OnBehalfOfSubIDOptionalField onBehalfOfSubIDOptional() {
-        return onBehalfOfSubIDOptional;
+    public OnBehalfOfSubIdOptionalField onBehalfOfSubIdOptional() {
+        return onBehalfOfSubIdOptional;
     }
 
     @Override
@@ -253,10 +253,10 @@ public final class OrderMassCancelRequestMessage implements Message {
             return false;
         }
         cursor += ClOrdIdField.BYTE_LENGTH;
-        if (!marketTypeIDOptional.parse(data, cursor)) {
+        if (!marketTypeIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += MarketTypeIDOptionalField.BYTE_LENGTH;
+        cursor += MarketTypeIdOptionalField.BYTE_LENGTH;
         if (!priceOptional.parse(data, cursor)) {
             return false;
         }
@@ -269,7 +269,7 @@ public final class OrderMassCancelRequestMessage implements Message {
             return false;
         }
         cursor += TimeInForceOptionalField.BYTE_LENGTH;
-        return onBehalfOfSubIDOptional.parse(data, cursor);
+        return onBehalfOfSubIdOptional.parse(data, cursor);
     }
 
     @Override
@@ -281,11 +281,11 @@ public final class OrderMassCancelRequestMessage implements Message {
         cursor = sideOptional.encode(data, cursor);
         cursor = symbolOptional.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
-        cursor = marketTypeIDOptional.encode(data, cursor);
+        cursor = marketTypeIdOptional.encode(data, cursor);
         cursor = priceOptional.encode(data, cursor);
         cursor = massCancelRequestType.encode(data, cursor);
         cursor = timeInForceOptional.encode(data, cursor);
-        cursor = onBehalfOfSubIDOptional.encode(data, cursor);
+        cursor = onBehalfOfSubIdOptional.encode(data, cursor);
         return cursor;
     }
 
@@ -371,11 +371,11 @@ public final class OrderMassCancelRequestMessage implements Message {
             case "SideOptional" -> Optional.of(sideOptional);
             case "SymbolOptional" -> Optional.of(symbolOptional);
             case "ClOrdId" -> Optional.of(clOrdId);
-            case "MarketTypeIDOptional" -> Optional.of(marketTypeIDOptional);
+            case "MarketTypeIdOptional" -> Optional.of(marketTypeIdOptional);
             case "PriceOptional" -> Optional.of(priceOptional);
             case "MassCancelRequestType" -> Optional.of(massCancelRequestType);
             case "TimeInForceOptional" -> Optional.of(timeInForceOptional);
-            case "OnBehalfOfSubIDOptional" -> Optional.of(onBehalfOfSubIDOptional);
+            case "OnBehalfOfSubIdOptional" -> Optional.of(onBehalfOfSubIdOptional);
             default -> Optional.empty();
         };
     }

@@ -320,6 +320,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Board
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardRaw() {
+        return (Codec.getIntBE(buffer, offset + BOARD_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

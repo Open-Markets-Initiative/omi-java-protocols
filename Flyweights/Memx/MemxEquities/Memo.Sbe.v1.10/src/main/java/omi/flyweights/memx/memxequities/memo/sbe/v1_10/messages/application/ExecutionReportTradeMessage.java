@@ -227,7 +227,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the value, or null when the protocol declares none for {@link #lastLiquidityIndRaw()}
      */
@@ -236,7 +236,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     }
 
     /**
-     * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the value as it was sent
      */
@@ -280,6 +280,18 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
      */
     public TextView linkIdOptional() {
         return linkIdOptionalView.wrap(buffer, offset + LINK_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * LnkId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long linkIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LINK_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

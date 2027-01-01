@@ -7,11 +7,11 @@ import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messa
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionNotificationMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionSummaryMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionTradeMessage;
-import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionUpdateMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.DeleteOrderMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.EndOfSession;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderLongMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderShortMessage;
+import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OptionsAuctionUpdateMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedAtPriceSizeMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedMessage;
 import omi.flyweights.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ReduceSizeLongMessage;
@@ -82,7 +82,7 @@ public final class PayloadDecoder {
 
     private final WidthUpdate widthUpdate = new WidthUpdate();
 
-    private final AuctionUpdateMessage auctionUpdateMessage = new AuctionUpdateMessage();
+    private final OptionsAuctionUpdateMessage optionsAuctionUpdateMessage = new OptionsAuctionUpdateMessage();
 
     private final AuctionSummaryMessage auctionSummaryMessage = new AuctionSummaryMessage();
 
@@ -198,8 +198,8 @@ public final class PayloadDecoder {
             return widthUpdate;
         }
         if (messageType == 209L) {
-            auctionUpdateMessage.wrap(buffer, offset, end);
-            return auctionUpdateMessage;
+            optionsAuctionUpdateMessage.wrap(buffer, offset, end);
+            return optionsAuctionUpdateMessage;
         }
         if (messageType == 150L) {
             auctionSummaryMessage.wrap(buffer, offset, end);

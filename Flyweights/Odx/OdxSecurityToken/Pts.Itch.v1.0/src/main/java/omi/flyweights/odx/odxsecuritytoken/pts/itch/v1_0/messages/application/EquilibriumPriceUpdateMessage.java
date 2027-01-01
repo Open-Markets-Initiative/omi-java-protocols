@@ -86,6 +86,18 @@ public final class EquilibriumPriceUpdateMessage extends Flyweight implements Me
     }
 
     /**
+     * Orderbook ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long orderbookIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ORDERBOOK_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Equilibrium Price. 7FFFFFFF hex = no price available.
      *
      * @return the raw integer, the value times ten to the power of EQUILIBRIUM_PRICE_DECIMALS

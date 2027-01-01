@@ -1,6 +1,7 @@
 package omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.dispatch;
 
 import omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.messages.application.IndexValueMessage;
+import omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.messages.application.SymbolDefinitionMessage;
 import omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.messages.application.SyntheticFutureValueMessage;
 import omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.messages.application.SystemTimeMessage;
 import omi.flyweights.miax.miaxoptions.mpf.mach.v1_1.types.Message;
@@ -15,6 +16,8 @@ import org.agrona.DirectBuffer;
 public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final SymbolDefinitionMessage symbolDefinitionMessage = new SymbolDefinitionMessage();
 
     private final IndexValueMessage indexValueMessage = new IndexValueMessage();
 
@@ -41,6 +44,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 's':
+                symbolDefinitionMessage.wrap(buffer, offset, end);
+                return symbolDefinitionMessage;
             case 'I':
                 indexValueMessage.wrap(buffer, offset, end);
                 return indexValueMessage;

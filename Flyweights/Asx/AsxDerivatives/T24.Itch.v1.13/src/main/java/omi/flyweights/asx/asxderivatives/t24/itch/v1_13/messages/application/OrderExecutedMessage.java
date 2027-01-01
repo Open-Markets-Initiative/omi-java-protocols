@@ -79,11 +79,6 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
     public static final int TRADE_PRICE_OFFSET = 32;
 
     /**
-     * The decimal places of {@link #tradePrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int TRADE_PRICE_DECIMALS = 2;
-
-    /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
     public OrderExecutedMessage() {
@@ -201,7 +196,7 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
     /**
      * Price of Trade.
      *
-     * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS
+     * @return the value
      */
     public int tradePrice() {
         return Codec.getIntBE(buffer, offset + TRADE_PRICE_OFFSET);

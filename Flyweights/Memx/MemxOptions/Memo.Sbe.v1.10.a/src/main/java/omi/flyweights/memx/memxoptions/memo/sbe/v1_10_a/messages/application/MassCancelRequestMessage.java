@@ -124,6 +124,18 @@ public final class MassCancelRequestMessage extends Flyweight implements Message
     }
 
     /**
+     * Cancel all orders on this EFID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long efidOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + EFID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID must be provided to denote the specific option series (root, put/call, expiration, and strike price) to cancel orders on. This option must be a series of the provided underlying symbol. If UnderlyingOrSeries is set to CancelAllOnUnderlying then all orders on that underlying that match the rest of the filter will be canceled.
      *
      * @return the value, or null when the protocol declares none for {@link #underlyingOrSeriesRaw()}
@@ -153,6 +165,18 @@ public final class MassCancelRequestMessage extends Flyweight implements Message
     }
 
     /**
+     * The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this message.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlierRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLIER_OFFSET);
+    }
+
+    /**
      * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -161,6 +185,18 @@ public final class MassCancelRequestMessage extends Flyweight implements Message
      */
     public TextView optionsSecurityIdOptional() {
         return optionsSecurityIdOptionalView.wrap(buffer, offset + OPTIONS_SECURITY_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long optionsSecurityIdOptionalRaw() {
+        return Codec.getLongBE(buffer, offset + OPTIONS_SECURITY_ID_OPTIONAL_OFFSET);
     }
 
     /**

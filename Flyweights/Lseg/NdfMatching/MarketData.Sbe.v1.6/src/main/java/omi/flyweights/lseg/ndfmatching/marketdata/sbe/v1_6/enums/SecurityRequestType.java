@@ -10,7 +10,7 @@ public enum SecurityRequestType {
     /**
      * All_securities
      */
-    ALLSECURITIES('8');
+    ALL_SECURITIES('8');
 
     private static final SecurityRequestType[] BY_WIRE = new SecurityRequestType[256];
 

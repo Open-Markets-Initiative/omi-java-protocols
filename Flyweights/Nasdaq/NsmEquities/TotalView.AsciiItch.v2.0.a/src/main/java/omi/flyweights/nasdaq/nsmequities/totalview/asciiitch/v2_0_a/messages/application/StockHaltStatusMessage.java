@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application;
 
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.enums.StockHalted;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.types.Message;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.types.TextView;
@@ -64,6 +65,18 @@ public final class StockHaltStatusMessage extends Flyweight implements Message {
      */
     public TextView stock() {
         return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
     }
 
     /**

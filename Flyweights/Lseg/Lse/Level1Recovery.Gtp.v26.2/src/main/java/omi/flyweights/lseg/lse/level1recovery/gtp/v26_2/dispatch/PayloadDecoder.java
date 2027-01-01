@@ -1,15 +1,17 @@
 package omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.dispatch;
 
-import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.InstrumentDirectoryEquitiesMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.RecoveryRequestMessage;
-import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.RecoveryResponseMessage;
-import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.StatisticsSnapshotMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.TopOfBookMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.application.TradeMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.session.RecoveryRequestMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.session.RecoveryResponseMessage;
+import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.lse.level1recovery.gtp.v26_2.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -33,11 +35,15 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
     private final TopOfBookMessage topOfBookMessage = new TopOfBookMessage();
 
     private final OrderBookClearMessage orderBookClearMessage = new OrderBookClearMessage();
 
     private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final InstrumentDirectoryEquitiesMessage instrumentDirectoryEquitiesMessage = new InstrumentDirectoryEquitiesMessage();
 
     private final StatisticsSnapshotMessage statisticsSnapshotMessage = new StatisticsSnapshotMessage();
 
@@ -82,6 +88,10 @@ public final class PayloadDecoder {
             systemEventMessage.wrap(buffer, offset, end);
             return systemEventMessage;
         }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
         if (messageType == 105L) {
             topOfBookMessage.wrap(buffer, offset, end);
             return topOfBookMessage;
@@ -93,6 +103,10 @@ public final class PayloadDecoder {
         if (messageType == 80L) {
             tradeMessage.wrap(buffer, offset, end);
             return tradeMessage;
+        }
+        if (messageType == 82L) {
+            instrumentDirectoryEquitiesMessage.wrap(buffer, offset, end);
+            return instrumentDirectoryEquitiesMessage;
         }
         if (messageType == 107L) {
             statisticsSnapshotMessage.wrap(buffer, offset, end);

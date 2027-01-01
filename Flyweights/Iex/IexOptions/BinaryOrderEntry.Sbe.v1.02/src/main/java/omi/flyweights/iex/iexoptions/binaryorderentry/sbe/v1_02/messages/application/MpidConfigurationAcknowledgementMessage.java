@@ -148,6 +148,18 @@ public final class MpidConfigurationAcknowledgementMessage extends Flyweight imp
     }
 
     /**
+     * marketParticipantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mpidStatus
      *
      * @return the value, or null when the protocol declares none for {@link #mpidStatusRaw()}
@@ -174,6 +186,18 @@ public final class MpidConfigurationAcknowledgementMessage extends Flyweight imp
      */
     public TextView member() {
         return memberView.wrap(buffer, offset + MEMBER_OFFSET);
+    }
+
+    /**
+     * member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberRaw() {
+        return Codec.getLongBE(buffer, offset + MEMBER_OFFSET);
     }
 
     /**
@@ -225,6 +249,18 @@ public final class MpidConfigurationAcknowledgementMessage extends Flyweight imp
      */
     public TextView defaultClearingAccount() {
         return defaultClearingAccountView.wrap(buffer, offset + DEFAULT_CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * defaultClearingAccount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long defaultClearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + DEFAULT_CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

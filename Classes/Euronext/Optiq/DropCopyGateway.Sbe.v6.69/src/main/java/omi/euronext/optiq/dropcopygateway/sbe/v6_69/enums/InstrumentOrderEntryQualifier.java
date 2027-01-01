@@ -22,7 +22,7 @@ public enum InstrumentOrderEntryQualifier {
     /**
      * Cancel_and_Modify_Only
      */
-    CANCELAND_MODIFY_ONLY((short) 2, "Cancel_and_Modify_Only"),
+    CANCEL_AND_MODIFY_ONLY((short) 2, "Cancel_and_Modify_Only"),
 
     /**
      * Cancel_Only
@@ -71,7 +71,7 @@ public enum InstrumentOrderEntryQualifier {
         return switch (wire) {
             case 0 -> Optional.of(ORDER_ENTRY_CANCEL_MODIFY_DISABLED);
             case 1 -> Optional.of(ORDER_ENTRY_CANCEL_MODIFY_ENABLED);
-            case 2 -> Optional.of(CANCELAND_MODIFY_ONLY);
+            case 2 -> Optional.of(CANCEL_AND_MODIFY_ONLY);
             case 3 -> Optional.of(CANCEL_ONLY);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

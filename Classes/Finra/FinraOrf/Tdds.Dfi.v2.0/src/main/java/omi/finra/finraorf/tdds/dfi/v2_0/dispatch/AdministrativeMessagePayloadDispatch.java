@@ -2,14 +2,13 @@ package omi.finra.finraorf.tdds.dfi.v2_0.dispatch;
 
 import java.util.Optional;
 import omi.finra.finraorf.tdds.dfi.v2_0.messages.application.ClosingTradeSummaryReportMessage;
+import omi.finra.finraorf.tdds.dfi.v2_0.messages.application.GeneralAdministrativeMessage;
 import omi.finra.finraorf.tdds.dfi.v2_0.messages.application.MarketWideCircuitBreakerEventMessage;
 import omi.finra.finraorf.tdds.dfi.v2_0.messages.application.TradingActionMessage;
 import omi.finra.finraorf.tdds.dfi.v2_0.types.Message;
 
 /**
  * Selects the message a Administrative Message Payload branch holds by its Administrative Message Type.
- *
- * <p>Messages it may select that this library does not decode: GeneralAdministrativeMessage.</p>
  */
 public final class AdministrativeMessagePayloadDispatch {
 
@@ -27,7 +26,9 @@ public final class AdministrativeMessagePayloadDispatch {
      */
     public static Optional<Message> decode(char administrativeMessageType, byte[] data, int offset, int end) {
         Message message;
-        if (administrativeMessageType == '2') {
+        if (administrativeMessageType == 'A') {
+            message = new GeneralAdministrativeMessage();
+        } else if (administrativeMessageType == '2') {
             message = new ClosingTradeSummaryReportMessage();
         } else if (administrativeMessageType == 'H') {
             message = new TradingActionMessage();

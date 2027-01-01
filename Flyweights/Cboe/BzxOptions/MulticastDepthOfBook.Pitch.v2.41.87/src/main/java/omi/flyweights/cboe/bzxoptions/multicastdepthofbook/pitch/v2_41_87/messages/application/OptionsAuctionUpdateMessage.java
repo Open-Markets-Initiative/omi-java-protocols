@@ -148,6 +148,18 @@ public final class OptionsAuctionUpdateMessage extends Flyweight implements Mess
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long expandedSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + EXPANDED_SYMBOL_OFFSET);
+    }
+
+    /**
      * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
      *
      * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}

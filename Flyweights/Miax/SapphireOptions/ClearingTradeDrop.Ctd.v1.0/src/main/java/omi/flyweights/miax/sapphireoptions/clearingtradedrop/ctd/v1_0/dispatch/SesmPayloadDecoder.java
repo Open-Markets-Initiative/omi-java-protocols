@@ -1,8 +1,11 @@
 package omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.dispatch;
 
+import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.GoodbyePacket;
 import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.LoginRequest;
 import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.LoginResponse;
+import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.LogoutRequest;
 import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.RetransmissionRequest;
+import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.messages.session.TestPacket;
 import omi.flyweights.miax.sapphireoptions.clearingtradedrop.ctd.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -19,6 +22,12 @@ public final class SesmPayloadDecoder {
     private final LoginResponse loginResponse = new LoginResponse();
 
     private final RetransmissionRequest retransmissionRequest = new RetransmissionRequest();
+
+    private final LogoutRequest logoutRequest = new LogoutRequest();
+
+    private final GoodbyePacket goodbyePacket = new GoodbyePacket();
+
+    private final TestPacket testPacket = new TestPacket();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -47,6 +56,15 @@ public final class SesmPayloadDecoder {
             case 'A':
                 retransmissionRequest.wrap(buffer, offset, end);
                 return retransmissionRequest;
+            case 'X':
+                logoutRequest.wrap(buffer, offset, end);
+                return logoutRequest;
+            case 'G':
+                goodbyePacket.wrap(buffer, offset, end);
+                return goodbyePacket;
+            case 'T':
+                testPacket.wrap(buffer, offset, end);
+                return testPacket;
             default:
                 return null;
         }

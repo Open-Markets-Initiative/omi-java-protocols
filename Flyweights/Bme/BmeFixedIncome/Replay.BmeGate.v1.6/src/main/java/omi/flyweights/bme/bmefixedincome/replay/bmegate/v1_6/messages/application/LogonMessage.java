@@ -93,6 +93,18 @@ public final class LogonMessage extends Flyweight implements Message {
     }
 
     /**
+     * Identifier of the user as assigned by BME
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
      * User password
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -141,6 +153,18 @@ public final class LogonMessage extends Flyweight implements Message {
      */
     public TextView protocolVersion() {
         return protocolVersionView.wrap(buffer, offset + PROTOCOL_VERSION_OFFSET);
+    }
+
+    /**
+     * Identification of the binary protocol version
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long protocolVersionRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROTOCOL_VERSION_OFFSET);
     }
 
     @Override

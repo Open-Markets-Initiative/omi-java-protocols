@@ -98,7 +98,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final LastQtyField lastQty = new LastQtyField();
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      */
     private final LastPxField lastPx = new LastPxField();
 
@@ -123,7 +123,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description referenced order removed liquidity from or added liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      */
     private final LastLiquidityIndField lastLiquidityInd = new LastLiquidityIndField();
 
@@ -143,7 +143,7 @@ public final class ExecutionReportTradeMessage implements Message {
     private final TradingCapacityField tradingCapacity = new TradingCapacityField();
 
     /**
-     * TradingCapacity of the contra order. This field is provided for MEMX exchange executions. This field will not be provided for executions on remote exchanges. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.2.1.6 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 16 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 60 Field Offset Length Type Tag Ref Num Req'd Description
+     * TradingCapacity of the contra order. This field is provided for MEMX exchange executions. This field will not be provided for executions on remote exchanges.
      */
     private final ContraTradingCapacityField contraTradingCapacity = new ContraTradingCapacityField();
 
@@ -243,7 +243,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      *
      * @return the LastPx field
      */
@@ -288,7 +288,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description referenced order removed liquidity from or added liquidity to the MEMX book.
+     * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
      *
      * @return the LastLiquidityInd field
      */
@@ -324,7 +324,7 @@ public final class ExecutionReportTradeMessage implements Message {
     }
 
     /**
-     * TradingCapacity of the contra order. This field is provided for MEMX exchange executions. This field will not be provided for executions on remote exchanges. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.2.1.6 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 16 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 60 Field Offset Length Type Tag Ref Num Req'd Description
+     * TradingCapacity of the contra order. This field is provided for MEMX exchange executions. This field will not be provided for executions on remote exchanges.
      *
      * @return the ContraTradingCapacity field
      */

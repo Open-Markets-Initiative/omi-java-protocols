@@ -27,17 +27,17 @@ public enum MmtMarketMechanism {
     /**
      * Off_Book_including_Voice_or_Messaging_Trading
      */
-    OFF_BOOKINCLUDING_VOICEOR_MESSAGING_TRADING((short) 4, "Off_Book_including_Voice_or_Messaging_Trading"),
+    OFF_BOOK_INCLUDING_VOICE_OR_MESSAGING_TRADING((short) 4, "Off_Book_including_Voice_or_Messaging_Trading"),
 
     /**
      * Periodic_Auction_equal_Uncrossing
      */
-    PERIODIC_AUCTIONEQUAL_UNCROSSING((short) 5, "Periodic_Auction_equal_Uncrossing"),
+    PERIODIC_AUCTION_EQUAL_UNCROSSING((short) 5, "Periodic_Auction_equal_Uncrossing"),
 
     /**
      * Request_for_Quotes
      */
-    REQUESTFOR_QUOTES((short) 6, "Request_for_Quotes"),
+    REQUEST_FOR_QUOTES((short) 6, "Request_for_Quotes"),
 
     /**
      * Hybrid_System
@@ -92,9 +92,9 @@ public enum MmtMarketMechanism {
             case 1 -> Optional.of(CENTRAL_LIMIT_ORDER_BOOK);
             case 2 -> Optional.of(QUOTE_DRIVEN_MARKET);
             case 3 -> Optional.of(DARK_ORDER_BOOK);
-            case 4 -> Optional.of(OFF_BOOKINCLUDING_VOICEOR_MESSAGING_TRADING);
-            case 5 -> Optional.of(PERIODIC_AUCTIONEQUAL_UNCROSSING);
-            case 6 -> Optional.of(REQUESTFOR_QUOTES);
+            case 4 -> Optional.of(OFF_BOOK_INCLUDING_VOICE_OR_MESSAGING_TRADING);
+            case 5 -> Optional.of(PERIODIC_AUCTION_EQUAL_UNCROSSING);
+            case 6 -> Optional.of(REQUEST_FOR_QUOTES);
             case 8 -> Optional.of(HYBRID_SYSTEM);
             case 9 -> Optional.of(ANY_OTHER_EXCLUDING_HYBRID);
             case 255 -> Optional.of(NO_VALUE);

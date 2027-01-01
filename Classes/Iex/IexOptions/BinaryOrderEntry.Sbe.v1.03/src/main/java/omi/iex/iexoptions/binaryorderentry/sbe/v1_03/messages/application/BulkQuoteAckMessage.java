@@ -13,7 +13,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.CustomGroupIdOptiona
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.MarketParticipantIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.ThrottleIndicatorField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.TransactTimeField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.structs.BulkQuoteAckMessageQuoteAcksGroups;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.structs.QuoteAcksGroups;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.Field;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.Message;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.PrintOptions;
@@ -73,7 +73,7 @@ public final class BulkQuoteAckMessage implements Message {
     /**
      * quoteAcks Block
      */
-    private final BulkQuoteAckMessageQuoteAcksGroups bulkQuoteAckMessageQuoteAcksGroups = new BulkQuoteAckMessageQuoteAcksGroups();
+    private final QuoteAcksGroups quoteAcksGroups = new QuoteAcksGroups();
 
     /**
      * This message's fields, in wire order.
@@ -150,10 +150,10 @@ public final class BulkQuoteAckMessage implements Message {
     /**
      * quoteAcks Block
      *
-     * @return the BulkQuoteAckMessageQuoteAcksGroups record
+     * @return the QuoteAcksGroups record
      */
-    public BulkQuoteAckMessageQuoteAcksGroups bulkQuoteAckMessageQuoteAcksGroups() {
-        return bulkQuoteAckMessageQuoteAcksGroups;
+    public QuoteAcksGroups quoteAcksGroups() {
+        return quoteAcksGroups;
     }
 
     @Override
@@ -163,7 +163,7 @@ public final class BulkQuoteAckMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + bulkQuoteAckMessageQuoteAcksGroups.byteLength() - BulkQuoteAckMessageQuoteAcksGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + quoteAcksGroups.byteLength() - QuoteAcksGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -231,10 +231,10 @@ public final class BulkQuoteAckMessage implements Message {
             return false;
         }
         cursor += ThrottleIndicatorField.BYTE_LENGTH;
-        if (!bulkQuoteAckMessageQuoteAcksGroups.parseFrom(data, cursor, end)) {
+        if (!quoteAcksGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += bulkQuoteAckMessageQuoteAcksGroups.byteLength();
+        cursor += quoteAcksGroups.byteLength();
 
         return cursor <= end;
     }
@@ -250,7 +250,7 @@ public final class BulkQuoteAckMessage implements Message {
         cursor = clearingAccount.encode(data, cursor);
         cursor = aiq.encode(data, cursor);
         cursor = throttleIndicator.encode(data, cursor);
-        cursor = bulkQuoteAckMessageQuoteAcksGroups.encode(data, cursor);
+        cursor = quoteAcksGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -266,7 +266,7 @@ public final class BulkQuoteAckMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        bulkQuoteAckMessageQuoteAcksGroups.clear();
+        quoteAcksGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -286,7 +286,7 @@ public final class BulkQuoteAckMessage implements Message {
                 return false;
             }
         }
-        return bulkQuoteAckMessageQuoteAcksGroups.isRecognized();
+        return quoteAcksGroups.isRecognized();
     }
 
     @Override
@@ -299,7 +299,7 @@ public final class BulkQuoteAckMessage implements Message {
                 return false;
             }
         }
-        if (!bulkQuoteAckMessageQuoteAcksGroups.isValid()) {
+        if (!quoteAcksGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -346,8 +346,8 @@ public final class BulkQuoteAckMessage implements Message {
         if (!throttleIndicator.isDecoded()) {
             return Optional.of(throttleIndicator);
         }
-        if (!bulkQuoteAckMessageQuoteAcksGroups.isDecoded()) {
-            return bulkQuoteAckMessageQuoteAcksGroups.failedAt();
+        if (!quoteAcksGroups.isDecoded()) {
+            return quoteAcksGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -382,7 +382,7 @@ public final class BulkQuoteAckMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(bulkQuoteAckMessageQuoteAcksGroups.diffFields(message.bulkQuoteAckMessageQuoteAcksGroups));
+        changed.addAll(quoteAcksGroups.diffFields(message.quoteAcksGroups));
         return changed;
     }
 
@@ -417,7 +417,7 @@ public final class BulkQuoteAckMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            bulkQuoteAckMessageQuoteAcksGroups.toFormattedString(builder, options);
+            quoteAcksGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -429,7 +429,7 @@ public final class BulkQuoteAckMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        bulkQuoteAckMessageQuoteAcksGroups.toFormattedString(builder, nested);
+        quoteAcksGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -445,11 +445,11 @@ public final class BulkQuoteAckMessage implements Message {
         if (!(other instanceof BulkQuoteAckMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && bulkQuoteAckMessageQuoteAcksGroups.equals(message.bulkQuoteAckMessageQuoteAcksGroups);
+        return fields.equals(message.fields) && quoteAcksGroups.equals(message.quoteAcksGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, bulkQuoteAckMessageQuoteAcksGroups);
+        return Objects.hash(fields, quoteAcksGroups);
     }
 }

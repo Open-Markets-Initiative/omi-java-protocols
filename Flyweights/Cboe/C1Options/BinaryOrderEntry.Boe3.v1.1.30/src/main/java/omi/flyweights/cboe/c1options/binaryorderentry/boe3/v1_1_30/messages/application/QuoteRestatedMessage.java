@@ -167,6 +167,18 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Entire Cboe format symbol for a quote update
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quoteSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + QUOTE_SYMBOL_OFFSET);
+    }
+
+    /**
      * Side
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}

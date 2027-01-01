@@ -35,9 +35,14 @@ public enum MarketMechanism {
     PERIODIC_AUCTION('5', "Periodic Auction"),
 
     /**
-     * Request For Quotes 7 Any Other Including Hybrid
+     * Request For Quotes
      */
-    REQUEST_FOR_QUOTES_7_ANY_OTHER_INCLUDING_HYBRID('6', "Request For Quotes 7 Any Other Including Hybrid");
+    REQUEST_FOR_QUOTES('6', "Request For Quotes"),
+
+    /**
+     * Any Other Including Hybrid
+     */
+    ANY_OTHER_INCLUDING_HYBRID('7', "Any Other Including Hybrid");
 
     private final char wire;
 
@@ -79,7 +84,8 @@ public enum MarketMechanism {
             case '3' -> Optional.of(DARK_ORDER_BOOK);
             case '4' -> Optional.of(OFF_BOOK);
             case '5' -> Optional.of(PERIODIC_AUCTION);
-            case '6' -> Optional.of(REQUEST_FOR_QUOTES_7_ANY_OTHER_INCLUDING_HYBRID);
+            case '6' -> Optional.of(REQUEST_FOR_QUOTES);
+            case '7' -> Optional.of(ANY_OTHER_INCLUDING_HYBRID);
             default -> Optional.empty();
         };
     }

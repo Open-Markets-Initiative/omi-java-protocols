@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_12.enums;
 
 /**
- * Defines the reprice behavior when market is locked or crossed.
+ * Reprice behavior when market is locked or crossed.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -1,5 +1,6 @@
 package omi.flyweights.tradelogiq.lynxats.snapshotrecovery.itch.v1_09.dispatch;
 
+import omi.flyweights.tradelogiq.lynxats.snapshotrecovery.itch.v1_09.messages.session.LoginAcceptedPacket;
 import omi.flyweights.tradelogiq.lynxats.snapshotrecovery.itch.v1_09.messages.session.LoginRejectedPacket;
 import omi.flyweights.tradelogiq.lynxats.snapshotrecovery.itch.v1_09.types.Message;
 import org.agrona.DirectBuffer;
@@ -11,6 +12,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ServerPayloadDecoder {
+
+    private final LoginAcceptedPacket loginAcceptedPacket = new LoginAcceptedPacket();
 
     private final LoginRejectedPacket loginRejectedPacket = new LoginRejectedPacket();
 
@@ -32,6 +35,9 @@ public final class ServerPayloadDecoder {
      */
     public Message decode(char serverPacketType, DirectBuffer buffer, int offset, int end) {
         switch (serverPacketType) {
+            case 'A':
+                loginAcceptedPacket.wrap(buffer, offset, end);
+                return loginAcceptedPacket;
             case 'J':
                 loginRejectedPacket.wrap(buffer, offset, end);
                 return loginRejectedPacket;

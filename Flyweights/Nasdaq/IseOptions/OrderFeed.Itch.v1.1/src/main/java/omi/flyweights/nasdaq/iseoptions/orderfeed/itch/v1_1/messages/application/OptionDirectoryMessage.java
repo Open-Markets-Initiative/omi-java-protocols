@@ -144,7 +144,7 @@ public final class OptionDirectoryMessage extends Flyweight implements Message {
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -165,6 +165,18 @@ public final class OptionDirectoryMessage extends Flyweight implements Message {
      */
     public TextView securitySymbol() {
         return securitySymbolView.wrap(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the option root symbol (security symbol)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
     }
 
     /**

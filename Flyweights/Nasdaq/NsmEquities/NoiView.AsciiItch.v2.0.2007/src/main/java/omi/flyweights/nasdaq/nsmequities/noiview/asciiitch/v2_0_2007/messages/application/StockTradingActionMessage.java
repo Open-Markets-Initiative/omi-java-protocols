@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.messages.application;
 
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.enums.CurrentTradingState;
+import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.types.Message;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_0_2007.types.TextView;
@@ -74,6 +75,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Denotes the security symbol for the issue in the NASDAQ Single Book.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Reflects the current trading state for the issue.
      *
      * @return the value, or null when the protocol declares none for {@link #currentTradingStateRaw()}
@@ -100,6 +113,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Reflects the Market Ops or MarketWatch code for the trading state change.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

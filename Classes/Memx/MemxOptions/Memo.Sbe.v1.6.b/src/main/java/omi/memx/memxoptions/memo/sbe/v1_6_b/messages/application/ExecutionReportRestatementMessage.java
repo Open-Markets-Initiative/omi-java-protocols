@@ -83,7 +83,7 @@ public final class ExecutionReportRestatementMessage implements Message {
     private final ExecRestatementReasonField execRestatementReason = new ExecRestatementReasonField();
 
     /**
-     * This field provides more RestatementReason info when applicable/available.
+     * More RestatementReason info when applicable/available.
      */
     private final ExtendedRestatementReasonField extendedRestatementReason = new ExtendedRestatementReasonField();
 
@@ -93,7 +93,7 @@ public final class ExecutionReportRestatementMessage implements Message {
     private final SideField side = new SideField();
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      */
     private final LastPxField lastPx = new LastPxField();
 
@@ -195,7 +195,7 @@ public final class ExecutionReportRestatementMessage implements Message {
     }
 
     /**
-     * This field provides more RestatementReason info when applicable/available.
+     * More RestatementReason info when applicable/available.
      *
      * @return the ExtendedRestatementReason field
      */
@@ -213,7 +213,7 @@ public final class ExecutionReportRestatementMessage implements Message {
     }
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      *
      * @return the LastPx field
      */

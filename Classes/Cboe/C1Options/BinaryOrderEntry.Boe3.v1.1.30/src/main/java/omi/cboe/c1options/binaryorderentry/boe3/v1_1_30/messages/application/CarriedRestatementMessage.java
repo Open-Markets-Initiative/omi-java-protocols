@@ -47,7 +47,6 @@ import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.PutOrCallField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutStrategyField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RouteDeliveryMethodField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutingFirmIdField;
-import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutingInstField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.SessionEligibilityField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.SideField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.StopPxField;
@@ -59,6 +58,7 @@ import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.TimeInForceField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.TransactionTimeField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.WorkingPriceField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.structs.PreventMatch;
+import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.structs.RoutingInst;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.Field;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.Message;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.PrintOptions;
@@ -221,11 +221,6 @@ public final class CarriedRestatementMessage implements Message {
     private final StopPxField stopPx = new StopPxField();
 
     /**
-     * Routing Instruction
-     */
-    private final RoutingInstField routingInst = new RoutingInstField();
-
-    /**
      * Routing Strategy
      */
     private final RoutStrategyField routStrategy = new RoutStrategyField();
@@ -341,9 +336,14 @@ public final class CarriedRestatementMessage implements Message {
     private final PreventMatch preventMatch = new PreventMatch();
 
     /**
+     * Routing Inst
+     */
+    private final RoutingInst routingInst = new RoutingInst();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(inFlight), List.<Field>of(transactionTime), List.<Field>of(clOrdId), List.<Field>of(orderId), List.<Field>of(side), List.<Field>of(price), List.<Field>of(execInst), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(symbol), List.<Field>of(capacity), List.<Field>of(account), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(displayIndicator), List.<Field>of(maxFloor), List.<Field>of(orderQty), preventMatch.fields(), List.<Field>of(maturityDate), List.<Field>of(strikePrice), List.<Field>of(putOrCall), List.<Field>of(openClose), List.<Field>of(leavesQty), List.<Field>of(displayPrice), List.<Field>of(workingPrice), List.<Field>of(expireTime), List.<Field>of(attributedQuote), List.<Field>of(stopPx), List.<Field>of(routingInst), List.<Field>of(routStrategy), List.<Field>of(routeDeliveryMethod), List.<Field>of(exDestination), List.<Field>of(targetPartyId), List.<Field>of(auctionId), List.<Field>of(cmtaNumber), List.<Field>of(routingFirmId), List.<Field>of(clearingOptionalData), List.<Field>of(cumQty), List.<Field>of(drillThruProtection), List.<Field>of(equityPartyId), List.<Field>of(clientIdAttr), List.<Field>of(frequentTraderId), List.<Field>of(sessionEligibility), List.<Field>of(comboOrder), List.<Field>of(compression), List.<Field>of(floorDestination), List.<Field>of(floorRoutingInst), List.<Field>of(orderOrigin), List.<Field>of(priceType), List.<Field>of(strategyId), List.<Field>of(held)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(inFlight), List.<Field>of(transactionTime), List.<Field>of(clOrdId), List.<Field>of(orderId), List.<Field>of(side), List.<Field>of(price), List.<Field>of(execInst), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(symbol), List.<Field>of(capacity), List.<Field>of(account), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(displayIndicator), List.<Field>of(maxFloor), List.<Field>of(orderQty), preventMatch.fields(), List.<Field>of(maturityDate), List.<Field>of(strikePrice), List.<Field>of(putOrCall), List.<Field>of(openClose), List.<Field>of(leavesQty), List.<Field>of(displayPrice), List.<Field>of(workingPrice), List.<Field>of(expireTime), List.<Field>of(attributedQuote), List.<Field>of(stopPx), routingInst.fields(), List.<Field>of(routStrategy), List.<Field>of(routeDeliveryMethod), List.<Field>of(exDestination), List.<Field>of(targetPartyId), List.<Field>of(auctionId), List.<Field>of(cmtaNumber), List.<Field>of(routingFirmId), List.<Field>of(clearingOptionalData), List.<Field>of(cumQty), List.<Field>of(drillThruProtection), List.<Field>of(equityPartyId), List.<Field>of(clientIdAttr), List.<Field>of(frequentTraderId), List.<Field>of(sessionEligibility), List.<Field>of(comboOrder), List.<Field>of(compression), List.<Field>of(floorDestination), List.<Field>of(floorRoutingInst), List.<Field>of(orderOrigin), List.<Field>of(priceType), List.<Field>of(strategyId), List.<Field>of(held)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -602,15 +602,6 @@ public final class CarriedRestatementMessage implements Message {
     }
 
     /**
-     * Routing Instruction
-     *
-     * @return the RoutingInst field
-     */
-    public RoutingInstField routingInst() {
-        return routingInst;
-    }
-
-    /**
      * Routing Strategy
      *
      * @return the RoutStrategy field
@@ -817,6 +808,15 @@ public final class CarriedRestatementMessage implements Message {
         return preventMatch;
     }
 
+    /**
+     * Routing Inst
+     *
+     * @return the RoutingInst record
+     */
+    public RoutingInst routingInst() {
+        return routingInst;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -980,10 +980,10 @@ public final class CarriedRestatementMessage implements Message {
             return false;
         }
         cursor += StopPxField.BYTE_LENGTH;
-        if (!routingInst.parse(data, cursor)) {
+        if (!routingInst.parseFrom(data, cursor, end - 86)) {
             return false;
         }
-        cursor += RoutingInstField.BYTE_LENGTH;
+        cursor += routingInst.byteLength();
         if (!routStrategy.parse(data, cursor)) {
             return false;
         }
@@ -1143,6 +1143,7 @@ public final class CarriedRestatementMessage implements Message {
             field.reset();
         }
         preventMatch.clear();
+        routingInst.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1236,7 +1237,6 @@ public final class CarriedRestatementMessage implements Message {
             case "ExpireTime" -> Optional.of(expireTime);
             case "AttributedQuote" -> Optional.of(attributedQuote);
             case "StopPx" -> Optional.of(stopPx);
-            case "RoutingInst" -> Optional.of(routingInst);
             case "RoutStrategy" -> Optional.of(routStrategy);
             case "RouteDeliveryMethod" -> Optional.of(routeDeliveryMethod);
             case "ExDestination" -> Optional.of(exDestination);

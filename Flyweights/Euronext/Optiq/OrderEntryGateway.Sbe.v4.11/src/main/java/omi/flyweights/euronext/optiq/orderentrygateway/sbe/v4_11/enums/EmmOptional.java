@@ -10,7 +10,7 @@ public enum EmmOptional {
     /**
      * Cash_and_Derivative_Central_Order_Book
      */
-    CASHAND_DERIVATIVE_CENTRAL_ORDER_BOOK((short) 1),
+    CASH_AND_DERIVATIVE_CENTRAL_ORDER_BOOK((short) 1),
 
     /**
      * NAV_Trading_Facility
@@ -25,27 +25,27 @@ public enum EmmOptional {
     /**
      * Cash_On_Exchange_Off_book
      */
-    CASH_ON_EXCHANGE_OFFBOOK((short) 5),
+    CASH_ON_EXCHANGE_OFF_BOOK((short) 5),
 
     /**
      * Euronext_off_exchange_trade_reports
      */
-    EURONEXTOFFEXCHANGETRADEREPORTS((short) 6),
+    EURONEXT_OFF_EXCHANGE_TRADE_REPORTS((short) 6),
 
     /**
      * Derivatives_On_Exchange_Off_book
      */
-    DERIVATIVES_ON_EXCHANGE_OFFBOOK((short) 7),
+    DERIVATIVES_ON_EXCHANGE_OFF_BOOK((short) 7),
 
     /**
      * ETF_MTF_NAV_Central_Order_Book
      */
-    ETFMTFNAV_CENTRAL_ORDER_BOOK((short) 8),
+    ETF_MTF_NAV_CENTRAL_ORDER_BOOK((short) 8),
 
     /**
      * Listed_not_traded
      */
-    LISTEDNOTTRADED((short) 9),
+    LISTED_NOT_TRADED((short) 9),
 
     /**
      * Delta_Neutral_Contingency_Leg

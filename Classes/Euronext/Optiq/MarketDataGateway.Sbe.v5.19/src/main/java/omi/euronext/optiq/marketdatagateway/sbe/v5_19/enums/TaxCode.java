@@ -12,17 +12,17 @@ public enum TaxCode {
     /**
      * Not_eligible_to_PEA___The_stock_has_never_been_a_Monory_stock
      */
-    NOTELIGIBLETO_PEA_THESTOCKHASNEVERBEENA_MONORYSTOCK((short) 0, "Not_eligible_to_PEA___The_stock_has_never_been_a_Monory_stock"),
+    NOT_ELIGIBLE_TO_PEA_THE_STOCK_HAS_NEVER_BEEN_A_MONORY_STOCK((short) 0, "Not_eligible_to_PEA___The_stock_has_never_been_a_Monory_stock"),
 
     /**
      * Eligible_to_PEA
      */
-    ELIGIBLETO_PEA((short) 3, "Eligible_to_PEA"),
+    ELIGIBLE_TO_PEA((short) 3, "Eligible_to_PEA"),
 
     /**
      * Not_provided
      */
-    NOTPROVIDED((short) 9, "Not_provided"),
+    NOT_PROVIDED((short) 9, "Not_provided"),
 
     /**
      * taxCode
@@ -64,9 +64,9 @@ public enum TaxCode {
      */
     public static Optional<TaxCode> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOTELIGIBLETO_PEA_THESTOCKHASNEVERBEENA_MONORYSTOCK);
-            case 3 -> Optional.of(ELIGIBLETO_PEA);
-            case 9 -> Optional.of(NOTPROVIDED);
+            case 0 -> Optional.of(NOT_ELIGIBLE_TO_PEA_THE_STOCK_HAS_NEVER_BEEN_A_MONORY_STOCK);
+            case 3 -> Optional.of(ELIGIBLE_TO_PEA);
+            case 9 -> Optional.of(NOT_PROVIDED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

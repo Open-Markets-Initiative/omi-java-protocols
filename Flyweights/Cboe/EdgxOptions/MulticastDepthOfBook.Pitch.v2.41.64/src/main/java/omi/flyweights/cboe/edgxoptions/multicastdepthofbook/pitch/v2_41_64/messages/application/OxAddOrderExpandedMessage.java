@@ -163,6 +163,18 @@ public final class OxAddOrderExpandedMessage extends Flyweight implements Messag
     }
 
     /**
+     * Symbol right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long expandedSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + EXPANDED_SYMBOL_OFFSET);
+    }
+
+    /**
      * The limit order price
      *
      * @return the raw integer, the value times ten to the power of PRICE_LONG_DECIMALS
@@ -219,6 +231,18 @@ public final class OxAddOrderExpandedMessage extends Flyweight implements Messag
     }
 
     /**
+     * Optionally specified. If specified the Executing Firm ID of firm attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Customer Indicator
      *
      * @return the value, or null when the protocol declares none for {@link #customerIndicatorRaw()}
@@ -245,6 +269,18 @@ public final class OxAddOrderExpandedMessage extends Flyweight implements Messag
      */
     public TextView clientId() {
         return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
+    }
+
+    /**
+     * Optional user specified value attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

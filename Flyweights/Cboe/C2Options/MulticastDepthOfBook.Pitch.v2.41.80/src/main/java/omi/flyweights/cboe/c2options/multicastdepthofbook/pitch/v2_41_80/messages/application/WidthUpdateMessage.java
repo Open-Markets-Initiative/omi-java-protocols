@@ -92,6 +92,18 @@ public final class WidthUpdateMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol of underlying equity right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingRaw() {
+        return Codec.getLongBE(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    /**
      * R = Regular, V = Volatility.
      *
      * @return the value, or null when the protocol declares none for {@link #widthTypeRaw()}

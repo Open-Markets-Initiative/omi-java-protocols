@@ -12,7 +12,7 @@ public enum WholesaleTradeType {
     /**
      * Large_in_Scale_Trade_Formerly_Block_Trade
      */
-    LARGEIN_SCALE_TRADE_FORMERLY_BLOCK_TRADE((short) 0, "Large_in_Scale_Trade_Formerly_Block_Trade"),
+    LARGE_IN_SCALE_TRADE_FORMERLY_BLOCK_TRADE((short) 0, "Large_in_Scale_Trade_Formerly_Block_Trade"),
 
     /**
      * Against_Actual
@@ -64,7 +64,7 @@ public enum WholesaleTradeType {
      */
     public static Optional<WholesaleTradeType> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(LARGEIN_SCALE_TRADE_FORMERLY_BLOCK_TRADE);
+            case 0 -> Optional.of(LARGE_IN_SCALE_TRADE_FORMERLY_BLOCK_TRADE);
             case 1 -> Optional.of(AGAINST_ACTUAL);
             case 2 -> Optional.of(EXCHANGE_FOR_SWAPS);
             case 255 -> Optional.of(NO_VALUE);

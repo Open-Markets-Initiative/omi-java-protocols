@@ -4,19 +4,19 @@ import java.util.Optional;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.AddOrderIncrementalMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.InstrumentStatusMessage;
-import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.LoginRequestMessage;
-import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.LoginResponseMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.OrderBookClearMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.OrderDeleteMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.OrderModifyMessage;
-import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.ReplayRequestMessage;
-import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.ReplayResponseMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.StatisticsMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.StatisticsUpdateMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.SystemEventMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.TradeMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.application.TradeSummaryMessage;
+import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.session.LoginRequestMessage;
+import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.session.LoginResponseMessage;
+import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.session.ReplayRequestMessage;
+import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.messages.session.ReplayResponseMessage;
 import omi.lseg.lse.level2incrementalreplay.gtp.v26_2.types.Message;
 
 /**

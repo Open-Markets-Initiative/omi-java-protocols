@@ -50,7 +50,7 @@ public final class SnapshotOrderMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
      */
-    public static final int PRICE_DECIMALS = 6;
+    public static final int PRICE_DECIMALS = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

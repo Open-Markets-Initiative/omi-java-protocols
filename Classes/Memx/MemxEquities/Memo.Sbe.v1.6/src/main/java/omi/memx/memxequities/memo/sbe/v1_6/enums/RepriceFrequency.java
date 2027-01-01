@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_6.enums;
 import java.util.Optional;
 
 /**
- * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+ * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

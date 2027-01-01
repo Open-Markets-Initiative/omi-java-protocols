@@ -54,17 +54,17 @@ public final class GlobalIndexMessage implements Message {
     private final IsinCodeField isinCode = new IsinCodeField();
 
     /**
-     * Business date for the index calculation in YYYYMMDD format.
+     * Business Date. YYYYMMDD.
      */
     private final BusinessDateField businessDate = new BusinessDateField();
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ.
      */
     private final CalculationTimeField calculationTime = new CalculationTimeField();
 
     /**
-     * Current index value (9 ASCII digits with 2 implied decimal places).
+     * Current index value.
      */
     private final IndexField index = new IndexField();
 
@@ -74,12 +74,12 @@ public final class GlobalIndexMessage implements Message {
     private final IndexChangeSignAgainstThePreviousDayField indexChangeSignAgainstThePreviousDay = new IndexChangeSignAgainstThePreviousDayField();
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day.
      */
     private final IndexChangeAgainstThePreviousDayField indexChangeAgainstThePreviousDay = new IndexChangeAgainstThePreviousDayField();
 
     /**
-     * ISO 4217 currency code of the index value.
+     * Currency Code.
      */
     private final CurrencyCodeField currencyCode = new CurrencyCodeField();
 
@@ -116,7 +116,7 @@ public final class GlobalIndexMessage implements Message {
     }
 
     /**
-     * Business date for the index calculation in YYYYMMDD format.
+     * Business Date. YYYYMMDD.
      *
      * @return the BusinessDate field
      */
@@ -125,7 +125,7 @@ public final class GlobalIndexMessage implements Message {
     }
 
     /**
-     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.
+     * Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: JUNJJJ.
      *
      * @return the CalculationTime field
      */
@@ -134,7 +134,7 @@ public final class GlobalIndexMessage implements Message {
     }
 
     /**
-     * Current index value (9 ASCII digits with 2 implied decimal places).
+     * Current index value.
      *
      * @return the Index field
      */
@@ -152,7 +152,7 @@ public final class GlobalIndexMessage implements Message {
     }
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day.
      *
      * @return the IndexChangeAgainstThePreviousDay field
      */
@@ -161,7 +161,7 @@ public final class GlobalIndexMessage implements Message {
     }
 
     /**
-     * ISO 4217 currency code of the index value.
+     * Currency Code.
      *
      * @return the CurrencyCode field
      */

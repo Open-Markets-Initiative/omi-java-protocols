@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_2.enums;
 import java.util.Optional;
 
 /**
- * Designates the capacity of the firm placing the order.
+ * Capacity of the firm placing the order.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

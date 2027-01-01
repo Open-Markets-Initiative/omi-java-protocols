@@ -25,7 +25,7 @@ public enum PricingAlgorithm {
     /**
      * Standard_with_Negative_Prices
      */
-    STANDARDWITH_NEGATIVE_PRICES((short) 3);
+    STANDARD_WITH_NEGATIVE_PRICES((short) 3);
 
     private static final PricingAlgorithm[] BY_WIRE = new PricingAlgorithm[256];
 

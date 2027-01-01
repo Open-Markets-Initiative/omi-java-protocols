@@ -56,7 +56,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     private final SymbolField symbol = new SymbolField();
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      */
     private final TimeInForceField timeInForce = new TimeInForceField();
 
@@ -86,7 +86,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     private final MtpGroupIdField mtpGroupId = new MtpGroupIdField();
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
      */
     private final MatchTradePreventionField matchTradePrevention = new MatchTradePreventionField();
 
@@ -96,12 +96,12 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     private final CancelGroupIdField cancelGroupId = new CancelGroupIdField();
 
     /**
-     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req'd Description
+     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.
      */
     private final RiskGroupIdField riskGroupId = new RiskGroupIdField();
 
     /**
-     * The number of orders/quote entries in the request. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A Y The parties associated with the quotes. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 55 5.2.1.3 ExecutionReport_BulkQuote_ComponentNew The ExecutionReport_BulkQuote_ComponentNew is a response to bulk quote requests (ShortTwoSidedBulkQuote, LongTwoSidedBulkQuote, ShortOneSidedBulkQuote, LongOneSidedBulkQuote). This message gives state information about an individual single sided quote within the bulk quote request. The requester will receive a component new message for each side of a two-sided entry. This message echos back to the requester fields configured on the individual single sided quote with additional information about the state of the individual quote handling. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 13
+     * The number of orders/quote entries in the request.
      */
     private final NumberOfOrdersField numberOfOrders = new NumberOfOrdersField();
 
@@ -138,7 +138,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     }
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      *
      * @return the TimeInForce field
      */
@@ -192,7 +192,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     }
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
      *
      * @return the MatchTradePrevention field
      */
@@ -210,7 +210,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     }
 
     /**
-     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req'd Description
+     * Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.
      *
      * @return the RiskGroupId field
      */
@@ -219,7 +219,7 @@ public final class ExecutionReportBulkQuotePendingNewMessage implements Message 
     }
 
     /**
-     * The number of orders/quote entries in the request. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A Y The parties associated with the quotes. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 55 5.2.1.3 ExecutionReport_BulkQuote_ComponentNew The ExecutionReport_BulkQuote_ComponentNew is a response to bulk quote requests (ShortTwoSidedBulkQuote, LongTwoSidedBulkQuote, ShortOneSidedBulkQuote, LongOneSidedBulkQuote). This message gives state information about an individual single sided quote within the bulk quote request. The requester will receive a component new message for each side of a two-sided entry. This message echos back to the requester fields configured on the individual single sided quote with additional information about the state of the individual quote handling. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 13
+     * The number of orders/quote entries in the request.
      *
      * @return the NumberOfOrders field
      */

@@ -17,22 +17,22 @@ public enum LogonRejectCode {
     /**
      * System_unavailable
      */
-    SYSTEMUNAVAILABLE((short) 2, "System_unavailable"),
+    SYSTEM_UNAVAILABLE((short) 2, "System_unavailable"),
 
     /**
      * Invalid_sequence_number
      */
-    INVALIDSEQUENCENUMBER((short) 3, "Invalid_sequence_number"),
+    INVALID_SEQUENCE_NUMBER((short) 3, "Invalid_sequence_number"),
 
     /**
      * Client_session_already_logged_on
      */
-    CLIENTSESSIONALREADYLOGGEDON((short) 4, "Client_session_already_logged_on"),
+    CLIENT_SESSION_ALREADY_LOGGED_ON((short) 4, "Client_session_already_logged_on"),
 
     /**
      * Client_session_disabled
      */
-    CLIENTSESSIONDISABLED((short) 5, "Client_session_disabled"),
+    CLIENT_SESSION_DISABLED((short) 5, "Client_session_disabled"),
 
     /**
      * Invalid_Queueing_Indicator
@@ -42,7 +42,7 @@ public enum LogonRejectCode {
     /**
      * Invalid_Logon_format
      */
-    INVALID_LOGONFORMAT((short) 7, "Invalid_Logon_format");
+    INVALID_LOGON_FORMAT((short) 7, "Invalid_Logon_format");
 
     private final short wire;
 
@@ -80,12 +80,12 @@ public enum LogonRejectCode {
     public static Optional<LogonRejectCode> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(UNKNOWN_CONNECTION_IDENTIFIER);
-            case 2 -> Optional.of(SYSTEMUNAVAILABLE);
-            case 3 -> Optional.of(INVALIDSEQUENCENUMBER);
-            case 4 -> Optional.of(CLIENTSESSIONALREADYLOGGEDON);
-            case 5 -> Optional.of(CLIENTSESSIONDISABLED);
+            case 2 -> Optional.of(SYSTEM_UNAVAILABLE);
+            case 3 -> Optional.of(INVALID_SEQUENCE_NUMBER);
+            case 4 -> Optional.of(CLIENT_SESSION_ALREADY_LOGGED_ON);
+            case 5 -> Optional.of(CLIENT_SESSION_DISABLED);
             case 6 -> Optional.of(INVALID_QUEUEING_INDICATOR);
-            case 7 -> Optional.of(INVALID_LOGONFORMAT);
+            case 7 -> Optional.of(INVALID_LOGON_FORMAT);
             default -> Optional.empty();
         };
     }

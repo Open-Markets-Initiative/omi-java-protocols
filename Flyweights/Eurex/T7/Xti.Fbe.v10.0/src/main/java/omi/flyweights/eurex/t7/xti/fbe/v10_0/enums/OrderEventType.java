@@ -10,7 +10,7 @@ public enum OrderEventType {
     /**
      * Final order status after locked stock - Pending requests discarded
      */
-    PENDINGREQUESTSDISCARDED((short) 100),
+    PENDING_REQUESTS_DISCARDED((short) 100),
 
     /**
      * No Value

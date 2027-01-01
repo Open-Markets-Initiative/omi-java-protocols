@@ -17,12 +17,12 @@ public enum SessionRejectReason {
     /**
      * Value Is Incorrect
      */
-    VALUEISINCORRECT(0x5L, "Value Is Incorrect"),
+    VALUE_IS_INCORRECT(0x5L, "Value Is Incorrect"),
 
     /**
      * Decryption Problem
      */
-    DECRYPTIONPROBLEM(0x7L, "Decryption Problem"),
+    DECRYPTION_PROBLEM(0x7L, "Decryption Problem"),
 
     /**
      * Invalid Msg ID
@@ -32,7 +32,7 @@ public enum SessionRejectReason {
     /**
      * Incorrect Num In Group Count
      */
-    INCORRECT_NUM_IN_GROUPCOUNT(0x10L, "Incorrect Num In Group Count"),
+    INCORRECT_NUM_IN_GROUP_COUNT(0x10L, "Incorrect Num In Group Count"),
 
     /**
      * Other
@@ -67,7 +67,7 @@ public enum SessionRejectReason {
     /**
      * Outbound Conversion Error
      */
-    OUTBOUNDCONVERSIONERROR(0x69L, "Outbound Conversion Error"),
+    OUTBOUND_CONVERSION_ERROR(0x69L, "Outbound Conversion Error"),
 
     /**
      * Heartbeat Violation
@@ -77,7 +77,7 @@ public enum SessionRejectReason {
     /**
      * Internal Technical Error
      */
-    INTERNALTECHNICALERROR(0xC8L, "Internal Technical Error"),
+    INTERNAL_TECHNICAL_ERROR(0xC8L, "Internal Technical Error"),
 
     /**
      * Validation Error
@@ -167,16 +167,16 @@ public enum SessionRejectReason {
             return Optional.of(REQUIRED_TAG_MISSING);
         }
         if (wire == 5L) {
-            return Optional.of(VALUEISINCORRECT);
+            return Optional.of(VALUE_IS_INCORRECT);
         }
         if (wire == 7L) {
-            return Optional.of(DECRYPTIONPROBLEM);
+            return Optional.of(DECRYPTION_PROBLEM);
         }
         if (wire == 11L) {
             return Optional.of(INVALID_MSG_ID);
         }
         if (wire == 16L) {
-            return Optional.of(INCORRECT_NUM_IN_GROUPCOUNT);
+            return Optional.of(INCORRECT_NUM_IN_GROUP_COUNT);
         }
         if (wire == 99L) {
             return Optional.of(OTHER);
@@ -197,13 +197,13 @@ public enum SessionRejectReason {
             return Optional.of(RESULT_OF_TRANSACTION_UNKNOWN);
         }
         if (wire == 105L) {
-            return Optional.of(OUTBOUNDCONVERSIONERROR);
+            return Optional.of(OUTBOUND_CONVERSION_ERROR);
         }
         if (wire == 152L) {
             return Optional.of(HEARTBEAT_VIOLATION);
         }
         if (wire == 200L) {
-            return Optional.of(INTERNALTECHNICALERROR);
+            return Optional.of(INTERNAL_TECHNICAL_ERROR);
         }
         if (wire == 210L) {
             return Optional.of(VALIDATION_ERROR);

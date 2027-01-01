@@ -306,6 +306,18 @@ public final class NewOrderSingle extends Flyweight implements Message {
     }
 
     /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LOCATION_OFFSET);
+    }
+
+    /**
      * Minimum quantity of an order to be executed
      *
      * @return the value

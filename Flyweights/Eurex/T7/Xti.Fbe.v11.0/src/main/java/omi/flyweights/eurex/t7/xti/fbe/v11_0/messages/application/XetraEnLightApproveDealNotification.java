@@ -425,6 +425,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
     }
 
     /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -433,6 +445,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
      */
     public TextView partyExecutingTrader() {
         return partyExecutingTraderView.wrap(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**
@@ -447,6 +471,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
     }
 
     /**
+     * Requesting Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long requestingPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + REQUESTING_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Requesting Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -455,6 +491,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
      */
     public TextView requestingPartyExecutingTrader() {
         return requestingPartyExecutingTraderView.wrap(buffer, offset + REQUESTING_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Requesting Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long requestingPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + REQUESTING_PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**
@@ -469,6 +517,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
     }
 
     /**
+     * Target Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + TARGET_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Target Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -477,6 +537,18 @@ public final class XetraEnLightApproveDealNotification extends Flyweight impleme
      */
     public TextView targetPartyExecutingTrader() {
         return targetPartyExecutingTraderView.wrap(buffer, offset + TARGET_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Target Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + TARGET_PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     @Override

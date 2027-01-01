@@ -8,29 +8,29 @@ package omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.enums;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14),
+    PENDING_CANCELLATION_EXECUTED((short) 14),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15),
+    INVALID_PRICE((short) 15),
 
     /**
-     * Selftradequotedeleted
+     * Self Trade Quote Deleted
      */
-    SELFTRADEQUOTEDELETED((short) 16),
+    SELF_TRADE_QUOTE_DELETED((short) 16),
 
     /**
-     * Reversetradequotedeleted
+     * Reverse Trade Quote Deleted
      */
-    REVERSETRADEQUOTEDELETED((short) 17),
+    REVERSE_TRADE_QUOTE_DELETED((short) 17),
 
     /**
-     * Client Rrm Quotedeleted
+     * Client Rrm Quote Deleted
      */
-    CLIENT_RRM_QUOTEDELETED((short) 18),
+    CLIENT_RRM_QUOTE_DELETED((short) 18),
 
     /**
      * Price Level Quantity Exceeded

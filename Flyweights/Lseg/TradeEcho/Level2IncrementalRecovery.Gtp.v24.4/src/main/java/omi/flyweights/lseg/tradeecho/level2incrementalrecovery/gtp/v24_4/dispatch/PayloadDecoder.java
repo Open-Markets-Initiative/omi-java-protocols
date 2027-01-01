@@ -1,14 +1,15 @@
 package omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.dispatch;
 
 import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.InstrumentDirectoryMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.RecoveryRequestMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.RecoveryResponseMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.SystematicInternaliserQuotesMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.RecoveryRequestMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.RecoveryResponseMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -33,6 +34,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final OrderBookClearMessage orderBookClearMessage = new OrderBookClearMessage();
 
@@ -82,6 +85,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 121L) {
             orderBookClearMessage.wrap(buffer, offset, end);

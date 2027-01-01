@@ -12,7 +12,7 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.PrintOptions;
 /**
  * Indicates the expiry time of the auction
  *
- * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSmmmuuu. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSuuuuuu. The bytes re-encode as they arrived.</p>
  */
 public final class AuctionExpiryTimestampField extends Field {
 
@@ -29,7 +29,7 @@ public final class AuctionExpiryTimestampField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYYMMDDHHMMSSmmmuuu";
+    public static final String TOKEN = "YYYYMMDDHHMMSSuuuuuu";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

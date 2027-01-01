@@ -13,14 +13,14 @@ public enum TradingStyle {
     REGULAR((short) 1),
 
     /**
-     * Trftac
+     * Trf Tac
      */
-    TRFTAC((short) 2),
+    TRF_TAC((short) 2),
 
     /**
-     * Trftam
+     * Trf Tam
      */
-    TRFTAM((short) 3),
+    TRF_TAM((short) 3),
 
     /**
      * Moc

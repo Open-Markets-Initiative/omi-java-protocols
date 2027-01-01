@@ -186,6 +186,18 @@ public final class OrderModified extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Limit price
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -266,6 +278,18 @@ public final class OrderModified extends Flyweight implements Message {
      */
     public TextView frequentTraderId() {
         return frequentTraderIdView.wrap(buffer, offset + FREQUENT_TRADER_ID_OFFSET);
+    }
+
+    /**
+     * Supplemental customer identifier used for billing related programs
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long frequentTraderIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FREQUENT_TRADER_ID_OFFSET);
     }
 
     /**

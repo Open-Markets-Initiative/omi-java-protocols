@@ -13,9 +13,14 @@ public enum TradePriceCondition {
     CUM_DIVIDEND((short) 0),
 
     /**
-     * Ex Dividend (deprecated) 13 = Special Dividend (SDIV)
+     * Ex Dividend (deprecated)
      */
-    EX_DIVIDEND((short) 2);
+    EX_DIVIDEND((short) 2),
+
+    /**
+     * Special Dividend (SDIV)
+     */
+    SPECIAL_DIVIDEND((short) 13);
 
     private static final TradePriceCondition[] BY_WIRE = new TradePriceCondition[256];
 

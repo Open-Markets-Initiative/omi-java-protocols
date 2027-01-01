@@ -275,6 +275,18 @@ public final class OrderAndQuoteClientDataParametersAckNackMessage extends Flywe
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
      * Direct Electronic Access indicator
      *
      * @return the value, or null when the protocol declares none for {@link #deaFlagRaw()}
@@ -337,6 +349,18 @@ public final class OrderAndQuoteClientDataParametersAckNackMessage extends Flywe
      */
     public TextView giveInMember() {
         return giveInMemberView.wrap(buffer, offset + GIVE_IN_MEMBER_OFFSET);
+    }
+
+    /**
+     * Give-in member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long giveInMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + GIVE_IN_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

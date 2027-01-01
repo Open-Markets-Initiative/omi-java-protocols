@@ -1,5 +1,6 @@
 package omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.dispatch;
 
+import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.messages.application.BestPricesMessage;
 import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.messages.application.OrderExecutionMessage;
 import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.messages.application.OrderUpdateMessage;
 import omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.messages.application.TradeMessage;
@@ -13,6 +14,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final BestPricesMessage bestPricesMessage = new BestPricesMessage();
 
     private final OrderUpdateMessage orderUpdateMessage = new OrderUpdateMessage();
 
@@ -37,6 +40,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.moex.asts.orderlistincremental.simba.v1_2.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 3L) {
+            bestPricesMessage.wrap(buffer, offset, end);
+            return bestPricesMessage;
+        }
         if (templateId == 5L) {
             orderUpdateMessage.wrap(buffer, offset, end);
             return orderUpdateMessage;

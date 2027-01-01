@@ -1,5 +1,6 @@
 package omi.flyweights.nasdaq.gemxoptions.otto.ouch.v3_0_0.messages.application;
 
+import omi.flyweights.nasdaq.gemxoptions.otto.ouch.v3_0_0.types.Codec;
 import omi.flyweights.nasdaq.gemxoptions.otto.ouch.v3_0_0.types.Flyweight;
 import omi.flyweights.nasdaq.gemxoptions.otto.ouch.v3_0_0.types.Message;
 import omi.flyweights.nasdaq.gemxoptions.otto.ouch.v3_0_0.types.TextView;
@@ -72,6 +73,18 @@ public final class SubscriptionRequestMessage extends Flyweight implements Messa
      */
     public TextView firmId() {
         return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

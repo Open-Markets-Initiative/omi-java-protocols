@@ -1,7 +1,12 @@
 package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.AddOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.BrokenTradeMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.OrderCancelMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.OrderExecutedMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.StockHaltStatusMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.messages.application.TradeMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v2_0_a.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -14,6 +19,16 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final OrderExecutedMessage orderExecutedMessage = new OrderExecutedMessage();
+
+    private final OrderCancelMessage orderCancelMessage = new OrderCancelMessage();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final BrokenTradeMessage brokenTradeMessage = new BrokenTradeMessage();
 
     private final StockHaltStatusMessage stockHaltStatusMessage = new StockHaltStatusMessage();
 
@@ -38,6 +53,21 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'A':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'E':
+                orderExecutedMessage.wrap(buffer, offset, end);
+                return orderExecutedMessage;
+            case 'X':
+                orderCancelMessage.wrap(buffer, offset, end);
+                return orderCancelMessage;
+            case 'P':
+                tradeMessage.wrap(buffer, offset, end);
+                return tradeMessage;
+            case 'B':
+                brokenTradeMessage.wrap(buffer, offset, end);
+                return brokenTradeMessage;
             case 'H':
                 stockHaltStatusMessage.wrap(buffer, offset, end);
                 return stockHaltStatusMessage;

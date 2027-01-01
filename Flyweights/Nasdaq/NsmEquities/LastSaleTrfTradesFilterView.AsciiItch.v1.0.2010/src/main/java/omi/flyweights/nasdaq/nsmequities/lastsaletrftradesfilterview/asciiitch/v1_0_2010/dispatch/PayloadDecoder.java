@@ -1,6 +1,9 @@
 package omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.dispatch;
 
 import omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.messages.application.TradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.messages.application.TradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.messages.application.TradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1_0_2010.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -13,6 +16,12 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
+
+    private final TradeCancelErrorMessage tradeCancelErrorMessage = new TradeCancelErrorMessage();
+
+    private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -35,6 +44,15 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'T':
+                tradeReportMessage.wrap(buffer, offset, end);
+                return tradeReportMessage;
+            case 'X':
+                tradeCancelErrorMessage.wrap(buffer, offset, end);
+                return tradeCancelErrorMessage;
+            case 'C':
+                tradeCorrectionMessage.wrap(buffer, offset, end);
+                return tradeCorrectionMessage;
             default:
                 return null;
         }

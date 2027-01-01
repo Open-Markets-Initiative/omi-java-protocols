@@ -18,7 +18,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_33.types.PrintOptions;
 /**
  * Represents the FixingTransitionMessage message from the Mdf protocol.
  *
- * <p>This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.</p>
+ * <p>This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.</p>
  */
 public final class FixingTransitionMessage implements Message {
 

@@ -492,7 +492,9 @@ public final class RoundTrip {
             random(wire, random, 1);
         }
         if (entries > 0) {
-            random(wire, random, 4);
+            random(wire, random, 1);
+            random(wire, random, 1);
+            random(wire, random, 2);
         }
         if (entries > 0) {
             random(wire, random, 16);
@@ -1035,7 +1037,9 @@ public final class RoundTrip {
             random(wire, random, 2);
         }
         if (entries > 0) {
-            random(wire, random, 4);
+            random(wire, random, 1);
+            random(wire, random, 1);
+            random(wire, random, 2);
         }
         if (entries > 0) {
             random(wire, random, 1);

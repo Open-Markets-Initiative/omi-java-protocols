@@ -146,6 +146,18 @@ public final class ClassStateChangeMessage extends Flyweight implements Message 
     }
 
     /**
+     * Class Identification
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET);
+    }
+
+    /**
      * Not used
      *
      * @return the character
@@ -181,6 +193,18 @@ public final class ClassStateChangeMessage extends Flyweight implements Message 
      */
     public TextView classState() {
         return classStateView.wrap(buffer, offset + CLASS_STATE_OFFSET);
+    }
+
+    /**
+     * Class status representing the current trading market phase for instruments belonging to that class and whose status is inherited
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long classStateRaw() {
+        return (Codec.getIntBE(buffer, offset + CLASS_STATE_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

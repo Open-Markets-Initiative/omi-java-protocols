@@ -62,8 +62,6 @@ public final class MemberInformationMessage extends Flyweight implements Message
      */
     public static final int END_KEYWORD_OFFSET = 197;
 
-    private final TextView businessDateView = new TextView(8, (byte) ' ', false, true);
-
     private final TextView marketParticipantNumberView = new TextView(5, (byte) ' ', false, true);
 
     private final TextView nameOfAMarketParticipantInKrView = new TextView(80, (byte) ' ', false, true);
@@ -100,12 +98,10 @@ public final class MemberInformationMessage extends Flyweight implements Message
     /**
      * Business Date.
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView businessDate() {
-        return businessDateView.wrap(buffer, offset + BUSINESS_DATE_OFFSET);
+    public long businessDate() {
+        return Codec.getClock(buffer, offset + BUSINESS_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
@@ -117,6 +113,18 @@ public final class MemberInformationMessage extends Flyweight implements Message
      */
     public TextView marketParticipantNumber() {
         return marketParticipantNumberView.wrap(buffer, offset + MARKET_PARTICIPANT_NUMBER_OFFSET);
+    }
+
+    /**
+     * Market Participant Number.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantNumberRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MARKET_PARTICIPANT_NUMBER_OFFSET);
     }
 
     /**
@@ -165,7 +173,8 @@ public final class MemberInformationMessage extends Flyweight implements Message
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("messageSequenceNumber=").append(messageSequenceNumber());
-        builder.append(", businessDate=").append(businessDate());
+        builder.append(", businessDate=");
+        Codec.appendText(builder, buffer, offset + BUSINESS_DATE_OFFSET, 8);
         builder.append(", marketParticipantNumber=").append(marketParticipantNumber());
         builder.append(", nameOfAMarketParticipantInKr=").append(nameOfAMarketParticipantInKr());
         builder.append(", nameOfAMarketParticipantInEn=").append(nameOfAMarketParticipantInEn());

@@ -60,7 +60,7 @@ public final class ExecutionReportTradeBreakMessage implements Message {
     private final ListSeqNoField listSeqNo = new ListSeqNoField();
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      */
     private final TrdMatchIdField trdMatchId = new TrdMatchIdField();
 
@@ -141,7 +141,7 @@ public final class ExecutionReportTradeBreakMessage implements Message {
     }
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      *
      * @return the TrdMatchId field
      */

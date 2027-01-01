@@ -118,6 +118,18 @@ public final class MemberFirmImposingLiftingSanctionsMessage extends Flyweight i
     }
 
     /**
+     * A data type code indicating a Batch data change and imposing/lifting sanctions to/from member firm.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long disclosingDataTypeCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + DISCLOSING_DATA_TYPE_CODE_OFFSET);
+    }
+
+    /**
      * The time to disclose market operation information and market measures for trade such as corrections for the previous day's notice, and today's notice.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -137,6 +149,18 @@ public final class MemberFirmImposingLiftingSanctionsMessage extends Flyweight i
      */
     public TextView memberNumber() {
         return memberNumberView.wrap(buffer, offset + MEMBER_NUMBER_OFFSET);
+    }
+
+    /**
+     * A designated number for each member firm.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberNumberRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MEMBER_NUMBER_OFFSET);
     }
 
     /**

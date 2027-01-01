@@ -124,6 +124,18 @@ public final class NewComplexInstrumentAcceptedOption extends Flyweight implemen
     }
 
     /**
+     * Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Number of complex instruments
      *
      * @return the value

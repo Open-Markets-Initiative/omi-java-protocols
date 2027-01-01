@@ -34,7 +34,7 @@ public final class TradeCorrectionMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 254;
+    public static final int BYTE_LENGTH = 264;
 
     /**
      * This message's declared name.
@@ -209,15 +209,15 @@ public final class TradeCorrectionMessage implements Message {
         }
 
         int cursor = offset;
-        if (!messageHeader.parseFrom(data, cursor, end - 232)) {
+        if (!messageHeader.parseFrom(data, cursor, end - 242)) {
             return false;
         }
         cursor += messageHeader.byteLength();
-        if (!label.parseFrom(data, cursor, end - 192)) {
+        if (!label.parseFrom(data, cursor, end - 202)) {
             return false;
         }
         cursor += label.byteLength();
-        if (!originalDisseminationDate.parseFrom(data, cursor, end - 184)) {
+        if (!originalDisseminationDate.parseFrom(data, cursor, end - 194)) {
             return false;
         }
         cursor += originalDisseminationDate.byteLength();
@@ -229,7 +229,7 @@ public final class TradeCorrectionMessage implements Message {
             return false;
         }
         cursor += ReportFunctionField.BYTE_LENGTH;
-        if (!originalTradeInformation.parseFrom(data, cursor, end - 105)) {
+        if (!originalTradeInformation.parseFrom(data, cursor, end - 110)) {
             return false;
         }
         cursor += originalTradeInformation.byteLength();

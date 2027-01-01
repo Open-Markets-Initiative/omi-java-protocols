@@ -12,12 +12,12 @@ public enum TradingCurrencyIndicator {
     /**
      * Change_rate_not_applied_to_the_traded_price
      */
-    CHANGERATENOTAPPLIEDTOTHETRADEDPRICE((short) 0, "Change_rate_not_applied_to_the_traded_price"),
+    CHANGE_RATE_NOT_APPLIED_TO_THE_TRADED_PRICE((short) 0, "Change_rate_not_applied_to_the_traded_price"),
 
     /**
      * Change_rate_applied_to_the_traded_price
      */
-    CHANGERATEAPPLIEDTOTHETRADEDPRICE((short) 1, "Change_rate_applied_to_the_traded_price"),
+    CHANGE_RATE_APPLIED_TO_THE_TRADED_PRICE((short) 1, "Change_rate_applied_to_the_traded_price"),
 
     /**
      * tradingCurrencyIndicator
@@ -59,8 +59,8 @@ public enum TradingCurrencyIndicator {
      */
     public static Optional<TradingCurrencyIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(CHANGERATENOTAPPLIEDTOTHETRADEDPRICE);
-            case 1 -> Optional.of(CHANGERATEAPPLIEDTOTHETRADEDPRICE);
+            case 0 -> Optional.of(CHANGE_RATE_NOT_APPLIED_TO_THE_TRADED_PRICE);
+            case 1 -> Optional.of(CHANGE_RATE_APPLIED_TO_THE_TRADED_PRICE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

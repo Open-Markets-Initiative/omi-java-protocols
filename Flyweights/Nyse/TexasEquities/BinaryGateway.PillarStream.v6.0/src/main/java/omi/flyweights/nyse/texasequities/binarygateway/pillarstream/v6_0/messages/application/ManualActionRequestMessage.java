@@ -177,6 +177,18 @@ public final class ManualActionRequestMessage extends Flyweight implements Messa
     }
 
     /**
+     * NYSE Floor DMM supervisor badge when ManualOverride is 1 or 2.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long introducingBadgeIdRaw() {
+        return (Codec.getIntBE(buffer, offset + INTRODUCING_BADGE_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Firm Identifier – MPID.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -185,6 +197,18 @@ public final class ManualActionRequestMessage extends Flyweight implements Messa
      */
     public TextView mpid() {
         return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

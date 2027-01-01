@@ -36,7 +36,7 @@ public final class QuoteRequestMessage extends Flyweight implements Message {
     /**
      * The fixed length of the message in bytes.
      */
-    public static final int BYTE_LENGTH = 157;
+    public static final int BYTE_LENGTH = 180;
 
     /**
      * Where {@link #partitionId()} starts, from the message's start.

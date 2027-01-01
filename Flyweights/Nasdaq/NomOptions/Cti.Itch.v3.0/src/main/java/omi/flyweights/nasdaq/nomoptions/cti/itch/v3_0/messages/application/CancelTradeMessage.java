@@ -207,6 +207,18 @@ public final class CancelTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Option root symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
      *
      * @return the whole container; prefer the named bit accessors

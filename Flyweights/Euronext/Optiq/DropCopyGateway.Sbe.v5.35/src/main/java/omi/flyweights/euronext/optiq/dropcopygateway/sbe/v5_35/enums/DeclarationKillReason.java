@@ -10,17 +10,17 @@ public enum DeclarationKillReason {
     /**
      * Canceled_by_Entering_Firm
      */
-    CANCELEDBY_ENTERING_FIRM((short) 1),
+    CANCELED_BY_ENTERING_FIRM((short) 1),
 
     /**
      * Refused_by_Counterpart
      */
-    REFUSEDBY_COUNTERPART((short) 2),
+    REFUSED_BY_COUNTERPART((short) 2),
 
     /**
      * Canceled_by_MO
      */
-    CANCELEDBY_MO((short) 3),
+    CANCELED_BY_MO((short) 3),
 
     /**
      * Expired
@@ -30,12 +30,12 @@ public enum DeclarationKillReason {
     /**
      * Eliminated_by_the_System
      */
-    ELIMINATEDBYTHE_SYSTEM((short) 5),
+    ELIMINATED_BY_THE_SYSTEM((short) 5),
 
     /**
      * Cancelled_Upon_CSD_request
      */
-    CANCELLED_UPON_CS_DREQUEST((short) 6);
+    CANCELLED_UPON_CSD_REQUEST((short) 6);
 
     private static final DeclarationKillReason[] BY_WIRE = new DeclarationKillReason[256];
 

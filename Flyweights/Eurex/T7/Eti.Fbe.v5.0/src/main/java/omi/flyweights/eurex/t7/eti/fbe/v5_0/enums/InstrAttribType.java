@@ -20,7 +20,7 @@ public enum InstrAttribType {
     /**
      * Offset to the variable coupon rate
      */
-    OFFSETTOTHEVARIABLECOUPONRATE((short) 101),
+    OFFSET_TO_THE_VARIABLE_COUPON_RATE((short) 101),
 
     /**
      * Swap Customer 1

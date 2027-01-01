@@ -20,7 +20,7 @@ public enum InstrumentOrderEntryQualifier {
     /**
      * Cancel_and_Modify_Only
      */
-    CANCELAND_MODIFY_ONLY((short) 2),
+    CANCEL_AND_MODIFY_ONLY((short) 2),
 
     /**
      * Cancel_Only

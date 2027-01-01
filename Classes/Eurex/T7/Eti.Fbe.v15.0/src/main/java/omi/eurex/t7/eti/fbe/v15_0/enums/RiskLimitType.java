@@ -12,22 +12,22 @@ public enum RiskLimitType {
     /**
      * Gross limit
      */
-    GROSSLIMIT((short) 1, "Gross limit"),
+    GROSS_LIMIT((short) 1, "Gross limit"),
 
     /**
      * Net limit
      */
-    NETLIMIT((short) 2, "Net limit"),
+    NET_LIMIT((short) 2, "Net limit"),
 
     /**
      * Long limit
      */
-    LONGLIMIT((short) 4, "Long limit"),
+    LONG_LIMIT((short) 4, "Long limit"),
 
     /**
      * Short limit
      */
-    SHORTLIMIT((short) 5, "Short limit"),
+    SHORT_LIMIT((short) 5, "Short limit"),
 
     /**
      * No Value
@@ -69,10 +69,10 @@ public enum RiskLimitType {
      */
     public static Optional<RiskLimitType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(GROSSLIMIT);
-            case 2 -> Optional.of(NETLIMIT);
-            case 4 -> Optional.of(LONGLIMIT);
-            case 5 -> Optional.of(SHORTLIMIT);
+            case 1 -> Optional.of(GROSS_LIMIT);
+            case 2 -> Optional.of(NET_LIMIT);
+            case 4 -> Optional.of(LONG_LIMIT);
+            case 5 -> Optional.of(SHORT_LIMIT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

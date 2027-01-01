@@ -12,12 +12,12 @@ public enum MultiLegReportingType {
     /**
      * Single Order
      */
-    SINGLESECURITY((short) 1, "Single Order"),
+    SINGLE_SECURITY((short) 1, "Single Order"),
 
     /**
      * Individual Leg of a Complex Order
      */
-    INDIVIDUALLEGOFAMULTILEGSECURITY((short) 2, "Individual Leg of a Complex Order"),
+    INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY((short) 2, "Individual Leg of a Complex Order"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum MultiLegReportingType {
      */
     public static Optional<MultiLegReportingType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(SINGLESECURITY);
-            case 2 -> Optional.of(INDIVIDUALLEGOFAMULTILEGSECURITY);
+            case 1 -> Optional.of(SINGLE_SECURITY);
+            case 2 -> Optional.of(INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

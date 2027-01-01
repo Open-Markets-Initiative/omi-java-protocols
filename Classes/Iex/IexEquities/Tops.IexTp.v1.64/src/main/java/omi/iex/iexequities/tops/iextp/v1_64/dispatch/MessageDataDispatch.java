@@ -6,7 +6,6 @@ import omi.iex.iexequities.tops.iextp.v1_64.messages.application.OfficialPriceMe
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.OperationalHaltStatusMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.QuoteUpdateMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityDirectoryMessage;
-import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityEventMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.ShortSalePriceTestStatusMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.SystemEventMessage;
 import omi.iex.iexequities.tops.iextp.v1_64.messages.application.TradeBreakMessage;
@@ -43,8 +42,6 @@ public final class MessageDataDispatch {
             message = new OperationalHaltStatusMessage();
         } else if (messageType == 'P') {
             message = new ShortSalePriceTestStatusMessage();
-        } else if (messageType == 'E') {
-            message = new SecurityEventMessage();
         } else if (messageType == 'Q') {
             message = new QuoteUpdateMessage();
         } else if (messageType == 'T') {

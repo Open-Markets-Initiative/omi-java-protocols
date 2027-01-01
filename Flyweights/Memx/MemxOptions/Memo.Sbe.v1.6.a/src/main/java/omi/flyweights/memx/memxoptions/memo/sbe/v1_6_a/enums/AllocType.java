@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_6_a.enums;
 
 /**
- * Specifies the purpose or type of Allocation message.
+ * Purpose or type of Allocation message.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

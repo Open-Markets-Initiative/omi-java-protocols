@@ -10,9 +10,14 @@ import java.util.Optional;
 public enum PriceFormation {
 
     /**
-     * Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC) For MMT Level 3.8 ’Contribution to Price Formation or the Price Discovery Process’, supported values are: Not specified or P = Plain-Vanilla Trade
+     * Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC)
      */
-    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE('3', "Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC) For MMT Level 3.8 \u2019Contribution to Price Formation or the Price Discovery Process\u2019, supported values are: Not specified or P = Plain-Vanilla Trade"),
+    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE('3', "Negotiated Trade Subject to Conditions Other Than The Current Market Price (PRIC)"),
+
+    /**
+     * Plain-Vanilla Trade
+     */
+    PLAIN_VANILLA_TRADE('P', "Plain-Vanilla Trade"),
 
     /**
      * Non-Price Forming Trade (NPFT)
@@ -54,7 +59,8 @@ public enum PriceFormation {
      */
     public static Optional<PriceFormation> fromWire(char wire) {
         return switch (wire) {
-            case '3' -> Optional.of(NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE);
+            case '3' -> Optional.of(NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE);
+            case 'P' -> Optional.of(PLAIN_VANILLA_TRADE);
             case 'T' -> Optional.of(NON_PRICE_FORMING_TRADE);
             default -> Optional.empty();
         };

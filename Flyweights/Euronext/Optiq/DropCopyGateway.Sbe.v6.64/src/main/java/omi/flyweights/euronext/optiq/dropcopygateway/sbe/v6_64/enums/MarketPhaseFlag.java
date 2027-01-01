@@ -10,12 +10,12 @@ public enum MarketPhaseFlag {
     /**
      * Continuous_trading_only__default_
      */
-    CONTINUOUSTRADINGONLYDEFAULT((short) 1),
+    CONTINUOUS_TRADING_ONLY_DEFAULT((short) 1),
 
     /**
      * Trading_At_Last__TAL__trading_only
      */
-    TRADING_AT_LAST_TA_LTRADINGONLY((short) 2),
+    TRADING_AT_LAST_TAL_TRADING_ONLY((short) 2),
 
     /**
      * Both

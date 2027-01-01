@@ -156,6 +156,18 @@ public final class BfnavMessage extends Flyweight implements Message {
     }
 
     /**
+     * mMTModificationIndicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtModificationIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_MODIFICATION_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * nAVPrice
      *
      * @return the value

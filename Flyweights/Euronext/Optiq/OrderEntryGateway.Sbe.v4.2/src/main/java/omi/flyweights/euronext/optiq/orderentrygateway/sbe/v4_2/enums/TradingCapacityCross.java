@@ -10,17 +10,17 @@ public enum TradingCapacityCross {
     /**
      * Dealing_on_own_account
      */
-    DEALINGONOWNACCOUNT((short) 1),
+    DEALING_ON_OWN_ACCOUNT((short) 1),
 
     /**
      * Matched_principal
      */
-    MATCHEDPRINCIPAL((short) 2),
+    MATCHED_PRINCIPAL((short) 2),
 
     /**
      * Any_other_capacity
      */
-    ANYOTHERCAPACITY((short) 3),
+    ANY_OTHER_CAPACITY((short) 3),
 
     /**
      * tradingCapacityCross

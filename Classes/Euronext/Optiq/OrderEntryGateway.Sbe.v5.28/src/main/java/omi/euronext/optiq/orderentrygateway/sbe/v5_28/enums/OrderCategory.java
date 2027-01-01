@@ -27,7 +27,7 @@ public enum OrderCategory {
     /**
      * RFQ_LP_Answer
      */
-    RFQLP_ANSWER((short) 4, "RFQ_LP_Answer"),
+    RFQ_LP_ANSWER((short) 4, "RFQ_LP_Answer"),
 
     /**
      * orderCategory
@@ -72,7 +72,7 @@ public enum OrderCategory {
             case 1 -> Optional.of(LIT_ORDER);
             case 2 -> Optional.of(LIS_ORDER);
             case 3 -> Optional.of(QUOTE_REQUEST);
-            case 4 -> Optional.of(RFQLP_ANSWER);
+            case 4 -> Optional.of(RFQ_LP_ANSWER);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

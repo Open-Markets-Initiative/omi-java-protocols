@@ -12,7 +12,7 @@ import omi.athex.athexderivatives.realtime.ids.v5_2.types.PrintOptions;
 /**
  * Time the message was created in the Trading System, as local time to the microsecond
  *
- * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSmmmuuu. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSuuuuuu. The bytes re-encode as they arrived.</p>
  */
 public final class TimeStampField extends Field {
 
@@ -29,7 +29,7 @@ public final class TimeStampField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYYMMDDHHMMSSmmmuuu";
+    public static final String TOKEN = "YYYYMMDDHHMMSSuuuuuu";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

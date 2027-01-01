@@ -16,7 +16,7 @@ import omi.euronext.optiq.streampro.sbe.v6_67.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.RebroadcastIndicatorField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.StrategyCodeField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.SymbolIndexField;
-import omi.euronext.optiq.streampro.sbe.v6_67.structs.StrategyStandingDataMessageStrategyStandingDatarep1Groups;
+import omi.euronext.optiq.streampro.sbe.v6_67.structs.StrategyStandingDataGroups;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.PrintOptions;
@@ -91,7 +91,7 @@ public final class StrategyStandingDataMessage implements Message {
     /**
      * StrategyStandingDatarep1 Block
      */
-    private final StrategyStandingDataMessageStrategyStandingDatarep1Groups strategyStandingDataMessageStrategyStandingDatarep1Groups = new StrategyStandingDataMessageStrategyStandingDatarep1Groups();
+    private final StrategyStandingDataGroups strategyStandingDataGroups = new StrategyStandingDataGroups();
 
     /**
      * This message's fields, in wire order.
@@ -195,10 +195,10 @@ public final class StrategyStandingDataMessage implements Message {
     /**
      * StrategyStandingDatarep1 Block
      *
-     * @return the StrategyStandingDataMessageStrategyStandingDatarep1Groups record
+     * @return the StrategyStandingDataGroups record
      */
-    public StrategyStandingDataMessageStrategyStandingDatarep1Groups strategyStandingDataMessageStrategyStandingDatarep1Groups() {
-        return strategyStandingDataMessageStrategyStandingDatarep1Groups;
+    public StrategyStandingDataGroups strategyStandingDataGroups() {
+        return strategyStandingDataGroups;
     }
 
     @Override
@@ -208,7 +208,7 @@ public final class StrategyStandingDataMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + strategyStandingDataMessageStrategyStandingDatarep1Groups.byteLength() - StrategyStandingDataMessageStrategyStandingDatarep1Groups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + strategyStandingDataGroups.byteLength() - StrategyStandingDataGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -288,10 +288,10 @@ public final class StrategyStandingDataMessage implements Message {
             return false;
         }
         cursor += CfiOptionalField.BYTE_LENGTH;
-        if (!strategyStandingDataMessageStrategyStandingDatarep1Groups.parseFrom(data, cursor, end)) {
+        if (!strategyStandingDataGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += strategyStandingDataMessageStrategyStandingDatarep1Groups.byteLength();
+        cursor += strategyStandingDataGroups.byteLength();
 
         return cursor <= end;
     }
@@ -310,7 +310,7 @@ public final class StrategyStandingDataMessage implements Message {
         cursor = strategyCode.encode(data, cursor);
         cursor = contractSymbolIndex.encode(data, cursor);
         cursor = cfiOptional.encode(data, cursor);
-        cursor = strategyStandingDataMessageStrategyStandingDatarep1Groups.encode(data, cursor);
+        cursor = strategyStandingDataGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -326,7 +326,7 @@ public final class StrategyStandingDataMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        strategyStandingDataMessageStrategyStandingDatarep1Groups.clear();
+        strategyStandingDataGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -346,7 +346,7 @@ public final class StrategyStandingDataMessage implements Message {
                 return false;
             }
         }
-        return strategyStandingDataMessageStrategyStandingDatarep1Groups.isRecognized();
+        return strategyStandingDataGroups.isRecognized();
     }
 
     @Override
@@ -359,7 +359,7 @@ public final class StrategyStandingDataMessage implements Message {
                 return false;
             }
         }
-        if (!strategyStandingDataMessageStrategyStandingDatarep1Groups.isValid()) {
+        if (!strategyStandingDataGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -415,8 +415,8 @@ public final class StrategyStandingDataMessage implements Message {
         if (!cfiOptional.isDecoded()) {
             return Optional.of(cfiOptional);
         }
-        if (!strategyStandingDataMessageStrategyStandingDatarep1Groups.isDecoded()) {
-            return strategyStandingDataMessageStrategyStandingDatarep1Groups.failedAt();
+        if (!strategyStandingDataGroups.isDecoded()) {
+            return strategyStandingDataGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -454,7 +454,7 @@ public final class StrategyStandingDataMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(strategyStandingDataMessageStrategyStandingDatarep1Groups.diffFields(message.strategyStandingDataMessageStrategyStandingDatarep1Groups));
+        changed.addAll(strategyStandingDataGroups.diffFields(message.strategyStandingDataGroups));
         return changed;
     }
 
@@ -489,7 +489,7 @@ public final class StrategyStandingDataMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            strategyStandingDataMessageStrategyStandingDatarep1Groups.toFormattedString(builder, options);
+            strategyStandingDataGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -501,7 +501,7 @@ public final class StrategyStandingDataMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        strategyStandingDataMessageStrategyStandingDatarep1Groups.toFormattedString(builder, nested);
+        strategyStandingDataGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -517,11 +517,11 @@ public final class StrategyStandingDataMessage implements Message {
         if (!(other instanceof StrategyStandingDataMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && strategyStandingDataMessageStrategyStandingDatarep1Groups.equals(message.strategyStandingDataMessageStrategyStandingDatarep1Groups);
+        return fields.equals(message.fields) && strategyStandingDataGroups.equals(message.strategyStandingDataGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, strategyStandingDataMessageStrategyStandingDatarep1Groups);
+        return Objects.hash(fields, strategyStandingDataGroups);
     }
 }

@@ -77,12 +77,12 @@ public enum MassActionReason {
     /**
      * Product temporarily not tradeable
      */
-    PRODUCTTEMPORARILYNOTTRADEABLE((short) 111, "Product temporarily not tradeable"),
+    PRODUCT_TEMPORARILY_NOT_TRADEABLE((short) 111, "Product temporarily not tradeable"),
 
     /**
      * Member has been disabled
      */
-    MEMBERDISABLE((short) 117, "Member has been disabled"),
+    MEMBER_DISABLE((short) 117, "Member has been disabled"),
 
     /**
      * No Value
@@ -137,8 +137,8 @@ public enum MassActionReason {
             case 107 -> Optional.of(INSTRUMENT_SUSPENDED);
             case 109 -> Optional.of(COMPLEX_INSTRUMENT_DELETION);
             case 110 -> Optional.of(VOLATILITY_INTERRUPTION);
-            case 111 -> Optional.of(PRODUCTTEMPORARILYNOTTRADEABLE);
-            case 117 -> Optional.of(MEMBERDISABLE);
+            case 111 -> Optional.of(PRODUCT_TEMPORARILY_NOT_TRADEABLE);
+            case 117 -> Optional.of(MEMBER_DISABLE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

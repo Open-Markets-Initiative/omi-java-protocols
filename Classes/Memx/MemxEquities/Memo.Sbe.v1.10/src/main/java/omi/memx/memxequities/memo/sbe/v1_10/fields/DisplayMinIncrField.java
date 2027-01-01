@@ -7,7 +7,7 @@ import omi.memx.memxequities.memo.sbe.v1_10.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_10.types.PrintOptions;
 
 /**
- * Defines the minimum increment to be used when calculating a random refresh of DisplayQty.
+ * Minimum increment to be used when calculating a random refresh of DisplayQty.
  *
  * <p>An unsigned 32-bit big-endian integer, widened to long.</p>
  */

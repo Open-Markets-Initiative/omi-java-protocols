@@ -131,7 +131,7 @@ public final class ExecutionSummaryMessage extends Flyweight implements Message 
      * @return the value
      */
     public long totalVolume() {
-        return Codec.getUnsignedBE(buffer, offset + TOTAL_VOLUME_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TOTAL_VOLUME_OFFSET);
     }
 
     /**
@@ -140,7 +140,7 @@ public final class ExecutionSummaryMessage extends Flyweight implements Message 
      * @return the value
      */
     public long totalInvalidation() {
-        return Codec.getUnsignedBE(buffer, offset + TOTAL_INVALIDATION_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TOTAL_INVALIDATION_OFFSET);
     }
 
     /**

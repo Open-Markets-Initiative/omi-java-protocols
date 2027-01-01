@@ -57,12 +57,12 @@ public enum ExecRestatementReason {
     /**
      * Order has been changed to IOC
      */
-    CHANGEDTO_IOC(114, "Order has been changed to IOC"),
+    CHANGED_TO_IOC(114, "Order has been changed to IOC"),
 
     /**
      * Change of Specialist
      */
-    CHANGEOF_SPECIALIST(119, "Change of Specialist"),
+    CHANGE_OF_SPECIALIST(119, "Change of Specialist"),
 
     /**
      * Instrument State Change
@@ -323,8 +323,8 @@ public enum ExecRestatementReason {
             case 105 -> Optional.of(IOC_ORDER_CANCELLED);
             case 107 -> Optional.of(FOK_ORDER_CANCELLED);
             case 108 -> Optional.of(BOOK_ORDER_EXECUTED);
-            case 114 -> Optional.of(CHANGEDTO_IOC);
-            case 119 -> Optional.of(CHANGEOF_SPECIALIST);
+            case 114 -> Optional.of(CHANGED_TO_IOC);
+            case 119 -> Optional.of(CHANGE_OF_SPECIALIST);
             case 122 -> Optional.of(INSTRUMENT_STATE_CHANGE);
             case 138 -> Optional.of(PENDING_NEW);
             case 141 -> Optional.of(PENDING_NEW_APPLIED);

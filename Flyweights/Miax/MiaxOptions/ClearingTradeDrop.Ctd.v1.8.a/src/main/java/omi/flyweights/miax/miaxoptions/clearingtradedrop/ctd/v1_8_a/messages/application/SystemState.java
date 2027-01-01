@@ -87,6 +87,18 @@ public final class SystemState extends Flyweight implements Message {
     }
 
     /**
+     * Eg: CTD1.8. The CTD Version field value for this release will be CTD1.8. Firms are advised to send CTD1.8 in the SesM Login Request.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ctdVersionRaw() {
+        return Codec.getLongBE(buffer, offset + CTD_VERSION_OFFSET);
+    }
+
+    /**
      * MIAX assigned ID for the current trading session. A change in Session ID will mean that restarting at message sequence number 1.
      *
      * @return the value

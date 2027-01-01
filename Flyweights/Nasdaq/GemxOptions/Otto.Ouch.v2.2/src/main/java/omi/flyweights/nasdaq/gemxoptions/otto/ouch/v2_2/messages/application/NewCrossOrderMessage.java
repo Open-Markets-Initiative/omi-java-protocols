@@ -258,6 +258,18 @@ public final class NewCrossOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Instrument ID, as specified by Option Directory notifications
      *
      * @return the value
@@ -415,6 +427,18 @@ public final class NewCrossOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Sub-account/MM Identifier at the registered exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long primaryClearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + PRIMARY_CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * OCC # to use for clearing (give up)
      *
      * @return the value
@@ -509,6 +533,18 @@ public final class NewCrossOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Give-up for the stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long primaryStockLegMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + PRIMARY_STOCK_LEG_MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * See Client Order Id
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -537,6 +573,18 @@ public final class NewCrossOrderMessage extends Flyweight implements Message {
      */
     public TextView contraClearingAccount() {
         return contraClearingAccountView.wrap(buffer, offset + CONTRA_CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Sub-account/MM Identifier at the registered exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraClearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -649,6 +697,18 @@ public final class NewCrossOrderMessage extends Flyweight implements Message {
      */
     public TextView contraStockLegMpid() {
         return contraStockLegMpidView.wrap(buffer, offset + CONTRA_STOCK_LEG_MPID_OFFSET);
+    }
+
+    /**
+     * Give-up for the stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraStockLegMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_STOCK_LEG_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

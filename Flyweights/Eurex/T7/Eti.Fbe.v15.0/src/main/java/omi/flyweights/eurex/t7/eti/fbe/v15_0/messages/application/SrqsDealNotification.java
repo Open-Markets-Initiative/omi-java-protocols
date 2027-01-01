@@ -575,6 +575,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -586,6 +598,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
      * Root Party Entering Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -594,6 +618,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
      */
     public TextView rootPartyEnteringTrader() {
         return rootPartyEnteringTraderView.wrap(buffer, offset + ROOT_PARTY_ENTERING_TRADER_OFFSET);
+    }
+
+    /**
+     * Root Party Entering Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyEnteringTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_ENTERING_TRADER_OFFSET);
     }
 
     /**
@@ -692,6 +728,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return (Codec.getShortBE(buffer, offset + ACCOUNT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Party Id Beneficiary
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -732,6 +780,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
     }
 
     /**
+     * Party Id Order Origination Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdOrderOriginationFirmRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET);
+    }
+
+    /**
      * Party Id Position Account
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -754,6 +814,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
     }
 
     /**
+     * Party Id Location Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdLocationIdRaw() {
+        return (Codec.getShortBE(buffer, offset + PARTY_ID_LOCATION_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Compliance Text
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -773,6 +845,18 @@ public final class SrqsDealNotification extends Flyweight implements Message {
      */
     public TextView partyIdTakeUpTradingFirm() {
         return partyIdTakeUpTradingFirmView.wrap(buffer, offset + PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Id Take Up Trading Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdTakeUpTradingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET);
     }
 
     /**

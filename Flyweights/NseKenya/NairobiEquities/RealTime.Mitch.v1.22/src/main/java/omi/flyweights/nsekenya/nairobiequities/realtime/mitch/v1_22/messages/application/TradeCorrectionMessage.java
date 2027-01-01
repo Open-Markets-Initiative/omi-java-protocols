@@ -172,6 +172,18 @@ public final class TradeCorrectionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Identifier of the firm which submitted the buy order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long buyFirmRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + BUY_FIRM_OFFSET);
+    }
+
+    /**
      * Identifier of the firm which submitted the sell order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -180,6 +192,18 @@ public final class TradeCorrectionMessage extends Flyweight implements Message {
      */
     public TextView sellFirm() {
         return sellFirmView.wrap(buffer, offset + SELL_FIRM_OFFSET);
+    }
+
+    /**
+     * Identifier of the firm which submitted the sell order. Required only if the 'Publish Firms' is enabled for the order book in which the execution occurred.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellFirmRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SELL_FIRM_OFFSET);
     }
 
     @Override

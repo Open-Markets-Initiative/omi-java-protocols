@@ -63,8 +63,6 @@ public final class NewsMessage extends Flyweight implements Message {
      */
     public static final int UNDERLYINGS_OFFSET = 963;
 
-    private final TextView timeView = new TextView(8, (byte) ' ', false, true);
-
     private final TextView headlineView = new TextView(100, (byte) ' ', false, true);
 
     private final TextView textView = new TextView(750, (byte) ' ', false, true);
@@ -101,12 +99,10 @@ public final class NewsMessage extends Flyweight implements Message {
     /**
      * Time the announcement was published. The time is specified in terms of the local time for the server (i.e. not UTC).
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView time() {
-        return timeView.wrap(buffer, offset + TIME_OFFSET);
+    public long time() {
+        return Codec.getClock(buffer, offset + TIME_OFFSET, 8, "hh:ii:ss");
     }
 
     /**
@@ -175,7 +171,8 @@ public final class NewsMessage extends Flyweight implements Message {
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("nanosecond=").append(nanosecond());
-        builder.append(", time=").append(time());
+        builder.append(", time=");
+        Codec.appendText(builder, buffer, offset + TIME_OFFSET, 8);
         Urgency urgency = urgency();
         if (urgency == null) {
             builder.append(", urgency=").append(urgencyRaw());

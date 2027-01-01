@@ -15,22 +15,22 @@ public enum LogonRejectCode {
     /**
      * System_unavailable
      */
-    SYSTEMUNAVAILABLE((short) 2),
+    SYSTEM_UNAVAILABLE((short) 2),
 
     /**
      * Invalid_sequence_number
      */
-    INVALIDSEQUENCENUMBER((short) 3),
+    INVALID_SEQUENCE_NUMBER((short) 3),
 
     /**
      * Client_session_already_logged_on
      */
-    CLIENTSESSIONALREADYLOGGEDON((short) 4),
+    CLIENT_SESSION_ALREADY_LOGGED_ON((short) 4),
 
     /**
      * Client_session_disabled
      */
-    CLIENTSESSIONDISABLED((short) 5),
+    CLIENT_SESSION_DISABLED((short) 5),
 
     /**
      * Invalid_Queueing_Indicator
@@ -40,7 +40,7 @@ public enum LogonRejectCode {
     /**
      * Invalid_Logon_format
      */
-    INVALID_LOGONFORMAT((short) 7);
+    INVALID_LOGON_FORMAT((short) 7);
 
     private static final LogonRejectCode[] BY_WIRE = new LogonRejectCode[256];
 

@@ -22,14 +22,14 @@ import omi.siac.opra.output.obi.v6_4_c.types.PrintOptions;
 /**
  * Represents the SeriesMappingMessage message from the Output protocol.
  *
- * <p>Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'R ' (R + space).</p>
+ * <p>Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'RA' (R + A).</p>
  */
 public final class SeriesMappingMessage implements Message {
 
     /**
      * The character identifying this message on the wire.
      */
-    public static final char MESSAGE_TYPE = ' ';
+    public static final char MESSAGE_TYPE = 'A';
 
     /**
      * This message's fixed width on the wire.

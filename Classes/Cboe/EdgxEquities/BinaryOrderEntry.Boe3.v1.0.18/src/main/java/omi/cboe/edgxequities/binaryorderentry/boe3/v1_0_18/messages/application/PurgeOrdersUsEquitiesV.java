@@ -6,14 +6,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.ClearingFirmField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.MassCancelIdField;
-import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.MassCancelInstField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.RiskGroupIdCntField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.SymbolField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.TargetMatchingUnitField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.groups.RiskGroupIdEntry;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.groups.RiskGroupIdList;
+import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.structs.MassCancelInst;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.Field;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.Message;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.PrintOptions;
@@ -46,11 +47,6 @@ public final class PurgeOrdersUsEquitiesV implements Message {
     private final ClearingFirmField clearingFirm = new ClearingFirmField();
 
     /**
-     * Used for specification of Purge Orders message functionality
-     */
-    private final MassCancelInstField massCancelInst = new MassCancelInstField();
-
-    /**
      * Entire Cboe format
      */
     private final SymbolField symbol = new SymbolField();
@@ -71,9 +67,14 @@ public final class PurgeOrdersUsEquitiesV implements Message {
     private final RiskGroupIdList riskGroupId = new RiskGroupIdList();
 
     /**
+     * Mass Cancel Inst
+     */
+    private final MassCancelInst massCancelInst = new MassCancelInst();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(massCancelId, clearingFirm, massCancelInst, symbol, targetMatchingUnit, riskGroupIdCnt);
+    private final List<Field> fields = Stream.of(List.<Field>of(massCancelId), List.<Field>of(clearingFirm), massCancelInst.fields(), List.<Field>of(symbol), List.<Field>of(targetMatchingUnit), List.<Field>of(riskGroupIdCnt)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -95,15 +96,6 @@ public final class PurgeOrdersUsEquitiesV implements Message {
      */
     public ClearingFirmField clearingFirm() {
         return clearingFirm;
-    }
-
-    /**
-     * Used for specification of Purge Orders message functionality
-     *
-     * @return the MassCancelInst field
-     */
-    public MassCancelInstField massCancelInst() {
-        return massCancelInst;
     }
 
     /**
@@ -142,6 +134,15 @@ public final class PurgeOrdersUsEquitiesV implements Message {
      */
     public RiskGroupIdList riskGroupId() {
         return riskGroupId;
+    }
+
+    /**
+     * Mass Cancel Inst
+     *
+     * @return the MassCancelInst record
+     */
+    public MassCancelInst massCancelInst() {
+        return massCancelInst;
     }
 
     @Override
@@ -199,10 +200,10 @@ public final class PurgeOrdersUsEquitiesV implements Message {
             return false;
         }
         cursor += ClearingFirmField.BYTE_LENGTH;
-        if (!massCancelInst.parse(data, cursor)) {
+        if (!massCancelInst.parseFrom(data, cursor, end - 10)) {
             return false;
         }
-        cursor += MassCancelInstField.BYTE_LENGTH;
+        cursor += massCancelInst.byteLength();
         if (!symbol.parse(data, cursor)) {
             return false;
         }
@@ -253,6 +254,7 @@ public final class PurgeOrdersUsEquitiesV implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        massCancelInst.clear();
         riskGroupId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -319,7 +321,7 @@ public final class PurgeOrdersUsEquitiesV implements Message {
             return Optional.of(clearingFirm);
         }
         if (!massCancelInst.isDecoded()) {
-            return Optional.of(massCancelInst);
+            return massCancelInst.failedAt();
         }
         if (!symbol.isDecoded()) {
             return Optional.of(symbol);
@@ -346,7 +348,6 @@ public final class PurgeOrdersUsEquitiesV implements Message {
         return switch (name) {
             case "MassCancelId" -> Optional.of(massCancelId);
             case "ClearingFirm" -> Optional.of(clearingFirm);
-            case "MassCancelInst" -> Optional.of(massCancelInst);
             case "Symbol" -> Optional.of(symbol);
             case "TargetMatchingUnit" -> Optional.of(targetMatchingUnit);
             case "RiskGroupIdCnt" -> Optional.of(riskGroupIdCnt);

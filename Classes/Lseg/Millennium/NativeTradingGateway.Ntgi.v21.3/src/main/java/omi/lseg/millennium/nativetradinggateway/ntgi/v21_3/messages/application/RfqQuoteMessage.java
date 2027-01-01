@@ -46,12 +46,19 @@ public final class RfqQuoteMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 126;
+    public static final int BYTE_LENGTH = 142;
 
     /**
      * This message's declared name.
      */
     public static final String NAME = "Rfq Quote Message";
+
+    /**
+     * This message's declared padding runs, as {@code offset, length} pairs relative to the start of the message.
+     *
+     * <p>Only runs the specification declares as padding appear here. A gap between fields that is not listed is a layout defect, not padding.</p>
+     */
+    private static final int[] PADDING = { 126, 16 };
 
     /**
      * The server will stamp the identifier of the matching partition for the instrument
@@ -374,7 +381,7 @@ public final class RfqQuoteMessage implements Message {
      * @return the padding runs, empty when the layout has none
      */
     public static int[] padding() {
-        return new int[0];
+        return PADDING.clone();
     }
 
     @Override
@@ -483,7 +490,12 @@ public final class RfqQuoteMessage implements Message {
             return false;
         }
         cursor += MiFidFlagsField.BYTE_LENGTH;
-        return partyRoleQualifiers.parse(data, cursor);
+        if (!partyRoleQualifiers.parse(data, cursor)) {
+            return false;
+        }
+        cursor += PartyRoleQualifiersField.BYTE_LENGTH;
+
+        return true;
     }
 
     @Override
@@ -511,6 +523,12 @@ public final class RfqQuoteMessage implements Message {
         cursor = executingTrader.encode(data, cursor);
         cursor = miFidFlags.encode(data, cursor);
         cursor = partyRoleQualifiers.encode(data, cursor);
+        if (buffer != null && buffer.length >= 142) {
+            System.arraycopy(buffer, 126, data, cursor, 16); // padding
+        } else {
+            Arrays.fill(data, cursor, cursor + 16, (byte) 0); // padding
+        }
+        cursor += 16;
         return cursor;
     }
 

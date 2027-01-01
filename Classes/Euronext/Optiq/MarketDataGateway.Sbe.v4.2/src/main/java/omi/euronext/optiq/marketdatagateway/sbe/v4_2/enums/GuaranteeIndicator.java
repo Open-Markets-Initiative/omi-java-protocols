@@ -12,17 +12,17 @@ public enum GuaranteeIndicator {
     /**
      * This_instrument_is_not_guaranteed
      */
-    THISINSTRUMENTISNOTGUARANTEED((short) 0, "This_instrument_is_not_guaranteed"),
+    THIS_INSTRUMENT_IS_NOT_GUARANTEED((short) 0, "This_instrument_is_not_guaranteed"),
 
     /**
      * This_instrument_is_guaranteed
      */
-    THISINSTRUMENTISGUARANTEED((short) 1, "This_instrument_is_guaranteed"),
+    THIS_INSTRUMENT_IS_GUARANTEED((short) 1, "This_instrument_is_guaranteed"),
 
     /**
      * This_instrument_is_not_clearable
      */
-    THISINSTRUMENTISNOTCLEARABLE((short) 2, "This_instrument_is_not_clearable"),
+    THIS_INSTRUMENT_IS_NOT_CLEARABLE((short) 2, "This_instrument_is_not_clearable"),
 
     /**
      * Guaranteed_Cleared_Borrowing_Lending_Service
@@ -69,9 +69,9 @@ public enum GuaranteeIndicator {
      */
     public static Optional<GuaranteeIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(THISINSTRUMENTISNOTGUARANTEED);
-            case 1 -> Optional.of(THISINSTRUMENTISGUARANTEED);
-            case 2 -> Optional.of(THISINSTRUMENTISNOTCLEARABLE);
+            case 0 -> Optional.of(THIS_INSTRUMENT_IS_NOT_GUARANTEED);
+            case 1 -> Optional.of(THIS_INSTRUMENT_IS_GUARANTEED);
+            case 2 -> Optional.of(THIS_INSTRUMENT_IS_NOT_CLEARABLE);
             case 8 -> Optional.of(GUARANTEED_CLEARED_BORROWING_LENDING_SERVICE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -1,5 +1,10 @@
 package omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.messages.application;
 
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.AcknowledgementStyle;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.ClearingFirmFilter;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.GtcOrderFilter;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.InstrumentTypeFilter;
+import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.enums.LockoutInstruction;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Codec;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Flyweight;
 import omi.flyweights.cboe.c2options.binaryorderentry.boe3.v1_0_10.types.Message;
@@ -136,6 +141,18 @@ public final class MassCancelOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Used to optionally convey the routing firm of the order
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -144,6 +161,18 @@ public final class MassCancelOrderMessage extends Flyweight implements Message {
      */
     public TextView routingFirmId() {
         return routingFirmIdView.wrap(buffer, offset + ROUTING_FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -158,47 +187,104 @@ public final class MassCancelOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * The underlying symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long riskRootRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + RISK_ROOT_OFFSET);
+    }
+
+    /**
      * Clearing firm filter
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #clearingFirmFilterRaw()}
      */
-    public char clearingFirmFilter() {
+    public ClearingFirmFilter clearingFirmFilter() {
+        return ClearingFirmFilter.get(clearingFirmFilterRaw());
+    }
+
+    /**
+     * Clearing firm filter
+     *
+     * @return the value as it was sent
+     */
+    public char clearingFirmFilterRaw() {
         return (char) (buffer.getByte(offset + CLEARING_FIRM_FILTER_OFFSET) & 0xFF);
     }
 
     /**
      * Acknowledgement Style
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #acknowledgementStyleRaw()}
      */
-    public char acknowledgementStyle() {
+    public AcknowledgementStyle acknowledgementStyle() {
+        return AcknowledgementStyle.get(acknowledgementStyleRaw());
+    }
+
+    /**
+     * Acknowledgement Style
+     *
+     * @return the value as it was sent
+     */
+    public char acknowledgementStyleRaw() {
         return (char) (buffer.getByte(offset + ACKNOWLEDGEMENT_STYLE_OFFSET) & 0xFF);
     }
 
     /**
      * Lockout Instruction
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #lockoutInstructionRaw()}
      */
-    public char lockoutInstruction() {
+    public LockoutInstruction lockoutInstruction() {
+        return LockoutInstruction.get(lockoutInstructionRaw());
+    }
+
+    /**
+     * Lockout Instruction
+     *
+     * @return the value as it was sent
+     */
+    public char lockoutInstructionRaw() {
         return (char) (buffer.getByte(offset + LOCKOUT_INSTRUCTION_OFFSET) & 0xFF);
     }
 
     /**
      * Instrument type filter
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #instrumentTypeFilterRaw()}
      */
-    public char instrumentTypeFilter() {
+    public InstrumentTypeFilter instrumentTypeFilter() {
+        return InstrumentTypeFilter.get(instrumentTypeFilterRaw());
+    }
+
+    /**
+     * Instrument type filter
+     *
+     * @return the value as it was sent
+     */
+    public char instrumentTypeFilterRaw() {
         return (char) (buffer.getByte(offset + INSTRUMENT_TYPE_FILTER_OFFSET) & 0xFF);
     }
 
     /**
      * Gtc Order Filter
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #gtcOrderFilterRaw()}
      */
-    public char gtcOrderFilter() {
+    public GtcOrderFilter gtcOrderFilter() {
+        return GtcOrderFilter.get(gtcOrderFilterRaw());
+    }
+
+    /**
+     * Gtc Order Filter
+     *
+     * @return the value as it was sent
+     */
+    public char gtcOrderFilterRaw() {
         return (char) (buffer.getByte(offset + GTC_ORDER_FILTER_OFFSET) & 0xFF);
     }
 
@@ -211,6 +297,18 @@ public final class MassCancelOrderMessage extends Flyweight implements Message {
      */
     public TextView instructionDetails() {
         return instructionDetailsView.wrap(buffer, offset + INSTRUCTION_DETAILS_OFFSET);
+    }
+
+    /**
+     * Instruction Details
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instructionDetailsRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INSTRUCTION_DETAILS_OFFSET);
     }
 
     /**
@@ -238,11 +336,41 @@ public final class MassCancelOrderMessage extends Flyweight implements Message {
         builder.append(", clearingFirm=").append(clearingFirm());
         builder.append(", routingFirmId=").append(routingFirmId());
         builder.append(", riskRoot=").append(riskRoot());
-        builder.append(", clearingFirmFilter=").append(clearingFirmFilter());
-        builder.append(", acknowledgementStyle=").append(acknowledgementStyle());
-        builder.append(", lockoutInstruction=").append(lockoutInstruction());
-        builder.append(", instrumentTypeFilter=").append(instrumentTypeFilter());
-        builder.append(", gtcOrderFilter=").append(gtcOrderFilter());
+        ClearingFirmFilter clearingFirmFilter = clearingFirmFilter();
+        if (clearingFirmFilter == null) {
+            builder.append(", clearingFirmFilter=").append(clearingFirmFilterRaw());
+        }
+        else {
+            builder.append(", clearingFirmFilter=").append(clearingFirmFilter.name());
+        }
+        AcknowledgementStyle acknowledgementStyle = acknowledgementStyle();
+        if (acknowledgementStyle == null) {
+            builder.append(", acknowledgementStyle=").append(acknowledgementStyleRaw());
+        }
+        else {
+            builder.append(", acknowledgementStyle=").append(acknowledgementStyle.name());
+        }
+        LockoutInstruction lockoutInstruction = lockoutInstruction();
+        if (lockoutInstruction == null) {
+            builder.append(", lockoutInstruction=").append(lockoutInstructionRaw());
+        }
+        else {
+            builder.append(", lockoutInstruction=").append(lockoutInstruction.name());
+        }
+        InstrumentTypeFilter instrumentTypeFilter = instrumentTypeFilter();
+        if (instrumentTypeFilter == null) {
+            builder.append(", instrumentTypeFilter=").append(instrumentTypeFilterRaw());
+        }
+        else {
+            builder.append(", instrumentTypeFilter=").append(instrumentTypeFilter.name());
+        }
+        GtcOrderFilter gtcOrderFilter = gtcOrderFilter();
+        if (gtcOrderFilter == null) {
+            builder.append(", gtcOrderFilter=").append(gtcOrderFilterRaw());
+        }
+        else {
+            builder.append(", gtcOrderFilter=").append(gtcOrderFilter.name());
+        }
         builder.append(", instructionDetails=").append(instructionDetails());
         builder.append(", sendTime=").append(sendTime());
         builder.append(", scratchPad=").append(scratchPad());

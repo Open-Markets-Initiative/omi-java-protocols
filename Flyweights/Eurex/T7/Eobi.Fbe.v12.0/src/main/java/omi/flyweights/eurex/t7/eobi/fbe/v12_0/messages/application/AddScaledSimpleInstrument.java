@@ -54,7 +54,7 @@ public final class AddScaledSimpleInstrument extends Flyweight implements Messag
      */
     public static final int RELATED_SECURITY_ID_OFFSET = 64;
 
-    private final TextView securityDescView = new TextView(40, (byte) ' ', false, true);
+    private final TextView securityDescView = new TextView(40, (byte) '\u0000', false, true);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

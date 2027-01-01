@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.edgxequities.binaryorderentry.boe3.v1_0_14.messages.application;
 
+import omi.flyweights.cboe.edgxequities.binaryorderentry.boe3.v1_0_14.types.Codec;
 import omi.flyweights.cboe.edgxequities.binaryorderentry.boe3.v1_0_14.types.Flyweight;
 import omi.flyweights.cboe.edgxequities.binaryorderentry.boe3.v1_0_14.types.Message;
 import omi.flyweights.cboe.edgxequities.binaryorderentry.boe3.v1_0_14.types.TextView;
@@ -76,6 +77,18 @@ public final class CancelOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

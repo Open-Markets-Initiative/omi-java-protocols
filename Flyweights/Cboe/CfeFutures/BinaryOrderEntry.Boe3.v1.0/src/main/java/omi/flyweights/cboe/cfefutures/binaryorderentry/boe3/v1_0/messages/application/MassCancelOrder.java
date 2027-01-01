@@ -6,6 +6,7 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.enums.GtcOrderF
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.enums.InstrumentTypeFilter;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.enums.LockoutInstruction;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.enums.ManualOrderIndicator;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.types.Codec;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.types.Message;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_0.types.TextView;
@@ -136,6 +137,18 @@ public final class MassCancelOrder extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Used to specify product class (e
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -144,6 +157,18 @@ public final class MassCancelOrder extends Flyweight implements Message {
      */
     public TextView productName() {
         return productNameView.wrap(buffer, offset + PRODUCT_NAME_OFFSET);
+    }
+
+    /**
+     * Used to specify product class (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productNameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRODUCT_NAME_OFFSET);
     }
 
     /**

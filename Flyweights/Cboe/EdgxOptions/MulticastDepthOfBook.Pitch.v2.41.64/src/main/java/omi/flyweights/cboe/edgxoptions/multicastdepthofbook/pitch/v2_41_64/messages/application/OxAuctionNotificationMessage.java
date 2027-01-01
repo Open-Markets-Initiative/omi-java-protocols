@@ -132,6 +132,18 @@ public final class OxAuctionNotificationMessage extends Flyweight implements Mes
     }
 
     /**
+     * Symbol right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Day specific identifier assigned to this auction.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -141,7 +153,7 @@ public final class OxAuctionNotificationMessage extends Flyweight implements Mes
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
      * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
      */
@@ -150,7 +162,7 @@ public final class OxAuctionNotificationMessage extends Flyweight implements Mes
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
      * @return the value as it was sent
      */
@@ -215,6 +227,18 @@ public final class OxAuctionNotificationMessage extends Flyweight implements Mes
     }
 
     /**
+     * Optionally specified. If specified the Executing Firm ID of firm attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Nanosecond offset from last timestamp
      *
      * @return the value
@@ -232,6 +256,18 @@ public final class OxAuctionNotificationMessage extends Flyweight implements Mes
      */
     public TextView clientId() {
         return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
+    }
+
+    /**
+     * Optional user specified value attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

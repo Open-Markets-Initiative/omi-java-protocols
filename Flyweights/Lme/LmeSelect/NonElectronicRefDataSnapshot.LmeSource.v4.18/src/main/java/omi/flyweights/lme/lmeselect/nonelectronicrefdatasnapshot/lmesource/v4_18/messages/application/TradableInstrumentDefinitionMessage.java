@@ -268,6 +268,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Numeric indicator of the number of Business Days to Expiry used as a measure of how far the instrument is down the curve. Null if Contract Type is Option.
      *
      * @return the value
@@ -353,6 +365,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
     }
 
     /**
+     * The currency code according to ISO 4217.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * Market Code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -361,6 +385,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
      */
     public TextView marketCode() {
         return marketCodeView.wrap(buffer, offset + MARKET_CODE_OFFSET);
+    }
+
+    /**
+     * Market Code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_CODE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -383,6 +419,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
      */
     public TextView productCode() {
         return productCodeView.wrap(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
+     * Product code. This identifies the metal.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -451,6 +499,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
     }
 
     /**
+     * The instrument classification according to ISO 10962.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * ISIN Code. Not applicable if the Instrument belongs to an algorithmic test contract.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -491,6 +551,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
     }
 
     /**
+     * The price code that specifies the type of TaS or TaR instrument. Not applicable for non Trade at Reference tradable instruments.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRICE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Prompt Date Label. Not applicable for a strategy.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -499,6 +571,18 @@ public final class TradableInstrumentDefinitionMessage extends Flyweight impleme
      */
     public TextView promptDateLabel() {
         return promptDateLabelView.wrap(buffer, offset + PROMPT_DATE_LABEL_OFFSET);
+    }
+
+    /**
+     * Prompt Date Label. Not applicable for a strategy.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long promptDateLabelRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROMPT_DATE_LABEL_OFFSET);
     }
 
     /**

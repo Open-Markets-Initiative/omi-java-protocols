@@ -104,6 +104,18 @@ public final class TradeReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * Trade condition codes, W for Bypass, X for Internal Cross and E for Odd Lot. Note: Field may be blank
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long conditionsRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CONDITIONS_OFFSET);
+    }
+
+    /**
      * Stock Identifier for which BBO quotation message is being generated
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

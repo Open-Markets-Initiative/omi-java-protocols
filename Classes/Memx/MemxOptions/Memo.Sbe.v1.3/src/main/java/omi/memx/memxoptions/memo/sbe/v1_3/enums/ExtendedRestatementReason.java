@@ -3,7 +3,7 @@ package omi.memx.memxoptions.memo.sbe.v1_3.enums;
 import java.util.Optional;
 
 /**
- * This field provides more RestatementReason info when applicable/available.
+ * More RestatementReason info when applicable/available.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -3,16 +3,17 @@ package omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.dispatch;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.AddOrderMbpMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.AddOrderShortMbpMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.InstrumentDirectoryMessage;
-import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.ReplayRequestMessage;
-import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.ReplayResponseMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.StatisticsMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.StatisticsUpdateMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.application.TradeMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.session.ReplayRequestMessage;
+import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.messages.session.ReplayResponseMessage;
 import omi.flyweights.lseg.lse.level2mbpreplay.gtp.v27_3.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -37,6 +38,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final AddOrderMbpMessage addOrderMbpMessage = new AddOrderMbpMessage();
 
@@ -94,6 +97,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 102L) {
             addOrderMbpMessage.wrap(buffer, offset, end);

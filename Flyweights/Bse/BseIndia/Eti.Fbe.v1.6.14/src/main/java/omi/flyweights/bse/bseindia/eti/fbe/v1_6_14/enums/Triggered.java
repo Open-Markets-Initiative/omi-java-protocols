@@ -10,7 +10,7 @@ public enum Triggered {
     /**
      * Not Triggered
      */
-    NOTTRIGGERED((short) 0),
+    NOT_TRIGGERED((short) 0),
 
     /**
      * Triggered Stop Order

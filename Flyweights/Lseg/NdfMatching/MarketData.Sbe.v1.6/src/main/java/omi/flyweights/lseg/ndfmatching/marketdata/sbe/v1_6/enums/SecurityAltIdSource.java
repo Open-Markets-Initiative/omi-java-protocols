@@ -15,7 +15,7 @@ public enum SecurityAltIdSource {
     /**
      * Instrument_identifier
      */
-    INSTRUMENTIDENTIFIER('8'),
+    INSTRUMENT_IDENTIFIER('8'),
 
     /**
      * SecurityAltIDSource

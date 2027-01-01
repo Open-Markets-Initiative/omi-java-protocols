@@ -1,7 +1,6 @@
 package omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields;
 
 import java.util.Objects;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.enums.RetailPricingIndicator;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.ByteOps;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
@@ -9,6 +8,8 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
  * Retail Pricing Indicator
+ *
+ * <p>A 1-byte packed bitfield; each accessor masks its own bit range out of the container.</p>
  */
 public final class RetailPricingIndicatorField extends Field {
 
@@ -22,40 +23,52 @@ public final class RetailPricingIndicatorField extends Field {
      */
     public static final String NAME = "RetailPricingIndicator";
 
-    private RetailPricingIndicator value;
+    private byte value;
 
     /**
-     * The undecoded wire value, retained so the field re-encodes exactly as it arrived.
-     */
-    private short rawValue;
-
-    /**
-     * Returns the declared value this field decoded to.
+     * Returns the whole bitfield container. Prefer the named accessors below.
      *
-     * @return the decoded value, or null when the field has not decoded or holds an undeclared value
+     * @return the decoded value, zero when the field has not decoded
      */
-    public RetailPricingIndicator value() {
+    public byte value() {
         return value;
     }
 
     /**
-     * Sets the value, deriving the wire encoding from it.
+     * Sets the value to encode.
      *
-     * @param value the value to encode, or null to clear the field
+     * @param value the value to encode
      */
-    public void value(RetailPricingIndicator value) {
+    public void value(byte value) {
         this.value = value;
-        this.rawValue = value == null ? (short) 0 : value.wire();
-        markSet(value != null);
+        markSet(true);
     }
 
     /**
-     * Returns the undecoded wire value.
+     * Retail Interest on the Bid side
      *
-     * @return the value exactly as it appeared on the wire
+     * @return bit 0 of the container
      */
-    public short rawValue() {
-        return rawValue;
+    public boolean retailInterestOnTheBidSide() {
+        return (value & 1L) != 0L;
+    }
+
+    /**
+     * Retail Interest on the Ask side
+     *
+     * @return bit 1 of the container
+     */
+    public boolean retailInterestOnTheAskSide() {
+        return ((value >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved
+     *
+     * @return bits 2 through 7 of the container
+     */
+    public int reserved() {
+        return (int) ((value >>> 2) & 0x3FL);
     }
 
     @Override
@@ -65,7 +78,7 @@ public final class RetailPricingIndicatorField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.ENUM;
+        return FieldKind.BITFIELD;
     }
 
     @Override
@@ -79,8 +92,7 @@ public final class RetailPricingIndicatorField extends Field {
             return false;
         }
 
-        this.rawValue = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
-        this.value = RetailPricingIndicator.fromWire(rawValue).orElse(null);
+        this.value = (byte) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
         markDecoded(data, offset);
         return true;
     }
@@ -88,27 +100,14 @@ public final class RetailPricingIndicatorField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, rawValue, false);
+        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = null;
-        this.rawValue = (short) 0;
-    }
-
-    /**
-     * Returns whether the decoded wire value is one the protocol declares.
-     *
-     * <p>An undeclared value still decodes: the wire encoding is available from {@link #rawValue()} and re-encodes unchanged.</p>
-     *
-     * @return true when the value is a declared one
-     */
-    @Override
-    public boolean isRecognized() {
-        return hasValue() && value != null;
+        this.value = (byte) 0;
     }
 
     @Override
@@ -119,11 +118,7 @@ public final class RetailPricingIndicatorField extends Field {
             return;
         }
 
-        if (value == null) {
-            builder.append("<undeclared ").append(rawValue).append('>');
-        } else {
-            builder.append(value.name());
-        }
+        builder.append("0x").append(Integer.toHexString(value & 0xFF));
     }
 
     @Override
@@ -134,11 +129,11 @@ public final class RetailPricingIndicatorField extends Field {
         if (!(other instanceof RetailPricingIndicatorField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && rawValue == field.rawValue;
+        return hasValue() == field.hasValue() && value == field.value;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), rawValue);
+        return Objects.hash(hasValue(), value);
     }
 }

@@ -12,7 +12,7 @@ public enum TransactionCostCode {
     /**
      * No additional cost
      */
-    NOADDITIONALCOST((short) 0, "No additional cost"),
+    NO_ADDITIONAL_COST((short) 0, "No additional cost"),
 
     /**
      * FC (Franco Courtage)
@@ -79,7 +79,7 @@ public enum TransactionCostCode {
      */
     public static Optional<TransactionCostCode> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOADDITIONALCOST);
+            case 0 -> Optional.of(NO_ADDITIONAL_COST);
             case 1 -> Optional.of(FRANCO_COURTAGE);
             case 2 -> Optional.of(FRANCO_RECHNUNG);
             case 3 -> Optional.of(ABWEICHENDES_COURTAGE);

@@ -82,6 +82,18 @@ public final class SimpleMassQuoteCancelResponse extends Flyweight implements Me
     }
 
     /**
+     * Emerald assigned ID of the Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Simple Mass Quote Cancel Status
      *
      * @return the value, or null when the protocol declares none for {@link #simpleMassQuoteCancelStatusRaw()}

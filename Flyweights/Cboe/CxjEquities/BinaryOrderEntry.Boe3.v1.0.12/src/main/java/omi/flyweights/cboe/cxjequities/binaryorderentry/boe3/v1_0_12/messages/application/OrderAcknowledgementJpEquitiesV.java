@@ -212,6 +212,18 @@ public final class OrderAcknowledgementJpEquitiesV extends Flyweight implements 
     }
 
     /**
+     * The four-character identifier of the trading firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + TRADING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Unique Id chosen by the participant
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -312,6 +324,18 @@ public final class OrderAcknowledgementJpEquitiesV extends Flyweight implements 
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Instrument symbol (QUICK symbology)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**
@@ -478,6 +502,18 @@ public final class OrderAcknowledgementJpEquitiesV extends Flyweight implements 
      */
     public TextView companyId() {
         return companyIdView.wrap(buffer, offset + COMPANY_ID_OFFSET);
+    }
+
+    /**
+     * Up to 4 alphanumeric characters to identify the order entry firm. This field is not validated
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long companyIdRaw() {
+        return (Codec.getIntBE(buffer, offset + COMPANY_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

@@ -204,6 +204,18 @@ public final class ComplexQuoteExecutionMessage extends Flyweight implements Mes
     }
 
     /**
+     * Cboe native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Clearing Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -212,6 +224,18 @@ public final class ComplexQuoteExecutionMessage extends Flyweight implements Mes
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Clearing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -250,6 +274,18 @@ public final class ComplexQuoteExecutionMessage extends Flyweight implements Mes
      */
     public TextView contraTrader() {
         return contraTraderView.wrap(buffer, offset + CONTRA_TRADER_OFFSET);
+    }
+
+    /**
+     * Displays the EFID (ClearingFirm) of the contra side firm on all internally matched executions.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraTraderRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_TRADER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -327,6 +363,18 @@ public final class ComplexQuoteExecutionMessage extends Flyweight implements Mes
     }
 
     /**
+     * Fee Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Marketing Fee Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -335,6 +383,18 @@ public final class ComplexQuoteExecutionMessage extends Flyweight implements Mes
      */
     public TextView marketingFeeCode() {
         return marketingFeeCodeView.wrap(buffer, offset + MARKETING_FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Marketing Fee Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketingFeeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + MARKETING_FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

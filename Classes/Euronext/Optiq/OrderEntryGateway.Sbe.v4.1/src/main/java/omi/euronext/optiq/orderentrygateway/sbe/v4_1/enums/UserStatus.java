@@ -72,92 +72,92 @@ public enum UserStatus {
     /**
      * Trader_Algo_Suspended_by_Risk_Manager
      */
-    TRADER_ALGO_SUSPENDEDBY_RISK_MANAGER((short) 13, "Trader_Algo_Suspended_by_Risk_Manager"),
+    TRADER_ALGO_SUSPENDED_BY_RISK_MANAGER((short) 13, "Trader_Algo_Suspended_by_Risk_Manager"),
 
     /**
      * Trader_Algo_Unsuspended_by_Risk_Manager
      */
-    TRADER_ALGO_UNSUSPENDEDBY_RISK_MANAGER((short) 14, "Trader_Algo_Unsuspended_by_Risk_Manager"),
+    TRADER_ALGO_UNSUSPENDED_BY_RISK_MANAGER((short) 14, "Trader_Algo_Unsuspended_by_Risk_Manager"),
 
     /**
      * Firm_Suspended_by_Risk_Manager
      */
-    FIRM_SUSPENDEDBY_RISK_MANAGER((short) 15, "Firm_Suspended_by_Risk_Manager"),
+    FIRM_SUSPENDED_BY_RISK_MANAGER((short) 15, "Firm_Suspended_by_Risk_Manager"),
 
     /**
      * Firm_Unsuspended_by_Risk_Manager
      */
-    FIRM_UNSUSPENDEDBY_RISK_MANAGER((short) 16, "Firm_Unsuspended_by_Risk_Manager"),
+    FIRM_UNSUSPENDED_BY_RISK_MANAGER((short) 16, "Firm_Unsuspended_by_Risk_Manager"),
 
     /**
      * DEA_Suspended_by_Risk_Manager
      */
-    DEA_SUSPENDEDBY_RISK_MANAGER((short) 17, "DEA_Suspended_by_Risk_Manager"),
+    DEA_SUSPENDED_BY_RISK_MANAGER((short) 17, "DEA_Suspended_by_Risk_Manager"),
 
     /**
      * DEA_Unsuspended_by_Risk_Manager
      */
-    DEA_UNSUSPENDEDBY_RISK_MANAGER((short) 18, "DEA_Unsuspended_by_Risk_Manager"),
+    DEA_UNSUSPENDED_BY_RISK_MANAGER((short) 18, "DEA_Unsuspended_by_Risk_Manager"),
 
     /**
      * Logical_Access_Suspended_by_Risk_Manager
      */
-    LOGICAL_ACCESS_SUSPENDEDBY_RISK_MANAGER((short) 19, "Logical_Access_Suspended_by_Risk_Manager"),
+    LOGICAL_ACCESS_SUSPENDED_BY_RISK_MANAGER((short) 19, "Logical_Access_Suspended_by_Risk_Manager"),
 
     /**
      * Logical_Access_Unsuspended_by_Risk_Manager
      */
-    LOGICAL_ACCESS_UNSUSPENDEDBY_RISK_MANAGER((short) 20, "Logical_Access_Unsuspended_by_Risk_Manager"),
+    LOGICAL_ACCESS_UNSUSPENDED_BY_RISK_MANAGER((short) 20, "Logical_Access_Unsuspended_by_Risk_Manager"),
 
     /**
      * Trader_Algo_Blocked_by_Risk_Manager
      */
-    TRADER_ALGO_BLOCKEDBY_RISK_MANAGER((short) 21, "Trader_Algo_Blocked_by_Risk_Manager"),
+    TRADER_ALGO_BLOCKED_BY_RISK_MANAGER((short) 21, "Trader_Algo_Blocked_by_Risk_Manager"),
 
     /**
      * Trader_Algo_Unblocked_by_Risk_Manager
      */
-    TRADER_ALGO_UNBLOCKEDBY_RISK_MANAGER((short) 22, "Trader_Algo_Unblocked_by_Risk_Manager"),
+    TRADER_ALGO_UNBLOCKED_BY_RISK_MANAGER((short) 22, "Trader_Algo_Unblocked_by_Risk_Manager"),
 
     /**
      * Firm_Blocked_by_Risk_Manager
      */
-    FIRM_BLOCKEDBY_RISK_MANAGER((short) 23, "Firm_Blocked_by_Risk_Manager"),
+    FIRM_BLOCKED_BY_RISK_MANAGER((short) 23, "Firm_Blocked_by_Risk_Manager"),
 
     /**
      * Firm_Unblocked_by_Risk_Manager
      */
-    FIRM_UNBLOCKEDBY_RISK_MANAGER((short) 24, "Firm_Unblocked_by_Risk_Manager"),
+    FIRM_UNBLOCKED_BY_RISK_MANAGER((short) 24, "Firm_Unblocked_by_Risk_Manager"),
 
     /**
      * DEA_Blocked_by_Risk_Manager
      */
-    DEA_BLOCKEDBY_RISK_MANAGER((short) 25, "DEA_Blocked_by_Risk_Manager"),
+    DEA_BLOCKED_BY_RISK_MANAGER((short) 25, "DEA_Blocked_by_Risk_Manager"),
 
     /**
      * DEA_Unblocked_by_Risk_Manager
      */
-    DEA_UNBLOCKEDBY_RISK_MANAGER((short) 26, "DEA_Unblocked_by_Risk_Manager"),
+    DEA_UNBLOCKED_BY_RISK_MANAGER((short) 26, "DEA_Unblocked_by_Risk_Manager"),
 
     /**
      * Logical_Access_Blocked_by_Risk_Manager
      */
-    LOGICAL_ACCESS_BLOCKEDBY_RISK_MANAGER((short) 27, "Logical_Access_Blocked_by_Risk_Manager"),
+    LOGICAL_ACCESS_BLOCKED_BY_RISK_MANAGER((short) 27, "Logical_Access_Blocked_by_Risk_Manager"),
 
     /**
      * Logical_Access_Unblocked_by_Risk_Manager
      */
-    LOGICAL_ACCESS_UNBLOCKEDBY_RISK_MANAGER((short) 28, "Logical_Access_Unblocked_by_Risk_Manager"),
+    LOGICAL_ACCESS_UNBLOCKED_BY_RISK_MANAGER((short) 28, "Logical_Access_Unblocked_by_Risk_Manager"),
 
     /**
      * Order_Size_Limit_Activated_by_Risk_Manager
      */
-    ORDER_SIZE_LIMIT_ACTIVATEDBY_RISK_MANAGER((short) 29, "Order_Size_Limit_Activated_by_Risk_Manager"),
+    ORDER_SIZE_LIMIT_ACTIVATED_BY_RISK_MANAGER((short) 29, "Order_Size_Limit_Activated_by_Risk_Manager"),
 
     /**
      * Order_Size_Limit_Deactivated_by_Risk_Manager
      */
-    ORDER_SIZE_LIMIT_DEACTIVATEDBY_RISK_MANAGER((short) 30, "Order_Size_Limit_Deactivated_by_Risk_Manager");
+    ORDER_SIZE_LIMIT_DEACTIVATED_BY_RISK_MANAGER((short) 30, "Order_Size_Limit_Deactivated_by_Risk_Manager");
 
     private final short wire;
 
@@ -206,24 +206,24 @@ public enum UserStatus {
             case 10 -> Optional.of(DEA_SUSPENSION_CLEARED);
             case 11 -> Optional.of(DEA_KILLED);
             case 12 -> Optional.of(DEA_KILL_CLEARED);
-            case 13 -> Optional.of(TRADER_ALGO_SUSPENDEDBY_RISK_MANAGER);
-            case 14 -> Optional.of(TRADER_ALGO_UNSUSPENDEDBY_RISK_MANAGER);
-            case 15 -> Optional.of(FIRM_SUSPENDEDBY_RISK_MANAGER);
-            case 16 -> Optional.of(FIRM_UNSUSPENDEDBY_RISK_MANAGER);
-            case 17 -> Optional.of(DEA_SUSPENDEDBY_RISK_MANAGER);
-            case 18 -> Optional.of(DEA_UNSUSPENDEDBY_RISK_MANAGER);
-            case 19 -> Optional.of(LOGICAL_ACCESS_SUSPENDEDBY_RISK_MANAGER);
-            case 20 -> Optional.of(LOGICAL_ACCESS_UNSUSPENDEDBY_RISK_MANAGER);
-            case 21 -> Optional.of(TRADER_ALGO_BLOCKEDBY_RISK_MANAGER);
-            case 22 -> Optional.of(TRADER_ALGO_UNBLOCKEDBY_RISK_MANAGER);
-            case 23 -> Optional.of(FIRM_BLOCKEDBY_RISK_MANAGER);
-            case 24 -> Optional.of(FIRM_UNBLOCKEDBY_RISK_MANAGER);
-            case 25 -> Optional.of(DEA_BLOCKEDBY_RISK_MANAGER);
-            case 26 -> Optional.of(DEA_UNBLOCKEDBY_RISK_MANAGER);
-            case 27 -> Optional.of(LOGICAL_ACCESS_BLOCKEDBY_RISK_MANAGER);
-            case 28 -> Optional.of(LOGICAL_ACCESS_UNBLOCKEDBY_RISK_MANAGER);
-            case 29 -> Optional.of(ORDER_SIZE_LIMIT_ACTIVATEDBY_RISK_MANAGER);
-            case 30 -> Optional.of(ORDER_SIZE_LIMIT_DEACTIVATEDBY_RISK_MANAGER);
+            case 13 -> Optional.of(TRADER_ALGO_SUSPENDED_BY_RISK_MANAGER);
+            case 14 -> Optional.of(TRADER_ALGO_UNSUSPENDED_BY_RISK_MANAGER);
+            case 15 -> Optional.of(FIRM_SUSPENDED_BY_RISK_MANAGER);
+            case 16 -> Optional.of(FIRM_UNSUSPENDED_BY_RISK_MANAGER);
+            case 17 -> Optional.of(DEA_SUSPENDED_BY_RISK_MANAGER);
+            case 18 -> Optional.of(DEA_UNSUSPENDED_BY_RISK_MANAGER);
+            case 19 -> Optional.of(LOGICAL_ACCESS_SUSPENDED_BY_RISK_MANAGER);
+            case 20 -> Optional.of(LOGICAL_ACCESS_UNSUSPENDED_BY_RISK_MANAGER);
+            case 21 -> Optional.of(TRADER_ALGO_BLOCKED_BY_RISK_MANAGER);
+            case 22 -> Optional.of(TRADER_ALGO_UNBLOCKED_BY_RISK_MANAGER);
+            case 23 -> Optional.of(FIRM_BLOCKED_BY_RISK_MANAGER);
+            case 24 -> Optional.of(FIRM_UNBLOCKED_BY_RISK_MANAGER);
+            case 25 -> Optional.of(DEA_BLOCKED_BY_RISK_MANAGER);
+            case 26 -> Optional.of(DEA_UNBLOCKED_BY_RISK_MANAGER);
+            case 27 -> Optional.of(LOGICAL_ACCESS_BLOCKED_BY_RISK_MANAGER);
+            case 28 -> Optional.of(LOGICAL_ACCESS_UNBLOCKED_BY_RISK_MANAGER);
+            case 29 -> Optional.of(ORDER_SIZE_LIMIT_ACTIVATED_BY_RISK_MANAGER);
+            case 30 -> Optional.of(ORDER_SIZE_LIMIT_DEACTIVATED_BY_RISK_MANAGER);
             default -> Optional.empty();
         };
     }

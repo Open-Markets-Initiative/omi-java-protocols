@@ -271,6 +271,18 @@ public final class SimpleOrderModificationWithClientDataMessage extends Flyweigh
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
      * Direct Electronic Access indicator
      *
      * @return the value, or null when the protocol declares none for {@link #deaFlagRaw()}
@@ -333,6 +345,18 @@ public final class SimpleOrderModificationWithClientDataMessage extends Flyweigh
      */
     public TextView accountMember() {
         return accountMemberView.wrap(buffer, offset + ACCOUNT_MEMBER_OFFSET);
+    }
+
+    /**
+     * Account Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + ACCOUNT_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -94,7 +94,7 @@ public final class DcClearBookMessage extends Flyweight implements Message {
     /**
      * sequenceTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long sequenceTime() {
         return Codec.getLongLE(buffer, offset + SEQUENCE_TIME_OFFSET);
@@ -141,7 +141,7 @@ public final class DcClearBookMessage extends Flyweight implements Message {
         builder.append(NAME).append('{');
         builder.append("produceTime=").append(produceTime());
         builder.append(", consumeTime=").append(consumeTime());
-        builder.append(", sequenceTime=").append(Long.toUnsignedString(sequenceTime()));
+        builder.append(", sequenceTime=").append(sequenceTime());
         builder.append(", bookInTime=").append(bookInTime());
         builder.append(", symbolIndex=").append(symbolIndex());
         Emm emm = emm();

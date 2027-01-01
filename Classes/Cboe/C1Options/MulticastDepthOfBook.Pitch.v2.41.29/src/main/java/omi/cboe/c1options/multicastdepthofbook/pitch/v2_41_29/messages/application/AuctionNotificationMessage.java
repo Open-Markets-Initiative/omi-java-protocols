@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.AuctionEndOffsetField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.AuctionIdField;
-import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.AuctionNotificationTypeField;
+import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.AuctionTypeField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.ClientIdField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.ContractsField;
 import omi.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.fields.CustomerIndicatorField;
@@ -54,9 +54,9 @@ public final class AuctionNotificationMessage implements Message {
     private final AuctionIdField auctionId = new AuctionIdField();
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      */
-    private final AuctionNotificationTypeField auctionNotificationType = new AuctionNotificationTypeField();
+    private final AuctionTypeField auctionType = new AuctionTypeField();
 
     /**
      * Side
@@ -96,7 +96,7 @@ public final class AuctionNotificationMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbol, auctionId, auctionNotificationType, side, price, contracts, customerIndicator, participantId, auctionEndOffset, clientId);
+    private final List<Field> fields = List.of(timeOffset, symbol, auctionId, auctionType, side, price, contracts, customerIndicator, participantId, auctionEndOffset, clientId);
 
     private byte[] buffer;
 
@@ -130,12 +130,12 @@ public final class AuctionNotificationMessage implements Message {
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
-     * @return the AuctionNotificationType field
+     * @return the AuctionType field
      */
-    public AuctionNotificationTypeField auctionNotificationType() {
-        return auctionNotificationType;
+    public AuctionTypeField auctionType() {
+        return auctionType;
     }
 
     /**
@@ -260,10 +260,10 @@ public final class AuctionNotificationMessage implements Message {
             return false;
         }
         cursor += AuctionIdField.BYTE_LENGTH;
-        if (!auctionNotificationType.parse(data, cursor)) {
+        if (!auctionType.parse(data, cursor)) {
             return false;
         }
-        cursor += AuctionNotificationTypeField.BYTE_LENGTH;
+        cursor += AuctionTypeField.BYTE_LENGTH;
         if (!side.parse(data, cursor)) {
             return false;
         }
@@ -298,7 +298,7 @@ public final class AuctionNotificationMessage implements Message {
         cursor = timeOffset.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = auctionId.encode(data, cursor);
-        cursor = auctionNotificationType.encode(data, cursor);
+        cursor = auctionType.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = contracts.encode(data, cursor);
@@ -389,7 +389,7 @@ public final class AuctionNotificationMessage implements Message {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "Symbol" -> Optional.of(symbol);
             case "AuctionId" -> Optional.of(auctionId);
-            case "AuctionNotificationType" -> Optional.of(auctionNotificationType);
+            case "AuctionType" -> Optional.of(auctionType);
             case "Side" -> Optional.of(side);
             case "Price" -> Optional.of(price);
             case "Contracts" -> Optional.of(contracts);

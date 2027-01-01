@@ -301,6 +301,18 @@ public final class TradeCancelCorrectCaEquitiesV extends Flyweight implements Me
     }
 
     /**
+     * Fee code of the transaction
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Indicates the settlement period
      *
      * @return the value, or null when the protocol declares none for {@link #settlementTypeRaw()}

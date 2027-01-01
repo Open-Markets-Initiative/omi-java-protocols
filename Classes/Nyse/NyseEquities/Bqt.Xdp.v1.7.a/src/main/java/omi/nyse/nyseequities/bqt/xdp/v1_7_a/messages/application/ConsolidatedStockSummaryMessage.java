@@ -6,19 +6,19 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.CloseField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.HighPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.LowPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdOfHighPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdOfLowPriceField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdOfOpenPriceField;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdOfTheCloseField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.NumClosePricesField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.OpenField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeNsField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolIndexField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TotalVolumeField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.groups.ClosePriceEntry;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.groups.ClosePriceList;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
@@ -31,9 +31,9 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 public final class ConsolidatedStockSummaryMessage implements Message {
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 41;
+    public static final int MINIMUM_BYTE_LENGTH = 35;
 
     /**
      * This message's declared name.
@@ -96,19 +96,14 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     private final NumClosePricesField numClosePrices = new NumClosePricesField();
 
     /**
-     * The ID of the Originating Market
+     * Market ID/Closing Price pairs
      */
-    private final MarketIdOfTheCloseField marketIdOfTheClose = new MarketIdOfTheCloseField();
-
-    /**
-     * The Closing price of the stock for the day.
-     */
-    private final CloseField close = new CloseField();
+    private final ClosePriceList closePrice = new ClosePriceList();
 
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, highPrice, lowPrice, open, totalVolume, marketIdOfHighPrice, marketIdOfLowPrice, marketIdOfOpenPrice, numClosePrices, marketIdOfTheClose, close);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, highPrice, lowPrice, open, totalVolume, marketIdOfHighPrice, marketIdOfLowPrice, marketIdOfOpenPrice, numClosePrices);
 
     private byte[] buffer;
 
@@ -214,21 +209,14 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     }
 
     /**
-     * The ID of the Originating Market
+     * Market ID/Closing Price pairs
      *
-     * @return the MarketIdOfTheClose field
-     */
-    public MarketIdOfTheCloseField marketIdOfTheClose() {
-        return marketIdOfTheClose;
-    }
-
-    /**
-     * The Closing price of the stock for the day.
+     * <p>Encode writes this list's size to the NumClosePrices field.</p>
      *
-     * @return the Close field
+     * @return the ClosePrice entries
      */
-    public CloseField close() {
-        return close;
+    public ClosePriceList closePrice() {
+        return closePrice;
     }
 
     @Override
@@ -238,17 +226,17 @@ public final class ConsolidatedStockSummaryMessage implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + closePrice.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -267,13 +255,13 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -322,16 +310,21 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             return false;
         }
         cursor += NumClosePricesField.BYTE_LENGTH;
-        if (!marketIdOfTheClose.parse(data, cursor)) {
+        if (!closePrice.parse(data, cursor, end, numClosePrices.value())) {
             return false;
         }
-        cursor += MarketIdOfTheCloseField.BYTE_LENGTH;
-        return close.parse(data, cursor);
+        cursor += closePrice.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (closePrice.size() > 255) {
+            throw new IllegalStateException("closePrice holds " + closePrice.size() + " entries, more than its count field can state");
+        }
+        numClosePrices.value((short) closePrice.size());
         int cursor = offset;
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
@@ -344,14 +337,13 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         cursor = marketIdOfLowPrice.encode(data, cursor);
         cursor = marketIdOfOpenPrice.encode(data, cursor);
         cursor = numClosePrices.encode(data, cursor);
-        cursor = marketIdOfTheClose.encode(data, cursor);
-        cursor = close.encode(data, cursor);
+        cursor = closePrice.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -361,6 +353,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        closePrice.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -372,20 +365,29 @@ public final class ConsolidatedStockSummaryMessage implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != numClosePrices && !field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return closePrice.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != numClosePrices && !field.isValid()) {
                 return false;
             }
+        }
+        if (!closePrice.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -410,10 +412,41 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!sourceTime.isDecoded()) {
+            return Optional.of(sourceTime);
+        }
+        if (!sourceTimeNs.isDecoded()) {
+            return Optional.of(sourceTimeNs);
+        }
+        if (!symbolIndex.isDecoded()) {
+            return Optional.of(symbolIndex);
+        }
+        if (!highPrice.isDecoded()) {
+            return Optional.of(highPrice);
+        }
+        if (!lowPrice.isDecoded()) {
+            return Optional.of(lowPrice);
+        }
+        if (!open.isDecoded()) {
+            return Optional.of(open);
+        }
+        if (!totalVolume.isDecoded()) {
+            return Optional.of(totalVolume);
+        }
+        if (!marketIdOfHighPrice.isDecoded()) {
+            return Optional.of(marketIdOfHighPrice);
+        }
+        if (!marketIdOfLowPrice.isDecoded()) {
+            return Optional.of(marketIdOfLowPrice);
+        }
+        if (!marketIdOfOpenPrice.isDecoded()) {
+            return Optional.of(marketIdOfOpenPrice);
+        }
+        if (!numClosePrices.isDecoded()) {
+            return Optional.of(numClosePrices);
+        }
+        if (!closePrice.isDecoded()) {
+            return Optional.of(closePrice.failedEntry().flatMap(ClosePriceEntry::failedAt).orElse(numClosePrices));
         }
         return Optional.empty();
     }
@@ -437,8 +470,6 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             case "MarketIdOfLowPrice" -> Optional.of(marketIdOfLowPrice);
             case "MarketIdOfOpenPrice" -> Optional.of(marketIdOfOpenPrice);
             case "NumClosePrices" -> Optional.of(numClosePrices);
-            case "MarketIdOfTheClose" -> Optional.of(marketIdOfTheClose);
-            case "Close" -> Optional.of(close);
             default -> Optional.empty();
         };
     }
@@ -454,6 +485,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(closePrice.diffFields(message.closePrice));
         return changed;
     }
 
@@ -467,7 +499,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -487,6 +519,8 @@ public final class ConsolidatedStockSummaryMessage implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            closePrice.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -498,6 +532,7 @@ public final class ConsolidatedStockSummaryMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        closePrice.toFormattedString(builder, nested);
     }
 
     @Override
@@ -513,11 +548,11 @@ public final class ConsolidatedStockSummaryMessage implements Message {
         if (!(other instanceof ConsolidatedStockSummaryMessage message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && closePrice.equals(message.closePrice);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, closePrice);
     }
 }

@@ -1,5 +1,6 @@
 package omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.dispatch;
 
+import omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.messages.application.BestPricesMessage;
 import omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.messages.application.EmptyBookMessage;
 import omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.messages.application.OrderExecutionMessage;
 import omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.messages.application.OrderUpdateMessage;
@@ -13,6 +14,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ServerReplayPayloadDecoder {
+
+    private final BestPricesMessage bestPricesMessage = new BestPricesMessage();
 
     private final EmptyBookMessage emptyBookMessage = new EmptyBookMessage();
 
@@ -37,6 +40,10 @@ public final class ServerReplayPayloadDecoder {
      * @throws omi.flyweights.moex.spectra.orderslogreplay.simba.v6_0_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 14L) {
+            bestPricesMessage.wrap(buffer, offset, end);
+            return bestPricesMessage;
+        }
         if (templateId == 4L) {
             emptyBookMessage.wrap(buffer, offset, end);
             return emptyBookMessage;

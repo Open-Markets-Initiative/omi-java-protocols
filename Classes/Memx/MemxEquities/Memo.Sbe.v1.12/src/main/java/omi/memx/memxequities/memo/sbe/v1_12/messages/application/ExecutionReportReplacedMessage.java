@@ -97,7 +97,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      */
     private final OrdTypeField ordType = new OrdTypeField();
 
@@ -142,7 +142,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     private final LinkIdOptionalField linkIdOptional = new LinkIdOptionalField();
 
     /**
-     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req'd Description SBE
+     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional.
      */
     private final LocateBrokerOptionalField locateBrokerOptional = new LocateBrokerOptionalField();
 
@@ -237,7 +237,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the OrdType field
      */
@@ -318,7 +318,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     }
 
     /**
-     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional. 5.1.2 OrderCancelReplaceRequest The order cancel/replace request is used to change the parameters of an existing order. This message corresponds to FIX message type G Field Offset Length Type Tag Ref Num Req'd Description SBE
+     * For a short sell order, the broker (MPID) that the member shall borrow shares from. Customer ports can be configured to require this field to be set on short sale orders, otherwise it is optional.
      *
      * @return the LocateBrokerOptional field
      */

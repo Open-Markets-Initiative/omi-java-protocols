@@ -10,17 +10,17 @@ public enum DeclarationStatus {
     /**
      * New_Waiting_for_Counterparty_Confirmation
      */
-    NEW_WAITINGFOR_COUNTERPARTY_CONFIRMATION((short) 1),
+    NEW_WAITING_FOR_COUNTERPARTY_CONFIRMATION((short) 1),
 
     /**
      * Confirmed_by_Counterparty
      */
-    CONFIRMEDBY_COUNTERPARTY((short) 2),
+    CONFIRMED_BY_COUNTERPARTY((short) 2),
 
     /**
      * Refused_by_Counterparty
      */
-    REFUSEDBY_COUNTERPARTY((short) 3),
+    REFUSED_BY_COUNTERPARTY((short) 3),
 
     /**
      * Pending_Cancellation
@@ -50,22 +50,22 @@ public enum DeclarationStatus {
     /**
      * Expiration_of_a_pending_declaration
      */
-    EXPIRATIONOFAPENDINGDECLARATION((short) 9),
+    EXPIRATION_OF_A_PENDING_DECLARATION((short) 9),
 
     /**
      * Elimination_of_a_pending_declaration
      */
-    ELIMINATIONOFAPENDINGDECLARATION((short) 10),
+    ELIMINATION_OF_A_PENDING_DECLARATION((short) 10),
 
     /**
      * Elimination_of_a_prematched_declaration_following_a_CE
      */
-    ELIMINATIONOFAPREMATCHEDDECLARATIONFOLLOWINGA_CE((short) 11),
+    ELIMINATION_OF_A_PREMATCHED_DECLARATION_FOLLOWING_A_CE((short) 11),
 
     /**
      * Elimination_of_a_prematched_declaration_by_MOC
      */
-    ELIMINATIONOFAPREMATCHEDDECLARATIONBY_MOC((short) 12),
+    ELIMINATION_OF_A_PREMATCHED_DECLARATION_BY_MOC((short) 12),
 
     /**
      * Pre_Matched

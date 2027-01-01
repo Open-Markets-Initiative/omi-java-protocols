@@ -11,8 +11,8 @@ import omi.binance.binancespot.marketdata.sbe.v1_0.fields.BookUpdateIdField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.fields.EventTimeField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.fields.PriceExponentField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.fields.QtyExponentField;
-import omi.binance.binancespot.marketdata.sbe.v1_0.structs.DepthSnapshotStreamEventMessageAsksGroups;
-import omi.binance.binancespot.marketdata.sbe.v1_0.structs.DepthSnapshotStreamEventMessageBidsGroups;
+import omi.binance.binancespot.marketdata.sbe.v1_0.structs.AsksGroups;
+import omi.binance.binancespot.marketdata.sbe.v1_0.structs.BidsGroups;
 import omi.binance.binancespot.marketdata.sbe.v1_0.structs.Symbol;
 import omi.binance.binancespot.marketdata.sbe.v1_0.types.Field;
 import omi.binance.binancespot.marketdata.sbe.v1_0.types.Message;
@@ -58,12 +58,12 @@ public final class DepthSnapshotStreamEventMessage implements Message {
     /**
      * bids Block
      */
-    private final DepthSnapshotStreamEventMessageBidsGroups depthSnapshotStreamEventMessageBidsGroups = new DepthSnapshotStreamEventMessageBidsGroups();
+    private final BidsGroups bidsGroups = new BidsGroups();
 
     /**
      * asks Block
      */
-    private final DepthSnapshotStreamEventMessageAsksGroups depthSnapshotStreamEventMessageAsksGroups = new DepthSnapshotStreamEventMessageAsksGroups();
+    private final AsksGroups asksGroups = new AsksGroups();
 
     /**
      * symbol data struct
@@ -118,19 +118,19 @@ public final class DepthSnapshotStreamEventMessage implements Message {
     /**
      * bids Block
      *
-     * @return the DepthSnapshotStreamEventMessageBidsGroups record
+     * @return the BidsGroups record
      */
-    public DepthSnapshotStreamEventMessageBidsGroups depthSnapshotStreamEventMessageBidsGroups() {
-        return depthSnapshotStreamEventMessageBidsGroups;
+    public BidsGroups bidsGroups() {
+        return bidsGroups;
     }
 
     /**
      * asks Block
      *
-     * @return the DepthSnapshotStreamEventMessageAsksGroups record
+     * @return the AsksGroups record
      */
-    public DepthSnapshotStreamEventMessageAsksGroups depthSnapshotStreamEventMessageAsksGroups() {
-        return depthSnapshotStreamEventMessageAsksGroups;
+    public AsksGroups asksGroups() {
+        return asksGroups;
     }
 
     /**
@@ -149,7 +149,7 @@ public final class DepthSnapshotStreamEventMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + depthSnapshotStreamEventMessageBidsGroups.byteLength() - DepthSnapshotStreamEventMessageBidsGroups.MINIMUM_BYTE_LENGTH + depthSnapshotStreamEventMessageAsksGroups.byteLength() - DepthSnapshotStreamEventMessageAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + bidsGroups.byteLength() - BidsGroups.MINIMUM_BYTE_LENGTH + asksGroups.byteLength() - AsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -205,17 +205,17 @@ public final class DepthSnapshotStreamEventMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!depthSnapshotStreamEventMessageBidsGroups.parseFrom(data, cursor, end - 5)) {
+        if (!bidsGroups.parseFrom(data, cursor, end - 5)) {
             return false;
         }
-        cursor += depthSnapshotStreamEventMessageBidsGroups.byteLength();
+        cursor += bidsGroups.byteLength();
         if (end - cursor < 5) {
             return false;
         }
-        if (!depthSnapshotStreamEventMessageAsksGroups.parseFrom(data, cursor, end - 1)) {
+        if (!asksGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += depthSnapshotStreamEventMessageAsksGroups.byteLength();
+        cursor += asksGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -235,8 +235,8 @@ public final class DepthSnapshotStreamEventMessage implements Message {
         cursor = bookUpdateId.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = depthSnapshotStreamEventMessageBidsGroups.encode(data, cursor);
-        cursor = depthSnapshotStreamEventMessageAsksGroups.encode(data, cursor);
+        cursor = bidsGroups.encode(data, cursor);
+        cursor = asksGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -253,8 +253,8 @@ public final class DepthSnapshotStreamEventMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        depthSnapshotStreamEventMessageBidsGroups.clear();
-        depthSnapshotStreamEventMessageAsksGroups.clear();
+        bidsGroups.clear();
+        asksGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -275,10 +275,10 @@ public final class DepthSnapshotStreamEventMessage implements Message {
                 return false;
             }
         }
-        if (!depthSnapshotStreamEventMessageBidsGroups.isRecognized()) {
+        if (!bidsGroups.isRecognized()) {
             return false;
         }
-        return depthSnapshotStreamEventMessageAsksGroups.isRecognized();
+        return asksGroups.isRecognized();
     }
 
     @Override
@@ -291,10 +291,10 @@ public final class DepthSnapshotStreamEventMessage implements Message {
                 return false;
             }
         }
-        if (!depthSnapshotStreamEventMessageBidsGroups.isValid()) {
+        if (!bidsGroups.isValid()) {
             return false;
         }
-        if (!depthSnapshotStreamEventMessageAsksGroups.isValid()) {
+        if (!asksGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -332,11 +332,11 @@ public final class DepthSnapshotStreamEventMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!depthSnapshotStreamEventMessageBidsGroups.isDecoded()) {
-            return depthSnapshotStreamEventMessageBidsGroups.failedAt();
+        if (!bidsGroups.isDecoded()) {
+            return bidsGroups.failedAt();
         }
-        if (!depthSnapshotStreamEventMessageAsksGroups.isDecoded()) {
-            return depthSnapshotStreamEventMessageAsksGroups.failedAt();
+        if (!asksGroups.isDecoded()) {
+            return asksGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -371,8 +371,8 @@ public final class DepthSnapshotStreamEventMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(depthSnapshotStreamEventMessageBidsGroups.diffFields(message.depthSnapshotStreamEventMessageBidsGroups));
-        changed.addAll(depthSnapshotStreamEventMessageAsksGroups.diffFields(message.depthSnapshotStreamEventMessageAsksGroups));
+        changed.addAll(bidsGroups.diffFields(message.bidsGroups));
+        changed.addAll(asksGroups.diffFields(message.asksGroups));
         return changed;
     }
 
@@ -407,9 +407,9 @@ public final class DepthSnapshotStreamEventMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            depthSnapshotStreamEventMessageBidsGroups.toFormattedString(builder, options);
+            bidsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            depthSnapshotStreamEventMessageAsksGroups.toFormattedString(builder, options);
+            asksGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -421,8 +421,8 @@ public final class DepthSnapshotStreamEventMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        depthSnapshotStreamEventMessageBidsGroups.toFormattedString(builder, nested);
-        depthSnapshotStreamEventMessageAsksGroups.toFormattedString(builder, nested);
+        bidsGroups.toFormattedString(builder, nested);
+        asksGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -438,11 +438,11 @@ public final class DepthSnapshotStreamEventMessage implements Message {
         if (!(other instanceof DepthSnapshotStreamEventMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && depthSnapshotStreamEventMessageBidsGroups.equals(message.depthSnapshotStreamEventMessageBidsGroups) && depthSnapshotStreamEventMessageAsksGroups.equals(message.depthSnapshotStreamEventMessageAsksGroups);
+        return fields.equals(message.fields) && bidsGroups.equals(message.bidsGroups) && asksGroups.equals(message.asksGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, depthSnapshotStreamEventMessageBidsGroups, depthSnapshotStreamEventMessageAsksGroups);
+        return Objects.hash(fields, bidsGroups, asksGroups);
     }
 }

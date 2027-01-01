@@ -120,6 +120,18 @@ public final class QuotationMessage extends Flyweight implements Message {
     }
 
     /**
+     * The security symbol for the issue, in Nasdaq symbology.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * The current best bid price for the buy orders posted in BRUCE
      *
      * @return the raw integer, the value times ten to the power of BEST_BID_PRICE_DECIMALS

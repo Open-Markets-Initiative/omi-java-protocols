@@ -12,27 +12,27 @@ public enum AfqReason {
     /**
      * Quote_cancelled_by_the_Liquidity_Provider
      */
-    QUOTECANCELLEDBYTHE_LIQUIDITY_PROVIDER((short) 1, "Quote_cancelled_by_the_Liquidity_Provider"),
+    QUOTE_CANCELLED_BY_THE_LIQUIDITY_PROVIDER((short) 1, "Quote_cancelled_by_the_Liquidity_Provider"),
 
     /**
      * Quote_cancelled_by_Market_Control
      */
-    QUOTECANCELLEDBY_MARKET_CONTROL((short) 2, "Quote_cancelled_by_Market_Control"),
+    QUOTE_CANCELLED_BY_MARKET_CONTROL((short) 2, "Quote_cancelled_by_Market_Control"),
 
     /**
      * No_quote_M_minutes_before_an_uncrossing
      */
-    NOQUOTE_MMINUTESBEFOREANUNCROSSING((short) 3, "No_quote_M_minutes_before_an_uncrossing"),
+    NO_QUOTE_M_MINUTES_BEFORE_AN_UNCROSSING((short) 3, "No_quote_M_minutes_before_an_uncrossing"),
 
     /**
      * No_quote_S_seconds_before_an_uncrossing
      */
-    NOQUOTE_SSECONDSBEFOREANUNCROSSING((short) 4, "No_quote_S_seconds_before_an_uncrossing"),
+    NO_QUOTE_S_SECONDS_BEFORE_AN_UNCROSSING((short) 4, "No_quote_S_seconds_before_an_uncrossing"),
 
     /**
      * Quote_completely_matched
      */
-    QUOTECOMPLETELYMATCHED((short) 5, "Quote_completely_matched");
+    QUOTE_COMPLETELY_MATCHED((short) 5, "Quote_completely_matched");
 
     private final short wire;
 
@@ -69,11 +69,11 @@ public enum AfqReason {
      */
     public static Optional<AfqReason> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(QUOTECANCELLEDBYTHE_LIQUIDITY_PROVIDER);
-            case 2 -> Optional.of(QUOTECANCELLEDBY_MARKET_CONTROL);
-            case 3 -> Optional.of(NOQUOTE_MMINUTESBEFOREANUNCROSSING);
-            case 4 -> Optional.of(NOQUOTE_SSECONDSBEFOREANUNCROSSING);
-            case 5 -> Optional.of(QUOTECOMPLETELYMATCHED);
+            case 1 -> Optional.of(QUOTE_CANCELLED_BY_THE_LIQUIDITY_PROVIDER);
+            case 2 -> Optional.of(QUOTE_CANCELLED_BY_MARKET_CONTROL);
+            case 3 -> Optional.of(NO_QUOTE_M_MINUTES_BEFORE_AN_UNCROSSING);
+            case 4 -> Optional.of(NO_QUOTE_S_SECONDS_BEFORE_AN_UNCROSSING);
+            case 5 -> Optional.of(QUOTE_COMPLETELY_MATCHED);
             default -> Optional.empty();
         };
     }

@@ -12,17 +12,17 @@ public enum SessionSubMode {
     /**
      * Regular Trading Session
      */
-    REGULARTRADINGSESSION((short) 0, "Regular Trading Session"),
+    REGULAR_TRADING_SESSION((short) 0, "Regular Trading Session"),
 
     /**
      * FIX Trading Session
      */
-    FI_XTRADINGSESSION((short) 1, "FIX Trading Session"),
+    FIX_TRADING_SESSION((short) 1, "FIX Trading Session"),
 
     /**
      * Regular Back Office Session
      */
-    REGULAR_BACK_OFFICESESSION((short) 2, "Regular Back Office Session"),
+    REGULAR_BACK_OFFICE_SESSION((short) 2, "Regular Back Office Session"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum SessionSubMode {
      */
     public static Optional<SessionSubMode> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(REGULARTRADINGSESSION);
-            case 1 -> Optional.of(FI_XTRADINGSESSION);
-            case 2 -> Optional.of(REGULAR_BACK_OFFICESESSION);
+            case 0 -> Optional.of(REGULAR_TRADING_SESSION);
+            case 1 -> Optional.of(FIX_TRADING_SESSION);
+            case 2 -> Optional.of(REGULAR_BACK_OFFICE_SESSION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

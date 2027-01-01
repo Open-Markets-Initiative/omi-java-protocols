@@ -8,9 +8,9 @@ package omi.flyweights.cboe.cxeequities.multicastdepthofbook.pitch.v6_2.enums;
 public enum BatsTransactionSubCategory {
 
     /**
-     * Not Defined Note This Flag Is Not Defined By Mmt And Is Reserved For Future Use
+     * Not Defined
      */
-    NOT_DEFINED_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT_AND_IS_RESERVED_FOR_FUTURE_USE('-');
+    NOT_DEFINED('-');
 
     private static final BatsTransactionSubCategory[] BY_WIRE = new BatsTransactionSubCategory[256];
 

@@ -115,6 +115,18 @@ public final class ComplexInstrumentDefinitionExpandedMessage extends Flyweight 
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Complex Instrument Underlying right padded with spaces.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -126,6 +138,18 @@ public final class ComplexInstrumentDefinitionExpandedMessage extends Flyweight 
     }
 
     /**
+     * Complex Instrument Underlying right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentUnderlyingRaw() {
+        return Codec.getLongBE(buffer, offset + COMPLEX_INSTRUMENT_UNDERLYING_OFFSET);
+    }
+
+    /**
      * 4 character field; each field describes a characteristic.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -134,6 +158,18 @@ public final class ComplexInstrumentDefinitionExpandedMessage extends Flyweight 
      */
     public TextView complexInstrumentType() {
         return complexInstrumentTypeView.wrap(buffer, offset + COMPLEX_INSTRUMENT_TYPE_OFFSET);
+    }
+
+    /**
+     * 4 character field; each field describes a characteristic.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + COMPLEX_INSTRUMENT_TYPE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

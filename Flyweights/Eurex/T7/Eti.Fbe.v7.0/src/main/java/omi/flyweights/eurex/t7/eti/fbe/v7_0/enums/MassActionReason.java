@@ -70,12 +70,12 @@ public enum MassActionReason {
     /**
      * Product temporarily not tradeable
      */
-    PRODUCTTEMPORARILYNOTTRADEABLE((short) 111),
+    PRODUCT_TEMPORARILY_NOT_TRADEABLE((short) 111),
 
     /**
      * Member has been disabled
      */
-    MEMBERDISABLE((short) 117),
+    MEMBER_DISABLE((short) 117),
 
     /**
      * No Value

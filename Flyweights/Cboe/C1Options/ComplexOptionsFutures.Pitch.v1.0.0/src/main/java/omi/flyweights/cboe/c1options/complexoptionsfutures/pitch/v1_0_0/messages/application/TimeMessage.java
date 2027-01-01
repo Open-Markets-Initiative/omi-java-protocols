@@ -53,7 +53,7 @@ public final class TimeMessage extends Flyweight implements Message {
     }
 
     /**
-     * Number of whole seconds from midnight Eastern Time
+     * Number of whole seconds from midnight Eastern Time (example: 16:00:00).
      *
      * @return the value
      */

@@ -25,9 +25,9 @@ public enum WaiverType {
     PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ILLIQUID_INSTRUMENT('4', "Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD)"),
 
     /**
-     * Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)
+     * Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE)
      */
-    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE('5', "Pre-Trade Transparency Waiver for Above Standard Mar- ket Size (for SI only) (SIZE)"),
+    PRE_TRADE_TRANSPARENCY_WAIVER_FOR_ABOVE_STANDARD_MARKET_SIZE('5', "Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE)"),
 
     /**
      * Pre-Trade Transparency Waiver for Illiquid Instrument (for SI only) (ILQD) AND Pre-Trade Transparency Waiver for Above Standard Market Size (for SI only) (SIZE) Each Pre-Trade Transparency Waiver is represented by a dis- tinct value that can be requested individually. Waivers that can be applied together are represented by a value that indi- cates both waivers being set together. Based upon what is requested, the system calculates which of these are valid. The business confirmation contains the waiver(s) that have been appplied.

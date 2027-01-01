@@ -129,6 +129,18 @@ public final class OofSymbolMappingMessage extends Flyweight implements Message 
     }
 
     /**
+     * Option symbol. Six character, base 62.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feedSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
      * Underlying futures contract product name.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -137,6 +149,18 @@ public final class OofSymbolMappingMessage extends Flyweight implements Message 
      */
     public TextView futuresProduct() {
         return futuresProductView.wrap(buffer, offset + FUTURES_PRODUCT_OFFSET);
+    }
+
+    /**
+     * Underlying futures contract product name.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long futuresProductRaw() {
+        return Codec.getLongBE(buffer, offset + FUTURES_PRODUCT_OFFSET);
     }
 
     /**
@@ -157,6 +181,18 @@ public final class OofSymbolMappingMessage extends Flyweight implements Message 
      */
     public TextView futuresSymbol() {
         return futuresSymbolView.wrap(buffer, offset + FUTURES_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Underlying Cboe-formatted futures contract symbol. Six character, base 62.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long futuresSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FUTURES_SYMBOL_OFFSET);
     }
 
     /**

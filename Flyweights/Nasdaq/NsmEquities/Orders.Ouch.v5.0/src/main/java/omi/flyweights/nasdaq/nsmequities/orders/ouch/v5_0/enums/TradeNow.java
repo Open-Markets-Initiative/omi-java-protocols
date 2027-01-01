@@ -8,6 +8,11 @@ package omi.flyweights.nasdaq.nsmequities.orders.ouch.v5_0.enums;
 public enum TradeNow {
 
     /**
+     * use port default
+     */
+    USE_PORT_DEFAULT(' '),
+
+    /**
      * yes
      */
     YES('Y'),

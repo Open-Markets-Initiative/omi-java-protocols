@@ -8,14 +8,14 @@ package omi.flyweights.eurex.t7.eti.fbe.v2_5.enums;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14),
+    PENDING_CANCELLATION_EXECUTED((short) 14),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15),
+    INVALID_PRICE((short) 15),
 
     /**
      * No Value

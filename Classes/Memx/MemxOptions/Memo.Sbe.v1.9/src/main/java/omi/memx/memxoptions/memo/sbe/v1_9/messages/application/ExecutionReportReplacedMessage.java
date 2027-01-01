@@ -64,7 +64,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     private final ListSeqNoField listSeqNo = new ListSeqNoField();
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day).
      */
     private final OrigclordidField origclordid = new OrigclordidField();
 
@@ -99,7 +99,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     private final OrdTypeField ordType = new OrdTypeField();
 
     /**
-     * Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price per unit of quantity (e.g. per contract).
      */
     private final PriceOptionalField priceOptional = new PriceOptionalField();
 
@@ -124,7 +124,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     private final TransactTimeField transactTime = new TransactTimeField();
 
     /**
-     * Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as a result of a mass cancel request the cancels will be reported back to customers as Unsolicited cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8 ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to OrderCancelReplaceRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 18
+     * Original list sequence number
      */
     private final OrigListSeqNoField origListSeqNo = new OrigListSeqNoField();
 
@@ -165,7 +165,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     }
 
     /**
-     * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+     * ClOrdID (11) of the previous order (NOT the initial order of the day).
      *
      * @return the Origclordid field
      */
@@ -228,7 +228,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     }
 
     /**
-     * Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price per unit of quantity (e.g. per contract).
      *
      * @return the PriceOptional field
      */
@@ -273,7 +273,7 @@ public final class ExecutionReportReplacedMessage implements Message {
     }
 
     /**
-     * Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as a result of a mass cancel request the cancels will be reported back to customers as Unsolicited cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8 ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to OrderCancelReplaceRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 18
+     * Original list sequence number
      *
      * @return the OrigListSeqNo field
      */

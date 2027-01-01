@@ -10,12 +10,12 @@ public enum EventCode {
     /**
      * Start of Day — This is always the first message each day. It indicates that NASDAQ is open and ready to start accepting orders.
      */
-    START_OF_DAY__THIS_IS_ALWAYS_THE_FIRST_MESSAGE_EACH_DAY('S'),
+    START_OF_DAY('S'),
 
     /**
      * End of Day — This indicates that NASDAQ is now closed and will not accept any new orders or replaces in this session. There will be no further executions during this session; however, it is still possible to receive Broken Trade Messages and Canceled Order Messages
      */
-    END_OF_DAY__THIS_INDICATES_THAT_NASDAQ_IS_NOW_CLOSED_AND_WILL_NOT_ACCEPT_ANY_NEW_ORDERS_OR_REPLACES_IN_THIS_SESSION('E');
+    END_OF_DAY('E');
 
     private static final EventCode[] BY_WIRE = new EventCode[256];
 

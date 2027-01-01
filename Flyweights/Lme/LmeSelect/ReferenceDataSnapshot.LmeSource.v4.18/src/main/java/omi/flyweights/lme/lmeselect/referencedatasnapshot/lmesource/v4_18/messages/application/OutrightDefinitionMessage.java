@@ -218,6 +218,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The id of the security for which trades in this tradable instrument are held.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -256,6 +268,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Product code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Constant contract type.
      *
      * @return the value, or null when the protocol declares none for {@link #contractTypeRaw()}
@@ -282,6 +306,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
      */
     public TextView tradingCurrency() {
         return tradingCurrencyView.wrap(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
+     * The currency code according to ISO 4217.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
     }
 
     /**
@@ -379,6 +415,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Prompt Date Label.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long promptDateLabelRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PROMPT_DATE_LABEL_OFFSET);
+    }
+
+    /**
      * A code to represent the Trade at Reference or Trade at Settlement price code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -387,6 +435,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
      */
     public TextView priceCode() {
         return priceCodeView.wrap(buffer, offset + PRICE_CODE_OFFSET);
+    }
+
+    /**
+     * A code to represent the Trade at Reference or Trade at Settlement price code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRICE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -412,6 +472,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * The instrument classification code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * Market Code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -420,6 +492,18 @@ public final class OutrightDefinitionMessage extends Flyweight implements Messag
      */
     public TextView marketCode() {
         return marketCodeView.wrap(buffer, offset + MARKET_CODE_OFFSET);
+    }
+
+    /**
+     * Market Code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_CODE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

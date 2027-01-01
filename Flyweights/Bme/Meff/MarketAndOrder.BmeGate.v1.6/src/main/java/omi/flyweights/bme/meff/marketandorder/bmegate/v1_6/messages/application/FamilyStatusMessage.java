@@ -100,6 +100,18 @@ public final class FamilyStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Underlying code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Family of instruments code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -108,6 +120,18 @@ public final class FamilyStatusMessage extends Flyweight implements Message {
      */
     public TextView familyCode() {
         return familyCodeView.wrap(buffer, offset + FAMILY_CODE_OFFSET);
+    }
+
+    /**
+     * Family of instruments code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long familyCodeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FAMILY_CODE_OFFSET);
     }
 
     /**

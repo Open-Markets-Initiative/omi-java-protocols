@@ -1,5 +1,6 @@
 package omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.dispatch;
 
+import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.messages.session.DebugPacket;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.messages.session.LoginRequestPacket;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.types.Message;
 import org.agrona.DirectBuffer;
@@ -11,6 +12,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ClientPayloadDecoder {
+
+    private final DebugPacket debugPacket = new DebugPacket();
 
     private final LoginRequestPacket loginRequestPacket = new LoginRequestPacket();
 
@@ -32,6 +35,9 @@ public final class ClientPayloadDecoder {
      */
     public Message decode(char clientPacketType, DirectBuffer buffer, int offset, int end) {
         switch (clientPacketType) {
+            case '+':
+                debugPacket.wrap(buffer, offset, end);
+                return debugPacket;
             case 'L':
                 loginRequestPacket.wrap(buffer, offset, end);
                 return loginRequestPacket;

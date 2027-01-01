@@ -179,6 +179,18 @@ public final class ExecutedOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * The Mpid of the counterparty
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Market model typology level 2
      *
      * @return the value, or null when the protocol declares none for {@link #tradingModeRaw()}

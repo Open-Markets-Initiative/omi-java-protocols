@@ -157,6 +157,18 @@ public final class MmSignInMessage extends Flyweight implements Message {
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * sendingTime
      *
      * @return nanoseconds since the Unix epoch
@@ -237,6 +249,18 @@ public final class MmSignInMessage extends Flyweight implements Message {
      */
     public TextView clearingFirmId() {
         return clearingFirmIdView.wrap(buffer, offset + CLEARING_FIRM_ID_OFFSET);
+    }
+
+    /**
+     * clearingFirmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmIdRaw() {
+        return Codec.getLongBE(buffer, offset + CLEARING_FIRM_ID_OFFSET);
     }
 
     /**

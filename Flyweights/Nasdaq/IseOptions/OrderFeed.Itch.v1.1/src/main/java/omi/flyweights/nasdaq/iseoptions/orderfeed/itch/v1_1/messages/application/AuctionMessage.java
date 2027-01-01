@@ -155,7 +155,7 @@ public final class AuctionMessage extends Flyweight implements Message {
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -280,6 +280,18 @@ public final class AuctionMessage extends Flyweight implements Message {
     /**
      * Spaces when not set
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ownerIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OWNER_ID_OFFSET);
+    }
+
+    /**
+     * Spaces when not set
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
@@ -291,12 +303,36 @@ public final class AuctionMessage extends Flyweight implements Message {
     /**
      * Spaces when not set
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long giveupRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + GIVEUP_OFFSET);
+    }
+
+    /**
+     * Spaces when not set
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
     public TextView cmta() {
         return cmtaView.wrap(buffer, offset + CMTA_OFFSET);
+    }
+
+    /**
+     * Spaces when not set
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cmtaRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CMTA_OFFSET);
     }
 
     /**

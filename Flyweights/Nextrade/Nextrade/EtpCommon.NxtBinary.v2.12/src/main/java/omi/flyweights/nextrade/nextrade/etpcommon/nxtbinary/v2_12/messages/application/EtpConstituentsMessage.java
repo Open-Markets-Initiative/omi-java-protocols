@@ -144,6 +144,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
     }
 
     /**
+     * Index Calculation Institution_Type Code 01: KRX 02: FnGuide 03: SP 04: KIS Pricing 05: MSCI 06: CSI 07: Korean Asset Pricing(KAP) 08: WiseFn 09: HangSeng 10: TSE(Tokyo Stock Exchange) 11: Markit 12: S.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexCalculationInstitutionTypeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + INDEX_CALCULATION_INSTITUTION_TYPE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * *Level 1_classification(2 digits) + Level 2_classification(2 digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each classification is(are) omitted. However, the valu.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -152,6 +164,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
      */
     public TextView indexMarketClassificationId() {
         return indexMarketClassificationIdView.wrap(buffer, offset + INDEX_MARKET_CLASSIFICATION_ID_OFFSET);
+    }
+
+    /**
+     * *Level 1_classification(2 digits) + Level 2_classification(2 digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each classification is(are) omitted. However, the valu.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexMarketClassificationIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + INDEX_MARKET_CLASSIFICATION_ID_OFFSET);
     }
 
     /**
@@ -166,6 +190,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
     }
 
     /**
+     * Index Sequence Number.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexSequenceNumberRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INDEX_SEQUENCE_NUMBER_OFFSET);
+    }
+
+    /**
      * Index Leverage/Inverse_Type Code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -174,6 +210,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
      */
     public TextView indexLeverageInverseTypeCode() {
         return indexLeverageInverseTypeCodeView.wrap(buffer, offset + INDEX_LEVERAGE_INVERSE_TYPE_CODE_OFFSET);
+    }
+
+    /**
+     * Index Leverage/Inverse_Type Code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexLeverageInverseTypeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + INDEX_LEVERAGE_INVERSE_TYPE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -212,12 +260,36 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
     /**
      * *Level 1_classification(2 digits) + Level 2_classification(2 digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each classification is(are) omitted. However, the valu.
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexAssetClassificationId1Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + INDEX_ASSET_CLASSIFICATION_ID_1_OFFSET);
+    }
+
+    /**
+     * *Level 1_classification(2 digits) + Level 2_classification(2 digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each classification is(are) omitted. However, the valu.
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
     public TextView indexAssetClassificationId2() {
         return indexAssetClassificationId2View.wrap(buffer, offset + INDEX_ASSET_CLASSIFICATION_ID_2_OFFSET);
+    }
+
+    /**
+     * *Level 1_classification(2 digits) + Level 2_classification(2 digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each classification is(are) omitted. However, the valu.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexAssetClassificationId2Raw() {
+        return Codec.getUnsigned6BE(buffer, offset + INDEX_ASSET_CLASSIFICATION_ID_2_OFFSET);
     }
 
     /**
@@ -232,6 +304,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
     }
 
     /**
+     * Index ID comprising of 6 digits.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long indexIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + INDEX_ID_OFFSET);
+    }
+
+    /**
      * Filler.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -240,6 +324,18 @@ public final class EtpConstituentsMessage extends Flyweight implements Message {
      */
     public TextView filler() {
         return fillerView.wrap(buffer, offset + FILLER_OFFSET);
+    }
+
+    /**
+     * Filler.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerRaw() {
+        return (Codec.getIntBE(buffer, offset + FILLER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

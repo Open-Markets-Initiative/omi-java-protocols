@@ -5,16 +5,16 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.InstrumentDirectoryExtendedMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.InstrumentStatusMessage;
-import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.LoginRequestMessage;
-import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.LoginResponseMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.OrderBookClearMessage;
-import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.RecoveryRequestMessage;
-import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.RecoveryResponseMessage;
-import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.SystemEventMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.TopOfBookMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.application.TradeMessage;
+import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.session.LoginRequestMessage;
+import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.session.LoginResponseMessage;
+import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.session.RecoveryRequestMessage;
+import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.session.RecoveryResponseMessage;
+import omi.lseg.lse24.level1recovery.gtp.v1_0.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.lse24.level1recovery.gtp.v1_0.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

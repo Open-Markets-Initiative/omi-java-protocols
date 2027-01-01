@@ -1,14 +1,25 @@
 package omi.flyweights.euronext.optiq.streampro.sbe.v6_69.dispatch;
 
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.ChannelsConfigurationMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.ContractStandingDataMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.EndOfDayMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.EndOfSnapshotMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.FullTradeInformationMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.HealthStatusMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.IndexSummaryMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.LisPackageStructureMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.MarketStatusChangeMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.MarketUpdateMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.OutrightStandingDataMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.PriceUpdateMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.RealTimeIndexMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.StandingDataMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.StartOfDayMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.StartOfSnapshotMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.StatisticsMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.StrategyStandingDataMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.TechnicalNotificationMessage;
+import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.messages.application.TimetableMessage;
 import omi.flyweights.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -28,9 +39,31 @@ public final class PayloadDecoder {
 
     private final TechnicalNotificationMessage technicalNotificationMessage = new TechnicalNotificationMessage();
 
+    private final MarketUpdateMessage marketUpdateMessage = new MarketUpdateMessage();
+
+    private final PriceUpdateMessage priceUpdateMessage = new PriceUpdateMessage();
+
+    private final FullTradeInformationMessage fullTradeInformationMessage = new FullTradeInformationMessage();
+
+    private final MarketStatusChangeMessage marketStatusChangeMessage = new MarketStatusChangeMessage();
+
+    private final TimetableMessage timetableMessage = new TimetableMessage();
+
+    private final StandingDataMessage standingDataMessage = new StandingDataMessage();
+
     private final RealTimeIndexMessage realTimeIndexMessage = new RealTimeIndexMessage();
 
+    private final StatisticsMessage statisticsMessage = new StatisticsMessage();
+
     private final IndexSummaryMessage indexSummaryMessage = new IndexSummaryMessage();
+
+    private final StrategyStandingDataMessage strategyStandingDataMessage = new StrategyStandingDataMessage();
+
+    private final ContractStandingDataMessage contractStandingDataMessage = new ContractStandingDataMessage();
+
+    private final OutrightStandingDataMessage outrightStandingDataMessage = new OutrightStandingDataMessage();
+
+    private final LisPackageStructureMessage lisPackageStructureMessage = new LisPackageStructureMessage();
 
     private final StartOfSnapshotMessage startOfSnapshotMessage = new StartOfSnapshotMessage();
 
@@ -71,13 +104,57 @@ public final class PayloadDecoder {
             technicalNotificationMessage.wrap(buffer, offset, end);
             return technicalNotificationMessage;
         }
+        if (templateId == 1001L) {
+            marketUpdateMessage.wrap(buffer, offset, end);
+            return marketUpdateMessage;
+        }
+        if (templateId == 1003L) {
+            priceUpdateMessage.wrap(buffer, offset, end);
+            return priceUpdateMessage;
+        }
+        if (templateId == 1004L) {
+            fullTradeInformationMessage.wrap(buffer, offset, end);
+            return fullTradeInformationMessage;
+        }
+        if (templateId == 1005L) {
+            marketStatusChangeMessage.wrap(buffer, offset, end);
+            return marketStatusChangeMessage;
+        }
+        if (templateId == 1006L) {
+            timetableMessage.wrap(buffer, offset, end);
+            return timetableMessage;
+        }
+        if (templateId == 1007L) {
+            standingDataMessage.wrap(buffer, offset, end);
+            return standingDataMessage;
+        }
         if (templateId == 1008L) {
             realTimeIndexMessage.wrap(buffer, offset, end);
             return realTimeIndexMessage;
         }
+        if (templateId == 1009L) {
+            statisticsMessage.wrap(buffer, offset, end);
+            return statisticsMessage;
+        }
         if (templateId == 1011L) {
             indexSummaryMessage.wrap(buffer, offset, end);
             return indexSummaryMessage;
+        }
+        if (templateId == 1012L) {
+            strategyStandingDataMessage.wrap(buffer, offset, end);
+            return strategyStandingDataMessage;
+        }
+        if (templateId == 1013L) {
+            contractStandingDataMessage.wrap(buffer, offset, end);
+            return contractStandingDataMessage;
+        }
+        if (templateId == 1014L) {
+            outrightStandingDataMessage.wrap(buffer, offset, end);
+            return outrightStandingDataMessage;
+        }
+        if (templateId == 1016L) {
+            lisPackageStructureMessage.wrap(buffer, offset, end);
+            return lisPackageStructureMessage;
         }
         if (templateId == 2101L) {
             startOfSnapshotMessage.wrap(buffer, offset, end);

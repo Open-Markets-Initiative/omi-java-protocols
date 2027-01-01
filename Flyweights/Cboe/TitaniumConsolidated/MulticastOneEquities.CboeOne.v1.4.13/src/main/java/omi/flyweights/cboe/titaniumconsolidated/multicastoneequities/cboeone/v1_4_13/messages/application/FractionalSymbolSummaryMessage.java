@@ -126,6 +126,18 @@ public final class FractionalSymbolSummaryMessage extends Flyweight implements M
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Cumulative number of shares traded today across all applicable Cboe books.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods

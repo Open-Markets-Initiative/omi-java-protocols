@@ -13,44 +13,19 @@ public enum MarketId {
     NYSE_GROUP_BQT(0),
 
     /**
-     * NYSE Cash
+     * NYSE
      */
-    NYSE_CASH(1),
+    NYSE(1),
 
     /**
-     * NYSE Arca Cash
+     * NYSE Arca
      */
-    NYSE_ARCA_CASH(3),
+    NYSE_ARCA(3),
 
     /**
-     * NYSE Arca Options
+     * NYSE MKT
      */
-    NYSE_ARCA_OPTIONS(4),
-
-    /**
-     * NYSE Bonds
-     */
-    NYSE_BONDS(5),
-
-    /**
-     * Global OTC
-     */
-    GLOBAL_OTC(6),
-
-    /**
-     * NYSE Amex Options
-     */
-    NYSE_AMEX_OPTIONS(8),
-
-    /**
-     * NYSE American Equities
-     */
-    NYSE_AMERICAN_EQUITIES(9),
-
-    /**
-     * NYSE National Equities
-     */
-    NYSE_NATIONAL_EQUITIES(10);
+    NYSE_MKT(9);
 
     private static final MarketId[] VALUES = values();
 

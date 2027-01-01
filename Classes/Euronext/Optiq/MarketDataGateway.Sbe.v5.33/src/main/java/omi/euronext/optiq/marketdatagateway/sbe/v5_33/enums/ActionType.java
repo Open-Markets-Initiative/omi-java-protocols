@@ -42,12 +42,12 @@ public enum ActionType {
     /**
      * RFQ_Answer_creation
      */
-    RFQ_ANSWERCREATION((short) 7, "RFQ_Answer_creation"),
+    RFQ_ANSWER_CREATION((short) 7, "RFQ_Answer_creation"),
 
     /**
      * RFQ_Answer_deletion_
      */
-    RFQ_ANSWERDELETION((short) 8, "RFQ_Answer_deletion_");
+    RFQ_ANSWER_DELETION((short) 8, "RFQ_Answer_deletion_");
 
     private final short wire;
 
@@ -90,8 +90,8 @@ public enum ActionType {
             case 4 -> Optional.of(MODIFICATION_OF_EXISTING_ORDER_WITHOUT_LOSS_OF_PRIORITY);
             case 5 -> Optional.of(RETRANSMISSION_OF_ALL_ORDERS);
             case 6 -> Optional.of(MODIFICATION_OF_EXISTING_ORDER_WITH_LOSS_OF_PRIORITY);
-            case 7 -> Optional.of(RFQ_ANSWERCREATION);
-            case 8 -> Optional.of(RFQ_ANSWERDELETION);
+            case 7 -> Optional.of(RFQ_ANSWER_CREATION);
+            case 8 -> Optional.of(RFQ_ANSWER_DELETION);
             default -> Optional.empty();
         };
     }

@@ -10,27 +10,27 @@ public enum AfqReason {
     /**
      * Quote_cancelled_by_the_Liquidity_Provider
      */
-    QUOTECANCELLEDBYTHE_LIQUIDITY_PROVIDER((short) 1),
+    QUOTE_CANCELLED_BY_THE_LIQUIDITY_PROVIDER((short) 1),
 
     /**
      * Quote_cancelled_by_Market_Control
      */
-    QUOTECANCELLEDBY_MARKET_CONTROL((short) 2),
+    QUOTE_CANCELLED_BY_MARKET_CONTROL((short) 2),
 
     /**
      * No_quote_M_minutes_before_an_uncrossing
      */
-    NOQUOTE_MMINUTESBEFOREANUNCROSSING((short) 3),
+    NO_QUOTE_M_MINUTES_BEFORE_AN_UNCROSSING((short) 3),
 
     /**
      * No_quote_S_seconds_before_an_uncrossing
      */
-    NOQUOTE_SSECONDSBEFOREANUNCROSSING((short) 4),
+    NO_QUOTE_S_SECONDS_BEFORE_AN_UNCROSSING((short) 4),
 
     /**
      * Quote_completely_matched
      */
-    QUOTECOMPLETELYMATCHED((short) 5),
+    QUOTE_COMPLETELY_MATCHED((short) 5),
 
     /**
      * aFQReason

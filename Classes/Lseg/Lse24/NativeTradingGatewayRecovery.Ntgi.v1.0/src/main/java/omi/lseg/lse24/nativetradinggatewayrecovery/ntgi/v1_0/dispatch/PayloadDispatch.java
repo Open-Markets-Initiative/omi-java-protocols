@@ -2,23 +2,23 @@ package omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.dispatch;
 
 import java.util.Optional;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.ExecutionReportMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.HeartbeatMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogonMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogonReplyMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogoutMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageReportMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageRequestAckMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageRequestMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.OrderMassCancelReportMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteAckMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteRequestMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteRequestRejectMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteResponseMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteStatusReportMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RejectMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RfqExecutionReportMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RfqQuoteMessage;
-import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.SystemStatusMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.HeartbeatMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogonMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogonReplyMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogoutMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageReportMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageRequestAckMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageRequestMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.RejectMessage;
+import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.SystemStatusMessage;
 import omi.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.types.Message;
 
 /**

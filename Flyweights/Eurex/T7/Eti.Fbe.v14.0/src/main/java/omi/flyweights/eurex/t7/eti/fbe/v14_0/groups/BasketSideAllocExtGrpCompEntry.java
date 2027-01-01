@@ -12,6 +12,7 @@ import omi.flyweights.eurex.t7.eti.fbe.v14_0.enums.TradingCapacity;
 import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Codec;
 import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.Flyweight;
 import omi.flyweights.eurex.t7.eti.fbe.v14_0.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Basket Side Alloc Ext Grp Comp.
@@ -204,6 +205,28 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
     @Override
     public int byteLength() {
         return BYTE_LENGTH;
+    }
+
+    /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
     }
 
     /**
@@ -425,6 +448,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -436,6 +471,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
      * Account
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -444,6 +491,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
      */
     public TextView account() {
         return accountView.wrap(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return (Codec.getShortBE(buffer, offset + ACCOUNT_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -491,6 +550,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Party Id Take Up Trading Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdTakeUpTradingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET);
+    }
+
+    /**
      * Party Id Order Origination Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -499,6 +570,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
      */
     public TextView partyIdOrderOriginationFirm() {
         return partyIdOrderOriginationFirmView.wrap(buffer, offset + PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Id Order Origination Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdOrderOriginationFirmRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET);
     }
 
     /**
@@ -532,6 +615,18 @@ public final class BasketSideAllocExtGrpCompEntry extends Flyweight {
      */
     public TextView partyIdLocationId() {
         return partyIdLocationIdView.wrap(buffer, offset + PARTY_ID_LOCATION_ID_OFFSET);
+    }
+
+    /**
+     * Party Id Location Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyIdLocationIdRaw() {
+        return (Codec.getShortBE(buffer, offset + PARTY_ID_LOCATION_ID_OFFSET) & 0xFFFFL);
     }
 
     /**

@@ -15,27 +15,27 @@ public enum LastCouponDeviationIndicator {
     /**
      * Short period
      */
-    SHORTPERIOD((short) 1),
+    SHORT_PERIOD((short) 1),
 
     /**
      * Long period
      */
-    LONGPERIOD((short) 2),
+    LONG_PERIOD((short) 2),
 
     /**
      * Only one coupon
      */
-    ONLYONECOUPON((short) 3),
+    ONLY_ONE_COUPON((short) 3),
 
     /**
      * Short - two interest payments due
      */
-    SHORTTWOINTERESTPAYMENTSDUE((short) 4),
+    SHORT_TWO_INTEREST_PAYMENTS_DUE((short) 4),
 
     /**
      * Long - two interest payments due
      */
-    LONGTWOINTERESTPAYMENTSDUE((short) 5),
+    LONG_TWO_INTEREST_PAYMENTS_DUE((short) 5),
 
     /**
      * Perpetual

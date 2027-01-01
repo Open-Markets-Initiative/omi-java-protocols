@@ -8,7 +8,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.PrintOptions;
 
 /**
- * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+ * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
  */
 public final class SsrStateField extends Field {
 

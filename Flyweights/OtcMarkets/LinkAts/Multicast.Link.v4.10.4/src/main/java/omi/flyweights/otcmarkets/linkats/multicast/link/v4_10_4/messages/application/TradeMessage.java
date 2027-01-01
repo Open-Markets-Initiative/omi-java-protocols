@@ -201,6 +201,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Executing venue. For the Trade Channel this is always ATS.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + VENUE_OFFSET);
+    }
+
+    /**
      * Deprecated field. Spaces will be sent in message.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -209,6 +221,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView deprecatedUtf() {
         return deprecatedUtfView.wrap(buffer, offset + DEPRECATED_UTF_OFFSET);
+    }
+
+    /**
+     * Deprecated field. Spaces will be sent in message.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long deprecatedUtfRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + DEPRECATED_UTF_OFFSET);
     }
 
     /**

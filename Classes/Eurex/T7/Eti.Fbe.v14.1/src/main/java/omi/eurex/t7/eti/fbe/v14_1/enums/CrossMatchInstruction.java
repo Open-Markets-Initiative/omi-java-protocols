@@ -12,17 +12,17 @@ public enum CrossMatchInstruction {
     /**
      * Cancel incoming order
      */
-    CANCELAGGRESSIVE((short) 1, "Cancel incoming order"),
+    CANCEL_AGGRESSIVE((short) 1, "Cancel incoming order"),
 
     /**
      * Cancel resting order
      */
-    CANCELPASSIVE((short) 2, "Cancel resting order"),
+    CANCEL_PASSIVE((short) 2, "Cancel resting order"),
 
     /**
      * Reduce/Cancel both incoming and resting order
      */
-    CANCELAGGRESSIVEANDPASSIVE((short) 3, "Reduce/Cancel both incoming and resting order"),
+    CANCEL_AGGRESSIVE_AND_PASSIVE((short) 3, "Reduce/Cancel both incoming and resting order"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum CrossMatchInstruction {
      */
     public static Optional<CrossMatchInstruction> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(CANCELAGGRESSIVE);
-            case 2 -> Optional.of(CANCELPASSIVE);
-            case 3 -> Optional.of(CANCELAGGRESSIVEANDPASSIVE);
+            case 1 -> Optional.of(CANCEL_AGGRESSIVE);
+            case 2 -> Optional.of(CANCEL_PASSIVE);
+            case 3 -> Optional.of(CANCEL_AGGRESSIVE_AND_PASSIVE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

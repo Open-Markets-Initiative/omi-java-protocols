@@ -8,19 +8,14 @@ package omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.enums;
 public enum HedgeSide {
 
     /**
-     * None
+     * Buy
      */
-    NONE(' '),
+    BUY('1'),
 
     /**
-     * Bid
+     * Sell
      */
-    BID('1'),
-
-    /**
-     * Offer
-     */
-    OFFER('2');
+    SELL('2');
 
     private static final HedgeSide[] BY_WIRE = new HedgeSide[256];
 

@@ -10,7 +10,7 @@ public enum ExDestinationType {
     /**
      * Can be traded on a trading venue or SI
      */
-    TRADEONEXCHANGEOR_SI((short) 3),
+    TRADE_ON_EXCHANGE_OR_SI((short) 3),
 
     /**
      * No Value

@@ -397,7 +397,9 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 8);
         random(wire, random, 1);
-        random(wire, random, 4);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 2);
         random(wire, random, 16);
         random(wire, random, 1);
         random(wire, random, 1);
@@ -453,7 +455,9 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 8);
         random(wire, random, 1);
-        random(wire, random, 4);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 2);
         random(wire, random, 16);
         random(wire, random, 1);
         random(wire, random, 1);
@@ -490,7 +494,9 @@ public final class RoundTrip {
         random(wire, random, 1);
         random(wire, random, 8);
         random(wire, random, 1);
-        random(wire, random, 4);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 2);
         random(wire, random, 16);
         random(wire, random, 1);
         random(wire, random, 1);

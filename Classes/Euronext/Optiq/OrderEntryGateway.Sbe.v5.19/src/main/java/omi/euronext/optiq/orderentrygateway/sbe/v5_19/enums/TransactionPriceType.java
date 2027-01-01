@@ -22,7 +22,7 @@ public enum TransactionPriceType {
     /**
      * Trade_Not_Contributing_to_Price_Discovery_Process
      */
-    TRADE_NOT_CONTRIBUTINGTO_PRICE_DISCOVERY_PROCESS((short) 3, "Trade_Not_Contributing_to_Price_Discovery_Process"),
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS((short) 3, "Trade_Not_Contributing_to_Price_Discovery_Process"),
 
     /**
      * Dark_Trade
@@ -71,7 +71,7 @@ public enum TransactionPriceType {
         return switch (wire) {
             case 1 -> Optional.of(PLAIN_VANILLA_TRADE);
             case 2 -> Optional.of(NON_PRICE_FORMING_TRADE);
-            case 3 -> Optional.of(TRADE_NOT_CONTRIBUTINGTO_PRICE_DISCOVERY_PROCESS);
+            case 3 -> Optional.of(TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS);
             case 4 -> Optional.of(DARK_TRADE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

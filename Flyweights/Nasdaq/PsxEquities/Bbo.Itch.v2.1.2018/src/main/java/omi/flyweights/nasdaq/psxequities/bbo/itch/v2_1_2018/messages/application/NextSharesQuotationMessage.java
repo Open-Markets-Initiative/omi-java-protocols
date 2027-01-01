@@ -131,7 +131,7 @@ public final class NextSharesQuotationMessage extends Flyweight implements Messa
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -143,6 +143,18 @@ public final class NextSharesQuotationMessage extends Flyweight implements Messa
      */
     public TextView nextSharesSymbol() {
         return nextSharesSymbolView.wrap(buffer, offset + NEXT_SHARES_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the NextShares symbol in the Nasdaq execution system.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long nextSharesSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + NEXT_SHARES_SYMBOL_OFFSET);
     }
 
     /**

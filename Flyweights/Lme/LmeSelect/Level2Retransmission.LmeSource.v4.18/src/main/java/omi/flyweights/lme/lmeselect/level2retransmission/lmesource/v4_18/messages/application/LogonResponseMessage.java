@@ -1,6 +1,7 @@
 package omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.messages.application;
 
 import omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.enums.SessionStatus;
+import omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.types.Codec;
 import omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.types.Flyweight;
 import omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.types.Message;
 import omi.flyweights.lme.lmeselect.level2retransmission.lmesource.v4_18.types.TextView;
@@ -82,6 +83,18 @@ public final class LogonResponseMessage extends Flyweight implements Message {
      */
     public TextView fillerString() {
         return fillerStringView.wrap(buffer, offset + FILLER_STRING_OFFSET);
+    }
+
+    /**
+     * Filler.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerStringRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + FILLER_STRING_OFFSET);
     }
 
     @Override

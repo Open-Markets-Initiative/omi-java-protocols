@@ -111,6 +111,18 @@ public final class CrossTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix NASDAQ Single Book stock symbol convention information.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * The price at which the cross occurred. Refer to Data Types for field processing notes.
      *
      * @return the raw integer, the value times ten to the power of CROSS_PRICE_DECIMALS

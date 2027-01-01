@@ -8,11 +8,11 @@ import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.applica
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionNotificationMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionSummaryMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionTradeMessage;
-import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionUpdateMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.DeleteOrderMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.EndOfSession;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderLongMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderShortMessage;
+import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OptionsAuctionUpdateMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedAtPriceSizeMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ReduceSizeLongMessage;
@@ -94,7 +94,7 @@ public final class PayloadDispatch {
         } else if (messageType == 210L) {
             message = new WidthUpdate();
         } else if (messageType == 209L) {
-            message = new AuctionUpdateMessage();
+            message = new OptionsAuctionUpdateMessage();
         } else if (messageType == 150L) {
             message = new AuctionSummaryMessage();
         } else if (messageType == 173L) {

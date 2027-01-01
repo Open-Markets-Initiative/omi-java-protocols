@@ -20,7 +20,7 @@ public enum StopTriggeredTimeInForce {
     /**
      * Good_till_Date
      */
-    GOODTILL_DATE((short) 6),
+    GOOD_TILL_DATE((short) 6),
 
     /**
      * stopTriggeredTimeInForce

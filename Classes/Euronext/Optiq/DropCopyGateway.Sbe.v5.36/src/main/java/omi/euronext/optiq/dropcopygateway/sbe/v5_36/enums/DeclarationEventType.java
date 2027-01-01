@@ -47,17 +47,17 @@ public enum DeclarationEventType {
     /**
      * Eliminated_by_the_System
      */
-    ELIMINATEDBYTHE_SYSTEM((short) 8, "Eliminated_by_the_System"),
+    ELIMINATED_BY_THE_SYSTEM((short) 8, "Eliminated_by_the_System"),
 
     /**
      * Declaration_Created_by_MO
      */
-    DECLARATION_CREATEDBY_MO((short) 9, "Declaration_Created_by_MO"),
+    DECLARATION_CREATED_BY_MO((short) 9, "Declaration_Created_by_MO"),
 
     /**
      * Cancelled_Upon_CSD_request
      */
-    CANCELLED_UPON_CS_DREQUEST((short) 10, "Cancelled_Upon_CSD_request");
+    CANCELLED_UPON_CSD_REQUEST((short) 10, "Cancelled_Upon_CSD_request");
 
     private final short wire;
 
@@ -101,9 +101,9 @@ public enum DeclarationEventType {
             case 5 -> Optional.of(REJECTED);
             case 6 -> Optional.of(REFUSED);
             case 7 -> Optional.of(EXPIRED);
-            case 8 -> Optional.of(ELIMINATEDBYTHE_SYSTEM);
-            case 9 -> Optional.of(DECLARATION_CREATEDBY_MO);
-            case 10 -> Optional.of(CANCELLED_UPON_CS_DREQUEST);
+            case 8 -> Optional.of(ELIMINATED_BY_THE_SYSTEM);
+            case 9 -> Optional.of(DECLARATION_CREATED_BY_MO);
+            case 10 -> Optional.of(CANCELLED_UPON_CSD_REQUEST);
             default -> Optional.empty();
         };
     }

@@ -152,6 +152,18 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Cboe native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Corresponds to Side (54) in Cboe FIX.
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}

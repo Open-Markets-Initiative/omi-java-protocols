@@ -3,7 +3,7 @@ package omi.memx.memxoptions.memo.sbe.v1_10_a.enums;
 import java.util.Optional;
 
 /**
- * Specifies the purpose or type of Allocation message.
+ * Purpose or type of Allocation message.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

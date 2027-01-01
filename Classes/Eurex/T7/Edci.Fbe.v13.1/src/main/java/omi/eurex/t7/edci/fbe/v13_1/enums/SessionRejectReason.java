@@ -17,12 +17,12 @@ public enum SessionRejectReason {
     /**
      * Value is incorrect (out of range) for this tag
      */
-    VALUEISINCORRECT(0x5L, "Value is incorrect (out of range) for this tag"),
+    VALUE_IS_INCORRECT(0x5L, "Value is incorrect (out of range) for this tag"),
 
     /**
      * Decoding problem
      */
-    DECRYPTIONPROBLEM(0x7L, "Decoding problem"),
+    DECRYPTION_PROBLEM(0x7L, "Decoding problem"),
 
     /**
      * Invalid TemplateID
@@ -32,7 +32,7 @@ public enum SessionRejectReason {
     /**
      * Incorrect NumInGroup count for repeating group
      */
-    INCORRECT_NUM_IN_GROUPCOUNT(0x10L, "Incorrect NumInGroup count for repeating group"),
+    INCORRECT_NUM_IN_GROUP_COUNT(0x10L, "Incorrect NumInGroup count for repeating group"),
 
     /**
      * Other
@@ -52,7 +52,7 @@ public enum SessionRejectReason {
     /**
      * Error converting response or broadcast
      */
-    OUTBOUNDCONVERSIONERROR(0x69L, "Error converting response or broadcast"),
+    OUTBOUND_CONVERSION_ERROR(0x69L, "Error converting response or broadcast"),
 
     /**
      * Heartbeat violation error
@@ -62,7 +62,7 @@ public enum SessionRejectReason {
     /**
      * Internal technical error
      */
-    INTERNALTECHNICALERROR(0xC8L, "Internal technical error"),
+    INTERNAL_TECHNICAL_ERROR(0xC8L, "Internal technical error"),
 
     /**
      * Validation Error
@@ -127,16 +127,16 @@ public enum SessionRejectReason {
             return Optional.of(REQUIRED_TAG_MISSING);
         }
         if (wire == 5L) {
-            return Optional.of(VALUEISINCORRECT);
+            return Optional.of(VALUE_IS_INCORRECT);
         }
         if (wire == 7L) {
-            return Optional.of(DECRYPTIONPROBLEM);
+            return Optional.of(DECRYPTION_PROBLEM);
         }
         if (wire == 11L) {
             return Optional.of(INVALID_MSG_ID);
         }
         if (wire == 16L) {
-            return Optional.of(INCORRECT_NUM_IN_GROUPCOUNT);
+            return Optional.of(INCORRECT_NUM_IN_GROUP_COUNT);
         }
         if (wire == 99L) {
             return Optional.of(OTHER);
@@ -148,13 +148,13 @@ public enum SessionRejectReason {
             return Optional.of(SERVICE_NOT_AVAILABLE);
         }
         if (wire == 105L) {
-            return Optional.of(OUTBOUNDCONVERSIONERROR);
+            return Optional.of(OUTBOUND_CONVERSION_ERROR);
         }
         if (wire == 152L) {
             return Optional.of(HEARTBEAT_VIOLATION);
         }
         if (wire == 200L) {
-            return Optional.of(INTERNALTECHNICALERROR);
+            return Optional.of(INTERNAL_TECHNICAL_ERROR);
         }
         if (wire == 210L) {
             return Optional.of(VALIDATION_ERROR);

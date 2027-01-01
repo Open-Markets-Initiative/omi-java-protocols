@@ -15,7 +15,7 @@ public enum MessagePriceNotation {
     /**
      * Spread_in_basis_points
      */
-    SPREADINBASISPOINTS((short) 2),
+    SPREAD_IN_BASIS_POINTS((short) 2),
 
     /**
      * Spread

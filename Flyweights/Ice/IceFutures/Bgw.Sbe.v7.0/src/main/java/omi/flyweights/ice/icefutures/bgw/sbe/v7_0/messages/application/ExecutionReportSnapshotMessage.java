@@ -278,12 +278,12 @@ public final class ExecutionReportSnapshotMessage extends Flyweight implements M
     public static final int ON_BEHALF_OF_COMP_ID_OFFSET = 257;
 
     /**
-     * Where {@link #onBehalfOfSubIDOptional()} starts, from the message's start.
+     * Where {@link #onBehalfOfSubIdOptional()} starts, from the message's start.
      */
     public static final int ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET = 298;
 
     /**
-     * Where {@link #onBehalfOfLocationIDOptional()} starts, from the message's start.
+     * Where {@link #onBehalfOfLocationIdOptional()} starts, from the message's start.
      */
     public static final int ON_BEHALF_OF_LOCATION_ID_OPTIONAL_OFFSET = 339;
 
@@ -299,9 +299,9 @@ public final class ExecutionReportSnapshotMessage extends Flyweight implements M
 
     private final TextView onBehalfOfCompIdView = new TextView(41, (byte) '\u0000', false, true);
 
-    private final TextView onBehalfOfSubIDOptionalView = new TextView(41, (byte) '\u0000', false, true);
+    private final TextView onBehalfOfSubIdOptionalView = new TextView(41, (byte) '\u0000', false, true);
 
-    private final TextView onBehalfOfLocationIDOptionalView = new TextView(41, (byte) '\u0000', false, true);
+    private final TextView onBehalfOfLocationIdOptionalView = new TextView(41, (byte) '\u0000', false, true);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -851,8 +851,8 @@ public final class ExecutionReportSnapshotMessage extends Flyweight implements M
      *
      * @return the text, its padding left out
      */
-    public TextView onBehalfOfSubIDOptional() {
-        return onBehalfOfSubIDOptionalView.wrap(buffer, offset + ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET);
+    public TextView onBehalfOfSubIdOptional() {
+        return onBehalfOfSubIdOptionalView.wrap(buffer, offset + ON_BEHALF_OF_SUB_ID_OPTIONAL_OFFSET);
     }
 
     /**
@@ -862,8 +862,8 @@ public final class ExecutionReportSnapshotMessage extends Flyweight implements M
      *
      * @return the text, its padding left out
      */
-    public TextView onBehalfOfLocationIDOptional() {
-        return onBehalfOfLocationIDOptionalView.wrap(buffer, offset + ON_BEHALF_OF_LOCATION_ID_OPTIONAL_OFFSET);
+    public TextView onBehalfOfLocationIdOptional() {
+        return onBehalfOfLocationIdOptionalView.wrap(buffer, offset + ON_BEHALF_OF_LOCATION_ID_OPTIONAL_OFFSET);
     }
 
     @Override
@@ -1001,8 +1001,8 @@ public final class ExecutionReportSnapshotMessage extends Flyweight implements M
         builder.append(", memo=").append(memo());
         builder.append(", allocationAccount=").append(allocationAccount());
         builder.append(", onBehalfOfCompId=").append(onBehalfOfCompId());
-        builder.append(", onBehalfOfSubIDOptional=").append(onBehalfOfSubIDOptional());
-        builder.append(", onBehalfOfLocationIDOptional=").append(onBehalfOfLocationIDOptional());
+        builder.append(", onBehalfOfSubIdOptional=").append(onBehalfOfSubIdOptional());
+        builder.append(", onBehalfOfLocationIdOptional=").append(onBehalfOfLocationIdOptional());
         return builder.append('}');
     }
 

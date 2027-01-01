@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14, "Pendingcancellationexecuted"),
+    PENDING_CANCELLATION_EXECUTED((short) 14, "Pending Cancellation Executed"),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15, "Invalidprice"),
+    INVALID_PRICE((short) 15, "Invalid Price"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum QuoteEventReason {
      */
     public static Optional<QuoteEventReason> fromWire(short wire) {
         return switch (wire) {
-            case 14 -> Optional.of(PENDINGCANCELLATIONEXECUTED);
-            case 15 -> Optional.of(INVALIDPRICE);
+            case 14 -> Optional.of(PENDING_CANCELLATION_EXECUTED);
+            case 15 -> Optional.of(INVALID_PRICE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -82,7 +82,7 @@ public enum AckType {
     /**
      * Iceberg_Transformed_to_Limit
      */
-    ICEBERG_TRANSFORMEDTO_LIMIT((short) 14, "Iceberg_Transformed_to_Limit"),
+    ICEBERG_TRANSFORMED_TO_LIMIT((short) 14, "Iceberg_Transformed_to_Limit"),
 
     /**
      * Ownership_Request_Ack
@@ -92,7 +92,7 @@ public enum AckType {
     /**
      * VFU_VFC_Triggered_Ack
      */
-    VFUVFC_TRIGGERED_ACK((short) 16, "VFU_VFC_Triggered_Ack"),
+    VFU_VFC_TRIGGERED_ACK((short) 16, "VFU_VFC_Triggered_Ack"),
 
     /**
      * Open_Order_Request_Ack
@@ -117,17 +117,17 @@ public enum AckType {
     /**
      * Move_Dark_to_COB_as_Limit
      */
-    MOVE_DARKTO_CO_BAS_LIMIT((short) 23, "Move_Dark_to_COB_as_Limit"),
+    MOVE_DARK_TO_COB_AS_LIMIT((short) 23, "Move_Dark_to_COB_as_Limit"),
 
     /**
      * Move_Dark_to_COB_as_Market
      */
-    MOVE_DARKTO_CO_BAS_MARKET((short) 24, "Move_Dark_to_COB_as_Market"),
+    MOVE_DARK_TO_COB_AS_MARKET((short) 24, "Move_Dark_to_COB_as_Market"),
 
     /**
      * Parked_due_to_end_of_Session
      */
-    PARKEDDUETOENDOF_SESSION((short) 25, "Parked_due_to_end_of_Session"),
+    PARKED_DUE_TO_END_OF_SESSION((short) 25, "Parked_due_to_end_of_Session"),
 
     /**
      * Auto_RFQ_Confirmation_Ack
@@ -193,16 +193,16 @@ public enum AckType {
             case 11 -> Optional.of(RFQ_ACK);
             case 12 -> Optional.of(BID_ONLY_ACK);
             case 13 -> Optional.of(OFFER_ONLY_ACK);
-            case 14 -> Optional.of(ICEBERG_TRANSFORMEDTO_LIMIT);
+            case 14 -> Optional.of(ICEBERG_TRANSFORMED_TO_LIMIT);
             case 15 -> Optional.of(OWNERSHIP_REQUEST_ACK);
-            case 16 -> Optional.of(VFUVFC_TRIGGERED_ACK);
+            case 16 -> Optional.of(VFU_VFC_TRIGGERED_ACK);
             case 17 -> Optional.of(OPEN_ORDER_REQUEST_ACK);
             case 18 -> Optional.of(RELOAD_ACK);
             case 21 -> Optional.of(RFIE_ACK);
             case 22 -> Optional.of(CROSS_ORDER_ACK);
-            case 23 -> Optional.of(MOVE_DARKTO_CO_BAS_LIMIT);
-            case 24 -> Optional.of(MOVE_DARKTO_CO_BAS_MARKET);
-            case 25 -> Optional.of(PARKEDDUETOENDOF_SESSION);
+            case 23 -> Optional.of(MOVE_DARK_TO_COB_AS_LIMIT);
+            case 24 -> Optional.of(MOVE_DARK_TO_COB_AS_MARKET);
+            case 25 -> Optional.of(PARKED_DUE_TO_END_OF_SESSION);
             case 26 -> Optional.of(AUTO_RFQ_CONFIRMATION_ACK);
             case 27 -> Optional.of(AVD_TRIGGERED_ACK);
             case 255 -> Optional.of(NO_VALUE);

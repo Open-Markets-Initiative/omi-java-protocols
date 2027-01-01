@@ -10,24 +10,24 @@ import java.util.Optional;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14, "Pendingcancellationexecuted"),
+    PENDING_CANCELLATION_EXECUTED((short) 14, "Pending Cancellation Executed"),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15, "Invalidprice"),
+    INVALID_PRICE((short) 15, "Invalid Price"),
 
     /**
      * Quote subject to crossing and match prevented
      */
-    CROSSREJECTED((short) 16, "Quote subject to crossing and match prevented"),
+    CROSS_REJECTED((short) 16, "Quote subject to crossing and match prevented"),
 
     /**
      * Quote deleted due to Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL((short) 17, "Quote deleted due to Book-or-Cancel quote type"),
+    BOOK_OR_CANCEL((short) 17, "Quote deleted due to Book-or-Cancel quote type"),
 
     /**
      * No Value
@@ -69,10 +69,10 @@ public enum QuoteEventReason {
      */
     public static Optional<QuoteEventReason> fromWire(short wire) {
         return switch (wire) {
-            case 14 -> Optional.of(PENDINGCANCELLATIONEXECUTED);
-            case 15 -> Optional.of(INVALIDPRICE);
-            case 16 -> Optional.of(CROSSREJECTED);
-            case 17 -> Optional.of(BOOKOR_CANCEL);
+            case 14 -> Optional.of(PENDING_CANCELLATION_EXECUTED);
+            case 15 -> Optional.of(INVALID_PRICE);
+            case 16 -> Optional.of(CROSS_REJECTED);
+            case 17 -> Optional.of(BOOK_OR_CANCEL);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

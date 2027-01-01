@@ -40,7 +40,7 @@ public enum PriceType {
     /**
      * NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility
      */
-    NA_VFORTHEINSTRUMENTSELIGIBLETOTHE_NAV_TRADING_FACILITY((short) 10),
+    NAV_FOR_THE_INSTRUMENTS_ELIGIBLE_TO_THE_NAV_TRADING_FACILITY((short) 10),
 
     /**
      * Adjusted_Closing_Price
@@ -60,22 +60,22 @@ public enum PriceType {
     /**
      * Min_Price_Out_of_Session_Trades
      */
-    MIN_PRICE_OUTOF_SESSION_TRADES((short) 19),
+    MIN_PRICE_OUT_OF_SESSION_TRADES((short) 19),
 
     /**
      * Max_Price_Out_of_Session_Trades
      */
-    MAX_PRICE_OUTOF_SESSION_TRADES((short) 20),
+    MAX_PRICE_OUT_OF_SESSION_TRADES((short) 20),
 
     /**
      * Min_Price_Out_of_Session_Block_Trades
      */
-    MIN_PRICE_OUTOF_SESSION_BLOCK_TRADES((short) 21),
+    MIN_PRICE_OUT_OF_SESSION_BLOCK_TRADES((short) 21),
 
     /**
      * Max_Price_Out_of_Session_Block_Trades
      */
-    MAX_PRICE_OUTOF_SESSION_BLOCK_TRADES((short) 22),
+    MAX_PRICE_OUT_OF_SESSION_BLOCK_TRADES((short) 22),
 
     /**
      * Valuation_Price

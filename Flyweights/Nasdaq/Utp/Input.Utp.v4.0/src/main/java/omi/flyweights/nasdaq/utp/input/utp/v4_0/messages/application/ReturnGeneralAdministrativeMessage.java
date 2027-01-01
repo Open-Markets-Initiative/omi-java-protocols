@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.utp.input.utp.v4_0.messages.application;
 
 import omi.flyweights.nasdaq.utp.input.utp.v4_0.types.Codec;
+import omi.flyweights.nasdaq.utp.input.utp.v4_0.types.DecodeException;
 import omi.flyweights.nasdaq.utp.input.utp.v4_0.types.Flyweight;
 import omi.flyweights.nasdaq.utp.input.utp.v4_0.types.Message;
 import omi.flyweights.nasdaq.utp.input.utp.v4_0.types.TextView;
@@ -23,9 +24,9 @@ public final class ReturnGeneralAdministrativeMessage extends Flyweight implemen
     public static final String NAME = "Return General Administrative Message";
 
     /**
-     * The fixed length of the message in bytes.
+     * The least length of the message in bytes: its members always on the wire, its optional members and its payload left out.
      */
-    public static final int BYTE_LENGTH = 12;
+    public static final int MINIMUM_BYTE_LENGTH = 12;
 
     /**
      * Where {@link #orig()} starts, from the message's start.
@@ -42,7 +43,14 @@ public final class ReturnGeneralAdministrativeMessage extends Flyweight implemen
      */
     public static final int TEXT_LEN_OFFSET = 10;
 
+    /**
+     * Where {@link #text()} starts, from the message's start.
+     */
+    public static final int TEXT_OFFSET = 12;
+
     private final TextView origView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView textView = new TextView(0, (byte) ' ', false, false);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -55,9 +63,29 @@ public final class ReturnGeneralAdministrativeMessage extends Flyweight implemen
         return NAME;
     }
 
+    /**
+     * Gets the message's length: its members always on the wire, its optional members that are on it, and {@link #text()}.
+     *
+     * @return its length in bytes; one past the bytes it was given when it does not fit them
+     * @throws DecodeException when {@link #textLen()} states a width no payload has
+     */
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        long length = MINIMUM_BYTE_LENGTH;
+        if (end - offset < length) {
+            return (int) length;
+        }
+        long stated = textLen();
+        if (stated < 0 || stated + 0 < 0) {
+            throw new DecodeException("Return General Administrative Message states a Text of " + stated + " bytes");
+        }
+        length += stated + 0;
+        return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
+    }
+
+    @Override
+    protected int minimumByteLength() {
+        return MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -69,6 +97,18 @@ public final class ReturnGeneralAdministrativeMessage extends Flyweight implemen
      */
     public TextView orig() {
         return origView.wrap(buffer, offset + ORIG_OFFSET);
+    }
+
+    /**
+     * Originating Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIG_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -89,12 +129,24 @@ public final class ReturnGeneralAdministrativeMessage extends Flyweight implemen
         return Codec.getShortBE(buffer, offset + TEXT_LEN_OFFSET) & 0xFFFF;
     }
 
+    /**
+     * Text body (length contained in textLen, max 300)
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, as wide as the message states
+     */
+    public TextView text() {
+        return textView.wrap(buffer, offset + TEXT_OFFSET, byteLength() - TEXT_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("orig=").append(orig());
         builder.append(", sipTime=").append(sipTime());
         builder.append(", textLen=").append(textLen());
+        builder.append(", text=").append(text());
         return builder.append('}');
     }
 

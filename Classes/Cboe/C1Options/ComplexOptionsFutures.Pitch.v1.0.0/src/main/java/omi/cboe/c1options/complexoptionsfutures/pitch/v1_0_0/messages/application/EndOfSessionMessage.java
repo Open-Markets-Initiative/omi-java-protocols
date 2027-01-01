@@ -29,7 +29,7 @@ public final class EndOfSessionMessage implements Message {
     public static final String NAME = "End Of Session Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -43,7 +43,7 @@ public final class EndOfSessionMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

@@ -1,6 +1,6 @@
 package omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.messages.application;
 
-import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.enums.Condition;
+import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.enums.TradeCondition;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.types.Codec;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.types.Flyweight;
 import omi.flyweights.miax.miaxoptions.complextopofmarket.mach.v1_3_a.types.Message;
@@ -58,9 +58,9 @@ public final class StrategyLastSaleMessage extends Flyweight implements Message 
     public static final int SIZE_LONG_OFFSET = 20;
 
     /**
-     * Where {@link #condition()} starts, from the message's start.
+     * Where {@link #tradeCondition()} starts, from the message's start.
      */
-    public static final int CONDITION_OFFSET = 24;
+    public static final int TRADE_CONDITION_OFFSET = 24;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -124,21 +124,21 @@ public final class StrategyLastSaleMessage extends Flyweight implements Message 
     }
 
     /**
-     * Top of Strategy Market Quote Conditions
+     * Trade Condition Type
      *
-     * @return the value, or null when the protocol declares none for {@link #conditionRaw()}
+     * @return the value, or null when the protocol declares none for {@link #tradeConditionRaw()}
      */
-    public Condition condition() {
-        return Condition.get(conditionRaw());
+    public TradeCondition tradeCondition() {
+        return TradeCondition.get(tradeConditionRaw());
     }
 
     /**
-     * Top of Strategy Market Quote Conditions
+     * Trade Condition Type
      *
      * @return the value as it was sent
      */
-    public char conditionRaw() {
-        return (char) (buffer.getByte(offset + CONDITION_OFFSET) & 0xFF);
+    public char tradeConditionRaw() {
+        return (char) (buffer.getByte(offset + TRADE_CONDITION_OFFSET) & 0xFF);
     }
 
     @Override
@@ -149,12 +149,12 @@ public final class StrategyLastSaleMessage extends Flyweight implements Message 
         builder.append(", tradeId=").append(tradeId());
         builder.append(", netPrice=").append(netPrice());
         builder.append(", sizeLong=").append(sizeLong());
-        Condition condition = condition();
-        if (condition == null) {
-            builder.append(", condition=").append(conditionRaw());
+        TradeCondition tradeCondition = tradeCondition();
+        if (tradeCondition == null) {
+            builder.append(", tradeCondition=").append(tradeConditionRaw());
         }
         else {
-            builder.append(", condition=").append(condition.name());
+            builder.append(", tradeCondition=").append(tradeCondition.name());
         }
         return builder.append('}');
     }

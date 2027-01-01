@@ -197,7 +197,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Tick size not set
      */
-    TICK_SIZE_NOTSET(0x98L, "Tick size not set"),
+    TICK_SIZE_NOT_SET(0x98L, "Tick size not set"),
 
     /**
      * Client type not allowed
@@ -217,7 +217,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Deactivated vide SEBI cir dtd 29-07-22
      */
-    DEACTIVATEDVIDE_SEB_ICIRDTD_290722(0x9CL, "Deactivated vide SEBI cir dtd 29-07-22"),
+    DEACTIVATED_VIDE_SEBI_CIR_DTD_290722(0x9CL, "Deactivated vide SEBI cir dtd 29-07-22"),
 
     /**
      * Bid price not in LPP range
@@ -385,7 +385,7 @@ public enum QuoteEntryRejectReason {
             return Optional.of(PRICE_BAND_NOT_SET);
         }
         if (wire == 152L) {
-            return Optional.of(TICK_SIZE_NOTSET);
+            return Optional.of(TICK_SIZE_NOT_SET);
         }
         if (wire == 153L) {
             return Optional.of(CLIENT_TYPE_NOT_ALLOWED);
@@ -397,7 +397,7 @@ public enum QuoteEntryRejectReason {
             return Optional.of(CLIENT_CODE_NOT_ALLOWED_TO_TRADE_IN_TRADING_RESTRICTION_WINDOW_PIT);
         }
         if (wire == 156L) {
-            return Optional.of(DEACTIVATEDVIDE_SEB_ICIRDTD_290722);
+            return Optional.of(DEACTIVATED_VIDE_SEBI_CIR_DTD_290722);
         }
         if (wire == 157L) {
             return Optional.of(BID_PRICE_NOT_IN_LPP_RANGE);

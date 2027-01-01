@@ -176,6 +176,18 @@ public final class RegistryOperationsMessage extends Flyweight implements Messag
     }
 
     /**
+     * Value type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long valueTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + VALUE_TYPE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Issuers code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -187,6 +199,18 @@ public final class RegistryOperationsMessage extends Flyweight implements Messag
     }
 
     /**
+     * Issuers code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ISSUER_OFFSET);
+    }
+
+    /**
      * Series code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -195,6 +219,18 @@ public final class RegistryOperationsMessage extends Flyweight implements Messag
      */
     public TextView series() {
         return seriesView.wrap(buffer, offset + SERIES_OFFSET);
+    }
+
+    /**
+     * Series code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long seriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SERIES_OFFSET);
     }
 
     /**
@@ -242,6 +278,18 @@ public final class RegistryOperationsMessage extends Flyweight implements Messag
      */
     public TextView firm() {
         return firmView.wrap(buffer, offset + FIRM_OFFSET);
+    }
+
+    /**
+     * Managing Brokerage Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FIRM_OFFSET);
     }
 
     /**

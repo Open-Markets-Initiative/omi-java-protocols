@@ -86,6 +86,18 @@ public final class SyntheticFutureValueMessage extends Flyweight implements Mess
     }
 
     /**
+     * Synthetic Future Symbol: The first 3 characters are the base symbol, followed by a single character expiration month code and a single digit expiration year code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long syntheticFutureSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYNTHETIC_FUTURE_SYMBOL_OFFSET);
+    }
+
+    /**
      * Index or Settlement Value
      *
      * @return the raw integer, the value times ten to the power of VALUE_DECIMALS

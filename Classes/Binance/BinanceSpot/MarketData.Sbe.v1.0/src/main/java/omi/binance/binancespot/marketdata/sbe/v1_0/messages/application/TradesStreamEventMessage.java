@@ -12,7 +12,7 @@ import omi.binance.binancespot.marketdata.sbe.v1_0.fields.PriceExponentField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.fields.QtyExponentField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.fields.TransactTimeField;
 import omi.binance.binancespot.marketdata.sbe.v1_0.structs.Symbol;
-import omi.binance.binancespot.marketdata.sbe.v1_0.structs.TradesStreamEventMessageTradesGroups;
+import omi.binance.binancespot.marketdata.sbe.v1_0.structs.TradesGroups;
 import omi.binance.binancespot.marketdata.sbe.v1_0.types.Field;
 import omi.binance.binancespot.marketdata.sbe.v1_0.types.Message;
 import omi.binance.binancespot.marketdata.sbe.v1_0.types.PrintOptions;
@@ -57,7 +57,7 @@ public final class TradesStreamEventMessage implements Message {
     /**
      * trades Block
      */
-    private final TradesStreamEventMessageTradesGroups tradesStreamEventMessageTradesGroups = new TradesStreamEventMessageTradesGroups();
+    private final TradesGroups tradesGroups = new TradesGroups();
 
     /**
      * symbol data struct
@@ -112,10 +112,10 @@ public final class TradesStreamEventMessage implements Message {
     /**
      * trades Block
      *
-     * @return the TradesStreamEventMessageTradesGroups record
+     * @return the TradesGroups record
      */
-    public TradesStreamEventMessageTradesGroups tradesStreamEventMessageTradesGroups() {
-        return tradesStreamEventMessageTradesGroups;
+    public TradesGroups tradesGroups() {
+        return tradesGroups;
     }
 
     /**
@@ -134,7 +134,7 @@ public final class TradesStreamEventMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + tradesStreamEventMessageTradesGroups.byteLength() - TradesStreamEventMessageTradesGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + tradesGroups.byteLength() - TradesGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -190,10 +190,10 @@ public final class TradesStreamEventMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!tradesStreamEventMessageTradesGroups.parseFrom(data, cursor, end - 1)) {
+        if (!tradesGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += tradesStreamEventMessageTradesGroups.byteLength();
+        cursor += tradesGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -213,7 +213,7 @@ public final class TradesStreamEventMessage implements Message {
         cursor = transactTime.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = tradesStreamEventMessageTradesGroups.encode(data, cursor);
+        cursor = tradesGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -230,7 +230,7 @@ public final class TradesStreamEventMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        tradesStreamEventMessageTradesGroups.clear();
+        tradesGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -251,7 +251,7 @@ public final class TradesStreamEventMessage implements Message {
                 return false;
             }
         }
-        return tradesStreamEventMessageTradesGroups.isRecognized();
+        return tradesGroups.isRecognized();
     }
 
     @Override
@@ -264,7 +264,7 @@ public final class TradesStreamEventMessage implements Message {
                 return false;
             }
         }
-        if (!tradesStreamEventMessageTradesGroups.isValid()) {
+        if (!tradesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -302,8 +302,8 @@ public final class TradesStreamEventMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!tradesStreamEventMessageTradesGroups.isDecoded()) {
-            return tradesStreamEventMessageTradesGroups.failedAt();
+        if (!tradesGroups.isDecoded()) {
+            return tradesGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -338,7 +338,7 @@ public final class TradesStreamEventMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(tradesStreamEventMessageTradesGroups.diffFields(message.tradesStreamEventMessageTradesGroups));
+        changed.addAll(tradesGroups.diffFields(message.tradesGroups));
         return changed;
     }
 
@@ -373,7 +373,7 @@ public final class TradesStreamEventMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            tradesStreamEventMessageTradesGroups.toFormattedString(builder, options);
+            tradesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -385,7 +385,7 @@ public final class TradesStreamEventMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        tradesStreamEventMessageTradesGroups.toFormattedString(builder, nested);
+        tradesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -401,11 +401,11 @@ public final class TradesStreamEventMessage implements Message {
         if (!(other instanceof TradesStreamEventMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && tradesStreamEventMessageTradesGroups.equals(message.tradesStreamEventMessageTradesGroups);
+        return fields.equals(message.fields) && tradesGroups.equals(message.tradesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, tradesStreamEventMessageTradesGroups);
+        return Objects.hash(fields, tradesGroups);
     }
 }

@@ -113,6 +113,18 @@ public final class IndicativeTradePriceMessage extends Flyweight implements Mess
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * This identifies the ring trading session.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -121,6 +133,18 @@ public final class IndicativeTradePriceMessage extends Flyweight implements Mess
      */
     public TextView ringSession() {
         return ringSessionView.wrap(buffer, offset + RING_SESSION_OFFSET);
+    }
+
+    /**
+     * This identifies the ring trading session.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ringSessionRaw() {
+        return (Codec.getShortBE(buffer, offset + RING_SESSION_OFFSET) & 0xFFFFL);
     }
 
     /**

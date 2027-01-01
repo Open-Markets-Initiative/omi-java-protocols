@@ -20,12 +20,12 @@ public enum StopTriggeredTimeInForce {
     /**
      * Immediate_or_Cancel
      */
-    IMMEDIATEOR_CANCEL((short) 3),
+    IMMEDIATE_OR_CANCEL((short) 3),
 
     /**
      * Good_till_Date
      */
-    GOODTILL_DATE((short) 6),
+    GOOD_TILL_DATE((short) 6),
 
     /**
      * Good_Till_Month__GTM_

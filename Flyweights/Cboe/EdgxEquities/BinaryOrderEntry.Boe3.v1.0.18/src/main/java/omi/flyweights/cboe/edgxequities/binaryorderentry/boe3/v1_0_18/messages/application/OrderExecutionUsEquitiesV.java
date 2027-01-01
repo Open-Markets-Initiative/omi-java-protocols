@@ -171,6 +171,18 @@ public final class OrderExecutionUsEquitiesV extends Flyweight implements Messag
     }
 
     /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * ID chosen by the client
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -265,6 +277,18 @@ public final class OrderExecutionUsEquitiesV extends Flyweight implements Messag
     }
 
     /**
+     * All externally matched (routed) executions will identify the away exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Side of the order
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}
@@ -294,6 +318,18 @@ public final class OrderExecutionUsEquitiesV extends Flyweight implements Messag
     }
 
     /**
+     * Entire Cboe format
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates fee associated with an execution
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -302,6 +338,18 @@ public final class OrderExecutionUsEquitiesV extends Flyweight implements Messag
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

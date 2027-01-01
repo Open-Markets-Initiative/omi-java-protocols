@@ -8,7 +8,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW.
+ * Accumulated trading value. Always 000000000000.
  *
  * <p>A 12-digit whole number spelled in right-justified ASCII digits. The bytes re-encode as they arrived.</p>
  */

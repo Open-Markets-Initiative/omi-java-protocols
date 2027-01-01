@@ -10,17 +10,17 @@ public enum QuoteEventReason {
     /**
      * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14),
+    PENDING_CANCELLATION_EXECUTED((short) 14),
 
     /**
      * Invalid Price
      */
-    INVALIDPRICE((short) 15),
+    INVALID_PRICE((short) 15),
 
     /**
      * Quote subject to crossing and match prevented
      */
-    CROSSREJECTED((short) 16),
+    CROSS_REJECTED((short) 16),
 
     /**
      * Quote deleted due to passive liquidity protection
@@ -30,7 +30,7 @@ public enum QuoteEventReason {
     /**
      * Price was not top of quote book.
      */
-    PRICENOT_TOPOF_BOOK((short) 19),
+    PRICE_NOT_TOP_OF_BOOK((short) 19),
 
     /**
      * Requester choose selection by the random algorithm.

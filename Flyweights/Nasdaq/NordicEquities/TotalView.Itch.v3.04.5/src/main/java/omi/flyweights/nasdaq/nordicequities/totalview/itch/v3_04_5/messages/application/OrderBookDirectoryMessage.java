@@ -275,6 +275,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * Market identifier code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -283,6 +295,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView mic() {
         return micView.wrap(buffer, offset + MIC_OFFSET);
+    }
+
+    /**
+     * Market identifier code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -738,6 +762,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Venue Mic if a Nordic At Mid order book applies
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long nordicMidMicRaw() {
+        return (Codec.getIntBE(buffer, offset + NORDIC_MID_MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Venue Mic if an auction on demand order book applies
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -749,6 +785,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Venue Mic if an auction on demand order book applies
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long aodMicRaw() {
+        return (Codec.getIntBE(buffer, offset + AOD_MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Measurement units the quantity is expressed in
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -757,6 +805,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView notationOfQty() {
         return notationOfQtyView.wrap(buffer, offset + NOTATION_OF_QTY_OFFSET);
+    }
+
+    /**
+     * Measurement units the quantity is expressed in
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long notationOfQtyRaw() {
+        return (Codec.getIntBE(buffer, offset + NOTATION_OF_QTY_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -777,6 +837,18 @@ public final class OrderBookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Currency of the notional amount
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

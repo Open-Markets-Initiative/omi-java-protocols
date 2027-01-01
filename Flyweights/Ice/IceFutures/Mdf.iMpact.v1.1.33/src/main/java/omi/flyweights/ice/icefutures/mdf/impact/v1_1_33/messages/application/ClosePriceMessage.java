@@ -8,7 +8,7 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_33.types.Message;
  * Represents the ClosePriceMessage message from the Mdf protocol.
  *
  * <p>
- * Close Price Message
+ * Currently IFLX, IFLL and IFLO supports a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is

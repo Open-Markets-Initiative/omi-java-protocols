@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum QuoteEventType {
 
     /**
-     * Removedquoteside
+     * Removed Quote Side
      */
-    REMOVEDQUOTESIDE((short) 3, "Removedquoteside"),
+    REMOVED_QUOTE_SIDE((short) 3, "Removed Quote Side"),
 
     /**
-     * Partiallyfilled
+     * Partially Filled
      */
-    PARTIALLYFILLED((short) 4, "Partiallyfilled"),
+    PARTIALLY_FILLED((short) 4, "Partially Filled"),
 
     /**
      * Filled
@@ -64,8 +64,8 @@ public enum QuoteEventType {
      */
     public static Optional<QuoteEventType> fromWire(short wire) {
         return switch (wire) {
-            case 3 -> Optional.of(REMOVEDQUOTESIDE);
-            case 4 -> Optional.of(PARTIALLYFILLED);
+            case 3 -> Optional.of(REMOVED_QUOTE_SIDE);
+            case 4 -> Optional.of(PARTIALLY_FILLED);
             case 5 -> Optional.of(FILLED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

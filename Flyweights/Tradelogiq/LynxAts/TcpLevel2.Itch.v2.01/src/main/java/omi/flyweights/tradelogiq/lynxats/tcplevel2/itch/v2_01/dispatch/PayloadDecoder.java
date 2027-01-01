@@ -2,6 +2,7 @@ package omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.dispatch;
 
 import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.AddOrderMessage;
 import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.CrossTradeMessage;
+import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.ExtendedStockDirectoryMessage;
 import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.OrderCancelMessage;
 import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.OrderDeleteMessage;
 import omi.flyweights.tradelogiq.lynxats.tcplevel2.itch.v2_01.messages.application.OrderExecutedMessage;
@@ -27,6 +28,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final StockDirectoryMessage stockDirectoryMessage = new StockDirectoryMessage();
+
+    private final ExtendedStockDirectoryMessage extendedStockDirectoryMessage = new ExtendedStockDirectoryMessage();
 
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
@@ -74,6 +77,9 @@ public final class PayloadDecoder {
             case 'R':
                 stockDirectoryMessage.wrap(buffer, offset, end);
                 return stockDirectoryMessage;
+            case 'r':
+                extendedStockDirectoryMessage.wrap(buffer, offset, end);
+                return extendedStockDirectoryMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;

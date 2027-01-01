@@ -78,6 +78,18 @@ public final class TradingSessionStatus extends Flyweight implements Message {
     }
 
     /**
+     * Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * ID of the financial instrument’s market segment
      *
      * @return the value

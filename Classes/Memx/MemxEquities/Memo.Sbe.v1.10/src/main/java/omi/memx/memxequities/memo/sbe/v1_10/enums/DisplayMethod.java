@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_10.enums;
 import java.util.Optional;
 
 /**
- * Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.
+ * Replenishment size behavior for a reserve order. This should be null for a fully displayed order.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

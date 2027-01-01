@@ -47,12 +47,12 @@ public enum ExecRestatementReason {
     /**
      * Order has been changed to IOC
      */
-    CHANGEDTO_IOC(114, "Order has been changed to IOC"),
+    CHANGED_TO_IOC(114, "Order has been changed to IOC"),
 
     /**
      * Member has been disabled
      */
-    MEMBERDISABLE(117, "Member has been disabled"),
+    MEMBER_DISABLE(117, "Member has been disabled"),
 
     /**
      * Instrument State Change
@@ -142,7 +142,7 @@ public enum ExecRestatementReason {
     /**
      * CLIP Request deleted by arrangement time out
      */
-    CLIP_ARRANGEMENTTIMEOUT(343, "CLIP Request deleted by arrangement time out"),
+    CLIP_ARRANGEMENT_TIME_OUT(343, "CLIP Request deleted by arrangement time out"),
 
     /**
      * CLIP Request deleted by arrangement validation
@@ -206,8 +206,8 @@ public enum ExecRestatementReason {
             case 105 -> Optional.of(IOC_ORDER_CANCELLED);
             case 107 -> Optional.of(FOK_ORDER_CANCELLED);
             case 108 -> Optional.of(BOOK_ORDER_EXECUTED);
-            case 114 -> Optional.of(CHANGEDTO_IOC);
-            case 117 -> Optional.of(MEMBERDISABLE);
+            case 114 -> Optional.of(CHANGED_TO_IOC);
+            case 117 -> Optional.of(MEMBER_DISABLE);
             case 122 -> Optional.of(INSTRUMENT_STATE_CHANGE);
             case 135 -> Optional.of(MARKET_ORDER_TRIGGERED);
             case 149 -> Optional.of(CAO_ORDER_ACTIVATED);
@@ -225,7 +225,7 @@ public enum ExecRestatementReason {
             case 261 -> Optional.of(PANIC_CANCEL);
             case 302 -> Optional.of(MARKET_ORDER_UNCROSSING);
             case 340 -> Optional.of(CLIP_EXECUTION);
-            case 343 -> Optional.of(CLIP_ARRANGEMENTTIMEOUT);
+            case 343 -> Optional.of(CLIP_ARRANGEMENT_TIME_OUT);
             case 344 -> Optional.of(CLIP_ARRANGEMENT_VALIDATION);
             case 346 -> Optional.of(CROSS_ORDER_ADDED);
             case 347 -> Optional.of(CROSS_ORDER_CANCELLED);

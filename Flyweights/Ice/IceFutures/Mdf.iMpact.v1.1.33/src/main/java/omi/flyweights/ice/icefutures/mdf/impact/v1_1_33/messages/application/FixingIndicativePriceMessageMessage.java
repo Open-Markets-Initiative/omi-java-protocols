@@ -96,6 +96,18 @@ public final class FixingIndicativePriceMessageMessage extends Flyweight impleme
     }
 
     /**
+     * Currency Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ibaCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + IBA_CURRENCY_OFFSET);
+    }
+
+    /**
      * DealPriceDenominator for the market should be applied to get the real price.
      *
      * @return the value

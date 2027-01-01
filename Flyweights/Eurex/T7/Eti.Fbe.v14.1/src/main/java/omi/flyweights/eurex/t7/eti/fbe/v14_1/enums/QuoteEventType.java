@@ -10,12 +10,12 @@ public enum QuoteEventType {
     /**
      * Removed Quote Side
      */
-    REMOVEDQUOTESIDE((short) 3),
+    REMOVED_QUOTE_SIDE((short) 3),
 
     /**
      * Partially Filled
      */
-    PARTIALLYFILLED((short) 4),
+    PARTIALLY_FILLED((short) 4),
 
     /**
      * Filled

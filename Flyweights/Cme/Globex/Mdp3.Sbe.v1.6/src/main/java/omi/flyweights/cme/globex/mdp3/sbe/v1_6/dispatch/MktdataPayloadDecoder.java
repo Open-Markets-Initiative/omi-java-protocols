@@ -2,7 +2,20 @@ package omi.flyweights.cme.globex.mdp3.sbe.v1_6.dispatch;
 
 import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.AdminLogin;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.AdminLogout;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.ChannelReset;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshBook;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshDailyStatistics;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshLimitsBanding;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshSessionStatistics;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshTrade;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshTradeSummary;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdIncrementalRefreshVolume;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdInstrumentDefinitionFuture;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdInstrumentDefinitionOption;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.MdInstrumentDefinitionSpread;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.QuoteRequest;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.SecurityStatus;
+import omi.flyweights.cme.globex.mdp3.sbe.v1_6.messages.application.SnapshotFullRefresh;
 import omi.flyweights.cme.globex.mdp3.sbe.v1_6.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -14,11 +27,37 @@ import org.agrona.DirectBuffer;
  */
 public final class MktdataPayloadDecoder {
 
+    private final ChannelReset channelReset = new ChannelReset();
+
     private final AdminLogin adminLogin = new AdminLogin();
 
     private final AdminLogout adminLogout = new AdminLogout();
 
+    private final MdInstrumentDefinitionFuture mdInstrumentDefinitionFuture = new MdInstrumentDefinitionFuture();
+
+    private final MdInstrumentDefinitionSpread mdInstrumentDefinitionSpread = new MdInstrumentDefinitionSpread();
+
     private final SecurityStatus securityStatus = new SecurityStatus();
+
+    private final MdIncrementalRefreshBook mdIncrementalRefreshBook = new MdIncrementalRefreshBook();
+
+    private final MdIncrementalRefreshDailyStatistics mdIncrementalRefreshDailyStatistics = new MdIncrementalRefreshDailyStatistics();
+
+    private final MdIncrementalRefreshLimitsBanding mdIncrementalRefreshLimitsBanding = new MdIncrementalRefreshLimitsBanding();
+
+    private final MdIncrementalRefreshSessionStatistics mdIncrementalRefreshSessionStatistics = new MdIncrementalRefreshSessionStatistics();
+
+    private final MdIncrementalRefreshTrade mdIncrementalRefreshTrade = new MdIncrementalRefreshTrade();
+
+    private final MdIncrementalRefreshVolume mdIncrementalRefreshVolume = new MdIncrementalRefreshVolume();
+
+    private final SnapshotFullRefresh snapshotFullRefresh = new SnapshotFullRefresh();
+
+    private final QuoteRequest quoteRequest = new QuoteRequest();
+
+    private final MdInstrumentDefinitionOption mdInstrumentDefinitionOption = new MdInstrumentDefinitionOption();
+
+    private final MdIncrementalRefreshTradeSummary mdIncrementalRefreshTradeSummary = new MdIncrementalRefreshTradeSummary();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -37,6 +76,10 @@ public final class MktdataPayloadDecoder {
      * @throws omi.flyweights.cme.globex.mdp3.sbe.v1_6.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 4L) {
+            channelReset.wrap(buffer, offset, end);
+            return channelReset;
+        }
         if (templateId == 15L) {
             adminLogin.wrap(buffer, offset, end);
             return adminLogin;
@@ -45,9 +88,57 @@ public final class MktdataPayloadDecoder {
             adminLogout.wrap(buffer, offset, end);
             return adminLogout;
         }
+        if (templateId == 27L) {
+            mdInstrumentDefinitionFuture.wrap(buffer, offset, end);
+            return mdInstrumentDefinitionFuture;
+        }
+        if (templateId == 29L) {
+            mdInstrumentDefinitionSpread.wrap(buffer, offset, end);
+            return mdInstrumentDefinitionSpread;
+        }
         if (templateId == 30L) {
             securityStatus.wrap(buffer, offset, end);
             return securityStatus;
+        }
+        if (templateId == 32L) {
+            mdIncrementalRefreshBook.wrap(buffer, offset, end);
+            return mdIncrementalRefreshBook;
+        }
+        if (templateId == 33L) {
+            mdIncrementalRefreshDailyStatistics.wrap(buffer, offset, end);
+            return mdIncrementalRefreshDailyStatistics;
+        }
+        if (templateId == 34L) {
+            mdIncrementalRefreshLimitsBanding.wrap(buffer, offset, end);
+            return mdIncrementalRefreshLimitsBanding;
+        }
+        if (templateId == 35L) {
+            mdIncrementalRefreshSessionStatistics.wrap(buffer, offset, end);
+            return mdIncrementalRefreshSessionStatistics;
+        }
+        if (templateId == 36L) {
+            mdIncrementalRefreshTrade.wrap(buffer, offset, end);
+            return mdIncrementalRefreshTrade;
+        }
+        if (templateId == 37L) {
+            mdIncrementalRefreshVolume.wrap(buffer, offset, end);
+            return mdIncrementalRefreshVolume;
+        }
+        if (templateId == 38L) {
+            snapshotFullRefresh.wrap(buffer, offset, end);
+            return snapshotFullRefresh;
+        }
+        if (templateId == 39L) {
+            quoteRequest.wrap(buffer, offset, end);
+            return quoteRequest;
+        }
+        if (templateId == 41L) {
+            mdInstrumentDefinitionOption.wrap(buffer, offset, end);
+            return mdInstrumentDefinitionOption;
+        }
+        if (templateId == 42L) {
+            mdIncrementalRefreshTradeSummary.wrap(buffer, offset, end);
+            return mdIncrementalRefreshTradeSummary;
         }
         return null;
     }

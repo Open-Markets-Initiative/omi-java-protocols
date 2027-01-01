@@ -1,26 +1,21 @@
 package omi.flyweights.miax.miaxoptions.ais.mach.v2_4.enums;
 
 /**
- * Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+ * Request or response type of the refresh message the unsequenced data packet carries
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum UnsequencedMessageType {
 
     /**
-     * Sent by the firm over the AIS Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.
-     */
-    REFRESH_REQUEST_MESSAGE('R'),
-
-    /**
-     * Sent by MIAX Options over the AIS Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for case-distinct discrimination.
-     */
-    REFRESH_RESPONSE_MESSAGE('r'),
-
-    /**
      * Sent by MIAX Options over the AIS Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.
      */
-    END_OF_REFRESH_NOTIFICATION_MESSAGE('E');
+    END_OF_REFRESH_NOTIFICATION_MESSAGE('E'),
+
+    /**
+     * Refresh request from the firm or refresh response from the exchange
+     */
+    REFRESH('R');
 
     private static final UnsequencedMessageType[] BY_WIRE = new UnsequencedMessageType[256];
 

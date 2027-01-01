@@ -113,7 +113,7 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the value
      */
@@ -130,6 +130,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
      */
     public TextView complexInstrumentIdShort() {
         return complexInstrumentIdShortView.wrap(buffer, offset + COMPLEX_INSTRUMENT_ID_SHORT_OFFSET);
+    }
+
+    /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_SHORT_OFFSET);
     }
 
     /**
@@ -225,6 +237,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Optionally specified.If specified the Executing Broker of firm attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Nanosecond offset from last timestamp.
      *
      * @return the value
@@ -242,6 +266,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
      */
     public TextView clientId() {
         return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
+    }
+
+    /**
+     * Optional user specified value attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

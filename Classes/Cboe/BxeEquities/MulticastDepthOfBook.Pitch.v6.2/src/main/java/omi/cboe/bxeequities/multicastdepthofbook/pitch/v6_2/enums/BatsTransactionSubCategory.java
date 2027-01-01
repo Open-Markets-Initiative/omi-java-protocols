@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum BatsTransactionSubCategory {
 
     /**
-     * Not Defined Note This Flag Is Not Defined By Mmt And Is Reserved For Future Use
+     * Not Defined
      */
-    NOT_DEFINED_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT_AND_IS_RESERVED_FOR_FUTURE_USE('-', "Not Defined Note This Flag Is Not Defined By Mmt And Is Reserved For Future Use");
+    NOT_DEFINED('-', "Not Defined");
 
     private final char wire;
 
@@ -48,6 +48,6 @@ public enum BatsTransactionSubCategory {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<BatsTransactionSubCategory> fromWire(char wire) {
-        return wire == '-' ? Optional.of(NOT_DEFINED_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT_AND_IS_RESERVED_FOR_FUTURE_USE) : Optional.empty();
+        return wire == '-' ? Optional.of(NOT_DEFINED) : Optional.empty();
     }
 }

@@ -27,7 +27,7 @@ public enum PricingAlgorithm {
     /**
      * Standard_with_Negative_Prices
      */
-    STANDARDWITH_NEGATIVE_PRICES((short) 3, "Standard_with_Negative_Prices"),
+    STANDARD_WITH_NEGATIVE_PRICES((short) 3, "Standard_with_Negative_Prices"),
 
     /**
      * Trading_At_Settlement
@@ -72,7 +72,7 @@ public enum PricingAlgorithm {
             case 0 -> Optional.of(STANDARD);
             case 1 -> Optional.of(TOTAL_RETURN_FUTURE);
             case 2 -> Optional.of(MARKET_ON_CLOSE);
-            case 3 -> Optional.of(STANDARDWITH_NEGATIVE_PRICES);
+            case 3 -> Optional.of(STANDARD_WITH_NEGATIVE_PRICES);
             case 4 -> Optional.of(TRADING_AT_SETTLEMENT);
             default -> Optional.empty();
         };

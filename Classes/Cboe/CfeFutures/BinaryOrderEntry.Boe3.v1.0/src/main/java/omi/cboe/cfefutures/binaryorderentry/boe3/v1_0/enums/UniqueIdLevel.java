@@ -10,11 +10,6 @@ import java.util.Optional;
 public enum UniqueIdLevel {
 
     /**
-     * Do not prevent match at any level
-     */
-    NONE('N', "Do not prevent match at any level"),
-
-    /**
      * Tph
      */
     TPH('F', "Tph"),
@@ -59,7 +54,6 @@ public enum UniqueIdLevel {
      */
     public static Optional<UniqueIdLevel> fromWire(char wire) {
         return switch (wire) {
-            case 'N' -> Optional.of(NONE);
             case 'F' -> Optional.of(TPH);
             case 'M' -> Optional.of(EFID);
             default -> Optional.empty();

@@ -79,6 +79,18 @@ public final class MarketTurnoverMessage extends Flyweight implements Message {
     }
 
     /**
+     * Market segment identifier.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_CODE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Base currency code of the market segment.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -87,6 +99,18 @@ public final class MarketTurnoverMessage extends Flyweight implements Message {
      */
     public TextView currencyCode() {
         return currencyCodeView.wrap(buffer, offset + CURRENCY_CODE_OFFSET);
+    }
+
+    /**
+     * Base currency code of the market segment.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_CODE_OFFSET);
     }
 
     /**

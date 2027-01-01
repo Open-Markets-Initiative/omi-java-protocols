@@ -10,7 +10,7 @@ public enum TransactionDelayIndicator {
     /**
      * Transaction not delayed
      */
-    NOTDELAYED((short) 0),
+    NOT_DELAYED((short) 0),
 
     /**
      * Transaction delayed

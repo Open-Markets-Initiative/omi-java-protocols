@@ -2,14 +2,15 @@ package omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.dispat
 
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.DeleteOrderMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.InstrumentDirectoryMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.ReplayRequestMessage;
-import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.ReplayResponseMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.SiQuoteMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.application.SystemEventMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.session.ReplayRequestMessage;
+import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.messages.session.ReplayResponseMessage;
 import omi.flyweights.lseg.tradeecho.level2incrementalreplay.gtp.v26_1_2.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -34,6 +35,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
 
@@ -85,6 +88,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 68L) {
             deleteOrderMessage.wrap(buffer, offset, end);

@@ -10,17 +10,17 @@ public enum GuaranteeIndicator {
     /**
      * This_instrument_is_not_guaranteed
      */
-    THISINSTRUMENTISNOTGUARANTEED((short) 0),
+    THIS_INSTRUMENT_IS_NOT_GUARANTEED((short) 0),
 
     /**
      * This_instrument_is_guaranteed
      */
-    THISINSTRUMENTISGUARANTEED((short) 1),
+    THIS_INSTRUMENT_IS_GUARANTEED((short) 1),
 
     /**
      * This_instrument_is_not_clearable
      */
-    THISINSTRUMENTISNOTCLEARABLE((short) 2),
+    THIS_INSTRUMENT_IS_NOT_CLEARABLE((short) 2),
 
     /**
      * Guaranteed_Cleared_Borrowing_Lending_Service

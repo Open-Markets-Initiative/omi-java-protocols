@@ -1,5 +1,6 @@
 package omi.flyweights.nextrade.nextrade.stock3level.nxtascii.v2_12.messages.application;
 
+import omi.flyweights.nextrade.nextrade.stock3level.nxtascii.v2_12.types.Codec;
 import omi.flyweights.nextrade.nextrade.stock3level.nxtascii.v2_12.types.Flyweight;
 import omi.flyweights.nextrade.nextrade.stock3level.nxtascii.v2_12.types.Message;
 import omi.flyweights.nextrade.nextrade.stock3level.nxtascii.v2_12.types.TextView;
@@ -63,6 +64,18 @@ public final class PollingDataMessage extends Flyweight implements Message {
      */
     public TextView currentTime1MinuteInterval() {
         return currentTime1MinuteIntervalView.wrap(buffer, offset + CURRENT_TIME_1_MINUTE_INTERVAL_OFFSET);
+    }
+
+    /**
+     * Current Time (1-minute interval).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currentTime1MinuteIntervalRaw() {
+        return (Codec.getIntBE(buffer, offset + CURRENT_TIME_1_MINUTE_INTERVAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

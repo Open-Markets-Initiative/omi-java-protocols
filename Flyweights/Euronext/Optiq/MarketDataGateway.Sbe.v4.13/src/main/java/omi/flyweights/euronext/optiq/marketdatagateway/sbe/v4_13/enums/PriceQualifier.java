@@ -35,17 +35,17 @@ public enum PriceQualifier {
     /**
      * Average_of_BBO
      */
-    AVERAGEOF_BBO((short) 6),
+    AVERAGE_OF_BBO((short) 6),
 
     /**
      * Average_of_Best_Bid
      */
-    AVERAGEOF_BEST_BID((short) 7),
+    AVERAGE_OF_BEST_BID((short) 7),
 
     /**
      * Updated_by_Market_Operations
      */
-    UPDATEDBY_MARKET_OPERATIONS((short) 8),
+    UPDATED_BY_MARKET_OPERATIONS((short) 8),
 
     /**
      * priceQualifier

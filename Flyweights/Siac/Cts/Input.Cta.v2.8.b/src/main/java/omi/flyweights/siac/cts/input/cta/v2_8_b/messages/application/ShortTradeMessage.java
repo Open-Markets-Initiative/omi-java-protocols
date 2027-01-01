@@ -88,6 +88,18 @@ public final class ShortTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Left justified, space-filled. Short form security symbol used in Short Trade messages
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolShortRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Sale Condition for Short-form messages. Must belong to the Sale Condition Category given in the message
      *
      * @return the character

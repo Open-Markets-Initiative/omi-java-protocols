@@ -8,7 +8,7 @@ package omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums;
 public enum SecurityStatus {
 
     /**
-     * Opening Delay (NYSE tape A only)
+     * Opening Delay (NYSE/MKT only)
      */
     OPENING_DELAY('3'),
 
@@ -23,7 +23,7 @@ public enum SecurityStatus {
     RESUME('5'),
 
     /**
-     * No open/no resume (NYSE tape A only)
+     * No open/no resume (NYSE/MKT only)
      */
     NO_OPENNO_RESUME('6'),
 
@@ -48,9 +48,9 @@ public enum SecurityStatus {
     PRE_OPENING('P'),
 
     /**
-     * Core session
+     * Opened
      */
-    CORE_SESSION('O'),
+    OPENED('O'),
 
     /**
      * Closed
@@ -58,9 +58,9 @@ public enum SecurityStatus {
     CLOSED('X'),
 
     /**
-     * Time
+     * T - Time
      */
-    TIME('T'),
+    T_TIME('T'),
 
     /**
      * Price Indication

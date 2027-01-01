@@ -273,6 +273,18 @@ public final class ClassDefinition extends Flyweight implements Message {
     }
 
     /**
+     * This identifies the instrument type ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentTypeIdRaw() {
+        return Codec.getLongBE(buffer, offset + INSTRUMENT_TYPE_ID_OFFSET);
+    }
+
+    /**
      * A short-cut key of the Instrument Type
      *
      * @return the value
@@ -365,6 +377,18 @@ public final class ClassDefinition extends Flyweight implements Message {
     }
 
     /**
+     * Defines the trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BASE_CURRENCY_OFFSET);
+    }
+
+    /**
      * Full descriptive name of the Settlement Currency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -373,6 +397,18 @@ public final class ClassDefinition extends Flyweight implements Message {
      */
     public TextView settlementCurrencyId() {
         return settlementCurrencyIdView.wrap(buffer, offset + SETTLEMENT_CURRENCY_ID_OFFSET);
+    }
+
+    /**
+     * Full descriptive name of the Settlement Currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlementCurrencyIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SETTLEMENT_CURRENCY_ID_OFFSET);
     }
 
     /**

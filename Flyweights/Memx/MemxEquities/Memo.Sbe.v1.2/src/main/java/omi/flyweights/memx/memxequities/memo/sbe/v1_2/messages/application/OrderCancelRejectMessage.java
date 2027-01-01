@@ -88,7 +88,7 @@ public final class OrderCancelRejectMessage extends Flyweight implements Message
     }
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      *
      * @return the value, or null when the protocol declares none for {@link #cxlRejResponseToRaw()}
      */
@@ -97,7 +97,7 @@ public final class OrderCancelRejectMessage extends Flyweight implements Message
     }
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      *
      * @return the value as it was sent
      */

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.LimitResponseMessageLimitIndicatorsGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.LimitIndicatorsGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_1.structs.ReqId;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Field;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Message;
@@ -33,7 +33,7 @@ public final class LimitResponseMessage implements Message {
     /**
      * LimitIndicators Block
      */
-    private final LimitResponseMessageLimitIndicatorsGroups limitResponseMessageLimitIndicatorsGroups = new LimitResponseMessageLimitIndicatorsGroups();
+    private final LimitIndicatorsGroups limitIndicatorsGroups = new LimitIndicatorsGroups();
 
     /**
      * ReqID data struct
@@ -52,10 +52,10 @@ public final class LimitResponseMessage implements Message {
     /**
      * LimitIndicators Block
      *
-     * @return the LimitResponseMessageLimitIndicatorsGroups record
+     * @return the LimitIndicatorsGroups record
      */
-    public LimitResponseMessageLimitIndicatorsGroups limitResponseMessageLimitIndicatorsGroups() {
-        return limitResponseMessageLimitIndicatorsGroups;
+    public LimitIndicatorsGroups limitIndicatorsGroups() {
+        return limitIndicatorsGroups;
     }
 
     /**
@@ -74,7 +74,7 @@ public final class LimitResponseMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + limitResponseMessageLimitIndicatorsGroups.byteLength() - LimitResponseMessageLimitIndicatorsGroups.MINIMUM_BYTE_LENGTH + reqId.byteLength() - ReqId.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + limitIndicatorsGroups.byteLength() - LimitIndicatorsGroups.MINIMUM_BYTE_LENGTH + reqId.byteLength() - ReqId.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -114,10 +114,10 @@ public final class LimitResponseMessage implements Message {
         }
 
         int cursor = offset;
-        if (!limitResponseMessageLimitIndicatorsGroups.parseFrom(data, cursor, end - 1)) {
+        if (!limitIndicatorsGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += limitResponseMessageLimitIndicatorsGroups.byteLength();
+        cursor += limitIndicatorsGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -133,7 +133,7 @@ public final class LimitResponseMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
-        cursor = limitResponseMessageLimitIndicatorsGroups.encode(data, cursor);
+        cursor = limitIndicatorsGroups.encode(data, cursor);
         cursor = reqId.encode(data, cursor);
         return cursor;
     }
@@ -150,7 +150,7 @@ public final class LimitResponseMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        limitResponseMessageLimitIndicatorsGroups.clear();
+        limitIndicatorsGroups.clear();
         reqId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -171,7 +171,7 @@ public final class LimitResponseMessage implements Message {
                 return false;
             }
         }
-        return limitResponseMessageLimitIndicatorsGroups.isRecognized();
+        return limitIndicatorsGroups.isRecognized();
     }
 
     @Override
@@ -184,7 +184,7 @@ public final class LimitResponseMessage implements Message {
                 return false;
             }
         }
-        if (!limitResponseMessageLimitIndicatorsGroups.isValid()) {
+        if (!limitIndicatorsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -210,8 +210,8 @@ public final class LimitResponseMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        if (!limitResponseMessageLimitIndicatorsGroups.isDecoded()) {
-            return limitResponseMessageLimitIndicatorsGroups.failedAt();
+        if (!limitIndicatorsGroups.isDecoded()) {
+            return limitIndicatorsGroups.failedAt();
         }
         if (!reqId.isDecoded()) {
             return reqId.failedAt();
@@ -240,7 +240,7 @@ public final class LimitResponseMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(limitResponseMessageLimitIndicatorsGroups.diffFields(message.limitResponseMessageLimitIndicatorsGroups));
+        changed.addAll(limitIndicatorsGroups.diffFields(message.limitIndicatorsGroups));
         return changed;
     }
 
@@ -275,7 +275,7 @@ public final class LimitResponseMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            limitResponseMessageLimitIndicatorsGroups.toFormattedString(builder, options);
+            limitIndicatorsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -287,7 +287,7 @@ public final class LimitResponseMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        limitResponseMessageLimitIndicatorsGroups.toFormattedString(builder, nested);
+        limitIndicatorsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -303,11 +303,11 @@ public final class LimitResponseMessage implements Message {
         if (!(other instanceof LimitResponseMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && limitResponseMessageLimitIndicatorsGroups.equals(message.limitResponseMessageLimitIndicatorsGroups);
+        return fields.equals(message.fields) && limitIndicatorsGroups.equals(message.limitIndicatorsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, limitResponseMessageLimitIndicatorsGroups);
+        return Objects.hash(fields, limitIndicatorsGroups);
     }
 }

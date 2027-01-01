@@ -12,7 +12,7 @@ public enum LpRoleOptional {
     /**
      * Liquidity_Provider_or_Market_Maker
      */
-    LIQUIDITY_PROVIDEROR_MARKET_MAKER((short) 1, "Liquidity_Provider_or_Market_Maker"),
+    LIQUIDITY_PROVIDER_OR_MARKET_MAKER((short) 1, "Liquidity_Provider_or_Market_Maker"),
 
     /**
      * Retail_Liquidity_Provider
@@ -64,7 +64,7 @@ public enum LpRoleOptional {
      */
     public static Optional<LpRoleOptional> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(LIQUIDITY_PROVIDEROR_MARKET_MAKER);
+            case 1 -> Optional.of(LIQUIDITY_PROVIDER_OR_MARKET_MAKER);
             case 3 -> Optional.of(RETAIL_LIQUIDITY_PROVIDER);
             case 12 -> Optional.of(RFQ_LIQUIDITY_PROVIDER);
             case 255 -> Optional.of(NO_VALUE);

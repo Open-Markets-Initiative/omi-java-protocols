@@ -164,6 +164,18 @@ public final class TradeReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * Security identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Aggregate quoted size
      *
      * @return the value

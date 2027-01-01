@@ -93,6 +93,18 @@ public final class LoginRequest extends Flyweight implements Message {
     }
 
     /**
+     * 1.1 (right padded with spaces)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sesmVersionRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SESM_VERSION_OFFSET);
+    }
+
+    /**
      * Username issued by MIAX during initial setup
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -101,6 +113,18 @@ public final class LoginRequest extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * Username issued by MIAX during initial setup
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**
@@ -115,6 +139,18 @@ public final class LoginRequest extends Flyweight implements Message {
     }
 
     /**
+     * ID issued by MIAX during initial setup
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long computerIdRaw() {
+        return Codec.getLongBE(buffer, offset + COMPUTER_ID_OFFSET);
+    }
+
+    /**
      * Eg: MEI1.0 (right padded with spaces)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -123,6 +159,18 @@ public final class LoginRequest extends Flyweight implements Message {
      */
     public TextView applicationProtocol() {
         return applicationProtocolView.wrap(buffer, offset + APPLICATION_PROTOCOL_OFFSET);
+    }
+
+    /**
+     * Eg: MEI1.0 (right padded with spaces)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applicationProtocolRaw() {
+        return Codec.getLongBE(buffer, offset + APPLICATION_PROTOCOL_OFFSET);
     }
 
     /**

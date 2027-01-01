@@ -15,7 +15,7 @@ public enum MultilegModel {
     /**
      * User-defined Multleg Security
      */
-    USERDEFINED_MULTLEG((short) 1),
+    USER_DEFINED_MULTILEG((short) 1),
 
     /**
      * No Value

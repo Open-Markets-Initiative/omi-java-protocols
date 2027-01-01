@@ -35,7 +35,7 @@ public final class RoundTrip {
     }
 
     public static void main(String[] args) {
-        checkGrouped(AdministrativeMessage::new, RoundTrip::wire0, true, false, false, 1, 0);
+        checkGrouped(AdministrativeMessage::new, RoundTrip::wire0, true, false, false, 1, 2);
         check(CancelledOrderMessage::new);
         check(CancelledTradeMessage::new);
         check(ClosingPriceMessage::new);

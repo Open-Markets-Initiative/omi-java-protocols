@@ -12,7 +12,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.ClOrdIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.MarketParticipantIdOptionalField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.SendTimeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.fields.UnderlyingIdOptionalField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.structs.PurgeRequestMessageCustomGroupIdsGroups;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.structs.CustomGroupIdsGroups;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.Field;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.Message;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_03.types.PrintOptions;
@@ -67,7 +67,7 @@ public final class PurgeRequestMessage implements Message {
     /**
      * customGroupIds Block
      */
-    private final PurgeRequestMessageCustomGroupIdsGroups purgeRequestMessageCustomGroupIdsGroups = new PurgeRequestMessageCustomGroupIdsGroups();
+    private final CustomGroupIdsGroups customGroupIdsGroups = new CustomGroupIdsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -135,10 +135,10 @@ public final class PurgeRequestMessage implements Message {
     /**
      * customGroupIds Block
      *
-     * @return the PurgeRequestMessageCustomGroupIdsGroups record
+     * @return the CustomGroupIdsGroups record
      */
-    public PurgeRequestMessageCustomGroupIdsGroups purgeRequestMessageCustomGroupIdsGroups() {
-        return purgeRequestMessageCustomGroupIdsGroups;
+    public CustomGroupIdsGroups customGroupIdsGroups() {
+        return customGroupIdsGroups;
     }
 
     @Override
@@ -148,7 +148,7 @@ public final class PurgeRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + purgeRequestMessageCustomGroupIdsGroups.byteLength() - PurgeRequestMessageCustomGroupIdsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + customGroupIdsGroups.byteLength() - CustomGroupIdsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -212,10 +212,10 @@ public final class PurgeRequestMessage implements Message {
             return false;
         }
         cursor += BulkActionField.BYTE_LENGTH;
-        if (!purgeRequestMessageCustomGroupIdsGroups.parseFrom(data, cursor, end)) {
+        if (!customGroupIdsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += purgeRequestMessageCustomGroupIdsGroups.byteLength();
+        cursor += customGroupIdsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -230,7 +230,7 @@ public final class PurgeRequestMessage implements Message {
         cursor = sendTime.encode(data, cursor);
         cursor = ackStylePurgeRequestAckStyle.encode(data, cursor);
         cursor = bulkAction.encode(data, cursor);
-        cursor = purgeRequestMessageCustomGroupIdsGroups.encode(data, cursor);
+        cursor = customGroupIdsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -246,7 +246,7 @@ public final class PurgeRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        purgeRequestMessageCustomGroupIdsGroups.clear();
+        customGroupIdsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -266,7 +266,7 @@ public final class PurgeRequestMessage implements Message {
                 return false;
             }
         }
-        return purgeRequestMessageCustomGroupIdsGroups.isRecognized();
+        return customGroupIdsGroups.isRecognized();
     }
 
     @Override
@@ -279,7 +279,7 @@ public final class PurgeRequestMessage implements Message {
                 return false;
             }
         }
-        if (!purgeRequestMessageCustomGroupIdsGroups.isValid()) {
+        if (!customGroupIdsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -323,8 +323,8 @@ public final class PurgeRequestMessage implements Message {
         if (!bulkAction.isDecoded()) {
             return Optional.of(bulkAction);
         }
-        if (!purgeRequestMessageCustomGroupIdsGroups.isDecoded()) {
-            return purgeRequestMessageCustomGroupIdsGroups.failedAt();
+        if (!customGroupIdsGroups.isDecoded()) {
+            return customGroupIdsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -358,7 +358,7 @@ public final class PurgeRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(purgeRequestMessageCustomGroupIdsGroups.diffFields(message.purgeRequestMessageCustomGroupIdsGroups));
+        changed.addAll(customGroupIdsGroups.diffFields(message.customGroupIdsGroups));
         return changed;
     }
 
@@ -393,7 +393,7 @@ public final class PurgeRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            purgeRequestMessageCustomGroupIdsGroups.toFormattedString(builder, options);
+            customGroupIdsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -405,7 +405,7 @@ public final class PurgeRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        purgeRequestMessageCustomGroupIdsGroups.toFormattedString(builder, nested);
+        customGroupIdsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -421,11 +421,11 @@ public final class PurgeRequestMessage implements Message {
         if (!(other instanceof PurgeRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && purgeRequestMessageCustomGroupIdsGroups.equals(message.purgeRequestMessageCustomGroupIdsGroups);
+        return fields.equals(message.fields) && customGroupIdsGroups.equals(message.customGroupIdsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, purgeRequestMessageCustomGroupIdsGroups);
+        return Objects.hash(fields, customGroupIdsGroups);
     }
 }

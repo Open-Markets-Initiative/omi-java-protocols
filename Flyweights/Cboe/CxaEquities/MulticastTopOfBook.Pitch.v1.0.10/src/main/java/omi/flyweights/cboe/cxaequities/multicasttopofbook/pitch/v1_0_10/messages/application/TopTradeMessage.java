@@ -143,6 +143,18 @@ public final class TopTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol (right padded with spaces).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Number of shares on the inside book. May be zero if only undisclosed orders exist on the inside book.
      *
      * @return the value
@@ -190,6 +202,18 @@ public final class TopTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long pidRaw() {
+        return (Codec.getIntBE(buffer, offset + PID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -198,6 +222,18 @@ public final class TopTradeMessage extends Flyweight implements Message {
      */
     public TextView contraPid() {
         return contraPidView.wrap(buffer, offset + CONTRA_PID_OFFSET);
+    }
+
+    /**
+     * Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraPidRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_PID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

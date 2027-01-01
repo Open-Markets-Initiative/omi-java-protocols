@@ -2,6 +2,7 @@ package omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.messages.application;
 
 import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.enums.ExchangeId;
 import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.enums.RequestedMarketSide;
+import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.types.Codec;
 import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.types.Flyweight;
 import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.types.Message;
 import omi.flyweights.tmx.mx.solamulticast.hsvf.v1_14_1.types.TextView;
@@ -44,13 +45,21 @@ public final class StrategyRequestForQuoteMessage extends Flyweight implements M
     public static final int REQUESTED_SIZE_OFFSET = 31;
 
     /**
+     * The codes the last character of {@link #requestedSize()} may be, each raising the digits before it by a power of ten.
+     */
+    public static final String REQUESTED_SIZE_CODES = "CDEFGHIJ";
+
+    /**
+     * The power of ten each of REQUESTED_SIZE_CODES raises the digits before it by.
+     */
+    private static final long[] REQUESTED_SIZE_SCALES = {100L, 1000L, 10000L, 100000L, 1000000L, 10000000L, 100000000L, 1000000000L};
+
+    /**
      * Where {@link #requestedMarketSide()} starts, from the message's start.
      */
     public static final int REQUESTED_MARKET_SIDE_OFFSET = 39;
 
     private final TextView symbolView = new TextView(30, (byte) ' ', false, true);
-
-    private final TextView requestedSizeView = new TextView(8, (byte) '0', true, false);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -100,12 +109,10 @@ public final class StrategyRequestForQuoteMessage extends Flyweight implements M
     /**
      * Size of the market requested
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return the number the characters spell, raised by the power of ten a code ending them states, or -1 when they are blank, not digits, or end in no code
      */
-    public TextView requestedSize() {
-        return requestedSizeView.wrap(buffer, offset + REQUESTED_SIZE_OFFSET);
+    public long requestedSize() {
+        return Codec.getIndicated(buffer, offset + REQUESTED_SIZE_OFFSET, 8, REQUESTED_SIZE_CODES, REQUESTED_SIZE_SCALES);
     }
 
     /**
@@ -137,7 +144,8 @@ public final class StrategyRequestForQuoteMessage extends Flyweight implements M
             builder.append("exchangeId=").append(exchangeId.name());
         }
         builder.append(", symbol=").append(symbol());
-        builder.append(", requestedSize=").append(requestedSize());
+        builder.append(", requestedSize=");
+        Codec.appendText(builder, buffer, offset + REQUESTED_SIZE_OFFSET, 8);
         RequestedMarketSide requestedMarketSide = requestedMarketSide();
         if (requestedMarketSide == null) {
             builder.append(", requestedMarketSide=").append(requestedMarketSideRaw());

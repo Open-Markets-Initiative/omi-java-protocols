@@ -85,13 +85,13 @@ public final class PacketDecoder {
             if (position + MESSAGE_HEADER_LENGTH > limit) {
                 throw new DecodeException("a frame header reaches past the packet at " + position);
             }
-            long size = Codec.getUnsignedLE(buffer, position + 0, 2);
+            long size = (Codec.getShortLE(buffer, position + 0) & 0xFFFFL);
             if (size < MESSAGE_HEADER_LENGTH || size > limit - position) {
                 throw new DecodeException("a frame of " + size + " bytes does not fit the packet at " + position);
             }
             int frame = position;
             position += (int) size;
-            long messageType = Codec.getUnsignedLE(buffer, frame + 2, 2);
+            long messageType = (Codec.getShortLE(buffer, frame + 2) & 0xFFFFL);
             Message message = decoder.decode(messageType, buffer, frame + MESSAGE_HEADER_LENGTH, position);
             if (message != null) {
                 return message;

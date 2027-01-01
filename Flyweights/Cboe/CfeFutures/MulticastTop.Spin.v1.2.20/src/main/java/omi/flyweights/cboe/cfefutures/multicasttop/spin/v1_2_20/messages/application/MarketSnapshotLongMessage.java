@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.cfefutures.multicasttop.spin.v1_2_20.messages.application;
 
+import omi.flyweights.cboe.cfefutures.multicasttop.spin.v1_2_20.enums.LastTradeCondition;
 import omi.flyweights.cboe.cfefutures.multicasttop.spin.v1_2_20.enums.TradingStatus;
 import omi.flyweights.cboe.cfefutures.multicasttop.spin.v1_2_20.types.Codec;
 import omi.flyweights.cboe.cfefutures.multicasttop.spin.v1_2_20.types.Flyweight;
@@ -149,6 +150,18 @@ public final class MarketSnapshotLongMessage extends Flyweight implements Messag
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Unit timestamp expressed as number of whole seconds since the Epoch (Midnight, January 1, 1970 UTC).
      *
      * @return the value
@@ -214,9 +227,18 @@ public final class MarketSnapshotLongMessage extends Flyweight implements Messag
     /**
      * Last Trade Condition Values
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #lastTradeConditionRaw()}
      */
-    public char lastTradeCondition() {
+    public LastTradeCondition lastTradeCondition() {
+        return LastTradeCondition.get(lastTradeConditionRaw());
+    }
+
+    /**
+     * Last Trade Condition Values
+     *
+     * @return the value as it was sent
+     */
+    public char lastTradeConditionRaw() {
         return (char) (buffer.getByte(offset + LAST_TRADE_CONDITION_OFFSET) & 0xFF);
     }
 
@@ -258,6 +280,18 @@ public final class MarketSnapshotLongMessage extends Flyweight implements Messag
         return reservedView.wrap(buffer, offset + RESERVED_OFFSET);
     }
 
+    /**
+     * Reserved for use in other markets.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reservedRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + RESERVED_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
@@ -270,7 +304,13 @@ public final class MarketSnapshotLongMessage extends Flyweight implements Messag
         builder.append(", askQuantityLong=").append(askQuantityLong());
         builder.append(", lastTradePriceLong=").append(lastTradePriceLong());
         builder.append(", lastTradeSizeLong=").append(lastTradeSizeLong());
-        builder.append(", lastTradeCondition=").append(lastTradeCondition());
+        LastTradeCondition lastTradeCondition = lastTradeCondition();
+        if (lastTradeCondition == null) {
+            builder.append(", lastTradeCondition=").append(lastTradeConditionRaw());
+        }
+        else {
+            builder.append(", lastTradeCondition=").append(lastTradeCondition.name());
+        }
         builder.append(", totalVolume=").append(totalVolume());
         TradingStatus tradingStatus = tradingStatus();
         if (tradingStatus == null) {

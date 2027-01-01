@@ -2,6 +2,7 @@ package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.dispatch;
 
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.AckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.AskForQuoteMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.CancelReplaceMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.CancelRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.CollarBreachConfirmationMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.DeclarationCancelAndRefusalMessage;
@@ -9,8 +10,10 @@ import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.applica
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.DeclarationEntryMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.DeclarationEntryRejectMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.DeclarationNoticeMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FillMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FundPriceInputAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.FundPriceInputMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.InstrumentSynchronizationListMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.KillMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.LiquidityProviderCommandMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.LogonAckMessage;
@@ -19,11 +22,15 @@ import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.applica
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.LogoutMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.MassCancelAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.MassCancelMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.NewOrderMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.OpenOrderRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.OwnershipRequestAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.OwnershipRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.PriceInputMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.QuoteAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.QuoteRequestMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.QuotesMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RejectMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RequestForExecutionMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RfqMatchingStatusMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.messages.application.RfqNotificationMessage;
@@ -42,9 +49,21 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final NewOrderMessage newOrderMessage = new NewOrderMessage();
+
     private final AckMessage ackMessage = new AckMessage();
 
+    private final FillMessage fillMessage = new FillMessage();
+
     private final KillMessage killMessage = new KillMessage();
+
+    private final CancelReplaceMessage cancelReplaceMessage = new CancelReplaceMessage();
+
+    private final RejectMessage rejectMessage = new RejectMessage();
+
+    private final QuotesMessage quotesMessage = new QuotesMessage();
+
+    private final QuoteAckMessage quoteAckMessage = new QuoteAckMessage();
 
     private final QuoteRequestMessage quoteRequestMessage = new QuoteRequestMessage();
 
@@ -92,6 +111,8 @@ public final class PayloadDecoder {
 
     private final DeclarationEntryRejectMessage declarationEntryRejectMessage = new DeclarationEntryRejectMessage();
 
+    private final InstrumentSynchronizationListMessage instrumentSynchronizationListMessage = new InstrumentSynchronizationListMessage();
+
     private final SynchronizationTimeMessage synchronizationTimeMessage = new SynchronizationTimeMessage();
 
     private final LogonMessage logonMessage = new LogonMessage();
@@ -121,13 +142,37 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.euronext.optiq.orderentrygateway.sbe.v1_3.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 1L) {
+            newOrderMessage.wrap(buffer, offset, end);
+            return newOrderMessage;
+        }
         if (templateId == 3L) {
             ackMessage.wrap(buffer, offset, end);
             return ackMessage;
         }
+        if (templateId == 4L) {
+            fillMessage.wrap(buffer, offset, end);
+            return fillMessage;
+        }
         if (templateId == 5L) {
             killMessage.wrap(buffer, offset, end);
             return killMessage;
+        }
+        if (templateId == 6L) {
+            cancelReplaceMessage.wrap(buffer, offset, end);
+            return cancelReplaceMessage;
+        }
+        if (templateId == 7L) {
+            rejectMessage.wrap(buffer, offset, end);
+            return rejectMessage;
+        }
+        if (templateId == 8L) {
+            quotesMessage.wrap(buffer, offset, end);
+            return quotesMessage;
+        }
+        if (templateId == 9L) {
+            quoteAckMessage.wrap(buffer, offset, end);
+            return quoteAckMessage;
         }
         if (templateId == 10L) {
             quoteRequestMessage.wrap(buffer, offset, end);
@@ -220,6 +265,10 @@ public final class PayloadDecoder {
         if (templateId == 46L) {
             declarationEntryRejectMessage.wrap(buffer, offset, end);
             return declarationEntryRejectMessage;
+        }
+        if (templateId == 50L) {
+            instrumentSynchronizationListMessage.wrap(buffer, offset, end);
+            return instrumentSynchronizationListMessage;
         }
         if (templateId == 51L) {
             synchronizationTimeMessage.wrap(buffer, offset, end);

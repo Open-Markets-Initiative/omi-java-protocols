@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.fields.AuctionOpeningTypeField;
+import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.fields.AuctionTypeField;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.fields.PriceField;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.fields.SharesContractsField;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.fields.SymbolExtendedField;
@@ -43,9 +43,9 @@ public final class AuctionSummaryMessage implements Message {
     private final SymbolExtendedField symbolExtended = new SymbolExtendedField();
 
     /**
-     * Auction Opening Type
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      */
-    private final AuctionOpeningTypeField auctionOpeningType = new AuctionOpeningTypeField();
+    private final AuctionTypeField auctionType = new AuctionTypeField();
 
     /**
      * The limit order price
@@ -60,7 +60,7 @@ public final class AuctionSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(timeOffset, symbolExtended, auctionOpeningType, price, sharesContracts);
+    private final List<Field> fields = List.of(timeOffset, symbolExtended, auctionType, price, sharesContracts);
 
     private byte[] buffer;
 
@@ -85,12 +85,12 @@ public final class AuctionSummaryMessage implements Message {
     }
 
     /**
-     * Auction Opening Type
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      *
-     * @return the AuctionOpeningType field
+     * @return the AuctionType field
      */
-    public AuctionOpeningTypeField auctionOpeningType() {
-        return auctionOpeningType;
+    public AuctionTypeField auctionType() {
+        return auctionType;
     }
 
     /**
@@ -166,10 +166,10 @@ public final class AuctionSummaryMessage implements Message {
             return false;
         }
         cursor += SymbolExtendedField.BYTE_LENGTH;
-        if (!auctionOpeningType.parse(data, cursor)) {
+        if (!auctionType.parse(data, cursor)) {
             return false;
         }
-        cursor += AuctionOpeningTypeField.BYTE_LENGTH;
+        cursor += AuctionTypeField.BYTE_LENGTH;
         if (!price.parse(data, cursor)) {
             return false;
         }
@@ -183,7 +183,7 @@ public final class AuctionSummaryMessage implements Message {
         int cursor = offset;
         cursor = timeOffset.encode(data, cursor);
         cursor = symbolExtended.encode(data, cursor);
-        cursor = auctionOpeningType.encode(data, cursor);
+        cursor = auctionType.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = sharesContracts.encode(data, cursor);
         return cursor;
@@ -268,7 +268,7 @@ public final class AuctionSummaryMessage implements Message {
         return switch (name) {
             case "TimeOffset" -> Optional.of(timeOffset);
             case "SymbolExtended" -> Optional.of(symbolExtended);
-            case "AuctionOpeningType" -> Optional.of(auctionOpeningType);
+            case "AuctionType" -> Optional.of(auctionType);
             case "Price" -> Optional.of(price);
             case "SharesContracts" -> Optional.of(sharesContracts);
             default -> Optional.empty();

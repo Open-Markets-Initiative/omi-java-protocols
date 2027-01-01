@@ -45,17 +45,17 @@ public enum DeclarationEventType {
     /**
      * Eliminated_by_the_System
      */
-    ELIMINATEDBYTHE_SYSTEM((short) 8),
+    ELIMINATED_BY_THE_SYSTEM((short) 8),
 
     /**
      * Declaration_Created_by_MO
      */
-    DECLARATION_CREATEDBY_MO((short) 9),
+    DECLARATION_CREATED_BY_MO((short) 9),
 
     /**
      * Cancelled_Upon_CSD_request
      */
-    CANCELLED_UPON_CS_DREQUEST((short) 10);
+    CANCELLED_UPON_CSD_REQUEST((short) 10);
 
     private static final DeclarationEventType[] BY_WIRE = new DeclarationEventType[256];
 

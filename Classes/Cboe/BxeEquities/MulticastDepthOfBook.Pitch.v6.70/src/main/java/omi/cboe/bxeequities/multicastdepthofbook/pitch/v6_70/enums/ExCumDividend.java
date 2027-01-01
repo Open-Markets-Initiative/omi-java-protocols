@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum ExCumDividend {
 
     /**
-     * Ex Cum Special Dividend If Optionally Set By Reporting Party
+     * Special Dividend If Optionally Set By Reporting Party
      */
-    EX_CUM_SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY('E', "Ex Cum Special Dividend If Optionally Set By Reporting Party"),
+    SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY('E', "Special Dividend If Optionally Set By Reporting Party"),
 
     /**
      * Not Specified
@@ -54,7 +54,7 @@ public enum ExCumDividend {
      */
     public static Optional<ExCumDividend> fromWire(char wire) {
         return switch (wire) {
-            case 'E' -> Optional.of(EX_CUM_SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY);
+            case 'E' -> Optional.of(SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY);
             case '-' -> Optional.of(NOT_SPECIFIED);
             default -> Optional.empty();
         };

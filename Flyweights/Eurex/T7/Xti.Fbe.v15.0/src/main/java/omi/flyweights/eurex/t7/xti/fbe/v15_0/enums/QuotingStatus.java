@@ -30,7 +30,7 @@ public enum QuotingStatus {
     /**
      * Pre-funding amount not sufficient.
      */
-    PRE_FUNDINGNOTSUFFICIENT((short) 5),
+    PRE_FUNDING_NOT_SUFFICIENT((short) 5),
 
     /**
      * No Value

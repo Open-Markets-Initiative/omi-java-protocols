@@ -1,6 +1,7 @@
 package omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.messages.application;
 
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.enums.ExchangeId;
+import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Codec;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Flyweight;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.Message;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_14_1.types.TextView;
@@ -100,6 +101,18 @@ public final class StrategyAuctionEndingMessage extends Flyweight implements Mes
      */
     public TextView auctionId() {
         return auctionIdView.wrap(buffer, offset + AUCTION_ID_OFFSET);
+    }
+
+    /**
+     * Identifier of an auction
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long auctionIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + AUCTION_ID_OFFSET);
     }
 
     @Override

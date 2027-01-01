@@ -3,6 +3,7 @@ package omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.dispatch;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.ComplexOrderMessage;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.ComplexStrategyDefinitionUpdateMessage;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.OrderCloseMessage;
+import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.SeriesUpdateMessage;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.SimpleOrderMessage;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.SystemStateMessage;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_a.messages.application.SystemTimeMessage;
@@ -19,6 +20,8 @@ import org.agrona.DirectBuffer;
 public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final SeriesUpdateMessage seriesUpdateMessage = new SeriesUpdateMessage();
 
     private final SystemStateMessage systemStateMessage = new SystemStateMessage();
 
@@ -53,6 +56,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 'P':
+                seriesUpdateMessage.wrap(buffer, offset, end);
+                return seriesUpdateMessage;
             case 'S':
                 systemStateMessage.wrap(buffer, offset, end);
                 return systemStateMessage;

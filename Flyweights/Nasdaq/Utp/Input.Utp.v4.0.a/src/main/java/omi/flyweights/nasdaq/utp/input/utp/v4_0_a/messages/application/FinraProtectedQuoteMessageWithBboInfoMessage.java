@@ -182,6 +182,18 @@ public final class FinraProtectedQuoteMessageWithBboInfoMessage extends Flyweigh
     }
 
     /**
+     * Originating Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIG_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Participant-provided timestamp, nanoseconds since Epoch
      *
      * @return nanoseconds since the Unix epoch
@@ -294,6 +306,18 @@ public final class FinraProtectedQuoteMessageWithBboInfoMessage extends Flyweigh
     }
 
     /**
+     * FINRA Market Participant identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Best Bid Price
      *
      * @return the raw integer, the value times ten to the power of BBO_BID_DECIMALS
@@ -323,6 +347,18 @@ public final class FinraProtectedQuoteMessageWithBboInfoMessage extends Flyweigh
     }
 
     /**
+     * Best Bid Market Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long bboBidMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + BBO_BID_MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Best Ask Price
      *
      * @return the raw integer, the value times ten to the power of BBO_ASK_DECIMALS
@@ -349,6 +385,18 @@ public final class FinraProtectedQuoteMessageWithBboInfoMessage extends Flyweigh
      */
     public TextView bboAskMpid() {
         return bboAskMpidView.wrap(buffer, offset + BBO_ASK_MPID_OFFSET);
+    }
+
+    /**
+     * Best Ask Market Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long bboAskMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + BBO_ASK_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

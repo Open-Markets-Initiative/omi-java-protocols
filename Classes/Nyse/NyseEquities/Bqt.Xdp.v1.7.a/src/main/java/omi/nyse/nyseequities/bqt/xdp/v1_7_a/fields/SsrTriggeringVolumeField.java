@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
- * This field is only populated when securityStatus = A and this security is listed on this exchange
+ * Default value is 0. This field is only populated when securityStatus = ‘A’
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

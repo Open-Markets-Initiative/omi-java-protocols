@@ -73,6 +73,18 @@ public final class MarketEventMessage extends Flyweight implements Message {
     }
 
     /**
+     * Reserved for future use
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reservedRaw() {
+        return (Codec.getShortBE(buffer, offset + RESERVED_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Nanoseconds Since Epoch (UTC)
      *
      * @return nanoseconds since the Unix epoch

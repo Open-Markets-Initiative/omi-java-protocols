@@ -12,12 +12,12 @@ public enum CollarRejType {
     /**
      * Low_dynamic_collar
      */
-    LOWDYNAMICCOLLAR((short) 1, "Low_dynamic_collar"),
+    LOW_DYNAMIC_COLLAR((short) 1, "Low_dynamic_collar"),
 
     /**
      * High_dynamic_collar
      */
-    HIGHDYNAMICCOLLAR((short) 2, "High_dynamic_collar"),
+    HIGH_DYNAMIC_COLLAR((short) 2, "High_dynamic_collar"),
 
     /**
      * collarRejType
@@ -59,8 +59,8 @@ public enum CollarRejType {
      */
     public static Optional<CollarRejType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(LOWDYNAMICCOLLAR);
-            case 2 -> Optional.of(HIGHDYNAMICCOLLAR);
+            case 1 -> Optional.of(LOW_DYNAMIC_COLLAR);
+            case 2 -> Optional.of(HIGH_DYNAMIC_COLLAR);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

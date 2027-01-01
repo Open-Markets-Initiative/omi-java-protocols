@@ -67,8 +67,6 @@ public final class SnapshotRequestMessage extends Flyweight implements Message {
 
     private final TextView symbolView = new TextView(12, (byte) ' ', false, true);
 
-    private final TextView recoverFromTimeView = new TextView(8, (byte) ' ', false, true);
-
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
@@ -103,6 +101,18 @@ public final class SnapshotRequestMessage extends Flyweight implements Message {
      */
     public TextView segment() {
         return segmentView.wrap(buffer, offset + SEGMENT_OFFSET);
+    }
+
+    /**
+     * Segment the instrument is assigned to.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SEGMENT_OFFSET);
     }
 
     /**
@@ -218,12 +228,10 @@ public final class SnapshotRequestMessage extends Flyweight implements Message {
     /**
      * Sending time of the last processed trade with regards to Trades (3), or of the last received announcement with regards to News (5), in local time for the server (i.e. not UTC). Ignored if the Snapshot Type is not Trades (3) or News (5).
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView recoverFromTime() {
-        return recoverFromTimeView.wrap(buffer, offset + RECOVER_FROM_TIME_OFFSET);
+    public long recoverFromTime() {
+        return Codec.getClock(buffer, offset + RECOVER_FROM_TIME_OFFSET, 8, "hh:ii:ss");
     }
 
     /**
@@ -249,7 +257,8 @@ public final class SnapshotRequestMessage extends Flyweight implements Message {
         else {
             builder.append(", snapshotType=").append(snapshotType.name());
         }
-        builder.append(", recoverFromTime=").append(recoverFromTime());
+        builder.append(", recoverFromTime=");
+        Codec.appendText(builder, buffer, offset + RECOVER_FROM_TIME_OFFSET, 8);
         builder.append(", requestId=").append(requestId());
         return builder.append('}');
     }

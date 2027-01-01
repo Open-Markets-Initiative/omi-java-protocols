@@ -11,6 +11,7 @@ import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.ARepresentativeI
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AbbreviatedIssueCodeField;
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AbbreviatedIssueNameField;
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AbbreviatedIssueNameInEnField;
+import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AllowanceOffsetTypeCodeField;
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AnIssueOfWhichBasePriceIsSettledWithATodaysSinglePriceField;
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.AppraisalRatioOfSubstitutePriceField;
 import omi.koscom.mdcsrealtime.commodities.exture.v2_020.fields.BasePriceField;
@@ -48,7 +49,7 @@ public final class EmissionsBatchDataMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 409;
+    public static final int BYTE_LENGTH = 410;
 
     /**
      * This message's declared name.
@@ -186,6 +187,11 @@ public final class EmissionsBatchDataMessage implements Message {
     private final ARepresentativeIssueToCalculateBasePriceField aRepresentativeIssueToCalculateBasePrice = new ARepresentativeIssueToCalculateBasePriceField();
 
     /**
+     * Allowance Offset Type Code.
+     */
+    private final AllowanceOffsetTypeCodeField allowanceOffsetTypeCode = new AllowanceOffsetTypeCodeField();
+
+    /**
      * Y/N to an Issue of which base price is settled with a today's single price.
      */
     private final AnIssueOfWhichBasePriceIsSettledWithATodaysSinglePriceField anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice = new AnIssueOfWhichBasePriceIsSettledWithATodaysSinglePriceField();
@@ -198,7 +204,7 @@ public final class EmissionsBatchDataMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(messageSequenceNumber, totalNumberOfInstrumentsOfTheContract, businessDate, isinCode, aDesignatedNumberForAnIssue, abbreviatedIssueCode, issueName, abbreviatedIssueName, englishIssueName, abbreviatedIssueNameInEn, marketOperationProductId, securityGroupId, listingDate, delistingDate, marketId, upperLimitPrice, lowerLimitPrice, basePrice, randomEndTriggerCode, tradingHalt, unitOfVolumeInMainBoard, yesterdaysClosingPrice, yesterdaysClosingPriceTypeCode, substitutePriceOfSecurities, appraisalRatioOfSubstitutePrice, aRepresentativeIssueToCalculateBasePrice, anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice, endKeyword);
+    private final List<Field> fields = List.of(messageSequenceNumber, totalNumberOfInstrumentsOfTheContract, businessDate, isinCode, aDesignatedNumberForAnIssue, abbreviatedIssueCode, issueName, abbreviatedIssueName, englishIssueName, abbreviatedIssueNameInEn, marketOperationProductId, securityGroupId, listingDate, delistingDate, marketId, upperLimitPrice, lowerLimitPrice, basePrice, randomEndTriggerCode, tradingHalt, unitOfVolumeInMainBoard, yesterdaysClosingPrice, yesterdaysClosingPriceTypeCode, substitutePriceOfSecurities, appraisalRatioOfSubstitutePrice, aRepresentativeIssueToCalculateBasePrice, allowanceOffsetTypeCode, anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice, endKeyword);
 
     private byte[] buffer;
 
@@ -439,6 +445,15 @@ public final class EmissionsBatchDataMessage implements Message {
     }
 
     /**
+     * Allowance Offset Type Code.
+     *
+     * @return the AllowanceOffsetTypeCode field
+     */
+    public AllowanceOffsetTypeCodeField allowanceOffsetTypeCode() {
+        return allowanceOffsetTypeCode;
+    }
+
+    /**
      * Y/N to an Issue of which base price is settled with a today's single price.
      *
      * @return the AnIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice field
@@ -607,6 +622,10 @@ public final class EmissionsBatchDataMessage implements Message {
             return false;
         }
         cursor += ARepresentativeIssueToCalculateBasePriceField.BYTE_LENGTH;
+        if (!allowanceOffsetTypeCode.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AllowanceOffsetTypeCodeField.BYTE_LENGTH;
         if (!anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice.parse(data, cursor)) {
             return false;
         }
@@ -644,6 +663,7 @@ public final class EmissionsBatchDataMessage implements Message {
         cursor = substitutePriceOfSecurities.encode(data, cursor);
         cursor = appraisalRatioOfSubstitutePrice.encode(data, cursor);
         cursor = aRepresentativeIssueToCalculateBasePrice.encode(data, cursor);
+        cursor = allowanceOffsetTypeCode.encode(data, cursor);
         cursor = anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice.encode(data, cursor);
         cursor = endKeyword.encode(data, cursor);
         return cursor;
@@ -752,6 +772,7 @@ public final class EmissionsBatchDataMessage implements Message {
             case "SubstitutePriceOfSecurities" -> Optional.of(substitutePriceOfSecurities);
             case "AppraisalRatioOfSubstitutePrice" -> Optional.of(appraisalRatioOfSubstitutePrice);
             case "ARepresentativeIssueToCalculateBasePrice" -> Optional.of(aRepresentativeIssueToCalculateBasePrice);
+            case "AllowanceOffsetTypeCode" -> Optional.of(allowanceOffsetTypeCode);
             case "AnIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice" -> Optional.of(anIssueOfWhichBasePriceIsSettledWithATodaysSinglePrice);
             case "EndKeyword" -> Optional.of(endKeyword);
             default -> Optional.empty();

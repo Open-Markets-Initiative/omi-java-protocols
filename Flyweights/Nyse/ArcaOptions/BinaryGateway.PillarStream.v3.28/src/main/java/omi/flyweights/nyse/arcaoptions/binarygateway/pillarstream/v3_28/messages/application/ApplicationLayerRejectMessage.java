@@ -114,6 +114,18 @@ public final class ApplicationLayerRejectMessage extends Flyweight implements Me
     }
 
     /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Client order identifier unique per Username and MPID
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods

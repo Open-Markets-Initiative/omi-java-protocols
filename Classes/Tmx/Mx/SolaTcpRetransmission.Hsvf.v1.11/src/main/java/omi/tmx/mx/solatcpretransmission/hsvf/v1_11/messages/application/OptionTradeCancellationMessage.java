@@ -12,7 +12,7 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExchangeIdField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryDayField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryMonthField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryYearField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.PriceIndicatorMarkerField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.RootSymbolField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.TimestampField;
@@ -84,7 +84,7 @@ public final class OptionTradeCancellationMessage implements Message {
     /**
      * Open long position of the option series, as of the trade Refer to Indicator Code
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Identifies the type of transaction
@@ -183,7 +183,7 @@ public final class OptionTradeCancellationMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -311,7 +311,7 @@ public final class OptionTradeCancellationMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         cursor += 1; // padding
         if (!priceIndicatorMarker.parse(data, cursor)) {
             return false;

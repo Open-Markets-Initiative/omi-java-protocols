@@ -7,7 +7,9 @@ import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.applicatio
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.MissedMessageRequestAckMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.MissedMessageRequestMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.NewOrderCrossMessage;
+import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.NewsMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.OrderCancelRejectMessage;
+import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.OrderCancelReplaceRequestMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.OrderCancelRequestMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.jse.itac.basicnativetrading.ntgi.v4_05.messages.application.OrderMassCancelRequestMessage;
@@ -45,11 +47,15 @@ public final class PayloadDecoder {
 
     private final OrderMassCancelRequestMessage orderMassCancelRequestMessage = new OrderMassCancelRequestMessage();
 
+    private final OrderCancelReplaceRequestMessage orderCancelReplaceRequestMessage = new OrderCancelReplaceRequestMessage();
+
     private final NewOrderCrossMessage newOrderCrossMessage = new NewOrderCrossMessage();
 
     private final OrderCancelRejectMessage orderCancelRejectMessage = new OrderCancelRejectMessage();
 
     private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
+
+    private final NewsMessage newsMessage = new NewsMessage();
 
     private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
 
@@ -101,6 +107,9 @@ public final class PayloadDecoder {
             case 'q':
                 orderMassCancelRequestMessage.wrap(buffer, offset, end);
                 return orderMassCancelRequestMessage;
+            case 'G':
+                orderCancelReplaceRequestMessage.wrap(buffer, offset, end);
+                return orderCancelReplaceRequestMessage;
             case 'C':
                 newOrderCrossMessage.wrap(buffer, offset, end);
                 return newOrderCrossMessage;
@@ -110,6 +119,9 @@ public final class PayloadDecoder {
             case 'r':
                 orderMassCancelReportMessage.wrap(buffer, offset, end);
                 return orderMassCancelReportMessage;
+            case 'Z':
+                newsMessage.wrap(buffer, offset, end);
+                return newsMessage;
             case 'j':
                 businessRejectMessage.wrap(buffer, offset, end);
                 return businessRejectMessage;

@@ -1,7 +1,7 @@
 package omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_64.enums;
 
 /**
- * Auction Type
+ * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

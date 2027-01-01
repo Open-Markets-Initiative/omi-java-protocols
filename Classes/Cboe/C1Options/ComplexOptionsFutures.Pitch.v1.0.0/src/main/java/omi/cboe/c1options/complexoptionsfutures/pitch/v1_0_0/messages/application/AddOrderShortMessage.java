@@ -41,7 +41,7 @@ public final class AddOrderShortMessage implements Message {
     private static final int[] PADDING = { 23, 1 };
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -80,7 +80,7 @@ public final class AddOrderShortMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_8.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_8.types.PrintOptions;
 
 /**
- * Identifies the type or role of the PartyID (448) specified. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 14 3.3.7 Execution Allocations Group (Repeating Group 124) The Execution Allocations Group repeating group allows for identification of the original Exchange Trade that post trade allocations are occurring on. Though this is denoted as a repeating group, at the current time, this group will always contain a single entry. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. (Always set to 1) Field Offset Length Type Tag Ref Num Req'd Description
+ * Type or role of the PartyID (448) specified.
  */
 public final class PartyRoleField extends Field {
 

@@ -116,6 +116,18 @@ public final class SecurityStatus extends Flyweight implements Message {
     }
 
     /**
+     * Security Group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECURITY_GROUP_OFFSET);
+    }
+
+    /**
      * The underlying asset code also known as Product Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -124,6 +136,18 @@ public final class SecurityStatus extends Flyweight implements Message {
      */
     public TextView asset() {
         return assetView.wrap(buffer, offset + ASSET_OFFSET);
+    }
+
+    /**
+     * The underlying asset code also known as Product Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long assetRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ASSET_OFFSET);
     }
 
     /**

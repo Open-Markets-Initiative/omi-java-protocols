@@ -70,7 +70,7 @@ public enum EventType {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 114),
+    END_OF_RESTATEMENT((short) 114),
 
     /**
      * No Value

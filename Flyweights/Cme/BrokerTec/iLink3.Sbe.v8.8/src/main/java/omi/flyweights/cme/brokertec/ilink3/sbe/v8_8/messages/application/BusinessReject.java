@@ -208,6 +208,18 @@ public final class BusinessReject extends Flyweight implements Message {
     }
 
     /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationOptionalRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LOCATION_OPTIONAL_OFFSET);
+    }
+
+    /**
      * Tag 9726 - SeqNum of the rejected message
      *
      * @return the value
@@ -243,6 +255,18 @@ public final class BusinessReject extends Flyweight implements Message {
      */
     public TextView refMsgType() {
         return refMsgTypeView.wrap(buffer, offset + REF_MSG_TYPE_OFFSET);
+    }
+
+    /**
+     * The MsgType of the FIX message being referenced.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long refMsgTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + REF_MSG_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**

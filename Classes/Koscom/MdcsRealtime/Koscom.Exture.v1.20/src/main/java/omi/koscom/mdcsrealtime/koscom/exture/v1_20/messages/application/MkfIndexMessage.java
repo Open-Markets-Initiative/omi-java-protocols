@@ -59,7 +59,7 @@ public final class MkfIndexMessage implements Message {
     private final TimeField time = new TimeField();
 
     /**
-     * Current MKF Index value (9 ASCII digits with 2 implied decimal places).
+     * Current MKF Index value (999999.99, the decimal point written).
      */
     private final IndexField index = new IndexField();
 
@@ -69,7 +69,7 @@ public final class MkfIndexMessage implements Message {
     private final SignField sign = new SignField();
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day (999999.99, the decimal point written).
      */
     private final ComparisonField comparison = new ComparisonField();
 
@@ -125,7 +125,7 @@ public final class MkfIndexMessage implements Message {
     }
 
     /**
-     * Current MKF Index value (9 ASCII digits with 2 implied decimal places).
+     * Current MKF Index value (999999.99, the decimal point written).
      *
      * @return the Index field
      */
@@ -143,7 +143,7 @@ public final class MkfIndexMessage implements Message {
     }
 
     /**
-     * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+     * Magnitude of the index change against the previous day (999999.99, the decimal point written).
      *
      * @return the Comparison field
      */

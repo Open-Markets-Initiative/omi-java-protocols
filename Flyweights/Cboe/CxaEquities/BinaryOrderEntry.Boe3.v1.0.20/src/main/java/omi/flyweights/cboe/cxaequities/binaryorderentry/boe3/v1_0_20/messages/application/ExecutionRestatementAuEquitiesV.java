@@ -210,6 +210,18 @@ public final class ExecutionRestatementAuEquitiesV extends Flyweight implements 
     }
 
     /**
+     * Instrument symbol (upper case alphanumeric)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Transaction Identifier as sent to CHESS for this order execution
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -256,6 +268,18 @@ public final class ExecutionRestatementAuEquitiesV extends Flyweight implements 
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

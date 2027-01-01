@@ -15,9 +15,9 @@ public enum TradeReportType {
     SUBMIT_FOR_ALL_NEW_TRADE_REPORTS((short) 0, "(Submit) for all new trade reports"),
 
     /**
-     * (Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHan- dlingInstruction = 2
+     * (Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHandlingInstruction = 2
      */
-    TRADE_REPORT_CANCEL_TO_CANCEL_ANY_ACKNOWLEDGED_BUT((short) 6, "(Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHan- dlingInstruction = 2");
+    TRADE_REPORT_CANCEL((short) 6, "(Trade Report Cancel) to cancel any acknowledged, but not confirmed trade reports entered where TradeHandlingInstruction = 2");
 
     private final short wire;
 
@@ -55,7 +55,7 @@ public enum TradeReportType {
     public static Optional<TradeReportType> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(SUBMIT_FOR_ALL_NEW_TRADE_REPORTS);
-            case 6 -> Optional.of(TRADE_REPORT_CANCEL_TO_CANCEL_ANY_ACKNOWLEDGED_BUT);
+            case 6 -> Optional.of(TRADE_REPORT_CANCEL);
             default -> Optional.empty();
         };
     }

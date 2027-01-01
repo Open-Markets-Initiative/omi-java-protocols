@@ -189,6 +189,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Owner ID (blank for anonymous markets)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ownerParticipantIdRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + OWNER_PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
      * Counterparty ID (blank for anonymous markets)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -197,6 +209,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView counterpartyParticipantId() {
         return counterpartyParticipantIdView.wrap(buffer, offset + COUNTERPARTY_PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
+     * Counterparty ID (blank for anonymous markets)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long counterpartyParticipantIdRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + COUNTERPARTY_PARTICIPANT_ID_OFFSET);
     }
 
     /**

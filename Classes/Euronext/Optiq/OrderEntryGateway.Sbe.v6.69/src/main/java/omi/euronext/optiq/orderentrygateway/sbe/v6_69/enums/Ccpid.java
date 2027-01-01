@@ -27,7 +27,7 @@ public enum Ccpid {
     /**
      * SIX_X_Clear
      */
-    SIXX_CLEAR((short) 5, "SIX_X_Clear"),
+    SIX_X_CLEAR((short) 5, "SIX_X_Clear"),
 
     /**
      * EuroCCP
@@ -92,7 +92,7 @@ public enum Ccpid {
             case 1 -> Optional.of(LCH_SA);
             case 2 -> Optional.of(BILATERAL_SETTLEMENT);
             case 3 -> Optional.of(LCH_LIMITED);
-            case 5 -> Optional.of(SIXX_CLEAR);
+            case 5 -> Optional.of(SIX_X_CLEAR);
             case 6 -> Optional.of(EURO_CCP);
             case 7 -> Optional.of(BILATERAL_GROSS_SETTLEMENT);
             case 9 -> Optional.of(EURONEXT_CLEARING);

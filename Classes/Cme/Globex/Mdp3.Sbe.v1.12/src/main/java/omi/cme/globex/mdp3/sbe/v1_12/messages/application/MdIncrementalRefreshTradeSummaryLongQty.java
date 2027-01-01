@@ -10,7 +10,7 @@ import java.util.stream.IntStream;
 import omi.cme.globex.mdp3.sbe.v1_12.fields.MatchEventIndicatorField;
 import omi.cme.globex.mdp3.sbe.v1_12.fields.TransactTimeField;
 import omi.cme.globex.mdp3.sbe.v1_12.structs.IncrementalRefreshTradeSummaryLongGroups;
-import omi.cme.globex.mdp3.sbe.v1_12.structs.IncrementalRefreshTradeSummaryLongOrderIdGroups;
+import omi.cme.globex.mdp3.sbe.v1_12.structs.IncrementalRefreshTradeSummaryOrderIdGroups;
 import omi.cme.globex.mdp3.sbe.v1_12.types.Field;
 import omi.cme.globex.mdp3.sbe.v1_12.types.Message;
 import omi.cme.globex.mdp3.sbe.v1_12.types.PrintOptions;
@@ -50,7 +50,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
     /**
      * NoOrderIDEntries Block
      */
-    private final IncrementalRefreshTradeSummaryLongOrderIdGroups incrementalRefreshTradeSummaryLongOrderIdGroups = new IncrementalRefreshTradeSummaryLongOrderIdGroups();
+    private final IncrementalRefreshTradeSummaryOrderIdGroups incrementalRefreshTradeSummaryOrderIdGroups = new IncrementalRefreshTradeSummaryOrderIdGroups();
 
     /**
      * This message's fields, in wire order.
@@ -91,10 +91,10 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
     /**
      * NoOrderIDEntries Block
      *
-     * @return the IncrementalRefreshTradeSummaryLongOrderIdGroups record
+     * @return the IncrementalRefreshTradeSummaryOrderIdGroups record
      */
-    public IncrementalRefreshTradeSummaryLongOrderIdGroups incrementalRefreshTradeSummaryLongOrderIdGroups() {
-        return incrementalRefreshTradeSummaryLongOrderIdGroups;
+    public IncrementalRefreshTradeSummaryOrderIdGroups incrementalRefreshTradeSummaryOrderIdGroups() {
+        return incrementalRefreshTradeSummaryOrderIdGroups;
     }
 
     @Override
@@ -104,7 +104,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + incrementalRefreshTradeSummaryLongGroups.byteLength() - IncrementalRefreshTradeSummaryLongGroups.MINIMUM_BYTE_LENGTH + incrementalRefreshTradeSummaryLongOrderIdGroups.byteLength() - IncrementalRefreshTradeSummaryLongOrderIdGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + incrementalRefreshTradeSummaryLongGroups.byteLength() - IncrementalRefreshTradeSummaryLongGroups.MINIMUM_BYTE_LENGTH + incrementalRefreshTradeSummaryOrderIdGroups.byteLength() - IncrementalRefreshTradeSummaryOrderIdGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -134,7 +134,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         runs.add(cursor).add(2);
         cursor += 2;
         cursor = incrementalRefreshTradeSummaryLongGroups.padding(runs, cursor);
-        cursor = incrementalRefreshTradeSummaryLongOrderIdGroups.padding(runs, cursor);
+        cursor = incrementalRefreshTradeSummaryOrderIdGroups.padding(runs, cursor);
         return cursor;
     }
 
@@ -180,10 +180,10 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         if (end - cursor < 8) {
             return false;
         }
-        if (!incrementalRefreshTradeSummaryLongOrderIdGroups.parseFrom(data, cursor, end)) {
+        if (!incrementalRefreshTradeSummaryOrderIdGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += incrementalRefreshTradeSummaryLongOrderIdGroups.byteLength();
+        cursor += incrementalRefreshTradeSummaryOrderIdGroups.byteLength();
 
         return cursor <= end;
     }
@@ -201,7 +201,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         }
         cursor += 2;
         cursor = incrementalRefreshTradeSummaryLongGroups.encode(data, cursor);
-        cursor = incrementalRefreshTradeSummaryLongOrderIdGroups.encode(data, cursor);
+        cursor = incrementalRefreshTradeSummaryOrderIdGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -218,7 +218,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
             field.reset();
         }
         incrementalRefreshTradeSummaryLongGroups.clear();
-        incrementalRefreshTradeSummaryLongOrderIdGroups.clear();
+        incrementalRefreshTradeSummaryOrderIdGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -241,7 +241,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         if (!incrementalRefreshTradeSummaryLongGroups.isRecognized()) {
             return false;
         }
-        return incrementalRefreshTradeSummaryLongOrderIdGroups.isRecognized();
+        return incrementalRefreshTradeSummaryOrderIdGroups.isRecognized();
     }
 
     @Override
@@ -257,7 +257,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         if (!incrementalRefreshTradeSummaryLongGroups.isValid()) {
             return false;
         }
-        if (!incrementalRefreshTradeSummaryLongOrderIdGroups.isValid()) {
+        if (!incrementalRefreshTradeSummaryOrderIdGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -292,8 +292,8 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         if (!incrementalRefreshTradeSummaryLongGroups.isDecoded()) {
             return incrementalRefreshTradeSummaryLongGroups.failedAt();
         }
-        if (!incrementalRefreshTradeSummaryLongOrderIdGroups.isDecoded()) {
-            return incrementalRefreshTradeSummaryLongOrderIdGroups.failedAt();
+        if (!incrementalRefreshTradeSummaryOrderIdGroups.isDecoded()) {
+            return incrementalRefreshTradeSummaryOrderIdGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -324,7 +324,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
             }
         }
         changed.addAll(incrementalRefreshTradeSummaryLongGroups.diffFields(message.incrementalRefreshTradeSummaryLongGroups));
-        changed.addAll(incrementalRefreshTradeSummaryLongOrderIdGroups.diffFields(message.incrementalRefreshTradeSummaryLongOrderIdGroups));
+        changed.addAll(incrementalRefreshTradeSummaryOrderIdGroups.diffFields(message.incrementalRefreshTradeSummaryOrderIdGroups));
         return changed;
     }
 
@@ -361,7 +361,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
             builder.append(", ");
             incrementalRefreshTradeSummaryLongGroups.toFormattedString(builder, options);
             builder.append(", ");
-            incrementalRefreshTradeSummaryLongOrderIdGroups.toFormattedString(builder, options);
+            incrementalRefreshTradeSummaryOrderIdGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -374,7 +374,7 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
             builder.append(System.lineSeparator());
         }
         incrementalRefreshTradeSummaryLongGroups.toFormattedString(builder, nested);
-        incrementalRefreshTradeSummaryLongOrderIdGroups.toFormattedString(builder, nested);
+        incrementalRefreshTradeSummaryOrderIdGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -390,11 +390,11 @@ public final class MdIncrementalRefreshTradeSummaryLongQty implements Message {
         if (!(other instanceof MdIncrementalRefreshTradeSummaryLongQty message)) {
             return false;
         }
-        return fields.equals(message.fields) && incrementalRefreshTradeSummaryLongGroups.equals(message.incrementalRefreshTradeSummaryLongGroups) && incrementalRefreshTradeSummaryLongOrderIdGroups.equals(message.incrementalRefreshTradeSummaryLongOrderIdGroups);
+        return fields.equals(message.fields) && incrementalRefreshTradeSummaryLongGroups.equals(message.incrementalRefreshTradeSummaryLongGroups) && incrementalRefreshTradeSummaryOrderIdGroups.equals(message.incrementalRefreshTradeSummaryOrderIdGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, incrementalRefreshTradeSummaryLongGroups, incrementalRefreshTradeSummaryLongOrderIdGroups);
+        return Objects.hash(fields, incrementalRefreshTradeSummaryLongGroups, incrementalRefreshTradeSummaryOrderIdGroups);
     }
 }

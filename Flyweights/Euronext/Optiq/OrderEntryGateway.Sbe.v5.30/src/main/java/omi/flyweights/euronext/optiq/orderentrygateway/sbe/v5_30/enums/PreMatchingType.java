@@ -10,32 +10,32 @@ public enum PreMatchingType {
     /**
      * Not_prematched
      */
-    NOTPREMATCHED((short) 1),
+    NOT_PREMATCHED((short) 1),
 
     /**
      * Prematched_for_the_next_fixing
      */
-    PREMATCHEDFORTHENEXTFIXING((short) 2),
+    PREMATCHED_FOR_THE_NEXT_FIXING((short) 2),
 
     /**
      * Prematched_for_the_second_next_fixing
      */
-    PREMATCHEDFORTHESECONDNEXTFIXING((short) 3),
+    PREMATCHED_FOR_THE_SECOND_NEXT_FIXING((short) 3),
 
     /**
      * Prematched_for_the_third_next_fixing
      */
-    PREMATCHEDFORTHETHIRDNEXTFIXING((short) 4),
+    PREMATCHED_FOR_THE_THIRD_NEXT_FIXING((short) 4),
 
     /**
      * Prematched_for_the_fourth_next_fixing
      */
-    PREMATCHEDFORTHEFOURTHNEXTFIXING((short) 5),
+    PREMATCHED_FOR_THE_FOURTH_NEXT_FIXING((short) 5),
 
     /**
      * Prematched_for_the_fifth_next_fixing
      */
-    PREMATCHEDFORTHEFIFTHNEXTFIXING((short) 6),
+    PREMATCHED_FOR_THE_FIFTH_NEXT_FIXING((short) 6),
 
     /**
      * preMatchingType

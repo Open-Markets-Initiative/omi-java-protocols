@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_2.enums;
 import java.util.Optional;
 
 /**
- * Defines the time during which an order is eligible for execution.
+ * Time during which an order is eligible for execution.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -163,6 +163,18 @@ public final class DacTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * FLEX Instrument ID right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long flexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Auction price. Price will be zero for Auction Type = B and F. Price will be included for Auction Type = S.
      *
      * @return the raw integer, the value times ten to the power of SIGNED_PRICE_LONG_DECIMALS

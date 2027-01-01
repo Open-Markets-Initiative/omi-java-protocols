@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_9.enums;
 
 /**
- * Defines the type of peg.
+ * Type of peg.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

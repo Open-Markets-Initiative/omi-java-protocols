@@ -117,7 +117,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL(0x80L, "Book-or-Cancel quote type"),
+    BOOK_OR_CANCEL(0x80L, "Book-or-Cancel quote type"),
 
     /**
      * Instrument state does not allow processing
@@ -127,22 +127,22 @@ public enum QuoteEntryRejectReason {
     /**
      * Trading indication running for trader
      */
-    TRADINGINDICATIONRUNNINGFORTRADER(0x8FL, "Trading indication running for trader"),
+    TRADING_INDICATION_RUNNING_FOR_TRADER(0x8FL, "Trading indication running for trader"),
 
     /**
      * On-Book trading disabled for instrument type
      */
-    ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
+    ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
 
     /**
      * Liquidity provider protection bid side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
 
     /**
      * Liquidity provider protection ask side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
 
     /**
      * No Value
@@ -247,22 +247,22 @@ public enum QuoteEntryRejectReason {
             return Optional.of(INVALID_QUOTE_SPREAD);
         }
         if (wire == 128L) {
-            return Optional.of(BOOKOR_CANCEL);
+            return Optional.of(BOOK_OR_CANCEL);
         }
         if (wire == 131L) {
             return Optional.of(CANT_PROC_IN_CURR_INSTR_STATE);
         }
         if (wire == 143L) {
-            return Optional.of(TRADINGINDICATIONRUNNINGFORTRADER);
+            return Optional.of(TRADING_INDICATION_RUNNING_FOR_TRADER);
         }
         if (wire == 144L) {
-            return Optional.of(ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE);
+            return Optional.of(ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE);
         }
         if (wire == 147L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED);
         }
         if (wire == 148L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED);
         }
         if (wire == 4294967295L) {
             return Optional.of(NO_VALUE);

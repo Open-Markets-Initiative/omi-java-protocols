@@ -40,9 +40,9 @@ public enum TradeCondition4 {
     ODD_LOT_TRADE('I', "Odd Lot Trade"),
 
     /**
-     * Rule 127 (NYSE only) or Rule 155 (NYSE American Only)
+     * Rule 127 (NYSE only) or Rule 155 (NYSE MKT Only)
      */
-    RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_AMERICAN_ONLY('K', "Rule 127 (NYSE only) or Rule 155 (NYSE American Only)"),
+    RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_MKT_ONLY('K', "Rule 127 (NYSE only) or Rule 155 (NYSE MKT Only)"),
 
     /**
      * Official Closing Price
@@ -110,7 +110,7 @@ public enum TradeCondition4 {
             case 'E' -> Optional.of(AUTOMATIC_EXECUTION);
             case 'H' -> Optional.of(PRICE_VARIATION_TRADE);
             case 'I' -> Optional.of(ODD_LOT_TRADE);
-            case 'K' -> Optional.of(RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_AMERICAN_ONLY);
+            case 'K' -> Optional.of(RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_MKT_ONLY);
             case 'M' -> Optional.of(OFFICIAL_CLOSING_PRICE);
             case 'P' -> Optional.of(PRIOR_REFERENCE_PRICE);
             case 'Q' -> Optional.of(OFFICIAL_OPEN_PRICE);

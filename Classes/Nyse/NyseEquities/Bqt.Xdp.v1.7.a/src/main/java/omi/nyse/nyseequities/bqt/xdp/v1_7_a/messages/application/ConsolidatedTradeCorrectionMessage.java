@@ -18,6 +18,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition2Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition3Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition4Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeIdField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeThroughExemptField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.VolumeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -33,7 +34,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 38;
+    public static final int BYTE_LENGTH = 39;
 
     /**
      * This message's declared name.
@@ -66,12 +67,12 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     private final OriginalTradeIdField originalTradeId = new OriginalTradeIdField();
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      */
     private final TradeIdField tradeId = new TradeIdField();
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      */
     private final PriceField price = new PriceField();
 
@@ -101,6 +102,11 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     private final TradeCondition4Field tradeCondition4 = new TradeCondition4Field();
 
     /**
+     * Trade Through Exempt
+     */
+    private final TradeThroughExemptField tradeThroughExempt = new TradeThroughExemptField();
+
+    /**
      * ID of the Originating Market
      */
     private final MarketIdField marketId = new MarketIdField();
@@ -108,7 +114,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, originalTradeId, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, marketId);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, originalTradeId, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, tradeThroughExempt, marketId);
 
     private byte[] buffer;
 
@@ -160,7 +166,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     }
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      *
      * @return the TradeId field
      */
@@ -169,7 +175,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     }
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      *
      * @return the Price field
      */
@@ -220,6 +226,15 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
      */
     public TradeCondition4Field tradeCondition4() {
         return tradeCondition4;
+    }
+
+    /**
+     * Trade Through Exempt
+     *
+     * @return the TradeThroughExempt field
+     */
+    public TradeThroughExemptField tradeThroughExempt() {
+        return tradeThroughExempt;
     }
 
     /**
@@ -326,6 +341,10 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
             return false;
         }
         cursor += TradeCondition4Field.BYTE_LENGTH;
+        if (!tradeThroughExempt.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TradeThroughExemptField.BYTE_LENGTH;
         return marketId.parse(data, cursor);
     }
 
@@ -345,6 +364,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
         cursor = tradeCondition2.encode(data, cursor);
         cursor = tradeCondition3.encode(data, cursor);
         cursor = tradeCondition4.encode(data, cursor);
+        cursor = tradeThroughExempt.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
         return cursor;
     }
@@ -438,6 +458,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
             case "TradeCondition2" -> Optional.of(tradeCondition2);
             case "TradeCondition3" -> Optional.of(tradeCondition3);
             case "TradeCondition4" -> Optional.of(tradeCondition4);
+            case "TradeThroughExempt" -> Optional.of(tradeThroughExempt);
             case "MarketId" -> Optional.of(marketId);
             default -> Optional.empty();
         };

@@ -32,7 +32,7 @@ public enum MatchSubType {
     /**
      * Trade-at-Close
      */
-    TRADEATCLOSE((short) 5, "Trade-at-Close"),
+    TRADE_AT_CLOSE((short) 5, "Trade-at-Close"),
 
     /**
      * No Value
@@ -78,7 +78,7 @@ public enum MatchSubType {
             case 2 -> Optional.of(CLOSING_AUCTION);
             case 3 -> Optional.of(INTRADAY_AUCTION);
             case 4 -> Optional.of(CIRCUIT_BREAKER_AUCTION);
-            case 5 -> Optional.of(TRADEATCLOSE);
+            case 5 -> Optional.of(TRADE_AT_CLOSE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

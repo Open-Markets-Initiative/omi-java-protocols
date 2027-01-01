@@ -10,12 +10,12 @@ public enum OwnershipIndicator {
     /**
      * Do not change ownership
      */
-    NO_CHANGEOF_OWNERSHIP((short) 0),
+    NO_CHANGE_OF_OWNERSHIP((short) 0),
 
     /**
      * Change ownership to executing party (User ID)
      */
-    CHANGETO_EXECUTING_TRADER((short) 1),
+    CHANGE_TO_EXECUTING_TRADER((short) 1),
 
     /**
      * No Value

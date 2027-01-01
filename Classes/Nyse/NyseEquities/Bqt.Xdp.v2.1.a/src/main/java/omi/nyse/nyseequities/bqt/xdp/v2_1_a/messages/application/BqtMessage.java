@@ -49,7 +49,7 @@ public final class BqtMessage implements Message {
     private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
-     * The Ask price
+     * The Ask price. Use the Price scale from the symbol mapping index.
      */
     private final AskPriceField askPrice = new AskPriceField();
 
@@ -59,7 +59,7 @@ public final class BqtMessage implements Message {
     private final AskVolumeField askVolume = new AskVolumeField();
 
     /**
-     * The Bid price
+     * The Bid price. Use the Price scale from the symbol mapping index.
      */
     private final BidPriceField bidPrice = new BidPriceField();
 
@@ -121,7 +121,7 @@ public final class BqtMessage implements Message {
     }
 
     /**
-     * The Ask price
+     * The Ask price. Use the Price scale from the symbol mapping index.
      *
      * @return the AskPrice field
      */
@@ -139,7 +139,7 @@ public final class BqtMessage implements Message {
     }
 
     /**
-     * The Bid price
+     * The Bid price. Use the Price scale from the symbol mapping index.
      *
      * @return the BidPrice field
      */

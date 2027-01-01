@@ -22,22 +22,22 @@ public enum LogOutReasonCode {
     /**
      * Too_many_unknown_messages
      */
-    TOOMANYUNKNOWNMESSAGES((short) 2, "Too_many_unknown_messages"),
+    TOO_MANY_UNKNOWN_MESSAGES((short) 2, "Too_many_unknown_messages"),
 
     /**
      * Excessive_Number_of_Messages
      */
-    EXCESSIVE_NUMBEROF_MESSAGES((short) 3, "Excessive_Number_of_Messages"),
+    EXCESSIVE_NUMBER_OF_MESSAGES((short) 3, "Excessive_Number_of_Messages"),
 
     /**
      * Excessive_Amount_of_Data_in_Bytes
      */
-    EXCESSIVE_AMOUNTOF_DATAIN_BYTES((short) 4, "Excessive_Amount_of_Data_in_Bytes"),
+    EXCESSIVE_AMOUNT_OF_DATA_IN_BYTES((short) 4, "Excessive_Amount_of_Data_in_Bytes"),
 
     /**
      * Excessive_Number_of_Messages_Amount_of_Data_in_Bytes
      */
-    EXCESSIVE_NUMBEROF_MESSAGES_AMOUNTOF_DATAIN_BYTES((short) 5, "Excessive_Number_of_Messages_Amount_of_Data_in_Bytes");
+    EXCESSIVE_NUMBER_OF_MESSAGES_AMOUNT_OF_DATA_IN_BYTES((short) 5, "Excessive_Number_of_Messages_Amount_of_Data_in_Bytes");
 
     private final short wire;
 
@@ -76,10 +76,10 @@ public enum LogOutReasonCode {
         return switch (wire) {
             case 0 -> Optional.of(REGULAR_LOGOUT);
             case 1 -> Optional.of(END_OF_DAY);
-            case 2 -> Optional.of(TOOMANYUNKNOWNMESSAGES);
-            case 3 -> Optional.of(EXCESSIVE_NUMBEROF_MESSAGES);
-            case 4 -> Optional.of(EXCESSIVE_AMOUNTOF_DATAIN_BYTES);
-            case 5 -> Optional.of(EXCESSIVE_NUMBEROF_MESSAGES_AMOUNTOF_DATAIN_BYTES);
+            case 2 -> Optional.of(TOO_MANY_UNKNOWN_MESSAGES);
+            case 3 -> Optional.of(EXCESSIVE_NUMBER_OF_MESSAGES);
+            case 4 -> Optional.of(EXCESSIVE_AMOUNT_OF_DATA_IN_BYTES);
+            case 5 -> Optional.of(EXCESSIVE_NUMBER_OF_MESSAGES_AMOUNT_OF_DATA_IN_BYTES);
             default -> Optional.empty();
         };
     }

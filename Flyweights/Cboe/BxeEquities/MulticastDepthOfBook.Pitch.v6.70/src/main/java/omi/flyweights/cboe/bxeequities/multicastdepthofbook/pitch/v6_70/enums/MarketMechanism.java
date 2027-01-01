@@ -38,9 +38,9 @@ public enum MarketMechanism {
     REQUEST_FOR_QUOTES('6'),
 
     /**
-     * Any Other Including Hybrid
+     * Any Other Including Hybrid Original Esma Definition
      */
-    ANY_OTHER_INCLUDING_HYBRID('7'),
+    ANY_OTHER_INCLUDING_HYBRID_ORIGINAL_ESMA_DEFINITION('7'),
 
     /**
      * Hybrid System Revised Esma Definition

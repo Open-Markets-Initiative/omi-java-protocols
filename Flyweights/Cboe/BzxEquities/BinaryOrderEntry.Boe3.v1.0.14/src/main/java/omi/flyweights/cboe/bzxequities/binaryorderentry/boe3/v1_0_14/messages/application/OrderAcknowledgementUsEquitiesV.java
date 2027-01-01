@@ -233,6 +233,18 @@ public final class OrderAcknowledgementUsEquitiesV extends Flyweight implements 
     }
 
     /**
+     * Entire Cboe format
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * MPID that will clear the trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -241,6 +253,18 @@ public final class OrderAcknowledgementUsEquitiesV extends Flyweight implements 
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

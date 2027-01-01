@@ -54,11 +54,11 @@ public final class PurgeOrderBitfield1Field extends Field {
     }
 
     /**
-     * Purge Order Bitfield 1 Reserved 2
+     * Purge Order Bitfield 1 Mass Cancel Lockout
      *
      * @return bit 1 of the container
      */
-    public boolean purgeOrderBitfield1Reserved2() {
+    public boolean purgeOrderBitfield1MassCancelLockout() {
         return ((value >>> 1) & 1L) != 0L;
     }
 
@@ -90,11 +90,11 @@ public final class PurgeOrderBitfield1Field extends Field {
     }
 
     /**
-     * Purge Order Bitfield 1 Reserved 32
+     * Purge Order Bitfield 1 Routing Firm Id
      *
      * @return bit 5 of the container
      */
-    public boolean purgeOrderBitfield1Reserved32() {
+    public boolean purgeOrderBitfield1RoutingFirmId() {
         return ((value >>> 5) & 1L) != 0L;
     }
 

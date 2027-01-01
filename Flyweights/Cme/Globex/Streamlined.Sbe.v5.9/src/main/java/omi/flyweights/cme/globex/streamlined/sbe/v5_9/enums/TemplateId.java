@@ -35,7 +35,7 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_340(340),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_ORIGINAL(340),
 
     /**
      * QuoteRequest
@@ -55,22 +55,22 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_349(349),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_LEGACY(349),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_351(351),
+    MD_INCREMENTAL_REFRESH_ERIS_ORIGINAL(351),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_353(353),
+    MD_INCREMENTAL_REFRESH_ERIS(353),
 
     /**
      * MDIncrementalRefreshOTC
      */
-    MD_INCREMENTAL_REFRESH_OT_C356(356),
+    MD_INCREMENTAL_REFRESH_OTC_ORIGINAL(356),
 
     /**
      * MDInstrumentDefinitionEris
@@ -80,12 +80,12 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_365(365),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS(365),
 
     /**
      * MDIncrementalRefreshOTC
      */
-    MD_INCREMENTAL_REFRESH_OT_C366(366);
+    MD_INCREMENTAL_REFRESH_OTC(366);
 
     private static final TemplateId[] VALUES = values();
 

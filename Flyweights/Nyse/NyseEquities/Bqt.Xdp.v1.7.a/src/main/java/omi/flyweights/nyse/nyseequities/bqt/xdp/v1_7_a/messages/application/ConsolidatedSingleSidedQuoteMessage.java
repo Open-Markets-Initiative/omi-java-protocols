@@ -2,7 +2,6 @@ package omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application;
 
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketId;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.QuoteCondition;
-import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.RpiIndicator;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.Side;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Codec;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Flyweight;
@@ -61,9 +60,9 @@ public final class ConsolidatedSingleSidedQuoteMessage extends Flyweight impleme
     public static final int QUOTE_CONDITION_OFFSET = 17;
 
     /**
-     * Where {@link #rpiIndicator()} starts, from the message's start.
+     * Where {@link #retailPricingIndicator()} starts, from the message's start.
      */
-    public static final int RPI_INDICATOR_OFFSET = 18;
+    public static final int RETAIL_PRICING_INDICATOR_OFFSET = 18;
 
     /**
      * Where {@link #marketId()} starts, from the message's start.
@@ -123,7 +122,7 @@ public final class ConsolidatedSingleSidedQuoteMessage extends Flyweight impleme
     }
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      *
      * @return the value
      */
@@ -159,21 +158,39 @@ public final class ConsolidatedSingleSidedQuoteMessage extends Flyweight impleme
     }
 
     /**
-     * Retail Pricing Indicator value
+     * Retail Pricing Indicator
      *
-     * @return the value, or null when the protocol declares none for {@link #rpiIndicatorRaw()}
+     * @return the whole container; prefer the named bit accessors
      */
-    public RpiIndicator rpiIndicator() {
-        return RpiIndicator.get(rpiIndicatorRaw());
+    public byte retailPricingIndicator() {
+        return buffer.getByte(offset + RETAIL_PRICING_INDICATOR_OFFSET);
     }
 
     /**
-     * Retail Pricing Indicator value
+     * Retail Interest on the Bid side
      *
-     * @return the value as it was sent
+     * @return bit 0 of {@link #retailPricingIndicator()}
      */
-    public char rpiIndicatorRaw() {
-        return (char) (buffer.getByte(offset + RPI_INDICATOR_OFFSET) & 0xFF);
+    public boolean retailPricingIndicatorRetailInterestOnTheBidSide() {
+        return (retailPricingIndicator() & 1L) != 0L;
+    }
+
+    /**
+     * Retail Interest on the Ask side
+     *
+     * @return bit 1 of {@link #retailPricingIndicator()}
+     */
+    public boolean retailPricingIndicatorRetailInterestOnTheAskSide() {
+        return ((retailPricingIndicator() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved
+     *
+     * @return bits 2 through 7 of {@link #retailPricingIndicator()}
+     */
+    public int retailPricingIndicatorReserved() {
+        return (int) ((retailPricingIndicator() >>> 2) & 0x3FL);
     }
 
     /**
@@ -215,13 +232,7 @@ public final class ConsolidatedSingleSidedQuoteMessage extends Flyweight impleme
         else {
             builder.append(", quoteCondition=").append(quoteCondition.name());
         }
-        RpiIndicator rpiIndicator = rpiIndicator();
-        if (rpiIndicator == null) {
-            builder.append(", rpiIndicator=").append(rpiIndicatorRaw());
-        }
-        else {
-            builder.append(", rpiIndicator=").append(rpiIndicator.name());
-        }
+        builder.append(", retailPricingIndicator=").append(retailPricingIndicator());
         MarketId marketId = marketId();
         if (marketId == null) {
             builder.append(", marketId=").append(marketIdRaw());

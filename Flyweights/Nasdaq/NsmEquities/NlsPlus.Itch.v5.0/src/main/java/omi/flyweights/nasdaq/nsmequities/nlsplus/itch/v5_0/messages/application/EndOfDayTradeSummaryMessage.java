@@ -126,6 +126,18 @@ public final class EndOfDayTradeSummaryMessage extends Flyweight implements Mess
     }
 
     /**
+     * Denotes the Nasdaq-assigned issue symbol of the security for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + ISSUE_SYMBOL_OFFSET);
+    }
+
+    /**
      * The highest price of any high/low eligible transaction on Tapes A, B or C received on the trading day.
      *
      * @return the raw integer, the value times ten to the power of CONSOLIDATED_HIGH_PRICE_DECIMALS

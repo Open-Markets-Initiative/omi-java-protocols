@@ -89,6 +89,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix NASDAQ Single Book stock symbol convention information.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Trading State
      *
      * @return the value, or null when the protocol declares none for {@link #tradingStateRaw()}
@@ -115,6 +127,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Trading Action reason.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

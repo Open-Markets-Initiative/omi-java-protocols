@@ -316,6 +316,18 @@ public final class TradeTickerMessage extends Flyweight implements Message {
     }
 
     /**
+     * Corporate action codes. May be null filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boqListRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + BOQ_LIST_OFFSET);
+    }
+
+    /**
      * Participant ID of participant on Buy side if public. Null otherwise.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -324,6 +336,18 @@ public final class TradeTickerMessage extends Flyweight implements Message {
      */
     public TextView participantIdBuy() {
         return participantIdBuyView.wrap(buffer, offset + PARTICIPANT_ID_BUY_OFFSET);
+    }
+
+    /**
+     * Participant ID of participant on Buy side if public. Null otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdBuyRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTICIPANT_ID_BUY_OFFSET);
     }
 
     /**
@@ -344,6 +368,18 @@ public final class TradeTickerMessage extends Flyweight implements Message {
      */
     public TextView participantIdSell() {
         return participantIdSellView.wrap(buffer, offset + PARTICIPANT_ID_SELL_OFFSET);
+    }
+
+    /**
+     * Participant ID of participant on Sell side if public. Null otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdSellRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTICIPANT_ID_SELL_OFFSET);
     }
 
     /**

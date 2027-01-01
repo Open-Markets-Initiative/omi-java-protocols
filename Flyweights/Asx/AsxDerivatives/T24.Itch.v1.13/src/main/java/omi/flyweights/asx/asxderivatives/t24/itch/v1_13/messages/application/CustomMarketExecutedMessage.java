@@ -69,11 +69,6 @@ public final class CustomMarketExecutedMessage extends Flyweight implements Mess
     public static final int TRADE_PRICE_OFFSET = 27;
 
     /**
-     * The decimal places of {@link #tradePrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int TRADE_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #tradedContractNumber()} starts, from the message's start.
      */
     public static final int TRADED_CONTRACT_NUMBER_OFFSET = 31;
@@ -179,7 +174,7 @@ public final class CustomMarketExecutedMessage extends Flyweight implements Mess
     /**
      * Price of Trade.
      *
-     * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS
+     * @return the value
      */
     public int tradePrice() {
         return Codec.getIntBE(buffer, offset + TRADE_PRICE_OFFSET);

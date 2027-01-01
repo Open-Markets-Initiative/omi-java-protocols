@@ -20,7 +20,12 @@ public enum ImbalanceSide {
     /**
      * No Imbalance
      */
-    NO_IMBALANCE(' ');
+    NO_IMBALANCE(' '),
+
+    /**
+     * NULL (0x00), NYSE Arca does not populate the field
+     */
+    NO_VALUE('0');
 
     private static final ImbalanceSide[] BY_WIRE = new ImbalanceSide[256];
 

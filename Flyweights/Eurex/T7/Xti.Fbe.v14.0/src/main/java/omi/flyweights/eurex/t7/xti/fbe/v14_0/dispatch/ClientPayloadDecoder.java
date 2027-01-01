@@ -8,8 +8,10 @@ import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.DeleteOrderSin
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.DeleteTesTradeRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.EnterTesTradeRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.InquireEnrichmentRuleIdListRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.InquirePreTradeRiskLimitsRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.InquireSessionListRequest;
+import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.InquireUserRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.IssuerSecurityStateChangeRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.LogonRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.LogonRequestEncrypted;
@@ -28,6 +30,7 @@ import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.OtcUploadReque
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.PingRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.PreTradeRiskLimitsDefinitionRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.QuoteActivationRequest;
+import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.RetransmitMeMessageRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.RetransmitRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.ReverseTesTradeRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v14_0.messages.application.RfqRequest;
@@ -74,9 +77,13 @@ public final class ClientPayloadDecoder {
 
     private final Heartbeat heartbeat = new Heartbeat();
 
+    private final InquireEnrichmentRuleIdListRequest inquireEnrichmentRuleIdListRequest = new InquireEnrichmentRuleIdListRequest();
+
     private final InquirePreTradeRiskLimitsRequest inquirePreTradeRiskLimitsRequest = new InquirePreTradeRiskLimitsRequest();
 
     private final InquireSessionListRequest inquireSessionListRequest = new InquireSessionListRequest();
+
+    private final InquireUserRequest inquireUserRequest = new InquireUserRequest();
 
     private final IssuerSecurityStateChangeRequest issuerSecurityStateChangeRequest = new IssuerSecurityStateChangeRequest();
 
@@ -115,6 +122,8 @@ public final class ClientPayloadDecoder {
     private final QuoteActivationRequest quoteActivationRequest = new QuoteActivationRequest();
 
     private final RfqRequest rfqRequest = new RfqRequest();
+
+    private final RetransmitMeMessageRequest retransmitMeMessageRequest = new RetransmitMeMessageRequest();
 
     private final RetransmitRequest retransmitRequest = new RetransmitRequest();
 
@@ -201,6 +210,10 @@ public final class ClientPayloadDecoder {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
         }
+        if (templateId == 10040L) {
+            inquireEnrichmentRuleIdListRequest.wrap(buffer, offset, end);
+            return inquireEnrichmentRuleIdListRequest;
+        }
         if (templateId == 10311L) {
             inquirePreTradeRiskLimitsRequest.wrap(buffer, offset, end);
             return inquirePreTradeRiskLimitsRequest;
@@ -208,6 +221,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10035L) {
             inquireSessionListRequest.wrap(buffer, offset, end);
             return inquireSessionListRequest;
+        }
+        if (templateId == 10038L) {
+            inquireUserRequest.wrap(buffer, offset, end);
+            return inquireUserRequest;
         }
         if (templateId == 10314L) {
             issuerSecurityStateChangeRequest.wrap(buffer, offset, end);
@@ -284,6 +301,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10401L) {
             rfqRequest.wrap(buffer, offset, end);
             return rfqRequest;
+        }
+        if (templateId == 10026L) {
+            retransmitMeMessageRequest.wrap(buffer, offset, end);
+            return retransmitMeMessageRequest;
         }
         if (templateId == 10008L) {
             retransmitRequest.wrap(buffer, offset, end);

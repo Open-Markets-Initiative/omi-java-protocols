@@ -39,7 +39,7 @@ public final class InstrumentInfoMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #closePrice()}: its raw integer is the value times ten to this power.
      */
-    public static final int CLOSE_PRICE_DECIMALS = 6;
+    public static final int CLOSE_PRICE_DECIMALS = 8;
 
     /**
      * Where {@link #prevClosePrice()} starts, from the message's start.
@@ -49,7 +49,7 @@ public final class InstrumentInfoMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #prevClosePrice()}: its raw integer is the value times ten to this power.
      */
-    public static final int PREV_CLOSE_PRICE_DECIMALS = 6;
+    public static final int PREV_CLOSE_PRICE_DECIMALS = 8;
 
     /**
      * Where {@link #upperCktLimit()} starts, from the message's start.
@@ -59,7 +59,7 @@ public final class InstrumentInfoMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #upperCktLimit()}: its raw integer is the value times ten to this power.
      */
-    public static final int UPPER_CKT_LIMIT_DECIMALS = 6;
+    public static final int UPPER_CKT_LIMIT_DECIMALS = 8;
 
     /**
      * Where {@link #lowerCktLimit()} starts, from the message's start.
@@ -69,7 +69,7 @@ public final class InstrumentInfoMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #lowerCktLimit()}: its raw integer is the value times ten to this power.
      */
-    public static final int LOWER_CKT_LIMIT_DECIMALS = 6;
+    public static final int LOWER_CKT_LIMIT_DECIMALS = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

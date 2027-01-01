@@ -669,6 +669,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trading mode
      *
      * @return the value, or null when the protocol declares none for {@link #tradingSessionIdRaw()}
@@ -1049,6 +1061,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Broker Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerTraderRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BROKER_TRADER_OFFSET);
+    }
+
+    /**
      * Broker Text
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1262,6 +1286,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
      * Direct Electronic Access indicator
      *
      * @return the value, or null when the protocol declares none for {@link #deaFlagRaw()}
@@ -1324,6 +1360,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
      */
     public TextView accountMember() {
         return accountMemberView.wrap(buffer, offset + ACCOUNT_MEMBER_OFFSET);
+    }
+
+    /**
+     * Account Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + ACCOUNT_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1392,6 +1440,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberRaw() {
+        return (Codec.getIntBE(buffer, offset + MEMBER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1400,6 +1460,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
      */
     public TextView trader() {
         return traderView.wrap(buffer, offset + TRADER_OFFSET);
+    }
+
+    /**
+     * Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADER_OFFSET);
     }
 
     /**
@@ -1632,6 +1704,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long account2Raw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_2_OFFSET);
+    }
+
+    /**
      * Direct Electronic Access indicator
      *
      * @return the value, or null when the protocol declares none for {@link #deaFlag2Raw()}
@@ -1694,6 +1778,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
      */
     public TextView accountMember2() {
         return accountMember2View.wrap(buffer, offset + ACCOUNT_MEMBER_2_OFFSET);
+    }
+
+    /**
+     * Account Member 2
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountMember2Raw() {
+        return (Codec.getIntBE(buffer, offset + ACCOUNT_MEMBER_2_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1762,6 +1858,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
     }
 
     /**
+     * Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long member2Raw() {
+        return (Codec.getIntBE(buffer, offset + MEMBER_2_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1770,6 +1878,18 @@ public final class TradeTradeAmendmentOrCancellation2LegsPrivateInformationMessa
      */
     public TextView trader2() {
         return trader2View.wrap(buffer, offset + TRADER_2_OFFSET);
+    }
+
+    /**
+     * Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long trader2Raw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADER_2_OFFSET);
     }
 
     /**

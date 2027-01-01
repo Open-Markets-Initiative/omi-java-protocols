@@ -156,6 +156,18 @@ public final class OrderCancelReplaceRequestMessage extends Flyweight implements
     }
 
     /**
+     * Cms symbol tradable instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Cms symbol suffix, additional information about the security such as preferred or warrants
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -164,6 +176,18 @@ public final class OrderCancelReplaceRequestMessage extends Flyweight implements
      */
     public TextView symbolSfx() {
         return symbolSfxView.wrap(buffer, offset + SYMBOL_SFX_OFFSET);
+    }
+
+    /**
+     * Cms symbol suffix, additional information about the security such as preferred or warrants
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolSfxRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SFX_OFFSET);
     }
 
     /**
@@ -250,6 +274,18 @@ public final class OrderCancelReplaceRequestMessage extends Flyweight implements
     }
 
     /**
+     * A link identifier clients assign for their own order tracking
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long linkIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LINK_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * For a short sell order, the broker Mpid the member borrows shares from; a port may be configured to require it
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -258,6 +294,18 @@ public final class OrderCancelReplaceRequestMessage extends Flyweight implements
      */
     public TextView locateBrokerOptional() {
         return locateBrokerOptionalView.wrap(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * For a short sell order, the broker Mpid the member borrows shares from; a port may be configured to require it
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

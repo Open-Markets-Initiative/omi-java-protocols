@@ -23,7 +23,7 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.DeliveryMonthField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.DeliveryYearFuturesField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExchangeIdField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.NetChangeSignField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ReasonField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.RootSymbolField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.VolumeField;
@@ -96,7 +96,7 @@ public final class FuturesSummaryMessage implements Message {
     /**
      * Previous day's outstanding number of contracts in the series Refer to Indicator Code
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Indicates the reason of the summary message
@@ -248,7 +248,7 @@ public final class FuturesSummaryMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -473,7 +473,7 @@ public final class FuturesSummaryMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         if (!reason.parse(data, cursor)) {
             return false;
         }

@@ -10,7 +10,7 @@ public enum SeriesMappingMessageType {
     /**
      * Series Mapping Message
      */
-    SERIES_MAPPING(' ');
+    SERIES_MAPPING('A');
 
     private static final SeriesMappingMessageType[] BY_WIRE = new SeriesMappingMessageType[256];
 

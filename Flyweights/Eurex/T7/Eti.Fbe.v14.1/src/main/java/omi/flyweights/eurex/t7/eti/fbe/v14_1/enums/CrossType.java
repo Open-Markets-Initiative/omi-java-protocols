@@ -15,7 +15,7 @@ public enum CrossType {
     /**
      * One sided cross - unfilled quantity remains active after crossing. Only applicable for CrossRequestType(28771) = 1(Cross Announcement)
      */
-    CROSSONESIDE((short) 3),
+    CROSS_ONE_SIDE((short) 3),
 
     /**
      * No Value

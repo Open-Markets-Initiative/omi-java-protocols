@@ -1,5 +1,6 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -64,6 +65,18 @@ public final class UserDisconnection extends Flyweight implements Message {
     }
 
     /**
+     * Identifies the User for a connection. The User ID must be referenced in the SOLA® configuration database.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userIdRaw() {
+        return Codec.getLongBE(buffer, offset + USER_ID_OFFSET);
+    }
+
+    /**
      * Identifies current session ID If set to blank spaces, this means the Participant wants to connect to the current session ID.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -72,6 +85,18 @@ public final class UserDisconnection extends Flyweight implements Message {
      */
     public TextView sessionId() {
         return sessionIdView.wrap(buffer, offset + SESSION_ID_OFFSET);
+    }
+
+    /**
+     * Identifies current session ID If set to blank spaces, this means the Participant wants to connect to the current session ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SESSION_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

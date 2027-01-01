@@ -8,62 +8,62 @@ package omi.flyweights.miax.miaxoptions.orderfeed.mach.v2_5_a.enums;
 public enum SesmPacketType {
 
     /**
-     * SesM sequenced data packet
+     * Sequenced data packet
      */
-    SEQUENCED_DATA_PACKET('s'),
+    SEQUENCED_DATA_PACKET('S'),
 
     /**
-     * SesM unsequenced data packet
+     * Unsequenced data packet
      */
     UNSEQUENCED_DATA_PACKET('U'),
 
     /**
-     * SesM Login Request
+     * Login request packet
      */
-    LOGIN_REQUEST('l'),
+    LOGIN_REQUEST('L'),
 
     /**
-     * SesM Login Response
+     * Login response packet
      */
-    LOGIN_RESPONSE('r'),
+    LOGIN_RESPONSE('R'),
 
     /**
-     * SesM Synchronization Complete
+     * Synchronization complete packet
      */
-    SYNCHRONIZATION_COMPLETE('c'),
+    SYNCHRONIZATION_COMPLETE('C'),
 
     /**
-     * SesM Retransmission Request
+     * Retransmission request packet
      */
-    RETRANSMISSION_REQUEST('a'),
+    RETRANSMISSION_REQUEST('A'),
 
     /**
-     * SesM Logout Request
+     * Logout request packet
      */
     LOGOUT_REQUEST('X'),
 
     /**
-     * SesM Logout Request
+     * GoodBye packet
      */
     GOODBYE_PACKET('G'),
 
     /**
-     * SesM Trading Session Update
+     * End of Session packet
      */
-    TRADING_SESSION_UPDATE('u'),
+    END_OF_SESSION('E'),
 
     /**
-     * SesM Server Heartbeat
+     * Server Heartbeat packet
      */
     SERVER_HEARTBEAT('0'),
 
     /**
-     * SesM Client Heartbeat
+     * Client Heartbeat packet
      */
     CLIENT_HEARTBEAT('1'),
 
     /**
-     * SesM Test Packet
+     * Test packet
      */
     TEST_PACKET('T');
 

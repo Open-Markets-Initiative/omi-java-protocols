@@ -2,6 +2,7 @@ package omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.messages.ses
 
 import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.groups.RequestedMatchingEngineEntry;
 import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.groups.RequestedMatchingEngineList;
+import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.types.Codec;
 import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.types.Flyweight;
 import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.types.Message;
 import omi.flyweights.miax.pearlequities.depthofmarket.mach.v1_3_b.types.TextView;
@@ -107,6 +108,18 @@ public final class LoginRequest extends Flyweight implements Message {
     }
 
     /**
+     * Protocol version
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long esesmVersionRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ESESM_VERSION_OFFSET);
+    }
+
+    /**
      * issued by MIAX during initial setup
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -115,6 +128,18 @@ public final class LoginRequest extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * issued by MIAX during initial setup
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**
@@ -129,6 +154,18 @@ public final class LoginRequest extends Flyweight implements Message {
     }
 
     /**
+     * ID issued by MIAX during initial setup
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long computerIdRaw() {
+        return Codec.getLongBE(buffer, offset + COMPUTER_ID_OFFSET);
+    }
+
+    /**
      * Miax Application Protocol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -137,6 +174,18 @@ public final class LoginRequest extends Flyweight implements Message {
      */
     public TextView applicationProtocol() {
         return applicationProtocolView.wrap(buffer, offset + APPLICATION_PROTOCOL_OFFSET);
+    }
+
+    /**
+     * Miax Application Protocol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applicationProtocolRaw() {
+        return Codec.getLongBE(buffer, offset + APPLICATION_PROTOCOL_OFFSET);
     }
 
     /**

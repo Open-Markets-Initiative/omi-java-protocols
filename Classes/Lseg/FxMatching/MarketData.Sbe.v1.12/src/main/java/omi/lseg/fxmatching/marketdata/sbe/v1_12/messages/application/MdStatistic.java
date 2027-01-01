@@ -12,8 +12,8 @@ import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.LastUpdateTimeField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.MdStatisticEndDateField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.MdStatisticStartDateField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SecurityIdField;
-import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.MDStatisticNoMDEntriesGroups;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.SettlDate;
+import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.StatisticGroups;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Field;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Message;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.PrintOptions;
@@ -68,7 +68,7 @@ public final class MdStatistic implements Message {
     /**
      * NoMDEntries Block
      */
-    private final MDStatisticNoMDEntriesGroups mDStatisticNoMDEntriesGroups = new MDStatisticNoMDEntriesGroups();
+    private final StatisticGroups statisticGroups = new StatisticGroups();
 
     /**
      * This message's fields, in wire order.
@@ -136,10 +136,10 @@ public final class MdStatistic implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the MDStatisticNoMDEntriesGroups record
+     * @return the StatisticGroups record
      */
-    public MDStatisticNoMDEntriesGroups mDStatisticNoMDEntriesGroups() {
-        return mDStatisticNoMDEntriesGroups;
+    public StatisticGroups statisticGroups() {
+        return statisticGroups;
     }
 
     @Override
@@ -149,7 +149,7 @@ public final class MdStatistic implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + mDStatisticNoMDEntriesGroups.byteLength() - MDStatisticNoMDEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + statisticGroups.byteLength() - StatisticGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -213,10 +213,10 @@ public final class MdStatistic implements Message {
             return false;
         }
         cursor += MdStatisticEndDateField.BYTE_LENGTH;
-        if (!mDStatisticNoMDEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!statisticGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += mDStatisticNoMDEntriesGroups.byteLength();
+        cursor += statisticGroups.byteLength();
 
         return cursor <= end;
     }
@@ -231,7 +231,7 @@ public final class MdStatistic implements Message {
         cursor = settlDate.encode(data, cursor);
         cursor = mdStatisticStartDate.encode(data, cursor);
         cursor = mdStatisticEndDate.encode(data, cursor);
-        cursor = mDStatisticNoMDEntriesGroups.encode(data, cursor);
+        cursor = statisticGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -248,7 +248,7 @@ public final class MdStatistic implements Message {
             field.reset();
         }
         settlDate.clear();
-        mDStatisticNoMDEntriesGroups.clear();
+        statisticGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -268,7 +268,7 @@ public final class MdStatistic implements Message {
                 return false;
             }
         }
-        return mDStatisticNoMDEntriesGroups.isRecognized();
+        return statisticGroups.isRecognized();
     }
 
     @Override
@@ -281,7 +281,7 @@ public final class MdStatistic implements Message {
                 return false;
             }
         }
-        if (!mDStatisticNoMDEntriesGroups.isValid()) {
+        if (!statisticGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -325,8 +325,8 @@ public final class MdStatistic implements Message {
         if (!mdStatisticEndDate.isDecoded()) {
             return Optional.of(mdStatisticEndDate);
         }
-        if (!mDStatisticNoMDEntriesGroups.isDecoded()) {
-            return mDStatisticNoMDEntriesGroups.failedAt();
+        if (!statisticGroups.isDecoded()) {
+            return statisticGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -359,7 +359,7 @@ public final class MdStatistic implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(mDStatisticNoMDEntriesGroups.diffFields(message.mDStatisticNoMDEntriesGroups));
+        changed.addAll(statisticGroups.diffFields(message.statisticGroups));
         return changed;
     }
 
@@ -394,7 +394,7 @@ public final class MdStatistic implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            mDStatisticNoMDEntriesGroups.toFormattedString(builder, options);
+            statisticGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -406,7 +406,7 @@ public final class MdStatistic implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        mDStatisticNoMDEntriesGroups.toFormattedString(builder, nested);
+        statisticGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -422,11 +422,11 @@ public final class MdStatistic implements Message {
         if (!(other instanceof MdStatistic message)) {
             return false;
         }
-        return fields.equals(message.fields) && mDStatisticNoMDEntriesGroups.equals(message.mDStatisticNoMDEntriesGroups);
+        return fields.equals(message.fields) && statisticGroups.equals(message.statisticGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, mDStatisticNoMDEntriesGroups);
+        return Objects.hash(fields, statisticGroups);
     }
 }

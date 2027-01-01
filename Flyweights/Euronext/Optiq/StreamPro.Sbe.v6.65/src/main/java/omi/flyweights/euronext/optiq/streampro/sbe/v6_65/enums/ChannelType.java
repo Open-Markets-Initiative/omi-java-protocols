@@ -10,47 +10,47 @@ public enum ChannelType {
     /**
      * Full_Order_Book_Order_Update_message
      */
-    FULL_ORDER_BOOK_ORDER_UPDATEMESSAGE((short) 1),
+    FULL_ORDER_BOOK_ORDER_UPDATE_MESSAGE((short) 1),
 
     /**
      * Full_Order_Book_Market_Update_message
      */
-    FULL_ORDER_BOOK_MARKET_UPDATEMESSAGE((short) 2),
+    FULL_ORDER_BOOK_MARKET_UPDATE_MESSAGE((short) 2),
 
     /**
      * Indices_and_referential_channel
      */
-    INDICESANDREFERENTIALCHANNEL((short) 3),
+    INDICES_AND_REFERENTIAL_CHANNEL((short) 3),
 
     /**
      * Trades_and_referential_channel
      */
-    TRADESANDREFERENTIALCHANNEL((short) 4),
+    TRADES_AND_REFERENTIAL_CHANNEL((short) 4),
 
     /**
      * Best_Bid_and_Best_Offer_channel
      */
-    BEST_BIDAND_BEST_OFFERCHANNEL((short) 5),
+    BEST_BID_AND_BEST_OFFER_CHANNEL((short) 5),
 
     /**
      * APA_SI_Quotes_channel
      */
-    APASI_QUOTESCHANNEL((short) 6),
+    APA_SI_QUOTES_CHANNEL((short) 6),
 
     /**
      * APA_Trade_Publication_channel
      */
-    APA_TRADE_PUBLICATIONCHANNEL((short) 7),
+    APA_TRADE_PUBLICATION_CHANNEL((short) 7),
 
     /**
      * Synapse_Trades_channel
      */
-    SYNAPSE_TRADESCHANNEL((short) 8),
+    SYNAPSE_TRADES_CHANNEL((short) 8),
 
     /**
      * Block_channel
      */
-    BLOCKCHANNEL((short) 9),
+    BLOCK_CHANNEL((short) 9),
 
     /**
      * channelType

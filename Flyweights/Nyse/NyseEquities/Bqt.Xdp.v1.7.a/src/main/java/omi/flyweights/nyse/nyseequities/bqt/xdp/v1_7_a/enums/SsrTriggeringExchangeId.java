@@ -1,16 +1,16 @@
 package omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums;
 
 /**
- * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+ * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum SsrTriggeringExchangeId {
 
     /**
-     * NYSE American
+     * NYSE MKT
      */
-    NYSE_AMERICAN('A'),
+    NYSE_MKT('A'),
 
     /**
      * NASDAQ OMX BX
@@ -18,9 +18,9 @@ public enum SsrTriggeringExchangeId {
     NASDAQ_OMX_BX('B'),
 
     /**
-     * NYSE National
+     * NSX
      */
-    NYSE_NATIONAL('C'),
+    NSX('C'),
 
     /**
      * FINRA
@@ -71,11 +71,6 @@ public enum SsrTriggeringExchangeId {
      * NASDAQ OMX
      */
     NASDAQ_OMX('T'),
-
-    /**
-     * IEX
-     */
-    IEX('V'),
 
     /**
      * CBSX

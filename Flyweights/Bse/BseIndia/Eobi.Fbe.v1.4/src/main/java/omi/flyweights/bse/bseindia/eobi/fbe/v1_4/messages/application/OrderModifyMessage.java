@@ -45,7 +45,7 @@ public final class OrderModifyMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #prevPrice()}: its raw integer is the value times ten to this power.
      */
-    public static final int PREV_PRICE_DECIMALS = 6;
+    public static final int PREV_PRICE_DECIMALS = 8;
 
     /**
      * Where {@link #prevDisplayQty()} starts, from the message's start.
@@ -80,7 +80,7 @@ public final class OrderModifyMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
      */
-    public static final int PRICE_DECIMALS = 6;
+    public static final int PRICE_DECIMALS = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

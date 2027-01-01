@@ -35,7 +35,7 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_340(340),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_ORIGINAL(340),
 
     /**
      * QuoteRequest
@@ -55,17 +55,17 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_349(349),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_LEGACY(349),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_351(351),
+    MD_INCREMENTAL_REFRESH_ERIS_ORIGINAL(351),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_353(353),
+    MD_INCREMENTAL_REFRESH_ERIS(353),
 
     /**
      * MDIncrementalRefreshOTC

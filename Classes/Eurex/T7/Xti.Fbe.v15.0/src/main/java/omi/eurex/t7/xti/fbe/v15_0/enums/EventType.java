@@ -72,7 +72,7 @@ public enum EventType {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 114, "End of Restatement"),
+    END_OF_RESTATEMENT((short) 114, "End of Restatement"),
 
     /**
      * Instrument state Suspend
@@ -87,17 +87,17 @@ public enum EventType {
     /**
      * Knocked-out
      */
-    KNOCKEDOUT((short) 118, "Knocked-out"),
+    KNOCKED_OUT((short) 118, "Knocked-out"),
 
     /**
      * Knocked-out revoked
      */
-    KNOCKEDOUTREVOKED((short) 119, "Knocked-out revoked"),
+    KNOCKED_OUT_REVOKED((short) 119, "Knocked-out revoked"),
 
     /**
      * Knocked-out and suspended
      */
-    KNOCKEDOUTANDSUSPENDED((short) 120, "Knocked-out and suspended"),
+    KNOCKED_OUT_AND_SUSPENDED((short) 120, "Knocked-out and suspended"),
 
     /**
      * No Value
@@ -151,12 +151,12 @@ public enum EventType {
             case 111 -> Optional.of(FREEZE);
             case 112 -> Optional.of(CANCEL_FREEZE);
             case 113 -> Optional.of(PRE_CALL);
-            case 114 -> Optional.of(ENDOF_RESTATEMENT);
+            case 114 -> Optional.of(END_OF_RESTATEMENT);
             case 116 -> Optional.of(SUSPEND);
             case 117 -> Optional.of(UNSUSPEND);
-            case 118 -> Optional.of(KNOCKEDOUT);
-            case 119 -> Optional.of(KNOCKEDOUTREVOKED);
-            case 120 -> Optional.of(KNOCKEDOUTANDSUSPENDED);
+            case 118 -> Optional.of(KNOCKED_OUT);
+            case 119 -> Optional.of(KNOCKED_OUT_REVOKED);
+            case 120 -> Optional.of(KNOCKED_OUT_AND_SUSPENDED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

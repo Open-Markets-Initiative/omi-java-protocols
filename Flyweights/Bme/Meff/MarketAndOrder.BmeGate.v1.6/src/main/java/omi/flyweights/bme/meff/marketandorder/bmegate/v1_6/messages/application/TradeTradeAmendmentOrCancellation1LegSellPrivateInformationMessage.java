@@ -475,6 +475,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
     }
 
     /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trading mode
      *
      * @return the value, or null when the protocol declares none for {@link #tradingSessionIdRaw()}
@@ -810,6 +822,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
     }
 
     /**
+     * Broker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerRaw() {
+        return (Codec.getIntBE(buffer, offset + BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Broker Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -818,6 +842,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
      */
     public TextView brokerTrader() {
         return brokerTraderView.wrap(buffer, offset + BROKER_TRADER_OFFSET);
+    }
+
+    /**
+     * Broker Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerTraderRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BROKER_TRADER_OFFSET);
     }
 
     /**
@@ -1032,6 +1068,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
      * Direct Electronic Access indicator
      *
      * @return the value, or null when the protocol declares none for {@link #deaFlagRaw()}
@@ -1094,6 +1142,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
      */
     public TextView giveInMember() {
         return giveInMemberView.wrap(buffer, offset + GIVE_IN_MEMBER_OFFSET);
+    }
+
+    /**
+     * Give-in member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long giveInMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + GIVE_IN_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1193,6 +1253,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
     }
 
     /**
+     * Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberRaw() {
+        return (Codec.getIntBE(buffer, offset + MEMBER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1201,6 +1273,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
      */
     public TextView trader() {
         return traderView.wrap(buffer, offset + TRADER_OFFSET);
+    }
+
+    /**
+     * Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADER_OFFSET);
     }
 
     /**
@@ -1250,6 +1334,18 @@ public final class TradeTradeAmendmentOrCancellation1LegSellPrivateInformationMe
      */
     public TextView externalMember() {
         return externalMemberView.wrap(buffer, offset + EXTERNAL_MEMBER_OFFSET);
+    }
+
+    /**
+     * External Member
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long externalMemberRaw() {
+        return (Codec.getIntBE(buffer, offset + EXTERNAL_MEMBER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -125,6 +125,18 @@ public final class OrderExecutedWithBrokerIdMessage extends Flyweight implements
     }
 
     /**
+     * Broker identifier of the passive order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long passiveBrokerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PASSIVE_BROKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Broker identifier of the active order.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -133,6 +145,18 @@ public final class OrderExecutedWithBrokerIdMessage extends Flyweight implements
      */
     public TextView activeBrokerId() {
         return activeBrokerIdView.wrap(buffer, offset + ACTIVE_BROKER_ID_OFFSET);
+    }
+
+    /**
+     * Broker identifier of the active order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long activeBrokerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ACTIVE_BROKER_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

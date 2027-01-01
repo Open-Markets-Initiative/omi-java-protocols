@@ -130,11 +130,11 @@ public final class EmptyBookMessage extends Flyweight implements Message {
     }
 
     /**
-     * Unused
+     * 1 reserved bit
      *
      * @return bit 6 of {@link #matchEventIndicator()}
      */
-    public boolean matchEventIndicatorUnused() {
+    public boolean matchEventIndicatorReserved() {
         return ((matchEventIndicator() >>> 6) & 1L) != 0L;
     }
 

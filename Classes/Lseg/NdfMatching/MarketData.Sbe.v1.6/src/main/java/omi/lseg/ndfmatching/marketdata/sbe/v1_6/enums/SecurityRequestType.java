@@ -12,7 +12,7 @@ public enum SecurityRequestType {
     /**
      * All_securities
      */
-    ALLSECURITIES('8', "All_securities");
+    ALL_SECURITIES('8', "All_securities");
 
     private final char wire;
 
@@ -48,6 +48,6 @@ public enum SecurityRequestType {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<SecurityRequestType> fromWire(char wire) {
-        return wire == '8' ? Optional.of(ALLSECURITIES) : Optional.empty();
+        return wire == '8' ? Optional.of(ALL_SECURITIES) : Optional.empty();
     }
 }

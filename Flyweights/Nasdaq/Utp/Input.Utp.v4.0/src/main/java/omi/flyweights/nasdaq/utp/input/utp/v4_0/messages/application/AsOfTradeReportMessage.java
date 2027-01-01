@@ -139,6 +139,18 @@ public final class AsOfTradeReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * Originating Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIG_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Participant-provided timestamp, nanoseconds since Epoch
      *
      * @return nanoseconds since the Unix epoch
@@ -212,6 +224,18 @@ public final class AsOfTradeReportMessage extends Flyweight implements Message {
      */
     public TextView trcond() {
         return trcondView.wrap(buffer, offset + TRCOND_OFFSET);
+    }
+
+    /**
+     * Sale Condition (4-byte positional)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long trcondRaw() {
+        return (Codec.getIntBE(buffer, offset + TRCOND_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

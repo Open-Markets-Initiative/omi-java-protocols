@@ -22,7 +22,7 @@ public enum MmtOffBookAutomatedIndicator {
     /**
      * Unspecified_or_does_not_apply
      */
-    UNSPECIFIEDORDOESNOTAPPLY('-', "Unspecified_or_does_not_apply"),
+    UNSPECIFIED_OR_DOES_NOT_APPLY('-', "Unspecified_or_does_not_apply"),
 
     /**
      * mMTOffBookAutomatedIndicator
@@ -66,7 +66,7 @@ public enum MmtOffBookAutomatedIndicator {
         return switch (wire) {
             case 'M' -> Optional.of(OFF_BOOK_NON_AUTOMATED);
             case 'Q' -> Optional.of(OFF_BOOK_AUTOMATED);
-            case '-' -> Optional.of(UNSPECIFIEDORDOESNOTAPPLY);
+            case '-' -> Optional.of(UNSPECIFIED_OR_DOES_NOT_APPLY);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

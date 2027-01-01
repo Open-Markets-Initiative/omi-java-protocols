@@ -12,17 +12,17 @@ public enum QuoteEventReason {
     /**
      * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14, "Pending Cancellation Executed"),
+    PENDING_CANCELLATION_EXECUTED((short) 14, "Pending Cancellation Executed"),
 
     /**
      * Invalid Price
      */
-    INVALIDPRICE((short) 15, "Invalid Price"),
+    INVALID_PRICE((short) 15, "Invalid Price"),
 
     /**
      * Quote subject to crossing and match prevented
      */
-    CROSSREJECTED((short) 16, "Quote subject to crossing and match prevented"),
+    CROSS_REJECTED((short) 16, "Quote subject to crossing and match prevented"),
 
     /**
      * Quote deleted due to passive liquidity protection
@@ -32,7 +32,7 @@ public enum QuoteEventReason {
     /**
      * Price was not top of quote book.
      */
-    PRICENOT_TOPOF_BOOK((short) 19, "Price was not top of quote book."),
+    PRICE_NOT_TOP_OF_BOOK((short) 19, "Price was not top of quote book."),
 
     /**
      * Requester choose selection by the random algorithm.
@@ -89,11 +89,11 @@ public enum QuoteEventReason {
      */
     public static Optional<QuoteEventReason> fromWire(short wire) {
         return switch (wire) {
-            case 14 -> Optional.of(PENDINGCANCELLATIONEXECUTED);
-            case 15 -> Optional.of(INVALIDPRICE);
-            case 16 -> Optional.of(CROSSREJECTED);
+            case 14 -> Optional.of(PENDING_CANCELLATION_EXECUTED);
+            case 15 -> Optional.of(INVALID_PRICE);
+            case 16 -> Optional.of(CROSS_REJECTED);
             case 18 -> Optional.of(PLP);
-            case 19 -> Optional.of(PRICENOT_TOPOF_BOOK);
+            case 19 -> Optional.of(PRICE_NOT_TOP_OF_BOOK);
             case 20 -> Optional.of(RANDOM_SELECTION);
             case 21 -> Optional.of(MANUAL_SELECTION);
             case 23 -> Optional.of(RLP_QUOTE_CLEANUP);

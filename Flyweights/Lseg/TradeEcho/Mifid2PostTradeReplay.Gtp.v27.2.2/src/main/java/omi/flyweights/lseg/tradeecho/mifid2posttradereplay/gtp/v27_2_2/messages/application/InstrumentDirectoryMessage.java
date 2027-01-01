@@ -254,6 +254,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
     /**
      * Not Applicable to TRADEcho
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tickIdRaw() {
+        return (Codec.getShortBE(buffer, offset + TICK_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
+     * Not Applicable to TRADEcho
+     *
      * @return the raw integer, the value times ten to the power of PRICE_BAND_TOLERANCES_DECIMALS
      */
     public long priceBandTolerances() {
@@ -290,6 +302,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Segment the instrument is assigned to.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SEGMENT_OFFSET);
+    }
+
+    /**
      * Not Applicable to TRADEcho
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -309,6 +333,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Currency Code as per ISO 4217. For additional currencies supported refer to the Additional Field Values section of this document.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

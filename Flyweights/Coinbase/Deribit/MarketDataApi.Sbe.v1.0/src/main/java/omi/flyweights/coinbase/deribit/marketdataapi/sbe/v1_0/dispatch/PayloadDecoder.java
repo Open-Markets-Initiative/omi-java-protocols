@@ -9,7 +9,9 @@ import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.applicati
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.EndOfCycleMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexDefinitionMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.IndexInfoMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentDefinitionMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentInfoMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentRefMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.InstrumentStatusUpdateMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.RetransmitRejectMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.messages.application.RetransmitRequestMessage;
@@ -28,11 +30,15 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final InstrumentDefinitionMessage instrumentDefinitionMessage = new InstrumentDefinitionMessage();
+
     private final IndexDefinitionMessage indexDefinitionMessage = new IndexDefinitionMessage();
 
     private final IndexInfoMessage indexInfoMessage = new IndexInfoMessage();
 
     private final InstrumentInfoMessage instrumentInfoMessage = new InstrumentInfoMessage();
+
+    private final InstrumentRefMessage instrumentRefMessage = new InstrumentRefMessage();
 
     private final InstrumentStatusUpdateMessage instrumentStatusUpdateMessage = new InstrumentStatusUpdateMessage();
 
@@ -79,6 +85,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.coinbase.deribit.marketdataapi.sbe.v1_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10L) {
+            instrumentDefinitionMessage.wrap(buffer, offset, end);
+            return instrumentDefinitionMessage;
+        }
         if (templateId == 11L) {
             indexDefinitionMessage.wrap(buffer, offset, end);
             return indexDefinitionMessage;
@@ -90,6 +100,10 @@ public final class PayloadDecoder {
         if (templateId == 14L) {
             instrumentInfoMessage.wrap(buffer, offset, end);
             return instrumentInfoMessage;
+        }
+        if (templateId == 15L) {
+            instrumentRefMessage.wrap(buffer, offset, end);
+            return instrumentRefMessage;
         }
         if (templateId == 16L) {
             instrumentStatusUpdateMessage.wrap(buffer, offset, end);

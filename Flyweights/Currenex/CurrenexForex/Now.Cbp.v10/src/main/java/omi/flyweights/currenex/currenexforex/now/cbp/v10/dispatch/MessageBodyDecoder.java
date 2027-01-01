@@ -12,6 +12,7 @@ import omi.flyweights.currenex.currenexforex.now.cbp.v10.messages.application.Pa
 import omi.flyweights.currenex.currenexforex.now.cbp.v10.messages.application.RejectMessage;
 import omi.flyweights.currenex.currenexforex.now.cbp.v10.messages.application.SubscriptionReplyMessage;
 import omi.flyweights.currenex.currenexforex.now.cbp.v10.messages.application.SubscriptionRequestMessage;
+import omi.flyweights.currenex.currenexforex.now.cbp.v10.messages.application.WamrWithConfidenceFactorMessage;
 import omi.flyweights.currenex.currenexforex.now.cbp.v10.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -42,6 +43,8 @@ public final class MessageBodyDecoder {
     private final MassSubscriptionReplyMessage massSubscriptionReplyMessage = new MassSubscriptionReplyMessage();
 
     private final PaidGivenMessage paidGivenMessage = new PaidGivenMessage();
+
+    private final WamrWithConfidenceFactorMessage wamrWithConfidenceFactorMessage = new WamrWithConfidenceFactorMessage();
 
     private final MidActivityIndicatorMessage midActivityIndicatorMessage = new MidActivityIndicatorMessage();
 
@@ -95,6 +98,9 @@ public final class MessageBodyDecoder {
             case 'k':
                 paidGivenMessage.wrap(buffer, offset, end);
                 return paidGivenMessage;
+            case 'r':
+                wamrWithConfidenceFactorMessage.wrap(buffer, offset, end);
+                return wamrWithConfidenceFactorMessage;
             case 'x':
                 midActivityIndicatorMessage.wrap(buffer, offset, end);
                 return midActivityIndicatorMessage;

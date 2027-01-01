@@ -3,6 +3,7 @@ package omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.dispatch;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.LastSaleMessage;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleDoubleSidedTopOfMarketBestBidOrOfferCompactMessage;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleDoubleSidedTopOfMarketBestBidOrOfferWideMessage;
+import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleSeriesUpdateMessage;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleTopOfMarketBestBidOrOfferCompactBidMessage;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleTopOfMarketBestBidOrOfferCompactOfferMessage;
 import omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5.messages.application.SimpleTopOfMarketBestBidOrOfferWideBidMessage;
@@ -23,6 +24,8 @@ import org.agrona.DirectBuffer;
 public final class ApplicationMessageDataDecoder {
 
     private final SystemTimeMessage systemTimeMessage = new SystemTimeMessage();
+
+    private final SimpleSeriesUpdateMessage simpleSeriesUpdateMessage = new SimpleSeriesUpdateMessage();
 
     private final SystemStateMessage systemStateMessage = new SystemStateMessage();
 
@@ -65,6 +68,9 @@ public final class ApplicationMessageDataDecoder {
             case '1':
                 systemTimeMessage.wrap(buffer, offset, end);
                 return systemTimeMessage;
+            case 'P':
+                simpleSeriesUpdateMessage.wrap(buffer, offset, end);
+                return simpleSeriesUpdateMessage;
             case 'S':
                 systemStateMessage.wrap(buffer, offset, end);
                 return systemStateMessage;

@@ -3,26 +3,26 @@ package omi.miax.pearloptions.topofmarket.mach.v1_1_b.enums;
 import java.util.Optional;
 
 /**
- * Logout Request Reason
+ * Reason
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum LogoutReason {
 
     /**
-     * Graceful Logout
+     * Graceful Logout (Done for now)
      */
-    GRACEFUL_LOGOUT(' ', "Graceful Logout"),
+    GRACEFUL_LOGOUT(' ', "Graceful Logout (Done for now)"),
 
     /**
-     * Bad SesM packet
+     * Bad SesM Packet
      */
-    BAD_PACKET('B', "Bad SesM packet"),
+    BAD_SESM_PACKET('B', "Bad SesM Packet"),
 
     /**
      * Timed out waiting for Login Packet
      */
-    TIMED_OUT('L', "Timed out waiting for Login Packet"),
+    TIMED_OUT_WAITING_FOR_LOGIN_PACKET('L', "Timed out waiting for Login Packet"),
 
     /**
      * Application terminating connection
@@ -65,8 +65,8 @@ public enum LogoutReason {
     public static Optional<LogoutReason> fromWire(char wire) {
         return switch (wire) {
             case ' ' -> Optional.of(GRACEFUL_LOGOUT);
-            case 'B' -> Optional.of(BAD_PACKET);
-            case 'L' -> Optional.of(TIMED_OUT);
+            case 'B' -> Optional.of(BAD_SESM_PACKET);
+            case 'L' -> Optional.of(TIMED_OUT_WAITING_FOR_LOGIN_PACKET);
             case 'A' -> Optional.of(APPLICATION_TERMINATING_CONNECTION);
             default -> Optional.empty();
         };

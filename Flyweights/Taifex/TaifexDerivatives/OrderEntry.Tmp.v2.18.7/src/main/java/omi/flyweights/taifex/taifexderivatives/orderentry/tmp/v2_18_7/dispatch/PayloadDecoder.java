@@ -2,17 +2,26 @@ package omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.dispatch;
 
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ActivateApplicationSystemConfirmedMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ActivateApplicationSystemMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.BulletinReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.BulletinRequestMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ConfirmConnectionMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ConnectionConfirmedMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ErrorReportMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FinalSequentialNumberNotificationForGroupMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexBulletinReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexBulletinRequestMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexErrorReportMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexProductDefinitionMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.FlexProductDefinitionRequestMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.LogonNoticeMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.LogoutConfirmedMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.RequestForSupplementaryFlexGroupReportMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.RequestLogonMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ResendReportConfirmedMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.ResendReportMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.SendFlexGroupReportResendMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.SystemNotificationMessage;
+import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.SystemSettingMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.TemporarySuspensionOfSupplementaryFlexGroupReportMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.TradeSessionStatusReportMessage;
 import omi.flyweights.taifex.taifexderivatives.orderentry.tmp.v2_18_7.messages.application.TradeSessionStatusRequestMessage;
@@ -39,6 +48,8 @@ public final class PayloadDecoder {
 
     private final RequestLogonMessage requestLogonMessage = new RequestLogonMessage();
 
+    private final ResendReportMessage resendReportMessage = new ResendReportMessage();
+
     private final ResendReportConfirmedMessage resendReportConfirmedMessage = new ResendReportConfirmedMessage();
 
     private final ActivateApplicationSystemMessage activateApplicationSystemMessage = new ActivateApplicationSystemMessage();
@@ -57,13 +68,29 @@ public final class PayloadDecoder {
 
     private final ErrorReportMessage errorReportMessage = new ErrorReportMessage();
 
+    private final BulletinRequestMessage bulletinRequestMessage = new BulletinRequestMessage();
+
+    private final BulletinReportMessage bulletinReportMessage = new BulletinReportMessage();
+
+    private final SystemSettingMessage systemSettingMessage = new SystemSettingMessage();
+
+    private final SystemNotificationMessage systemNotificationMessage = new SystemNotificationMessage();
+
     private final RequestForSupplementaryFlexGroupReportMessage requestForSupplementaryFlexGroupReportMessage = new RequestForSupplementaryFlexGroupReportMessage();
 
     private final TemporarySuspensionOfSupplementaryFlexGroupReportMessage temporarySuspensionOfSupplementaryFlexGroupReportMessage = new TemporarySuspensionOfSupplementaryFlexGroupReportMessage();
 
+    private final FlexProductDefinitionRequestMessage flexProductDefinitionRequestMessage = new FlexProductDefinitionRequestMessage();
+
     private final FlexErrorReportMessage flexErrorReportMessage = new FlexErrorReportMessage();
 
+    private final SendFlexGroupReportResendMessage sendFlexGroupReportResendMessage = new SendFlexGroupReportResendMessage();
+
     private final FlexProductDefinitionMessage flexProductDefinitionMessage = new FlexProductDefinitionMessage();
+
+    private final FlexBulletinRequestMessage flexBulletinRequestMessage = new FlexBulletinRequestMessage();
+
+    private final FlexBulletinReportMessage flexBulletinReportMessage = new FlexBulletinReportMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -102,6 +129,10 @@ public final class PayloadDecoder {
             requestLogonMessage.wrap(buffer, offset, end);
             return requestLogonMessage;
         }
+        if (messageType == 41L) {
+            resendReportMessage.wrap(buffer, offset, end);
+            return resendReportMessage;
+        }
         if (messageType == 42L) {
             resendReportConfirmedMessage.wrap(buffer, offset, end);
             return resendReportConfirmedMessage;
@@ -138,6 +169,22 @@ public final class PayloadDecoder {
             errorReportMessage.wrap(buffer, offset, end);
             return errorReportMessage;
         }
+        if (messageType == 113L) {
+            bulletinRequestMessage.wrap(buffer, offset, end);
+            return bulletinRequestMessage;
+        }
+        if (messageType == 114L) {
+            bulletinReportMessage.wrap(buffer, offset, end);
+            return bulletinReportMessage;
+        }
+        if (messageType == 117L) {
+            systemSettingMessage.wrap(buffer, offset, end);
+            return systemSettingMessage;
+        }
+        if (messageType == 118L) {
+            systemNotificationMessage.wrap(buffer, offset, end);
+            return systemNotificationMessage;
+        }
         if (messageType == 240L) {
             requestForSupplementaryFlexGroupReportMessage.wrap(buffer, offset, end);
             return requestForSupplementaryFlexGroupReportMessage;
@@ -146,13 +193,29 @@ public final class PayloadDecoder {
             temporarySuspensionOfSupplementaryFlexGroupReportMessage.wrap(buffer, offset, end);
             return temporarySuspensionOfSupplementaryFlexGroupReportMessage;
         }
+        if (messageType == 219L) {
+            flexProductDefinitionRequestMessage.wrap(buffer, offset, end);
+            return flexProductDefinitionRequestMessage;
+        }
         if (messageType == 203L) {
             flexErrorReportMessage.wrap(buffer, offset, end);
             return flexErrorReportMessage;
         }
+        if (messageType == 241L) {
+            sendFlexGroupReportResendMessage.wrap(buffer, offset, end);
+            return sendFlexGroupReportResendMessage;
+        }
         if (messageType == 220L) {
             flexProductDefinitionMessage.wrap(buffer, offset, end);
             return flexProductDefinitionMessage;
+        }
+        if (messageType == 213L) {
+            flexBulletinRequestMessage.wrap(buffer, offset, end);
+            return flexBulletinRequestMessage;
+        }
+        if (messageType == 214L) {
+            flexBulletinReportMessage.wrap(buffer, offset, end);
+            return flexBulletinReportMessage;
         }
         return null;
     }

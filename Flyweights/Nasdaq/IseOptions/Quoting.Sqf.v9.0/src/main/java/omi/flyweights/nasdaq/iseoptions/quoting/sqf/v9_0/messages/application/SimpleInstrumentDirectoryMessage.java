@@ -150,6 +150,18 @@ public final class SimpleInstrumentDirectoryMessage extends Flyweight implements
     }
 
     /**
+     * Industry assigned security symbol for the option contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Expiration Field: year (bits 0-6, 0-99), month (bits 7-10) and day (bits 11-15) encoded into a 2 byte integer; bit 15 is the least significant bit
      *
      * @return the value

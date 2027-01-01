@@ -57,22 +57,22 @@ public enum UpdateType {
     /**
      * Request_for_Quote
      */
-    REQUESTFOR_QUOTE((short) 10, "Request_for_Quote"),
+    REQUEST_FOR_QUOTE((short) 10, "Request_for_Quote"),
 
     /**
      * Request_for_Quote_Bid
      */
-    REQUESTFOR_QUOTE_BID((short) 11, "Request_for_Quote_Bid"),
+    REQUEST_FOR_QUOTE_BID((short) 11, "Request_for_Quote_Bid"),
 
     /**
      * Request_for_Size
      */
-    REQUESTFOR_SIZE((short) 12, "Request_for_Size"),
+    REQUEST_FOR_SIZE((short) 12, "Request_for_Size"),
 
     /**
      * Request_for_Quote_Offer
      */
-    REQUESTFOR_QUOTE_OFFER((short) 13, "Request_for_Quote_Offer"),
+    REQUEST_FOR_QUOTE_OFFER((short) 13, "Request_for_Quote_Offer"),
 
     /**
      * High_Dynamic_Collar
@@ -112,17 +112,17 @@ public enum UpdateType {
     /**
      * Request_for_Cross_RFC_Queued
      */
-    REQUESTFOR_CROSS_RFC_QUEUED((short) 25, "Request_for_Cross_RFC_Queued"),
+    REQUEST_FOR_CROSS_RFC_QUEUED((short) 25, "Request_for_Cross_RFC_Queued"),
 
     /**
      * Request_for_Cross_RFC
      */
-    REQUESTFOR_CROSS_RFC((short) 26, "Request_for_Cross_RFC"),
+    REQUEST_FOR_CROSS_RFC((short) 26, "Request_for_Cross_RFC"),
 
     /**
      * Large_in_Scale_LiS_Trade
      */
-    LARGEIN_SCALE_LI_S_TRADE((short) 27, "Large_in_Scale_LiS_Trade"),
+    LARGE_IN_SCALE_LIS_TRADE((short) 27, "Large_in_Scale_LiS_Trade"),
 
     /**
      * Basis_Trade
@@ -132,7 +132,7 @@ public enum UpdateType {
     /**
      * Large_in_Scale_LiS_Package_Trade
      */
-    LARGEIN_SCALE_LI_S_PACKAGE_TRADE((short) 29, "Large_in_Scale_LiS_Package_Trade"),
+    LARGE_IN_SCALE_LIS_PACKAGE_TRADE((short) 29, "Large_in_Scale_LiS_Package_Trade"),
 
     /**
      * Guaranteed_Cross_Trade
@@ -152,7 +152,7 @@ public enum UpdateType {
     /**
      * Exchange_for_Swap_Trade
      */
-    EXCHANGEFOR_SWAP_TRADE((short) 34, "Exchange_for_Swap_Trade"),
+    EXCHANGE_FOR_SWAP_TRADE((short) 34, "Exchange_for_Swap_Trade"),
 
     /**
      * Dark_Trade
@@ -162,7 +162,7 @@ public enum UpdateType {
     /**
      * Exchange_for_Physical_Trade_Cash_Leg
      */
-    EXCHANGEFOR_PHYSICAL_TRADE_CASH_LEG((short) 36, "Exchange_for_Physical_Trade_Cash_Leg"),
+    EXCHANGE_FOR_PHYSICAL_TRADE_CASH_LEG((short) 36, "Exchange_for_Physical_Trade_Cash_Leg"),
 
     /**
      * Strategy_Leg_Conventional_Trade
@@ -172,7 +172,7 @@ public enum UpdateType {
     /**
      * Strategy_Leg_Large_in_Scale_LiS_Trade
      */
-    STRATEGY_LEG_LARGEIN_SCALE_LI_S_TRADE((short) 38, "Strategy_Leg_Large_in_Scale_LiS_Trade"),
+    STRATEGY_LEG_LARGE_IN_SCALE_LIS_TRADE((short) 38, "Strategy_Leg_Large_in_Scale_LiS_Trade"),
 
     /**
      * Strategy_Leg_Basis_Trade
@@ -222,7 +222,7 @@ public enum UpdateType {
     /**
      * Out_of_Market_Trade
      */
-    OUTOF_MARKET_TRADE((short) 51, "Out_of_Market_Trade"),
+    OUT_OF_MARKET_TRADE((short) 51, "Out_of_Market_Trade"),
 
     /**
      * Delta_Neutral_Trade_Underlying_Cash_Leg
@@ -247,12 +247,12 @@ public enum UpdateType {
     /**
      * Request_for_Cross_Trade
      */
-    REQUESTFOR_CROSS_TRADE((short) 56, "Request_for_Cross_Trade"),
+    REQUEST_FOR_CROSS_TRADE((short) 56, "Request_for_Cross_Trade"),
 
     /**
      * Request_for_Cross_Strategy_Leg_Trade
      */
-    REQUESTFOR_CROSS_STRATEGY_LEG_TRADE((short) 57, "Request_for_Cross_Strategy_Leg_Trade"),
+    REQUEST_FOR_CROSS_STRATEGY_LEG_TRADE((short) 57, "Request_for_Cross_Strategy_Leg_Trade"),
 
     /**
      * New_Bid_With_Liquidity_Provider
@@ -292,12 +292,12 @@ public enum UpdateType {
     /**
      * Request_for_Size_Bid
      */
-    REQUESTFOR_SIZE_BID((short) 66, "Request_for_Size_Bid"),
+    REQUEST_FOR_SIZE_BID((short) 66, "Request_for_Size_Bid"),
 
     /**
      * Request_for_Size_Offer
      */
-    REQUESTFOR_SIZE_OFFER((short) 67, "Request_for_Size_Offer"),
+    REQUEST_FOR_SIZE_OFFER((short) 67, "Request_for_Size_Offer"),
 
     /**
      * Low_LP_Collar
@@ -312,32 +312,32 @@ public enum UpdateType {
     /**
      * ETF_MTF_NAV_Trade_price_in_bp
      */
-    ETFMTFNAV_TRADEPRICEINBP((short) 72, "ETF_MTF_NAV_Trade_price_in_bp"),
+    ETF_MTF_NAV_TRADE_PRICE_IN_BP((short) 72, "ETF_MTF_NAV_Trade_price_in_bp"),
 
     /**
      * ETF_MTF_NAV_Dark_Trade_price_in_bp
      */
-    ETFMTFNAV_DARK_TRADEPRICEINBP((short) 73, "ETF_MTF_NAV_Dark_Trade_price_in_bp"),
+    ETF_MTF_NAV_DARK_TRADE_PRICE_IN_BP((short) 73, "ETF_MTF_NAV_Dark_Trade_price_in_bp"),
 
     /**
      * New_Bid_on_Wholesale_RFC
      */
-    NEW_BIDON_WHOLESALE_RFC((short) 74, "New_Bid_on_Wholesale_RFC"),
+    NEW_BID_ON_WHOLESALE_RFC((short) 74, "New_Bid_on_Wholesale_RFC"),
 
     /**
      * New_Offer_on_Wholesale_RFC
      */
-    NEW_OFFERON_WHOLESALE_RFC((short) 75, "New_Offer_on_Wholesale_RFC"),
+    NEW_OFFER_ON_WHOLESALE_RFC((short) 75, "New_Offer_on_Wholesale_RFC"),
 
     /**
      * Updated_Bid_on_Wholesale_RFC
      */
-    UPDATED_BIDON_WHOLESALE_RFC((short) 76, "Updated_Bid_on_Wholesale_RFC"),
+    UPDATED_BID_ON_WHOLESALE_RFC((short) 76, "Updated_Bid_on_Wholesale_RFC"),
 
     /**
      * Updated_Offer_on_Wholesale_RFC
      */
-    UPDATED_OFFERON_WHOLESALE_RFC((short) 77, "Updated_Offer_on_Wholesale_RFC"),
+    UPDATED_OFFER_ON_WHOLESALE_RFC((short) 77, "Updated_Offer_on_Wholesale_RFC"),
 
     /**
      * Clear_Wholesale_RFC
@@ -347,32 +347,32 @@ public enum UpdateType {
     /**
      * Guaranteed_Cross_Negotiated_deal_NLIQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_NLIQ((short) 79, "Guaranteed_Cross_Negotiated_deal_NLIQ"),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_NLIQ((short) 79, "Guaranteed_Cross_Negotiated_deal_NLIQ"),
 
     /**
      * Guaranteed_Cross_Negotiated_deal_OILQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_OILQ((short) 80, "Guaranteed_Cross_Negotiated_deal_OILQ"),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_OILQ((short) 80, "Guaranteed_Cross_Negotiated_deal_OILQ"),
 
     /**
      * Large_in_Scale_Trade
      */
-    LARGEIN_SCALE_TRADE((short) 81, "Large_in_Scale_Trade"),
+    LARGE_IN_SCALE_TRADE((short) 81, "Large_in_Scale_Trade"),
 
     /**
      * Large_in_Scale_Trade_in_basis_points
      */
-    LARGEIN_SCALE_TRADEINBASISPOINTS((short) 82, "Large_in_Scale_Trade_in_basis_points"),
+    LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 82, "Large_in_Scale_Trade_in_basis_points"),
 
     /**
      * Large_in_Scale_Package_Trade_in_basis_points
      */
-    LARGEIN_SCALE_PACKAGE_TRADEINBASISPOINTS((short) 83, "Large_in_Scale_Package_Trade_in_basis_points"),
+    LARGE_IN_SCALE_PACKAGE_TRADE_IN_BASIS_POINTS((short) 83, "Large_in_Scale_Package_Trade_in_basis_points"),
 
     /**
      * Strategy_Leg_Large_in_Scale_Trade_in_basis_points
      */
-    STRATEGY_LEG_LARGEIN_SCALE_TRADEINBASISPOINTS((short) 84, "Strategy_Leg_Large_in_Scale_Trade_in_basis_points"),
+    STRATEGY_LEG_LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 84, "Strategy_Leg_Large_in_Scale_Trade_in_basis_points"),
 
     /**
      * New_Bid_RFQ_Answer
@@ -447,7 +447,7 @@ public enum UpdateType {
     /**
      * Conventional_Trade___Provisional_price
      */
-    CONVENTIONAL_TRADE_PROVISIONALPRICE((short) 100, "Conventional_Trade___Provisional_price"),
+    CONVENTIONAL_TRADE_PROVISIONAL_PRICE((short) 100, "Conventional_Trade___Provisional_price"),
 
     /**
      * Clear_Book
@@ -498,10 +498,10 @@ public enum UpdateType {
             case 7 -> Optional.of(TOTAL_TRADED_VOLUME);
             case 8 -> Optional.of(IMPLIED_BID);
             case 9 -> Optional.of(IMPLIED_OFFER);
-            case 10 -> Optional.of(REQUESTFOR_QUOTE);
-            case 11 -> Optional.of(REQUESTFOR_QUOTE_BID);
-            case 12 -> Optional.of(REQUESTFOR_SIZE);
-            case 13 -> Optional.of(REQUESTFOR_QUOTE_OFFER);
+            case 10 -> Optional.of(REQUEST_FOR_QUOTE);
+            case 11 -> Optional.of(REQUEST_FOR_QUOTE_BID);
+            case 12 -> Optional.of(REQUEST_FOR_SIZE);
+            case 13 -> Optional.of(REQUEST_FOR_QUOTE_OFFER);
             case 14 -> Optional.of(HIGH_DYNAMIC_COLLAR);
             case 15 -> Optional.of(LOW_DYNAMIC_COLLAR);
             case 16 -> Optional.of(NEW_BID_RLP);
@@ -509,19 +509,19 @@ public enum UpdateType {
             case 18 -> Optional.of(UPDATED_BID_RLP);
             case 19 -> Optional.of(UPDATED_OFFER_RLP);
             case 24 -> Optional.of(CONVENTIONAL_TRADE);
-            case 25 -> Optional.of(REQUESTFOR_CROSS_RFC_QUEUED);
-            case 26 -> Optional.of(REQUESTFOR_CROSS_RFC);
-            case 27 -> Optional.of(LARGEIN_SCALE_LI_S_TRADE);
+            case 25 -> Optional.of(REQUEST_FOR_CROSS_RFC_QUEUED);
+            case 26 -> Optional.of(REQUEST_FOR_CROSS_RFC);
+            case 27 -> Optional.of(LARGE_IN_SCALE_LIS_TRADE);
             case 28 -> Optional.of(BASIS_TRADE);
-            case 29 -> Optional.of(LARGEIN_SCALE_LI_S_PACKAGE_TRADE);
+            case 29 -> Optional.of(LARGE_IN_SCALE_LIS_PACKAGE_TRADE);
             case 30 -> Optional.of(GUARANTEED_CROSS_TRADE);
             case 31 -> Optional.of(AGAINST_ACTUAL_TRADE);
             case 32 -> Optional.of(ASSET_ALLOCATION_TRADE);
-            case 34 -> Optional.of(EXCHANGEFOR_SWAP_TRADE);
+            case 34 -> Optional.of(EXCHANGE_FOR_SWAP_TRADE);
             case 35 -> Optional.of(DARK_TRADE);
-            case 36 -> Optional.of(EXCHANGEFOR_PHYSICAL_TRADE_CASH_LEG);
+            case 36 -> Optional.of(EXCHANGE_FOR_PHYSICAL_TRADE_CASH_LEG);
             case 37 -> Optional.of(STRATEGY_LEG_CONVENTIONAL_TRADE);
-            case 38 -> Optional.of(STRATEGY_LEG_LARGEIN_SCALE_LI_S_TRADE);
+            case 38 -> Optional.of(STRATEGY_LEG_LARGE_IN_SCALE_LIS_TRADE);
             case 39 -> Optional.of(STRATEGY_LEG_BASIS_TRADE);
             case 40 -> Optional.of(STRATEGY_LEG_GUARANTEED_CROSS_TRADE);
             case 41 -> Optional.of(STRATEGY_LEG_AGAINST_ACTUAL_TRADE);
@@ -531,13 +531,13 @@ public enum UpdateType {
             case 46 -> Optional.of(BO_B_TRADE);
             case 48 -> Optional.of(ATOM_X_TRADE);
             case 50 -> Optional.of(TRADE_CANCELLATION);
-            case 51 -> Optional.of(OUTOF_MARKET_TRADE);
+            case 51 -> Optional.of(OUT_OF_MARKET_TRADE);
             case 52 -> Optional.of(DELTA_NEUTRAL_TRADE_UNDERLYING_CASH_LEG);
             case 53 -> Optional.of(DELTA_NEUTRAL_TRADE_UNDERLYING_FUTURE_LEG);
             case 54 -> Optional.of(EURONEXT_FUND_SERVICE_TRADE);
             case 55 -> Optional.of(SECONDARY_LISTING_TRADE);
-            case 56 -> Optional.of(REQUESTFOR_CROSS_TRADE);
-            case 57 -> Optional.of(REQUESTFOR_CROSS_STRATEGY_LEG_TRADE);
+            case 56 -> Optional.of(REQUEST_FOR_CROSS_TRADE);
+            case 57 -> Optional.of(REQUEST_FOR_CROSS_STRATEGY_LEG_TRADE);
             case 58 -> Optional.of(NEW_BID_WITH_LIQUIDITY_PROVIDER);
             case 59 -> Optional.of(NEW_OFFER_WITH_LIQUIDITY_PROVIDER);
             case 60 -> Optional.of(UPDATED_BID_WITH_LIQUIDITY_PROVIDER);
@@ -545,23 +545,23 @@ public enum UpdateType {
             case 63 -> Optional.of(LOW_STATIC_COLLAR);
             case 64 -> Optional.of(HIGH_STATIC_COLLAR);
             case 65 -> Optional.of(MARKET_VWAP_OPERATION_TRADE);
-            case 66 -> Optional.of(REQUESTFOR_SIZE_BID);
-            case 67 -> Optional.of(REQUESTFOR_SIZE_OFFER);
+            case 66 -> Optional.of(REQUEST_FOR_SIZE_BID);
+            case 67 -> Optional.of(REQUEST_FOR_SIZE_OFFER);
             case 70 -> Optional.of(LOW_LP_COLLAR);
             case 71 -> Optional.of(HIGH_LP_COLLAR);
-            case 72 -> Optional.of(ETFMTFNAV_TRADEPRICEINBP);
-            case 73 -> Optional.of(ETFMTFNAV_DARK_TRADEPRICEINBP);
-            case 74 -> Optional.of(NEW_BIDON_WHOLESALE_RFC);
-            case 75 -> Optional.of(NEW_OFFERON_WHOLESALE_RFC);
-            case 76 -> Optional.of(UPDATED_BIDON_WHOLESALE_RFC);
-            case 77 -> Optional.of(UPDATED_OFFERON_WHOLESALE_RFC);
+            case 72 -> Optional.of(ETF_MTF_NAV_TRADE_PRICE_IN_BP);
+            case 73 -> Optional.of(ETF_MTF_NAV_DARK_TRADE_PRICE_IN_BP);
+            case 74 -> Optional.of(NEW_BID_ON_WHOLESALE_RFC);
+            case 75 -> Optional.of(NEW_OFFER_ON_WHOLESALE_RFC);
+            case 76 -> Optional.of(UPDATED_BID_ON_WHOLESALE_RFC);
+            case 77 -> Optional.of(UPDATED_OFFER_ON_WHOLESALE_RFC);
             case 78 -> Optional.of(CLEAR_WHOLESALE_RFC);
-            case 79 -> Optional.of(GUARANTEED_CROSS_NEGOTIATEDDEAL_NLIQ);
-            case 80 -> Optional.of(GUARANTEED_CROSS_NEGOTIATEDDEAL_OILQ);
-            case 81 -> Optional.of(LARGEIN_SCALE_TRADE);
-            case 82 -> Optional.of(LARGEIN_SCALE_TRADEINBASISPOINTS);
-            case 83 -> Optional.of(LARGEIN_SCALE_PACKAGE_TRADEINBASISPOINTS);
-            case 84 -> Optional.of(STRATEGY_LEG_LARGEIN_SCALE_TRADEINBASISPOINTS);
+            case 79 -> Optional.of(GUARANTEED_CROSS_NEGOTIATED_DEAL_NLIQ);
+            case 80 -> Optional.of(GUARANTEED_CROSS_NEGOTIATED_DEAL_OILQ);
+            case 81 -> Optional.of(LARGE_IN_SCALE_TRADE);
+            case 82 -> Optional.of(LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS);
+            case 83 -> Optional.of(LARGE_IN_SCALE_PACKAGE_TRADE_IN_BASIS_POINTS);
+            case 84 -> Optional.of(STRATEGY_LEG_LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS);
             case 86 -> Optional.of(NEW_BID_RFQ_ANSWER);
             case 87 -> Optional.of(NEW_OFFER_RFQ_ANSWER);
             case 88 -> Optional.of(UPDATED_BID_RFQ_ANSWER);
@@ -576,7 +576,7 @@ public enum UpdateType {
             case 97 -> Optional.of(OFFER_EXECUTION_SUMMARY);
             case 98 -> Optional.of(FSP_TRIGGERED);
             case 99 -> Optional.of(MID_POINT_BBO);
-            case 100 -> Optional.of(CONVENTIONAL_TRADE_PROVISIONALPRICE);
+            case 100 -> Optional.of(CONVENTIONAL_TRADE_PROVISIONAL_PRICE);
             case 254 -> Optional.of(CLEAR_BOOK);
             default -> Optional.empty();
         };

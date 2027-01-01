@@ -32,7 +32,7 @@ public final class SeriesMappingMessagePayloadDecoder {
      */
     public Message decode(char seriesMappingMessageType, DirectBuffer buffer, int offset, int end) {
         switch (seriesMappingMessageType) {
-            case ' ':
+            case 'A':
                 seriesMappingMessage.wrap(buffer, offset, end);
                 return seriesMappingMessage;
             default:

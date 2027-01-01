@@ -20,7 +20,7 @@ public enum StrategyCode {
     /**
      * Call_or_Put_Cabinet
      */
-    CALLOR_PUT_CABINET('C'),
+    CALL_OR_PUT_CABINET('C'),
 
     /**
      * Spread
@@ -45,7 +45,7 @@ public enum StrategyCode {
     /**
      * Two_by_One_Ratio_Spread
      */
-    TWOBY_ONE_RATIO_SPREAD('H'),
+    TWO_BY_ONE_RATIO_SPREAD('H'),
 
     /**
      * Iron_Butterfly
@@ -130,77 +130,77 @@ public enum StrategyCode {
     /**
      * Ladder_versus_Underlying
      */
-    LADDERVERSUS_UNDERLYING('a'),
+    LADDER_VERSUS_UNDERLYING('a'),
 
     /**
      * Butterfly_versus_Underlying
      */
-    BUTTERFLYVERSUS_UNDERLYING('b'),
+    BUTTERFLY_VERSUS_UNDERLYING('b'),
 
     /**
      * Call_Spread_versus_Put_versus_Underlying
      */
-    CALL_SPREADVERSUS_PUTVERSUS_UNDERLYING('c'),
+    CALL_SPREAD_VERSUS_PUT_VERSUS_UNDERLYING('c'),
 
     /**
      * Call_or_Put_Spread_versus_Underlying
      */
-    CALLOR_PUT_SPREADVERSUS_UNDERLYING('d'),
+    CALL_OR_PUT_SPREAD_VERSUS_UNDERLYING('d'),
 
     /**
      * Call_or_Put_Calendar_Spread_versus_Underlying
      */
-    CALLOR_PUT_CALENDAR_SPREADVERSUS_UNDERLYING('e'),
+    CALL_OR_PUT_CALENDAR_SPREAD_VERSUS_UNDERLYING('e'),
 
     /**
      * CallPut_Diagonal_Calendar_Spread_versus_Underlying
      */
-    CALL_PUT_DIAGONAL_CALENDAR_SPREADVERSUS_UNDERLYING('f'),
+    CALL_PUT_DIAGONAL_CALENDAR_SPREAD_VERSUS_UNDERLYING('f'),
 
     /**
      * Guts_versus_Underlying
      */
-    GUTSVERSUS_UNDERLYING('g'),
+    GUTS_VERSUS_UNDERLYING('g'),
 
     /**
      * Two_by_One_Call_or_Put_Ratio_Spread_versus_Underlying
      */
-    TWOBY_ONE_CALLOR_PUT_RATIO_SPREADVERSUS_UNDERLYING('h'),
+    TWO_BY_ONE_CALL_OR_PUT_RATIO_SPREAD_VERSUS_UNDERLYING('h'),
 
     /**
      * Iron_Butterfly_versus_Underlying
      */
-    IRON_BUTTERFLYVERSUS_UNDERLYING('i'),
+    IRON_BUTTERFLY_VERSUS_UNDERLYING('i'),
 
     /**
      * Combo_versus_Underlying
      */
-    COMBOVERSUS_UNDERLYING('j'),
+    COMBO_VERSUS_UNDERLYING('j'),
 
     /**
      * Strangle_versus_Underlying
      */
-    STRANGLEVERSUS_UNDERLYING('k'),
+    STRANGLE_VERSUS_UNDERLYING('k'),
 
     /**
      * Exchange_for_Physical
      */
-    EXCHANGEFOR_PHYSICAL('m'),
+    EXCHANGE_FOR_PHYSICAL('m'),
 
     /**
      * Straddle_Calendar_Spread_versus_Underlying
      */
-    STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING('n'),
+    STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING('n'),
 
     /**
      * Put_Spread_versus_Call_versus_Underlying
      */
-    PUT_SPREADVERSUS_CALLVERSUS_UNDERLYING('p'),
+    PUT_SPREAD_VERSUS_CALL_VERSUS_UNDERLYING('p'),
 
     /**
      * Diagonal_Straddle_Calendar_Spread_versus_Underlying
      */
-    DIAGONAL_STRADDLE_CALENDAR_SPREADVERSUS_UNDERLYING('q'),
+    DIAGONAL_STRADDLE_CALENDAR_SPREAD_VERSUS_UNDERLYING('q'),
 
     /**
      * Synthetic
@@ -210,12 +210,12 @@ public enum StrategyCode {
     /**
      * Straddle_versus_Underlying
      */
-    STRADDLEVERSUS_UNDERLYING('s'),
+    STRADDLE_VERSUS_UNDERLYING('s'),
 
     /**
      * Condor_versus_Underlying
      */
-    CONDORVERSUS_UNDERLYING('t'),
+    CONDOR_VERSUS_UNDERLYING('t'),
 
     /**
      * Buy_Write
@@ -225,7 +225,7 @@ public enum StrategyCode {
     /**
      * Iron_Condor_versus_Underlying
      */
-    IRON_CONDORVERSUS_UNDERLYING('v'),
+    IRON_CONDOR_VERSUS_UNDERLYING('v'),
 
     /**
      * Iron_Condor
@@ -235,27 +235,27 @@ public enum StrategyCode {
     /**
      * Call_Spread_versus_Sell_a_Put
      */
-    CALL_SPREADVERSUS_SELLA_PUT('x'),
+    CALL_SPREAD_VERSUS_SELL_A_PUT('x'),
 
     /**
      * Put_Spread_versus_Sell_a_Call
      */
-    PUT_SPREADVERSUS_SELLA_CALL('y'),
+    PUT_SPREAD_VERSUS_SELL_A_CALL('y'),
 
     /**
      * Put_Straddle_versus_Sell_a_Call_or_a_Put
      */
-    PUT_STRADDLEVERSUS_SELLA_CALLORA_PUT('z'),
+    PUT_STRADDLE_VERSUS_SELL_A_CALL_OR_A_PUT('z'),
 
     /**
      * ICS_one_sided_combination_same_expiry
      */
-    IC_SONESIDEDCOMBINATIONSAMEEXPIRY('T'),
+    ICS_ONE_SIDED_COMBINATION_SAME_EXPIRY('T'),
 
     /**
      * ICS_two_sided_combination_same_expiry
      */
-    IC_STWOSIDEDCOMBINATIONSAMEEXPIRY('U');
+    ICS_TWO_SIDED_COMBINATION_SAME_EXPIRY('U');
 
     private static final StrategyCode[] BY_WIRE = new StrategyCode[256];
 

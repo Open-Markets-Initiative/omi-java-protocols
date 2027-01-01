@@ -212,6 +212,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Entire Cboe format symbol for a quote update
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quoteSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + QUOTE_SYMBOL_OFFSET);
+    }
+
+    /**
      * EFID that will clear the trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -220,6 +232,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -258,6 +282,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
      */
     public TextView contraTrader() {
         return contraTraderView.wrap(buffer, offset + CONTRA_TRADER_OFFSET);
+    }
+
+    /**
+     * Only present on local book trades, not present on routed trades
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraTraderRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_TRADER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -335,6 +371,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * MarketingFeeCode
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -343,6 +391,18 @@ public final class QuoteExecutionMessage extends Flyweight implements Message {
      */
     public TextView marketingFeeCode() {
         return marketingFeeCodeView.wrap(buffer, offset + MARKETING_FEE_CODE_OFFSET);
+    }
+
+    /**
+     * MarketingFeeCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketingFeeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + MARKETING_FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**

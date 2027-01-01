@@ -8,9 +8,9 @@ package omi.flyweights.ice.icefutures.mdf.impact.v1_1_33.enums;
 public enum AggressorSide {
 
     /**
-     * None
+     * No Aggressor
      */
-    NONE(' '),
+    NO_AGGRESSOR(' '),
 
     /**
      * Buy

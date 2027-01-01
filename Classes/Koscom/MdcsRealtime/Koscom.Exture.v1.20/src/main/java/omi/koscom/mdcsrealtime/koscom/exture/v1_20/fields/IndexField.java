@@ -11,9 +11,9 @@ import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.FieldKind;
 import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.PrintOptions;
 
 /**
- * Current MKF Index value (9 ASCII digits with 2 implied decimal places).
+ * Current MKF Index value (999999.99, the decimal point written).
  *
- * <p>A 9-byte decimal spelled in right-justified ASCII digits, scaled by 10^-2. The bytes re-encode as they arrived.</p>
+ * <p>A 9-byte decimal spelled in right-justified ASCII text writing its own point, 2 places after it. The bytes re-encode as they arrived.</p>
  */
 public final class IndexField extends Field {
 
@@ -28,7 +28,7 @@ public final class IndexField extends Field {
     public static final String NAME = "Index";
 
     /**
-     * The number of implied decimal places the digits are scaled by.
+     * The number of decimal places the text writes after its point.
      */
     public static final int SCALE = 2;
 
@@ -49,14 +49,14 @@ public final class IndexField extends Field {
     }
 
     /**
-     * Sets the value, spelling its digits right-justified behind zeros, a negative value's sign leading them.
+     * Sets the value, spelling it with its point right-justified behind zeros, a negative value's sign leading them.
      *
      * @param value the value to encode, or null to clear the field
      * @throws ArithmeticException when the value has more decimal places than the field's scale, or more characters than its width
      */
     public void value(BigDecimal value) {
-        BigInteger unscaled = value == null ? BigInteger.ZERO : value.setScale(SCALE, RoundingMode.UNNECESSARY).unscaledValue();
-        String digits = value == null ? "" : unscaled.abs().toString();
+        BigDecimal unscaled = value == null ? BigDecimal.ZERO : value.setScale(SCALE, RoundingMode.UNNECESSARY);
+        String digits = value == null ? "" : unscaled.abs().toPlainString();
         int sign = unscaled.signum() < 0 ? 1 : 0;
         if (sign + digits.length() > BYTE_LENGTH) {
             throw new ArithmeticException(NAME + " holds " + BYTE_LENGTH + " characters, not " + (sign + digits.length()));
@@ -94,7 +94,7 @@ public final class IndexField extends Field {
 
         System.arraycopy(data, offset, text, 0, BYTE_LENGTH);
         String digits = new String(text, StandardCharsets.US_ASCII).strip();
-        this.value = digits.matches("-?[0-9]+") ? new BigDecimal(new BigInteger(digits), SCALE) : null;
+        this.value = digits.matches("[-+]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)") ? new BigDecimal(digits) : null;
         markDecoded(data, offset);
         return true;
     }

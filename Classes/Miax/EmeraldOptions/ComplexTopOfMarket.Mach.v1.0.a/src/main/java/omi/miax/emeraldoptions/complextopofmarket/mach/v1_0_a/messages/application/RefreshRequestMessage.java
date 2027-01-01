@@ -19,11 +19,6 @@ import omi.miax.emeraldoptions.complextopofmarket.mach.v1_0_a.types.PrintOptions
 public final class RefreshRequestMessage implements Message {
 
     /**
-     * The character identifying this message on the wire.
-     */
-    public static final char MESSAGE_TYPE = 'R';
-
-    /**
      * This message's fixed width on the wire.
      */
     public static final int BYTE_LENGTH = 1;
@@ -58,7 +53,7 @@ public final class RefreshRequestMessage implements Message {
 
     @Override
     public Optional<Character> type() {
-        return Optional.of(MESSAGE_TYPE);
+        return Optional.empty();
     }
 
     @Override

@@ -15,7 +15,7 @@ public enum OrdStatus {
     /**
      * Partially Filled
      */
-    PARTIALLYFILLED('1'),
+    PARTIALLY_FILLED('1'),
 
     /**
      * Filled

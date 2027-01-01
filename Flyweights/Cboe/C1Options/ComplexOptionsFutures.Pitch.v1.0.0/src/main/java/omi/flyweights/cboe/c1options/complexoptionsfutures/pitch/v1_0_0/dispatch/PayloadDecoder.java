@@ -7,6 +7,7 @@ import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.AuctionNotificationMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.AuctionSummaryMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.AuctionTradeMessage;
+import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.ComplexOptionsFuturesInstrumentDefinitionMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.DeleteOrderMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.EndOfSessionMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.ModifyOrderLongMessage;
@@ -18,6 +19,7 @@ import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.ReduceSizeShortMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.SymbolMappingMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeMessage;
+import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeReferenceMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeFuturesOptionsMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeLongMessage;
 import omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeShortMessage;
@@ -36,6 +38,8 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final TimeReferenceMessage timeReferenceMessage = new TimeReferenceMessage();
+
     private final TimeMessage timeMessage = new TimeMessage();
 
     private final UnitClearMessage unitClearMessage = new UnitClearMessage();
@@ -43,6 +47,8 @@ public final class PayloadDecoder {
     private final TransactionBeginMessage transactionBeginMessage = new TransactionBeginMessage();
 
     private final TransactionEndMessage transactionEndMessage = new TransactionEndMessage();
+
+    private final ComplexOptionsFuturesInstrumentDefinitionMessage complexOptionsFuturesInstrumentDefinitionMessage = new ComplexOptionsFuturesInstrumentDefinitionMessage();
 
     private final SymbolMappingMessage symbolMappingMessage = new SymbolMappingMessage();
 
@@ -103,6 +109,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 177L) {
+            timeReferenceMessage.wrap(buffer, offset, end);
+            return timeReferenceMessage;
+        }
         if (messageType == 32L) {
             timeMessage.wrap(buffer, offset, end);
             return timeMessage;
@@ -118,6 +128,10 @@ public final class PayloadDecoder {
         if (messageType == 189L) {
             transactionEndMessage.wrap(buffer, offset, end);
             return transactionEndMessage;
+        }
+        if (messageType == 252L) {
+            complexOptionsFuturesInstrumentDefinitionMessage.wrap(buffer, offset, end);
+            return complexOptionsFuturesInstrumentDefinitionMessage;
         }
         if (messageType == 46L) {
             symbolMappingMessage.wrap(buffer, offset, end);

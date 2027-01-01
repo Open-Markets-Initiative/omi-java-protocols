@@ -182,9 +182,13 @@ public final class SequencedDataPacket implements Message {
         } else if (sequencedMessage instanceof BestBidAndAskUpdateLongFormMessage) {
             sequencedMessageType.value(SequencedMessageType.BEST_BID_AND_ASK_UPDATE_LONG_FORM_MESSAGE);
         } else if (sequencedMessage instanceof BestBidOrAskUpdateShortFormMessage) {
-            sequencedMessageType.value(SequencedMessageType.BEST_BID_OR_ASK_UPDATE_SHORT_FORM_MESSAGE);
+            if (!sequencedMessageType.hasValue() || !(sequencedMessageType.rawValue() == 'b' || sequencedMessageType.rawValue() == 'a')) {
+                sequencedMessageType.value(SequencedMessageType.BEST_BID_OR_ASK_UPDATE_SHORT_FORM_MESSAGE);
+            }
         } else if (sequencedMessage instanceof BestBidOrAskUpdateLongFormMessage) {
-            sequencedMessageType.value(SequencedMessageType.BEST_BID_OR_ASK_UPDATE_LONG_FORM_MESSAGE);
+            if (!sequencedMessageType.hasValue() || !(sequencedMessageType.rawValue() == 'B' || sequencedMessageType.rawValue() == 'A')) {
+                sequencedMessageType.value(SequencedMessageType.BEST_BID_OR_ASK_UPDATE_LONG_FORM_MESSAGE);
+            }
         } else if (sequencedMessage instanceof TradeReportMessage) {
             sequencedMessageType.value(SequencedMessageType.TRADE_REPORT_MESSAGE);
         } else if (sequencedMessage instanceof BrokenTradeReportMessage) {

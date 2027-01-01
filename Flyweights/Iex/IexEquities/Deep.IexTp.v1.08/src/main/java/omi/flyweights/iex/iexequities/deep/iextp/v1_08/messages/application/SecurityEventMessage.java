@@ -99,6 +99,18 @@ public final class SecurityEventMessage extends Flyweight implements Message {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
     }
 
+    /**
+     * Security identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

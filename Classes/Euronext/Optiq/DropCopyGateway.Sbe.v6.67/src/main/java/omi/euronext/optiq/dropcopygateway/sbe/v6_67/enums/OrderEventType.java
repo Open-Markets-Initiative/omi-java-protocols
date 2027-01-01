@@ -62,7 +62,7 @@ public enum OrderEventType {
     /**
      * GTC_GTD_Reload
      */
-    GTCGTD_RELOAD((short) 11, "GTC_GTD_Reload"),
+    GTC_GTD_RELOAD((short) 11, "GTC_GTD_Reload"),
 
     /**
      * Open_Order_Request
@@ -77,7 +77,7 @@ public enum OrderEventType {
     /**
      * Killed_by_Corporate_Event_Reload
      */
-    KILLEDBY_CORPORATE_EVENT_RELOAD((short) 14, "Killed_by_Corporate_Event_Reload"),
+    KILLED_BY_CORPORATE_EVENT_RELOAD((short) 14, "Killed_by_Corporate_Event_Reload"),
 
     /**
      * Ownership_Request
@@ -112,7 +112,7 @@ public enum OrderEventType {
     /**
      * Move_Dark_to_COB
      */
-    MOVE_DARKTO_COB((short) 23, "Move_Dark_to_COB"),
+    MOVE_DARK_TO_COB((short) 23, "Move_Dark_to_COB"),
 
     /**
      * Parked
@@ -164,17 +164,17 @@ public enum OrderEventType {
             case 8 -> Optional.of(MTL);
             case 9 -> Optional.of(VFA_VFC);
             case 10 -> Optional.of(COLLAR_BREACH);
-            case 11 -> Optional.of(GTCGTD_RELOAD);
+            case 11 -> Optional.of(GTC_GTD_RELOAD);
             case 12 -> Optional.of(OPEN_ORDER_REQUEST);
             case 13 -> Optional.of(EXPIRED_RELOAD);
-            case 14 -> Optional.of(KILLEDBY_CORPORATE_EVENT_RELOAD);
+            case 14 -> Optional.of(KILLED_BY_CORPORATE_EVENT_RELOAD);
             case 15 -> Optional.of(OWNERSHIP_REQUEST);
             case 18 -> Optional.of(IMPLICIT);
             case 19 -> Optional.of(ROUTED);
             case 20 -> Optional.of(ROUTED_NEW);
             case 21 -> Optional.of(ROUTED_FILL);
             case 22 -> Optional.of(ROUTED_CANCEL);
-            case 23 -> Optional.of(MOVE_DARKTO_COB);
+            case 23 -> Optional.of(MOVE_DARK_TO_COB);
             case 24 -> Optional.of(PARKED);
             default -> Optional.empty();
         };

@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_10_a.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.types.PrintOptions;
 
 /**
- * Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description referenced order removed liquidity from or added liquidity to the MEMX book.
+ * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
  */
 public final class LastLiquidityIndField extends Field {
 

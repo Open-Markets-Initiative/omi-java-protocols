@@ -406,6 +406,18 @@ public final class ExecutionReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
      * Side of the order.
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}

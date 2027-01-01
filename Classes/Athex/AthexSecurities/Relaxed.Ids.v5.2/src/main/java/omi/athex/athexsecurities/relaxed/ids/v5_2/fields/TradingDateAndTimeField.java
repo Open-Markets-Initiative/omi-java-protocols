@@ -12,7 +12,7 @@ import omi.athex.athexsecurities.relaxed.ids.v5_2.types.PrintOptions;
 /**
  * Date and time of the trade, expressed as Utc, which may be prior to the current trading date
  *
- * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSmmmuuu. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 20 ASCII characters as YYYYMMDDHHMMSSuuuuuu. The bytes re-encode as they arrived.</p>
  */
 public final class TradingDateAndTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class TradingDateAndTimeField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYYMMDDHHMMSSmmmuuu";
+    public static final String TOKEN = "YYYYMMDDHHMMSSuuuuuu";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

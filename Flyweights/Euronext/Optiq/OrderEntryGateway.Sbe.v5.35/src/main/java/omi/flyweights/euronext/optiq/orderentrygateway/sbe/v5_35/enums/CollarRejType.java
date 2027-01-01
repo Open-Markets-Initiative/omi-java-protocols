@@ -10,12 +10,12 @@ public enum CollarRejType {
     /**
      * Low_dynamic_collar
      */
-    LOWDYNAMICCOLLAR((short) 1),
+    LOW_DYNAMIC_COLLAR((short) 1),
 
     /**
      * High_dynamic_collar
      */
-    HIGHDYNAMICCOLLAR((short) 2),
+    HIGH_DYNAMIC_COLLAR((short) 2),
 
     /**
      * collarRejType

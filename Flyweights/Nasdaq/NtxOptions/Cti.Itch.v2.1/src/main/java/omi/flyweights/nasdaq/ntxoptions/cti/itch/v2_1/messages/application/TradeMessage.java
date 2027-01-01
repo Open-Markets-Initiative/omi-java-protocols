@@ -520,6 +520,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Option root symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
      *
      * @return the whole container; prefer the named bit accessors
@@ -963,6 +975,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Same side: Sub or multi account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long multiAccountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MULTI_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Same side: Floor broker number/Executing Broker
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -971,6 +995,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView broker() {
         return brokerView.wrap(buffer, offset + BROKER_OFFSET);
+    }
+
+    /**
+     * Same side: Floor broker number/Executing Broker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerRaw() {
+        return (Codec.getIntBE(buffer, offset + BROKER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1032,6 +1068,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Same side: for PHLX, NASDAQ assigned MPID number for a stock leg; for ISE, MPID of the firm at the stock executing venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
      * Same side clearing flags (2 bytes). Only Bit 0 is defined; numbered, as in the other 2 byte flag fields of this message, with bit 15 the least significant bit.
      *
      * @return the whole container; prefer the named bit accessors
@@ -1067,6 +1115,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView executingBroker() {
         return executingBrokerView.wrap(buffer, offset + EXECUTING_BROKER_OFFSET);
+    }
+
+    /**
+     * Executing Broker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long executingBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + EXECUTING_BROKER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1162,6 +1222,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Contra side: for PHLX, NASDAQ assigned MPID number for a stock leg; for ISE, MPID of the firm at the stock executing venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraMpidRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CONTRA_MPID_OFFSET);
+    }
+
+    /**
      * Firm Identifier for the order or Quote
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1170,6 +1242,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView firm() {
         return firmView.wrap(buffer, offset + FIRM_OFFSET);
+    }
+
+    /**
+     * Firm Identifier for the order or Quote
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

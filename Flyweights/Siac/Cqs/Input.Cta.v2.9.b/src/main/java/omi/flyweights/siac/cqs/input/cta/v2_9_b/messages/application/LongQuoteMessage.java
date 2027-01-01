@@ -302,6 +302,18 @@ public final class LongQuoteMessage extends Flyweight implements Message {
     }
 
     /**
+     * FINRA Market Maker ID of the quoting participant on FINRA's Alternative Display Facility, or the FINRA ADF Identifier FNRA. Left justified, space-filled
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long finraMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FINRA_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * For FINRA ADF, represents the FINRA BBO state of the FINRA ADF quote
      *
      * @return the value, or null when the protocol declares none for {@link #finraBboIndicatorRaw()}

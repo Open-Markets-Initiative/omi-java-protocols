@@ -12,7 +12,7 @@ public enum EmmOptional {
     /**
      * Cash_and_Derivative_Central_Order_Book
      */
-    CASHAND_DERIVATIVE_CENTRAL_ORDER_BOOK((short) 1, "Cash_and_Derivative_Central_Order_Book"),
+    CASH_AND_DERIVATIVE_CENTRAL_ORDER_BOOK((short) 1, "Cash_and_Derivative_Central_Order_Book"),
 
     /**
      * NAV_Trading_Facility
@@ -27,27 +27,27 @@ public enum EmmOptional {
     /**
      * Cash_On_Exchange_Off_book
      */
-    CASH_ON_EXCHANGE_OFFBOOK((short) 5, "Cash_On_Exchange_Off_book"),
+    CASH_ON_EXCHANGE_OFF_BOOK((short) 5, "Cash_On_Exchange_Off_book"),
 
     /**
      * Euronext_off_exchange_trade_reports
      */
-    EURONEXTOFFEXCHANGETRADEREPORTS((short) 6, "Euronext_off_exchange_trade_reports"),
+    EURONEXT_OFF_EXCHANGE_TRADE_REPORTS((short) 6, "Euronext_off_exchange_trade_reports"),
 
     /**
      * Derivatives_On_Exchange_Off_book
      */
-    DERIVATIVES_ON_EXCHANGE_OFFBOOK((short) 7, "Derivatives_On_Exchange_Off_book"),
+    DERIVATIVES_ON_EXCHANGE_OFF_BOOK((short) 7, "Derivatives_On_Exchange_Off_book"),
 
     /**
      * ETF_MTF_NAV_Central_Order_Book
      */
-    ETFMTFNAV_CENTRAL_ORDER_BOOK((short) 8, "ETF_MTF_NAV_Central_Order_Book"),
+    ETF_MTF_NAV_CENTRAL_ORDER_BOOK((short) 8, "ETF_MTF_NAV_Central_Order_Book"),
 
     /**
      * Listed_not_traded
      */
-    LISTEDNOTTRADED((short) 9, "Listed_not_traded"),
+    LISTED_NOT_TRADED((short) 9, "Listed_not_traded"),
 
     /**
      * Delta_Neutral_Contingency_Leg
@@ -99,14 +99,14 @@ public enum EmmOptional {
      */
     public static Optional<EmmOptional> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(CASHAND_DERIVATIVE_CENTRAL_ORDER_BOOK);
+            case 1 -> Optional.of(CASH_AND_DERIVATIVE_CENTRAL_ORDER_BOOK);
             case 2 -> Optional.of(NAV_TRADING_FACILITY);
             case 4 -> Optional.of(DERIVATIVES_WHOLESALES);
-            case 5 -> Optional.of(CASH_ON_EXCHANGE_OFFBOOK);
-            case 6 -> Optional.of(EURONEXTOFFEXCHANGETRADEREPORTS);
-            case 7 -> Optional.of(DERIVATIVES_ON_EXCHANGE_OFFBOOK);
-            case 8 -> Optional.of(ETFMTFNAV_CENTRAL_ORDER_BOOK);
-            case 9 -> Optional.of(LISTEDNOTTRADED);
+            case 5 -> Optional.of(CASH_ON_EXCHANGE_OFF_BOOK);
+            case 6 -> Optional.of(EURONEXT_OFF_EXCHANGE_TRADE_REPORTS);
+            case 7 -> Optional.of(DERIVATIVES_ON_EXCHANGE_OFF_BOOK);
+            case 8 -> Optional.of(ETF_MTF_NAV_CENTRAL_ORDER_BOOK);
+            case 9 -> Optional.of(LISTED_NOT_TRADED);
             case 15 -> Optional.of(DELTA_NEUTRAL_CONTINGENCY_LEG);
             case 99 -> Optional.of(NOT_APPLICABLE);
             case 255 -> Optional.of(NO_VALUE);

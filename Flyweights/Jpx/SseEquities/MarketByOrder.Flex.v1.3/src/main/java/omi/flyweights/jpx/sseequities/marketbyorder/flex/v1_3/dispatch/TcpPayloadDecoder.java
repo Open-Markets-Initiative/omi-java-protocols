@@ -5,6 +5,7 @@ import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.messages.applicati
 import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.messages.application.LoginRequestSnapshotMessage;
 import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.messages.application.LoginResultAcceptedMessage;
 import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.messages.application.LoginResultRejectedMessage;
+import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.messages.application.MessageResponseMessage;
 import omi.flyweights.jpx.sseequities.marketbyorder.flex.v1_3.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -23,6 +24,8 @@ public final class TcpPayloadDecoder {
     private final LoginResultAcceptedMessage loginResultAcceptedMessage = new LoginResultAcceptedMessage();
 
     private final LoginResultRejectedMessage loginResultRejectedMessage = new LoginResultRejectedMessage();
+
+    private final MessageResponseMessage messageResponseMessage = new MessageResponseMessage();
 
     private final EndOfMessageMessage endOfMessageMessage = new EndOfMessageMessage();
 
@@ -56,6 +59,9 @@ public final class TcpPayloadDecoder {
             case 'J':
                 loginResultRejectedMessage.wrap(buffer, offset, end);
                 return loginResultRejectedMessage;
+            case 'S':
+                messageResponseMessage.wrap(buffer, offset, end);
+                return messageResponseMessage;
             case 'G':
                 endOfMessageMessage.wrap(buffer, offset, end);
                 return endOfMessageMessage;

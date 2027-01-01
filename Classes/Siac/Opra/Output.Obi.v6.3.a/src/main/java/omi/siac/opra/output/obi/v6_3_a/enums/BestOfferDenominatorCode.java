@@ -3,7 +3,7 @@ package omi.siac.opra.output.obi.v6_3_a.enums;
 import java.util.Optional;
 
 /**
- * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+ * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

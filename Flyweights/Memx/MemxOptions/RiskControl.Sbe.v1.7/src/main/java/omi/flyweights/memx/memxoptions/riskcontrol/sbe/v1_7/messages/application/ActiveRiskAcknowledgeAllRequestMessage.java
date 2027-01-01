@@ -1,5 +1,6 @@
 package omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.messages.application;
 
+import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Codec;
 import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Flyweight;
 import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.Message;
 import omi.flyweights.memx.memxoptions.riskcontrol.sbe.v1_7.types.TextView;
@@ -86,6 +87,18 @@ public final class ActiveRiskAcknowledgeAllRequestMessage extends Flyweight impl
     }
 
     /**
+     * Underlier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlierRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLIER_OFFSET);
+    }
+
+    /**
      * EFID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -94,6 +107,18 @@ public final class ActiveRiskAcknowledgeAllRequestMessage extends Flyweight impl
      */
     public TextView efid() {
         return efidView.wrap(buffer, offset + EFID_OFFSET);
+    }
+
+    /**
+     * EFID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long efidRaw() {
+        return (Codec.getIntBE(buffer, offset + EFID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

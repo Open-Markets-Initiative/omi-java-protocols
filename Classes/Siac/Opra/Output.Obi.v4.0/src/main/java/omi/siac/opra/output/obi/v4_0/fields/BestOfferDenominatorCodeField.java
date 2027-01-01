@@ -8,7 +8,7 @@ import omi.siac.opra.output.obi.v4_0.types.FieldKind;
 import omi.siac.opra.output.obi.v4_0.types.PrintOptions;
 
 /**
- * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+ * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
  */
 public final class BestOfferDenominatorCodeField extends Field {
 

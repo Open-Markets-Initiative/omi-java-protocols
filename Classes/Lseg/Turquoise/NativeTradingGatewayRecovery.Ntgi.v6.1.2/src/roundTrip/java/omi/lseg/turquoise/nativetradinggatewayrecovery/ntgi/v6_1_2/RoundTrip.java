@@ -5,17 +5,17 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.BusinessRejectMessage;
 import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.ExecutionReportMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.HeartbeatMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.LogonMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.LogonReplyMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.LogoutMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.MissedMessageReportMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.MissedMessageRequestAckMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.MissedMessageRequestMessage;
 import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.OrderCancelRejectMessage;
 import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.OrderMassCancelReportMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.RejectMessage;
-import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.application.SystemStatusMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.HeartbeatMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.LogonMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.LogonReplyMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.LogoutMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.MissedMessageReportMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.MissedMessageRequestAckMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.MissedMessageRequestMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.RejectMessage;
+import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.messages.session.SystemStatusMessage;
 import omi.lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6_1_2.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

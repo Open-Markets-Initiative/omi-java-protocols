@@ -196,6 +196,18 @@ public final class TradeExecutedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Participant identifier of the owner of the buying order. Blank for anonymous instruments.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdBuyerRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PARTICIPANT_ID_BUYER_OFFSET);
+    }
+
+    /**
      * Participant identifier of the owner of the selling order. Blank for anonymous instruments.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -204,6 +216,18 @@ public final class TradeExecutedMessage extends Flyweight implements Message {
      */
     public TextView participantIdSeller() {
         return participantIdSellerView.wrap(buffer, offset + PARTICIPANT_ID_SELLER_OFFSET);
+    }
+
+    /**
+     * Participant identifier of the owner of the selling order. Blank for anonymous instruments.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdSellerRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PARTICIPANT_ID_SELLER_OFFSET);
     }
 
     @Override

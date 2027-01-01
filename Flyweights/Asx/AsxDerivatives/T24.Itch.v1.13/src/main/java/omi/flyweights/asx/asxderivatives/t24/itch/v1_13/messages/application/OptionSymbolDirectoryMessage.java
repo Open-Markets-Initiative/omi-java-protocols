@@ -4,6 +4,8 @@ import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.Activated;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.ContractType;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.FinancialType;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.OptionType;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.PriceDecimalPosition;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.StrikePriceDecimalPosition;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Codec;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Flyweight;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Message;
@@ -127,14 +129,14 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     public static final int PRIOR_DAY_SETTLEMENT_OFFSET = 53;
 
     /**
-     * The decimal places of {@link #priorDaySettlement()}: its raw integer is the value times ten to this power.
-     */
-    public static final int PRIOR_DAY_SETTLEMENT_DECIMALS = 2;
-
-    /**
      * Where {@link #volatility()} starts, from the message's start.
      */
     public static final int VOLATILITY_OFFSET = 57;
+
+    /**
+     * The decimal places of {@link #volatility()}: its raw integer is the value times ten to this power.
+     */
+    public static final int VOLATILITY_DECIMALS = 3;
 
     /**
      * Where {@link #financialType()} starts, from the message's start.
@@ -160,6 +162,11 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
      * Where {@link #couponRate()} starts, from the message's start.
      */
     public static final int COUPON_RATE_OFFSET = 70;
+
+    /**
+     * The decimal places of {@link #couponRate()}: its raw integer is the value times ten to this power.
+     */
+    public static final int COUPON_RATE_DECIMALS = 2;
 
     /**
      * Where {@link #paymentsPerYear()} starts, from the message's start.
@@ -232,6 +239,18 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     }
 
     /**
+     * Denotes the exchange identifier of the contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
      * Denotes the instrument identifier of the contract
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -240,6 +259,18 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
      */
     public TextView instrument() {
         return instrumentView.wrap(buffer, offset + INSTRUMENT_OFFSET);
+    }
+
+    /**
+     * Denotes the instrument identifier of the contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + INSTRUMENT_OFFSET);
     }
 
     /**
@@ -317,9 +348,18 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Position of the decimal point in the price
      *
-     * @return the value
+     * @return the value, or null when the protocol declares none for {@link #priceDecimalPositionRaw()}
      */
-    public short priceDecimalPosition() {
+    public PriceDecimalPosition priceDecimalPosition() {
+        return PriceDecimalPosition.get(priceDecimalPositionRaw());
+    }
+
+    /**
+     * Position of the decimal point in the price
+     *
+     * @return the value as it was sent
+     */
+    public short priceDecimalPositionRaw() {
         return (short) (buffer.getByte(offset + PRICE_DECIMAL_POSITION_OFFSET) & 0xFF);
     }
 
@@ -344,9 +384,18 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Position of the decimal point in the price.
      *
-     * @return the value
+     * @return the value, or null when the protocol declares none for {@link #strikePriceDecimalPositionRaw()}
      */
-    public short strikePriceDecimalPosition() {
+    public StrikePriceDecimalPosition strikePriceDecimalPosition() {
+        return StrikePriceDecimalPosition.get(strikePriceDecimalPositionRaw());
+    }
+
+    /**
+     * Position of the decimal point in the price.
+     *
+     * @return the value as it was sent
+     */
+    public short strikePriceDecimalPositionRaw() {
         return (short) (buffer.getByte(offset + STRIKE_PRICE_DECIMAL_POSITION_OFFSET) & 0xFF);
     }
 
@@ -380,7 +429,7 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Prior Day Settlement price
      *
-     * @return the raw integer, the value times ten to the power of PRIOR_DAY_SETTLEMENT_DECIMALS
+     * @return the value
      */
     public int priorDaySettlement() {
         return Codec.getIntBE(buffer, offset + PRIOR_DAY_SETTLEMENT_OFFSET);
@@ -389,7 +438,7 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of VOLATILITY_DECIMALS
      */
     public long volatility() {
         return Codec.getIntBE(buffer, offset + VOLATILITY_OFFSET) & 0xFFFFFFFFL;
@@ -425,6 +474,18 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     }
 
     /**
+     * Currency of contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Size of each lot or face value of each lot
      *
      * @return the value
@@ -445,7 +506,7 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Implied 2 decimal value indicating the coupon rate for bonds, e.g. 1234=12.34%, Financial Type is “X” only
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of COUPON_RATE_DECIMALS
      */
     public int couponRate() {
         return Codec.getShortBE(buffer, offset + COUPON_RATE_OFFSET) & 0xFFFF;
@@ -504,10 +565,22 @@ public final class OptionSymbolDirectoryMessage extends Flyweight implements Mes
         }
         builder.append(", strike=").append(strike());
         builder.append(", underlyingContractNumber=").append(underlyingContractNumber());
-        builder.append(", priceDecimalPosition=").append(priceDecimalPosition());
+        PriceDecimalPosition priceDecimalPosition = priceDecimalPosition();
+        if (priceDecimalPosition == null) {
+            builder.append(", priceDecimalPosition=").append(priceDecimalPositionRaw());
+        }
+        else {
+            builder.append(", priceDecimalPosition=").append(priceDecimalPosition.name());
+        }
         builder.append(", priceFractionalDenominator=").append(priceFractionalDenominator());
         builder.append(", priceMinimumTick=").append(priceMinimumTick());
-        builder.append(", strikePriceDecimalPosition=").append(strikePriceDecimalPosition());
+        StrikePriceDecimalPosition strikePriceDecimalPosition = strikePriceDecimalPosition();
+        if (strikePriceDecimalPosition == null) {
+            builder.append(", strikePriceDecimalPosition=").append(strikePriceDecimalPositionRaw());
+        }
+        else {
+            builder.append(", strikePriceDecimalPosition=").append(strikePriceDecimalPosition.name());
+        }
         builder.append(", strikePriceFractionalDenominator=").append(strikePriceFractionalDenominator());
         builder.append(", strikePriceMinimumTick=").append(strikePriceMinimumTick());
         builder.append(", lastTradingDate=").append(lastTradingDate());

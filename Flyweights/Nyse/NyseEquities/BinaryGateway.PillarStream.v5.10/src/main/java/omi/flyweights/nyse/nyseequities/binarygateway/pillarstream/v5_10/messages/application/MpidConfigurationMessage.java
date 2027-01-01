@@ -107,6 +107,18 @@ public final class MpidConfigurationMessage extends Flyweight implements Message
     }
 
     /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Unique identifier of the gateway session – SenderCompID.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

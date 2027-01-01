@@ -37,7 +37,7 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_340(340, "MDIncrementalRefreshTradeBlocks"),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_ORIGINAL(340, "MDIncrementalRefreshTradeBlocks"),
 
     /**
      * QuoteRequest
@@ -57,17 +57,17 @@ public enum TemplateId {
     /**
      * MDIncrementalRefreshTradeBlocks
      */
-    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_349(349, "MDIncrementalRefreshTradeBlocks"),
+    MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_LEGACY(349, "MDIncrementalRefreshTradeBlocks"),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_351(351, "MDIncrementalRefreshEris"),
+    MD_INCREMENTAL_REFRESH_ERIS_ORIGINAL(351, "MDIncrementalRefreshEris"),
 
     /**
      * MDIncrementalRefreshEris
      */
-    MD_INCREMENTAL_REFRESH_ERIS_353(353, "MDIncrementalRefreshEris"),
+    MD_INCREMENTAL_REFRESH_ERIS(353, "MDIncrementalRefreshEris"),
 
     /**
      * MDIncrementalRefreshOTC
@@ -119,13 +119,13 @@ public enum TemplateId {
             case 316 -> Optional.of(ADMIN_LOGOUT);
             case 333 -> Optional.of(MD_INCREMENTAL_REFRESH_ERIS_REFERENCE_DATA_AND_DAILY_STATISTICS);
             case 339 -> Optional.of(MD_NEWS_INDICES);
-            case 340 -> Optional.of(MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_340);
+            case 340 -> Optional.of(MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_ORIGINAL);
             case 345 -> Optional.of(QUOTE_REQUEST);
             case 347 -> Optional.of(MD_INSTRUMENT_DEFINITION_INDICES);
             case 348 -> Optional.of(MD_INCREMENTAL_REFRESH_INDICES);
-            case 349 -> Optional.of(MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_349);
-            case 351 -> Optional.of(MD_INCREMENTAL_REFRESH_ERIS_351);
-            case 353 -> Optional.of(MD_INCREMENTAL_REFRESH_ERIS_353);
+            case 349 -> Optional.of(MD_INCREMENTAL_REFRESH_TRADE_BLOCKS_LEGACY);
+            case 351 -> Optional.of(MD_INCREMENTAL_REFRESH_ERIS_ORIGINAL);
+            case 353 -> Optional.of(MD_INCREMENTAL_REFRESH_ERIS);
             case 356 -> Optional.of(MD_INCREMENTAL_REFRESH_OTC);
             case 363 -> Optional.of(MD_INSTRUMENT_DEFINITION_ERIS);
             default -> Optional.empty();

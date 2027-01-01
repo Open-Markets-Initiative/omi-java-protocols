@@ -15,7 +15,7 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteRejectReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.RiskProtectionResetField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeOptionalField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.MassQuoteReportMessageNoQuoteSetsGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.ReportQuoteSetsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -85,7 +85,7 @@ public final class MassQuoteReportMessage implements Message {
     /**
      * noQuoteSets Block
      */
-    private final MassQuoteReportMessageNoQuoteSetsGroups massQuoteReportMessageNoQuoteSetsGroups = new MassQuoteReportMessageNoQuoteSetsGroups();
+    private final ReportQuoteSetsGroups reportQuoteSetsGroups = new ReportQuoteSetsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -180,10 +180,10 @@ public final class MassQuoteReportMessage implements Message {
     /**
      * noQuoteSets Block
      *
-     * @return the MassQuoteReportMessageNoQuoteSetsGroups record
+     * @return the ReportQuoteSetsGroups record
      */
-    public MassQuoteReportMessageNoQuoteSetsGroups massQuoteReportMessageNoQuoteSetsGroups() {
-        return massQuoteReportMessageNoQuoteSetsGroups;
+    public ReportQuoteSetsGroups reportQuoteSetsGroups() {
+        return reportQuoteSetsGroups;
     }
 
     @Override
@@ -193,7 +193,7 @@ public final class MassQuoteReportMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + massQuoteReportMessageNoQuoteSetsGroups.byteLength() - MassQuoteReportMessageNoQuoteSetsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + reportQuoteSetsGroups.byteLength() - ReportQuoteSetsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -269,10 +269,10 @@ public final class MassQuoteReportMessage implements Message {
             return false;
         }
         cursor += TextField.BYTE_LENGTH;
-        if (!massQuoteReportMessageNoQuoteSetsGroups.parseFrom(data, cursor, end)) {
+        if (!reportQuoteSetsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += massQuoteReportMessageNoQuoteSetsGroups.byteLength();
+        cursor += reportQuoteSetsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -290,7 +290,7 @@ public final class MassQuoteReportMessage implements Message {
         cursor = meAcceptanceTimeOptional.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = text.encode(data, cursor);
-        cursor = massQuoteReportMessageNoQuoteSetsGroups.encode(data, cursor);
+        cursor = reportQuoteSetsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -306,7 +306,7 @@ public final class MassQuoteReportMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        massQuoteReportMessageNoQuoteSetsGroups.clear();
+        reportQuoteSetsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -326,7 +326,7 @@ public final class MassQuoteReportMessage implements Message {
                 return false;
             }
         }
-        return massQuoteReportMessageNoQuoteSetsGroups.isRecognized();
+        return reportQuoteSetsGroups.isRecognized();
     }
 
     @Override
@@ -339,7 +339,7 @@ public final class MassQuoteReportMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteReportMessageNoQuoteSetsGroups.isValid()) {
+        if (!reportQuoteSetsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -392,8 +392,8 @@ public final class MassQuoteReportMessage implements Message {
         if (!text.isDecoded()) {
             return Optional.of(text);
         }
-        if (!massQuoteReportMessageNoQuoteSetsGroups.isDecoded()) {
-            return massQuoteReportMessageNoQuoteSetsGroups.failedAt();
+        if (!reportQuoteSetsGroups.isDecoded()) {
+            return reportQuoteSetsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -430,7 +430,7 @@ public final class MassQuoteReportMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(massQuoteReportMessageNoQuoteSetsGroups.diffFields(message.massQuoteReportMessageNoQuoteSetsGroups));
+        changed.addAll(reportQuoteSetsGroups.diffFields(message.reportQuoteSetsGroups));
         return changed;
     }
 
@@ -465,7 +465,7 @@ public final class MassQuoteReportMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            massQuoteReportMessageNoQuoteSetsGroups.toFormattedString(builder, options);
+            reportQuoteSetsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -477,7 +477,7 @@ public final class MassQuoteReportMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        massQuoteReportMessageNoQuoteSetsGroups.toFormattedString(builder, nested);
+        reportQuoteSetsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -493,11 +493,11 @@ public final class MassQuoteReportMessage implements Message {
         if (!(other instanceof MassQuoteReportMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && massQuoteReportMessageNoQuoteSetsGroups.equals(message.massQuoteReportMessageNoQuoteSetsGroups);
+        return fields.equals(message.fields) && reportQuoteSetsGroups.equals(message.reportQuoteSetsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, massQuoteReportMessageNoQuoteSetsGroups);
+        return Objects.hash(fields, reportQuoteSetsGroups);
     }
 }

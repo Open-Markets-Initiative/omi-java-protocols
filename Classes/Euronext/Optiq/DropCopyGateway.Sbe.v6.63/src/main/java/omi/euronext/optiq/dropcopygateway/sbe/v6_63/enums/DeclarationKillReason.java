@@ -12,17 +12,17 @@ public enum DeclarationKillReason {
     /**
      * Canceled_by_Entering_Firm
      */
-    CANCELEDBY_ENTERING_FIRM((short) 1, "Canceled_by_Entering_Firm"),
+    CANCELED_BY_ENTERING_FIRM((short) 1, "Canceled_by_Entering_Firm"),
 
     /**
      * Refused_by_Counterpart
      */
-    REFUSEDBY_COUNTERPART((short) 2, "Refused_by_Counterpart"),
+    REFUSED_BY_COUNTERPART((short) 2, "Refused_by_Counterpart"),
 
     /**
      * Canceled_by_MO
      */
-    CANCELEDBY_MO((short) 3, "Canceled_by_MO"),
+    CANCELED_BY_MO((short) 3, "Canceled_by_MO"),
 
     /**
      * Expired
@@ -32,12 +32,12 @@ public enum DeclarationKillReason {
     /**
      * Eliminated_by_the_System
      */
-    ELIMINATEDBYTHE_SYSTEM((short) 5, "Eliminated_by_the_System"),
+    ELIMINATED_BY_THE_SYSTEM((short) 5, "Eliminated_by_the_System"),
 
     /**
      * Cancelled_Upon_CSD_request
      */
-    CANCELLED_UPON_CS_DREQUEST((short) 6, "Cancelled_Upon_CSD_request");
+    CANCELLED_UPON_CSD_REQUEST((short) 6, "Cancelled_Upon_CSD_request");
 
     private final short wire;
 
@@ -74,12 +74,12 @@ public enum DeclarationKillReason {
      */
     public static Optional<DeclarationKillReason> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(CANCELEDBY_ENTERING_FIRM);
-            case 2 -> Optional.of(REFUSEDBY_COUNTERPART);
-            case 3 -> Optional.of(CANCELEDBY_MO);
+            case 1 -> Optional.of(CANCELED_BY_ENTERING_FIRM);
+            case 2 -> Optional.of(REFUSED_BY_COUNTERPART);
+            case 3 -> Optional.of(CANCELED_BY_MO);
             case 4 -> Optional.of(EXPIRED);
-            case 5 -> Optional.of(ELIMINATEDBYTHE_SYSTEM);
-            case 6 -> Optional.of(CANCELLED_UPON_CS_DREQUEST);
+            case 5 -> Optional.of(ELIMINATED_BY_THE_SYSTEM);
+            case 6 -> Optional.of(CANCELLED_UPON_CSD_REQUEST);
             default -> Optional.empty();
         };
     }

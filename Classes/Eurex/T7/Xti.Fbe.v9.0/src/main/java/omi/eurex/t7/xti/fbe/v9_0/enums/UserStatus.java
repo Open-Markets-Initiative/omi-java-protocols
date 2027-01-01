@@ -12,17 +12,17 @@ public enum UserStatus {
     /**
      * Forced user logout by exchange
      */
-    USERFORCEDLOGOUT((short) 7, "Forced user logout by exchange"),
+    USER_FORCED_LOGOUT((short) 7, "Forced user logout by exchange"),
 
     /**
      * Admission to trading suspended
      */
-    USERSTOPPED((short) 10, "Admission to trading suspended"),
+    USER_STOPPED((short) 10, "Admission to trading suspended"),
 
     /**
      * Suspension revoked
      */
-    USERRELEASED((short) 11, "Suspension revoked"),
+    USER_RELEASED((short) 11, "Suspension revoked"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum UserStatus {
      */
     public static Optional<UserStatus> fromWire(short wire) {
         return switch (wire) {
-            case 7 -> Optional.of(USERFORCEDLOGOUT);
-            case 10 -> Optional.of(USERSTOPPED);
-            case 11 -> Optional.of(USERRELEASED);
+            case 7 -> Optional.of(USER_FORCED_LOGOUT);
+            case 10 -> Optional.of(USER_STOPPED);
+            case 11 -> Optional.of(USER_RELEASED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -15,7 +15,7 @@ public enum ShortCodeRoleQualifier {
     /**
      * Firm_or_Legal_Entity
      */
-    FIRMOR_LEGAL_ENTITY((short) 23),
+    FIRM_OR_LEGAL_ENTITY((short) 23),
 
     /**
      * Natural_Person

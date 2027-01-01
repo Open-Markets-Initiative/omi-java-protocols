@@ -87,6 +87,18 @@ public final class SystemEventMessage extends Flyweight implements Message {
     }
 
     /**
+     * Id for symbol grouping (Board level only).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return Codec.getLongBE(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
      * Event Code.
      *
      * @return the value, or null when the protocol declares none for {@link #eventCodeRaw()}

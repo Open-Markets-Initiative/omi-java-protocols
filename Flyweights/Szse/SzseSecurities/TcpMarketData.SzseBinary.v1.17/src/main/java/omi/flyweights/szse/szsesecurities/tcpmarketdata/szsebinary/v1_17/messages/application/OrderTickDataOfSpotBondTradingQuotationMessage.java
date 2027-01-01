@@ -205,6 +205,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
     }
 
     /**
+     * Category of market data
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mdStreamIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + MD_STREAM_ID_OFFSET);
+    }
+
+    /**
      * Security code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -216,6 +228,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
     }
 
     /**
+     * Security code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Source of security code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -224,6 +248,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
      */
     public TextView securityIdSource() {
         return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Source of security code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdSourceRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_ID_SOURCE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -294,6 +330,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
     }
 
     /**
+     * Transaction member's ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + MEMBER_ID_OFFSET);
+    }
+
+    /**
      * Investor type
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -302,6 +350,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
      */
     public TextView investorType() {
         return investorTypeView.wrap(buffer, offset + INVESTOR_TYPE_OFFSET);
+    }
+
+    /**
+     * Investor type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long investorTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + INVESTOR_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -335,6 +395,18 @@ public final class OrderTickDataOfSpotBondTradingQuotationMessage extends Flywei
      */
     public TextView traderCode() {
         return traderCodeView.wrap(buffer, offset + TRADER_CODE_OFFSET);
+    }
+
+    /**
+     * Trader code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderCodeRaw() {
+        return Codec.getLongBE(buffer, offset + TRADER_CODE_OFFSET);
     }
 
     /**

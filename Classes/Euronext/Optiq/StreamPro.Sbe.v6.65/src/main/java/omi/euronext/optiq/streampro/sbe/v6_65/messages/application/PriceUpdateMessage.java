@@ -10,7 +10,7 @@ import omi.euronext.optiq.streampro.sbe.v6_65.fields.EmmField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.EventTimeField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.RebroadcastIndicatorField;
-import omi.euronext.optiq.streampro.sbe.v6_65.structs.PriceUpdateMessagePricesGroups;
+import omi.euronext.optiq.streampro.sbe.v6_65.structs.PriceUpdatesGroups;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.PrintOptions;
@@ -55,7 +55,7 @@ public final class PriceUpdateMessage implements Message {
     /**
      * Prices Block
      */
-    private final PriceUpdateMessagePricesGroups priceUpdateMessagePricesGroups = new PriceUpdateMessagePricesGroups();
+    private final PriceUpdatesGroups priceUpdatesGroups = new PriceUpdatesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -105,10 +105,10 @@ public final class PriceUpdateMessage implements Message {
     /**
      * Prices Block
      *
-     * @return the PriceUpdateMessagePricesGroups record
+     * @return the PriceUpdatesGroups record
      */
-    public PriceUpdateMessagePricesGroups priceUpdateMessagePricesGroups() {
-        return priceUpdateMessagePricesGroups;
+    public PriceUpdatesGroups priceUpdatesGroups() {
+        return priceUpdatesGroups;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class PriceUpdateMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + priceUpdateMessagePricesGroups.byteLength() - PriceUpdateMessagePricesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + priceUpdatesGroups.byteLength() - PriceUpdatesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -174,10 +174,10 @@ public final class PriceUpdateMessage implements Message {
             return false;
         }
         cursor += EventTimeField.BYTE_LENGTH;
-        if (!priceUpdateMessagePricesGroups.parseFrom(data, cursor, end)) {
+        if (!priceUpdatesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += priceUpdateMessagePricesGroups.byteLength();
+        cursor += priceUpdatesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -190,7 +190,7 @@ public final class PriceUpdateMessage implements Message {
         cursor = rebroadcastIndicator.encode(data, cursor);
         cursor = emm.encode(data, cursor);
         cursor = eventTime.encode(data, cursor);
-        cursor = priceUpdateMessagePricesGroups.encode(data, cursor);
+        cursor = priceUpdatesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -206,7 +206,7 @@ public final class PriceUpdateMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        priceUpdateMessagePricesGroups.clear();
+        priceUpdatesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -226,7 +226,7 @@ public final class PriceUpdateMessage implements Message {
                 return false;
             }
         }
-        return priceUpdateMessagePricesGroups.isRecognized();
+        return priceUpdatesGroups.isRecognized();
     }
 
     @Override
@@ -239,7 +239,7 @@ public final class PriceUpdateMessage implements Message {
                 return false;
             }
         }
-        if (!priceUpdateMessagePricesGroups.isValid()) {
+        if (!priceUpdatesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -277,8 +277,8 @@ public final class PriceUpdateMessage implements Message {
         if (!eventTime.isDecoded()) {
             return Optional.of(eventTime);
         }
-        if (!priceUpdateMessagePricesGroups.isDecoded()) {
-            return priceUpdateMessagePricesGroups.failedAt();
+        if (!priceUpdatesGroups.isDecoded()) {
+            return priceUpdatesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -310,7 +310,7 @@ public final class PriceUpdateMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(priceUpdateMessagePricesGroups.diffFields(message.priceUpdateMessagePricesGroups));
+        changed.addAll(priceUpdatesGroups.diffFields(message.priceUpdatesGroups));
         return changed;
     }
 
@@ -345,7 +345,7 @@ public final class PriceUpdateMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            priceUpdateMessagePricesGroups.toFormattedString(builder, options);
+            priceUpdatesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -357,7 +357,7 @@ public final class PriceUpdateMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        priceUpdateMessagePricesGroups.toFormattedString(builder, nested);
+        priceUpdatesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -373,11 +373,11 @@ public final class PriceUpdateMessage implements Message {
         if (!(other instanceof PriceUpdateMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && priceUpdateMessagePricesGroups.equals(message.priceUpdateMessagePricesGroups);
+        return fields.equals(message.fields) && priceUpdatesGroups.equals(message.priceUpdatesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, priceUpdateMessagePricesGroups);
+        return Objects.hash(fields, priceUpdatesGroups);
     }
 }

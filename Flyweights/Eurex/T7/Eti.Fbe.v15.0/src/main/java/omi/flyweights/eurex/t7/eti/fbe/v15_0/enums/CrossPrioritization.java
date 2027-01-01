@@ -10,12 +10,12 @@ public enum CrossPrioritization {
     /**
      * Buy side is prioritized
      */
-    BUYSIDE((short) 1),
+    BUY_SIDE((short) 1),
 
     /**
      * Sell side is prioritized
      */
-    SELLSIDE((short) 2),
+    SELL_SIDE((short) 2),
 
     /**
      * No Value

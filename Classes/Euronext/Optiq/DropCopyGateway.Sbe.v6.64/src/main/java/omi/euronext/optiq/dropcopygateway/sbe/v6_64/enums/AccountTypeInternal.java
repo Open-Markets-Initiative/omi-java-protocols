@@ -72,7 +72,7 @@ public enum AccountTypeInternal {
     /**
      * Undertaking_for_Collective_Investment
      */
-    UNDERTAKINGFOR_COLLECTIVE_INVESTMENT((short) 13, "Undertaking_for_Collective_Investment"),
+    UNDERTAKING_FOR_COLLECTIVE_INVESTMENT((short) 13, "Undertaking_for_Collective_Investment"),
 
     /**
      * Omega_Client
@@ -131,7 +131,7 @@ public enum AccountTypeInternal {
             case 10 -> Optional.of(FOREIGN);
             case 11 -> Optional.of(MANAGED_FOREIGN);
             case 12 -> Optional.of(LIQUIDITY_CONTRACT);
-            case 13 -> Optional.of(UNDERTAKINGFOR_COLLECTIVE_INVESTMENT);
+            case 13 -> Optional.of(UNDERTAKING_FOR_COLLECTIVE_INVESTMENT);
             case 14 -> Optional.of(OMEGA_CLIENT);
             case 15 -> Optional.of(CERES_CLIENT);
             default -> Optional.empty();

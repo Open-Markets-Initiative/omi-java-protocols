@@ -379,6 +379,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
     }
 
     /**
+     * Original Sale Condition
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long originalSaleConditionRaw() {
+        return (Codec.getIntBE(buffer, offset + ORIGINAL_SALE_CONDITION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Original Trade Through Exempt Flag
      *
      * @return the character
@@ -432,6 +444,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
      */
     public TextView correctedSaleCondition() {
         return correctedSaleConditionView.wrap(buffer, offset + CORRECTED_SALE_CONDITION_OFFSET);
+    }
+
+    /**
+     * Corrected Sale Condition
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long correctedSaleConditionRaw() {
+        return (Codec.getIntBE(buffer, offset + CORRECTED_SALE_CONDITION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -47,19 +47,9 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     public static final int OPENING_TRADE_OFFSET = 10;
 
     /**
-     * The decimal places of {@link #openingTrade()}: its raw integer is the value times ten to this power.
-     */
-    public static final int OPENING_TRADE_DECIMALS = 2;
-
-    /**
      * Where {@link #highestTrade()} starts, from the message's start.
      */
     public static final int HIGHEST_TRADE_OFFSET = 14;
-
-    /**
-     * The decimal places of {@link #highestTrade()}: its raw integer is the value times ten to this power.
-     */
-    public static final int HIGHEST_TRADE_DECIMALS = 2;
 
     /**
      * Where {@link #lowestTrade()} starts, from the message's start.
@@ -67,19 +57,9 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     public static final int LOWEST_TRADE_OFFSET = 18;
 
     /**
-     * The decimal places of {@link #lowestTrade()}: its raw integer is the value times ten to this power.
-     */
-    public static final int LOWEST_TRADE_DECIMALS = 2;
-
-    /**
      * Where {@link #lastTrade()} starts, from the message's start.
      */
     public static final int LAST_TRADE_OFFSET = 22;
-
-    /**
-     * The decimal places of {@link #lastTrade()}: its raw integer is the value times ten to this power.
-     */
-    public static final int LAST_TRADE_DECIMALS = 2;
 
     /**
      * Where {@link #lastVolume()} starts, from the message's start.
@@ -147,7 +127,7 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     /**
      * Opening Traded Price.
      *
-     * @return the raw integer, the value times ten to the power of OPENING_TRADE_DECIMALS
+     * @return the value
      */
     public int openingTrade() {
         return Codec.getIntBE(buffer, offset + OPENING_TRADE_OFFSET);
@@ -156,7 +136,7 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     /**
      * Highest Traded Price.
      *
-     * @return the raw integer, the value times ten to the power of HIGHEST_TRADE_DECIMALS
+     * @return the value
      */
     public int highestTrade() {
         return Codec.getIntBE(buffer, offset + HIGHEST_TRADE_OFFSET);
@@ -165,7 +145,7 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     /**
      * Lowest Traded Price.
      *
-     * @return the raw integer, the value times ten to the power of LOWEST_TRADE_DECIMALS
+     * @return the value
      */
     public int lowestTrade() {
         return Codec.getIntBE(buffer, offset + LOWEST_TRADE_OFFSET);
@@ -174,7 +154,7 @@ public final class OpenHighLowLastTradeAdjustmentMessage extends Flyweight imple
     /**
      * Last Traded Price.
      *
-     * @return the raw integer, the value times ten to the power of LAST_TRADE_DECIMALS
+     * @return the value
      */
     public int lastTrade() {
         return Codec.getIntBE(buffer, offset + LAST_TRADE_OFFSET);

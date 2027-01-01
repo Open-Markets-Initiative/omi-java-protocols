@@ -3,6 +3,7 @@ package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.messages.appl
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.enums.MarketMakerMode;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.enums.MarketParticipantState;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.enums.PrimaryMarketMaker;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Message;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.TextView;
@@ -86,6 +87,18 @@ public final class MarketParticipantPositionMessage extends Flyweight implements
     }
 
     /**
+     * Denotes the market participant identifier for which the position message is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Stock symbol right padded with spaces.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -94,6 +107,18 @@ public final class MarketParticipantPositionMessage extends Flyweight implements
      */
     public TextView stock() {
         return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
     }
 
     /**

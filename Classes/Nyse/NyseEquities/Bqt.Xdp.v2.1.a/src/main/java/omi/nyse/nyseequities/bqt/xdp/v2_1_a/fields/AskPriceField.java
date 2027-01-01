@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.PrintOptions;
 
 /**
- * The Ask price
+ * The Ask price. Use the Price scale from the symbol mapping index.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

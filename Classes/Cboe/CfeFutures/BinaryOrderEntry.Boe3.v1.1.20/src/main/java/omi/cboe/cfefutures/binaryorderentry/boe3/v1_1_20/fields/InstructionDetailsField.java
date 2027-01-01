@@ -9,14 +9,14 @@ import omi.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.PrintOptions;
 /**
  * Gtc Order Filter
  *
- * <p>A 11-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
+ * <p>A 10-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */
 public final class InstructionDetailsField extends Field {
 
     /**
      * This field's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 11;
+    public static final int BYTE_LENGTH = 10;
 
     /**
      * This field's declared name.

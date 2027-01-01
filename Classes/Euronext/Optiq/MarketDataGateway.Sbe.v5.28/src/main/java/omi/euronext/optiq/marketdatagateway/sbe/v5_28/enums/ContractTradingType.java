@@ -12,22 +12,22 @@ public enum ContractTradingType {
     /**
      * Traded_as_an_outright
      */
-    TRADEDASANOUTRIGHT((short) 1, "Traded_as_an_outright"),
+    TRADED_AS_AN_OUTRIGHT((short) 1, "Traded_as_an_outright"),
 
     /**
      * Not_traded_but_listed_in_contract_data_Traders_may_subscribe_to
      */
-    NOTTRADEDBUTLISTEDINCONTRACTDATA_TRADERSMAYSUBSCRIBETO((short) 2, "Not_traded_but_listed_in_contract_data_Traders_may_subscribe_to"),
+    NOT_TRADED_BUT_LISTED_IN_CONTRACT_DATA_TRADERS_MAY_SUBSCRIBE_TO((short) 2, "Not_traded_but_listed_in_contract_data_Traders_may_subscribe_to"),
 
     /**
      * Traded_as_a_simple_intercommodity_spread
      */
-    TRADEDASASIMPLEINTERCOMMODITYSPREAD((short) 3, "Traded_as_a_simple_intercommodity_spread"),
+    TRADED_AS_A_SIMPLE_INTERCOMMODITY_SPREAD((short) 3, "Traded_as_a_simple_intercommodity_spread"),
 
     /**
      * Traded_as_an_intercommodity_spread
      */
-    TRADEDASANINTERCOMMODITYSPREAD((short) 4, "Traded_as_an_intercommodity_spread");
+    TRADED_AS_AN_INTERCOMMODITY_SPREAD((short) 4, "Traded_as_an_intercommodity_spread");
 
     private final short wire;
 
@@ -64,10 +64,10 @@ public enum ContractTradingType {
      */
     public static Optional<ContractTradingType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(TRADEDASANOUTRIGHT);
-            case 2 -> Optional.of(NOTTRADEDBUTLISTEDINCONTRACTDATA_TRADERSMAYSUBSCRIBETO);
-            case 3 -> Optional.of(TRADEDASASIMPLEINTERCOMMODITYSPREAD);
-            case 4 -> Optional.of(TRADEDASANINTERCOMMODITYSPREAD);
+            case 1 -> Optional.of(TRADED_AS_AN_OUTRIGHT);
+            case 2 -> Optional.of(NOT_TRADED_BUT_LISTED_IN_CONTRACT_DATA_TRADERS_MAY_SUBSCRIBE_TO);
+            case 3 -> Optional.of(TRADED_AS_A_SIMPLE_INTERCOMMODITY_SPREAD);
+            case 4 -> Optional.of(TRADED_AS_AN_INTERCOMMODITY_SPREAD);
             default -> Optional.empty();
         };
     }

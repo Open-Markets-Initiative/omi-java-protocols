@@ -267,7 +267,7 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
     /**
      * messageSendingTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long messageSendingTime() {
         return Codec.getLongLE(buffer, offset + MESSAGE_SENDING_TIME_OFFSET);
@@ -345,6 +345,18 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
      */
     public TextView firmId() {
         return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
     }
 
     /**
@@ -512,6 +524,18 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
     }
 
     /**
+     * enteringCounterparty
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long enteringCounterpartyRaw() {
+        return Codec.getLongBE(buffer, offset + ENTERING_COUNTERPARTY_OFFSET);
+    }
+
+    /**
      * traderID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -556,6 +580,18 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
     }
 
     /**
+     * principalCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long principalCodeRaw() {
+        return Codec.getLongBE(buffer, offset + PRINCIPAL_CODE_OFFSET);
+    }
+
+    /**
      * clearingFirmID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -564,6 +600,18 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
      */
     public TextView clearingFirmIdOptional() {
         return clearingFirmIdOptionalView.wrap(buffer, offset + CLEARING_FIRM_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * clearingFirmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmIdOptionalRaw() {
+        return Codec.getLongBE(buffer, offset + CLEARING_FIRM_ID_OPTIONAL_OFFSET);
     }
 
     /**
@@ -637,7 +685,7 @@ public final class DcDeclarationNewMessage extends Flyweight implements Message 
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", produceTime=").append(produceTime());
         builder.append(", consumeTime=").append(consumeTime());
-        builder.append(", messageSendingTime=").append(Long.toUnsignedString(messageSendingTime()));
+        builder.append(", messageSendingTime=").append(messageSendingTime());
         builder.append(", bookIn=").append(bookIn());
         builder.append(", bookOutTime=").append(bookOutTime());
         builder.append(", oeginFromMember=").append(oeginFromMember());

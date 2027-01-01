@@ -9,8 +9,6 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ClearingFirmField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.CustomGroupIdCntField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.CustomGroupIdOneField;
-import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.CustomGroupIdnField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ManualOrderIndicatorField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.MassCancelIdField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.MassCancelInstField;
@@ -19,6 +17,8 @@ import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.OeoidField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.ProductNameField;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PurgeOrdersBitfield1Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.fields.PurgeOrdersBitfield2Field;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.groups.CustomGroupIdEntry;
+import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.groups.CustomGroupIdList;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Field;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Message;
 import omi.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.PrintOptions;
@@ -33,7 +33,7 @@ public final class PurgeOrdersMessage implements Message {
     /**
      * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int MINIMUM_BYTE_LENGTH = 7;
+    public static final int MINIMUM_BYTE_LENGTH = 3;
 
     /**
      * This message's declared name.
@@ -59,16 +59,6 @@ public final class PurgeOrdersMessage implements Message {
      * Number of repeating CustomGroupID included in this message.
      */
     private final CustomGroupIdCntField customGroupIdCnt = new CustomGroupIdCntField();
-
-    /**
-     * First CustomGroupID. Only present if CustomGroupIDCnt is non-zero.
-     */
-    private final CustomGroupIdOneField customGroupIdOne = new CustomGroupIdOneField();
-
-    /**
-     * Last CustomGroupID.
-     */
-    private final CustomGroupIdnField customGroupIdn = new CustomGroupIdnField();
 
     /**
      * Clearing Firm
@@ -101,9 +91,14 @@ public final class PurgeOrdersMessage implements Message {
     private final OeoidField oeoid = new OeoidField();
 
     /**
+     * Custom Group Id
+     */
+    private final CustomGroupIdList customGroupId = new CustomGroupIdList();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(numberOfPurgeOrdersBitfields, purgeOrdersBitfield1, purgeOrdersBitfield2, customGroupIdCnt, customGroupIdOne, customGroupIdn, clearingFirm, massCancelInst, productName, massCancelId, manualOrderIndicator, oeoid);
+    private final List<Field> fields = List.of(numberOfPurgeOrdersBitfields, purgeOrdersBitfield1, purgeOrdersBitfield2, customGroupIdCnt, clearingFirm, massCancelInst, productName, massCancelId, manualOrderIndicator, oeoid);
 
     private byte[] buffer;
 
@@ -143,24 +138,6 @@ public final class PurgeOrdersMessage implements Message {
      */
     public CustomGroupIdCntField customGroupIdCnt() {
         return customGroupIdCnt;
-    }
-
-    /**
-     * First CustomGroupID. Only present if CustomGroupIDCnt is non-zero.
-     *
-     * @return the CustomGroupIdOne field
-     */
-    public CustomGroupIdOneField customGroupIdOne() {
-        return customGroupIdOne;
-    }
-
-    /**
-     * Last CustomGroupID.
-     *
-     * @return the CustomGroupIdn field
-     */
-    public CustomGroupIdnField customGroupIdn() {
-        return customGroupIdn;
     }
 
     /**
@@ -215,6 +192,17 @@ public final class PurgeOrdersMessage implements Message {
      */
     public OeoidField oeoid() {
         return oeoid;
+    }
+
+    /**
+     * Custom Group Id
+     *
+     * <p>Encode writes this list's size to the CustomGroupIdCnt field.</p>
+     *
+     * @return the CustomGroupId entries
+     */
+    public CustomGroupIdList customGroupId() {
+        return customGroupId;
     }
 
     /**
@@ -316,7 +304,7 @@ public final class PurgeOrdersMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + (purgeOrdersBitfield1Present() ? PurgeOrdersBitfield1Field.BYTE_LENGTH : 0) + (purgeOrdersBitfield2Present() ? PurgeOrdersBitfield2Field.BYTE_LENGTH : 0) + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (massCancelInstPresent() ? MassCancelInstField.BYTE_LENGTH : 0) + (productNamePresent() ? ProductNameField.BYTE_LENGTH : 0) + (massCancelIdPresent() ? MassCancelIdField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0);
+        return MINIMUM_BYTE_LENGTH + (purgeOrdersBitfield1Present() ? PurgeOrdersBitfield1Field.BYTE_LENGTH : 0) + (purgeOrdersBitfield2Present() ? PurgeOrdersBitfield2Field.BYTE_LENGTH : 0) + customGroupId.byteLength() + (clearingFirmPresent() ? ClearingFirmField.BYTE_LENGTH : 0) + (massCancelInstPresent() ? MassCancelInstField.BYTE_LENGTH : 0) + (productNamePresent() ? ProductNameField.BYTE_LENGTH : 0) + (massCancelIdPresent() ? MassCancelIdField.BYTE_LENGTH : 0) + (manualOrderIndicatorPresent() ? ManualOrderIndicatorField.BYTE_LENGTH : 0) + (oeoidPresent() ? OeoidField.BYTE_LENGTH : 0);
     }
 
     /**
@@ -351,8 +339,7 @@ public final class PurgeOrdersMessage implements Message {
             cursor += 1;
         }
         cursor += 1;
-        cursor += 2;
-        cursor += 2;
+        cursor += customGroupId.byteLength();
         if (clearingFirmPresent()) {
             cursor += 4;
         }
@@ -406,35 +393,34 @@ public final class PurgeOrdersMessage implements Message {
         }
         cursor += NumberOfPurgeOrdersBitfieldsField.BYTE_LENGTH;
         if (purgeOrdersBitfield1Present()) {
-            if (end - 5 - cursor < PurgeOrdersBitfield1Field.BYTE_LENGTH || !purgeOrdersBitfield1.parse(data, cursor)) {
+            if (end - 1 - cursor < PurgeOrdersBitfield1Field.BYTE_LENGTH || !purgeOrdersBitfield1.parse(data, cursor)) {
                 return false;
             }
             cursor += PurgeOrdersBitfield1Field.BYTE_LENGTH;
         }
-        if (end - cursor < 5) {
+        if (end - cursor < 1) {
             return false;
         }
         if (purgeOrdersBitfield2Present()) {
-            if (end - 5 - cursor < PurgeOrdersBitfield2Field.BYTE_LENGTH || !purgeOrdersBitfield2.parse(data, cursor)) {
+            if (end - 1 - cursor < PurgeOrdersBitfield2Field.BYTE_LENGTH || !purgeOrdersBitfield2.parse(data, cursor)) {
                 return false;
             }
             cursor += PurgeOrdersBitfield2Field.BYTE_LENGTH;
         }
-        if (end - cursor < 5) {
+        if (end - cursor < 1) {
             return false;
         }
         if (!customGroupIdCnt.parse(data, cursor)) {
             return false;
         }
         cursor += CustomGroupIdCntField.BYTE_LENGTH;
-        if (!customGroupIdOne.parse(data, cursor)) {
+        if (!customGroupId.parse(data, cursor, end, customGroupIdCnt.value())) {
             return false;
         }
-        cursor += CustomGroupIdOneField.BYTE_LENGTH;
-        if (!customGroupIdn.parse(data, cursor)) {
+        cursor += customGroupId.byteLength();
+        if (end - cursor < 0) {
             return false;
         }
-        cursor += CustomGroupIdnField.BYTE_LENGTH;
         if (clearingFirmPresent()) {
             if (end - cursor < ClearingFirmField.BYTE_LENGTH || !clearingFirm.parse(data, cursor)) {
                 return false;
@@ -493,6 +479,10 @@ public final class PurgeOrdersMessage implements Message {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (customGroupId.size() > 255) {
+            throw new IllegalStateException("customGroupId holds " + customGroupId.size() + " entries, more than its count field can state");
+        }
+        customGroupIdCnt.value((short) customGroupId.size());
         if (purgeOrdersBitfield1Present() != purgeOrdersBitfield1.hasValue()) {
             throw new IllegalStateException(purgeOrdersBitfield1.hasValue() ? "purgeOrdersBitfield1 holds a value the fields before it leave off the wire" : "purgeOrdersBitfield1 holds no value, though the fields before it put it on the wire");
         }
@@ -532,8 +522,7 @@ public final class PurgeOrdersMessage implements Message {
             cursor = purgeOrdersBitfield2.encode(data, cursor);
         }
         cursor = customGroupIdCnt.encode(data, cursor);
-        cursor = customGroupIdOne.encode(data, cursor);
-        cursor = customGroupIdn.encode(data, cursor);
+        cursor = customGroupId.encode(data, cursor);
         if (clearingFirmPresent()) {
             cursor = clearingFirm.encode(data, cursor);
         }
@@ -567,6 +556,7 @@ public final class PurgeOrdersMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        customGroupId.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -578,20 +568,29 @@ public final class PurgeOrdersMessage implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields()) {
-            if (!field.isRecognized()) {
+            if (field != customGroupIdCnt && !field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return customGroupId.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields()) {
-            if (!field.isValid()) {
+            if (field != customGroupIdCnt && !field.isValid()) {
                 return false;
             }
+        }
+        if (!customGroupId.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -616,10 +615,38 @@ public final class PurgeOrdersMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!numberOfPurgeOrdersBitfields.isDecoded()) {
+            return Optional.of(numberOfPurgeOrdersBitfields);
+        }
+        if (purgeOrdersBitfield1Present() && !purgeOrdersBitfield1.isDecoded()) {
+            return Optional.of(purgeOrdersBitfield1);
+        }
+        if (purgeOrdersBitfield2Present() && !purgeOrdersBitfield2.isDecoded()) {
+            return Optional.of(purgeOrdersBitfield2);
+        }
+        if (!customGroupIdCnt.isDecoded()) {
+            return Optional.of(customGroupIdCnt);
+        }
+        if (!customGroupId.isDecoded()) {
+            return Optional.of(customGroupId.failedEntry().flatMap(CustomGroupIdEntry::failedAt).orElse(customGroupIdCnt));
+        }
+        if (clearingFirmPresent() && !clearingFirm.isDecoded()) {
+            return Optional.of(clearingFirm);
+        }
+        if (massCancelInstPresent() && !massCancelInst.isDecoded()) {
+            return Optional.of(massCancelInst);
+        }
+        if (productNamePresent() && !productName.isDecoded()) {
+            return Optional.of(productName);
+        }
+        if (massCancelIdPresent() && !massCancelId.isDecoded()) {
+            return Optional.of(massCancelId);
+        }
+        if (manualOrderIndicatorPresent() && !manualOrderIndicator.isDecoded()) {
+            return Optional.of(manualOrderIndicator);
+        }
+        if (oeoidPresent() && !oeoid.isDecoded()) {
+            return Optional.of(oeoid);
         }
         return Optional.empty();
     }
@@ -636,8 +663,6 @@ public final class PurgeOrdersMessage implements Message {
             case "PurgeOrdersBitfield1" -> Optional.of(purgeOrdersBitfield1);
             case "PurgeOrdersBitfield2" -> Optional.of(purgeOrdersBitfield2);
             case "CustomGroupIdCnt" -> Optional.of(customGroupIdCnt);
-            case "CustomGroupIdOne" -> Optional.of(customGroupIdOne);
-            case "CustomGroupIdn" -> Optional.of(customGroupIdn);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "MassCancelInst" -> Optional.of(massCancelInst);
             case "ProductName" -> Optional.of(productName);
@@ -659,6 +684,7 @@ public final class PurgeOrdersMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(customGroupId.diffFields(message.customGroupId));
         return changed;
     }
 
@@ -672,7 +698,7 @@ public final class PurgeOrdersMessage implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -693,6 +719,8 @@ public final class PurgeOrdersMessage implements Message {
                 }
                 onWire.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            customGroupId.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -704,6 +732,7 @@ public final class PurgeOrdersMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        customGroupId.toFormattedString(builder, nested);
     }
 
     @Override
@@ -719,11 +748,11 @@ public final class PurgeOrdersMessage implements Message {
         if (!(other instanceof PurgeOrdersMessage message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && customGroupId.equals(message.customGroupId);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, customGroupId);
     }
 }

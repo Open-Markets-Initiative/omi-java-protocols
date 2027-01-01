@@ -141,6 +141,18 @@ public final class RetransmittingMessage extends Flyweight implements Message {
     }
 
     /**
+     * Unique mark of the announcement. Empty strings indicate announcement summary, which will be sent repeatedly
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long newsIdRaw() {
+        return Codec.getLongBE(buffer, offset + NEWS_ID_OFFSET);
+    }
+
+    /**
      * Re-transmitting status, only effective when the Market Data GateWay front-end processor returns to the Vendor Supplied System server
      *
      * @return the value, or null when the protocol declares none for {@link #resendStatusRaw()}

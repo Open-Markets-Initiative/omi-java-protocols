@@ -2,9 +2,6 @@ package omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.dispatch;
 
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.BusinessRejectMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.ExecutionReportMessage;
-import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.LogonMessage;
-import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.LogonReplyMessage;
-import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.LogoutMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.NewOrderMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.NewQuoteMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.OrderCancelRejectMessage;
@@ -17,10 +14,13 @@ import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.a
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.QuoteRequestRejectMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.QuoteResponseMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.QuoteStatusReportMessage;
-import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.RejectMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.RfqExecutionReportMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.RfqQuoteMessage;
-import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.application.SystemStatusMessage;
+import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.session.LogonMessage;
+import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.session.LogonReplyMessage;
+import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.session.LogoutMessage;
+import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.session.RejectMessage;
+import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.messages.session.SystemStatusMessage;
 import omi.flyweights.lseg.millennium.nativetradinggateway.ntgi.v21_3.types.Message;
 import org.agrona.DirectBuffer;
 

@@ -115,7 +115,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL(0x80L),
+    BOOK_OR_CANCEL(0x80L),
 
     /**
      * Instrument state does not allow processing

@@ -141,6 +141,18 @@ public final class OrderPriorityUpdateAcknowledgmentMessage extends Flyweight im
     }
 
     /**
+     * Firm identifier; must match original order on cancel/replace
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Exchange-assigned identifier of the most recent order
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -203,6 +215,18 @@ public final class OrderPriorityUpdateAcknowledgmentMessage extends Flyweight im
      */
     public TextView preLiquidityIndicator() {
         return preLiquidityIndicatorView.wrap(buffer, offset + PRE_LIQUIDITY_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Pre-liquidity status indicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long preLiquidityIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + PRE_LIQUIDITY_INDICATOR_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

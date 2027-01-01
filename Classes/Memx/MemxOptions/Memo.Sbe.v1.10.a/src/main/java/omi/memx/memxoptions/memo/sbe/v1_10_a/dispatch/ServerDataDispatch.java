@@ -1,6 +1,8 @@
 package omi.memx.memxoptions.memo.sbe.v1_10_a.dispatch;
 
 import java.util.Optional;
+import omi.memx.memxoptions.memo.sbe.v1_10_a.messages.session.EndOfSessionMessage;
+import omi.memx.memxoptions.memo.sbe.v1_10_a.messages.session.HeartbeatMessage;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.messages.session.LoginAcceptedMessage;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.messages.session.LoginRejectedMessage;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.messages.session.ReplayBeginMessage;
@@ -33,12 +35,16 @@ public final class ServerDataDispatch {
      */
     public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
         Message message;
-        if (messageType == 1L) {
+        if (messageType == 0L) {
+            message = new HeartbeatMessage();
+        } else if (messageType == 1L) {
             message = new LoginAcceptedMessage();
         } else if (messageType == 2L) {
             message = new LoginRejectedMessage();
         } else if (messageType == 3L) {
             message = new StartOfSessionMessage();
+        } else if (messageType == 4L) {
+            message = new EndOfSessionMessage();
         } else if (messageType == 5L) {
             message = new ReplayBeginMessage();
         } else if (messageType == 6L) {

@@ -10,7 +10,7 @@ public enum KillReason {
     /**
      * Order_Cancelled_by_Client
      */
-    ORDER_CANCELLEDBY_CLIENT(1),
+    ORDER_CANCELLED_BY_CLIENT(1),
 
     /**
      * Order_Expired
@@ -20,122 +20,122 @@ public enum KillReason {
     /**
      * Order_Cancelled_by_Market_Operations
      */
-    ORDER_CANCELLEDBY_MARKET_OPERATIONS(3),
+    ORDER_CANCELLED_BY_MARKET_OPERATIONS(3),
 
     /**
      * Order_Eliminated_due_to_Corporate_Event
      */
-    ORDER_ELIMINATEDDUETO_CORPORATE_EVENT(4),
+    ORDER_ELIMINATED_DUE_TO_CORPORATE_EVENT(4),
 
     /**
      * Done_for_day
      */
-    DONEFORDAY(5),
+    DONE_FOR_DAY(5),
 
     /**
      * Cancelled_MTL_in_an_empty_Order_Book
      */
-    CANCELLED_MT_LINANEMPTY_ORDER_BOOK(6),
+    CANCELLED_MTL_IN_AN_EMPTY_ORDER_BOOK(6),
 
     /**
      * Cancelled_by_STP
      */
-    CANCELLEDBY_STP(7),
+    CANCELLED_BY_STP(7),
 
     /**
      * Remaining_quantity_killed_IOC
      */
-    REMAININGQUANTITYKILLED_IOC(8),
+    REMAINING_QUANTITY_KILLED_IOC(8),
 
     /**
      * Beginning_of_PAKO_Period
      */
-    BEGINNINGOF_PAKO_PERIOD(9),
+    BEGINNING_OF_PAKO_PERIOD(9),
 
     /**
      * Order_Cancelled_due_to_Cancel_On_Disconnect_Mechanism
      */
-    ORDER_CANCELLEDDUETO_CANCEL_ON_DISCONNECT_MECHANISM(11),
+    ORDER_CANCELLED_DUE_TO_CANCEL_ON_DISCONNECT_MECHANISM(11),
 
     /**
      * RFQ_expired_
      */
-    RF_QEXPIRED(12),
+    RFQ_EXPIRED(12),
 
     /**
      * RFQ_partially_or_fully_matched_with_other_counterparts
      */
-    RF_QPARTIALLYORFULLYMATCHEDWITHOTHERCOUNTERPARTS(13),
+    RFQ_PARTIALLY_OR_FULLY_MATCHED_WITH_OTHER_COUNTERPARTS(13),
 
     /**
      * RFQ_cancelled_by_the_issuer
      */
-    RF_QCANCELLEDBYTHEISSUER(14),
+    RFQ_CANCELLED_BY_THE_ISSUER(14),
 
     /**
      * RFQ_Not_matched_due_to_issuer_orders_features
      */
-    RFQ_NOTMATCHEDDUETOISSUERORDERSFEATURES(15),
+    RFQ_NOT_MATCHED_DUE_TO_ISSUER_ORDERS_FEATURES(15),
 
     /**
      * Quote_cancelled_due_to_Knock_Out
      */
-    QUOTECANCELLEDDUETO_KNOCK_OUT(16),
+    QUOTE_CANCELLED_DUE_TO_KNOCK_OUT(16),
 
     /**
      * Order_cancelled_due_to_a_Kill_command
      */
-    ORDERCANCELLEDDUETOA_KILLCOMMAND(17),
+    ORDER_CANCELLED_DUE_TO_A_KILL_COMMAND(17),
 
     /**
      * LP_Order_cancelled_due_to_RFQ_expiration
      */
-    LP_ORDERCANCELLEDDUETO_RF_QEXPIRATION(19),
+    LP_ORDER_CANCELLED_DUE_TO_RFQ_EXPIRATION(19),
 
     /**
      * LP_Order_cancelled_due_to_RFQ_cancellation
      */
-    LP_ORDERCANCELLEDDUETO_RF_QCANCELLATION(20),
+    LP_ORDER_CANCELLED_DUE_TO_RFQ_CANCELLATION(20),
 
     /**
      * RFQ_Remaining_quantity_killed
      */
-    RFQ_REMAININGQUANTITYKILLED(21),
+    RFQ_REMAINING_QUANTITY_KILLED(21),
 
     /**
      * LP_Order_cancelled_due_to_RFQ_confirmation
      */
-    LP_ORDERCANCELLEDDUETO_RF_QCONFIRMATION(22),
+    LP_ORDER_CANCELLED_DUE_TO_RFQ_CONFIRMATION(22),
 
     /**
      * Order_cancelled_due_to_Market_Maker_Protection
      */
-    ORDERCANCELLEDDUETO_MARKET_MAKER_PROTECTION(23),
+    ORDER_CANCELLED_DUE_TO_MARKET_MAKER_PROTECTION(23),
 
     /**
      * Order_cancelled_by_clearing_risk_manager
      */
-    ORDERCANCELLEDBYCLEARINGRISKMANAGER(24),
+    ORDER_CANCELLED_BY_CLEARING_RISK_MANAGER(24),
 
     /**
      * Order_cancelled_by_member_risk_manager
      */
-    ORDERCANCELLEDBYMEMBERRISKMANAGER(25),
+    ORDER_CANCELLED_BY_MEMBER_RISK_MANAGER(25),
 
     /**
      * Order_cancelled_due_to_Trade_Price_Validation
      */
-    ORDERCANCELLEDDUETO_TRADE_PRICE_VALIDATION(26),
+    ORDER_CANCELLED_DUE_TO_TRADE_PRICE_VALIDATION(26),
 
     /**
      * Conditional_Order_cancelled_due_to_Potential_Matching
      */
-    CONDITIONAL_ORDERCANCELLEDDUETO_POTENTIAL_MATCHING(30),
+    CONDITIONAL_ORDER_CANCELLED_DUE_TO_POTENTIAL_MATCHING(30),
 
     /**
      * Order_Cancelled_due_to_a_potential_trade_outside_FSP_limits
      */
-    ORDER_CANCELLEDDUETOAPOTENTIALTRADEOUTSIDE_FS_PLIMITS(36),
+    ORDER_CANCELLED_DUE_TO_A_POTENTIAL_TRADE_OUTSIDE_FSP_LIMITS(36),
 
     /**
      * Remaining_RFC_Quantity_Cancelled
@@ -145,27 +145,27 @@ public enum KillReason {
     /**
      * Order_Cancelled_due_to_an_incorrect_Reactor_Response
      */
-    ORDER_CANCELLEDDUETOANINCORRECT_REACTOR_RESPONSE(38),
+    ORDER_CANCELLED_DUE_TO_AN_INCORRECT_REACTOR_RESPONSE(38),
 
     /**
      * Order_cancelled_due_to_Order_Price_Control_Collar_breach
      */
-    ORDERCANCELLEDDUETO_ORDER_PRICE_CONTROL_COLLARBREACH(41),
+    ORDER_CANCELLED_DUE_TO_ORDER_PRICE_CONTROL_COLLAR_BREACH(41),
 
     /**
      * Order_cancelled_due_to_Execution_Prevention_Across_All_Firms
      */
-    ORDERCANCELLEDDUETO_EXECUTION_PREVENTION_ACROSS_ALL_FIRMS(42),
+    ORDER_CANCELLED_DUE_TO_EXECUTION_PREVENTION_ACROSS_ALL_FIRMS(42),
 
     /**
      * Cancelled_due_to_Breach_of_MEP_set_by_a_clearing_risk_manager
      */
-    CANCELLEDDUETO_BREACHOF_ME_PSETBYACLEARINGRISKMANAGER(43),
+    CANCELLED_DUE_TO_BREACH_OF_MEP_SET_BY_A_CLEARING_RISK_MANAGER(43),
 
     /**
      * Cancelled_due_to_Breach_of_MEP_set_by_a_member_risk_manager
      */
-    CANCELLEDDUETO_BREACHOF_ME_PSETBYAMEMBERRISKMANAGER(44);
+    CANCELLED_DUE_TO_BREACH_OF_MEP_SET_BY_A_MEMBER_RISK_MANAGER(44);
 
     private static final KillReason[] VALUES = values();
 

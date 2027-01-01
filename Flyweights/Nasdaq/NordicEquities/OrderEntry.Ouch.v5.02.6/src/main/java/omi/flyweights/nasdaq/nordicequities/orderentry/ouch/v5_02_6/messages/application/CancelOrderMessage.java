@@ -89,6 +89,18 @@ public final class CancelOrderMessage extends Flyweight implements Message {
         return userView.wrap(buffer, offset + USER_OFFSET);
     }
 
+    /**
+     * Name of responsible trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USER_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

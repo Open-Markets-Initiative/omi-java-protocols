@@ -3,6 +3,7 @@ package omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_b.groups;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_b.enums.LegSide;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_b.types.Codec;
 import omi.flyweights.miax.sapphireoptions.liquidityfeed.mach.v1_0_b.types.Flyweight;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Leg Definition.
@@ -22,9 +23,9 @@ public final class LegDefinitionEntry extends Flyweight {
     public static final int BYTE_LENGTH = 17;
 
     /**
-     * Where {@link #productId()} starts, from the entry's start.
+     * Where {@link #legProductId()} starts, from the entry's start.
      */
-    public static final int PRODUCT_ID_OFFSET = 0;
+    public static final int LEG_PRODUCT_ID_OFFSET = 0;
 
     /**
      * Where {@link #legRatioQty()} starts, from the entry's start.
@@ -48,12 +49,34 @@ public final class LegDefinitionEntry extends Flyweight {
     }
 
     /**
-     * Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session.
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
+     * Product ID of this individual leg, 0 for a stock leg
      *
      * @return the value
      */
-    public long productId() {
-        return Codec.getIntLE(buffer, offset + PRODUCT_ID_OFFSET) & 0xFFFFFFFFL;
+    public long legProductId() {
+        return Codec.getIntLE(buffer, offset + LEG_PRODUCT_ID_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
@@ -91,7 +114,7 @@ public final class LegDefinitionEntry extends Flyweight {
      */
     public StringBuilder dump(StringBuilder builder) {
         builder.append('{');
-        builder.append("productId=").append(productId());
+        builder.append("legProductId=").append(legProductId());
         builder.append(", legRatioQty=").append(legRatioQty());
         LegSide legSide = legSide();
         if (legSide == null) {

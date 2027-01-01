@@ -177,6 +177,18 @@ public final class ModifyOrderNotification extends Flyweight implements Message 
     }
 
     /**
+     * Five character MPID of the Firm whose order is sent
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MP_ID_OFFSET);
+    }
+
+    /**
      * Exchange assigned unique order ID when order is accepted.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -223,6 +235,18 @@ public final class ModifyOrderNotification extends Flyweight implements Message 
      */
     public TextView operatorLocation() {
         return operatorLocationView.wrap(buffer, offset + OPERATOR_LOCATION_OFFSET);
+    }
+
+    /**
+     * The location associated with Operator ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long operatorLocationRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OPERATOR_LOCATION_OFFSET);
     }
 
     /**
@@ -301,6 +325,18 @@ public final class ModifyOrderNotification extends Flyweight implements Message 
      */
     public TextView selfTradeProtectionGroup() {
         return selfTradeProtectionGroupView.wrap(buffer, offset + SELF_TRADE_PROTECTION_GROUP_OFFSET);
+    }
+
+    /**
+     * Customer specified protection group, if empty string, group is not specified
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long selfTradeProtectionGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SELF_TRADE_PROTECTION_GROUP_OFFSET) & 0xFFFFL);
     }
 
     /**

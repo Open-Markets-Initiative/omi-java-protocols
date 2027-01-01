@@ -22,17 +22,17 @@ public enum RfqPublishIndicator {
     /**
      * Market Data(public) and Designated Sponsor(private)
      */
-    MARKET_DATAAND_DESIGNATED_SPONSOR((short) 3, "Market Data(public) and Designated Sponsor(private)"),
+    MARKET_DATA_AND_DESIGNATED_SPONSOR((short) 3, "Market Data(public) and Designated Sponsor(private)"),
 
     /**
      * Market Maker(private) and Designated Sponsor(private)
      */
-    MARKET_MAKERAND_DESIGNATED_SPONSOR((short) 4, "Market Maker(private) and Designated Sponsor(private)"),
+    MARKET_MAKER_AND_DESIGNATED_SPONSOR((short) 4, "Market Maker(private) and Designated Sponsor(private)"),
 
     /**
      * Market Data(public) and Market Maker(private) and Designated Sponsor(private)
      */
-    MARKET_DATAAND_MARKET_MAKERAND_DESIGNATED_SPONSOR((short) 5, "Market Data(public) and Market Maker(private) and Designated Sponsor(private)"),
+    MARKET_DATA_AND_MARKET_MAKER_AND_DESIGNATED_SPONSOR((short) 5, "Market Data(public) and Market Maker(private) and Designated Sponsor(private)"),
 
     /**
      * Specialist(private)
@@ -81,9 +81,9 @@ public enum RfqPublishIndicator {
         return switch (wire) {
             case 1 -> Optional.of(MARKET_DATA);
             case 2 -> Optional.of(DESIGNATED_SPONSOR);
-            case 3 -> Optional.of(MARKET_DATAAND_DESIGNATED_SPONSOR);
-            case 4 -> Optional.of(MARKET_MAKERAND_DESIGNATED_SPONSOR);
-            case 5 -> Optional.of(MARKET_DATAAND_MARKET_MAKERAND_DESIGNATED_SPONSOR);
+            case 3 -> Optional.of(MARKET_DATA_AND_DESIGNATED_SPONSOR);
+            case 4 -> Optional.of(MARKET_MAKER_AND_DESIGNATED_SPONSOR);
+            case 5 -> Optional.of(MARKET_DATA_AND_MARKET_MAKER_AND_DESIGNATED_SPONSOR);
             case 6 -> Optional.of(SPECIALIST);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_9.enums;
 import java.util.Optional;
 
 /**
- * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+ * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

@@ -22,7 +22,7 @@ public enum CounterpartyReasonType {
     /**
      * Primary_Market_Model_and_not_broadcast_to_the_Clearing_House
      */
-    PRIMARY_MARKET_MODELANDNOTBROADCASTTOTHE_CLEARING_HOUSE((short) 3, "Primary_Market_Model_and_not_broadcast_to_the_Clearing_House"),
+    PRIMARY_MARKET_MODEL_AND_NOT_BROADCAST_TO_THE_CLEARING_HOUSE((short) 3, "Primary_Market_Model_and_not_broadcast_to_the_Clearing_House"),
 
     /**
      * Public_Auctions_Market_VPU
@@ -32,7 +32,7 @@ public enum CounterpartyReasonType {
     /**
      * Non_clearable_instrument
      */
-    NONCLEARABLEINSTRUMENT((short) 5, "Non_clearable_instrument"),
+    NON_CLEARABLE_INSTRUMENT((short) 5, "Non_clearable_instrument"),
 
     /**
      * Firm_ID_Publication_RFQ
@@ -86,9 +86,9 @@ public enum CounterpartyReasonType {
         return switch (wire) {
             case 1 -> Optional.of(INTERNAL_MATCHING_SERVICE);
             case 2 -> Optional.of(INTERNAL_CLEARING_SERVICE);
-            case 3 -> Optional.of(PRIMARY_MARKET_MODELANDNOTBROADCASTTOTHE_CLEARING_HOUSE);
+            case 3 -> Optional.of(PRIMARY_MARKET_MODEL_AND_NOT_BROADCAST_TO_THE_CLEARING_HOUSE);
             case 4 -> Optional.of(PUBLIC_AUCTIONS_MARKET_VPU);
-            case 5 -> Optional.of(NONCLEARABLEINSTRUMENT);
+            case 5 -> Optional.of(NON_CLEARABLE_INSTRUMENT);
             case 6 -> Optional.of(FIRM_ID_PUBLICATION_RFQ);
             case 7 -> Optional.of(BILATERAL_SETTLEMENT);
             case 255 -> Optional.of(NO_VALUE);

@@ -92,6 +92,18 @@ public final class WidthUpdateMessage extends Flyweight implements Message {
     }
 
     /**
+     * Cboe Symbol for underlying Product
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return Codec.getLongBE(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
      * R = Regular V = Volatility
      *
      * @return the value, or null when the protocol declares none for {@link #widthTypeRaw()}

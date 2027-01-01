@@ -133,6 +133,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * FLEX Instrument ID right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long flexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Day specific identifier assigned to this auction.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -225,6 +237,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Executing Broker (optional) of firm attributed to this auction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Nanosecond offset from last timestamp.
      *
      * @return the value
@@ -242,6 +266,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
      */
     public TextView clientId() {
         return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
+    }
+
+    /**
+     * User defined identifier for quote attribution.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

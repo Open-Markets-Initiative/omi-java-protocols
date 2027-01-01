@@ -9,13 +9,24 @@ import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionRepo
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportNew;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportReject;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportStatus;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeAddendumOutright;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeAddendumSpread;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeAddendumSpreadLeg;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeOutright;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeSpread;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.ExecutionReportTradeSpreadLeg;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.NegotiationReject;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.NegotiationResponse;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.NotApplied;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.OrderCancelReject;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.OrderCancelReplaceReject;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.PartyDetailsDefinitionRequestAck;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.PartyDetailsListReport;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.QuoteCancelAck;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.RequestForQuoteAck;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.Retransmission;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.RetransmitReject;
+import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.SecurityDefinitionResponse;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.Sequence;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.messages.application.Terminate;
 import omi.flyweights.cme.ebs.ilink3.sbe.v8_5.types.Message;
@@ -28,6 +39,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ServerPayloadDecoder {
+
+    private final NegotiationResponse negotiationResponse = new NegotiationResponse();
 
     private final NegotiationReject negotiationReject = new NegotiationReject();
 
@@ -45,6 +58,8 @@ public final class ServerPayloadDecoder {
 
     private final NotApplied notApplied = new NotApplied();
 
+    private final PartyDetailsDefinitionRequestAck partyDetailsDefinitionRequestAck = new PartyDetailsDefinitionRequestAck();
+
     private final BusinessReject businessReject = new BusinessReject();
 
     private final ExecutionReportNew executionReportNew = new ExecutionReportNew();
@@ -52,6 +67,12 @@ public final class ServerPayloadDecoder {
     private final ExecutionReportReject executionReportReject = new ExecutionReportReject();
 
     private final ExecutionReportElimination executionReportElimination = new ExecutionReportElimination();
+
+    private final ExecutionReportTradeOutright executionReportTradeOutright = new ExecutionReportTradeOutright();
+
+    private final ExecutionReportTradeSpread executionReportTradeSpread = new ExecutionReportTradeSpread();
+
+    private final ExecutionReportTradeSpreadLeg executionReportTradeSpreadLeg = new ExecutionReportTradeSpreadLeg();
 
     private final ExecutionReportModify executionReportModify = new ExecutionReportModify();
 
@@ -63,7 +84,19 @@ public final class ServerPayloadDecoder {
 
     private final OrderCancelReplaceReject orderCancelReplaceReject = new OrderCancelReplaceReject();
 
+    private final PartyDetailsListReport partyDetailsListReport = new PartyDetailsListReport();
+
     private final RequestForQuoteAck requestForQuoteAck = new RequestForQuoteAck();
+
+    private final ExecutionReportTradeAddendumOutright executionReportTradeAddendumOutright = new ExecutionReportTradeAddendumOutright();
+
+    private final ExecutionReportTradeAddendumSpread executionReportTradeAddendumSpread = new ExecutionReportTradeAddendumSpread();
+
+    private final ExecutionReportTradeAddendumSpreadLeg executionReportTradeAddendumSpreadLeg = new ExecutionReportTradeAddendumSpreadLeg();
+
+    private final SecurityDefinitionResponse securityDefinitionResponse = new SecurityDefinitionResponse();
+
+    private final QuoteCancelAck quoteCancelAck = new QuoteCancelAck();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -82,6 +115,10 @@ public final class ServerPayloadDecoder {
      * @throws omi.flyweights.cme.ebs.ilink3.sbe.v8_5.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 501L) {
+            negotiationResponse.wrap(buffer, offset, end);
+            return negotiationResponse;
+        }
         if (templateId == 502L) {
             negotiationReject.wrap(buffer, offset, end);
             return negotiationReject;
@@ -114,6 +151,10 @@ public final class ServerPayloadDecoder {
             notApplied.wrap(buffer, offset, end);
             return notApplied;
         }
+        if (templateId == 519L) {
+            partyDetailsDefinitionRequestAck.wrap(buffer, offset, end);
+            return partyDetailsDefinitionRequestAck;
+        }
         if (templateId == 521L) {
             businessReject.wrap(buffer, offset, end);
             return businessReject;
@@ -129,6 +170,18 @@ public final class ServerPayloadDecoder {
         if (templateId == 524L) {
             executionReportElimination.wrap(buffer, offset, end);
             return executionReportElimination;
+        }
+        if (templateId == 525L) {
+            executionReportTradeOutright.wrap(buffer, offset, end);
+            return executionReportTradeOutright;
+        }
+        if (templateId == 526L) {
+            executionReportTradeSpread.wrap(buffer, offset, end);
+            return executionReportTradeSpread;
+        }
+        if (templateId == 527L) {
+            executionReportTradeSpreadLeg.wrap(buffer, offset, end);
+            return executionReportTradeSpreadLeg;
         }
         if (templateId == 531L) {
             executionReportModify.wrap(buffer, offset, end);
@@ -150,9 +203,33 @@ public final class ServerPayloadDecoder {
             orderCancelReplaceReject.wrap(buffer, offset, end);
             return orderCancelReplaceReject;
         }
+        if (templateId == 538L) {
+            partyDetailsListReport.wrap(buffer, offset, end);
+            return partyDetailsListReport;
+        }
         if (templateId == 546L) {
             requestForQuoteAck.wrap(buffer, offset, end);
             return requestForQuoteAck;
+        }
+        if (templateId == 548L) {
+            executionReportTradeAddendumOutright.wrap(buffer, offset, end);
+            return executionReportTradeAddendumOutright;
+        }
+        if (templateId == 549L) {
+            executionReportTradeAddendumSpread.wrap(buffer, offset, end);
+            return executionReportTradeAddendumSpread;
+        }
+        if (templateId == 550L) {
+            executionReportTradeAddendumSpreadLeg.wrap(buffer, offset, end);
+            return executionReportTradeAddendumSpreadLeg;
+        }
+        if (templateId == 561L) {
+            securityDefinitionResponse.wrap(buffer, offset, end);
+            return securityDefinitionResponse;
+        }
+        if (templateId == 563L) {
+            quoteCancelAck.wrap(buffer, offset, end);
+            return quoteCancelAck;
         }
         return null;
     }

@@ -128,6 +128,18 @@ public final class MmParameterDefinitionNotificationMessage extends Flyweight im
     }
 
     /**
+     * Participant identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long badgeRaw() {
+        return (Codec.getIntBE(buffer, offset + BADGE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * S=Simple Instruments, C=Complex Instruments
      *
      * @return the value, or null when the protocol declares none for {@link #instrumentTypeRaw()}

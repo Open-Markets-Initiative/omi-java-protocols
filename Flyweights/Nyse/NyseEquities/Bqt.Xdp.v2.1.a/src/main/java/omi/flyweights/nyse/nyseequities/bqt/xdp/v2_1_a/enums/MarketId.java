@@ -23,26 +23,6 @@ public enum MarketId {
     NYSE_ARCA(3),
 
     /**
-     * NYSE Arca Options
-     */
-    NYSE_ARCA_OPTIONS(4),
-
-    /**
-     * NYSE Bonds
-     */
-    NYSE_BONDS(5),
-
-    /**
-     * Global OTC
-     */
-    GLOBAL_OTC(6),
-
-    /**
-     * NYSE Amex Options
-     */
-    NYSE_AMEX_OPTIONS(8),
-
-    /**
      * NYSE American
      */
     NYSE_AMERICAN(9),

@@ -150,6 +150,18 @@ public final class ApaQuotesMessage extends Flyweight implements Message {
     }
 
     /**
+     * mifidInstrumentIdType
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidInstrumentIdTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + MIFID_INSTRUMENT_ID_TYPE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mifidInstrumentID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -172,6 +184,18 @@ public final class ApaQuotesMessage extends Flyweight implements Message {
     }
 
     /**
+     * mIC
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * currency
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -180,6 +204,18 @@ public final class ApaQuotesMessage extends Flyweight implements Message {
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**
@@ -251,6 +287,18 @@ public final class ApaQuotesMessage extends Flyweight implements Message {
      */
     public TextView apaOrigin() {
         return apaOriginView.wrap(buffer, offset + APA_ORIGIN_OFFSET);
+    }
+
+    /**
+     * aPAOrigin
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long apaOriginRaw() {
+        return (Codec.getIntBE(buffer, offset + APA_ORIGIN_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

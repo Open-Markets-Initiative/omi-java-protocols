@@ -6,14 +6,17 @@ import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.applicati
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.BidDeleteMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.BidPutMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.BidQtyReducedMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.BlockTradeMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.EndOfCycleMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.InstrumentInfoMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.InstrumentMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.InstrumentRefMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.RetransmitRejectMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.RetransmitRequestMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.SnapshotHeaderMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.SnapshotTrailerMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.TradeMessage;
+import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.TradeSummaryMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.messages.application.TradingStatusUpdateMessage;
 import omi.flyweights.coinbase.deribit.marketdataapi.sbe.v0_1.types.Message;
 import org.agrona.DirectBuffer;
@@ -32,6 +35,8 @@ public final class PayloadDecoder {
 
     private final InstrumentInfoMessage instrumentInfoMessage = new InstrumentInfoMessage();
 
+    private final InstrumentRefMessage instrumentRefMessage = new InstrumentRefMessage();
+
     private final BidPutMessage bidPutMessage = new BidPutMessage();
 
     private final AskPutMessage askPutMessage = new AskPutMessage();
@@ -44,7 +49,11 @@ public final class PayloadDecoder {
 
     private final AskDeleteMessage askDeleteMessage = new AskDeleteMessage();
 
+    private final TradeSummaryMessage tradeSummaryMessage = new TradeSummaryMessage();
+
     private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final BlockTradeMessage blockTradeMessage = new BlockTradeMessage();
 
     private final SnapshotHeaderMessage snapshotHeaderMessage = new SnapshotHeaderMessage();
 
@@ -85,6 +94,10 @@ public final class PayloadDecoder {
             instrumentInfoMessage.wrap(buffer, offset, end);
             return instrumentInfoMessage;
         }
+        if (templateId == 14L) {
+            instrumentRefMessage.wrap(buffer, offset, end);
+            return instrumentRefMessage;
+        }
         if (templateId == 20L) {
             bidPutMessage.wrap(buffer, offset, end);
             return bidPutMessage;
@@ -109,9 +122,17 @@ public final class PayloadDecoder {
             askDeleteMessage.wrap(buffer, offset, end);
             return askDeleteMessage;
         }
+        if (templateId == 30L) {
+            tradeSummaryMessage.wrap(buffer, offset, end);
+            return tradeSummaryMessage;
+        }
         if (templateId == 31L) {
             tradeMessage.wrap(buffer, offset, end);
             return tradeMessage;
+        }
+        if (templateId == 33L) {
+            blockTradeMessage.wrap(buffer, offset, end);
+            return blockTradeMessage;
         }
         if (templateId == 100L) {
             snapshotHeaderMessage.wrap(buffer, offset, end);

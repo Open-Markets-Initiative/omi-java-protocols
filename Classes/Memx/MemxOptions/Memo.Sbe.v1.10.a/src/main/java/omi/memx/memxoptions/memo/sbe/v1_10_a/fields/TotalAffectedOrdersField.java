@@ -7,7 +7,7 @@ import omi.memx.memxoptions.memo.sbe.v1_10_a.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.types.PrintOptions;
 
 /**
- * The number or orders cancelled.
+ * The number or orders cancelled. This includes in-flight routed orders which may or may not be cancelled successfully at the remote exchange.
  *
  * <p>An unsigned 32-bit big-endian integer, widened to long.</p>
  */

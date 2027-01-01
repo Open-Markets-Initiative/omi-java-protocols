@@ -10,12 +10,12 @@ public enum RiskLimitType {
     /**
      * Long limit
      */
-    LONGLIMIT((short) 4),
+    LONG_LIMIT((short) 4),
 
     /**
      * Short limit
      */
-    SHORTLIMIT((short) 5),
+    SHORT_LIMIT((short) 5),
 
     /**
      * No Value

@@ -8,9 +8,13 @@ import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.ExDes
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.ExecInst;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.ExtExecInst;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.LocateReqd;
+import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.MtpModifier;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.OrdType;
+import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.RoutingModifier;
+import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.RoutingType;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.Side;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.TimeInForce;
+import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.enums.UniqueIdLevel;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.types.Codec;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.types.Flyweight;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_14.types.Message;
@@ -109,9 +113,19 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     public static final int CAPACITY_OFFSET = 60;
 
     /**
-     * Where {@link #routingInst()} starts, from the message's start.
+     * Where {@link #routingType()} starts, from the message's start.
      */
-    public static final int ROUTING_INST_OFFSET = 61;
+    public static final int ROUTING_TYPE_OFFSET = 61;
+
+    /**
+     * Where {@link #routingModifier()} starts, from the message's start.
+     */
+    public static final int ROUTING_MODIFIER_OFFSET = 62;
+
+    /**
+     * Where {@link #routingReserved()} starts, from the message's start.
+     */
+    public static final int ROUTING_RESERVED_OFFSET = 63;
 
     /**
      * Where {@link #account()} starts, from the message's start.
@@ -144,9 +158,19 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     public static final int PEG_DIFFERENCE_DECIMALS = 6;
 
     /**
-     * Where {@link #preventMatch()} starts, from the message's start.
+     * Where {@link #mtpModifier()} starts, from the message's start.
      */
-    public static final int PREVENT_MATCH_OFFSET = 92;
+    public static final int MTP_MODIFIER_OFFSET = 92;
+
+    /**
+     * Where {@link #uniqueIdLevel()} starts, from the message's start.
+     */
+    public static final int UNIQUE_ID_LEVEL_OFFSET = 93;
+
+    /**
+     * Where {@link #tradingGroupId()} starts, from the message's start.
+     */
+    public static final int TRADING_GROUP_ID_OFFSET = 94;
 
     /**
      * Where {@link #locateReqd()} starts, from the message's start.
@@ -236,11 +260,9 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
 
     private final TextView symbolView = new TextView(8, (byte) '\u0000', false, true);
 
-    private final TextView routingInstView = new TextView(4, (byte) '\u0000', false, true);
+    private final TextView routingReservedView = new TextView(2, (byte) '\u0000', false, true);
 
     private final TextView accountView = new TextView(16, (byte) '\u0000', false, true);
-
-    private final TextView preventMatchView = new TextView(3, (byte) '\u0000', false, true);
 
     private final TextView routStrategyView = new TextView(6, (byte) '\u0000', false, true);
 
@@ -316,6 +338,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Supplemental identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -324,6 +358,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Supplemental identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -419,6 +465,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
+     * Entire Cboe format
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Order capacity
      *
      * @return the value, or null when the protocol declares none for {@link #capacityRaw()}
@@ -437,14 +495,62 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
-     * Routing instruction
+     * 1st character
+     *
+     * @return the value, or null when the protocol declares none for {@link #routingTypeRaw()}
+     */
+    public RoutingType routingType() {
+        return RoutingType.get(routingTypeRaw());
+    }
+
+    /**
+     * 1st character
+     *
+     * @return the value as it was sent
+     */
+    public char routingTypeRaw() {
+        return (char) (buffer.getByte(offset + ROUTING_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 2nd character, for use with RoutStrategy = DIRC, TRIM, SLIM, SLIM+ only
+     *
+     * @return the value, or null when the protocol declares none for {@link #routingModifierRaw()}
+     */
+    public RoutingModifier routingModifier() {
+        return RoutingModifier.get(routingModifierRaw());
+    }
+
+    /**
+     * 2nd character, for use with RoutStrategy = DIRC, TRIM, SLIM, SLIM+ only
+     *
+     * @return the value as it was sent
+     */
+    public char routingModifierRaw() {
+        return (char) (buffer.getByte(offset + ROUTING_MODIFIER_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 3rd and 4th characters, not specified
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
-    public TextView routingInst() {
-        return routingInstView.wrap(buffer, offset + ROUTING_INST_OFFSET);
+    public TextView routingReserved() {
+        return routingReservedView.wrap(buffer, offset + ROUTING_RESERVED_OFFSET);
+    }
+
+    /**
+     * 3rd and 4th characters, not specified
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingReservedRaw() {
+        return (Codec.getShortBE(buffer, offset + ROUTING_RESERVED_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -495,14 +601,48 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
-     * Three characters: MTP Modifier, Unique ID Level and Trading Group ID
+     * 1st character: MTP Modifier
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return the value, or null when the protocol declares none for {@link #mtpModifierRaw()}
      */
-    public TextView preventMatch() {
-        return preventMatchView.wrap(buffer, offset + PREVENT_MATCH_OFFSET);
+    public MtpModifier mtpModifier() {
+        return MtpModifier.get(mtpModifierRaw());
+    }
+
+    /**
+     * 1st character: MTP Modifier
+     *
+     * @return the value as it was sent
+     */
+    public char mtpModifierRaw() {
+        return (char) (buffer.getByte(offset + MTP_MODIFIER_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 2nd character: Unique ID Level
+     *
+     * @return the value, or null when the protocol declares none for {@link #uniqueIdLevelRaw()}
+     */
+    public UniqueIdLevel uniqueIdLevel() {
+        return UniqueIdLevel.get(uniqueIdLevelRaw());
+    }
+
+    /**
+     * 2nd character: Unique ID Level
+     *
+     * @return the value as it was sent
+     */
+    public char uniqueIdLevelRaw() {
+        return (char) (buffer.getByte(offset + UNIQUE_ID_LEVEL_OFFSET) & 0xFF);
+    }
+
+    /**
+     * 3rd character: Trading Group ID (optional), Member specified alphanumeric value
+     *
+     * @return the character
+     */
+    public char tradingGroupId() {
+        return (char) (buffer.getByte(offset + TRADING_GROUP_ID_OFFSET) & 0xFF);
     }
 
     /**
@@ -598,6 +738,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
+     * Routing strategy
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routStrategyRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROUT_STRATEGY_OFFSET);
+    }
+
+    /**
      * Route delivery method
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -606,6 +758,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView routeDeliveryMethod() {
         return routeDeliveryMethodView.wrap(buffer, offset + ROUTE_DELIVERY_METHOD_OFFSET);
+    }
+
+    /**
+     * Route delivery method
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routeDeliveryMethodRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + ROUTE_DELIVERY_METHOD_OFFSET);
     }
 
     /**
@@ -665,6 +829,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
+     * Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * StepUpAmount is implicitly added to bid prices and subtracted from offer prices for Enhanced RPI (Retail Price Improvement) orders
      *
      * @return the raw integer, the value times ten to the power of STEP_UP_AMOUNT_DECIMALS
@@ -682,6 +858,18 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView cmcSessions() {
         return cmcSessionsView.wrap(buffer, offset + CMC_SESSIONS_OFFSET);
+    }
+
+    /**
+     * Specifies the range of CMC sessions the order is eligible to participate in
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cmcSessionsRaw() {
+        return (Codec.getShortBE(buffer, offset + CMC_SESSIONS_OFFSET) & 0xFFFFL);
     }
 
     @Override
@@ -730,7 +918,21 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
         else {
             builder.append(", capacity=").append(capacity.name());
         }
-        builder.append(", routingInst=").append(routingInst());
+        RoutingType routingType = routingType();
+        if (routingType == null) {
+            builder.append(", routingType=").append(routingTypeRaw());
+        }
+        else {
+            builder.append(", routingType=").append(routingType.name());
+        }
+        RoutingModifier routingModifier = routingModifier();
+        if (routingModifier == null) {
+            builder.append(", routingModifier=").append(routingModifierRaw());
+        }
+        else {
+            builder.append(", routingModifier=").append(routingModifier.name());
+        }
+        builder.append(", routingReserved=").append(routingReserved());
         builder.append(", account=").append(account());
         DisplayIndicator displayIndicator = displayIndicator();
         if (displayIndicator == null) {
@@ -741,7 +943,21 @@ public final class NewOrderUsEquitiesV extends Flyweight implements Message {
         }
         builder.append(", discretionAmount=").append(discretionAmount());
         builder.append(", pegDifference=").append(pegDifference());
-        builder.append(", preventMatch=").append(preventMatch());
+        MtpModifier mtpModifier = mtpModifier();
+        if (mtpModifier == null) {
+            builder.append(", mtpModifier=").append(mtpModifierRaw());
+        }
+        else {
+            builder.append(", mtpModifier=").append(mtpModifier.name());
+        }
+        UniqueIdLevel uniqueIdLevel = uniqueIdLevel();
+        if (uniqueIdLevel == null) {
+            builder.append(", uniqueIdLevel=").append(uniqueIdLevelRaw());
+        }
+        else {
+            builder.append(", uniqueIdLevel=").append(uniqueIdLevel.name());
+        }
+        builder.append(", tradingGroupId=").append(tradingGroupId());
         LocateReqd locateReqd = locateReqd();
         if (locateReqd == null) {
             builder.append(", locateReqd=").append(locateReqdRaw());

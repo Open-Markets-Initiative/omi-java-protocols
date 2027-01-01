@@ -17,7 +17,7 @@ public enum BlockTradeCode {
     /**
      * Regular_trade_or_Negotiated_deal
      */
-    REGULARTRADEOR_NEGOTIATEDDEAL('N', "Regular_trade_or_Negotiated_deal"),
+    REGULAR_TRADE_OR_NEGOTIATED_DEAL('N', "Regular_trade_or_Negotiated_deal"),
 
     /**
      * Undefined
@@ -65,7 +65,7 @@ public enum BlockTradeCode {
     public static Optional<BlockTradeCode> fromWire(char wire) {
         return switch (wire) {
             case 'B' -> Optional.of(BLOCK_TRADE);
-            case 'N' -> Optional.of(REGULARTRADEOR_NEGOTIATEDDEAL);
+            case 'N' -> Optional.of(REGULAR_TRADE_OR_NEGOTIATED_DEAL);
             case '-' -> Optional.of(UNDEFINED);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();

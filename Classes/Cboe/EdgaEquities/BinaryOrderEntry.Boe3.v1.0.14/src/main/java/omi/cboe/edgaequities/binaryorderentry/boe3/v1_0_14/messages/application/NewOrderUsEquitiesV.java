@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.AccountField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.AttributedQuoteField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.CapacityField;
@@ -28,17 +29,17 @@ import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.MinQtyField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.OrdTypeField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.OrderQtyField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.PegDifferenceField;
-import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.PreventMatchField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.PriceField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.RiskGroupIdField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.RoutStrategyField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.RouteDeliveryMethodField;
-import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.RoutingInstField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.SideField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.StepUpAmountField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.StopPxField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.SymbolField;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.fields.TimeInForceField;
+import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.structs.PreventMatch;
+import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.structs.RoutingInst;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.types.Field;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.types.Message;
 import omi.cboe.edgaequities.binaryorderentry.boe3.v1_0_14.types.PrintOptions;
@@ -126,11 +127,6 @@ public final class NewOrderUsEquitiesV implements Message {
     private final CapacityField capacity = new CapacityField();
 
     /**
-     * Routing instruction
-     */
-    private final RoutingInstField routingInst = new RoutingInstField();
-
-    /**
      * Reflected back on execution reports associated with this order
      */
     private final AccountField account = new AccountField();
@@ -149,11 +145,6 @@ public final class NewOrderUsEquitiesV implements Message {
      * Optional signed value added to the result of peg calculation
      */
     private final PegDifferenceField pegDifference = new PegDifferenceField();
-
-    /**
-     * Three characters: MTP Modifier, Unique ID Level and Trading Group ID
-     */
-    private final PreventMatchField preventMatch = new PreventMatchField();
 
     /**
      * Optional, only processed for Sell Short and Sell Short Exempt orders
@@ -226,9 +217,19 @@ public final class NewOrderUsEquitiesV implements Message {
     private final CmcSessionsField cmcSessions = new CmcSessionsField();
 
     /**
+     * Routing Inst
+     */
+    private final RoutingInst routingInst = new RoutingInst();
+
+    /**
+     * Prevent Match
+     */
+    private final PreventMatch preventMatch = new PreventMatch();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(clOrdId, side, orderQty, clearingFirm, clearingAccount, price, execInst, ordType, timeInForce, minQty, maxFloor, symbol, capacity, routingInst, account, displayIndicator, discretionAmount, pegDifference, preventMatch, locateReqd, expireTime, attributedQuote, extExecInst, displayRange, stopPx, routStrategy, routeDeliveryMethod, exDestination, riskGroupId, crossTradeFlag, locateBroker, stepUpAmount, cmcSessions);
+    private final List<Field> fields = Stream.of(List.<Field>of(clOrdId), List.<Field>of(side), List.<Field>of(orderQty), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(price), List.<Field>of(execInst), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(maxFloor), List.<Field>of(symbol), List.<Field>of(capacity), routingInst.fields(), List.<Field>of(account), List.<Field>of(displayIndicator), List.<Field>of(discretionAmount), List.<Field>of(pegDifference), preventMatch.fields(), List.<Field>of(locateReqd), List.<Field>of(expireTime), List.<Field>of(attributedQuote), List.<Field>of(extExecInst), List.<Field>of(displayRange), List.<Field>of(stopPx), List.<Field>of(routStrategy), List.<Field>of(routeDeliveryMethod), List.<Field>of(exDestination), List.<Field>of(riskGroupId), List.<Field>of(crossTradeFlag), List.<Field>of(locateBroker), List.<Field>of(stepUpAmount), List.<Field>of(cmcSessions)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -352,15 +353,6 @@ public final class NewOrderUsEquitiesV implements Message {
     }
 
     /**
-     * Routing instruction
-     *
-     * @return the RoutingInst field
-     */
-    public RoutingInstField routingInst() {
-        return routingInst;
-    }
-
-    /**
      * Reflected back on execution reports associated with this order
      *
      * @return the Account field
@@ -394,15 +386,6 @@ public final class NewOrderUsEquitiesV implements Message {
      */
     public PegDifferenceField pegDifference() {
         return pegDifference;
-    }
-
-    /**
-     * Three characters: MTP Modifier, Unique ID Level and Trading Group ID
-     *
-     * @return the PreventMatch field
-     */
-    public PreventMatchField preventMatch() {
-        return preventMatch;
     }
 
     /**
@@ -531,6 +514,24 @@ public final class NewOrderUsEquitiesV implements Message {
         return cmcSessions;
     }
 
+    /**
+     * Routing Inst
+     *
+     * @return the RoutingInst record
+     */
+    public RoutingInst routingInst() {
+        return routingInst;
+    }
+
+    /**
+     * Prevent Match
+     *
+     * @return the PreventMatch record
+     */
+    public PreventMatch preventMatch() {
+        return preventMatch;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.empty();
@@ -630,10 +631,10 @@ public final class NewOrderUsEquitiesV implements Message {
             return false;
         }
         cursor += CapacityField.BYTE_LENGTH;
-        if (!routingInst.parse(data, cursor)) {
+        if (!routingInst.parseFrom(data, cursor, end - 76)) {
             return false;
         }
-        cursor += RoutingInstField.BYTE_LENGTH;
+        cursor += routingInst.byteLength();
         if (!account.parse(data, cursor)) {
             return false;
         }
@@ -650,10 +651,10 @@ public final class NewOrderUsEquitiesV implements Message {
             return false;
         }
         cursor += PegDifferenceField.BYTE_LENGTH;
-        if (!preventMatch.parse(data, cursor)) {
+        if (!preventMatch.parseFrom(data, cursor, end - 46)) {
             return false;
         }
-        cursor += PreventMatchField.BYTE_LENGTH;
+        cursor += preventMatch.byteLength();
         if (!locateReqd.parse(data, cursor)) {
             return false;
         }
@@ -761,6 +762,8 @@ public final class NewOrderUsEquitiesV implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        routingInst.clear();
+        preventMatch.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -839,12 +842,10 @@ public final class NewOrderUsEquitiesV implements Message {
             case "MaxFloor" -> Optional.of(maxFloor);
             case "Symbol" -> Optional.of(symbol);
             case "Capacity" -> Optional.of(capacity);
-            case "RoutingInst" -> Optional.of(routingInst);
             case "Account" -> Optional.of(account);
             case "DisplayIndicator" -> Optional.of(displayIndicator);
             case "DiscretionAmount" -> Optional.of(discretionAmount);
             case "PegDifference" -> Optional.of(pegDifference);
-            case "PreventMatch" -> Optional.of(preventMatch);
             case "LocateReqd" -> Optional.of(locateReqd);
             case "ExpireTime" -> Optional.of(expireTime);
             case "AttributedQuote" -> Optional.of(attributedQuote);

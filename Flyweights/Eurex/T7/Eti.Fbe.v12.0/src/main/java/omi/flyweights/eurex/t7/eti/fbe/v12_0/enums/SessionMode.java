@@ -10,12 +10,12 @@ public enum SessionMode {
     /**
      * ETI HF
      */
-    ETIHF((short) 1),
+    ETI_HF((short) 1),
 
     /**
      * ETI LF
      */
-    ETILF((short) 2),
+    ETI_LF((short) 2),
 
     /**
      * GUI
@@ -25,7 +25,7 @@ public enum SessionMode {
     /**
      * FIX LF
      */
-    FIXLF((short) 4),
+    FIX_LF((short) 4),
 
     /**
      * No Value

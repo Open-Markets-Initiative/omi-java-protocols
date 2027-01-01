@@ -17,12 +17,12 @@ public enum OrderSweepReason {
     /**
      * Instrument_not_eligible_for_Dark
      */
-    INSTRUMENTNOTELIGIBLEFOR_DARK((short) 2, "Instrument_not_eligible_for_Dark"),
+    INSTRUMENT_NOT_ELIGIBLE_FOR_DARK((short) 2, "Instrument_not_eligible_for_Dark"),
 
     /**
      * No_full_execution_on_DOB
      */
-    NOFULLEXECUTIONON_DOB((short) 3, "No_full_execution_on_DOB"),
+    NO_FULL_EXECUTION_ON_DOB((short) 3, "No_full_execution_on_DOB"),
 
     /**
      * orderSweepReason
@@ -65,8 +65,8 @@ public enum OrderSweepReason {
     public static Optional<OrderSweepReason> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(DVC_BREACHED);
-            case 2 -> Optional.of(INSTRUMENTNOTELIGIBLEFOR_DARK);
-            case 3 -> Optional.of(NOFULLEXECUTIONON_DOB);
+            case 2 -> Optional.of(INSTRUMENT_NOT_ELIGIBLE_FOR_DARK);
+            case 3 -> Optional.of(NO_FULL_EXECUTION_ON_DOB);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

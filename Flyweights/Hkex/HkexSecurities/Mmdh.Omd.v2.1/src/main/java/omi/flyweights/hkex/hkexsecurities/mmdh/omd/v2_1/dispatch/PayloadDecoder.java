@@ -10,6 +10,7 @@ import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.Ind
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.IndexDefinitionMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.IndicativeEquilibriumPriceMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.LiquidityProviderMessage;
+import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.LogonMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.LogonResponseMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.LogoutMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.MarketDefinitionMessage;
@@ -19,7 +20,9 @@ import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.Ord
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.ReferencePriceMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.RefreshCompleteMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.RefreshResponseMessage;
+import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.SecurityStatusMessage;
+import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.SendKeyMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.StatisticsMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.StockConnectDailyQuotaBalanceMessage;
 import omi.flyweights.hkex.hkexsecurities.mmdh.omd.v2_1.messages.application.StockConnectMarketTurnoverMessage;
@@ -60,6 +63,8 @@ public final class PayloadDecoder {
 
     private final MarketDefinitionMessage marketDefinitionMessage = new MarketDefinitionMessage();
 
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
+
     private final LiquidityProviderMessage liquidityProviderMessage = new LiquidityProviderMessage();
 
     private final CurrencyRateMessage currencyRateMessage = new CurrencyRateMessage();
@@ -69,6 +74,10 @@ public final class PayloadDecoder {
     private final RefreshResponseMessage refreshResponseMessage = new RefreshResponseMessage();
 
     private final RefreshCompleteMessage refreshCompleteMessage = new RefreshCompleteMessage();
+
+    private final SendKeyMessage sendKeyMessage = new SendKeyMessage();
+
+    private final LogonMessage logonMessage = new LogonMessage();
 
     private final LogonResponseMessage logonResponseMessage = new LogonResponseMessage();
 
@@ -153,6 +162,10 @@ public final class PayloadDecoder {
             marketDefinitionMessage.wrap(buffer, offset, end);
             return marketDefinitionMessage;
         }
+        if (msgType == 11L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
         if (msgType == 13L) {
             liquidityProviderMessage.wrap(buffer, offset, end);
             return liquidityProviderMessage;
@@ -172,6 +185,14 @@ public final class PayloadDecoder {
         if (msgType == 203L) {
             refreshCompleteMessage.wrap(buffer, offset, end);
             return refreshCompleteMessage;
+        }
+        if (msgType == 1105L) {
+            sendKeyMessage.wrap(buffer, offset, end);
+            return sendKeyMessage;
+        }
+        if (msgType == 1101L) {
+            logonMessage.wrap(buffer, offset, end);
+            return logonMessage;
         }
         if (msgType == 1102L) {
             logonResponseMessage.wrap(buffer, offset, end);

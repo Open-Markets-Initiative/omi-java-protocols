@@ -10,24 +10,19 @@ import java.util.Optional;
 public enum LoginStatus {
 
     /**
-     * Successful
+     * Login successful
      */
-    SUCCESSFUL(' ', "Successful"),
+    LOGIN_SUCCESSFUL(' ', "Login successful"),
 
     /**
-     * Invalid trading session requested for the Matching Engine
+     * Rejected: Invalid Username/Computer ID combination
      */
-    INVALID_TRADING_SESSION_REQUESTED('S', "Invalid trading session requested for the Matching Engine"),
+    REJECTED('X', "Rejected: Invalid Username/Computer ID combination"),
 
     /**
-     * No active trading session exists for the Matching Engine, Matching Engine unavailable
+     * Requested session is not available
      */
-    NO_ACTIVE_TRADING_SESSION_EXISTS('U', "No active trading session exists for the Matching Engine, Matching Engine unavailable"),
-
-    /**
-     * Invalid Username/Computer ID combination
-     */
-    REJECTED('X', "Invalid Username/Computer ID combination"),
+    REQUESTED_SESSION_IS_NOT_AVAILABLE('S', "Requested session is not available"),
 
     /**
      * Invalid start sequence number requested
@@ -40,9 +35,9 @@ public enum LoginStatus {
     INCOMPATIBLE_SESSION_PROTOCOL_VERSION('I', "Incompatible Session protocol version"),
 
     /**
-     * Incompatible application protocol version
+     * Incompatible Application protocol version
      */
-    INCOMPATIBLE_APPLICATION_PROTOCOL_VERSION('A', "Incompatible application protocol version"),
+    INCOMPATIBLE_APPLICATION_PROTOCOL_VERSION('A', "Incompatible Application protocol version"),
 
     /**
      * Request rejected because client already logged in
@@ -84,10 +79,9 @@ public enum LoginStatus {
      */
     public static Optional<LoginStatus> fromWire(char wire) {
         return switch (wire) {
-            case ' ' -> Optional.of(SUCCESSFUL);
-            case 'S' -> Optional.of(INVALID_TRADING_SESSION_REQUESTED);
-            case 'U' -> Optional.of(NO_ACTIVE_TRADING_SESSION_EXISTS);
+            case ' ' -> Optional.of(LOGIN_SUCCESSFUL);
             case 'X' -> Optional.of(REJECTED);
+            case 'S' -> Optional.of(REQUESTED_SESSION_IS_NOT_AVAILABLE);
             case 'N' -> Optional.of(INVALID_START_SEQUENCE_NUMBER_REQUESTED);
             case 'I' -> Optional.of(INCOMPATIBLE_SESSION_PROTOCOL_VERSION);
             case 'A' -> Optional.of(INCOMPATIBLE_APPLICATION_PROTOCOL_VERSION);

@@ -9,7 +9,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedSec
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedSingleSidedQuoteMessage;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedStockSummaryMessage;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedSymbolClearMessage;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCancelMessage;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCancelBustMessage;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeCorrectionMessage;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradeMessage;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.messages.application.ConsolidatedTradingSessionChangeMessage;
@@ -38,16 +38,16 @@ public final class RoundTrip {
         check(BqtMessage::new);
         check(ConsolidatedSecurityStatusMessage::new);
         check(ConsolidatedSingleSidedQuoteMessage::new);
-        check(ConsolidatedStockSummaryMessage::new);
+        checkGrouped(ConsolidatedStockSummaryMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(ConsolidatedSymbolClearMessage::new);
-        check(ConsolidatedTradeCancelMessage::new);
+        check(ConsolidatedTradeCancelBustMessage::new);
         check(ConsolidatedTradeCorrectionMessage::new);
         check(ConsolidatedTradeMessage::new);
         check(ConsolidatedTradingSessionChangeMessage::new);
         check(ConsolidatedVolumeMessage::new);
         check(HeartbeatResponseMessage::new);
         check(MessageUnavailableMessage::new);
-        checkGrouped(RefreshHeaderMessage::new, RoundTrip::wire0, true, true, false, 1, 0);
+        checkGrouped(RefreshHeaderMessage::new, RoundTrip::wire1, true, true, false, 1, 0);
         check(RefreshRequestMessage::new);
         check(RequestResponseMessage::new);
         check(RetransmissionRequestMessage::new);
@@ -153,6 +153,26 @@ public final class RoundTrip {
     }
 
     private static byte[] wire0(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 4);
+        random(wire, random, 2);
+        random(wire, random, 2);
+        random(wire, random, 2);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 2);
+            random(wire, random, 4);
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         count(wire, entries > 0 ? 1L : 0L, 2, true);
         random(wire, random, 2);

@@ -9,16 +9,16 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CancelReasonField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.MeAcceptanceTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrdTypeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.OrigClOrdIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SideField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIDOrderExecId;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.ExecIdOrderExecId;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.OrigOrderId;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
@@ -69,7 +69,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * origClOrdID
      */
-    private final OrigClOrdIDOptionalField origClOrdIDOptional = new OrigClOrdIDOptionalField();
+    private final OrigClOrdIdOptionalField origClOrdIdOptional = new OrigClOrdIdOptionalField();
 
     /**
      * meAcceptanceTime
@@ -89,7 +89,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * crossID
      */
-    private final CrossIDOptionalField crossIDOptional = new CrossIDOptionalField();
+    private final CrossIdOptionalField crossIdOptional = new CrossIdOptionalField();
 
     /**
      * text
@@ -99,7 +99,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * ExecutionReport_NewMessage
      */
-    private final ExecIDOrderExecId execIDOrderExecId = new ExecIDOrderExecId();
+    private final ExecIdOrderExecId execIdOrderExecId = new ExecIdOrderExecId();
 
     /**
      * ExecutionReport_NewMessage
@@ -109,7 +109,7 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIDOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIDOptional), List.<Field>of(meAcceptanceTime), List.<Field>of(exchangeCode), List.<Field>of(cancelReason), List.<Field>of(crossIDOptional), List.<Field>of(text)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), execIdOrderExecId.fields(), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), origOrderId.fields(), List.<Field>of(origClOrdIdOptional), List.<Field>of(meAcceptanceTime), List.<Field>of(exchangeCode), List.<Field>of(cancelReason), List.<Field>of(crossIdOptional), List.<Field>of(text)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -163,10 +163,10 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * origClOrdID
      *
-     * @return the OrigClOrdIDOptional field
+     * @return the OrigClOrdIdOptional field
      */
-    public OrigClOrdIDOptionalField origClOrdIDOptional() {
-        return origClOrdIDOptional;
+    public OrigClOrdIdOptionalField origClOrdIdOptional() {
+        return origClOrdIdOptional;
     }
 
     /**
@@ -199,10 +199,10 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * crossID
      *
-     * @return the CrossIDOptional field
+     * @return the CrossIdOptional field
      */
-    public CrossIDOptionalField crossIDOptional() {
-        return crossIDOptional;
+    public CrossIdOptionalField crossIdOptional() {
+        return crossIdOptional;
     }
 
     /**
@@ -217,10 +217,10 @@ public final class ExecutionReportCancelMessage implements Message {
     /**
      * ExecutionReport_NewMessage
      *
-     * @return the ExecIDOrderExecId record
+     * @return the ExecIdOrderExecId record
      */
-    public ExecIDOrderExecId execIDOrderExecId() {
-        return execIDOrderExecId;
+    public ExecIdOrderExecId execIdOrderExecId() {
+        return execIdOrderExecId;
     }
 
     /**
@@ -255,7 +255,7 @@ public final class ExecutionReportCancelMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(execIDOrderExecId.transactTimeUtcTimestamp().value());
+        return Optional.ofNullable(execIdOrderExecId.transactTimeUtcTimestamp().value());
     }
 
     @Override
@@ -283,10 +283,10 @@ public final class ExecutionReportCancelMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!execIDOrderExecId.parseFrom(data, cursor, end - 159)) {
+        if (!execIdOrderExecId.parseFrom(data, cursor, end - 159)) {
             return false;
         }
-        cursor += execIDOrderExecId.byteLength();
+        cursor += execIdOrderExecId.byteLength();
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
@@ -307,10 +307,10 @@ public final class ExecutionReportCancelMessage implements Message {
             return false;
         }
         cursor += origOrderId.byteLength();
-        if (!origClOrdIDOptional.parse(data, cursor)) {
+        if (!origClOrdIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += OrigClOrdIDOptionalField.BYTE_LENGTH;
+        cursor += OrigClOrdIdOptionalField.BYTE_LENGTH;
         if (!meAcceptanceTime.parse(data, cursor)) {
             return false;
         }
@@ -323,10 +323,10 @@ public final class ExecutionReportCancelMessage implements Message {
             return false;
         }
         cursor += CancelReasonField.BYTE_LENGTH;
-        if (!crossIDOptional.parse(data, cursor)) {
+        if (!crossIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDOptionalField.BYTE_LENGTH;
+        cursor += CrossIdOptionalField.BYTE_LENGTH;
         return text.parse(data, cursor);
     }
 
@@ -335,17 +335,17 @@ public final class ExecutionReportCancelMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = execIDOrderExecId.encode(data, cursor);
+        cursor = execIdOrderExecId.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = ordType.encode(data, cursor);
         cursor = side.encode(data, cursor);
         cursor = origOrderId.encode(data, cursor);
-        cursor = origClOrdIDOptional.encode(data, cursor);
+        cursor = origClOrdIdOptional.encode(data, cursor);
         cursor = meAcceptanceTime.encode(data, cursor);
         cursor = exchangeCode.encode(data, cursor);
         cursor = cancelReason.encode(data, cursor);
-        cursor = crossIDOptional.encode(data, cursor);
+        cursor = crossIdOptional.encode(data, cursor);
         cursor = text.encode(data, cursor);
         return cursor;
     }
@@ -362,7 +362,7 @@ public final class ExecutionReportCancelMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        execIDOrderExecId.clear();
+        execIdOrderExecId.clear();
         origOrderId.clear();
         this.buffer = null;
         this.decoded = false;
@@ -434,11 +434,11 @@ public final class ExecutionReportCancelMessage implements Message {
             case "Symbol" -> Optional.of(symbol);
             case "OrdType" -> Optional.of(ordType);
             case "Side" -> Optional.of(side);
-            case "OrigClOrdIDOptional" -> Optional.of(origClOrdIDOptional);
+            case "OrigClOrdIdOptional" -> Optional.of(origClOrdIdOptional);
             case "MeAcceptanceTime" -> Optional.of(meAcceptanceTime);
             case "ExchangeCode" -> Optional.of(exchangeCode);
             case "CancelReason" -> Optional.of(cancelReason);
-            case "CrossIDOptional" -> Optional.of(crossIDOptional);
+            case "CrossIdOptional" -> Optional.of(crossIdOptional);
             case "Text" -> Optional.of(text);
             default -> Optional.empty();
         };

@@ -103,6 +103,18 @@ public final class MarketStructure extends Flyweight implements Message {
     }
 
     /**
+     * Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Market structure name assigned by market operator
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

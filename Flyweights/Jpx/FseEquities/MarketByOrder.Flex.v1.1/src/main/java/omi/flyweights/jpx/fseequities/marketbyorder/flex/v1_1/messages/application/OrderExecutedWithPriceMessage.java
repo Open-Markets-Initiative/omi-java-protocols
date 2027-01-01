@@ -126,7 +126,7 @@ public final class OrderExecutedWithPriceMessage extends Flyweight implements Me
      * @return the value
      */
     public long volume() {
-        return Codec.getUnsignedBE(buffer, offset + VOLUME_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + VOLUME_OFFSET);
     }
 
     /**

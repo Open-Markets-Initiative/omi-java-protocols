@@ -33,7 +33,7 @@ public final class AuctionSummaryMessage implements Message {
     public static final String NAME = "Auction Summary Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -67,7 +67,7 @@ public final class AuctionSummaryMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

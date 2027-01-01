@@ -17,7 +17,7 @@ public enum SideTrdSubTyp {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(2004, "Trade at Market"),
+    TRADE_AT_MARKET(2004, "Trade at Market"),
 
     /**
      * No Value
@@ -60,7 +60,7 @@ public enum SideTrdSubTyp {
     public static Optional<SideTrdSubTyp> fromWire(int wire) {
         return switch (wire) {
             case 2001 -> Optional.of(BLOCK_TRADE);
-            case 2004 -> Optional.of(TRADEAT_MARKET);
+            case 2004 -> Optional.of(TRADE_AT_MARKET);
             case 65535 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

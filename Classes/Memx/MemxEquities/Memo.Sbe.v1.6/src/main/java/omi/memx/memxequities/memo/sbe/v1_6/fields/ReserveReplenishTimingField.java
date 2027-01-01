@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_6.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_6.types.PrintOptions;
 
 /**
- * Defines the replenishment timing behavior for a reserve order.
+ * Replenishment timing behavior for a reserve order.
  */
 public final class ReserveReplenishTimingField extends Field {
 

@@ -46,15 +46,15 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.SymbolField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TestMarketIndicatorField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.UnderlyingStrategySymbolField;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.BlockDetailsGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.ClearedAlias;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HubAlias;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.HubName;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PhysicalCode;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PriceDenomination;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.PriceUnit;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionReportStrategyMessageNoLegsGroups;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.ReportStrategyLegsGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityAltIdGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityDesc;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityExchange;
 import omi.ice.icefutures.bgw.sbe.v7_0.structs.SecurityId;
@@ -280,17 +280,17 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
     /**
      * noBlockDetails Block
      */
-    private final SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups securityDefinitionReportStrategyMessageNoBlockDetailsGroups = new SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups();
+    private final BlockDetailsGroups blockDetailsGroups = new BlockDetailsGroups();
 
     /**
      * noSecurityAltID Block
      */
-    private final SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups securityDefinitionReportStrategyMessageNoSecurityAltIDGroups = new SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups();
+    private final SecurityAltIdGroups securityAltIdGroups = new SecurityAltIdGroups();
 
     /**
      * noLegs Block
      */
-    private final SecurityDefinitionReportStrategyMessageNoLegsGroups securityDefinitionReportStrategyMessageNoLegsGroups = new SecurityDefinitionReportStrategyMessageNoLegsGroups();
+    private final ReportStrategyLegsGroups reportStrategyLegsGroups = new ReportStrategyLegsGroups();
 
     /**
      * securityID data struct
@@ -715,28 +715,28 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
     /**
      * noBlockDetails Block
      *
-     * @return the SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups record
+     * @return the BlockDetailsGroups record
      */
-    public SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups securityDefinitionReportStrategyMessageNoBlockDetailsGroups() {
-        return securityDefinitionReportStrategyMessageNoBlockDetailsGroups;
+    public BlockDetailsGroups blockDetailsGroups() {
+        return blockDetailsGroups;
     }
 
     /**
      * noSecurityAltID Block
      *
-     * @return the SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups record
+     * @return the SecurityAltIdGroups record
      */
-    public SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups securityDefinitionReportStrategyMessageNoSecurityAltIDGroups() {
-        return securityDefinitionReportStrategyMessageNoSecurityAltIDGroups;
+    public SecurityAltIdGroups securityAltIdGroups() {
+        return securityAltIdGroups;
     }
 
     /**
      * noLegs Block
      *
-     * @return the SecurityDefinitionReportStrategyMessageNoLegsGroups record
+     * @return the ReportStrategyLegsGroups record
      */
-    public SecurityDefinitionReportStrategyMessageNoLegsGroups securityDefinitionReportStrategyMessageNoLegsGroups() {
-        return securityDefinitionReportStrategyMessageNoLegsGroups;
+    public ReportStrategyLegsGroups reportStrategyLegsGroups() {
+        return reportStrategyLegsGroups;
     }
 
     /**
@@ -854,7 +854,7 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionReportStrategyMessageNoBlockDetailsGroups.byteLength() - SecurityDefinitionReportStrategyMessageNoBlockDetailsGroups.MINIMUM_BYTE_LENGTH + securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.byteLength() - SecurityDefinitionReportStrategyMessageNoSecurityAltIDGroups.MINIMUM_BYTE_LENGTH + securityDefinitionReportStrategyMessageNoLegsGroups.byteLength() - SecurityDefinitionReportStrategyMessageNoLegsGroups.MINIMUM_BYTE_LENGTH + securityId.byteLength() - SecurityId.MINIMUM_BYTE_LENGTH + unitOfMeasure.byteLength() - UnitOfMeasure.MINIMUM_BYTE_LENGTH + priceDenomination.byteLength() - PriceDenomination.MINIMUM_BYTE_LENGTH + clearedAlias.byteLength() - ClearedAlias.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + priceUnit.byteLength() - PriceUnit.MINIMUM_BYTE_LENGTH + stripName.byteLength() - StripName.MINIMUM_BYTE_LENGTH + hubName.byteLength() - HubName.MINIMUM_BYTE_LENGTH + hubAlias.byteLength() - HubAlias.MINIMUM_BYTE_LENGTH + securityExchange.byteLength() - SecurityExchange.MINIMUM_BYTE_LENGTH + strategySecurityId.byteLength() - StrategySecurityId.MINIMUM_BYTE_LENGTH + physicalCode.byteLength() - PhysicalCode.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + blockDetailsGroups.byteLength() - BlockDetailsGroups.MINIMUM_BYTE_LENGTH + securityAltIdGroups.byteLength() - SecurityAltIdGroups.MINIMUM_BYTE_LENGTH + reportStrategyLegsGroups.byteLength() - ReportStrategyLegsGroups.MINIMUM_BYTE_LENGTH + securityId.byteLength() - SecurityId.MINIMUM_BYTE_LENGTH + unitOfMeasure.byteLength() - UnitOfMeasure.MINIMUM_BYTE_LENGTH + priceDenomination.byteLength() - PriceDenomination.MINIMUM_BYTE_LENGTH + clearedAlias.byteLength() - ClearedAlias.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH + priceUnit.byteLength() - PriceUnit.MINIMUM_BYTE_LENGTH + stripName.byteLength() - StripName.MINIMUM_BYTE_LENGTH + hubName.byteLength() - HubName.MINIMUM_BYTE_LENGTH + hubAlias.byteLength() - HubAlias.MINIMUM_BYTE_LENGTH + securityExchange.byteLength() - SecurityExchange.MINIMUM_BYTE_LENGTH + strategySecurityId.byteLength() - StrategySecurityId.MINIMUM_BYTE_LENGTH + physicalCode.byteLength() - PhysicalCode.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1050,24 +1050,24 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
             return false;
         }
         cursor += BlockTickValueField.BYTE_LENGTH;
-        if (!securityDefinitionReportStrategyMessageNoBlockDetailsGroups.parseFrom(data, cursor, end - 32)) {
+        if (!blockDetailsGroups.parseFrom(data, cursor, end - 32)) {
             return false;
         }
-        cursor += securityDefinitionReportStrategyMessageNoBlockDetailsGroups.byteLength();
+        cursor += blockDetailsGroups.byteLength();
         if (end - cursor < 32) {
             return false;
         }
-        if (!securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.parseFrom(data, cursor, end - 28)) {
+        if (!securityAltIdGroups.parseFrom(data, cursor, end - 28)) {
             return false;
         }
-        cursor += securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.byteLength();
+        cursor += securityAltIdGroups.byteLength();
         if (end - cursor < 28) {
             return false;
         }
-        if (!securityDefinitionReportStrategyMessageNoLegsGroups.parseFrom(data, cursor, end - 24)) {
+        if (!reportStrategyLegsGroups.parseFrom(data, cursor, end - 24)) {
             return false;
         }
-        cursor += securityDefinitionReportStrategyMessageNoLegsGroups.byteLength();
+        cursor += reportStrategyLegsGroups.byteLength();
         if (end - cursor < 24) {
             return false;
         }
@@ -1199,9 +1199,9 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
         cursor = testMarketIndicator.encode(data, cursor);
         cursor = screenTickValue.encode(data, cursor);
         cursor = blockTickValue.encode(data, cursor);
-        cursor = securityDefinitionReportStrategyMessageNoBlockDetailsGroups.encode(data, cursor);
-        cursor = securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.encode(data, cursor);
-        cursor = securityDefinitionReportStrategyMessageNoLegsGroups.encode(data, cursor);
+        cursor = blockDetailsGroups.encode(data, cursor);
+        cursor = securityAltIdGroups.encode(data, cursor);
+        cursor = reportStrategyLegsGroups.encode(data, cursor);
         cursor = securityId.encode(data, cursor);
         cursor = unitOfMeasure.encode(data, cursor);
         cursor = priceDenomination.encode(data, cursor);
@@ -1229,9 +1229,9 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionReportStrategyMessageNoBlockDetailsGroups.clear();
-        securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.clear();
-        securityDefinitionReportStrategyMessageNoLegsGroups.clear();
+        blockDetailsGroups.clear();
+        securityAltIdGroups.clear();
+        reportStrategyLegsGroups.clear();
         securityId.clear();
         unitOfMeasure.clear();
         priceDenomination.clear();
@@ -1263,13 +1263,13 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionReportStrategyMessageNoBlockDetailsGroups.isRecognized()) {
+        if (!blockDetailsGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.isRecognized()) {
+        if (!securityAltIdGroups.isRecognized()) {
             return false;
         }
-        return securityDefinitionReportStrategyMessageNoLegsGroups.isRecognized();
+        return reportStrategyLegsGroups.isRecognized();
     }
 
     @Override
@@ -1282,13 +1282,13 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionReportStrategyMessageNoBlockDetailsGroups.isValid()) {
+        if (!blockDetailsGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.isValid()) {
+        if (!securityAltIdGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionReportStrategyMessageNoLegsGroups.isValid()) {
+        if (!reportStrategyLegsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1431,14 +1431,14 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
         if (!blockTickValue.isDecoded()) {
             return Optional.of(blockTickValue);
         }
-        if (!securityDefinitionReportStrategyMessageNoBlockDetailsGroups.isDecoded()) {
-            return securityDefinitionReportStrategyMessageNoBlockDetailsGroups.failedAt();
+        if (!blockDetailsGroups.isDecoded()) {
+            return blockDetailsGroups.failedAt();
         }
-        if (!securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.isDecoded()) {
-            return securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.failedAt();
+        if (!securityAltIdGroups.isDecoded()) {
+            return securityAltIdGroups.failedAt();
         }
-        if (!securityDefinitionReportStrategyMessageNoLegsGroups.isDecoded()) {
-            return securityDefinitionReportStrategyMessageNoLegsGroups.failedAt();
+        if (!reportStrategyLegsGroups.isDecoded()) {
+            return reportStrategyLegsGroups.failedAt();
         }
         if (!securityId.isDecoded()) {
             return securityId.failedAt();
@@ -1541,9 +1541,9 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionReportStrategyMessageNoBlockDetailsGroups.diffFields(message.securityDefinitionReportStrategyMessageNoBlockDetailsGroups));
-        changed.addAll(securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.diffFields(message.securityDefinitionReportStrategyMessageNoSecurityAltIDGroups));
-        changed.addAll(securityDefinitionReportStrategyMessageNoLegsGroups.diffFields(message.securityDefinitionReportStrategyMessageNoLegsGroups));
+        changed.addAll(blockDetailsGroups.diffFields(message.blockDetailsGroups));
+        changed.addAll(securityAltIdGroups.diffFields(message.securityAltIdGroups));
+        changed.addAll(reportStrategyLegsGroups.diffFields(message.reportStrategyLegsGroups));
         return changed;
     }
 
@@ -1578,11 +1578,11 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionReportStrategyMessageNoBlockDetailsGroups.toFormattedString(builder, options);
+            blockDetailsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.toFormattedString(builder, options);
+            securityAltIdGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionReportStrategyMessageNoLegsGroups.toFormattedString(builder, options);
+            reportStrategyLegsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1594,9 +1594,9 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionReportStrategyMessageNoBlockDetailsGroups.toFormattedString(builder, nested);
-        securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.toFormattedString(builder, nested);
-        securityDefinitionReportStrategyMessageNoLegsGroups.toFormattedString(builder, nested);
+        blockDetailsGroups.toFormattedString(builder, nested);
+        securityAltIdGroups.toFormattedString(builder, nested);
+        reportStrategyLegsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1612,11 +1612,11 @@ public final class SecurityDefinitionReportStrategyMessage implements Message {
         if (!(other instanceof SecurityDefinitionReportStrategyMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionReportStrategyMessageNoBlockDetailsGroups.equals(message.securityDefinitionReportStrategyMessageNoBlockDetailsGroups) && securityDefinitionReportStrategyMessageNoSecurityAltIDGroups.equals(message.securityDefinitionReportStrategyMessageNoSecurityAltIDGroups) && securityDefinitionReportStrategyMessageNoLegsGroups.equals(message.securityDefinitionReportStrategyMessageNoLegsGroups);
+        return fields.equals(message.fields) && blockDetailsGroups.equals(message.blockDetailsGroups) && securityAltIdGroups.equals(message.securityAltIdGroups) && reportStrategyLegsGroups.equals(message.reportStrategyLegsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionReportStrategyMessageNoBlockDetailsGroups, securityDefinitionReportStrategyMessageNoSecurityAltIDGroups, securityDefinitionReportStrategyMessageNoLegsGroups);
+        return Objects.hash(fields, blockDetailsGroups, securityAltIdGroups, reportStrategyLegsGroups);
     }
 }

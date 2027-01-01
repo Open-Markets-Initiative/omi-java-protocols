@@ -1,9 +1,13 @@
 package omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.AdjustedClosingPriceMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.StockTradingActionMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.TradeCancelErrorMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.TradeCorrectionMessage;
+import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.messages.application.TradeReportMessage;
 import omi.flyweights.nasdaq.nsmequities.lastsale.asciiitch.v1_2_2013.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -17,11 +21,19 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final TradeReportMessage tradeReportMessage = new TradeReportMessage();
+
+    private final TradeCancelErrorMessage tradeCancelErrorMessage = new TradeCancelErrorMessage();
+
+    private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
+
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoShortSalePriceTestRestrictedIndicatorMessage regShoShortSalePriceTestRestrictedIndicatorMessage = new RegShoShortSalePriceTestRestrictedIndicatorMessage();
 
     private final StockDirectoryMessage stockDirectoryMessage = new StockDirectoryMessage();
+
+    private final AdjustedClosingPriceMessage adjustedClosingPriceMessage = new AdjustedClosingPriceMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -44,6 +56,15 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'T':
+                tradeReportMessage.wrap(buffer, offset, end);
+                return tradeReportMessage;
+            case 'X':
+                tradeCancelErrorMessage.wrap(buffer, offset, end);
+                return tradeCancelErrorMessage;
+            case 'C':
+                tradeCorrectionMessage.wrap(buffer, offset, end);
+                return tradeCorrectionMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;
@@ -53,6 +74,9 @@ public final class PayloadDecoder {
             case 'R':
                 stockDirectoryMessage.wrap(buffer, offset, end);
                 return stockDirectoryMessage;
+            case 'G':
+                adjustedClosingPriceMessage.wrap(buffer, offset, end);
+                return adjustedClosingPriceMessage;
             default:
                 return null;
         }

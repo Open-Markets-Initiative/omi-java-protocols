@@ -18,6 +18,16 @@ import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.applicat
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.application.SystemStateMessage;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.application.SystemTimeMessage;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.application.UnderlyingTradingStatusNotificationMessage;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.ClientHeartbeat;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.GoodbyePacket;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.LoginRequest;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.LoginResponse;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.LogoutRequest;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.RetransmissionRequest;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.ServerHeartbeat;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.SesmEndOfSession;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.SynchronizationComplete;
+import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.messages.session.TestPacket;
 import omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_a.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -38,12 +48,22 @@ public final class RoundTrip {
         check(ComplexTopOfMarketBestBidOrOfferWideFormatBidMessage::new);
         check(ComplexTopOfMarketBestBidOrOfferWideFormatOfferMessage::new);
         check(EndOfRefreshNotificationMessage::new);
+        checkGrouped(GoodbyePacket::new, RoundTrip::wire1, true, false, false, 1, 0);
+        check(LoginRequest::new);
+        check(LoginResponse::new);
+        checkGrouped(LogoutRequest::new, RoundTrip::wire2, true, false, false, 1, 0);
         check(RefreshRequestMessage::new);
+        check(RetransmissionRequest::new);
         check(SimpleSeriesUpdateMessage::new);
         check(StrategyLastSaleMessage::new);
         check(SystemStateMessage::new);
         check(SystemTimeMessage::new);
+        checkGrouped(TestPacket::new, RoundTrip::wire3, true, false, false, 1, 0);
         check(UnderlyingTradingStatusNotificationMessage::new);
+        check(SynchronizationComplete::new);
+        check(SesmEndOfSession::new);
+        check(ServerHeartbeat::new);
+        check(ClientHeartbeat::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -158,6 +178,26 @@ public final class RoundTrip {
             random(wire, random, 1);
             random(wire, random, 8);
         }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire2(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire3(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, entries);
         return wire.toByteArray();
     }
 

@@ -12,17 +12,17 @@ public enum RelatedProductComplex {
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2, "Standard Option Strategy"),
+    STANDARD_OPTION_STRATEGY((short) 2, "Standard Option Strategy"),
 
     /**
      * Non-Standard Option Strategy
      */
-    NONSTANDARDOPTIONSTRATEGY((short) 3, "Non-Standard Option Strategy"),
+    NON_STANDARD_OPTION_STRATEGY((short) 3, "Non-Standard Option Strategy"),
 
     /**
      * Volatility Strategy
      */
-    VOLATILITYSTRATEGY((short) 4, "Volatility Strategy"),
+    VOLATILITY_STRATEGY((short) 4, "Volatility Strategy"),
 
     /**
      * Futures Spread
@@ -32,17 +32,17 @@ public enum RelatedProductComplex {
     /**
      * Inter-Product Spread
      */
-    INTERPRODUCTSPREAD((short) 6, "Inter-Product Spread"),
+    INTER_PRODUCT_SPREAD((short) 6, "Inter-Product Spread"),
 
     /**
      * Standard Future Strategy
      */
-    STANDARDFUTURESTRATEGY((short) 7, "Standard Future Strategy"),
+    STANDARD_FUTURE_STRATEGY((short) 7, "Standard Future Strategy"),
 
     /**
      * Pack and Bundle
      */
-    PACKANDBUNDLE((short) 8, "Pack and Bundle"),
+    PACK_AND_BUNDLE((short) 8, "Pack and Bundle"),
 
     /**
      * Strip
@@ -52,12 +52,12 @@ public enum RelatedProductComplex {
     /**
      * Commodity Strip
      */
-    COMMODITYSTRIP((short) 11, "Commodity Strip"),
+    COMMODITY_STRIP((short) 11, "Commodity Strip"),
 
     /**
      * Scaled Simple Instrument
      */
-    SCALEDSIMPLEINSTRUMENT((short) 12, "Scaled Simple Instrument"),
+    SCALED_SIMPLE_INSTRUMENT((short) 12, "Scaled Simple Instrument"),
 
     /**
      * No Value
@@ -99,16 +99,16 @@ public enum RelatedProductComplex {
      */
     public static Optional<RelatedProductComplex> fromWire(short wire) {
         return switch (wire) {
-            case 2 -> Optional.of(STANDARDOPTIONSTRATEGY);
-            case 3 -> Optional.of(NONSTANDARDOPTIONSTRATEGY);
-            case 4 -> Optional.of(VOLATILITYSTRATEGY);
+            case 2 -> Optional.of(STANDARD_OPTION_STRATEGY);
+            case 3 -> Optional.of(NON_STANDARD_OPTION_STRATEGY);
+            case 4 -> Optional.of(VOLATILITY_STRATEGY);
             case 5 -> Optional.of(FUTURES_SPREAD);
-            case 6 -> Optional.of(INTERPRODUCTSPREAD);
-            case 7 -> Optional.of(STANDARDFUTURESTRATEGY);
-            case 8 -> Optional.of(PACKANDBUNDLE);
+            case 6 -> Optional.of(INTER_PRODUCT_SPREAD);
+            case 7 -> Optional.of(STANDARD_FUTURE_STRATEGY);
+            case 8 -> Optional.of(PACK_AND_BUNDLE);
             case 9 -> Optional.of(STRIP);
-            case 11 -> Optional.of(COMMODITYSTRIP);
-            case 12 -> Optional.of(SCALEDSIMPLEINSTRUMENT);
+            case 11 -> Optional.of(COMMODITY_STRIP);
+            case 12 -> Optional.of(SCALED_SIMPLE_INSTRUMENT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

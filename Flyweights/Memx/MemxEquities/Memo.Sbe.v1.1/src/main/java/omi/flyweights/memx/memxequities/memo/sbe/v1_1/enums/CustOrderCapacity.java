@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_1.enums;
 
 /**
- * Capacity of the customer placing the order.
+ * Capacity of the customer placing the order. Must always be '1'.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

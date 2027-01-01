@@ -99,6 +99,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
     }
 
     /**
+     * Risk Reset
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long riskResetRaw() {
+        return Codec.getLongBE(buffer, offset + RISK_RESET_OFFSET);
+    }
+
+    /**
      * Clearing Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -110,6 +122,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
     }
 
     /**
+     * Clearing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -118,6 +142,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
      */
     public TextView symbolShort() {
         return symbolShortView.wrap(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * Populate with Symbol for resets at the Product- Code level. Leave empty for resets at the Trading Firm level
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
     }
 
     /**

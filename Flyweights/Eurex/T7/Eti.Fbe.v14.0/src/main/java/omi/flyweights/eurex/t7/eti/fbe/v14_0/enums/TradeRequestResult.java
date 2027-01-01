@@ -10,17 +10,17 @@ public enum TradeRequestResult {
     /**
      * Deal cancellation pending
      */
-    CANCELPENDING((short) 100),
+    CANCEL_PENDING((short) 100),
 
     /**
      * Deal cancellation declined
      */
-    CANCELDECLINED((short) 101),
+    CANCEL_DECLINED((short) 101),
 
     /**
      * Deal cancellation approved
      */
-    CANCELAPPROVED((short) 102),
+    CANCEL_APPROVED((short) 102),
 
     /**
      * No Value

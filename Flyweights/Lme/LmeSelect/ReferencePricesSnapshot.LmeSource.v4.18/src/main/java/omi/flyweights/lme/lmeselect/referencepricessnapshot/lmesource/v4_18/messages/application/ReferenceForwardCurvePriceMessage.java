@@ -134,6 +134,18 @@ public final class ReferenceForwardCurvePriceMessage extends Flyweight implement
     }
 
     /**
+     * The product code. This identifies the metal for the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The status of reference price.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -153,6 +165,18 @@ public final class ReferenceForwardCurvePriceMessage extends Flyweight implement
      */
     public TextView currencyCode() {
         return currencyCodeView.wrap(buffer, offset + CURRENCY_CODE_OFFSET);
+    }
+
+    /**
+     * The currency code according to ISO 4217.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_CODE_OFFSET);
     }
 
     /**

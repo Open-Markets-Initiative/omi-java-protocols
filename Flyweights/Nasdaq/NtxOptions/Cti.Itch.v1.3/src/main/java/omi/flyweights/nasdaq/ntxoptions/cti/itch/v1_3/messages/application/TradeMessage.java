@@ -492,6 +492,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Option root symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
      *
      * @return the whole container; prefer the named bit accessors
@@ -926,6 +938,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Same side: Sub or multi account if provided in the order (FIX tag 440 Clearing Account)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long multiAccountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MULTI_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Same side: Floor broker number
      *
      * @return the value
@@ -990,6 +1014,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView mpid() {
         return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Same side: NASDAQ assigned MPID number for a stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MPID_OFFSET);
     }
 
     /**
@@ -1112,6 +1148,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Contra side: NASDAQ assigned MPID number for a stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraMpidRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CONTRA_MPID_OFFSET);
+    }
+
+    /**
      * Firm for FIX/OTTO orders or spaces
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1120,6 +1168,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView firm() {
         return firmView.wrap(buffer, offset + FIRM_OFFSET);
+    }
+
+    /**
+     * Firm for FIX/OTTO orders or spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1205,6 +1265,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView customerStrategyLeg() {
         return customerStrategyLegView.wrap(buffer, offset + CUSTOMER_STRATEGY_LEG_OFFSET);
+    }
+
+    /**
+     * Leg reference id of a complex order as sent by the customer or spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long customerStrategyLegRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + CUSTOMER_STRATEGY_LEG_OFFSET);
     }
 
     /**

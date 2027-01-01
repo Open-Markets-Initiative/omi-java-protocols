@@ -10,12 +10,12 @@ import java.util.stream.Stream;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClOrdIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingAccountOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ClearingFirmOptionalField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIDOptionalField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossIdOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CrossTypeOptionalField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.CumQtyField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.DeliveryEndDateField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.DeliveryStartDateField;
-import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExecIDIntField;
+import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExecIdIntField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExecRefIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExecTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.LastParPxField;
@@ -66,7 +66,7 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * execID
      */
-    private final ExecIDIntField execIDInt = new ExecIDIntField();
+    private final ExecIdIntField execIdInt = new ExecIdIntField();
 
     /**
      * clOrdID
@@ -186,7 +186,7 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * crossID
      */
-    private final CrossIDOptionalField crossIDOptional = new CrossIDOptionalField();
+    private final CrossIdOptionalField crossIdOptional = new CrossIdOptionalField();
 
     /**
      * crossType
@@ -211,7 +211,7 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), List.<Field>of(execIDInt), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), List.<Field>of(orderId), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(lastPx), List.<Field>of(lastShares), List.<Field>of(transactTime), List.<Field>of(numOfLots), List.<Field>of(execType), List.<Field>of(tradeFlags), List.<Field>of(clearingFirmOptional), List.<Field>of(clearingAccountOptional), List.<Field>of(memo), List.<Field>of(execRefId), List.<Field>of(noLegExecutions), List.<Field>of(secondaryExecId), List.<Field>of(linkExecId), List.<Field>of(lastParPx), List.<Field>of(deliveryStartDate), List.<Field>of(deliveryEndDate), List.<Field>of(crossIDOptional), List.<Field>of(crossTypeOptional), List.<Field>of(waiverIndicator), List.<Field>of(tradeType)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(originatorUserId), List.<Field>of(execIdInt), List.<Field>of(clOrdId), List.<Field>of(symbol), List.<Field>of(ordType), List.<Field>of(side), List.<Field>of(orderId), origOrderId.fields(), List.<Field>of(leavesQty), List.<Field>of(cumQty), List.<Field>of(lastPx), List.<Field>of(lastShares), List.<Field>of(transactTime), List.<Field>of(numOfLots), List.<Field>of(execType), List.<Field>of(tradeFlags), List.<Field>of(clearingFirmOptional), List.<Field>of(clearingAccountOptional), List.<Field>of(memo), List.<Field>of(execRefId), List.<Field>of(noLegExecutions), List.<Field>of(secondaryExecId), List.<Field>of(linkExecId), List.<Field>of(lastParPx), List.<Field>of(deliveryStartDate), List.<Field>of(deliveryEndDate), List.<Field>of(crossIdOptional), List.<Field>of(crossTypeOptional), List.<Field>of(waiverIndicator), List.<Field>of(tradeType)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -229,10 +229,10 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * execID
      *
-     * @return the ExecIDInt field
+     * @return the ExecIdInt field
      */
-    public ExecIDIntField execIDInt() {
-        return execIDInt;
+    public ExecIdIntField execIdInt() {
+        return execIdInt;
     }
 
     /**
@@ -445,10 +445,10 @@ public final class ExecutionReportTradeMessage implements Message {
     /**
      * crossID
      *
-     * @return the CrossIDOptional field
+     * @return the CrossIdOptional field
      */
-    public CrossIDOptionalField crossIDOptional() {
-        return crossIDOptional;
+    public CrossIdOptionalField crossIdOptional() {
+        return crossIdOptional;
     }
 
     /**
@@ -538,10 +538,10 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!execIDInt.parse(data, cursor)) {
+        if (!execIdInt.parse(data, cursor)) {
             return false;
         }
-        cursor += ExecIDIntField.BYTE_LENGTH;
+        cursor += ExecIdIntField.BYTE_LENGTH;
         if (!clOrdId.parse(data, cursor)) {
             return false;
         }
@@ -638,10 +638,10 @@ public final class ExecutionReportTradeMessage implements Message {
             return false;
         }
         cursor += DeliveryEndDateField.BYTE_LENGTH;
-        if (!crossIDOptional.parse(data, cursor)) {
+        if (!crossIdOptional.parse(data, cursor)) {
             return false;
         }
-        cursor += CrossIDOptionalField.BYTE_LENGTH;
+        cursor += CrossIdOptionalField.BYTE_LENGTH;
         if (!crossTypeOptional.parse(data, cursor)) {
             return false;
         }
@@ -658,7 +658,7 @@ public final class ExecutionReportTradeMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = originatorUserId.encode(data, cursor);
-        cursor = execIDInt.encode(data, cursor);
+        cursor = execIdInt.encode(data, cursor);
         cursor = clOrdId.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         cursor = ordType.encode(data, cursor);
@@ -683,7 +683,7 @@ public final class ExecutionReportTradeMessage implements Message {
         cursor = lastParPx.encode(data, cursor);
         cursor = deliveryStartDate.encode(data, cursor);
         cursor = deliveryEndDate.encode(data, cursor);
-        cursor = crossIDOptional.encode(data, cursor);
+        cursor = crossIdOptional.encode(data, cursor);
         cursor = crossTypeOptional.encode(data, cursor);
         cursor = waiverIndicator.encode(data, cursor);
         cursor = tradeType.encode(data, cursor);
@@ -769,7 +769,7 @@ public final class ExecutionReportTradeMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "OriginatorUserId" -> Optional.of(originatorUserId);
-            case "ExecIDInt" -> Optional.of(execIDInt);
+            case "ExecIdInt" -> Optional.of(execIdInt);
             case "ClOrdId" -> Optional.of(clOrdId);
             case "Symbol" -> Optional.of(symbol);
             case "OrdType" -> Optional.of(ordType);
@@ -793,7 +793,7 @@ public final class ExecutionReportTradeMessage implements Message {
             case "LastParPx" -> Optional.of(lastParPx);
             case "DeliveryStartDate" -> Optional.of(deliveryStartDate);
             case "DeliveryEndDate" -> Optional.of(deliveryEndDate);
-            case "CrossIDOptional" -> Optional.of(crossIDOptional);
+            case "CrossIdOptional" -> Optional.of(crossIdOptional);
             case "CrossTypeOptional" -> Optional.of(crossTypeOptional);
             case "WaiverIndicator" -> Optional.of(waiverIndicator);
             case "TradeType" -> Optional.of(tradeType);

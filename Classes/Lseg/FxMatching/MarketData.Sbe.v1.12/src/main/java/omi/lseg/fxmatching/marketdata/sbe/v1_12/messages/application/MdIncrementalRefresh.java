@@ -10,7 +10,7 @@ import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.GlobalSeqNumField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SecurityIdField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SequenceNumberField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.TransactTimeField;
-import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.MDIncrementalRefreshNoMDEntriesGroups;
+import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.IncrementalRefreshGroups;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Field;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Message;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.PrintOptions;
@@ -55,7 +55,7 @@ public final class MdIncrementalRefresh implements Message {
     /**
      * NoMDEntries Block
      */
-    private final MDIncrementalRefreshNoMDEntriesGroups mDIncrementalRefreshNoMDEntriesGroups = new MDIncrementalRefreshNoMDEntriesGroups();
+    private final IncrementalRefreshGroups incrementalRefreshGroups = new IncrementalRefreshGroups();
 
     /**
      * This message's fields, in wire order.
@@ -105,10 +105,10 @@ public final class MdIncrementalRefresh implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the MDIncrementalRefreshNoMDEntriesGroups record
+     * @return the IncrementalRefreshGroups record
      */
-    public MDIncrementalRefreshNoMDEntriesGroups mDIncrementalRefreshNoMDEntriesGroups() {
-        return mDIncrementalRefreshNoMDEntriesGroups;
+    public IncrementalRefreshGroups incrementalRefreshGroups() {
+        return incrementalRefreshGroups;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class MdIncrementalRefresh implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + mDIncrementalRefreshNoMDEntriesGroups.byteLength() - MDIncrementalRefreshNoMDEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + incrementalRefreshGroups.byteLength() - IncrementalRefreshGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -174,10 +174,10 @@ public final class MdIncrementalRefresh implements Message {
             return false;
         }
         cursor += GlobalSeqNumField.BYTE_LENGTH;
-        if (!mDIncrementalRefreshNoMDEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!incrementalRefreshGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += mDIncrementalRefreshNoMDEntriesGroups.byteLength();
+        cursor += incrementalRefreshGroups.byteLength();
 
         return cursor <= end;
     }
@@ -190,7 +190,7 @@ public final class MdIncrementalRefresh implements Message {
         cursor = sequenceNumber.encode(data, cursor);
         cursor = transactTime.encode(data, cursor);
         cursor = globalSeqNum.encode(data, cursor);
-        cursor = mDIncrementalRefreshNoMDEntriesGroups.encode(data, cursor);
+        cursor = incrementalRefreshGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -206,7 +206,7 @@ public final class MdIncrementalRefresh implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        mDIncrementalRefreshNoMDEntriesGroups.clear();
+        incrementalRefreshGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -226,7 +226,7 @@ public final class MdIncrementalRefresh implements Message {
                 return false;
             }
         }
-        return mDIncrementalRefreshNoMDEntriesGroups.isRecognized();
+        return incrementalRefreshGroups.isRecognized();
     }
 
     @Override
@@ -239,7 +239,7 @@ public final class MdIncrementalRefresh implements Message {
                 return false;
             }
         }
-        if (!mDIncrementalRefreshNoMDEntriesGroups.isValid()) {
+        if (!incrementalRefreshGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -277,8 +277,8 @@ public final class MdIncrementalRefresh implements Message {
         if (!globalSeqNum.isDecoded()) {
             return Optional.of(globalSeqNum);
         }
-        if (!mDIncrementalRefreshNoMDEntriesGroups.isDecoded()) {
-            return mDIncrementalRefreshNoMDEntriesGroups.failedAt();
+        if (!incrementalRefreshGroups.isDecoded()) {
+            return incrementalRefreshGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -310,7 +310,7 @@ public final class MdIncrementalRefresh implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(mDIncrementalRefreshNoMDEntriesGroups.diffFields(message.mDIncrementalRefreshNoMDEntriesGroups));
+        changed.addAll(incrementalRefreshGroups.diffFields(message.incrementalRefreshGroups));
         return changed;
     }
 
@@ -345,7 +345,7 @@ public final class MdIncrementalRefresh implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            mDIncrementalRefreshNoMDEntriesGroups.toFormattedString(builder, options);
+            incrementalRefreshGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -357,7 +357,7 @@ public final class MdIncrementalRefresh implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        mDIncrementalRefreshNoMDEntriesGroups.toFormattedString(builder, nested);
+        incrementalRefreshGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -373,11 +373,11 @@ public final class MdIncrementalRefresh implements Message {
         if (!(other instanceof MdIncrementalRefresh message)) {
             return false;
         }
-        return fields.equals(message.fields) && mDIncrementalRefreshNoMDEntriesGroups.equals(message.mDIncrementalRefreshNoMDEntriesGroups);
+        return fields.equals(message.fields) && incrementalRefreshGroups.equals(message.incrementalRefreshGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, mDIncrementalRefreshNoMDEntriesGroups);
+        return Objects.hash(fields, incrementalRefreshGroups);
     }
 }

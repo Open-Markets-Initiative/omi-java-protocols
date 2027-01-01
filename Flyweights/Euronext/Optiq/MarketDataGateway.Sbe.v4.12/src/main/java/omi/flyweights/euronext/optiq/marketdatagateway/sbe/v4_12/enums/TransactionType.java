@@ -35,7 +35,7 @@ public enum TransactionType {
     /**
      * Ex_Cum_dividend_Trade
      */
-    EX_CUMDIVIDEND_TRADE((short) 6),
+    EX_CUM_DIVIDEND_TRADE((short) 6),
 
     /**
      * Trade_With_Condition

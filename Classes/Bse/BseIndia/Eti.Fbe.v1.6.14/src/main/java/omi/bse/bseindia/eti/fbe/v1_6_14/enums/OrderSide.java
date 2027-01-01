@@ -27,7 +27,7 @@ public enum OrderSide {
     /**
      * Early return
      */
-    EARLYRETURN((short) 4, "Early return"),
+    EARLY_RETURN((short) 4, "Early return"),
 
     /**
      * No Value
@@ -72,7 +72,7 @@ public enum OrderSide {
             case 1 -> Optional.of(BUY);
             case 2 -> Optional.of(SELL);
             case 3 -> Optional.of(RECALL);
-            case 4 -> Optional.of(EARLYRETURN);
+            case 4 -> Optional.of(EARLY_RETURN);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

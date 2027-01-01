@@ -12,12 +12,12 @@ public enum ProductComplex {
     /**
      * Simple Instrument
      */
-    SIMPLEINSTRUMENT((short) 1, "Simple Instrument"),
+    SIMPLE_INSTRUMENT((short) 1, "Simple Instrument"),
 
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2, "Standard Option Strategy"),
+    STANDARD_OPTION_STRATEGY((short) 2, "Standard Option Strategy"),
 
     /**
      * Futures Spread
@@ -64,8 +64,8 @@ public enum ProductComplex {
      */
     public static Optional<ProductComplex> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(SIMPLEINSTRUMENT);
-            case 2 -> Optional.of(STANDARDOPTIONSTRATEGY);
+            case 1 -> Optional.of(SIMPLE_INSTRUMENT);
+            case 2 -> Optional.of(STANDARD_OPTION_STRATEGY);
             case 5 -> Optional.of(FUTURES_SPREAD);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -12,12 +12,12 @@ public enum SoldOutIndicator {
     /**
      * Revert Sold-out
      */
-    REVERTSOLDOUT((short) 0, "Revert Sold-out"),
+    REVERT_SOLD_OUT((short) 0, "Revert Sold-out"),
 
     /**
      * Sold-out
      */
-    SOLDOUT((short) 1, "Sold-out"),
+    SOLD_OUT((short) 1, "Sold-out"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum SoldOutIndicator {
      */
     public static Optional<SoldOutIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(REVERTSOLDOUT);
-            case 1 -> Optional.of(SOLDOUT);
+            case 0 -> Optional.of(REVERT_SOLD_OUT);
+            case 1 -> Optional.of(SOLD_OUT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

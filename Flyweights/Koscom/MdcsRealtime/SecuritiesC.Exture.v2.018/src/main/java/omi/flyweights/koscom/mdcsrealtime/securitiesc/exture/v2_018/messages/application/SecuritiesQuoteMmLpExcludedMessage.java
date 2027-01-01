@@ -1,0 +1,1034 @@
+package omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.messages.application;
+
+import omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.enums.EndKeyword;
+import omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.types.Codec;
+import omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.types.Flyweight;
+import omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.types.Message;
+import omi.flyweights.koscom.mdcsrealtime.securitiesc.exture.v2_018.types.TextView;
+
+/**
+ * Represents the SecuritiesQuoteMmLpExcludedMessage message from the SecuritiesC protocol.
+ *
+ * <p>
+ * Securities Quote (MM/LP Quotes Excluded). Multi-level bid/ask quotes and remaining quantities for KOSPI/KOSDAQ/KONEX equities.
+ * </p>
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class SecuritiesQuoteMmLpExcludedMessage extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Securities Quote Mm Lp Excluded Message";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 585;
+
+    /**
+     * Where {@link #messageSequenceNumber()} starts, from the message's start.
+     */
+    public static final int MESSAGE_SEQUENCE_NUMBER_OFFSET = 0;
+
+    /**
+     * Where {@link #boardId()} starts, from the message's start.
+     */
+    public static final int BOARD_ID_OFFSET = 8;
+
+    /**
+     * Where {@link #sessionId()} starts, from the message's start.
+     */
+    public static final int SESSION_ID_OFFSET = 10;
+
+    /**
+     * Where {@link #isinCode()} starts, from the message's start.
+     */
+    public static final int ISIN_CODE_OFFSET = 12;
+
+    /**
+     * Where {@link #aDesignatedNumberForAnIssue()} starts, from the message's start.
+     */
+    public static final int A_DESIGNATED_NUMBER_FOR_AN_ISSUE_OFFSET = 24;
+
+    /**
+     * Where {@link #processingTimeOfTradingSystem()} starts, from the message's start.
+     */
+    public static final int PROCESSING_TIME_OF_TRADING_SYSTEM_OFFSET = 30;
+
+    /**
+     * Where {@link #askLevel1Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_1_PRICE_OFFSET = 42;
+
+    /**
+     * Where {@link #bidLevel1Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_1_PRICE_OFFSET = 53;
+
+    /**
+     * Where {@link #askLevel1Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_1_VOLUME_OFFSET = 64;
+
+    /**
+     * Where {@link #bidLevel1Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_1_VOLUME_OFFSET = 76;
+
+    /**
+     * Where {@link #askLevel2Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_2_PRICE_OFFSET = 88;
+
+    /**
+     * Where {@link #bidLevel2Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_2_PRICE_OFFSET = 99;
+
+    /**
+     * Where {@link #askLevel2Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_2_VOLUME_OFFSET = 110;
+
+    /**
+     * Where {@link #bidLevel2Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_2_VOLUME_OFFSET = 122;
+
+    /**
+     * Where {@link #askLevel3Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_3_PRICE_OFFSET = 134;
+
+    /**
+     * Where {@link #bidLevel3Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_3_PRICE_OFFSET = 145;
+
+    /**
+     * Where {@link #askLevel3Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_3_VOLUME_OFFSET = 156;
+
+    /**
+     * Where {@link #bidLevel3Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_3_VOLUME_OFFSET = 168;
+
+    /**
+     * Where {@link #askLevel4Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_4_PRICE_OFFSET = 180;
+
+    /**
+     * Where {@link #bidLevel4Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_4_PRICE_OFFSET = 191;
+
+    /**
+     * Where {@link #askLevel4Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_4_VOLUME_OFFSET = 202;
+
+    /**
+     * Where {@link #bidLevel4Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_4_VOLUME_OFFSET = 214;
+
+    /**
+     * Where {@link #askLevel5Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_5_PRICE_OFFSET = 226;
+
+    /**
+     * Where {@link #bidLevel5Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_5_PRICE_OFFSET = 237;
+
+    /**
+     * Where {@link #askLevel5Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_5_VOLUME_OFFSET = 248;
+
+    /**
+     * Where {@link #bidLevel5Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_5_VOLUME_OFFSET = 260;
+
+    /**
+     * Where {@link #askLevel6Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_6_PRICE_OFFSET = 272;
+
+    /**
+     * Where {@link #bidLevel6Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_6_PRICE_OFFSET = 283;
+
+    /**
+     * Where {@link #askLevel6Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_6_VOLUME_OFFSET = 294;
+
+    /**
+     * Where {@link #bidLevel6Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_6_VOLUME_OFFSET = 306;
+
+    /**
+     * Where {@link #askLevel7Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_7_PRICE_OFFSET = 318;
+
+    /**
+     * Where {@link #bidLevel7Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_7_PRICE_OFFSET = 329;
+
+    /**
+     * Where {@link #askLevel7Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_7_VOLUME_OFFSET = 340;
+
+    /**
+     * Where {@link #bidLevel7Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_7_VOLUME_OFFSET = 352;
+
+    /**
+     * Where {@link #askLevel8Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_8_PRICE_OFFSET = 364;
+
+    /**
+     * Where {@link #bidLevel8Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_8_PRICE_OFFSET = 375;
+
+    /**
+     * Where {@link #askLevel8Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_8_VOLUME_OFFSET = 386;
+
+    /**
+     * Where {@link #bidLevel8Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_8_VOLUME_OFFSET = 398;
+
+    /**
+     * Where {@link #askLevel9Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_9_PRICE_OFFSET = 410;
+
+    /**
+     * Where {@link #bidLevel9Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_9_PRICE_OFFSET = 421;
+
+    /**
+     * Where {@link #askLevel9Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_9_VOLUME_OFFSET = 432;
+
+    /**
+     * Where {@link #bidLevel9Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_9_VOLUME_OFFSET = 444;
+
+    /**
+     * Where {@link #askLevel10Price()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_10_PRICE_OFFSET = 456;
+
+    /**
+     * Where {@link #bidLevel10Price()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_10_PRICE_OFFSET = 467;
+
+    /**
+     * Where {@link #askLevel10Volume()} starts, from the message's start.
+     */
+    public static final int ASK_LEVEL_10_VOLUME_OFFSET = 478;
+
+    /**
+     * Where {@link #bidLevel10Volume()} starts, from the message's start.
+     */
+    public static final int BID_LEVEL_10_VOLUME_OFFSET = 490;
+
+    /**
+     * Where {@link #totalAskVolume()} starts, from the message's start.
+     */
+    public static final int TOTAL_ASK_VOLUME_OFFSET = 502;
+
+    /**
+     * Where {@link #totalBidVolume()} starts, from the message's start.
+     */
+    public static final int TOTAL_BID_VOLUME_OFFSET = 514;
+
+    /**
+     * Where {@link #estimatedTradingPrice()} starts, from the message's start.
+     */
+    public static final int ESTIMATED_TRADING_PRICE_OFFSET = 526;
+
+    /**
+     * Where {@link #estimatedTradingVolume()} starts, from the message's start.
+     */
+    public static final int ESTIMATED_TRADING_VOLUME_OFFSET = 537;
+
+    /**
+     * Where {@link #midpoint()} starts, from the message's start.
+     */
+    public static final int MIDPOINT_OFFSET = 549;
+
+    /**
+     * Where {@link #askMidPriceTotalVolume()} starts, from the message's start.
+     */
+    public static final int ASK_MID_PRICE_TOTAL_VOLUME_OFFSET = 560;
+
+    /**
+     * Where {@link #bidMidPriceTotalVolume()} starts, from the message's start.
+     */
+    public static final int BID_MID_PRICE_TOTAL_VOLUME_OFFSET = 572;
+
+    /**
+     * Where {@link #endKeyword()} starts, from the message's start.
+     */
+    public static final int END_KEYWORD_OFFSET = 584;
+
+    private final TextView boardIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView sessionIdView = new TextView(2, (byte) ' ', false, true);
+
+    private final TextView isinCodeView = new TextView(12, (byte) ' ', false, true);
+
+    private final TextView askLevel1PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel1PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel2PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel2PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel3PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel3PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel4PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel4PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel5PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel5PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel6PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel6PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel7PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel7PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel8PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel8PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel9PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel9PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView askLevel10PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView bidLevel10PriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView estimatedTradingPriceView = new TextView(11, (byte) '0', true, false);
+
+    private final TextView midpointView = new TextView(11, (byte) '0', true, false);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public SecuritiesQuoteMmLpExcludedMessage() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * A message sequence number given by Market data team - Market data: seq number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq number is given by Information Ca.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long messageSequenceNumber() {
+        return Codec.getDigits(buffer, offset + MESSAGE_SEQUENCE_NUMBER_OFFSET, 8);
+    }
+
+    /**
+     * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView boardId() {
+        return boardIdView.wrap(buffer, offset + BOARD_ID_OFFSET);
+    }
+
+    /**
+     * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardIdRaw() {
+        return (Codec.getShortBE(buffer, offset + BOARD_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
+     * A Session is a subordinate concept of a Board and each session follows different trading methods and rules.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView sessionId() {
+        return sessionIdView.wrap(buffer, offset + SESSION_ID_OFFSET);
+    }
+
+    /**
+     * A Session is a subordinate concept of a Board and each session follows different trading methods and rules.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionIdRaw() {
+        return (Codec.getShortBE(buffer, offset + SESSION_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
+     * ISIN Code.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView isinCode() {
+        return isinCodeView.wrap(buffer, offset + ISIN_CODE_OFFSET);
+    }
+
+    /**
+     * A designated number for each issue on a daily basis - Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B), KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long aDesignatedNumberForAnIssue() {
+        return Codec.getDigits(buffer, offset + A_DESIGNATED_NUMBER_FOR_AN_ISSUE_OFFSET, 6);
+    }
+
+    /**
+     * HHMMSSuuuuuu
+     *
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
+     */
+    public long processingTimeOfTradingSystem() {
+        return Codec.getClock(buffer, offset + PROCESSING_TIME_OF_TRADING_SYSTEM_OFFSET, 12, "hhiissffffff");
+    }
+
+    /**
+     * The best ask.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel1Price() {
+        return askLevel1PriceView.wrap(buffer, offset + ASK_LEVEL_1_PRICE_OFFSET);
+    }
+
+    /**
+     * The best bid.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel1Price() {
+        return bidLevel1PriceView.wrap(buffer, offset + BID_LEVEL_1_PRICE_OFFSET);
+    }
+
+    /**
+     * The best ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel1Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_1_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The best bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel1Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_1_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The second highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel2Price() {
+        return askLevel2PriceView.wrap(buffer, offset + ASK_LEVEL_2_PRICE_OFFSET);
+    }
+
+    /**
+     * The second lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel2Price() {
+        return bidLevel2PriceView.wrap(buffer, offset + BID_LEVEL_2_PRICE_OFFSET);
+    }
+
+    /**
+     * The second highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel2Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_2_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The second lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel2Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_2_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The third highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel3Price() {
+        return askLevel3PriceView.wrap(buffer, offset + ASK_LEVEL_3_PRICE_OFFSET);
+    }
+
+    /**
+     * The third lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel3Price() {
+        return bidLevel3PriceView.wrap(buffer, offset + BID_LEVEL_3_PRICE_OFFSET);
+    }
+
+    /**
+     * The third highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel3Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_3_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The third lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel3Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_3_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The fourth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel4Price() {
+        return askLevel4PriceView.wrap(buffer, offset + ASK_LEVEL_4_PRICE_OFFSET);
+    }
+
+    /**
+     * The fourth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel4Price() {
+        return bidLevel4PriceView.wrap(buffer, offset + BID_LEVEL_4_PRICE_OFFSET);
+    }
+
+    /**
+     * The fourth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel4Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_4_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The fourth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel4Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_4_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The fifth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel5Price() {
+        return askLevel5PriceView.wrap(buffer, offset + ASK_LEVEL_5_PRICE_OFFSET);
+    }
+
+    /**
+     * The fifth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel5Price() {
+        return bidLevel5PriceView.wrap(buffer, offset + BID_LEVEL_5_PRICE_OFFSET);
+    }
+
+    /**
+     * The fifth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel5Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_5_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The fifth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel5Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_5_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The sixth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel6Price() {
+        return askLevel6PriceView.wrap(buffer, offset + ASK_LEVEL_6_PRICE_OFFSET);
+    }
+
+    /**
+     * The sixth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel6Price() {
+        return bidLevel6PriceView.wrap(buffer, offset + BID_LEVEL_6_PRICE_OFFSET);
+    }
+
+    /**
+     * The sixth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel6Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_6_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The sixth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel6Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_6_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The seventh highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel7Price() {
+        return askLevel7PriceView.wrap(buffer, offset + ASK_LEVEL_7_PRICE_OFFSET);
+    }
+
+    /**
+     * The seventh lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel7Price() {
+        return bidLevel7PriceView.wrap(buffer, offset + BID_LEVEL_7_PRICE_OFFSET);
+    }
+
+    /**
+     * The seventh highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel7Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_7_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The seventh lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel7Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_7_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The eighth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel8Price() {
+        return askLevel8PriceView.wrap(buffer, offset + ASK_LEVEL_8_PRICE_OFFSET);
+    }
+
+    /**
+     * The eighth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel8Price() {
+        return bidLevel8PriceView.wrap(buffer, offset + BID_LEVEL_8_PRICE_OFFSET);
+    }
+
+    /**
+     * The eighth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel8Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_8_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The eighth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel8Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_8_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The ninth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel9Price() {
+        return askLevel9PriceView.wrap(buffer, offset + ASK_LEVEL_9_PRICE_OFFSET);
+    }
+
+    /**
+     * The ninth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel9Price() {
+        return bidLevel9PriceView.wrap(buffer, offset + BID_LEVEL_9_PRICE_OFFSET);
+    }
+
+    /**
+     * The ninth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel9Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_9_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The ninth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel9Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_9_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The tenth highest ask price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView askLevel10Price() {
+        return askLevel10PriceView.wrap(buffer, offset + ASK_LEVEL_10_PRICE_OFFSET);
+    }
+
+    /**
+     * The tenth lowest bid price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView bidLevel10Price() {
+        return bidLevel10PriceView.wrap(buffer, offset + BID_LEVEL_10_PRICE_OFFSET);
+    }
+
+    /**
+     * The tenth highest ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askLevel10Volume() {
+        return Codec.getDigits(buffer, offset + ASK_LEVEL_10_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The tenth lowest bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidLevel10Volume() {
+        return Codec.getDigits(buffer, offset + BID_LEVEL_10_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * Total ask volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long totalAskVolume() {
+        return Codec.getDigits(buffer, offset + TOTAL_ASK_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * Total bid volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long totalBidVolume() {
+        return Codec.getDigits(buffer, offset + TOTAL_BID_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * An estimated trading price before the single price trade session.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView estimatedTradingPrice() {
+        return estimatedTradingPriceView.wrap(buffer, offset + ESTIMATED_TRADING_PRICE_OFFSET);
+    }
+
+    /**
+     * An estimated trading volume before the single price trade session.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long estimatedTradingVolume() {
+        return Codec.getDigits(buffer, offset + ESTIMATED_TRADING_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * The mid-point between the quoted Bid Price and Ask Price.
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView midpoint() {
+        return midpointView.wrap(buffer, offset + MIDPOINT_OFFSET);
+    }
+
+    /**
+     * Ask Mid Price Total Volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long askMidPriceTotalVolume() {
+        return Codec.getDigits(buffer, offset + ASK_MID_PRICE_TOTAL_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * Bid Mid Price Total Volume.
+     *
+     * @return the number the digits spell, or -1 when the characters are blank or not digits
+     */
+    public long bidMidPriceTotalVolume() {
+        return Codec.getDigits(buffer, offset + BID_MID_PRICE_TOTAL_VOLUME_OFFSET, 12);
+    }
+
+    /**
+     * End of text sentinel (0xFF).
+     *
+     * @return the value, or null when the protocol declares none for {@link #endKeywordRaw()}
+     */
+    public EndKeyword endKeyword() {
+        return EndKeyword.get(endKeywordRaw());
+    }
+
+    /**
+     * End of text sentinel (0xFF).
+     *
+     * @return the value as it was sent
+     */
+    public short endKeywordRaw() {
+        return (short) (buffer.getByte(offset + END_KEYWORD_OFFSET) & 0xFF);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("messageSequenceNumber=");
+        Codec.appendText(builder, buffer, offset + MESSAGE_SEQUENCE_NUMBER_OFFSET, 8);
+        builder.append(", boardId=").append(boardId());
+        builder.append(", sessionId=").append(sessionId());
+        builder.append(", isinCode=").append(isinCode());
+        builder.append(", aDesignatedNumberForAnIssue=");
+        Codec.appendText(builder, buffer, offset + A_DESIGNATED_NUMBER_FOR_AN_ISSUE_OFFSET, 6);
+        builder.append(", processingTimeOfTradingSystem=");
+        Codec.appendText(builder, buffer, offset + PROCESSING_TIME_OF_TRADING_SYSTEM_OFFSET, 12);
+        builder.append(", askLevel1Price=").append(askLevel1Price());
+        builder.append(", bidLevel1Price=").append(bidLevel1Price());
+        builder.append(", askLevel1Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_1_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel1Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_1_VOLUME_OFFSET, 12);
+        builder.append(", askLevel2Price=").append(askLevel2Price());
+        builder.append(", bidLevel2Price=").append(bidLevel2Price());
+        builder.append(", askLevel2Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_2_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel2Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_2_VOLUME_OFFSET, 12);
+        builder.append(", askLevel3Price=").append(askLevel3Price());
+        builder.append(", bidLevel3Price=").append(bidLevel3Price());
+        builder.append(", askLevel3Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_3_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel3Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_3_VOLUME_OFFSET, 12);
+        builder.append(", askLevel4Price=").append(askLevel4Price());
+        builder.append(", bidLevel4Price=").append(bidLevel4Price());
+        builder.append(", askLevel4Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_4_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel4Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_4_VOLUME_OFFSET, 12);
+        builder.append(", askLevel5Price=").append(askLevel5Price());
+        builder.append(", bidLevel5Price=").append(bidLevel5Price());
+        builder.append(", askLevel5Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_5_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel5Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_5_VOLUME_OFFSET, 12);
+        builder.append(", askLevel6Price=").append(askLevel6Price());
+        builder.append(", bidLevel6Price=").append(bidLevel6Price());
+        builder.append(", askLevel6Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_6_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel6Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_6_VOLUME_OFFSET, 12);
+        builder.append(", askLevel7Price=").append(askLevel7Price());
+        builder.append(", bidLevel7Price=").append(bidLevel7Price());
+        builder.append(", askLevel7Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_7_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel7Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_7_VOLUME_OFFSET, 12);
+        builder.append(", askLevel8Price=").append(askLevel8Price());
+        builder.append(", bidLevel8Price=").append(bidLevel8Price());
+        builder.append(", askLevel8Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_8_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel8Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_8_VOLUME_OFFSET, 12);
+        builder.append(", askLevel9Price=").append(askLevel9Price());
+        builder.append(", bidLevel9Price=").append(bidLevel9Price());
+        builder.append(", askLevel9Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_9_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel9Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_9_VOLUME_OFFSET, 12);
+        builder.append(", askLevel10Price=").append(askLevel10Price());
+        builder.append(", bidLevel10Price=").append(bidLevel10Price());
+        builder.append(", askLevel10Volume=");
+        Codec.appendText(builder, buffer, offset + ASK_LEVEL_10_VOLUME_OFFSET, 12);
+        builder.append(", bidLevel10Volume=");
+        Codec.appendText(builder, buffer, offset + BID_LEVEL_10_VOLUME_OFFSET, 12);
+        builder.append(", totalAskVolume=");
+        Codec.appendText(builder, buffer, offset + TOTAL_ASK_VOLUME_OFFSET, 12);
+        builder.append(", totalBidVolume=");
+        Codec.appendText(builder, buffer, offset + TOTAL_BID_VOLUME_OFFSET, 12);
+        builder.append(", estimatedTradingPrice=").append(estimatedTradingPrice());
+        builder.append(", estimatedTradingVolume=");
+        Codec.appendText(builder, buffer, offset + ESTIMATED_TRADING_VOLUME_OFFSET, 12);
+        builder.append(", midpoint=").append(midpoint());
+        builder.append(", askMidPriceTotalVolume=");
+        Codec.appendText(builder, buffer, offset + ASK_MID_PRICE_TOTAL_VOLUME_OFFSET, 12);
+        builder.append(", bidMidPriceTotalVolume=");
+        Codec.appendText(builder, buffer, offset + BID_MID_PRICE_TOTAL_VOLUME_OFFSET, 12);
+        EndKeyword endKeyword = endKeyword();
+        if (endKeyword == null) {
+            builder.append(", endKeyword=").append(endKeywordRaw());
+        }
+        else {
+            builder.append(", endKeyword=").append(endKeyword.name());
+        }
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

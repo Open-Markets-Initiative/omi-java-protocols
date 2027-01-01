@@ -11,7 +11,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).
+ * Magnitude of the index change against the previous day.
  *
  * <p>A 9-byte decimal spelled in right-justified ASCII text writing its own point, 2 places after it. The bytes re-encode as they arrived.</p>
  */

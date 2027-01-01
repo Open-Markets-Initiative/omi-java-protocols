@@ -7,7 +7,7 @@ import omi.nyse.arcaoptions.complexfeed.pillar.v1_0_h.types.FieldKind;
 import omi.nyse.arcaoptions.complexfeed.pillar.v1_0_h.types.PrintOptions;
 
 /**
- * Underlying symbol for options in NYSE symbology (EX. BRK B)
+ * Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>A 11-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

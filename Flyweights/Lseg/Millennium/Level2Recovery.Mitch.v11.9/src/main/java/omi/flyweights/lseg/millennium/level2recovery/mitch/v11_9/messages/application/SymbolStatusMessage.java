@@ -72,8 +72,6 @@ public final class SymbolStatusMessage extends Flyweight implements Message {
 
     private final TextView reasonView = new TextView(4, (byte) ' ', false, true);
 
-    private final TextView newEndTimeView = new TextView(8, (byte) ' ', false, true);
-
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
@@ -174,6 +172,18 @@ public final class SymbolStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Reason for the manual session change or the trading halt.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Session Change Reason
      *
      * @return the value, or null when the protocol declares none for {@link #sessionChangeReasonRaw()}
@@ -194,12 +204,10 @@ public final class SymbolStatusMessage extends Flyweight implements Message {
     /**
      * New time the session will end. Will only be stamped if the session change was not in the original schedule e.g. AESP auction call or unscheduled session.
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since midnight, as {@code LocalTime.ofNanoOfDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid time of day
      */
-    public TextView newEndTime() {
-        return newEndTimeView.wrap(buffer, offset + NEW_END_TIME_OFFSET);
+    public long newEndTime() {
+        return Codec.getClock(buffer, offset + NEW_END_TIME_OFFSET, 8, "hh:ii:ss");
     }
 
     /**
@@ -241,7 +249,8 @@ public final class SymbolStatusMessage extends Flyweight implements Message {
         else {
             builder.append(", sessionChangeReason=").append(sessionChangeReason.name());
         }
-        builder.append(", newEndTime=").append(newEndTime());
+        builder.append(", newEndTime=");
+        Codec.appendText(builder, buffer, offset + NEW_END_TIME_OFFSET, 8);
         BookType bookType = bookType();
         if (bookType == null) {
             builder.append(", bookType=").append(bookTypeRaw());

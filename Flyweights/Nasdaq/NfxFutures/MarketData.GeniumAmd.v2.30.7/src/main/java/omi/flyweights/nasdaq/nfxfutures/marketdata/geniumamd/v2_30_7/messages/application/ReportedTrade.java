@@ -215,6 +215,18 @@ public final class ReportedTrade extends Flyweight implements Message {
     }
 
     /**
+     * Reserved
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reservedRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + RESERVED_OFFSET);
+    }
+
+    /**
      * Second Reserved
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -223,6 +235,18 @@ public final class ReportedTrade extends Flyweight implements Message {
      */
     public TextView secondReserved() {
         return secondReservedView.wrap(buffer, offset + SECOND_RESERVED_OFFSET);
+    }
+
+    /**
+     * Second Reserved
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long secondReservedRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + SECOND_RESERVED_OFFSET);
     }
 
     @Override

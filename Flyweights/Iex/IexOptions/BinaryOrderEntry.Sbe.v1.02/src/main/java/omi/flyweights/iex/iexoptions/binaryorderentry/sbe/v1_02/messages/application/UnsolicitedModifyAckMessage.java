@@ -158,6 +158,18 @@ public final class UnsolicitedModifyAckMessage extends Flyweight implements Mess
     }
 
     /**
+     * marketParticipantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * origClOrdId
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods

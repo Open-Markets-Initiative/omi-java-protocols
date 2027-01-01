@@ -3,7 +3,7 @@ package omi.ice.icefutures.mdf.impact.v1_1_34.enums;
 import java.util.Optional;
 
 /**
- * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+ * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

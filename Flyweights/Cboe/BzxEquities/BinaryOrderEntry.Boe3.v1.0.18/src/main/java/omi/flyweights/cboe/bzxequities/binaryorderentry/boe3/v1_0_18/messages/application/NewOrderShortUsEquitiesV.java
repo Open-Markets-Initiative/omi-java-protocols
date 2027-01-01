@@ -4,6 +4,7 @@ import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.Capac
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.DisplayIndicator;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.ExecInst;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.OrdType;
+import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.ShortRoutingInst;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.Side;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.enums.TimeInForce;
 import omi.flyweights.cboe.bzxequities.binaryorderentry.boe3.v1_0_18.types.Codec;
@@ -196,6 +197,18 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
     }
 
     /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Supplemental identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -204,6 +217,18 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
      */
     public TextView clearingAccount() {
         return clearingAccountView.wrap(buffer, offset + CLEARING_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Supplemental identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -281,6 +306,18 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
     }
 
     /**
+     * Entire Cboe format
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Order capacity
      *
      * @return the value, or null when the protocol declares none for {@link #capacityRaw()}
@@ -301,9 +338,18 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
     /**
      * See RoutingInst, first character only
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #shortRoutingInstRaw()}
      */
-    public char shortRoutingInst() {
+    public ShortRoutingInst shortRoutingInst() {
+        return ShortRoutingInst.get(shortRoutingInstRaw());
+    }
+
+    /**
+     * See RoutingInst, first character only
+     *
+     * @return the value as it was sent
+     */
+    public char shortRoutingInstRaw() {
         return (char) (buffer.getByte(offset + SHORT_ROUTING_INST_OFFSET) & 0xFF);
     }
 
@@ -356,6 +402,18 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
         return locateBrokerView.wrap(buffer, offset + LOCATE_BROKER_OFFSET);
     }
 
+    /**
+     * Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
@@ -400,7 +458,13 @@ public final class NewOrderShortUsEquitiesV extends Flyweight implements Message
         else {
             builder.append(", capacity=").append(capacity.name());
         }
-        builder.append(", shortRoutingInst=").append(shortRoutingInst());
+        ShortRoutingInst shortRoutingInst = shortRoutingInst();
+        if (shortRoutingInst == null) {
+            builder.append(", shortRoutingInst=").append(shortRoutingInstRaw());
+        }
+        else {
+            builder.append(", shortRoutingInst=").append(shortRoutingInst.name());
+        }
         builder.append(", shortAccount=").append(shortAccount());
         DisplayIndicator displayIndicator = displayIndicator();
         if (displayIndicator == null) {

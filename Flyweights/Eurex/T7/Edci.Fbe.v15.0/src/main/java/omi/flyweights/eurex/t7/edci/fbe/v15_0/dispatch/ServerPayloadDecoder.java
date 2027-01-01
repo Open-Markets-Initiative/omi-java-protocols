@@ -3,13 +3,17 @@ package omi.flyweights.eurex.t7.edci.fbe.v15_0.dispatch;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.CrossRequestNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.DeleteOrderBroadcast;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.EnterClipRequestNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.ForcedLogoutNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.HeartbeatNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.LegalNotificationBroadcast;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.LogonResponse;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.LogoutResponse;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.OrderExecReportBroadcast;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.OrderRejectNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.PartitionListNotification;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.PartyActionReport;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.PartyEntitlementsUpdateReport;
+import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.Reject;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.RetransmitResponse;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.RfqNotification;
 import omi.flyweights.eurex.t7.edci.fbe.v15_0.messages.application.RiskNotificationBroadcast;
@@ -37,7 +41,11 @@ public final class ServerPayloadDecoder {
 
     private final EnterClipRequestNotification enterClipRequestNotification = new EnterClipRequestNotification();
 
+    private final ForcedLogoutNotification forcedLogoutNotification = new ForcedLogoutNotification();
+
     private final HeartbeatNotification heartbeatNotification = new HeartbeatNotification();
+
+    private final LegalNotificationBroadcast legalNotificationBroadcast = new LegalNotificationBroadcast();
 
     private final LogonResponse logonResponse = new LogonResponse();
 
@@ -49,7 +57,11 @@ public final class ServerPayloadDecoder {
 
     private final PartitionListNotification partitionListNotification = new PartitionListNotification();
 
+    private final PartyActionReport partyActionReport = new PartyActionReport();
+
     private final PartyEntitlementsUpdateReport partyEntitlementsUpdateReport = new PartyEntitlementsUpdateReport();
+
+    private final Reject reject = new Reject();
 
     private final RetransmitResponse retransmitResponse = new RetransmitResponse();
 
@@ -100,9 +112,17 @@ public final class ServerPayloadDecoder {
             enterClipRequestNotification.wrap(buffer, offset, end);
             return enterClipRequestNotification;
         }
+        if (templateId == 10012L) {
+            forcedLogoutNotification.wrap(buffer, offset, end);
+            return forcedLogoutNotification;
+        }
         if (templateId == 10023L) {
             heartbeatNotification.wrap(buffer, offset, end);
             return heartbeatNotification;
+        }
+        if (templateId == 10035L) {
+            legalNotificationBroadcast.wrap(buffer, offset, end);
+            return legalNotificationBroadcast;
         }
         if (templateId == 10001L) {
             logonResponse.wrap(buffer, offset, end);
@@ -124,9 +144,17 @@ public final class ServerPayloadDecoder {
             partitionListNotification.wrap(buffer, offset, end);
             return partitionListNotification;
         }
+        if (templateId == 10038L) {
+            partyActionReport.wrap(buffer, offset, end);
+            return partyActionReport;
+        }
         if (templateId == 10034L) {
             partyEntitlementsUpdateReport.wrap(buffer, offset, end);
             return partyEntitlementsUpdateReport;
+        }
+        if (templateId == 10010L) {
+            reject.wrap(buffer, offset, end);
+            return reject;
         }
         if (templateId == 10009L) {
             retransmitResponse.wrap(buffer, offset, end);

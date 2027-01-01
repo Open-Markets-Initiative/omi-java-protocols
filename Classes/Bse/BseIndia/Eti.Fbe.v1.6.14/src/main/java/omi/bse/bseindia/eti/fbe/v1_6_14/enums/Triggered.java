@@ -12,7 +12,7 @@ public enum Triggered {
     /**
      * Not Triggered
      */
-    NOTTRIGGERED((short) 0, "Not Triggered"),
+    NOT_TRIGGERED((short) 0, "Not Triggered"),
 
     /**
      * Triggered Stop Order
@@ -64,7 +64,7 @@ public enum Triggered {
      */
     public static Optional<Triggered> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOTTRIGGERED);
+            case 0 -> Optional.of(NOT_TRIGGERED);
             case 1 -> Optional.of(TRIGGERED_STOP);
             case 2 -> Optional.of(TRIGGERED_OCO);
             case 255 -> Optional.of(NO_VALUE);

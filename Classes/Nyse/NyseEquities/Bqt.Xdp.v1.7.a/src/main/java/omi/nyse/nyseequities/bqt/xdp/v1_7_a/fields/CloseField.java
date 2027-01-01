@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
- * The Closing price of the stock for the day.
+ * The Closing price of the stock for the day. Use the Price scale from the symbol mapping index.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

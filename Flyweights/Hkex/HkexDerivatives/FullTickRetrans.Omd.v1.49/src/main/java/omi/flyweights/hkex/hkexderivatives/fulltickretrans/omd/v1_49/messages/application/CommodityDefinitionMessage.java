@@ -152,6 +152,18 @@ public final class CommodityDefinitionMessage extends Flyweight implements Messa
     }
 
     /**
+     * underlying The representation of the
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BASE_CURRENCY_OFFSET);
+    }
+
+    /**
      * The price unit for the underlying
      *
      * @return the value, or null when the protocol declares none for {@link #underlyingPriceUnitRaw()}
@@ -245,6 +257,18 @@ public final class CommodityDefinitionMessage extends Flyweight implements Messa
      */
     public TextView commodityId() {
         return commodityIdView.wrap(buffer, offset + COMMODITY_ID_OFFSET);
+    }
+
+    /**
+     * Commodity ID of the underlying
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commodityIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMMODITY_ID_OFFSET);
     }
 
     @Override

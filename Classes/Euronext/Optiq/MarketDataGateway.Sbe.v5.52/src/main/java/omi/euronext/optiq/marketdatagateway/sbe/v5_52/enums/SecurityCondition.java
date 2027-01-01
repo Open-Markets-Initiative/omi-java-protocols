@@ -37,7 +37,7 @@ public enum SecurityCondition {
     /**
      * Dealings_temporarily_suspended
      */
-    DEALINGSTEMPORARILYSUSPENDED('S', "Dealings_temporarily_suspended"),
+    DEALINGS_TEMPORARILY_SUSPENDED('S', "Dealings_temporarily_suspended"),
 
     /**
      * Not_Listed
@@ -89,7 +89,7 @@ public enum SecurityCondition {
             case 'C' -> Optional.of(EX_CAP);
             case 'R' -> Optional.of(EX_RIGHTS);
             case 'E' -> Optional.of(EX_ENTITLEMENT);
-            case 'S' -> Optional.of(DEALINGSTEMPORARILYSUSPENDED);
+            case 'S' -> Optional.of(DEALINGS_TEMPORARILY_SUSPENDED);
             case 'N' -> Optional.of(NOT_LISTED);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();

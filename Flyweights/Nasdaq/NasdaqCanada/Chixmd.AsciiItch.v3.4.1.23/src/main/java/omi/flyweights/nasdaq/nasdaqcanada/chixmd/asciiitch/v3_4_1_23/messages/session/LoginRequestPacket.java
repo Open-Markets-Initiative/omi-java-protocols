@@ -1,5 +1,6 @@
 package omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.messages.session;
 
+import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.types.Codec;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.types.Flyweight;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.types.Message;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmd.asciiitch.v3_4_1_23.types.TextView;
@@ -79,6 +80,18 @@ public final class LoginRequestPacket extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * Session username
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**

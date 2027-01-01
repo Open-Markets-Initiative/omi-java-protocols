@@ -33,10 +33,10 @@ import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.SettlTypeField;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.SymbolField;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.TimedOrderMaxDurationField;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.fields.TimedOrderMinDurationField;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.SecurityDefinitionMessageIcebergTipDelayGrpGroups;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.SecurityDefinitionMessageLegsGrpGroups;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.SecurityDefinitionMessageRatePrecisionGrpGroups;
-import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.SecurityDefinitionMessageSecAltIDGrpGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.IcebergTipDelayGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.LegsGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.RatePrecisionGroups;
+import omi.lseg.ndfmatching.marketdata.sbe.v1_6.structs.SecAltIdGroups;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.Field;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.Message;
 import omi.lseg.ndfmatching.marketdata.sbe.v1_6.types.PrintOptions;
@@ -196,22 +196,22 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * RatePrecisionGrp Block
      */
-    private final SecurityDefinitionMessageRatePrecisionGrpGroups securityDefinitionMessageRatePrecisionGrpGroups = new SecurityDefinitionMessageRatePrecisionGrpGroups();
+    private final RatePrecisionGroups ratePrecisionGroups = new RatePrecisionGroups();
 
     /**
      * SecAltIDGrp Block
      */
-    private final SecurityDefinitionMessageSecAltIDGrpGroups securityDefinitionMessageSecAltIDGrpGroups = new SecurityDefinitionMessageSecAltIDGrpGroups();
+    private final SecAltIdGroups secAltIdGroups = new SecAltIdGroups();
 
     /**
      * LegsGrp Block
      */
-    private final SecurityDefinitionMessageLegsGrpGroups securityDefinitionMessageLegsGrpGroups = new SecurityDefinitionMessageLegsGrpGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * IcebergTipDelayGrp Block
      */
-    private final SecurityDefinitionMessageIcebergTipDelayGrpGroups securityDefinitionMessageIcebergTipDelayGrpGroups = new SecurityDefinitionMessageIcebergTipDelayGrpGroups();
+    private final IcebergTipDelayGroups icebergTipDelayGroups = new IcebergTipDelayGroups();
 
     /**
      * This message's fields, in wire order.
@@ -468,37 +468,37 @@ public final class SecurityDefinitionMessage implements Message {
     /**
      * RatePrecisionGrp Block
      *
-     * @return the SecurityDefinitionMessageRatePrecisionGrpGroups record
+     * @return the RatePrecisionGroups record
      */
-    public SecurityDefinitionMessageRatePrecisionGrpGroups securityDefinitionMessageRatePrecisionGrpGroups() {
-        return securityDefinitionMessageRatePrecisionGrpGroups;
+    public RatePrecisionGroups ratePrecisionGroups() {
+        return ratePrecisionGroups;
     }
 
     /**
      * SecAltIDGrp Block
      *
-     * @return the SecurityDefinitionMessageSecAltIDGrpGroups record
+     * @return the SecAltIdGroups record
      */
-    public SecurityDefinitionMessageSecAltIDGrpGroups securityDefinitionMessageSecAltIDGrpGroups() {
-        return securityDefinitionMessageSecAltIDGrpGroups;
+    public SecAltIdGroups secAltIdGroups() {
+        return secAltIdGroups;
     }
 
     /**
      * LegsGrp Block
      *
-     * @return the SecurityDefinitionMessageLegsGrpGroups record
+     * @return the LegsGroups record
      */
-    public SecurityDefinitionMessageLegsGrpGroups securityDefinitionMessageLegsGrpGroups() {
-        return securityDefinitionMessageLegsGrpGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     /**
      * IcebergTipDelayGrp Block
      *
-     * @return the SecurityDefinitionMessageIcebergTipDelayGrpGroups record
+     * @return the IcebergTipDelayGroups record
      */
-    public SecurityDefinitionMessageIcebergTipDelayGrpGroups securityDefinitionMessageIcebergTipDelayGrpGroups() {
-        return securityDefinitionMessageIcebergTipDelayGrpGroups;
+    public IcebergTipDelayGroups icebergTipDelayGroups() {
+        return icebergTipDelayGroups;
     }
 
     @Override
@@ -508,7 +508,7 @@ public final class SecurityDefinitionMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityDefinitionMessageRatePrecisionGrpGroups.byteLength() - SecurityDefinitionMessageRatePrecisionGrpGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageSecAltIDGrpGroups.byteLength() - SecurityDefinitionMessageSecAltIDGrpGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageLegsGrpGroups.byteLength() - SecurityDefinitionMessageLegsGrpGroups.MINIMUM_BYTE_LENGTH + securityDefinitionMessageIcebergTipDelayGrpGroups.byteLength() - SecurityDefinitionMessageIcebergTipDelayGrpGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + ratePrecisionGroups.byteLength() - RatePrecisionGroups.MINIMUM_BYTE_LENGTH + secAltIdGroups.byteLength() - SecAltIdGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH + icebergTipDelayGroups.byteLength() - IcebergTipDelayGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -656,31 +656,31 @@ public final class SecurityDefinitionMessage implements Message {
             return false;
         }
         cursor += MaxIcebergOrderTipSizeField.BYTE_LENGTH;
-        if (!securityDefinitionMessageRatePrecisionGrpGroups.parseFrom(data, cursor, end - 24)) {
+        if (!ratePrecisionGroups.parseFrom(data, cursor, end - 24)) {
             return false;
         }
-        cursor += securityDefinitionMessageRatePrecisionGrpGroups.byteLength();
+        cursor += ratePrecisionGroups.byteLength();
         if (end - cursor < 24) {
             return false;
         }
-        if (!securityDefinitionMessageSecAltIDGrpGroups.parseFrom(data, cursor, end - 16)) {
+        if (!secAltIdGroups.parseFrom(data, cursor, end - 16)) {
             return false;
         }
-        cursor += securityDefinitionMessageSecAltIDGrpGroups.byteLength();
+        cursor += secAltIdGroups.byteLength();
         if (end - cursor < 16) {
             return false;
         }
-        if (!securityDefinitionMessageLegsGrpGroups.parseFrom(data, cursor, end - 8)) {
+        if (!legsGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += securityDefinitionMessageLegsGrpGroups.byteLength();
+        cursor += legsGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
-        if (!securityDefinitionMessageIcebergTipDelayGrpGroups.parseFrom(data, cursor, end)) {
+        if (!icebergTipDelayGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += securityDefinitionMessageIcebergTipDelayGrpGroups.byteLength();
+        cursor += icebergTipDelayGroups.byteLength();
 
         return cursor <= end;
     }
@@ -716,10 +716,10 @@ public final class SecurityDefinitionMessage implements Message {
         cursor = minimumQuoteLife.encode(data, cursor);
         cursor = minIcebergOrderTipSize.encode(data, cursor);
         cursor = maxIcebergOrderTipSize.encode(data, cursor);
-        cursor = securityDefinitionMessageRatePrecisionGrpGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageSecAltIDGrpGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageLegsGrpGroups.encode(data, cursor);
-        cursor = securityDefinitionMessageIcebergTipDelayGrpGroups.encode(data, cursor);
+        cursor = ratePrecisionGroups.encode(data, cursor);
+        cursor = secAltIdGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
+        cursor = icebergTipDelayGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -735,10 +735,10 @@ public final class SecurityDefinitionMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityDefinitionMessageRatePrecisionGrpGroups.clear();
-        securityDefinitionMessageSecAltIDGrpGroups.clear();
-        securityDefinitionMessageLegsGrpGroups.clear();
-        securityDefinitionMessageIcebergTipDelayGrpGroups.clear();
+        ratePrecisionGroups.clear();
+        secAltIdGroups.clear();
+        legsGroups.clear();
+        icebergTipDelayGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -758,16 +758,16 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageRatePrecisionGrpGroups.isRecognized()) {
+        if (!ratePrecisionGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionMessageSecAltIDGrpGroups.isRecognized()) {
+        if (!secAltIdGroups.isRecognized()) {
             return false;
         }
-        if (!securityDefinitionMessageLegsGrpGroups.isRecognized()) {
+        if (!legsGroups.isRecognized()) {
             return false;
         }
-        return securityDefinitionMessageIcebergTipDelayGrpGroups.isRecognized();
+        return icebergTipDelayGroups.isRecognized();
     }
 
     @Override
@@ -780,16 +780,16 @@ public final class SecurityDefinitionMessage implements Message {
                 return false;
             }
         }
-        if (!securityDefinitionMessageRatePrecisionGrpGroups.isValid()) {
+        if (!ratePrecisionGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageSecAltIDGrpGroups.isValid()) {
+        if (!secAltIdGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageLegsGrpGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
-        if (!securityDefinitionMessageIcebergTipDelayGrpGroups.isValid()) {
+        if (!icebergTipDelayGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -896,17 +896,17 @@ public final class SecurityDefinitionMessage implements Message {
         if (!maxIcebergOrderTipSize.isDecoded()) {
             return Optional.of(maxIcebergOrderTipSize);
         }
-        if (!securityDefinitionMessageRatePrecisionGrpGroups.isDecoded()) {
-            return securityDefinitionMessageRatePrecisionGrpGroups.failedAt();
+        if (!ratePrecisionGroups.isDecoded()) {
+            return ratePrecisionGroups.failedAt();
         }
-        if (!securityDefinitionMessageSecAltIDGrpGroups.isDecoded()) {
-            return securityDefinitionMessageSecAltIDGrpGroups.failedAt();
+        if (!secAltIdGroups.isDecoded()) {
+            return secAltIdGroups.failedAt();
         }
-        if (!securityDefinitionMessageLegsGrpGroups.isDecoded()) {
-            return securityDefinitionMessageLegsGrpGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
-        if (!securityDefinitionMessageIcebergTipDelayGrpGroups.isDecoded()) {
-            return securityDefinitionMessageIcebergTipDelayGrpGroups.failedAt();
+        if (!icebergTipDelayGroups.isDecoded()) {
+            return icebergTipDelayGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -961,10 +961,10 @@ public final class SecurityDefinitionMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityDefinitionMessageRatePrecisionGrpGroups.diffFields(message.securityDefinitionMessageRatePrecisionGrpGroups));
-        changed.addAll(securityDefinitionMessageSecAltIDGrpGroups.diffFields(message.securityDefinitionMessageSecAltIDGrpGroups));
-        changed.addAll(securityDefinitionMessageLegsGrpGroups.diffFields(message.securityDefinitionMessageLegsGrpGroups));
-        changed.addAll(securityDefinitionMessageIcebergTipDelayGrpGroups.diffFields(message.securityDefinitionMessageIcebergTipDelayGrpGroups));
+        changed.addAll(ratePrecisionGroups.diffFields(message.ratePrecisionGroups));
+        changed.addAll(secAltIdGroups.diffFields(message.secAltIdGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
+        changed.addAll(icebergTipDelayGroups.diffFields(message.icebergTipDelayGroups));
         return changed;
     }
 
@@ -999,13 +999,13 @@ public final class SecurityDefinitionMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityDefinitionMessageRatePrecisionGrpGroups.toFormattedString(builder, options);
+            ratePrecisionGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageSecAltIDGrpGroups.toFormattedString(builder, options);
+            secAltIdGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageLegsGrpGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            securityDefinitionMessageIcebergTipDelayGrpGroups.toFormattedString(builder, options);
+            icebergTipDelayGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1017,10 +1017,10 @@ public final class SecurityDefinitionMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityDefinitionMessageRatePrecisionGrpGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageSecAltIDGrpGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageLegsGrpGroups.toFormattedString(builder, nested);
-        securityDefinitionMessageIcebergTipDelayGrpGroups.toFormattedString(builder, nested);
+        ratePrecisionGroups.toFormattedString(builder, nested);
+        secAltIdGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
+        icebergTipDelayGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1036,11 +1036,11 @@ public final class SecurityDefinitionMessage implements Message {
         if (!(other instanceof SecurityDefinitionMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityDefinitionMessageRatePrecisionGrpGroups.equals(message.securityDefinitionMessageRatePrecisionGrpGroups) && securityDefinitionMessageSecAltIDGrpGroups.equals(message.securityDefinitionMessageSecAltIDGrpGroups) && securityDefinitionMessageLegsGrpGroups.equals(message.securityDefinitionMessageLegsGrpGroups) && securityDefinitionMessageIcebergTipDelayGrpGroups.equals(message.securityDefinitionMessageIcebergTipDelayGrpGroups);
+        return fields.equals(message.fields) && ratePrecisionGroups.equals(message.ratePrecisionGroups) && secAltIdGroups.equals(message.secAltIdGroups) && legsGroups.equals(message.legsGroups) && icebergTipDelayGroups.equals(message.icebergTipDelayGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityDefinitionMessageRatePrecisionGrpGroups, securityDefinitionMessageSecAltIDGrpGroups, securityDefinitionMessageLegsGrpGroups, securityDefinitionMessageIcebergTipDelayGrpGroups);
+        return Objects.hash(fields, ratePrecisionGroups, secAltIdGroups, legsGroups, icebergTipDelayGroups);
     }
 }

@@ -2,6 +2,9 @@ package omi.flyweights.cme.globex.streamlined.sbe.v5_8.dispatch;
 
 import omi.flyweights.cme.globex.streamlined.sbe.v5_8.messages.application.AdminLogin;
 import omi.flyweights.cme.globex.streamlined.sbe.v5_8.messages.application.AdminLogout;
+import omi.flyweights.cme.globex.streamlined.sbe.v5_8.messages.application.MdIncrementalRefreshIndices;
+import omi.flyweights.cme.globex.streamlined.sbe.v5_8.messages.application.MdInstrumentDefinitionIndices;
+import omi.flyweights.cme.globex.streamlined.sbe.v5_8.messages.application.MdNewsIndices;
 import omi.flyweights.cme.globex.streamlined.sbe.v5_8.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -16,6 +19,12 @@ public final class Mdp3MessagePayloadDecoder {
     private final AdminLogin adminLogin = new AdminLogin();
 
     private final AdminLogout adminLogout = new AdminLogout();
+
+    private final MdNewsIndices mdNewsIndices = new MdNewsIndices();
+
+    private final MdInstrumentDefinitionIndices mdInstrumentDefinitionIndices = new MdInstrumentDefinitionIndices();
+
+    private final MdIncrementalRefreshIndices mdIncrementalRefreshIndices = new MdIncrementalRefreshIndices();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -41,6 +50,18 @@ public final class Mdp3MessagePayloadDecoder {
         if (templateId == 316L) {
             adminLogout.wrap(buffer, offset, end);
             return adminLogout;
+        }
+        if (templateId == 339L) {
+            mdNewsIndices.wrap(buffer, offset, end);
+            return mdNewsIndices;
+        }
+        if (templateId == 347L) {
+            mdInstrumentDefinitionIndices.wrap(buffer, offset, end);
+            return mdInstrumentDefinitionIndices;
+        }
+        if (templateId == 348L) {
+            mdIncrementalRefreshIndices.wrap(buffer, offset, end);
+            return mdIncrementalRefreshIndices;
         }
         return null;
     }

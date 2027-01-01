@@ -6,11 +6,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.memx.memxoptions.memo.sbe.v1_7.fields.TokenField;
 import omi.memx.memxoptions.memo.sbe.v1_7.fields.TokenTypeField;
 import omi.memx.memxoptions.memo.sbe.v1_7.types.Field;
 import omi.memx.memxoptions.memo.sbe.v1_7.types.Message;
 import omi.memx.memxoptions.memo.sbe.v1_7.types.PrintOptions;
+import omi.memx.memxoptions.memo.sbe.v1_7.types.SizedField;
 
 /**
  * Represents the LoginRequestMessage message from the Memo protocol.
@@ -25,9 +25,14 @@ public final class LoginRequestMessage implements Message {
     public static final char MESSAGE_TYPE = 'd';
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 2;
+    public static final int MINIMUM_BYTE_LENGTH = 1;
+
+    /**
+     * This message takes the rest of the bytes it is given, so where those bytes end is its own end.
+     */
+    public static final boolean RUNS_TO_END = true;
 
     /**
      * This message's declared name.
@@ -42,7 +47,7 @@ public final class LoginRequestMessage implements Message {
     /**
      * Login Token
      */
-    private final TokenField token = new TokenField();
+    private final SizedField token = new SizedField("Token", true);
 
     /**
      * This message's fields, in wire order.
@@ -67,7 +72,7 @@ public final class LoginRequestMessage implements Message {
      *
      * @return the Token field
      */
-    public TokenField token() {
+    public SizedField token() {
         return token;
     }
 
@@ -78,17 +83,17 @@ public final class LoginRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + token.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -107,13 +112,13 @@ public final class LoginRequestMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -122,12 +127,17 @@ public final class LoginRequestMessage implements Message {
             return false;
         }
         cursor += TokenTypeField.BYTE_LENGTH;
-        return token.parse(data, cursor);
+        if (!token.parse(data, cursor, (long) (end) - cursor, end)) {
+            return false;
+        }
+        cursor += token.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
         cursor = tokenType.encode(data, cursor);
         cursor = token.encode(data, cursor);
@@ -136,7 +146,7 @@ public final class LoginRequestMessage implements Message {
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }

@@ -4,7 +4,7 @@
 
 Source generated Java classes for common binary exchange protocols, market data and order entry, each message a plain class that decodes from bytes and encodes back to them, held under Classes as Organization/Division/Protocol.Version, and some of them under Flyweights as flyweights read where their bytes lie, laid out the same way.
 
-For every organization and protocol published here: [ReadMe](ReadMe.md "Omi Java Protocols ReadMe")
+For every organization and protocol published here: [ReadMe](README.md "Omi Java Protocols ReadMe")
 
 ## Helping Users
 

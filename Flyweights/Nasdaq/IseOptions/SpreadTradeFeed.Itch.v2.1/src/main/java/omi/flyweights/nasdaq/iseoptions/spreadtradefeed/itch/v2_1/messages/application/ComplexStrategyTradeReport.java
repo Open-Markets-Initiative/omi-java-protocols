@@ -121,10 +121,10 @@ public final class ComplexStrategyTradeReport extends Flyweight implements Messa
     /**
      * The Trade Condition is the same as defined in the OPRA specification (OPRA terminology is either "Last Sale" or "Transaction"). Always refer to the www.opraplan.com website to ensure the possible Trade Conditions sent out by this feed, which are consistent with the Trade Conditions defined by OPRA.
      *
-     * @return the value
+     * @return the character
      */
-    public short tradeCondition() {
-        return (short) (buffer.getByte(offset + TRADE_CONDITION_OFFSET) & 0xFF);
+    public char tradeCondition() {
+        return (char) (buffer.getByte(offset + TRADE_CONDITION_OFFSET) & 0xFF);
     }
 
     /**

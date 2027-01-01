@@ -8,7 +8,7 @@ import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.FieldKind;
 import omi.koscom.mdcsrealtime.koscom.exture.v1_20.types.PrintOptions;
 
 /**
- * in case of par value, composition issue code is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash setting is displayed based o etf code, current stock index .
+ * Par value amount, cash amount or converted amount (KRW), as the composition issue code says; "-" as its first character for a futures bid position.
  *
  * <p>A 18-digit whole number spelled in right-justified ASCII digits. The bytes re-encode as they arrived.</p>
  */

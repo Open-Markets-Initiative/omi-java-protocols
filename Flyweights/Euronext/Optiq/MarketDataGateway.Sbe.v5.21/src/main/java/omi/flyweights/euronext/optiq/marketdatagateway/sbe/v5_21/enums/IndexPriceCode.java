@@ -15,17 +15,17 @@ public enum IndexPriceCode {
     /**
      * Index_and_Session_High
      */
-    INDEXAND_SESSION_HIGH((short) 1),
+    INDEX_AND_SESSION_HIGH((short) 1),
 
     /**
      * Index_and_Session_Low
      */
-    INDEXAND_SESSION_LOW((short) 2),
+    INDEX_AND_SESSION_LOW((short) 2),
 
     /**
      * Index_and_Session_High_and_Low__typically_first_price_
      */
-    INDEXAND_SESSION_HIGHAND_LOWTYPICALLYFIRSTPRICE((short) 3),
+    INDEX_AND_SESSION_HIGH_AND_LOW_TYPICALLY_FIRST_PRICE((short) 3),
 
     /**
      * Only_Session_High

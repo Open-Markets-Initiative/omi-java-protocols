@@ -12,12 +12,12 @@ public enum CrossPrioritization {
     /**
      * Buy side is prioritized
      */
-    BUYSIDE((short) 1, "Buy side is prioritized"),
+    BUY_SIDE((short) 1, "Buy side is prioritized"),
 
     /**
      * Sell side is prioritized
      */
-    SELLSIDE((short) 2, "Sell side is prioritized"),
+    SELL_SIDE((short) 2, "Sell side is prioritized"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum CrossPrioritization {
      */
     public static Optional<CrossPrioritization> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(BUYSIDE);
-            case 2 -> Optional.of(SELLSIDE);
+            case 1 -> Optional.of(BUY_SIDE);
+            case 2 -> Optional.of(SELL_SIDE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -1,6 +1,8 @@
 package omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.dispatch;
 
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.EndOfSpinMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.ExtendedSecurityMessage;
+import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.ExtendedSecurityNoCusipMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.ExtendedTradeMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.InsideMessage;
 import omi.flyweights.otcmarkets.linkats.multicast.link.v4_10_4.messages.application.InsideUpdateMessage;
@@ -45,6 +47,10 @@ public final class PayloadDecoder {
     private final ReferencePriceMessage referencePriceMessage = new ReferencePriceMessage();
 
     private final ReferencePriceUpdateMessage referencePriceUpdateMessage = new ReferencePriceUpdateMessage();
+
+    private final ExtendedSecurityMessage extendedSecurityMessage = new ExtendedSecurityMessage();
+
+    private final ExtendedSecurityNoCusipMessage extendedSecurityNoCusipMessage = new ExtendedSecurityNoCusipMessage();
 
     private final TradeMessage tradeMessage = new TradeMessage();
 
@@ -110,6 +116,14 @@ public final class PayloadDecoder {
         if (messageType == 8L) {
             referencePriceUpdateMessage.wrap(buffer, offset, end);
             return referencePriceUpdateMessage;
+        }
+        if (messageType == 15L) {
+            extendedSecurityMessage.wrap(buffer, offset, end);
+            return extendedSecurityMessage;
+        }
+        if (messageType == 16L) {
+            extendedSecurityNoCusipMessage.wrap(buffer, offset, end);
+            return extendedSecurityNoCusipMessage;
         }
         if (messageType == 17L) {
             tradeMessage.wrap(buffer, offset, end);

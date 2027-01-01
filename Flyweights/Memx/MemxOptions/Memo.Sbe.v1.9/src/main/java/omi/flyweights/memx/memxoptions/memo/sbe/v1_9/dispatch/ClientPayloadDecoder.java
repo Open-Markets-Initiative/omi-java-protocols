@@ -1,11 +1,16 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_9.dispatch;
 
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.LongOneSidedBulkQuoteMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.LongTwoSidedBulkQuoteMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.MassCancelBulkClearAllLockoutsRequestMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.MassCancelBulkClearLockoutsByEfidOrUnderlierRequestMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.MassCancelClearLockoutRequestMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.MassCancelRequestMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.NewOrderSingleMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.OrderCancelReplaceRequestMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.OrderCancelRequestMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.ShortOneSidedBulkQuoteMessage;
+import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.messages.application.ShortTwoSidedBulkQuoteMessage;
 import omi.flyweights.memx.memxoptions.memo.sbe.v1_9.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -16,6 +21,16 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class ClientPayloadDecoder {
+
+    private final NewOrderSingleMessage newOrderSingleMessage = new NewOrderSingleMessage();
+
+    private final ShortTwoSidedBulkQuoteMessage shortTwoSidedBulkQuoteMessage = new ShortTwoSidedBulkQuoteMessage();
+
+    private final LongTwoSidedBulkQuoteMessage longTwoSidedBulkQuoteMessage = new LongTwoSidedBulkQuoteMessage();
+
+    private final ShortOneSidedBulkQuoteMessage shortOneSidedBulkQuoteMessage = new ShortOneSidedBulkQuoteMessage();
+
+    private final LongOneSidedBulkQuoteMessage longOneSidedBulkQuoteMessage = new LongOneSidedBulkQuoteMessage();
 
     private final OrderCancelReplaceRequestMessage orderCancelReplaceRequestMessage = new OrderCancelReplaceRequestMessage();
 
@@ -46,6 +61,26 @@ public final class ClientPayloadDecoder {
      * @throws omi.flyweights.memx.memxoptions.memo.sbe.v1_9.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 1L) {
+            newOrderSingleMessage.wrap(buffer, offset, end);
+            return newOrderSingleMessage;
+        }
+        if (templateId == 2L) {
+            shortTwoSidedBulkQuoteMessage.wrap(buffer, offset, end);
+            return shortTwoSidedBulkQuoteMessage;
+        }
+        if (templateId == 3L) {
+            longTwoSidedBulkQuoteMessage.wrap(buffer, offset, end);
+            return longTwoSidedBulkQuoteMessage;
+        }
+        if (templateId == 4L) {
+            shortOneSidedBulkQuoteMessage.wrap(buffer, offset, end);
+            return shortOneSidedBulkQuoteMessage;
+        }
+        if (templateId == 5L) {
+            longOneSidedBulkQuoteMessage.wrap(buffer, offset, end);
+            return longOneSidedBulkQuoteMessage;
+        }
         if (templateId == 6L) {
             orderCancelReplaceRequestMessage.wrap(buffer, offset, end);
             return orderCancelReplaceRequestMessage;

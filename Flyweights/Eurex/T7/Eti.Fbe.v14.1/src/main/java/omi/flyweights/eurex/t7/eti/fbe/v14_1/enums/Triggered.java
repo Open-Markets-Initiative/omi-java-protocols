@@ -8,9 +8,9 @@ package omi.flyweights.eurex.t7.eti.fbe.v14_1.enums;
 public enum Triggered {
 
     /**
-     * Nottriggered
+     * Not Triggered
      */
-    NOTTRIGGERED((short) 0),
+    NOT_TRIGGERED((short) 0),
 
     /**
      * Triggered Stop

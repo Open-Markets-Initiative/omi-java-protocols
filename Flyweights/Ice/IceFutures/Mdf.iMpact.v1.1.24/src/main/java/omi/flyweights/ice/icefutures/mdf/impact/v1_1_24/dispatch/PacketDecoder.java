@@ -68,7 +68,7 @@ public final class PacketDecoder {
         buffer = packet;
         position = offset + HEADER_LENGTH;
         limit = offset + length - TRAILER_LENGTH;
-        count = Codec.getUnsignedBE(buffer, offset + 6, 2);
+        count = (Codec.getShortBE(buffer, offset + 6) & 0xFFFFL);
         remaining = count;
         return true;
     }
@@ -85,7 +85,7 @@ public final class PacketDecoder {
             if (position + MESSAGE_HEADER_LENGTH > limit) {
                 throw new DecodeException("a frame header reaches past the packet at " + position);
             }
-            long size = Codec.getUnsignedBE(buffer, position + 1, 2) + 3;
+            long size = (Codec.getShortBE(buffer, position + 1) & 0xFFFFL) + 3;
             if (size < MESSAGE_HEADER_LENGTH || size > limit - position) {
                 throw new DecodeException("a frame of " + size + " bytes does not fit the packet at " + position);
             }

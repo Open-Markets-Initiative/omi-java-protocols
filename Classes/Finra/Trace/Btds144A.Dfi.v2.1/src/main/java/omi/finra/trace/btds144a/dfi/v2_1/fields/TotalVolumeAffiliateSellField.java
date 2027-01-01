@@ -1,5 +1,8 @@
 package omi.finra.trace.btds144a.dfi.v2_1.fields;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Objects;
@@ -10,7 +13,7 @@ import omi.finra.trace.btds144a.dfi.v2_1.types.PrintOptions;
 /**
  * The current day's total traded par value in millions
  *
- * <p>A 13-digit whole number spelled in right-justified ASCII digits. The bytes re-encode as they arrived.</p>
+ * <p>A 13-byte decimal spelled in right-justified ASCII text writing its own point, 6 places after it. The bytes re-encode as they arrived.</p>
  */
 public final class TotalVolumeAffiliateSellField extends Field {
 
@@ -25,11 +28,11 @@ public final class TotalVolumeAffiliateSellField extends Field {
     public static final String NAME = "TotalVolumeAffiliateSell";
 
     /**
-     * The character the digits are right-justified behind.
+     * The number of decimal places the text writes after its point.
      */
-    public static final byte FILL = (byte) '0';
+    public static final int SCALE = 6;
 
-    private Long value;
+    private BigDecimal value;
 
     /**
      * The characters on the wire, retained so the field re-encodes exactly as it arrived.
@@ -37,30 +40,31 @@ public final class TotalVolumeAffiliateSellField extends Field {
     private final byte[] text = " ".repeat(BYTE_LENGTH).getBytes(StandardCharsets.US_ASCII);
 
     /**
-     * Returns the number the digits spell.
+     * Returns the decoded value, scaled by the implied decimal places.
      *
-     * @return the decoded value, or null when the field has not decoded or its bytes are not digits
+     * @return the decoded value, or null when the field has not decoded or its bytes are not a number
      */
-    public Long value() {
+    public BigDecimal value() {
         return value;
     }
 
     /**
-     * Sets the value, spelling its digits right-justified behind the fill.
+     * Sets the value, spelling it with its point right-justified behind zeros, a negative value's sign leading them.
      *
      * @param value the value to encode, or null to clear the field
-     * @throws IllegalArgumentException when the value is negative, as digits are unsigned
-     * @throws ArithmeticException when the value has more digits than the field's width
+     * @throws ArithmeticException when the value has more decimal places than the field's scale, or more characters than its width
      */
-    public void value(Long value) {
-        if (value != null && value < 0) {
-            throw new IllegalArgumentException(NAME + " holds digits only, not " + value);
+    public void value(BigDecimal value) {
+        BigDecimal unscaled = value == null ? BigDecimal.ZERO : value.setScale(SCALE, RoundingMode.UNNECESSARY);
+        String digits = value == null ? "" : unscaled.abs().toPlainString();
+        int sign = unscaled.signum() < 0 ? 1 : 0;
+        if (sign + digits.length() > BYTE_LENGTH) {
+            throw new ArithmeticException(NAME + " holds " + BYTE_LENGTH + " characters, not " + (sign + digits.length()));
         }
-        String digits = value == null ? "" : value.toString();
-        if (digits.length() > BYTE_LENGTH) {
-            throw new ArithmeticException(NAME + " holds " + BYTE_LENGTH + " digits, not " + digits.length());
+        Arrays.fill(text, value == null ? (byte) ' ' : (byte) '0');
+        if (sign == 1) {
+            text[0] = (byte) '-';
         }
-        Arrays.fill(text, value == null ? (byte) ' ' : FILL);
         byte[] spelled = digits.getBytes(StandardCharsets.US_ASCII);
         System.arraycopy(spelled, 0, text, BYTE_LENGTH - spelled.length, spelled.length);
         this.value = value;
@@ -74,7 +78,7 @@ public final class TotalVolumeAffiliateSellField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.DECIMAL;
     }
 
     @Override
@@ -90,7 +94,7 @@ public final class TotalVolumeAffiliateSellField extends Field {
 
         System.arraycopy(data, offset, text, 0, BYTE_LENGTH);
         String digits = new String(text, StandardCharsets.US_ASCII).strip();
-        this.value = digits.matches("[0-9]+") ? Long.valueOf(digits) : null;
+        this.value = digits.matches("[-+]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)") ? new BigDecimal(digits) : null;
         markDecoded(data, offset);
         return true;
     }
@@ -117,7 +121,7 @@ public final class TotalVolumeAffiliateSellField extends Field {
             return;
         }
 
-        builder.append(value == null ? "'" + new String(text, StandardCharsets.US_ASCII) + "'" : value.toString());
+        builder.append(value == null ? "'" + new String(text, StandardCharsets.US_ASCII) + "'" : value.toPlainString());
     }
 
     @Override

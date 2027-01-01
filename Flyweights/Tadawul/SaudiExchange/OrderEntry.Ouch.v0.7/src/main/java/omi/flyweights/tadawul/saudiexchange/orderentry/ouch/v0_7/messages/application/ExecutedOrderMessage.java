@@ -48,6 +48,11 @@ public final class ExecutedOrderMessage extends Flyweight implements Message {
     public static final int EXECUTED_PRICE_OFFSET = 20;
 
     /**
+     * The decimal places of {@link #executedPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int EXECUTED_PRICE_DECIMALS = 2;
+
+    /**
      * Where {@link #liquidityFlag()} starts, from the message's start.
      */
     public static final int LIQUIDITY_FLAG_OFFSET = 24;
@@ -103,7 +108,7 @@ public final class ExecutedOrderMessage extends Flyweight implements Message {
     /**
      * The executed price at the Executed Quantity
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of EXECUTED_PRICE_DECIMALS
      */
     public long executedPrice() {
         return Codec.getIntBE(buffer, offset + EXECUTED_PRICE_OFFSET) & 0xFFFFFFFFL;

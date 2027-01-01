@@ -27,7 +27,7 @@ public enum OrdType {
     /**
      * Market
      */
-    MARKETTO_LIMIT((short) 5, "Market"),
+    MARKET_TO_LIMIT((short) 5, "Market"),
 
     /**
      * Block Deal
@@ -82,7 +82,7 @@ public enum OrdType {
             case 2 -> Optional.of(LIMIT);
             case 3 -> Optional.of(STOP);
             case 4 -> Optional.of(STOP_LIMIT);
-            case 5 -> Optional.of(MARKETTO_LIMIT);
+            case 5 -> Optional.of(MARKET_TO_LIMIT);
             case 6 -> Optional.of(BLOCK_DEAL);
             case 7 -> Optional.of(QUOTE);
             case 255 -> Optional.of(NO_VALUE);

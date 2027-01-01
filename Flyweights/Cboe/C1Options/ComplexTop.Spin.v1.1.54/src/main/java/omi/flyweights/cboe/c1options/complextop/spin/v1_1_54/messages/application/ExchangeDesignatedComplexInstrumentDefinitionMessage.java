@@ -122,6 +122,18 @@ public final class ExchangeDesignatedComplexInstrumentDefinitionMessage extends 
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Complex Instrument Underlying right padded with spaces.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -130,6 +142,18 @@ public final class ExchangeDesignatedComplexInstrumentDefinitionMessage extends 
      */
     public TextView complexInstrumentUnderlying() {
         return complexInstrumentUnderlyingView.wrap(buffer, offset + COMPLEX_INSTRUMENT_UNDERLYING_OFFSET);
+    }
+
+    /**
+     * Complex Instrument Underlying right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentUnderlyingRaw() {
+        return Codec.getLongBE(buffer, offset + COMPLEX_INSTRUMENT_UNDERLYING_OFFSET);
     }
 
     /**

@@ -30,7 +30,7 @@ public enum ReferencePriceOriginInOpeningCall {
     /**
      * Mid_BBO_or_Fair_Value
      */
-    MID_BB_OOR_FAIR_VALUE((short) 5),
+    MID_BBO_OR_FAIR_VALUE((short) 5),
 
     /**
      * Fair_Value

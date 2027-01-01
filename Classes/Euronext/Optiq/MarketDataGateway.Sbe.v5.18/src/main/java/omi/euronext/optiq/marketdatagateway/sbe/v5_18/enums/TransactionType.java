@@ -37,7 +37,7 @@ public enum TransactionType {
     /**
      * Ex_Cum_dividend_Trade
      */
-    EX_CUMDIVIDEND_TRADE((short) 6, "Ex_Cum_dividend_Trade"),
+    EX_CUM_DIVIDEND_TRADE((short) 6, "Ex_Cum_dividend_Trade"),
 
     /**
      * Trade_With_Condition
@@ -94,7 +94,7 @@ public enum TransactionType {
             case 3 -> Optional.of(BENCHMARK_TRADE);
             case 4 -> Optional.of(TECHNICAL_TRADE);
             case 5 -> Optional.of(GIVEUP_GIVEIN_TRADE);
-            case 6 -> Optional.of(EX_CUMDIVIDEND_TRADE);
+            case 6 -> Optional.of(EX_CUM_DIVIDEND_TRADE);
             case 7 -> Optional.of(TRADE_WITH_CONDITION);
             case 15 -> Optional.of(SUMMARY_REPORT);
             case 255 -> Optional.of(NO_VALUE);

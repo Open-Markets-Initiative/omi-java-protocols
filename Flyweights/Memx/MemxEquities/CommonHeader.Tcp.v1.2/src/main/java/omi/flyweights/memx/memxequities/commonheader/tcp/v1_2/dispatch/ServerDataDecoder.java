@@ -5,6 +5,7 @@ import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.L
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.ReplayBeginMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.ReplayCompleteMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.ReplayRejectedMessage;
+import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.SequencedMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.StartOfSessionMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.StreamBeginMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.StreamCompleteMessage;
@@ -37,6 +38,8 @@ public final class ServerDataDecoder {
     private final StreamRejectedMessage streamRejectedMessage = new StreamRejectedMessage();
 
     private final StreamCompleteMessage streamCompleteMessage = new StreamCompleteMessage();
+
+    private final SequencedMessage sequencedMessage = new SequencedMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -90,6 +93,10 @@ public final class ServerDataDecoder {
         if (messageType == 10L) {
             streamCompleteMessage.wrap(buffer, offset, end);
             return streamCompleteMessage;
+        }
+        if (messageType == 11L) {
+            sequencedMessage.wrap(buffer, offset, end);
+            return sequencedMessage;
         }
         return null;
     }

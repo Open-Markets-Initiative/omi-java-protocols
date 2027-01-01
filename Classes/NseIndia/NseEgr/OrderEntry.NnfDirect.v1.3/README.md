@@ -1,0 +1,97 @@
+# National Stock Exchange of India Ltd Order Entry NnfDirect v1.3
+
+Generated Java parser for NseIndia Order Entry NnfDirect v1.3.
+
+Messages are plain classes that you can decode, inspect, modify, and encode back to their bytes.
+
+A protocol of [NSE Electronic Gold Receipts](..).
+
+## Usage
+
+Gradle project `:nseindia-nseegr-orderentry-nnfdirect-v1-3` builds package `omi.nseindia.nseegr.orderentry.nnfdirect.v1_3`. Each protocol version has its own package, so a program can use two versions together.
+
+Decode one message. The offset is where the message starts, after any packet or message header:
+
+```java
+import omi.nseindia.nseegr.orderentry.nnfdirect.v1_3.messages.application.AuctionInquiryRequestMessage;
+
+AuctionInquiryRequestMessage message = new AuctionInquiryRequestMessage();
+if (message.parseFrom(data, offset)) {
+    System.out.println(message);
+    byte[] bytes = message.toBytes();
+}
+```
+
+## Messages
+
+Each message class carries its wire length as `BYTE_LENGTH`, and its type as `MESSAGE_TYPE` where the protocol selects messages by a type code.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `AuctionInquiryRequestMessage` | `messages.application` |  | 15 |
+| `AuctionInquiryResponseMessage` | `messages.application` |  | 182 |
+| `BoxSignOffMessage` | `messages.application` |  | 2 |
+| `BoxSignOnRequestMessage` | `messages.application` |  | 20 |
+| `BoxSignOnResponseMessage` | `messages.application` |  | 12 |
+| `BranchOrderValueLimitUpdateInMessage` | `messages.application` |  | 64 |
+| `BranchOrderValueLimitUpdateOutMessage` | `messages.application` |  | 64 |
+| `CancelOnLogoutStatusRequestMessage` | `messages.application` |  | 12 |
+| `CancelOnLogoutStatusResponseMessage` | `messages.application` |  | 6 |
+| `ControlMessageToTraderMessage` | `messages.application` |  | 250 |
+| `ErrorResponseMessage` | `messages.application` |  | 140 |
+| `GatewayRouterRequestMessage` | `messages.application` |  | 8 |
+| `GatewayRouterResponseMessage` | `messages.application` |  | 84 |
+| `MessageDownloadRequestMessage` | `messages.application` |  | 8 |
+| `OrderEntryInMessage` | `messages.application` |  | 250 |
+| `OrderEntryOutMessage` | `messages.application` |  | 250 |
+| `OrderEntryShortMessage` | `messages.application` |  | 174 |
+| `OrderLimitUpdateInMessage` | `messages.application` |  | 28 |
+| `OrderLimitUpdateOutMessage` | `messages.application` |  | 28 |
+| `PasswordResetInMessage` | `messages.application` |  | 18 |
+| `PasswordResetOutMessage` | `messages.application` |  | 18 |
+| `SecureBoxRegistrationRequestMessage` | `messages.application` |  | 2 |
+| `SecurityMasterChangeMessage` | `messages.application` |  | 224 |
+| `SecurityStatusChangeMessage` | `messages.application` |  | 402 |
+| `SignOnRequestInMessage` | `messages.application` |  | 236 |
+| `SignOnRequestOutMessage` | `messages.application` |  | 236 |
+| `SignOnResponseMessage` | `messages.application` |  | 236 |
+| `SystemInformationMessage` | `messages.application` |  | 54 |
+| `TradeConfirmationMessage` | `messages.application` |  | 188 |
+| `TradeInquiryInMessage` | `messages.application` |  | 170 |
+| `TradeInquiryOutMessage` | `messages.application` |  | 170 |
+| `TradeModificationCancellationStatusRequestMessage` | `messages.application` |  | 12 |
+| `TradeModificationCancellationStatusResponseMessage` | `messages.application` |  | 6 |
+| `UpdateLocalDatabaseHeaderMessage` | `messages.application` |  | 2 |
+| `UpdateLocalDatabaseRequestMessage` | `messages.application` |  | 22 |
+| `UpdateLocalDatabaseTrailerMessage` | `messages.application` |  | 2 |
+| `UserOrderValueLimitUpdateInMessage` | `messages.application` |  | 102 |
+| `UserOrderValueLimitUpdateOutMessage` | `messages.application` |  | 102 |
+| `UserUnlockApprovalRejectionMessage` | `messages.application` |  | 4 |
+| `UserUnlockRequestMessage` | `messages.application` |  | 28 |
+| `UserUnlockRequestedResponseMessage` | `messages.application` |  | 4 |
+| `SystemInformationRequestMessage` | `messages.session` |  | 0 |
+| `SignOffConfirmationMessage` | `messages.session` |  | 0 |
+| `HeaderRecordMessage` | `messages.session` |  | 0 |
+| `TrailerRecordMessage` | `messages.session` |  | 0 |
+| `SecureBoxRegistrationResponseMessage` | `messages.session` |  | 0 |
+
+## Verification
+
+| Task | Reads | Description |
+| --- | --- | --- |
+| `roundTrip` |  | Program that decodes deterministic bytes into each message at a non-zero offset and requires it to encode back to the same bytes, decode again to an equal message, clear, and refuse a buffer too short to hold it. Runs as part of `check`. |
+
+## Build
+
+Requires JDK 17 and Gradle. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :nseindia-nseegr-orderentry-nnfdirect-v1-3:build
+```
+
+Run the round trip alone:
+
+```
+gradle :nseindia-nseegr-orderentry-nnfdirect-v1-3:roundTrip
+```
+

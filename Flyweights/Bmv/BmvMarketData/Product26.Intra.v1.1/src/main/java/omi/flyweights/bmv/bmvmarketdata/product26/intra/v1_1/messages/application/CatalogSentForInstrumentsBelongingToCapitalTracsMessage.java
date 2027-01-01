@@ -179,6 +179,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
     }
 
     /**
+     * Identifies the name of the Trac
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long nameOfTheTracRaw() {
+        return Codec.getLongBE(buffer, offset + NAME_OF_THE_TRAC_OFFSET);
+    }
+
+    /**
      * Code of the issuing company of the underlying value
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -190,6 +202,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
     }
 
     /**
+     * Code of the issuing company of the underlying value
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingIssuingCompanyRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + UNDERLYING_ISSUING_COMPANY_OFFSET);
+    }
+
+    /**
      * Code of the series of the underlying value
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -198,6 +222,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
      */
     public TextView underlyingSeries() {
         return underlyingSeriesView.wrap(buffer, offset + UNDERLYING_SERIES_OFFSET);
+    }
+
+    /**
+     * Code of the series of the underlying value
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingSeriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLYING_SERIES_OFFSET);
     }
 
     /**

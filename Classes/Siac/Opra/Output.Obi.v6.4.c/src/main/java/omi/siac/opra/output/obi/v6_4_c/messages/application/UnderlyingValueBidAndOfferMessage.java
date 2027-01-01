@@ -32,7 +32,7 @@ public final class UnderlyingValueBidAndOfferMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 28;
+    public static final int BYTE_LENGTH = 24;
 
     /**
      * This message's declared name.
@@ -67,7 +67,7 @@ public final class UnderlyingValueBidAndOfferMessage implements Message {
     private final SecuritySymbolField securitySymbol = new SecuritySymbolField();
 
     /**
-     * Contains the index value using last sale values of index components.
+     * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
      */
     private final IndexValueDenominatorCodeField indexValueDenominatorCode = new IndexValueDenominatorCodeField();
 
@@ -127,7 +127,7 @@ public final class UnderlyingValueBidAndOfferMessage implements Message {
     }
 
     /**
-     * Contains the index value using last sale values of index components.
+     * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
      *
      * @return the IndexValueDenominatorCode field
      */

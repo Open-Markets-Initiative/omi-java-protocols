@@ -177,6 +177,18 @@ public final class OrderCancelReplaceRequestMessage extends Flyweight implements
     }
 
     /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
      * Time the order expires on, in Unix (Posix) time: seconds since midnight 1 January 1970 UTC, not counting leap seconds. Ignored if the TIF is not GTT.
      *
      * @return the value

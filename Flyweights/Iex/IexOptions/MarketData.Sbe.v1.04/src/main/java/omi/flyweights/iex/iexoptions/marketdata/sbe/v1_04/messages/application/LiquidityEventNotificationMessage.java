@@ -214,6 +214,18 @@ public final class LiquidityEventNotificationMessage extends Flyweight implement
     }
 
     /**
+     * participantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * eventEndOffset
      *
      * @return the value

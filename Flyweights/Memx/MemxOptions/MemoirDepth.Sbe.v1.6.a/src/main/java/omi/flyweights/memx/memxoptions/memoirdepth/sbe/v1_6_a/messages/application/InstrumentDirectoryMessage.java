@@ -136,6 +136,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * OptionsProductType
      *
      * @return the value, or null when the protocol declares none for {@link #optionsProductTypeRaw()}
@@ -165,6 +177,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Underlier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlierRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLIER_OFFSET);
+    }
+
+    /**
      * OSIRoot
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -176,6 +200,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * OSIRoot
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long osiRootRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OSI_ROOT_OFFSET);
+    }
+
+    /**
      * MaturityDate
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -184,6 +220,18 @@ public final class InstrumentDirectoryMessage extends Flyweight implements Messa
      */
     public TextView maturityDate() {
         return maturityDateView.wrap(buffer, offset + MATURITY_DATE_OFFSET);
+    }
+
+    /**
+     * MaturityDate
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityDateRaw() {
+        return Codec.getLongBE(buffer, offset + MATURITY_DATE_OFFSET);
     }
 
     /**

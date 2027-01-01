@@ -15,39 +15,39 @@ public enum PublicationModeDeferralReason {
     TRADE_REPORT_REPORTED_LATE_WITHOUT_PERMITTED_DEFERRAL('1', "Trade Report Reported Late Without Permitted Deferral"),
 
     /**
-     * Deferral Trade For Large In Scale
+     * Lrgs
      */
-    DEFERRAL_TRADE_FOR_LARGE_IN_SCALE('2', "Deferral Trade For Large In Scale"),
+    DEFERRAL_TRADE_FOR_LARGE_IN_SCALE('2', "Lrgs"),
 
     /**
-     * Deferral Trade For Illiquid Instrument
+     * Ilqd
      */
-    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT('3', "Deferral Trade For Illiquid Instrument"),
+    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT('3', "Ilqd"),
 
     /**
-     * Deferral Trade For Size Specific
+     * Size
      */
-    DEFERRAL_TRADE_FOR_SIZE_SPECIFIC('4', "Deferral Trade For Size Specific"),
+    DEFERRAL_TRADE_FOR_SIZE_SPECIFIC('4', "Size"),
 
     /**
-     * Deferral Trade For Illiquid Instrument And Size Specific
+     * Ilqd Size
      */
-    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC('5', "Deferral Trade For Illiquid Instrument And Size Specific"),
+    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC('5', "Ilqd Size"),
 
     /**
-     * Deferral Trade For Illiquid Instrument And Large In Scale
+     * Lrgs Ilqd
      */
-    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE('6', "Deferral Trade For Illiquid Instrument And Large In Scale"),
+    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE('6', "Lrgs Ilqd"),
 
     /**
-     * Not Specified
+     * Not Specified Immediate Publication
      */
-    NOT_SPECIFIED('-', "Not Specified"),
+    NOT_SPECIFIED_IMMEDIATE_PUBLICATION('-', "Not Specified Immediate Publication"),
 
     /**
      * Deff
      */
-    DEFF('G', "Deff");
+    DEFERRAL_TRADE_FOR_ETCS_AND_ETNS('G', "Deff");
 
     private final char wire;
 
@@ -90,8 +90,8 @@ public enum PublicationModeDeferralReason {
             case '4' -> Optional.of(DEFERRAL_TRADE_FOR_SIZE_SPECIFIC);
             case '5' -> Optional.of(DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC);
             case '6' -> Optional.of(DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE);
-            case '-' -> Optional.of(NOT_SPECIFIED);
-            case 'G' -> Optional.of(DEFF);
+            case '-' -> Optional.of(NOT_SPECIFIED_IMMEDIATE_PUBLICATION);
+            case 'G' -> Optional.of(DEFERRAL_TRADE_FOR_ETCS_AND_ETNS);
             default -> Optional.empty();
         };
     }

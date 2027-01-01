@@ -4,6 +4,7 @@ import omi.flyweights.eurex.t7.edci.fbe.v13_0.enums.SessionMode;
 import omi.flyweights.eurex.t7.edci.fbe.v13_0.types.Codec;
 import omi.flyweights.eurex.t7.edci.fbe.v13_0.types.Flyweight;
 import omi.flyweights.eurex.t7.edci.fbe.v13_0.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Sessions Grp Comp.
@@ -47,6 +48,28 @@ public final class SessionsGrpCompEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Party Id Session Id
      *
      * @return the value
@@ -82,6 +105,18 @@ public final class SessionsGrpCompEntry extends Flyweight {
      */
     public TextView partyExecutingFirm() {
         return partyExecutingFirmView.wrap(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
     }
 
     /**

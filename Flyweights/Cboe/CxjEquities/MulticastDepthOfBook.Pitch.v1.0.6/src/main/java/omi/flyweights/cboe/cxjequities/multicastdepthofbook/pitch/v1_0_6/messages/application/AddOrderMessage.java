@@ -143,6 +143,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol (right padded with spaces).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * The display price of the order.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS

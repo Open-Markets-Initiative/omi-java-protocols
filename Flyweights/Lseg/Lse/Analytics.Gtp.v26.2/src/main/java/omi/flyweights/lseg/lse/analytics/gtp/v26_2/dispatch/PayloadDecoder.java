@@ -2,6 +2,7 @@ package omi.flyweights.lseg.lse.analytics.gtp.v26_2.dispatch;
 
 import omi.flyweights.lseg.lse.analytics.gtp.v26_2.messages.application.AnalyticsMessage;
 import omi.flyweights.lseg.lse.analytics.gtp.v26_2.messages.application.InstrumentDirectoryMessage;
+import omi.flyweights.lseg.lse.analytics.gtp.v26_2.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.lse.analytics.gtp.v26_2.messages.application.SystemEventMessage;
 import omi.flyweights.lseg.lse.analytics.gtp.v26_2.types.Message;
 import org.agrona.DirectBuffer;
@@ -17,6 +18,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final AnalyticsMessage analyticsMessage = new AnalyticsMessage();
 
@@ -44,6 +47,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 97L) {
             analyticsMessage.wrap(buffer, offset, end);

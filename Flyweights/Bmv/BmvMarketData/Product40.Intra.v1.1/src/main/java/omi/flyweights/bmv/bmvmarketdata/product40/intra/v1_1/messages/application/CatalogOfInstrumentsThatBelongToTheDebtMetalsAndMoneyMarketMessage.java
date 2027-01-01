@@ -187,6 +187,18 @@ public final class CatalogOfInstrumentsThatBelongToTheDebtMetalsAndMoneyMarketMe
     }
 
     /**
+     * Value type code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long valueTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + VALUE_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Issuer code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -198,6 +210,18 @@ public final class CatalogOfInstrumentsThatBelongToTheDebtMetalsAndMoneyMarketMe
     }
 
     /**
+     * Issuer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ISSUER_OFFSET);
+    }
+
+    /**
      * Issue code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -206,6 +230,18 @@ public final class CatalogOfInstrumentsThatBelongToTheDebtMetalsAndMoneyMarketMe
      */
     public TextView issue() {
         return issueView.wrap(buffer, offset + ISSUE_OFFSET);
+    }
+
+    /**
+     * Issue code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ISSUE_OFFSET);
     }
 
     /**
@@ -253,6 +289,18 @@ public final class CatalogOfInstrumentsThatBelongToTheDebtMetalsAndMoneyMarketMe
      */
     public TextView reference() {
         return referenceView.wrap(buffer, offset + REFERENCE_OFFSET);
+    }
+
+    /**
+     * See Reference Catalog
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long referenceRaw() {
+        return (Codec.getShortBE(buffer, offset + REFERENCE_OFFSET) & 0xFFFFL);
     }
 
     /**

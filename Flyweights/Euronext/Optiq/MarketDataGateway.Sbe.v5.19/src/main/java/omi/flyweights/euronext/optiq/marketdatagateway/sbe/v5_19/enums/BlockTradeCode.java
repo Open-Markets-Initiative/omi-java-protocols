@@ -15,7 +15,7 @@ public enum BlockTradeCode {
     /**
      * Regular_trade_or_Negotiated_deal
      */
-    REGULARTRADEOR_NEGOTIATEDDEAL('N'),
+    REGULAR_TRADE_OR_NEGOTIATED_DEAL('N'),
 
     /**
      * Undefined

@@ -110,6 +110,18 @@ public final class OfficialPriceMessage extends Flyweight implements Message {
     }
 
     /**
+     * Security identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Official opening or closing price, as specified
      *
      * @return the raw integer, the value times ten to the power of OFFICIAL_PRICE_DECIMALS

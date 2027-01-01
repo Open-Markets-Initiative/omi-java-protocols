@@ -68,10 +68,6 @@ public final class IssueEventMessage extends Flyweight implements Message {
 
     private final TextView eventReasonCodeView = new TextView(4, (byte) ' ', false, true);
 
-    private final TextView eventStartDateView = new TextView(8, (byte) ' ', false, true);
-
-    private final TextView eventEndDateView = new TextView(8, (byte) ' ', false, true);
-
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
@@ -120,6 +116,18 @@ public final class IssueEventMessage extends Flyweight implements Message {
     }
 
     /**
+     * Event Type Code 01: Trading Halt 02: Oversight Issues 03: Unfaithful Disclosure 04: Liquidation Trade 05: Backdoor Listing 06: Abeyance of Collateralized Security 07: Superior Corporate Governance 08:.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long eventTypeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + EVENT_TYPE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Event Reason Code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -131,25 +139,33 @@ public final class IssueEventMessage extends Flyweight implements Message {
     }
 
     /**
+     * Event Reason Code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long eventReasonCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + EVENT_REASON_CODE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Event Start Date.
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView eventStartDate() {
-        return eventStartDateView.wrap(buffer, offset + EVENT_START_DATE_OFFSET);
+    public long eventStartDate() {
+        return Codec.getClock(buffer, offset + EVENT_START_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
      * Event End Date.
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView eventEndDate() {
-        return eventEndDateView.wrap(buffer, offset + EVENT_END_DATE_OFFSET);
+    public long eventEndDate() {
+        return Codec.getClock(buffer, offset + EVENT_END_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
@@ -168,8 +184,10 @@ public final class IssueEventMessage extends Flyweight implements Message {
         builder.append(", isinCode=").append(isinCode());
         builder.append(", eventTypeCode=").append(eventTypeCode());
         builder.append(", eventReasonCode=").append(eventReasonCode());
-        builder.append(", eventStartDate=").append(eventStartDate());
-        builder.append(", eventEndDate=").append(eventEndDate());
+        builder.append(", eventStartDate=");
+        Codec.appendText(builder, buffer, offset + EVENT_START_DATE_OFFSET, 8);
+        builder.append(", eventEndDate=");
+        Codec.appendText(builder, buffer, offset + EVENT_END_DATE_OFFSET, 8);
         builder.append(", endKeyword=").append(endKeyword());
         return builder.append('}');
     }

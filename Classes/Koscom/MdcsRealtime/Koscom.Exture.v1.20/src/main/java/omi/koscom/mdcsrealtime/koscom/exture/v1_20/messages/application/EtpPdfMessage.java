@@ -78,7 +78,7 @@ public final class EtpPdfMessage implements Message {
     private final CompositionIssueCodeField compositionIssueCode = new CompositionIssueCodeField();
 
     /**
-     * ※1cu unit share/number of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th field) - stock→unit:share (if the first field is "-"(minus signal), it means shor.
+     * Value of the constituent in 1 CU, 99999999999999V9999, "-" as its first character when negative. Its unit follows the composition issue code: shares for a stock (negative for a short sale), KRW for KRW cash, swap and FX forward, contracts for futures, USD for USD cash, kg for warehouse warrants.
      */
     private final CuUnitSharenumberOfContractkrwCashusdCashconvertedAmountkrwField cuUnitSharenumberOfContractkrwCashusdCashconvertedAmountkrw = new CuUnitSharenumberOfContractkrwCashusdCashconvertedAmountkrwField();
 
@@ -93,7 +93,7 @@ public final class EtpPdfMessage implements Message {
     private final CompositionIssueNameField compositionIssueName = new CompositionIssueNameField();
 
     /**
-     * in case of par value, composition issue code is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash setting is displayed based o etf code, current stock index .
+     * Par value amount, cash amount or converted amount (KRW), as the composition issue code says; "-" as its first character for a futures bid position.
      */
     private final ParValueAmountCashAmountConvertedAmountKrwField parValueAmountCashAmountConvertedAmountKrw = new ParValueAmountCashAmountConvertedAmountKrwField();
 
@@ -176,7 +176,7 @@ public final class EtpPdfMessage implements Message {
     }
 
     /**
-     * ※1cu unit share/number of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th field) - stock→unit:share (if the first field is "-"(minus signal), it means shor.
+     * Value of the constituent in 1 CU, 99999999999999V9999, "-" as its first character when negative. Its unit follows the composition issue code: shares for a stock (negative for a short sale), KRW for KRW cash, swap and FX forward, contracts for futures, USD for USD cash, kg for warehouse warrants.
      *
      * @return the CuUnitSharenumberOfContractkrwCashusdCashconvertedAmountkrw field
      */
@@ -203,7 +203,7 @@ public final class EtpPdfMessage implements Message {
     }
 
     /**
-     * in case of par value, composition issue code is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash setting is displayed based o etf code, current stock index .
+     * Par value amount, cash amount or converted amount (KRW), as the composition issue code says; "-" as its first character for a futures bid position.
      *
      * @return the ParValueAmountCashAmountConvertedAmountKrw field
      */

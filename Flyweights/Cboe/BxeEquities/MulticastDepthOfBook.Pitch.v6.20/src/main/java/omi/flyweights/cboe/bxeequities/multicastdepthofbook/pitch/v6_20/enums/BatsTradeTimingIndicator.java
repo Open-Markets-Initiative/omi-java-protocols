@@ -1,7 +1,7 @@
 package omi.flyweights.cboe.bxeequities.multicastdepthofbook.pitch.v6_20.enums;
 
 /**
- * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+ * ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
@@ -23,9 +23,9 @@ public enum BatsTradeTimingIndicator {
     THE_TRADE_WAS_REPORTED_TO_BATS_LATE_AND_OUT_OF_THE_MAIN_SESSION('3'),
 
     /**
-     * Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility
+     * Otherwise
      */
-    OTHERWISE_NOTE_2_AND_3_ARE_NOT_VALID_VALUES_ON_THE_TRADE_REPORTING_FACILITY('-');
+    OTHERWISE('-');
 
     private static final BatsTradeTimingIndicator[] BY_WIRE = new BatsTradeTimingIndicator[256];
 

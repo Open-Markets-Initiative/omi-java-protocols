@@ -20,12 +20,12 @@ public enum OrderType {
     /**
      * Stop_market_or_Stop_market_on_quote
      */
-    STOPMARKETOR_STOPMARKETONQUOTE((short) 3),
+    STOP_MARKET_OR_STOP_MARKET_ON_QUOTE((short) 3),
 
     /**
      * Stop_limit_or_Stop_limit_on_quote
      */
-    STOPLIMITOR_STOPLIMITONQUOTE((short) 4),
+    STOP_LIMIT_OR_STOP_LIMIT_ON_QUOTE((short) 4),
 
     /**
      * Primary_Peg
@@ -35,7 +35,7 @@ public enum OrderType {
     /**
      * Market_to_limit
      */
-    MARKETTOLIMIT((short) 6),
+    MARKET_TO_LIMIT((short) 6),
 
     /**
      * Market_Peg
@@ -65,7 +65,7 @@ public enum OrderType {
     /**
      * Post_trade_Implied
      */
-    POSTTRADE_IMPLIED((short) 13),
+    POST_TRADE_IMPLIED((short) 13),
 
     /**
      * Auction_Volume_Discovery

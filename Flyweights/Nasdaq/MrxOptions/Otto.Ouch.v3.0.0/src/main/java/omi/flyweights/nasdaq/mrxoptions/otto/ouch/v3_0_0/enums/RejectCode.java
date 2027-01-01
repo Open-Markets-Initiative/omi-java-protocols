@@ -213,6 +213,11 @@ public enum RejectCode {
     INVALID_SESSION(50),
 
     /**
+     * Not Authorized for ETH
+     */
+    NOT_AUTHORIZED_FOR_ETH(51),
+
+    /**
      * Not Free Trading
      */
     NOT_FREE_TRADING(101),

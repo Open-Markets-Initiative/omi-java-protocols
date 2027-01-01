@@ -20,17 +20,17 @@ public enum RefApplId {
     /**
      * Service Availability
      */
-    SERVICEAVAILABILITY((short) 3),
+    SERVICE_AVAILABILITY((short) 3),
 
     /**
      * Session Data
      */
-    SESSIONDATA((short) 4),
+    SESSION_DATA((short) 4),
 
     /**
      * Listener Data
      */
-    LISTENERDATA((short) 5),
+    LISTENER_DATA((short) 5),
 
     /**
      * Risk Control

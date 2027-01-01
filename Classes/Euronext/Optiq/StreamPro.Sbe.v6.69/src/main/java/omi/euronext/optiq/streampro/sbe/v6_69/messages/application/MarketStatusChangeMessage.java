@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.EmmField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_69.fields.RebroadcastIndicatorField;
-import omi.euronext.optiq.streampro.sbe.v6_69.structs.MarketStatusChangeMessageMarketStatesGroups;
+import omi.euronext.optiq.streampro.sbe.v6_69.structs.MarketStatesGroups;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_69.types.PrintOptions;
@@ -49,7 +49,7 @@ public final class MarketStatusChangeMessage implements Message {
     /**
      * MarketStates Block
      */
-    private final MarketStatusChangeMessageMarketStatesGroups marketStatusChangeMessageMarketStatesGroups = new MarketStatusChangeMessageMarketStatesGroups();
+    private final MarketStatesGroups marketStatesGroups = new MarketStatesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -90,10 +90,10 @@ public final class MarketStatusChangeMessage implements Message {
     /**
      * MarketStates Block
      *
-     * @return the MarketStatusChangeMessageMarketStatesGroups record
+     * @return the MarketStatesGroups record
      */
-    public MarketStatusChangeMessageMarketStatesGroups marketStatusChangeMessageMarketStatesGroups() {
-        return marketStatusChangeMessageMarketStatesGroups;
+    public MarketStatesGroups marketStatesGroups() {
+        return marketStatesGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class MarketStatusChangeMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketStatusChangeMessageMarketStatesGroups.byteLength() - MarketStatusChangeMessageMarketStatesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + marketStatesGroups.byteLength() - MarketStatesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -155,10 +155,10 @@ public final class MarketStatusChangeMessage implements Message {
             return false;
         }
         cursor += EmmField.BYTE_LENGTH;
-        if (!marketStatusChangeMessageMarketStatesGroups.parseFrom(data, cursor, end)) {
+        if (!marketStatesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += marketStatusChangeMessageMarketStatesGroups.byteLength();
+        cursor += marketStatesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -170,7 +170,7 @@ public final class MarketStatusChangeMessage implements Message {
         cursor = mdSeqNum.encode(data, cursor);
         cursor = rebroadcastIndicator.encode(data, cursor);
         cursor = emm.encode(data, cursor);
-        cursor = marketStatusChangeMessageMarketStatesGroups.encode(data, cursor);
+        cursor = marketStatesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -186,7 +186,7 @@ public final class MarketStatusChangeMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketStatusChangeMessageMarketStatesGroups.clear();
+        marketStatesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -206,7 +206,7 @@ public final class MarketStatusChangeMessage implements Message {
                 return false;
             }
         }
-        return marketStatusChangeMessageMarketStatesGroups.isRecognized();
+        return marketStatesGroups.isRecognized();
     }
 
     @Override
@@ -219,7 +219,7 @@ public final class MarketStatusChangeMessage implements Message {
                 return false;
             }
         }
-        if (!marketStatusChangeMessageMarketStatesGroups.isValid()) {
+        if (!marketStatesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -254,8 +254,8 @@ public final class MarketStatusChangeMessage implements Message {
         if (!emm.isDecoded()) {
             return Optional.of(emm);
         }
-        if (!marketStatusChangeMessageMarketStatesGroups.isDecoded()) {
-            return marketStatusChangeMessageMarketStatesGroups.failedAt();
+        if (!marketStatesGroups.isDecoded()) {
+            return marketStatesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -286,7 +286,7 @@ public final class MarketStatusChangeMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketStatusChangeMessageMarketStatesGroups.diffFields(message.marketStatusChangeMessageMarketStatesGroups));
+        changed.addAll(marketStatesGroups.diffFields(message.marketStatesGroups));
         return changed;
     }
 
@@ -321,7 +321,7 @@ public final class MarketStatusChangeMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketStatusChangeMessageMarketStatesGroups.toFormattedString(builder, options);
+            marketStatesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -333,7 +333,7 @@ public final class MarketStatusChangeMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketStatusChangeMessageMarketStatesGroups.toFormattedString(builder, nested);
+        marketStatesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -349,11 +349,11 @@ public final class MarketStatusChangeMessage implements Message {
         if (!(other instanceof MarketStatusChangeMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketStatusChangeMessageMarketStatesGroups.equals(message.marketStatusChangeMessageMarketStatesGroups);
+        return fields.equals(message.fields) && marketStatesGroups.equals(message.marketStatesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketStatusChangeMessageMarketStatesGroups);
+        return Objects.hash(fields, marketStatesGroups);
     }
 }

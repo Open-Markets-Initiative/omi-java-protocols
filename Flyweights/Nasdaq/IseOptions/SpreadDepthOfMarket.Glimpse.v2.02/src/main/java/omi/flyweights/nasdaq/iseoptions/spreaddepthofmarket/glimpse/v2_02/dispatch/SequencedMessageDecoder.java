@@ -3,6 +3,7 @@ package omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.dispa
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.AddOrderLongFormMessage;
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.AddOrderShortFormMessage;
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.ComplexStrategyDirectoryMessage;
+import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.SnapshotMessage;
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.StrategyTradingActionMessage;
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.iseoptions.spreaddepthofmarket.glimpse.v2_02.types.Message;
@@ -25,6 +26,8 @@ public final class SequencedMessageDecoder {
     private final AddOrderShortFormMessage addOrderShortFormMessage = new AddOrderShortFormMessage();
 
     private final AddOrderLongFormMessage addOrderLongFormMessage = new AddOrderLongFormMessage();
+
+    private final SnapshotMessage snapshotMessage = new SnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -59,6 +62,9 @@ public final class SequencedMessageDecoder {
             case 'F':
                 addOrderLongFormMessage.wrap(buffer, offset, end);
                 return addOrderLongFormMessage;
+            case 'M':
+                snapshotMessage.wrap(buffer, offset, end);
+                return snapshotMessage;
             default:
                 return null;
         }

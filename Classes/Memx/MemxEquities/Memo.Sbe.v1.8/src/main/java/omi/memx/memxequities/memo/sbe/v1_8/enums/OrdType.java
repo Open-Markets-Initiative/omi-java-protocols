@@ -3,7 +3,7 @@ package omi.memx.memxequities.memo.sbe.v1_8.enums;
 import java.util.Optional;
 
 /**
- * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+ * Type of the order.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

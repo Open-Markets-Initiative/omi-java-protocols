@@ -15,14 +15,14 @@ public enum LoginRejectCode {
     MALFORMED_TOKEN('T', "Malformed Token"),
 
     /**
-     * Token type unsupported by this server
+     * Token type unsupported (by this server)
      */
-    TOKEN_TYPE_UNSUPPORTED('U', "Token type unsupported by this server"),
+    TOKEN_TYPE_UNSUPPORTED('U', "Token type unsupported (by this server)"),
 
     /**
-     * Token type invalid on any server
+     * Token Type invalid (on any server)
      */
-    TOKEN_TYPE_INVALID('V', "Token type invalid on any server"),
+    TOKEN_TYPE_INVALID('V', "Token Type invalid (on any server)"),
 
     /**
      * Authorization failed

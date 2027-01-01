@@ -25,7 +25,7 @@ public enum WaiverType {
     /**
      * Negotiated Trade Subject to Conidtions Other Than the Current Market Price (PRIC)
      */
-    NEGOTIATED_TRADE_SUBJECT_TO_CONIDTIONS_OTHER_THAN_THE('2'),
+    NEGOTIATED_TRADE_SUBJECT_TO_CONDITIONS_OTHER_THAN_THE_CURRENT_MARKET_PRICE('2'),
 
     /**
      * Reference Price (Dark Book) (RFPT) (Pre-Trade Trans- parency Waiver)

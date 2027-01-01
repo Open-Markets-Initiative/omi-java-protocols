@@ -127,57 +127,57 @@ public enum QuoteEntryRejectReason {
     /**
      * PWT Quote not allowed in current state
      */
-    PWT_QUOTENOTALLOWEDINCURRENTSTATE(0x87L, "PWT Quote not allowed in current state"),
+    PWT_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE(0x87L, "PWT Quote not allowed in current state"),
 
     /**
      * Standard Quote not allowed in current state
      */
-    STANDARD_QUOTENOTALLOWEDINCURRENTSTATE(0x88L, "Standard Quote not allowed in current state"),
+    STANDARD_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE(0x88L, "Standard Quote not allowed in current state"),
 
     /**
      * PWT Quote not allowed with crossed book
      */
-    PWT_QUOTENOTALLOWEDWITHCROSSEDBOOK(0x89L, "PWT Quote not allowed with crossed book"),
+    PWT_QUOTE_NOT_ALLOWED_WITH_CROSSED_BOOK(0x89L, "PWT Quote not allowed with crossed book"),
 
     /**
      * Ask side quote not allowed
      */
-    ASKSIDEQUOTENOTALLOWED(0x8AL, "Ask side quote not allowed"),
+    ASK_SIDE_QUOTE_NOT_ALLOWED(0x8AL, "Ask side quote not allowed"),
 
     /**
      * Ask side quote with qty not allowed
      */
-    ASKSIDEQUOTEWITHQTYNOTALLOWED(0x8BL, "Ask side quote with qty not allowed"),
+    ASK_SIDE_QUOTE_WITH_QTY_NOT_ALLOWED(0x8BL, "Ask side quote with qty not allowed"),
 
     /**
      * Invalid change liquidity provision session
      */
-    INVALIDCHANGE_L_PSESSION(0x8CL, "Invalid change liquidity provision session"),
+    INVALID_CHANGE_LP_SESSION(0x8CL, "Invalid change liquidity provision session"),
 
     /**
      * On-Book trading disabled for instrument type
      */
-    ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
+    ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
 
     /**
      * LP licence not assigned
      */
-    L_PLICENCENOTASSIGNED(0x91L, "LP licence not assigned"),
+    LP_LICENCE_NOT_ASSIGNED(0x91L, "LP licence not assigned"),
 
     /**
      * SP licence not assigned
      */
-    S_PLICENCENOTASSIGNED(0x92L, "SP licence not assigned"),
+    SP_LICENCE_NOT_ASSIGNED(0x92L, "SP licence not assigned"),
 
     /**
      * Liquidity provider protection bid side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
 
     /**
      * Liquidity provider protection ask side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
 
     /**
      * Quantity exceeds instrument specific limit
@@ -222,12 +222,12 @@ public enum QuoteEntryRejectReason {
     /**
      * Invalid TradingSessionSubID for instrument
      */
-    INVALID_TRADING_SESSION_SUB_I_DFOR_INSTRUMENT(0xA2L, "Invalid TradingSessionSubID for instrument"),
+    INVALID_TRADING_SESSION_SUB_ID_FOR_INSTRUMENT(0xA2L, "Invalid TradingSessionSubID for instrument"),
 
     /**
      * Too many orders and quotes in order book
      */
-    TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK(0xA3L, "Too many orders and quotes in order book"),
+    TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK(0xA3L, "Too many orders and quotes in order book"),
 
     /**
      * No Value
@@ -338,37 +338,37 @@ public enum QuoteEntryRejectReason {
             return Optional.of(INVALID_QUOTE_TYPE);
         }
         if (wire == 135L) {
-            return Optional.of(PWT_QUOTENOTALLOWEDINCURRENTSTATE);
+            return Optional.of(PWT_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE);
         }
         if (wire == 136L) {
-            return Optional.of(STANDARD_QUOTENOTALLOWEDINCURRENTSTATE);
+            return Optional.of(STANDARD_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE);
         }
         if (wire == 137L) {
-            return Optional.of(PWT_QUOTENOTALLOWEDWITHCROSSEDBOOK);
+            return Optional.of(PWT_QUOTE_NOT_ALLOWED_WITH_CROSSED_BOOK);
         }
         if (wire == 138L) {
-            return Optional.of(ASKSIDEQUOTENOTALLOWED);
+            return Optional.of(ASK_SIDE_QUOTE_NOT_ALLOWED);
         }
         if (wire == 139L) {
-            return Optional.of(ASKSIDEQUOTEWITHQTYNOTALLOWED);
+            return Optional.of(ASK_SIDE_QUOTE_WITH_QTY_NOT_ALLOWED);
         }
         if (wire == 140L) {
-            return Optional.of(INVALIDCHANGE_L_PSESSION);
+            return Optional.of(INVALID_CHANGE_LP_SESSION);
         }
         if (wire == 144L) {
-            return Optional.of(ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE);
+            return Optional.of(ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE);
         }
         if (wire == 145L) {
-            return Optional.of(L_PLICENCENOTASSIGNED);
+            return Optional.of(LP_LICENCE_NOT_ASSIGNED);
         }
         if (wire == 146L) {
-            return Optional.of(S_PLICENCENOTASSIGNED);
+            return Optional.of(SP_LICENCE_NOT_ASSIGNED);
         }
         if (wire == 147L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED);
         }
         if (wire == 148L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED);
         }
         if (wire == 149L) {
             return Optional.of(QUANTITY_LIMIT_EXCEEDED_INSTRUMENT);
@@ -395,10 +395,10 @@ public enum QuoteEntryRejectReason {
             return Optional.of(QUANTITY_LIMIT_EXCEEDS_TSL);
         }
         if (wire == 162L) {
-            return Optional.of(INVALID_TRADING_SESSION_SUB_I_DFOR_INSTRUMENT);
+            return Optional.of(INVALID_TRADING_SESSION_SUB_ID_FOR_INSTRUMENT);
         }
         if (wire == 163L) {
-            return Optional.of(TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK);
+            return Optional.of(TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK);
         }
         if (wire == 4294967295L) {
             return Optional.of(NO_VALUE);

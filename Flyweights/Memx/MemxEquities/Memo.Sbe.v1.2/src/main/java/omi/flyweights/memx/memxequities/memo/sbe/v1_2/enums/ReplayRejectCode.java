@@ -8,12 +8,12 @@ package omi.flyweights.memx.memxequities.memo.sbe.v1_2.enums;
 public enum ReplayRejectCode {
 
     /**
-     * Stream requests are not allowed by this server. Must use replay requests to receive data
+     * Replay requests are not allowed by this server. Must use stream requests to receive data
      */
     REPLAY_REQUESTS_ARE_NOT_ALLOWED('R'),
 
     /**
-     * Replay all requests are not allowed by this server
+     * Replay all requests are not allowed by this server. Must use ranged replay requests to receive data
      */
     REPLAY_ALL_REQUESTS_ARE_NOT_ALLOWED('A'),
 
@@ -23,7 +23,7 @@ public enum ReplayRejectCode {
     NOT_THE_ACTIVE_SESSION('P'),
 
     /**
-     * Start sequence number out of range
+     * The start sequence number is out of range
      */
     SEQUENCE_NUMBER_OUT_OF_RANGE('S');
 

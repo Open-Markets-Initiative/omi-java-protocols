@@ -12,7 +12,7 @@ public enum ApplIdStatus {
     /**
      * Outbound Conversion Error
      */
-    OUTBOUNDCONVERSIONERROR(0x69L, "Outbound Conversion Error"),
+    OUTBOUND_CONVERSION_ERROR(0x69L, "Outbound Conversion Error"),
 
     /**
      * No Value
@@ -54,7 +54,7 @@ public enum ApplIdStatus {
      */
     public static Optional<ApplIdStatus> fromWire(long wire) {
         if (wire == 105L) {
-            return Optional.of(OUTBOUNDCONVERSIONERROR);
+            return Optional.of(OUTBOUND_CONVERSION_ERROR);
         }
         if (wire == 4294967295L) {
             return Optional.of(NO_VALUE);

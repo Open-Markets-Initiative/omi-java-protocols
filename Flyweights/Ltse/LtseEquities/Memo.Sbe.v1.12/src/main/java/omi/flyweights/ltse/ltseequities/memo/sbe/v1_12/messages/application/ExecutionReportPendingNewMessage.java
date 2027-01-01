@@ -302,6 +302,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
+     * MPID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * OrdStatus
      *
      * @return the value, or null when the protocol declares none for {@link #ordStatusRaw()}
@@ -331,6 +343,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * SymbolSfx
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -339,6 +363,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
      */
     public TextView symbolSfx() {
         return symbolSfxView.wrap(buffer, offset + SYMBOL_SFX_OFFSET);
+    }
+
+    /**
+     * SymbolSfx
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolSfxRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SFX_OFFSET);
     }
 
     /**
@@ -713,6 +749,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
     }
 
     /**
+     * LnkId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long linkIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LINK_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * LocateBroker
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -721,6 +769,18 @@ public final class ExecutionReportPendingNewMessage extends Flyweight implements
      */
     public TextView locateBrokerOptional() {
         return locateBrokerOptionalView.wrap(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * LocateBroker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

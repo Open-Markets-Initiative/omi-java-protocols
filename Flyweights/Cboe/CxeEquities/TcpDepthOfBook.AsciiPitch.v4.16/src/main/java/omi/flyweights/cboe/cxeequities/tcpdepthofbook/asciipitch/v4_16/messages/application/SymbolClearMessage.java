@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.cxeequities.tcpdepthofbook.asciipitch.v4_16.messages.application;
 
+import omi.flyweights.cboe.cxeequities.tcpdepthofbook.asciipitch.v4_16.types.Codec;
 import omi.flyweights.cboe.cxeequities.tcpdepthofbook.asciipitch.v4_16.types.Flyweight;
 import omi.flyweights.cboe.cxeequities.tcpdepthofbook.asciipitch.v4_16.types.Message;
 import omi.flyweights.cboe.cxeequities.tcpdepthofbook.asciipitch.v4_16.types.TextView;
@@ -58,6 +59,18 @@ public final class SymbolClearMessage extends Flyweight implements Message {
      */
     public TextView symbolLong() {
         return symbolLongView.wrap(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
+     * Symbol, right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
     }
 
     @Override

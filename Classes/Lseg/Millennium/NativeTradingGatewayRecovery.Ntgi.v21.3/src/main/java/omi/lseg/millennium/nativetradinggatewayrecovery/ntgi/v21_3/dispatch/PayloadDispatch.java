@@ -2,23 +2,23 @@ package omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.dispatch;
 
 import java.util.Optional;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.ExecutionReportMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.HeartbeatMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.LogonMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.LogonReplyMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.LogoutMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.MissedMessageReportMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.MissedMessageRequestAckMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.MissedMessageRequestMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.OrderMassCancelReportMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.QuoteAckMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.QuoteRequestMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.QuoteRequestRejectMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.QuoteResponseMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.QuoteStatusReportMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.RejectMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.RfqExecutionReportMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.RfqQuoteMessage;
-import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.application.SystemStatusMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.HeartbeatMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.LogonMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.LogonReplyMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.LogoutMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.MissedMessageReportMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.MissedMessageRequestAckMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.MissedMessageRequestMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.RejectMessage;
+import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.messages.session.SystemStatusMessage;
 import omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.types.Message;
 
 /**

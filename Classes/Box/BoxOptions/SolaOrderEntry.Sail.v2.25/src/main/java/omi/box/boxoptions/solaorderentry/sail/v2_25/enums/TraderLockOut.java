@@ -3,7 +3,7 @@ package omi.box.boxoptions.solaorderentry.sail.v2_25.enums;
 import java.util.Optional;
 
 /**
- * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+ * L: Locked U: Unlocked
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
@@ -15,9 +15,9 @@ public enum TraderLockOut {
     LOCKED('L', "Locked"),
 
     /**
-     * Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide
+     * Unlocked
      */
-    UNLOCKED_THE_GUIDE_STATES_NO_WIDTH_FOR_THIS_TYPE_ONE_CHARACTER_IS_INFERRED_FROM_THE_VALUES_IT_STATES_EACH_OF_WHICH_IS_ONE_CHARACTER_WIDE('U', "Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide");
+    UNLOCKED('U', "Unlocked");
 
     private final char wire;
 
@@ -55,7 +55,7 @@ public enum TraderLockOut {
     public static Optional<TraderLockOut> fromWire(char wire) {
         return switch (wire) {
             case 'L' -> Optional.of(LOCKED);
-            case 'U' -> Optional.of(UNLOCKED_THE_GUIDE_STATES_NO_WIDTH_FOR_THIS_TYPE_ONE_CHARACTER_IS_INFERRED_FROM_THE_VALUES_IT_STATES_EACH_OF_WHICH_IS_ONE_CHARACTER_WIDE);
+            case 'U' -> Optional.of(UNLOCKED);
             default -> Optional.empty();
         };
     }

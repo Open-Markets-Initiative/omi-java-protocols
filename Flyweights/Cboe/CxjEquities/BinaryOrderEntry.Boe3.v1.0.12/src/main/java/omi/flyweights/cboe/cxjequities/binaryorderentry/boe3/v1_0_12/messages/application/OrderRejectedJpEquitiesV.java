@@ -96,6 +96,18 @@ public final class OrderRejectedJpEquitiesV extends Flyweight implements Message
     }
 
     /**
+     * The four-character identifier of the trading firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + TRADING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Unique Id chosen by the participant
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

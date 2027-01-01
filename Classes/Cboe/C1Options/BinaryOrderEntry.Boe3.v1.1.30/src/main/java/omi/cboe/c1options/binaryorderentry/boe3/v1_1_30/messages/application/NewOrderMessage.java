@@ -42,7 +42,6 @@ import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.PutOrCallField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutStrategyField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RouteDeliveryMethodField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutingFirmIdField;
-import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.RoutingInstField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.ScratchPadField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.SessionEligibilityField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.SideField;
@@ -52,6 +51,7 @@ import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.SymbolField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.TargetPartyIdField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.fields.TimeInForceField;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.structs.PreventMatch;
+import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.structs.RoutingInst;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.Field;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.Message;
 import omi.cboe.c1options.binaryorderentry.boe3.v1_1_30.types.PrintOptions;
@@ -137,11 +137,6 @@ public final class NewOrderMessage implements Message {
      * The capacity of the order
      */
     private final CapacityField capacity = new CapacityField();
-
-    /**
-     * Routing Instruction
-     */
-    private final RoutingInstField routingInst = new RoutingInstField();
 
     /**
      * Reflected back on execution reports associated with this order
@@ -294,6 +289,11 @@ public final class NewOrderMessage implements Message {
     private final ScratchPadField scratchPad = new ScratchPadField();
 
     /**
+     * Routing Inst
+     */
+    private final RoutingInst routingInst = new RoutingInst();
+
+    /**
      * Prevent Match
      */
     private final PreventMatch preventMatch = new PreventMatch();
@@ -301,7 +301,7 @@ public final class NewOrderMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = Stream.of(List.<Field>of(clOrdId), List.<Field>of(side), List.<Field>of(orderQty), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(price), List.<Field>of(execInst), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(maxFloor), List.<Field>of(symbol), List.<Field>of(capacity), List.<Field>of(routingInst), List.<Field>of(account), List.<Field>of(displayIndicator), preventMatch.fields(), List.<Field>of(expireTime), List.<Field>of(maturityDate), List.<Field>of(strikePrice), List.<Field>of(putOrCall), List.<Field>of(openClose), List.<Field>of(cmtaNumber), List.<Field>of(targetPartyId), List.<Field>of(sessionEligibility), List.<Field>of(attributedQuote), List.<Field>of(displayRange), List.<Field>of(stopPx), List.<Field>of(routStrategy), List.<Field>of(routeDeliveryMethod), List.<Field>of(exDestination), List.<Field>of(auctionId), List.<Field>of(routingFirmId), List.<Field>of(customGroupId), List.<Field>of(clearingOptionalData), List.<Field>of(clientIdAttr), List.<Field>of(frequentTraderId), List.<Field>of(compression), List.<Field>of(floorDestination), List.<Field>of(floorRoutingInst), List.<Field>of(orderOrigin), List.<Field>of(orderRouterSubsidy), List.<Field>of(priceType), List.<Field>of(held), List.<Field>of(scratchPad)).flatMap(List::stream).toList();
+    private final List<Field> fields = Stream.of(List.<Field>of(clOrdId), List.<Field>of(side), List.<Field>of(orderQty), List.<Field>of(clearingFirm), List.<Field>of(clearingAccount), List.<Field>of(price), List.<Field>of(execInst), List.<Field>of(ordType), List.<Field>of(timeInForce), List.<Field>of(minQty), List.<Field>of(maxFloor), List.<Field>of(symbol), List.<Field>of(capacity), routingInst.fields(), List.<Field>of(account), List.<Field>of(displayIndicator), preventMatch.fields(), List.<Field>of(expireTime), List.<Field>of(maturityDate), List.<Field>of(strikePrice), List.<Field>of(putOrCall), List.<Field>of(openClose), List.<Field>of(cmtaNumber), List.<Field>of(targetPartyId), List.<Field>of(sessionEligibility), List.<Field>of(attributedQuote), List.<Field>of(displayRange), List.<Field>of(stopPx), List.<Field>of(routStrategy), List.<Field>of(routeDeliveryMethod), List.<Field>of(exDestination), List.<Field>of(auctionId), List.<Field>of(routingFirmId), List.<Field>of(customGroupId), List.<Field>of(clearingOptionalData), List.<Field>of(clientIdAttr), List.<Field>of(frequentTraderId), List.<Field>of(compression), List.<Field>of(floorDestination), List.<Field>of(floorRoutingInst), List.<Field>of(orderOrigin), List.<Field>of(orderRouterSubsidy), List.<Field>of(priceType), List.<Field>of(held), List.<Field>of(scratchPad)).flatMap(List::stream).toList();
 
     private byte[] buffer;
 
@@ -422,15 +422,6 @@ public final class NewOrderMessage implements Message {
      */
     public CapacityField capacity() {
         return capacity;
-    }
-
-    /**
-     * Routing Instruction
-     *
-     * @return the RoutingInst field
-     */
-    public RoutingInstField routingInst() {
-        return routingInst;
     }
 
     /**
@@ -704,6 +695,15 @@ public final class NewOrderMessage implements Message {
     }
 
     /**
+     * Routing Inst
+     *
+     * @return the RoutingInst record
+     */
+    public RoutingInst routingInst() {
+        return routingInst;
+    }
+
+    /**
      * Prevent Match
      *
      * @return the PreventMatch record
@@ -811,10 +811,10 @@ public final class NewOrderMessage implements Message {
             return false;
         }
         cursor += CapacityField.BYTE_LENGTH;
-        if (!routingInst.parse(data, cursor)) {
+        if (!routingInst.parseFrom(data, cursor, end - 128)) {
             return false;
         }
-        cursor += RoutingInstField.BYTE_LENGTH;
+        cursor += routingInst.byteLength();
         if (!account.parse(data, cursor)) {
             return false;
         }
@@ -1002,6 +1002,7 @@ public final class NewOrderMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        routingInst.clear();
         preventMatch.clear();
         this.buffer = null;
         this.decoded = false;
@@ -1081,7 +1082,6 @@ public final class NewOrderMessage implements Message {
             case "MaxFloor" -> Optional.of(maxFloor);
             case "Symbol" -> Optional.of(symbol);
             case "Capacity" -> Optional.of(capacity);
-            case "RoutingInst" -> Optional.of(routingInst);
             case "Account" -> Optional.of(account);
             case "DisplayIndicator" -> Optional.of(displayIndicator);
             case "ExpireTime" -> Optional.of(expireTime);

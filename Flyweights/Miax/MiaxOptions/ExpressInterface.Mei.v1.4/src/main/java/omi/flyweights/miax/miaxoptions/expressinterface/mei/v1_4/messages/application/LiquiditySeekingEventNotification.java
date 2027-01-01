@@ -216,6 +216,18 @@ public final class LiquiditySeekingEventNotification extends Flyweight implement
         return attributableIdView.wrap(buffer, offset + ATTRIBUTABLE_ID_OFFSET);
     }
 
+    /**
+     * MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributableIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTABLE_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

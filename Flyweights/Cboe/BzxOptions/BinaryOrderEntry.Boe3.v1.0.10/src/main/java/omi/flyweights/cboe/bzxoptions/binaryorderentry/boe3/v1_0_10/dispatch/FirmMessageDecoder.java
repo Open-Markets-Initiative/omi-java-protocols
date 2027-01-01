@@ -7,7 +7,6 @@ import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.app
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.NewOrderShortMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteUpdateMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.QuoteUpdateShortMessage;
-import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.application.ResetRiskMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.messages.session.LoginRequestMessage;
 import omi.flyweights.cboe.bzxoptions.binaryorderentry.boe3.v1_0_10.types.Message;
 import org.agrona.DirectBuffer;
@@ -35,8 +34,6 @@ public final class FirmMessageDecoder {
     private final QuoteUpdateMessage quoteUpdateMessage = new QuoteUpdateMessage();
 
     private final QuoteUpdateShortMessage quoteUpdateShortMessage = new QuoteUpdateShortMessage();
-
-    private final ResetRiskMessage resetRiskMessage = new ResetRiskMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -86,10 +83,6 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 2013L) {
             quoteUpdateShortMessage.wrap(buffer, offset, end);
             return quoteUpdateShortMessage;
-        }
-        if (firmMessageType == 2014L) {
-            resetRiskMessage.wrap(buffer, offset, end);
-            return resetRiskMessage;
         }
         return null;
     }

@@ -57,9 +57,9 @@ import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.fields.SymbolField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.fields.TickSizeDenominatorField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.fields.TotNoRelatedSymField;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.ContractSettlMonth;
-import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.DeprecatedInstrAttribsGroups;
-import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.DeprecatedLegsGroups;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.DeprecatedUnderlyingsGroups;
+import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.InstrAttribsGroups;
+import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.LegsGroups;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.MaturityMonthYear;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.structs.SecurityDesc;
 import omi.b3.b3derivatives.binaryumdf.sbe.v1_6.types.Field;
@@ -346,12 +346,12 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
     /**
      * noLegs Block
      */
-    private final DeprecatedLegsGroups deprecatedLegsGroups = new DeprecatedLegsGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * noInstrAttribs Block
      */
-    private final DeprecatedInstrAttribsGroups deprecatedInstrAttribsGroups = new DeprecatedInstrAttribsGroups();
+    private final InstrAttribsGroups instrAttribsGroups = new InstrAttribsGroups();
 
     /**
      * securityDesc data struct
@@ -838,19 +838,19 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
     /**
      * noLegs Block
      *
-     * @return the DeprecatedLegsGroups record
+     * @return the LegsGroups record
      */
-    public DeprecatedLegsGroups deprecatedLegsGroups() {
-        return deprecatedLegsGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     /**
      * noInstrAttribs Block
      *
-     * @return the DeprecatedInstrAttribsGroups record
+     * @return the InstrAttribsGroups record
      */
-    public DeprecatedInstrAttribsGroups deprecatedInstrAttribsGroups() {
-        return deprecatedInstrAttribsGroups;
+    public InstrAttribsGroups instrAttribsGroups() {
+        return instrAttribsGroups;
     }
 
     /**
@@ -869,7 +869,7 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + deprecatedUnderlyingsGroups.byteLength() - DeprecatedUnderlyingsGroups.MINIMUM_BYTE_LENGTH + deprecatedLegsGroups.byteLength() - DeprecatedLegsGroups.MINIMUM_BYTE_LENGTH + deprecatedInstrAttribsGroups.byteLength() - DeprecatedInstrAttribsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + deprecatedUnderlyingsGroups.byteLength() - DeprecatedUnderlyingsGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH + instrAttribsGroups.byteLength() - InstrAttribsGroups.MINIMUM_BYTE_LENGTH + securityDesc.byteLength() - SecurityDesc.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1120,17 +1120,17 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         if (end - cursor < 7) {
             return false;
         }
-        if (!deprecatedLegsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!legsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += deprecatedLegsGroups.byteLength();
+        cursor += legsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!deprecatedInstrAttribsGroups.parseFrom(data, cursor, end - 1)) {
+        if (!instrAttribsGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += deprecatedInstrAttribsGroups.byteLength();
+        cursor += instrAttribsGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -1198,8 +1198,8 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         cursor = multiLegPriceMethod.encode(data, cursor);
         cursor = minCrossQty.encode(data, cursor);
         cursor = deprecatedUnderlyingsGroups.encode(data, cursor);
-        cursor = deprecatedLegsGroups.encode(data, cursor);
-        cursor = deprecatedInstrAttribsGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
+        cursor = instrAttribsGroups.encode(data, cursor);
         cursor = securityDesc.encode(data, cursor);
         return cursor;
     }
@@ -1219,8 +1219,8 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         maturityMonthYear.clear();
         contractSettlMonth.clear();
         deprecatedUnderlyingsGroups.clear();
-        deprecatedLegsGroups.clear();
-        deprecatedInstrAttribsGroups.clear();
+        legsGroups.clear();
+        instrAttribsGroups.clear();
         securityDesc.clear();
         this.buffer = null;
         this.decoded = false;
@@ -1244,10 +1244,10 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         if (!deprecatedUnderlyingsGroups.isRecognized()) {
             return false;
         }
-        if (!deprecatedLegsGroups.isRecognized()) {
+        if (!legsGroups.isRecognized()) {
             return false;
         }
-        return deprecatedInstrAttribsGroups.isRecognized();
+        return instrAttribsGroups.isRecognized();
     }
 
     @Override
@@ -1263,10 +1263,10 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         if (!deprecatedUnderlyingsGroups.isValid()) {
             return false;
         }
-        if (!deprecatedLegsGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
-        if (!deprecatedInstrAttribsGroups.isValid()) {
+        if (!instrAttribsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1448,11 +1448,11 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         if (!deprecatedUnderlyingsGroups.isDecoded()) {
             return deprecatedUnderlyingsGroups.failedAt();
         }
-        if (!deprecatedLegsGroups.isDecoded()) {
-            return deprecatedLegsGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
-        if (!deprecatedInstrAttribsGroups.isDecoded()) {
-            return deprecatedInstrAttribsGroups.failedAt();
+        if (!instrAttribsGroups.isDecoded()) {
+            return instrAttribsGroups.failedAt();
         }
         if (!securityDesc.isDecoded()) {
             return securityDesc.failedAt();
@@ -1533,8 +1533,8 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
             }
         }
         changed.addAll(deprecatedUnderlyingsGroups.diffFields(message.deprecatedUnderlyingsGroups));
-        changed.addAll(deprecatedLegsGroups.diffFields(message.deprecatedLegsGroups));
-        changed.addAll(deprecatedInstrAttribsGroups.diffFields(message.deprecatedInstrAttribsGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
+        changed.addAll(instrAttribsGroups.diffFields(message.instrAttribsGroups));
         return changed;
     }
 
@@ -1571,9 +1571,9 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
             builder.append(", ");
             deprecatedUnderlyingsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            deprecatedLegsGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            deprecatedInstrAttribsGroups.toFormattedString(builder, options);
+            instrAttribsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1586,8 +1586,8 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
             builder.append(System.lineSeparator());
         }
         deprecatedUnderlyingsGroups.toFormattedString(builder, nested);
-        deprecatedLegsGroups.toFormattedString(builder, nested);
-        deprecatedInstrAttribsGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
+        instrAttribsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1603,11 +1603,11 @@ public final class DeprecatedSecurityDefinitionMessage implements Message {
         if (!(other instanceof DeprecatedSecurityDefinitionMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && deprecatedUnderlyingsGroups.equals(message.deprecatedUnderlyingsGroups) && deprecatedLegsGroups.equals(message.deprecatedLegsGroups) && deprecatedInstrAttribsGroups.equals(message.deprecatedInstrAttribsGroups);
+        return fields.equals(message.fields) && deprecatedUnderlyingsGroups.equals(message.deprecatedUnderlyingsGroups) && legsGroups.equals(message.legsGroups) && instrAttribsGroups.equals(message.instrAttribsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, deprecatedUnderlyingsGroups, deprecatedLegsGroups, deprecatedInstrAttribsGroups);
+        return Objects.hash(fields, deprecatedUnderlyingsGroups, legsGroups, instrAttribsGroups);
     }
 }

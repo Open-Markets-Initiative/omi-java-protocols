@@ -33,11 +33,6 @@ public enum MessageType {
     SHORT_SALE_PRICE_TEST_STATUS_MESSAGE('P'),
 
     /**
-     * The Security Event Message is used to indicate events that apply to a security
-     */
-    SECURITY_EVENT_MESSAGE('E'),
-
-    /**
      * Tops broadcasts a real-time Quote Update Message each time IEX's best bid or offer quotation is updated during the trading day
      */
     QUOTE_UPDATE_MESSAGE('Q'),

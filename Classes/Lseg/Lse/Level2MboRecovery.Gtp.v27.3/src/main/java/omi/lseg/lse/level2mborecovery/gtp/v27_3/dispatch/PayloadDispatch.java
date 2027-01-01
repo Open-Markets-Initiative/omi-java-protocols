@@ -5,15 +5,15 @@ import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.AddOrderMbo
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.AddOrderShortMboMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.InstrumentDirectoryExtendedMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.InstrumentStatusMessage;
-import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.LoginRequestMessage;
-import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.LoginResponseMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.OrderBookClearMessage;
-import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.RecoveryRequestMessage;
-import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.RecoveryResponseMessage;
-import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.SystemEventMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.application.TradeMessage;
+import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.session.LoginRequestMessage;
+import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.session.LoginResponseMessage;
+import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.session.RecoveryRequestMessage;
+import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.session.RecoveryResponseMessage;
+import omi.lseg.lse.level2mborecovery.gtp.v27_3.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.lse.level2mborecovery.gtp.v27_3.types.Message;
 
 /**

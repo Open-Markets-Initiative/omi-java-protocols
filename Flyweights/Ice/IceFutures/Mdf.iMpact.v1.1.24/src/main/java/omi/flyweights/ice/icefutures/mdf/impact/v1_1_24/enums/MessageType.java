@@ -58,7 +58,7 @@ public enum MessageType {
     OPEN_PRICE_MESSAGE('N'),
 
     /**
-     * Close Price Message
+     * Currently IFLX, IFLL and IFLO supports a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.
      */
     CLOSE_PRICE_MESSAGE('c'),
 
@@ -73,12 +73,12 @@ public enum MessageType {
     MARKER_INDEX_PRICES('z'),
 
     /**
-     * End of Day Market Summary Message
+     * The message is streamed to client when market is closed and settlement price is available for the current trading day. This message is supported for both options and non-options markets.
      */
     END_OF_DAY_MARKET_SUMMARY_MESSAGE('u'),
 
     /**
-     * End of Day Market Summary Message
+     * Market Event Message
      */
     MARKET_EVENT_MESSAGE('f'),
 
@@ -138,7 +138,7 @@ public enum MessageType {
     FIXING_TRANSITION_MESSAGE('3'),
 
     /**
-     * This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.
+     * This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.
      */
     FIXING_LOCKDOWN_MESSAGE('4'),
 
@@ -188,7 +188,7 @@ public enum MessageType {
     OPTION_SETTLEMENT_PRICE_MESSAGE('w'),
 
     /**
-     * Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.
+     * Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub).
      */
     OLD_STYLE_OPTIONS_TRADE_AND_MARKET_STATS_MESSAGE('W');
 

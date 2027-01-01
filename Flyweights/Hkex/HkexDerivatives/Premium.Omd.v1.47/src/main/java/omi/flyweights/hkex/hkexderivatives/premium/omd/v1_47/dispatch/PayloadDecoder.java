@@ -13,6 +13,8 @@ import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.applicatio
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.QuoteRequest;
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.RefreshComplete;
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.SequenceReset;
+import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.SeriesDefinitionBaseMessage;
+import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.SeriesDefinitionExtendedMessage;
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.SeriesStatisticsMessage;
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.SeriesStatusMessage;
 import omi.flyweights.hkex.hkexderivatives.premium.omd.v1_47.messages.application.TradeAmendmentMessage;
@@ -45,6 +47,10 @@ public final class PayloadDecoder {
     private final CommodityDefinitionMessage commodityDefinitionMessage = new CommodityDefinitionMessage();
 
     private final ClassDefinitionMessage classDefinitionMessage = new ClassDefinitionMessage();
+
+    private final SeriesDefinitionBaseMessage seriesDefinitionBaseMessage = new SeriesDefinitionBaseMessage();
+
+    private final SeriesDefinitionExtendedMessage seriesDefinitionExtendedMessage = new SeriesDefinitionExtendedMessage();
 
     private final CombinationDefinitionMessage combinationDefinitionMessage = new CombinationDefinitionMessage();
 
@@ -114,6 +120,14 @@ public final class PayloadDecoder {
         if (msgType == 302L) {
             classDefinitionMessage.wrap(buffer, offset, end);
             return classDefinitionMessage;
+        }
+        if (msgType == 303L) {
+            seriesDefinitionBaseMessage.wrap(buffer, offset, end);
+            return seriesDefinitionBaseMessage;
+        }
+        if (msgType == 304L) {
+            seriesDefinitionExtendedMessage.wrap(buffer, offset, end);
+            return seriesDefinitionExtendedMessage;
         }
         if (msgType == 305L) {
             combinationDefinitionMessage.wrap(buffer, offset, end);

@@ -5,6 +5,7 @@ import omi.flyweights.nasdaq.iseoptions.cti.itch.v3_0.enums.LegSide;
 import omi.flyweights.nasdaq.iseoptions.cti.itch.v3_0.types.Codec;
 import omi.flyweights.nasdaq.iseoptions.cti.itch.v3_0.types.Flyweight;
 import omi.flyweights.nasdaq.iseoptions.cti.itch.v3_0.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Strategy Legs.
@@ -77,6 +78,28 @@ public final class StrategyLegsEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Option id for this leg (matches with id in the options directory message). Zero for stock leg.
      *
      * @return the value
@@ -94,6 +117,18 @@ public final class StrategyLegsEntry extends Flyweight {
      */
     public TextView legSecuritySymbol() {
         return legSecuritySymbolView.wrap(buffer, offset + LEG_SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Option root symbol. Blank for a stock leg (use underlying symbol instead).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long legSecuritySymbolRaw() {
+        return Codec.getLongBE(buffer, offset + LEG_SECURITY_SYMBOL_OFFSET);
     }
 
     /**

@@ -145,6 +145,18 @@ public final class CancelledTradeMessage extends Flyweight implements Message {
         return offMarketTradeTypeView.wrap(buffer, offset + OFF_MARKET_TRADE_TYPE_OFFSET);
     }
 
+    /**
+     * Only for off market trade. The first character is ‘ ‘ when it is a regular trade. One or two null characters (‘\0’) will be appended to the end of this field when applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long offMarketTradeTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + OFF_MARKET_TRADE_TYPE_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

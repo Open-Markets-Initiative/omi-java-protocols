@@ -404,7 +404,7 @@ public final class MassQuoteAck implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.ofNullable(sendingTimeEpoch.value());
+        return Optional.ofNullable(requestTime.value());
     }
 
     @Override

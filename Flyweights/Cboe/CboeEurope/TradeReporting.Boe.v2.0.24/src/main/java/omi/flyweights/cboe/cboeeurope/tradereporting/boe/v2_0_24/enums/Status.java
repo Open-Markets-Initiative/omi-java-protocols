@@ -15,7 +15,7 @@ public enum Status {
     /**
      * Cancelled in response to a QuoteCancel message
      */
-    CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL('1');
+    CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL_MESSAGE('1');
 
     private static final Status[] BY_WIRE = new Status[256];
 

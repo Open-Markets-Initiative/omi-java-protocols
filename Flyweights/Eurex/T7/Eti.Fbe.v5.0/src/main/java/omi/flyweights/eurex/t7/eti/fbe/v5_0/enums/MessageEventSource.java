@@ -10,12 +10,12 @@ public enum MessageEventSource {
     /**
      * Broadcast to initiator
      */
-    BROADCASTTO_INITIATOR('I'),
+    BROADCAST_TO_INITIATOR('I'),
 
     /**
      * Broadcast to approver
      */
-    BROADCASTTO_APPROVER('A');
+    BROADCAST_TO_APPROVER('A');
 
     private static final MessageEventSource[] BY_WIRE = new MessageEventSource[256];
 

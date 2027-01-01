@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.messages.application;
 
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.Codec;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.Flyweight;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.Message;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_8.types.TextView;
@@ -70,6 +71,18 @@ public final class LogonMessage extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * Username, assigned by Cboe
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**

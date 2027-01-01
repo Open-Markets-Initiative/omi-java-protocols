@@ -82,7 +82,7 @@ public enum StatsUpdateType {
     /**
      * On_and_Off_Book_Cumul_Qty
      */
-    ONAND_OFF_BOOK_CUMUL_QTY((short) 23, "On_and_Off_Book_Cumul_Qty"),
+    ON_AND_OFF_BOOK_CUMUL_QTY((short) 23, "On_and_Off_Book_Cumul_Qty"),
 
     /**
      * Lifetime_Contract_High
@@ -143,7 +143,7 @@ public enum StatsUpdateType {
             case 19 -> Optional.of(OFF_BOOK_CUMUL_QTY);
             case 21 -> Optional.of(ON_BOOK_AUCTION_CUMUL_QTY);
             case 22 -> Optional.of(ON_BOOK_CONTINUOUS_CUMUL_QTY);
-            case 23 -> Optional.of(ONAND_OFF_BOOK_CUMUL_QTY);
+            case 23 -> Optional.of(ON_AND_OFF_BOOK_CUMUL_QTY);
             case 24 -> Optional.of(LIFETIME_CONTRACT_HIGH);
             case 25 -> Optional.of(LIFETIME_CONTRACT_LOW);
             default -> Optional.empty();

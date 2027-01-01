@@ -6,7 +6,7 @@ import omi.memx.memxoptions.memo.sbe.v1_9.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_9.types.PrintOptions;
 
 /**
- * Identifies class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - 'D' for Proprietary/Custom Code
+ * Class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - 'D' for Proprietary/Custom Code
  *
  * <p>A single ASCII character stored as one byte.</p>
  */

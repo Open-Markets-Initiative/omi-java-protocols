@@ -1,5 +1,6 @@
 package omi.flyweights.gpw.bondspot.bonds.xdp.v6_8.dispatch;
 
+import omi.flyweights.gpw.bondspot.bonds.xdp.v6_8.messages.application.InterestForSettlementDayMessage;
 import omi.flyweights.gpw.bondspot.bonds.xdp.v6_8.messages.application.YieldToMaturityMessage;
 import omi.flyweights.gpw.bondspot.bonds.xdp.v6_8.types.Message;
 import org.agrona.DirectBuffer;
@@ -11,6 +12,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final InterestForSettlementDayMessage interestForSettlementDayMessage = new InterestForSettlementDayMessage();
 
     private final YieldToMaturityMessage yieldToMaturityMessage = new YieldToMaturityMessage();
 
@@ -31,6 +34,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.gpw.bondspot.bonds.xdp.v6_8.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 602L) {
+            interestForSettlementDayMessage.wrap(buffer, offset, end);
+            return interestForSettlementDayMessage;
+        }
         if (messageType == 603L) {
             yieldToMaturityMessage.wrap(buffer, offset, end);
             return yieldToMaturityMessage;

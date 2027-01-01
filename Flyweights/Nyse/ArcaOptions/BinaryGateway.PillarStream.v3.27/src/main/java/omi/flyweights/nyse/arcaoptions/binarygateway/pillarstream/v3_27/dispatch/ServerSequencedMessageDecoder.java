@@ -11,6 +11,7 @@ import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.OrderSingleComplexModifyCancelRequestAcknowledgmentAndUroutMessage;
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.RiskControlAcknowledgementMessage;
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.RiskControlAlertMessage;
+import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.SeriesReferenceDataMessage;
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.SessionConfigurationAcknowledgementMessage;
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.TradeBustCorrectMessage;
 import omi.flyweights.nyse.arcaoptions.binarygateway.pillarstream.v3_27.messages.application.UnderlyingSymbolReferenceDataMessage;
@@ -26,6 +27,8 @@ import org.agrona.DirectBuffer;
 public final class ServerSequencedMessageDecoder {
 
     private final UnderlyingSymbolReferenceDataMessage underlyingSymbolReferenceDataMessage = new UnderlyingSymbolReferenceDataMessage();
+
+    private final SeriesReferenceDataMessage seriesReferenceDataMessage = new SeriesReferenceDataMessage();
 
     private final MinimumPriceVariantClassReferenceDataMessage minimumPriceVariantClassReferenceDataMessage = new MinimumPriceVariantClassReferenceDataMessage();
 
@@ -73,6 +76,10 @@ public final class ServerSequencedMessageDecoder {
         if (seqMsgType == 563L) {
             underlyingSymbolReferenceDataMessage.wrap(buffer, offset, end);
             return underlyingSymbolReferenceDataMessage;
+        }
+        if (seqMsgType == 564L) {
+            seriesReferenceDataMessage.wrap(buffer, offset, end);
+            return seriesReferenceDataMessage;
         }
         if (seqMsgType == 560L) {
             minimumPriceVariantClassReferenceDataMessage.wrap(buffer, offset, end);

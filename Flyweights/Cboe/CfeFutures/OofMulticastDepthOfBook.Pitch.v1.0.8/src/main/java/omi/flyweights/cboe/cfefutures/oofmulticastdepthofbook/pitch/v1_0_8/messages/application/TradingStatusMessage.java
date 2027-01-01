@@ -92,6 +92,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Six character, base 62.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Reserved
      *
      * @return the value
@@ -124,7 +136,7 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      * @return the value
      */
     public int reserved3() {
-        return (int) Codec.getUnsignedLE(buffer, offset + RESERVED_3_OFFSET, 3);
+        return (int) Codec.getUnsigned3LE(buffer, offset + RESERVED_3_OFFSET);
     }
 
     @Override

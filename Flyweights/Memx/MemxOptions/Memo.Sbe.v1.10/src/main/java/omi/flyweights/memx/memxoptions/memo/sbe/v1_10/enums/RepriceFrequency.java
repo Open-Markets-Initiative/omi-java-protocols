@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_10.enums;
 
 /**
- * Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If this tag is not sent then the order will not be repriced.
+ * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

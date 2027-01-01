@@ -77,7 +77,7 @@ public final class BrokenTradeOrderExecutedMessage extends Flyweight implements 
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**

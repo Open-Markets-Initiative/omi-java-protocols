@@ -12,17 +12,17 @@ public enum TradingCapacity {
     /**
      * Dealing_on_own_account
      */
-    DEALINGONOWNACCOUNT((short) 1, "Dealing_on_own_account"),
+    DEALING_ON_OWN_ACCOUNT((short) 1, "Dealing_on_own_account"),
 
     /**
      * Matched_principal
      */
-    MATCHEDPRINCIPAL((short) 2, "Matched_principal"),
+    MATCHED_PRINCIPAL((short) 2, "Matched_principal"),
 
     /**
      * Any_other_capacity
      */
-    ANYOTHERCAPACITY((short) 3, "Any_other_capacity");
+    ANY_OTHER_CAPACITY((short) 3, "Any_other_capacity");
 
     private final short wire;
 
@@ -59,9 +59,9 @@ public enum TradingCapacity {
      */
     public static Optional<TradingCapacity> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(DEALINGONOWNACCOUNT);
-            case 2 -> Optional.of(MATCHEDPRINCIPAL);
-            case 3 -> Optional.of(ANYOTHERCAPACITY);
+            case 1 -> Optional.of(DEALING_ON_OWN_ACCOUNT);
+            case 2 -> Optional.of(MATCHED_PRINCIPAL);
+            case 3 -> Optional.of(ANY_OTHER_CAPACITY);
             default -> Optional.empty();
         };
     }

@@ -176,6 +176,18 @@ public final class OptionTradeCancelMessage extends Flyweight implements Message
     }
 
     /**
+     * Unique Identifier to link all trades resulting from a Complex Order match
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long matchNumberRaw() {
+        return Codec.getLongBE(buffer, offset + MATCH_NUMBER_OFFSET);
+    }
+
+    /**
      * Used with ProductId to uniquely identify trades which results from an Auction (PIP, Solicitation, Facilitation)
      *
      * @return the value

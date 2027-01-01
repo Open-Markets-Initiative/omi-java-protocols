@@ -17,7 +17,7 @@ public enum TradeType {
     /**
      * Large_in_Scale_LiS_Trade
      */
-    LARGEIN_SCALE_LI_S_TRADE((short) 2, "Large_in_Scale_LiS_Trade"),
+    LARGE_IN_SCALE_LIS_TRADE((short) 2, "Large_in_Scale_LiS_Trade"),
 
     /**
      * Basis_Trade
@@ -27,7 +27,7 @@ public enum TradeType {
     /**
      * Large_in_Scale_LiS_Package_Trade
      */
-    LARGEIN_SCALE_LI_S_PACKAGE_TRADE((short) 4, "Large_in_Scale_LiS_Package_Trade"),
+    LARGE_IN_SCALE_LIS_PACKAGE_TRADE((short) 4, "Large_in_Scale_LiS_Package_Trade"),
 
     /**
      * Guaranteed_Cross_Trade
@@ -47,12 +47,12 @@ public enum TradeType {
     /**
      * Exchange_for_Swap_Trade
      */
-    EXCHANGEFOR_SWAP_TRADE((short) 9, "Exchange_for_Swap_Trade"),
+    EXCHANGE_FOR_SWAP_TRADE((short) 9, "Exchange_for_Swap_Trade"),
 
     /**
      * Exchange_for_Physical_Trade_Cash_Leg
      */
-    EXCHANGEFOR_PHYSICAL_TRADE_CASH_LEG((short) 10, "Exchange_for_Physical_Trade_Cash_Leg"),
+    EXCHANGE_FOR_PHYSICAL_TRADE_CASH_LEG((short) 10, "Exchange_for_Physical_Trade_Cash_Leg"),
 
     /**
      * Strategy_Leg_Conventional_Trade
@@ -62,7 +62,7 @@ public enum TradeType {
     /**
      * Strategy_Leg_Large_in_Scale_LiS_Trade
      */
-    STRATEGY_LEG_LARGEIN_SCALE_LI_S_TRADE((short) 12, "Strategy_Leg_Large_in_Scale_LiS_Trade"),
+    STRATEGY_LEG_LARGE_IN_SCALE_LIS_TRADE((short) 12, "Strategy_Leg_Large_in_Scale_LiS_Trade"),
 
     /**
      * Strategy_Leg_Basis_Trade
@@ -112,7 +112,7 @@ public enum TradeType {
     /**
      * Out_of_Market_Trade
      */
-    OUTOF_MARKET_TRADE((short) 25, "Out_of_Market_Trade"),
+    OUT_OF_MARKET_TRADE((short) 25, "Out_of_Market_Trade"),
 
     /**
      * Delta_Neutral_Trade_Underlying_Cash_Leg
@@ -137,12 +137,12 @@ public enum TradeType {
     /**
      * Request_for_Cross_Trade
      */
-    REQUESTFOR_CROSS_TRADE((short) 30, "Request_for_Cross_Trade"),
+    REQUEST_FOR_CROSS_TRADE((short) 30, "Request_for_Cross_Trade"),
 
     /**
      * Request_for_cross_strategy_Leg_Trade
      */
-    REQUESTFORCROSSSTRATEGY_LEG_TRADE((short) 31, "Request_for_cross_strategy_Leg_Trade"),
+    REQUEST_FOR_CROSS_STRATEGY_LEG_TRADE((short) 31, "Request_for_cross_strategy_Leg_Trade"),
 
     /**
      * Trade_Publication
@@ -167,42 +167,42 @@ public enum TradeType {
     /**
      * ETF_MTF_NAV_Trade_price_in_bp
      */
-    ETFMTFNAV_TRADEPRICEINBP((short) 37, "ETF_MTF_NAV_Trade_price_in_bp"),
+    ETF_MTF_NAV_TRADE_PRICE_IN_BP((short) 37, "ETF_MTF_NAV_Trade_price_in_bp"),
 
     /**
      * ETF_MTF_NAV_Dark_Trade_price_in_bp
      */
-    ETFMTFNAV_DARK_TRADEPRICEINBP((short) 38, "ETF_MTF_NAV_Dark_Trade_price_in_bp"),
+    ETF_MTF_NAV_DARK_TRADE_PRICE_IN_BP((short) 38, "ETF_MTF_NAV_Dark_Trade_price_in_bp"),
 
     /**
      * Guaranteed_Cross_Negotiated_deal_NLIQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_NLIQ((short) 39, "Guaranteed_Cross_Negotiated_deal_NLIQ"),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_NLIQ((short) 39, "Guaranteed_Cross_Negotiated_deal_NLIQ"),
 
     /**
      * Guaranteed_Cross_Negotiated_deal_OILQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_OILQ((short) 40, "Guaranteed_Cross_Negotiated_deal_OILQ"),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_OILQ((short) 40, "Guaranteed_Cross_Negotiated_deal_OILQ"),
 
     /**
      * Large_in_Scale_Trade
      */
-    LARGEIN_SCALE_TRADE((short) 41, "Large_in_Scale_Trade"),
+    LARGE_IN_SCALE_TRADE((short) 41, "Large_in_Scale_Trade"),
 
     /**
      * Large_in_Scale_Trade_in_basis_points
      */
-    LARGEIN_SCALE_TRADEINBASISPOINTS((short) 42, "Large_in_Scale_Trade_in_basis_points"),
+    LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 42, "Large_in_Scale_Trade_in_basis_points"),
 
     /**
      * Large_in_Scale_Package_Trade_in_basis_points
      */
-    LARGEIN_SCALE_PACKAGE_TRADEINBASISPOINTS((short) 43, "Large_in_Scale_Package_Trade_in_basis_points"),
+    LARGE_IN_SCALE_PACKAGE_TRADE_IN_BASIS_POINTS((short) 43, "Large_in_Scale_Package_Trade_in_basis_points"),
 
     /**
      * Strategy_Leg_Large_in_Scale_Trade_in_basis_points
      */
-    STRATEGY_LEG_LARGEIN_SCALE_TRADEINBASISPOINTS((short) 44, "Strategy_Leg_Large_in_Scale_Trade_in_basis_points"),
+    STRATEGY_LEG_LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 44, "Strategy_Leg_Large_in_Scale_Trade_in_basis_points"),
 
     /**
      * Trade_Reversal
@@ -212,17 +212,17 @@ public enum TradeType {
     /**
      * Conventional_Trade___Provisional_price
      */
-    CONVENTIONAL_TRADE_PROVISIONALPRICE((short) 100, "Conventional_Trade___Provisional_price"),
+    CONVENTIONAL_TRADE_PROVISIONAL_PRICE((short) 100, "Conventional_Trade___Provisional_price"),
 
     /**
      * Large_in_Scale__LiS__Trade___Provisional_price
      */
-    LARGEIN_SCALE_LI_S_TRADE_PROVISIONALPRICE((short) 101, "Large_in_Scale__LiS__Trade___Provisional_price"),
+    LARGE_IN_SCALE_LIS_TRADE_PROVISIONAL_PRICE((short) 101, "Large_in_Scale__LiS__Trade___Provisional_price"),
 
     /**
      * Large_in_Scale__LiS__Package_Trade___Provisional_price
      */
-    LARGEIN_SCALE_LI_S_PACKAGE_TRADE_PROVISIONALPRICE((short) 102, "Large_in_Scale__LiS__Package_Trade___Provisional_price");
+    LARGE_IN_SCALE_LIS_PACKAGE_TRADE_PROVISIONAL_PRICE((short) 102, "Large_in_Scale__LiS__Package_Trade___Provisional_price");
 
     private final short wire;
 
@@ -260,16 +260,16 @@ public enum TradeType {
     public static Optional<TradeType> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(CONVENTIONAL_TRADE);
-            case 2 -> Optional.of(LARGEIN_SCALE_LI_S_TRADE);
+            case 2 -> Optional.of(LARGE_IN_SCALE_LIS_TRADE);
             case 3 -> Optional.of(BASIS_TRADE);
-            case 4 -> Optional.of(LARGEIN_SCALE_LI_S_PACKAGE_TRADE);
+            case 4 -> Optional.of(LARGE_IN_SCALE_LIS_PACKAGE_TRADE);
             case 5 -> Optional.of(GUARANTEED_CROSS_TRADE);
             case 6 -> Optional.of(AGAINST_ACTUAL_TRADE);
             case 7 -> Optional.of(ASSET_ALLOCATION_TRADE);
-            case 9 -> Optional.of(EXCHANGEFOR_SWAP_TRADE);
-            case 10 -> Optional.of(EXCHANGEFOR_PHYSICAL_TRADE_CASH_LEG);
+            case 9 -> Optional.of(EXCHANGE_FOR_SWAP_TRADE);
+            case 10 -> Optional.of(EXCHANGE_FOR_PHYSICAL_TRADE_CASH_LEG);
             case 11 -> Optional.of(STRATEGY_LEG_CONVENTIONAL_TRADE);
-            case 12 -> Optional.of(STRATEGY_LEG_LARGEIN_SCALE_LI_S_TRADE);
+            case 12 -> Optional.of(STRATEGY_LEG_LARGE_IN_SCALE_LIS_TRADE);
             case 13 -> Optional.of(STRATEGY_LEG_BASIS_TRADE);
             case 14 -> Optional.of(STRATEGY_LEG_GUARANTEED_CROSS_TRADE);
             case 15 -> Optional.of(STRATEGY_LEG_AGAINST_ACTUAL_TRADE);
@@ -279,29 +279,29 @@ public enum TradeType {
             case 20 -> Optional.of(BO_B_TRADE);
             case 22 -> Optional.of(ATOM_X_TRADE);
             case 24 -> Optional.of(TRADE_CANCELLATION);
-            case 25 -> Optional.of(OUTOF_MARKET_TRADE);
+            case 25 -> Optional.of(OUT_OF_MARKET_TRADE);
             case 26 -> Optional.of(DELTA_NEUTRAL_TRADE_UNDERLYING_CASH_LEG);
             case 27 -> Optional.of(MARKET_VWAP_OPERATION_TRADE);
             case 28 -> Optional.of(EURONEXT_FUND_SERVICE_TRADE);
             case 29 -> Optional.of(SECONDARY_LISTING_TRADE);
-            case 30 -> Optional.of(REQUESTFOR_CROSS_TRADE);
-            case 31 -> Optional.of(REQUESTFORCROSSSTRATEGY_LEG_TRADE);
+            case 30 -> Optional.of(REQUEST_FOR_CROSS_TRADE);
+            case 31 -> Optional.of(REQUEST_FOR_CROSS_STRATEGY_LEG_TRADE);
             case 32 -> Optional.of(TRADE_PUBLICATION);
             case 33 -> Optional.of(DARK_TRADE);
             case 34 -> Optional.of(DELTA_NEUTRAL_TRADE_UNDERLYING_FUTURE_LEG);
             case 36 -> Optional.of(TOTAL_TRADED_VOLUME);
-            case 37 -> Optional.of(ETFMTFNAV_TRADEPRICEINBP);
-            case 38 -> Optional.of(ETFMTFNAV_DARK_TRADEPRICEINBP);
-            case 39 -> Optional.of(GUARANTEED_CROSS_NEGOTIATEDDEAL_NLIQ);
-            case 40 -> Optional.of(GUARANTEED_CROSS_NEGOTIATEDDEAL_OILQ);
-            case 41 -> Optional.of(LARGEIN_SCALE_TRADE);
-            case 42 -> Optional.of(LARGEIN_SCALE_TRADEINBASISPOINTS);
-            case 43 -> Optional.of(LARGEIN_SCALE_PACKAGE_TRADEINBASISPOINTS);
-            case 44 -> Optional.of(STRATEGY_LEG_LARGEIN_SCALE_TRADEINBASISPOINTS);
+            case 37 -> Optional.of(ETF_MTF_NAV_TRADE_PRICE_IN_BP);
+            case 38 -> Optional.of(ETF_MTF_NAV_DARK_TRADE_PRICE_IN_BP);
+            case 39 -> Optional.of(GUARANTEED_CROSS_NEGOTIATED_DEAL_NLIQ);
+            case 40 -> Optional.of(GUARANTEED_CROSS_NEGOTIATED_DEAL_OILQ);
+            case 41 -> Optional.of(LARGE_IN_SCALE_TRADE);
+            case 42 -> Optional.of(LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS);
+            case 43 -> Optional.of(LARGE_IN_SCALE_PACKAGE_TRADE_IN_BASIS_POINTS);
+            case 44 -> Optional.of(STRATEGY_LEG_LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS);
             case 45 -> Optional.of(TRADE_REVERSAL);
-            case 100 -> Optional.of(CONVENTIONAL_TRADE_PROVISIONALPRICE);
-            case 101 -> Optional.of(LARGEIN_SCALE_LI_S_TRADE_PROVISIONALPRICE);
-            case 102 -> Optional.of(LARGEIN_SCALE_LI_S_PACKAGE_TRADE_PROVISIONALPRICE);
+            case 100 -> Optional.of(CONVENTIONAL_TRADE_PROVISIONAL_PRICE);
+            case 101 -> Optional.of(LARGE_IN_SCALE_LIS_TRADE_PROVISIONAL_PRICE);
+            case 102 -> Optional.of(LARGE_IN_SCALE_LIS_PACKAGE_TRADE_PROVISIONAL_PRICE);
             default -> Optional.empty();
         };
     }

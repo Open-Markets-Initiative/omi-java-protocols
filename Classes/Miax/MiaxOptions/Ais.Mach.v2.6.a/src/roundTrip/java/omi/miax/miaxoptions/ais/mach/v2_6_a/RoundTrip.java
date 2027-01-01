@@ -15,6 +15,16 @@ import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.application.SystemTimeMessa
 import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.application.TheoreticalSettlementPriceNotificationMessage;
 import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.application.TheoreticalSettlementReferencePriceNotificationMessage;
 import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.application.UnderlyingTradingStatusNotificationMessage;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.ClientHeartbeat;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.GoodbyePacket;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.LoginRequest;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.LoginResponse;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.LogoutRequest;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.RetransmissionRequest;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.ServerHeartbeat;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.SesmEndOfSession;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.SynchronizationComplete;
+import omi.miax.miaxoptions.ais.mach.v2_6_a.messages.session.TestPacket;
 import omi.miax.miaxoptions.ais.mach.v2_6_a.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -30,14 +40,24 @@ public final class RoundTrip {
         check(ComplexLiquiditySeekingEventNotificationMessage::new);
         checkGrouped(ComplexStrategyDefinitionUpdateMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(EndOfRefreshNotificationMessage::new);
+        checkGrouped(GoodbyePacket::new, RoundTrip::wire1, true, false, false, 1, 0);
+        check(LoginRequest::new);
+        check(LoginResponse::new);
+        checkGrouped(LogoutRequest::new, RoundTrip::wire2, true, false, false, 1, 0);
         check(RefreshRequestMessage::new);
+        check(RetransmissionRequest::new);
         check(SimpleLiquiditySeekingEventNotificationMessage::new);
         check(SimpleSeriesUpdateMessage::new);
         check(SystemStateMessage::new);
         check(SystemTimeMessage::new);
+        checkGrouped(TestPacket::new, RoundTrip::wire3, true, false, false, 1, 0);
         check(TheoreticalSettlementPriceNotificationMessage::new);
         check(TheoreticalSettlementReferencePriceNotificationMessage::new);
         check(UnderlyingTradingStatusNotificationMessage::new);
+        check(SynchronizationComplete::new);
+        check(SesmEndOfSession::new);
+        check(ServerHeartbeat::new);
+        check(ClientHeartbeat::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -152,6 +172,26 @@ public final class RoundTrip {
             random(wire, random, 1);
             random(wire, random, 8);
         }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire2(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire3(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, entries);
         return wire.toByteArray();
     }
 

@@ -99,6 +99,18 @@ public final class StockDirectoryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the security symbol for the issue in NASDAQ Single Book. Refer to Appendix NASDAQ Single Book stock symbol convention information.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Indicates Listing market or listing market tier for the issue
      *
      * @return the value, or null when the protocol declares none for {@link #marketCategoryRaw()}

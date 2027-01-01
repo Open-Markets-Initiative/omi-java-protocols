@@ -22,7 +22,7 @@ public enum EfficientMmtBenchmarkIndicator {
     /**
      * No_Benchmark_or_Reference_Price_Trade
      */
-    NO_BENCHMARKOR_REFERENCE_PRICE_TRADE('-', "No_Benchmark_or_Reference_Price_Trade"),
+    NO_BENCHMARK_OR_REFERENCE_PRICE_TRADE('-', "No_Benchmark_or_Reference_Price_Trade"),
 
     /**
      * efficientMMTBenchmarkIndicator
@@ -66,7 +66,7 @@ public enum EfficientMmtBenchmarkIndicator {
         return switch (wire) {
             case 'B' -> Optional.of(BENC);
             case 'S' -> Optional.of(RFPT);
-            case '-' -> Optional.of(NO_BENCHMARKOR_REFERENCE_PRICE_TRADE);
+            case '-' -> Optional.of(NO_BENCHMARK_OR_REFERENCE_PRICE_TRADE);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

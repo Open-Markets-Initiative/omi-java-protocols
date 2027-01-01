@@ -304,6 +304,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
     }
 
     /**
+     * Exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return (Codec.getIntBE(buffer, offset + EXCHANGE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Indicates whether the Instrument ID has been assigned by the exchange or from an external industry source
      *
      * @return the value, or null when the protocol declares none for {@link #instrumentIdSourceRaw()}
@@ -429,6 +441,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
      */
     public TextView unitOfMeasure() {
         return unitOfMeasureView.wrap(buffer, offset + UNIT_OF_MEASURE_OFFSET);
+    }
+
+    /**
+     * Individual unit of the Deliverable of the Underlying Asset associated with the Futures Contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long unitOfMeasureRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + UNIT_OF_MEASURE_OFFSET);
     }
 
     /**

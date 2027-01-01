@@ -12,10 +12,10 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_1.fields.MmpGroupIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.fields.QuoteIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.fields.ReceiveTimeField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.fields.TimestampField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.MassQuoteResponseMessageAskFillsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.MassQuoteResponseMessageBidFillsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.MassQuoteResponseMessageLegsGroups;
-import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.MassQuoteResponseMessageQuotesGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.AskFillsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.BidFillsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.LegsGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_1.structs.QuoteResponseGroups;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.types.Message;
 import omi.coinbase.deribit.ordersapi.sbe.v1_1.types.PrintOptions;
@@ -70,22 +70,22 @@ public final class MassQuoteResponseMessage implements Message {
     /**
      * quotes Block
      */
-    private final MassQuoteResponseMessageQuotesGroups massQuoteResponseMessageQuotesGroups = new MassQuoteResponseMessageQuotesGroups();
+    private final QuoteResponseGroups quoteResponseGroups = new QuoteResponseGroups();
 
     /**
      * bidFills Block
      */
-    private final MassQuoteResponseMessageBidFillsGroups massQuoteResponseMessageBidFillsGroups = new MassQuoteResponseMessageBidFillsGroups();
+    private final BidFillsGroups bidFillsGroups = new BidFillsGroups();
 
     /**
      * askFills Block
      */
-    private final MassQuoteResponseMessageAskFillsGroups massQuoteResponseMessageAskFillsGroups = new MassQuoteResponseMessageAskFillsGroups();
+    private final AskFillsGroups askFillsGroups = new AskFillsGroups();
 
     /**
      * legs Block
      */
-    private final MassQuoteResponseMessageLegsGroups massQuoteResponseMessageLegsGroups = new MassQuoteResponseMessageLegsGroups();
+    private final LegsGroups legsGroups = new LegsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -153,37 +153,37 @@ public final class MassQuoteResponseMessage implements Message {
     /**
      * quotes Block
      *
-     * @return the MassQuoteResponseMessageQuotesGroups record
+     * @return the QuoteResponseGroups record
      */
-    public MassQuoteResponseMessageQuotesGroups massQuoteResponseMessageQuotesGroups() {
-        return massQuoteResponseMessageQuotesGroups;
+    public QuoteResponseGroups quoteResponseGroups() {
+        return quoteResponseGroups;
     }
 
     /**
      * bidFills Block
      *
-     * @return the MassQuoteResponseMessageBidFillsGroups record
+     * @return the BidFillsGroups record
      */
-    public MassQuoteResponseMessageBidFillsGroups massQuoteResponseMessageBidFillsGroups() {
-        return massQuoteResponseMessageBidFillsGroups;
+    public BidFillsGroups bidFillsGroups() {
+        return bidFillsGroups;
     }
 
     /**
      * askFills Block
      *
-     * @return the MassQuoteResponseMessageAskFillsGroups record
+     * @return the AskFillsGroups record
      */
-    public MassQuoteResponseMessageAskFillsGroups massQuoteResponseMessageAskFillsGroups() {
-        return massQuoteResponseMessageAskFillsGroups;
+    public AskFillsGroups askFillsGroups() {
+        return askFillsGroups;
     }
 
     /**
      * legs Block
      *
-     * @return the MassQuoteResponseMessageLegsGroups record
+     * @return the LegsGroups record
      */
-    public MassQuoteResponseMessageLegsGroups massQuoteResponseMessageLegsGroups() {
-        return massQuoteResponseMessageLegsGroups;
+    public LegsGroups legsGroups() {
+        return legsGroups;
     }
 
     @Override
@@ -193,7 +193,7 @@ public final class MassQuoteResponseMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + massQuoteResponseMessageQuotesGroups.byteLength() - MassQuoteResponseMessageQuotesGroups.MINIMUM_BYTE_LENGTH + massQuoteResponseMessageBidFillsGroups.byteLength() - MassQuoteResponseMessageBidFillsGroups.MINIMUM_BYTE_LENGTH + massQuoteResponseMessageAskFillsGroups.byteLength() - MassQuoteResponseMessageAskFillsGroups.MINIMUM_BYTE_LENGTH + massQuoteResponseMessageLegsGroups.byteLength() - MassQuoteResponseMessageLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + quoteResponseGroups.byteLength() - QuoteResponseGroups.MINIMUM_BYTE_LENGTH + bidFillsGroups.byteLength() - BidFillsGroups.MINIMUM_BYTE_LENGTH + askFillsGroups.byteLength() - AskFillsGroups.MINIMUM_BYTE_LENGTH + legsGroups.byteLength() - LegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -257,31 +257,31 @@ public final class MassQuoteResponseMessage implements Message {
             return false;
         }
         cursor += ReceiveTimeField.BYTE_LENGTH;
-        if (!massQuoteResponseMessageQuotesGroups.parseFrom(data, cursor, end - 12)) {
+        if (!quoteResponseGroups.parseFrom(data, cursor, end - 12)) {
             return false;
         }
-        cursor += massQuoteResponseMessageQuotesGroups.byteLength();
+        cursor += quoteResponseGroups.byteLength();
         if (end - cursor < 12) {
             return false;
         }
-        if (!massQuoteResponseMessageBidFillsGroups.parseFrom(data, cursor, end - 8)) {
+        if (!bidFillsGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += massQuoteResponseMessageBidFillsGroups.byteLength();
+        cursor += bidFillsGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
-        if (!massQuoteResponseMessageAskFillsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!askFillsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += massQuoteResponseMessageAskFillsGroups.byteLength();
+        cursor += askFillsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!massQuoteResponseMessageLegsGroups.parseFrom(data, cursor, end)) {
+        if (!legsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += massQuoteResponseMessageLegsGroups.byteLength();
+        cursor += legsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -296,10 +296,10 @@ public final class MassQuoteResponseMessage implements Message {
         cursor = correlationId.encode(data, cursor);
         cursor = mmpGroupId.encode(data, cursor);
         cursor = receiveTime.encode(data, cursor);
-        cursor = massQuoteResponseMessageQuotesGroups.encode(data, cursor);
-        cursor = massQuoteResponseMessageBidFillsGroups.encode(data, cursor);
-        cursor = massQuoteResponseMessageAskFillsGroups.encode(data, cursor);
-        cursor = massQuoteResponseMessageLegsGroups.encode(data, cursor);
+        cursor = quoteResponseGroups.encode(data, cursor);
+        cursor = bidFillsGroups.encode(data, cursor);
+        cursor = askFillsGroups.encode(data, cursor);
+        cursor = legsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -315,10 +315,10 @@ public final class MassQuoteResponseMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        massQuoteResponseMessageQuotesGroups.clear();
-        massQuoteResponseMessageBidFillsGroups.clear();
-        massQuoteResponseMessageAskFillsGroups.clear();
-        massQuoteResponseMessageLegsGroups.clear();
+        quoteResponseGroups.clear();
+        bidFillsGroups.clear();
+        askFillsGroups.clear();
+        legsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -338,16 +338,16 @@ public final class MassQuoteResponseMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteResponseMessageQuotesGroups.isRecognized()) {
+        if (!quoteResponseGroups.isRecognized()) {
             return false;
         }
-        if (!massQuoteResponseMessageBidFillsGroups.isRecognized()) {
+        if (!bidFillsGroups.isRecognized()) {
             return false;
         }
-        if (!massQuoteResponseMessageAskFillsGroups.isRecognized()) {
+        if (!askFillsGroups.isRecognized()) {
             return false;
         }
-        return massQuoteResponseMessageLegsGroups.isRecognized();
+        return legsGroups.isRecognized();
     }
 
     @Override
@@ -360,16 +360,16 @@ public final class MassQuoteResponseMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteResponseMessageQuotesGroups.isValid()) {
+        if (!quoteResponseGroups.isValid()) {
             return false;
         }
-        if (!massQuoteResponseMessageBidFillsGroups.isValid()) {
+        if (!bidFillsGroups.isValid()) {
             return false;
         }
-        if (!massQuoteResponseMessageAskFillsGroups.isValid()) {
+        if (!askFillsGroups.isValid()) {
             return false;
         }
-        if (!massQuoteResponseMessageLegsGroups.isValid()) {
+        if (!legsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -413,17 +413,17 @@ public final class MassQuoteResponseMessage implements Message {
         if (!receiveTime.isDecoded()) {
             return Optional.of(receiveTime);
         }
-        if (!massQuoteResponseMessageQuotesGroups.isDecoded()) {
-            return massQuoteResponseMessageQuotesGroups.failedAt();
+        if (!quoteResponseGroups.isDecoded()) {
+            return quoteResponseGroups.failedAt();
         }
-        if (!massQuoteResponseMessageBidFillsGroups.isDecoded()) {
-            return massQuoteResponseMessageBidFillsGroups.failedAt();
+        if (!bidFillsGroups.isDecoded()) {
+            return bidFillsGroups.failedAt();
         }
-        if (!massQuoteResponseMessageAskFillsGroups.isDecoded()) {
-            return massQuoteResponseMessageAskFillsGroups.failedAt();
+        if (!askFillsGroups.isDecoded()) {
+            return askFillsGroups.failedAt();
         }
-        if (!massQuoteResponseMessageLegsGroups.isDecoded()) {
-            return massQuoteResponseMessageLegsGroups.failedAt();
+        if (!legsGroups.isDecoded()) {
+            return legsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -457,10 +457,10 @@ public final class MassQuoteResponseMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(massQuoteResponseMessageQuotesGroups.diffFields(message.massQuoteResponseMessageQuotesGroups));
-        changed.addAll(massQuoteResponseMessageBidFillsGroups.diffFields(message.massQuoteResponseMessageBidFillsGroups));
-        changed.addAll(massQuoteResponseMessageAskFillsGroups.diffFields(message.massQuoteResponseMessageAskFillsGroups));
-        changed.addAll(massQuoteResponseMessageLegsGroups.diffFields(message.massQuoteResponseMessageLegsGroups));
+        changed.addAll(quoteResponseGroups.diffFields(message.quoteResponseGroups));
+        changed.addAll(bidFillsGroups.diffFields(message.bidFillsGroups));
+        changed.addAll(askFillsGroups.diffFields(message.askFillsGroups));
+        changed.addAll(legsGroups.diffFields(message.legsGroups));
         return changed;
     }
 
@@ -495,13 +495,13 @@ public final class MassQuoteResponseMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            massQuoteResponseMessageQuotesGroups.toFormattedString(builder, options);
+            quoteResponseGroups.toFormattedString(builder, options);
             builder.append(", ");
-            massQuoteResponseMessageBidFillsGroups.toFormattedString(builder, options);
+            bidFillsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            massQuoteResponseMessageAskFillsGroups.toFormattedString(builder, options);
+            askFillsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            massQuoteResponseMessageLegsGroups.toFormattedString(builder, options);
+            legsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -513,10 +513,10 @@ public final class MassQuoteResponseMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        massQuoteResponseMessageQuotesGroups.toFormattedString(builder, nested);
-        massQuoteResponseMessageBidFillsGroups.toFormattedString(builder, nested);
-        massQuoteResponseMessageAskFillsGroups.toFormattedString(builder, nested);
-        massQuoteResponseMessageLegsGroups.toFormattedString(builder, nested);
+        quoteResponseGroups.toFormattedString(builder, nested);
+        bidFillsGroups.toFormattedString(builder, nested);
+        askFillsGroups.toFormattedString(builder, nested);
+        legsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -532,11 +532,11 @@ public final class MassQuoteResponseMessage implements Message {
         if (!(other instanceof MassQuoteResponseMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && massQuoteResponseMessageQuotesGroups.equals(message.massQuoteResponseMessageQuotesGroups) && massQuoteResponseMessageBidFillsGroups.equals(message.massQuoteResponseMessageBidFillsGroups) && massQuoteResponseMessageAskFillsGroups.equals(message.massQuoteResponseMessageAskFillsGroups) && massQuoteResponseMessageLegsGroups.equals(message.massQuoteResponseMessageLegsGroups);
+        return fields.equals(message.fields) && quoteResponseGroups.equals(message.quoteResponseGroups) && bidFillsGroups.equals(message.bidFillsGroups) && askFillsGroups.equals(message.askFillsGroups) && legsGroups.equals(message.legsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, massQuoteResponseMessageQuotesGroups, massQuoteResponseMessageBidFillsGroups, massQuoteResponseMessageAskFillsGroups, massQuoteResponseMessageLegsGroups);
+        return Objects.hash(fields, quoteResponseGroups, bidFillsGroups, askFillsGroups, legsGroups);
     }
 }

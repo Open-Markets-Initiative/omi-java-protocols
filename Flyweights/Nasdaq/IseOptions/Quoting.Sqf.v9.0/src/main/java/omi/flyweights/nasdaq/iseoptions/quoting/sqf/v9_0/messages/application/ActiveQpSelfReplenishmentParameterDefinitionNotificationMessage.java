@@ -102,6 +102,18 @@ public final class ActiveQpSelfReplenishmentParameterDefinitionNotificationMessa
     }
 
     /**
+     * Participant identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long badgeRaw() {
+        return (Codec.getIntBE(buffer, offset + BADGE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Underlying Stock Symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

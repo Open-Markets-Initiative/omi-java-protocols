@@ -5,10 +5,6 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.BusinessRejectMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.ExecutionReportMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.HeartbeatMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.LogonMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.LogonReplyMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.LogoutMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.NewOrderMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.NewQuoteMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.OrderCancelRejectMessage;
@@ -21,10 +17,14 @@ import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.QuoteRequestRejectMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.QuoteResponseMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.QuoteStatusReportMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.RejectMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.RfqExecutionReportMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.RfqQuoteMessage;
-import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.application.SystemStatusMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.HeartbeatMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.LogonMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.LogonReplyMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.LogoutMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.RejectMessage;
+import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.messages.session.SystemStatusMessage;
 import omi.lseg.millennium.nativetradinggateway.ntgi.v21_2.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

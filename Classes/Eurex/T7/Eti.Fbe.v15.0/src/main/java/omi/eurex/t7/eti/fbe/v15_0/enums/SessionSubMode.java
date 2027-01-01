@@ -12,22 +12,22 @@ public enum SessionSubMode {
     /**
      * Regular Trading Session
      */
-    REGULARTRADINGSESSION((short) 0, "Regular Trading Session"),
+    REGULAR_TRADING_SESSION((short) 0, "Regular Trading Session"),
 
     /**
      * Regular Back Office Session
      */
-    REGULAR_BACK_OFFICESESSION((short) 2, "Regular Back Office Session"),
+    REGULAR_BACK_OFFICE_SESSION((short) 2, "Regular Back Office Session"),
 
     /**
      * Sponsored Access Trading Session
      */
-    SPONSORED_ACCESS_TRADINGSESSION((short) 4, "Sponsored Access Trading Session"),
+    SPONSORED_ACCESS_TRADING_SESSION((short) 4, "Sponsored Access Trading Session"),
 
     /**
      * Sponsored Access Back Office Session
      */
-    SPONSORED_ACCESS_BACK_OFFICESESSION((short) 5, "Sponsored Access Back Office Session"),
+    SPONSORED_ACCESS_BACK_OFFICE_SESSION((short) 5, "Sponsored Access Back Office Session"),
 
     /**
      * No Value
@@ -69,10 +69,10 @@ public enum SessionSubMode {
      */
     public static Optional<SessionSubMode> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(REGULARTRADINGSESSION);
-            case 2 -> Optional.of(REGULAR_BACK_OFFICESESSION);
-            case 4 -> Optional.of(SPONSORED_ACCESS_TRADINGSESSION);
-            case 5 -> Optional.of(SPONSORED_ACCESS_BACK_OFFICESESSION);
+            case 0 -> Optional.of(REGULAR_TRADING_SESSION);
+            case 2 -> Optional.of(REGULAR_BACK_OFFICE_SESSION);
+            case 4 -> Optional.of(SPONSORED_ACCESS_TRADING_SESSION);
+            case 5 -> Optional.of(SPONSORED_ACCESS_BACK_OFFICE_SESSION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

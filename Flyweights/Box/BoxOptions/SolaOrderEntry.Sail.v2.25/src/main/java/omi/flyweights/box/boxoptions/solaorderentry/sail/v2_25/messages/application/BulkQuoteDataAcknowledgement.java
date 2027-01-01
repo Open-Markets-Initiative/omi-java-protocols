@@ -1,5 +1,6 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -71,6 +72,18 @@ public final class BulkQuoteDataAcknowledgement extends Flyweight implements Mes
     }
 
     /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -82,6 +95,18 @@ public final class BulkQuoteDataAcknowledgement extends Flyweight implements Mes
     }
 
     /**
+     * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderIdRaw() {
+        return Codec.getLongBE(buffer, offset + TRADER_ID_OFFSET);
+    }
+
+    /**
      * If entered by Participant Quote ID is validated against the Quote ID received in the KD “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER “Sail Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not validated by the system. An empty Quote ID is defined as follows: All ‘ ‘ (blank) spaces 00000000 On all outbound messages with Quote ID, the Quote ID corresponds to the Quote ID referenced in the KD message.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -90,6 +115,18 @@ public final class BulkQuoteDataAcknowledgement extends Flyweight implements Mes
      */
     public TextView quoteId() {
         return quoteIdView.wrap(buffer, offset + QUOTE_ID_OFFSET);
+    }
+
+    /**
+     * If entered by Participant Quote ID is validated against the Quote ID received in the KD “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER “Sail Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not validated by the system. An empty Quote ID is defined as follows: All ‘ ‘ (blank) spaces 00000000 On all outbound messages with Quote ID, the Quote ID corresponds to the Quote ID referenced in the KD message.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quoteIdRaw() {
+        return Codec.getLongBE(buffer, offset + QUOTE_ID_OFFSET);
     }
 
     @Override

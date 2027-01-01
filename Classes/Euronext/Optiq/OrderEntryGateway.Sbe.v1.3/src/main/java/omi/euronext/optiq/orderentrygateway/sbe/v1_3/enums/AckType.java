@@ -82,7 +82,7 @@ public enum AckType {
     /**
      * Iceberg_Transformed_to_Limit
      */
-    ICEBERG_TRANSFORMEDTO_LIMIT((short) 14, "Iceberg_Transformed_to_Limit"),
+    ICEBERG_TRANSFORMED_TO_LIMIT((short) 14, "Iceberg_Transformed_to_Limit"),
 
     /**
      * Ownership_Request_Ack
@@ -92,7 +92,7 @@ public enum AckType {
     /**
      * VFU_VFC_Triggered_Ack
      */
-    VFUVFC_TRIGGERED_ACK((short) 16, "VFU_VFC_Triggered_Ack"),
+    VFU_VFC_TRIGGERED_ACK((short) 16, "VFU_VFC_Triggered_Ack"),
 
     /**
      * Open_Order_Request_Ack
@@ -148,9 +148,9 @@ public enum AckType {
             case 11 -> Optional.of(RFQ_ACK);
             case 12 -> Optional.of(BID_ONLY_ACK);
             case 13 -> Optional.of(OFFER_ONLY_ACK);
-            case 14 -> Optional.of(ICEBERG_TRANSFORMEDTO_LIMIT);
+            case 14 -> Optional.of(ICEBERG_TRANSFORMED_TO_LIMIT);
             case 15 -> Optional.of(OWNERSHIP_REQUEST_ACK);
-            case 16 -> Optional.of(VFUVFC_TRIGGERED_ACK);
+            case 16 -> Optional.of(VFU_VFC_TRIGGERED_ACK);
             case 17 -> Optional.of(OPEN_ORDER_REQUEST_ACK);
             default -> Optional.empty();
         };

@@ -8,14 +8,14 @@ import omi.iex.iexoptions.marketdata.sbe.v1_04.types.ByteOps;
 import omi.iex.iexoptions.marketdata.sbe.v1_04.types.Message;
 
 /**
- * Walks a Packet: its headers, then each Sbe Message until its bytes run out, selected through {@link PayloadDispatch}.
+ * Walks a Packet: its headers, then each Sequenced Message it counts, selected through {@link PayloadDispatch}.
  */
 public final class PacketDecoder {
 
     /**
      * The fixed length of the headers ahead of the first message.
      */
-    public static final int HEADER_LENGTH = 0;
+    public static final int HEADER_LENGTH = 30;
 
     /**
      * The fixed length of what follows the last message.
@@ -86,12 +86,14 @@ public final class PacketDecoder {
         int position = offset + HEADER_LENGTH;
         int undecoded = 0;
 
-        while (position < limit) {
+        long count = ByteOps.unsigned(data, offset + 29, 1, false);
+
+        for (long index = 0; index < count; index++) {
             if (position + MESSAGE_HEADER_LENGTH > limit) {
                 return new Decoded(messages, undecoded, false, trailing, padding);
             }
 
-            long size = ByteOps.unsigned(data, position + 0, 2, true) - 2;
+            long size = ByteOps.unsigned(data, position + 0, 2, true) + 2;
             if (size < MESSAGE_HEADER_LENGTH || size > limit - position) {
                 return new Decoded(messages, undecoded, false, trailing, padding);
             }

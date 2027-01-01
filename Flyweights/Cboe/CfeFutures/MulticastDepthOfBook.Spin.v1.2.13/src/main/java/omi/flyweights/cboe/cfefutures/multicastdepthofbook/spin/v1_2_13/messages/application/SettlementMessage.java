@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.messages.application;
 
+import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.enums.Issue;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Codec;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Message;
@@ -96,6 +97,18 @@ public final class SettlementMessage extends Flyweight implements Message {
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Current Trade Date
      *
      * @return the value
@@ -116,9 +129,18 @@ public final class SettlementMessage extends Flyweight implements Message {
     /**
      * Issue Values
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #issueRaw()}
      */
-    public char issue() {
+    public Issue issue() {
+        return Issue.get(issueRaw());
+    }
+
+    /**
+     * Issue Values
+     *
+     * @return the value as it was sent
+     */
+    public char issueRaw() {
         return (char) (buffer.getByte(offset + ISSUE_OFFSET) & 0xFF);
     }
 
@@ -129,7 +151,13 @@ public final class SettlementMessage extends Flyweight implements Message {
         builder.append(", symbol=").append(symbol());
         builder.append(", tradeDate=").append(tradeDate());
         builder.append(", settlementPrice=").append(settlementPrice());
-        builder.append(", issue=").append(issue());
+        Issue issue = issue();
+        if (issue == null) {
+            builder.append(", issue=").append(issueRaw());
+        }
+        else {
+            builder.append(", issue=").append(issue.name());
+        }
         return builder.append('}');
     }
 

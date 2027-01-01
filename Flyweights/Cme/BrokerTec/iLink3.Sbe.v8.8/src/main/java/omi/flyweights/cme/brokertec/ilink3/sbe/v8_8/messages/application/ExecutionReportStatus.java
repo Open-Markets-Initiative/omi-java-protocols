@@ -476,6 +476,18 @@ public final class ExecutionReportStatus extends Flyweight implements Message {
     }
 
     /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LOCATION_OFFSET);
+    }
+
+    /**
      * Security ID as defined by CME. For the security ID list, see the security definition messages
      *
      * @return the value
@@ -829,6 +841,18 @@ public final class ExecutionReportStatus extends Flyweight implements Message {
     }
 
     /**
+     * Represents the original sender comp for whom orders or quotes are to be cancelled
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origOrderUserRaw() {
+        return Codec.getLongBE(buffer, offset + ORIG_ORDER_USER_OFFSET);
+    }
+
+    /**
      * Represents the sender comp which initiated the cancellation of orders or quotes for the original sender comp
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -837,6 +861,18 @@ public final class ExecutionReportStatus extends Flyweight implements Message {
      */
     public TextView cancelText() {
         return cancelTextView.wrap(buffer, offset + CANCEL_TEXT_OFFSET);
+    }
+
+    /**
+     * Represents the sender comp which initiated the cancellation of orders or quotes for the original sender comp
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cancelTextRaw() {
+        return Codec.getLongBE(buffer, offset + CANCEL_TEXT_OFFSET);
     }
 
     @Override

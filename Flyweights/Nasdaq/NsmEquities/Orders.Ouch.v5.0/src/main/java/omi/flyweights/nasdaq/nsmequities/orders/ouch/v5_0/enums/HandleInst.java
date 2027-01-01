@@ -8,6 +8,11 @@ package omi.flyweights.nasdaq.nsmequities.orders.ouch.v5_0.enums;
 public enum HandleInst {
 
     /**
+     * no handling instructions
+     */
+    NO_HANDLING_INSTRUCTIONS(' '),
+
+    /**
      * imbalance only (CrossType O and C)
      */
     IMBALANCE_ONLY('I'),

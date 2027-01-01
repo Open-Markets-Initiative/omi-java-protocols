@@ -1,6 +1,7 @@
 package omi.pse.pseequities.news.itch.v2_3.dispatch;
 
 import java.util.Optional;
+import omi.pse.pseequities.news.itch.v2_3.messages.application.NewsItemMessage;
 import omi.pse.pseequities.news.itch.v2_3.messages.application.OrderbookDirectoryMessage;
 import omi.pse.pseequities.news.itch.v2_3.messages.application.SystemEventMessage;
 import omi.pse.pseequities.news.itch.v2_3.messages.application.TimeStampSecondsMessage;
@@ -8,8 +9,6 @@ import omi.pse.pseequities.news.itch.v2_3.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Message Type.
- *
- * <p>Messages it may select that this library does not decode: NewsItemMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -33,6 +32,8 @@ public final class PayloadDispatch {
             message = new SystemEventMessage();
         } else if (messageType == 'R') {
             message = new OrderbookDirectoryMessage();
+        } else if (messageType == 'N') {
+            message = new NewsItemMessage();
         } else {
             return Optional.empty();
         }

@@ -110,7 +110,7 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
      * @return the value
      */
     public long volume() {
-        return Codec.getUnsignedBE(buffer, offset + VOLUME_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + VOLUME_OFFSET);
     }
 
     /**

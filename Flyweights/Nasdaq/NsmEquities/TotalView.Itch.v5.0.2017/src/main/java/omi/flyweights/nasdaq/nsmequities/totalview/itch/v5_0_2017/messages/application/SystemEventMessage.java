@@ -9,7 +9,7 @@ import omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2017.types.Message;
  * Represents the SystemEventMessage message from the TotalView protocol.
  *
  * <p>
- * Reflects the number of seconds past midnight that the Timestamp message was generated.
+ * The system event message type is used to signal a market or data feed handler event.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -87,7 +87,7 @@ public final class SystemEventMessage extends Flyweight implements Message {
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**

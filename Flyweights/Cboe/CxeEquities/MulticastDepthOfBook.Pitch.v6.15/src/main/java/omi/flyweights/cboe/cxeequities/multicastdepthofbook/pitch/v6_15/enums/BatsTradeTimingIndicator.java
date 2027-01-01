@@ -23,9 +23,9 @@ public enum BatsTradeTimingIndicator {
     THE_TRADE_WAS_REPORTED_TO_BATS_LATE_AND_OUT_OF_THE_MAIN_SESSION('3'),
 
     /**
-     * Otherwise Note This Flag Is Not Defined By Mmt
+     * Otherwise
      */
-    OTHERWISE_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT('-');
+    OTHERWISE('-');
 
     private static final BatsTradeTimingIndicator[] BY_WIRE = new BatsTradeTimingIndicator[256];
 

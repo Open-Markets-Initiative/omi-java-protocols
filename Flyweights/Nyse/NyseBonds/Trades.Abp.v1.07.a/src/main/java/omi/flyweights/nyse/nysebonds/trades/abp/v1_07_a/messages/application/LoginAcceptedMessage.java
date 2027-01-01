@@ -1,5 +1,6 @@
 package omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.messages.application;
 
+import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Codec;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Flyweight;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.Message;
 import omi.flyweights.nyse.nysebonds.trades.abp.v1_07_a.types.TextView;
@@ -63,6 +64,18 @@ public final class LoginAcceptedMessage extends Flyweight implements Message {
      */
     public TextView versionId() {
         return versionIdView.wrap(buffer, offset + VERSION_ID_OFFSET);
+    }
+
+    /**
+     * Version of the ArcaTrade protocol, formatted vv.vv.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long versionIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + VERSION_ID_OFFSET);
     }
 
     /**

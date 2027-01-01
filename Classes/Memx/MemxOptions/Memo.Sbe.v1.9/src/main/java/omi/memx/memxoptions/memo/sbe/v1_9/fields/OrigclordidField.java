@@ -7,7 +7,7 @@ import omi.memx.memxoptions.memo.sbe.v1_9.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_9.types.PrintOptions;
 
 /**
- * ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).
+ * ClOrdID (11) of the previous order (NOT the initial order of the day).
  *
  * <p>A 20-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */

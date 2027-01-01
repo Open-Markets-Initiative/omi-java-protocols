@@ -200,7 +200,10 @@ public final class RoundTrip {
     private static byte[] wire2(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 2);
-        random(wire, random, 16);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 13);
         random(wire, random, 20);
         random(wire, random, 6);
         random(wire, random, 1);

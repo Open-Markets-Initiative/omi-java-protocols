@@ -92,8 +92,6 @@ public final class InstrumentRefDataMessage extends Flyweight implements Message
 
     private final TextView osiSymbolView = new TextView(21, (byte) '\u0000', false, true);
 
-    private final TextView maturityDateView = new TextView(8, (byte) '\u0000', false, true);
-
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
@@ -151,12 +149,10 @@ public final class InstrumentRefDataMessage extends Flyweight implements Message
     /**
      * maturityDate
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView maturityDate() {
-        return maturityDateView.wrap(buffer, offset + MATURITY_DATE_OFFSET);
+    public long maturityDate() {
+        return Codec.getClock(buffer, offset + MATURITY_DATE_OFFSET, 8, "yyyyoodd");
     }
 
     /**
@@ -247,7 +243,8 @@ public final class InstrumentRefDataMessage extends Flyweight implements Message
         builder.append(", instrumentId=").append(instrumentId());
         builder.append(", underlyingId=").append(underlyingId());
         builder.append(", osiSymbol=").append(osiSymbol());
-        builder.append(", maturityDate=").append(maturityDate());
+        builder.append(", maturityDate=");
+        Codec.appendText(builder, buffer, offset + MATURITY_DATE_OFFSET, 8);
         OptionType optionType = optionType();
         if (optionType == null) {
             builder.append(", optionType=").append(optionTypeRaw());

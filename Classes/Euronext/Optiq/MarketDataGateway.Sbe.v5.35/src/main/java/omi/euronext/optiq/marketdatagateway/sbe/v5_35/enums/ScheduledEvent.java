@@ -22,7 +22,7 @@ public enum ScheduledEvent {
     /**
      * Resumption_of_trading
      */
-    RESUMPTIONOFTRADING((short) 3, "Resumption_of_trading"),
+    RESUMPTION_OF_TRADING((short) 3, "Resumption_of_trading"),
 
     /**
      * Closed
@@ -37,27 +37,27 @@ public enum ScheduledEvent {
     /**
      * Wholesale_Large_in_Scale_LiS_trades_open_extension
      */
-    WHOLESALE_LARGEIN_SCALE_LI_STRADESOPENEXTENSION((short) 6, "Wholesale_Large_in_Scale_LiS_trades_open_extension"),
+    WHOLESALE_LARGE_IN_SCALE_LIS_TRADES_OPEN_EXTENSION((short) 6, "Wholesale_Large_in_Scale_LiS_trades_open_extension"),
 
     /**
      * Wholesale_Basis_trades_open_extension
      */
-    WHOLESALE_BASISTRADESOPENEXTENSION((short) 7, "Wholesale_Basis_trades_open_extension"),
+    WHOLESALE_BASIS_TRADES_OPEN_EXTENSION((short) 7, "Wholesale_Basis_trades_open_extension"),
 
     /**
      * Wholesale_Against_Actuals_trades_open_extension
      */
-    WHOLESALE_AGAINST_ACTUALSTRADESOPENEXTENSION((short) 8, "Wholesale_Against_Actuals_trades_open_extension"),
+    WHOLESALE_AGAINST_ACTUALS_TRADES_OPEN_EXTENSION((short) 8, "Wholesale_Against_Actuals_trades_open_extension"),
 
     /**
      * Wholesale_Large_in_Scale_LiS_Package_trades_open_extension
      */
-    WHOLESALE_LARGEIN_SCALE_LI_S_PACKAGETRADESOPENEXTENSION((short) 9, "Wholesale_Large_in_Scale_LiS_Package_trades_open_extension"),
+    WHOLESALE_LARGE_IN_SCALE_LIS_PACKAGE_TRADES_OPEN_EXTENSION((short) 9, "Wholesale_Large_in_Scale_LiS_Package_trades_open_extension"),
 
     /**
      * Wholesale_Exchange_For_Swaps_trades_open_extension
      */
-    WHOLESALE_EXCHANGE_FOR_SWAPSTRADESOPENEXTENSION((short) 10, "Wholesale_Exchange_For_Swaps_trades_open_extension"),
+    WHOLESALE_EXCHANGE_FOR_SWAPS_TRADES_OPEN_EXTENSION((short) 10, "Wholesale_Exchange_For_Swaps_trades_open_extension"),
 
     /**
      * Wholesale_Trades_Open_Extension
@@ -131,14 +131,14 @@ public enum ScheduledEvent {
         return switch (wire) {
             case 0 -> Optional.of(CANCEL_PREVIOUSLY_SCHEDULED_EVENT);
             case 1 -> Optional.of(REOPENING);
-            case 3 -> Optional.of(RESUMPTIONOFTRADING);
+            case 3 -> Optional.of(RESUMPTION_OF_TRADING);
             case 4 -> Optional.of(CLOSED);
             case 5 -> Optional.of(EXPIRY);
-            case 6 -> Optional.of(WHOLESALE_LARGEIN_SCALE_LI_STRADESOPENEXTENSION);
-            case 7 -> Optional.of(WHOLESALE_BASISTRADESOPENEXTENSION);
-            case 8 -> Optional.of(WHOLESALE_AGAINST_ACTUALSTRADESOPENEXTENSION);
-            case 9 -> Optional.of(WHOLESALE_LARGEIN_SCALE_LI_S_PACKAGETRADESOPENEXTENSION);
-            case 10 -> Optional.of(WHOLESALE_EXCHANGE_FOR_SWAPSTRADESOPENEXTENSION);
+            case 6 -> Optional.of(WHOLESALE_LARGE_IN_SCALE_LIS_TRADES_OPEN_EXTENSION);
+            case 7 -> Optional.of(WHOLESALE_BASIS_TRADES_OPEN_EXTENSION);
+            case 8 -> Optional.of(WHOLESALE_AGAINST_ACTUALS_TRADES_OPEN_EXTENSION);
+            case 9 -> Optional.of(WHOLESALE_LARGE_IN_SCALE_LIS_PACKAGE_TRADES_OPEN_EXTENSION);
+            case 10 -> Optional.of(WHOLESALE_EXCHANGE_FOR_SWAPS_TRADES_OPEN_EXTENSION);
             case 11 -> Optional.of(WHOLESALE_TRADES_OPEN_EXTENSION);
             case 12 -> Optional.of(SUSPENSION);
             case 13 -> Optional.of(COLLARS_NORMAL);

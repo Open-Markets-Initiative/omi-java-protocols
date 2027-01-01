@@ -10,37 +10,37 @@ public enum RepoIndicator {
     /**
      * Instr_neither_eligible_for_SRD_or_Loan_and_Lending_Mkt
      */
-    INSTRNEITHERELIGIBLEFOR_SR_DOR_LOANAND_LENDING_MKT((short) 0),
+    INSTR_NEITHER_ELIGIBLE_FOR_SRD_OR_LOAN_AND_LENDING_MKT((short) 0),
 
     /**
      * Instr_eligible_for_SRD_and_for_Loan_and_Lending_Market
      */
-    INSTRELIGIBLEFOR_SR_DANDFOR_LOANAND_LENDING_MARKET((short) 1),
+    INSTR_ELIGIBLE_FOR_SRD_AND_FOR_LOAN_AND_LENDING_MARKET((short) 1),
 
     /**
      * Instr_eligible_for_the_SRD_long_only
      */
-    INSTRELIGIBLEFORTHE_SR_DLONGONLY((short) 2),
+    INSTR_ELIGIBLE_FOR_THE_SRD_LONG_ONLY((short) 2),
 
     /**
      * Instr_eligible_for_Loan_and_Lending_Mkt_and_for_SRD_long_only
      */
-    INSTRELIGIBLEFOR_LOANAND_LENDING_MKTANDFOR_SR_DLONGONLY((short) 3),
+    INSTR_ELIGIBLE_FOR_LOAN_AND_LENDING_MKT_AND_FOR_SRD_LONG_ONLY((short) 3),
 
     /**
      * Easytoborrow_Instr_eligible_for_SRD_and_for_Loan_and_Lending_Mkt
      */
-    EASYTOBORROW_INSTRELIGIBLEFOR_SR_DANDFOR_LOANAND_LENDING_MKT((short) 4),
+    EASY_TO_BORROW_INSTR_ELIGIBLE_FOR_SRD_AND_FOR_LOAN_AND_LENDING_MKT((short) 4),
 
     /**
      * Instr_eligible_for_the_Loan_and_Lending_Market
      */
-    INSTRELIGIBLEFORTHE_LOANAND_LENDING_MARKET((short) 5),
+    INSTR_ELIGIBLE_FOR_THE_LOAN_AND_LENDING_MARKET((short) 5),
 
     /**
      * Non_significant
      */
-    NONSIGNIFICANT((short) 8),
+    NON_SIGNIFICANT((short) 8),
 
     /**
      * repoIndicator

@@ -43,7 +43,7 @@ public final class OxAuctionSummaryMessage implements Message {
     private final StockSymbolField stockSymbol = new StockSymbolField();
 
     /**
-     * Auction Type
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      */
     private final AuctionTypeField auctionType = new AuctionTypeField();
 
@@ -85,7 +85,7 @@ public final class OxAuctionSummaryMessage implements Message {
     }
 
     /**
-     * Auction Type
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      *
      * @return the AuctionType field
      */

@@ -12,7 +12,7 @@ import omi.cme.globex.streamlined.sbe.v5_8.types.Message;
 /**
  * Selects the message a Payload branch holds by its Template Id.
  *
- * <p>Messages it may select that this library does not decode: MdIncrementalRefreshErisReferenceDataAndDailyStatistics, MdIncrementalRefreshTradeBlocks340, QuoteRequest, MdIncrementalRefreshTradeBlocks349, MdIncrementalRefreshEris351, MdIncrementalRefreshEris353, MdIncrementalRefreshOtc, MdInstrumentDefinitionEris.</p>
+ * <p>Messages it may select that this library does not decode: MdIncrementalRefreshErisReferenceDataAndDailyStatistics, MdIncrementalRefreshTradeBlocksOriginal, QuoteRequest, MdIncrementalRefreshTradeBlocksLegacy, MdIncrementalRefreshErisOriginal, MdIncrementalRefreshEris, MdIncrementalRefreshOtc, MdInstrumentDefinitionEris.</p>
  */
 public final class Mdp3MessagePayloadDispatch {
 

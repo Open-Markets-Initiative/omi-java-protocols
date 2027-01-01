@@ -12,27 +12,27 @@ public enum OperationType {
     /**
      * Declaration_of_a_trade_outside_the_book
      */
-    DECLARATIONOFATRADEOUTSIDETHEBOOK((short) 1, "Declaration_of_a_trade_outside_the_book"),
+    DECLARATION_OF_A_TRADE_OUTSIDE_THE_BOOK((short) 1, "Declaration_of_a_trade_outside_the_book"),
 
     /**
      * Fund_order__quantity_
      */
-    FUNDORDERQUANTITY((short) 4, "Fund_order__quantity_"),
+    FUND_ORDER_QUANTITY((short) 4, "Fund_order__quantity_"),
 
     /**
      * Declaration_of_a_VWAP_transaction
      */
-    DECLARATIONOFA_VWA_PTRANSACTION((short) 5, "Declaration_of_a_VWAP_transaction"),
+    DECLARATION_OF_A_VWAP_TRANSACTION((short) 5, "Declaration_of_a_VWAP_transaction"),
 
     /**
      * Fund_order__cash_amount_
      */
-    FUNDORDERCASHAMOUNT((short) 6, "Fund_order__cash_amount_"),
+    FUND_ORDER_CASH_AMOUNT((short) 6, "Fund_order__cash_amount_"),
 
     /**
      * Declaration_of_a_trade_on_a_Secondary_listing_place
      */
-    DECLARATIONOFATRADEONA_SECONDARYLISTINGPLACE((short) 7, "Declaration_of_a_trade_on_a_Secondary_listing_place");
+    DECLARATION_OF_A_TRADE_ON_A_SECONDARY_LISTING_PLACE((short) 7, "Declaration_of_a_trade_on_a_Secondary_listing_place");
 
     private final short wire;
 
@@ -69,11 +69,11 @@ public enum OperationType {
      */
     public static Optional<OperationType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(DECLARATIONOFATRADEOUTSIDETHEBOOK);
-            case 4 -> Optional.of(FUNDORDERQUANTITY);
-            case 5 -> Optional.of(DECLARATIONOFA_VWA_PTRANSACTION);
-            case 6 -> Optional.of(FUNDORDERCASHAMOUNT);
-            case 7 -> Optional.of(DECLARATIONOFATRADEONA_SECONDARYLISTINGPLACE);
+            case 1 -> Optional.of(DECLARATION_OF_A_TRADE_OUTSIDE_THE_BOOK);
+            case 4 -> Optional.of(FUND_ORDER_QUANTITY);
+            case 5 -> Optional.of(DECLARATION_OF_A_VWAP_TRANSACTION);
+            case 6 -> Optional.of(FUND_ORDER_CASH_AMOUNT);
+            case 7 -> Optional.of(DECLARATION_OF_A_TRADE_ON_A_SECONDARY_LISTING_PLACE);
             default -> Optional.empty();
         };
     }

@@ -82,7 +82,7 @@ public final class RoundTrip {
         check(FractionalRegularTradeReportMessage::new);
         check(FractionalTradeCancelErrorMessage::new);
         check(FractionalTradeCorrectionMessage::new);
-        check(GeneralAdministrativeMessage::new);
+        checkGrouped(GeneralAdministrativeMessage::new, RoundTrip::wire7, true, true, true, 1, 0);
         check(LoginAcceptedPacket::new);
         check(LoginRejectedPacket::new);
         check(LoginRequestPacket::new);
@@ -96,7 +96,7 @@ public final class RoundTrip {
         check(RegShoShortSalePriceTestRestrictedIndicatorMessage::new);
         check(RegularTradeReportMessage::new);
         check(RejectMessage::new);
-        check(ReturnGeneralAdministrativeMessage::new);
+        checkGrouped(ReturnGeneralAdministrativeMessage::new, RoundTrip::wire8, true, true, true, 1, 0);
         check(ReturnMarketCenterTradingActionAcknowledgementMessage::new);
         check(ReturnMarketClosedMessage::new);
         check(ReturnMarketOpenMessage::new);
@@ -367,6 +367,26 @@ public final class RoundTrip {
             random(wire, random, 2);
             random(wire, random, 4);
         }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire7(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 2);
+        random(wire, random, 8);
+        random(wire, random, 8);
+        random(wire, random, 8);
+        count(wire, count, 2, false);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire8(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 2);
+        random(wire, random, 8);
+        count(wire, count, 2, false);
+        random(wire, random, entries);
         return wire.toByteArray();
     }
 

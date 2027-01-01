@@ -1,0 +1,55 @@
+# Miami International Holdings Express Orders Meo v2.7
+
+Generated Java Flyweights parser for Miax Express Orders Meo v2.7.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [MIAX Pearl Equities](..).
+
+## Usage
+
+Gradle project `:flyweights-miax-pearlequities-expressorders-meo-v2-7` builds package `omi.flyweights.miax.pearlequities.expressorders.meo.v2_7`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message whose length varies carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below: one holding repeating groups reads their entries through lists of entry flyweights in `groups`, each group found where the one before it ends when the message is wrapped, an optional field says whether it is on the wire through `has<Field>()`, a field after one finds where it starts rather than carrying a constant, and a payload of the rest of the frame, or as wide as an earlier field states, is read through a view.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `AggressiveSidePurgeRequest` | `messages.application` |  | 55 |
+| `AggressiveSidePurgeResponse` | `messages.application` |  | 49 |
+| `CancelOrderByExchangeOrderIdRequest` | `messages.application` |  | 54 |
+| `CancelOrderByExchangeOrderIdResponseMessage` | `messages.application` |  | 59 |
+| `CancelOrderRequest` | `messages.application` |  | 66 |
+| `CancelOrderResponse` | `messages.application` |  | 79 |
+| `CancelReduceSizeOrderNotification` | `messages.application` |  | 71 |
+| `ExecutionNotification` | `messages.application` |  | 103 |
+| `GoodbyePacket` | `messages.session` | `'G'` | 1+ |
+| `LoginRequest` | `messages.session` | `'l'` | 27+ |
+| `LoginResponse` | `messages.session` | `'r'` | 1+ |
+| `LogoutRequest` | `messages.session` | `'X'` | 1+ |
+| `MassCancelRequest` | `messages.application` |  | 44 |
+| `MassCancelResponse` | `messages.application` |  | 43+ |
+| `ModifyOrderNotification` | `messages.application` |  | 121 |
+| `ModifyOrderRequestMessage` | `messages.application` |  | 109 |
+| `ModifyOrderResponse` | `messages.application` |  | 87 |
+| `NewOrderNotification` | `messages.application` |  | 137 |
+| `NewOrderRequestMessage` | `messages.application` |  | 129 |
+| `NewOrderResponseMessage` | `messages.application` |  | 67 |
+| `OrderPriceUpdateNotification` | `messages.application` |  | 58 |
+| `ReserveOrderReplenishmentNotification` | `messages.application` |  | 42 |
+| `RetransmissionRequest` | `messages.session` | `'a'` | 16 |
+| `SymbolUpdateMessage` | `messages.application` |  | 59 |
+| `SynchronizationComplete` | `messages.session` | `'c'` | 1 |
+| `SystemStateNotification` | `messages.application` |  | 26 |
+| `TestPacket` | `messages.session` | `'T'` | 0+ |
+| `TradingSessionUpdate` | `messages.session` | `'u'` | 2 |
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-miax-pearlequities-expressorders-meo-v2-7:build
+```
+

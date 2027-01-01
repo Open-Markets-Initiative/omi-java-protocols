@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.MdSeqNumField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.RebroadcastIndicatorField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.SymbolIndexField;
-import omi.euronext.optiq.streampro.sbe.v6_65.structs.StatisticsMessageNewStatsGroups;
+import omi.euronext.optiq.streampro.sbe.v6_65.structs.NewStatsGroups;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.PrintOptions;
@@ -49,7 +49,7 @@ public final class StatisticsMessage implements Message {
     /**
      * NewStats Block
      */
-    private final StatisticsMessageNewStatsGroups statisticsMessageNewStatsGroups = new StatisticsMessageNewStatsGroups();
+    private final NewStatsGroups newStatsGroups = new NewStatsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -90,10 +90,10 @@ public final class StatisticsMessage implements Message {
     /**
      * NewStats Block
      *
-     * @return the StatisticsMessageNewStatsGroups record
+     * @return the NewStatsGroups record
      */
-    public StatisticsMessageNewStatsGroups statisticsMessageNewStatsGroups() {
-        return statisticsMessageNewStatsGroups;
+    public NewStatsGroups newStatsGroups() {
+        return newStatsGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class StatisticsMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + statisticsMessageNewStatsGroups.byteLength() - StatisticsMessageNewStatsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + newStatsGroups.byteLength() - NewStatsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -155,10 +155,10 @@ public final class StatisticsMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!statisticsMessageNewStatsGroups.parseFrom(data, cursor, end)) {
+        if (!newStatsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += statisticsMessageNewStatsGroups.byteLength();
+        cursor += newStatsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -170,7 +170,7 @@ public final class StatisticsMessage implements Message {
         cursor = mdSeqNum.encode(data, cursor);
         cursor = rebroadcastIndicator.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = statisticsMessageNewStatsGroups.encode(data, cursor);
+        cursor = newStatsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -186,7 +186,7 @@ public final class StatisticsMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        statisticsMessageNewStatsGroups.clear();
+        newStatsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -206,7 +206,7 @@ public final class StatisticsMessage implements Message {
                 return false;
             }
         }
-        return statisticsMessageNewStatsGroups.isRecognized();
+        return newStatsGroups.isRecognized();
     }
 
     @Override
@@ -219,7 +219,7 @@ public final class StatisticsMessage implements Message {
                 return false;
             }
         }
-        if (!statisticsMessageNewStatsGroups.isValid()) {
+        if (!newStatsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -254,8 +254,8 @@ public final class StatisticsMessage implements Message {
         if (!symbolIndex.isDecoded()) {
             return Optional.of(symbolIndex);
         }
-        if (!statisticsMessageNewStatsGroups.isDecoded()) {
-            return statisticsMessageNewStatsGroups.failedAt();
+        if (!newStatsGroups.isDecoded()) {
+            return newStatsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -286,7 +286,7 @@ public final class StatisticsMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(statisticsMessageNewStatsGroups.diffFields(message.statisticsMessageNewStatsGroups));
+        changed.addAll(newStatsGroups.diffFields(message.newStatsGroups));
         return changed;
     }
 
@@ -321,7 +321,7 @@ public final class StatisticsMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            statisticsMessageNewStatsGroups.toFormattedString(builder, options);
+            newStatsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -333,7 +333,7 @@ public final class StatisticsMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        statisticsMessageNewStatsGroups.toFormattedString(builder, nested);
+        newStatsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -349,11 +349,11 @@ public final class StatisticsMessage implements Message {
         if (!(other instanceof StatisticsMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && statisticsMessageNewStatsGroups.equals(message.statisticsMessageNewStatsGroups);
+        return fields.equals(message.fields) && newStatsGroups.equals(message.newStatsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, statisticsMessageNewStatsGroups);
+        return Objects.hash(fields, newStatsGroups);
     }
 }

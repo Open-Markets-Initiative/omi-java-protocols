@@ -82,6 +82,18 @@ public final class LoginRequestSnapshotMessage extends Flyweight implements Mess
     }
 
     /**
+     * User ID for login authentication
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USER_ID_OFFSET);
+    }
+
+    /**
      * Multicast Group Number for the request target
      *
      * @return the value
@@ -114,7 +126,7 @@ public final class LoginRequestSnapshotMessage extends Flyweight implements Mess
      * @return the value
      */
     public int requestedMessageCount() {
-        return (int) Codec.getUnsignedBE(buffer, offset + REQUESTED_MESSAGE_COUNT_OFFSET, 3);
+        return (int) Codec.getUnsigned3BE(buffer, offset + REQUESTED_MESSAGE_COUNT_OFFSET);
     }
 
     @Override

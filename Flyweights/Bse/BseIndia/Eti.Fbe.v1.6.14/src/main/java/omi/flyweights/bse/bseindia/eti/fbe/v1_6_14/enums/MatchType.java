@@ -10,7 +10,7 @@ public enum MatchType {
     /**
      * Auto Match Incoming
      */
-    AUTOMATCHINCOMING((short) 4),
+    AUTO_MATCH_INCOMING((short) 4),
 
     /**
      * Call Auction
@@ -20,7 +20,7 @@ public enum MatchType {
     /**
      * Auto Match Resting
      */
-    AUTOMATCHRESTING((short) 11),
+    AUTO_MATCH_RESTING((short) 11),
 
     /**
      * No Value

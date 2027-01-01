@@ -12,7 +12,7 @@ public enum OrderEventType {
     /**
      * Final order status after locked stock - Pending requests discarded
      */
-    PENDINGREQUESTSDISCARDED((short) 100, "Final order status after locked stock - Pending requests discarded"),
+    PENDING_REQUESTS_DISCARDED((short) 100, "Final order status after locked stock - Pending requests discarded"),
 
     /**
      * No Value
@@ -54,7 +54,7 @@ public enum OrderEventType {
      */
     public static Optional<OrderEventType> fromWire(short wire) {
         return switch (wire) {
-            case 100 -> Optional.of(PENDINGREQUESTSDISCARDED);
+            case 100 -> Optional.of(PENDING_REQUESTS_DISCARDED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

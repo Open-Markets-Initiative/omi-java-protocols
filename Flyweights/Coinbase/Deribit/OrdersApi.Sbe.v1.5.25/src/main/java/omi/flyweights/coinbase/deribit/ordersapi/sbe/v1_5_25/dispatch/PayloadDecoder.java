@@ -1,0 +1,278 @@
+package omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.dispatch;
+
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.AmendOrderRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.AmendOrderRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.CancelOrderByIdRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.CancelOrderRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.CancelOrderRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GapFillMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetMassQuoteMmpStatusRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetMassQuoteMmpStatusRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetMassQuoteMmpStatusResponseMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetOrdersMmpStatusRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetOrdersMmpStatusRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.GetOrdersMmpStatusResponseMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.HeartbeatMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.LoggedOutMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.LogonConfMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.LogoutMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassCancelRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassCancelRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassCancelResponseMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteCancelRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteFillsContinuedMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteMmpTriggeredMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteMmpUnfrozenMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.MassQuoteRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.NewOrderRejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.NewOrderRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.OrderFilledMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.OrderFillsContinuedMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.OrdersMmpTriggeredMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.OrdersMmpUnfrozenMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.PositionMovedMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.RejectMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.ResendRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.messages.application.TestRequestMessage;
+import omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.types.Message;
+import org.agrona.DirectBuffer;
+
+/**
+ * Decodes the messages Payload selects by Template Id, into the one flyweight it holds for each.
+ *
+ * <p>Decoding allocates nothing: the flyweight of the message's type is rewrapped and returned, so one returned is
+ * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
+ */
+public final class PayloadDecoder {
+
+    private final LogonConfMessage logonConfMessage = new LogonConfMessage();
+
+    private final LogoutMessage logoutMessage = new LogoutMessage();
+
+    private final LoggedOutMessage loggedOutMessage = new LoggedOutMessage();
+
+    private final HeartbeatMessage heartbeatMessage = new HeartbeatMessage();
+
+    private final TestRequestMessage testRequestMessage = new TestRequestMessage();
+
+    private final ResendRequestMessage resendRequestMessage = new ResendRequestMessage();
+
+    private final GapFillMessage gapFillMessage = new GapFillMessage();
+
+    private final RejectMessage rejectMessage = new RejectMessage();
+
+    private final NewOrderRequestMessage newOrderRequestMessage = new NewOrderRequestMessage();
+
+    private final AmendOrderRequestMessage amendOrderRequestMessage = new AmendOrderRequestMessage();
+
+    private final CancelOrderRequestMessage cancelOrderRequestMessage = new CancelOrderRequestMessage();
+
+    private final CancelOrderByIdRequestMessage cancelOrderByIdRequestMessage = new CancelOrderByIdRequestMessage();
+
+    private final MassQuoteRequestMessage massQuoteRequestMessage = new MassQuoteRequestMessage();
+
+    private final MassCancelRequestMessage massCancelRequestMessage = new MassCancelRequestMessage();
+
+    private final MassQuoteCancelRequestMessage massQuoteCancelRequestMessage = new MassQuoteCancelRequestMessage();
+
+    private final GetMassQuoteMmpStatusRequestMessage getMassQuoteMmpStatusRequestMessage = new GetMassQuoteMmpStatusRequestMessage();
+
+    private final GetOrdersMmpStatusRequestMessage getOrdersMmpStatusRequestMessage = new GetOrdersMmpStatusRequestMessage();
+
+    private final NewOrderRejectMessage newOrderRejectMessage = new NewOrderRejectMessage();
+
+    private final AmendOrderRejectMessage amendOrderRejectMessage = new AmendOrderRejectMessage();
+
+    private final CancelOrderRejectMessage cancelOrderRejectMessage = new CancelOrderRejectMessage();
+
+    private final MassQuoteRejectMessage massQuoteRejectMessage = new MassQuoteRejectMessage();
+
+    private final MassCancelResponseMessage massCancelResponseMessage = new MassCancelResponseMessage();
+
+    private final MassCancelRejectMessage massCancelRejectMessage = new MassCancelRejectMessage();
+
+    private final GetMassQuoteMmpStatusResponseMessage getMassQuoteMmpStatusResponseMessage = new GetMassQuoteMmpStatusResponseMessage();
+
+    private final GetMassQuoteMmpStatusRejectMessage getMassQuoteMmpStatusRejectMessage = new GetMassQuoteMmpStatusRejectMessage();
+
+    private final GetOrdersMmpStatusResponseMessage getOrdersMmpStatusResponseMessage = new GetOrdersMmpStatusResponseMessage();
+
+    private final GetOrdersMmpStatusRejectMessage getOrdersMmpStatusRejectMessage = new GetOrdersMmpStatusRejectMessage();
+
+    private final OrderFilledMessage orderFilledMessage = new OrderFilledMessage();
+
+    private final OrderFillsContinuedMessage orderFillsContinuedMessage = new OrderFillsContinuedMessage();
+
+    private final MassQuoteFillsContinuedMessage massQuoteFillsContinuedMessage = new MassQuoteFillsContinuedMessage();
+
+    private final MassQuoteMmpTriggeredMessage massQuoteMmpTriggeredMessage = new MassQuoteMmpTriggeredMessage();
+
+    private final OrdersMmpTriggeredMessage ordersMmpTriggeredMessage = new OrdersMmpTriggeredMessage();
+
+    private final MassQuoteMmpUnfrozenMessage massQuoteMmpUnfrozenMessage = new MassQuoteMmpUnfrozenMessage();
+
+    private final OrdersMmpUnfrozenMessage ordersMmpUnfrozenMessage = new OrdersMmpUnfrozenMessage();
+
+    private final PositionMovedMessage positionMovedMessage = new PositionMovedMessage();
+
+    /**
+     * Creates a decoder and the flyweights it rewraps.
+     */
+    public PayloadDecoder() {
+    }
+
+    /**
+     * Decodes one message.
+     *
+     * @param templateId the value selecting the message
+     * @param buffer the bytes holding the message
+     * @param offset where the message starts
+     * @param end where the bytes the message may occupy end
+     * @return the message's flyweight, wrapping it, or null when this library decodes no message of that type
+     * @throws omi.flyweights.coinbase.deribit.ordersapi.sbe.v1_5_25.types.DecodeException when the bytes are too few for the message selected
+     */
+    public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 2L) {
+            logonConfMessage.wrap(buffer, offset, end);
+            return logonConfMessage;
+        }
+        if (templateId == 4L) {
+            logoutMessage.wrap(buffer, offset, end);
+            return logoutMessage;
+        }
+        if (templateId == 5L) {
+            loggedOutMessage.wrap(buffer, offset, end);
+            return loggedOutMessage;
+        }
+        if (templateId == 10L) {
+            heartbeatMessage.wrap(buffer, offset, end);
+            return heartbeatMessage;
+        }
+        if (templateId == 11L) {
+            testRequestMessage.wrap(buffer, offset, end);
+            return testRequestMessage;
+        }
+        if (templateId == 20L) {
+            resendRequestMessage.wrap(buffer, offset, end);
+            return resendRequestMessage;
+        }
+        if (templateId == 21L) {
+            gapFillMessage.wrap(buffer, offset, end);
+            return gapFillMessage;
+        }
+        if (templateId == 30L) {
+            rejectMessage.wrap(buffer, offset, end);
+            return rejectMessage;
+        }
+        if (templateId == 100L) {
+            newOrderRequestMessage.wrap(buffer, offset, end);
+            return newOrderRequestMessage;
+        }
+        if (templateId == 110L) {
+            amendOrderRequestMessage.wrap(buffer, offset, end);
+            return amendOrderRequestMessage;
+        }
+        if (templateId == 120L) {
+            cancelOrderRequestMessage.wrap(buffer, offset, end);
+            return cancelOrderRequestMessage;
+        }
+        if (templateId == 125L) {
+            cancelOrderByIdRequestMessage.wrap(buffer, offset, end);
+            return cancelOrderByIdRequestMessage;
+        }
+        if (templateId == 130L) {
+            massQuoteRequestMessage.wrap(buffer, offset, end);
+            return massQuoteRequestMessage;
+        }
+        if (templateId == 140L) {
+            massCancelRequestMessage.wrap(buffer, offset, end);
+            return massCancelRequestMessage;
+        }
+        if (templateId == 145L) {
+            massQuoteCancelRequestMessage.wrap(buffer, offset, end);
+            return massQuoteCancelRequestMessage;
+        }
+        if (templateId == 155L) {
+            getMassQuoteMmpStatusRequestMessage.wrap(buffer, offset, end);
+            return getMassQuoteMmpStatusRequestMessage;
+        }
+        if (templateId == 156L) {
+            getOrdersMmpStatusRequestMessage.wrap(buffer, offset, end);
+            return getOrdersMmpStatusRequestMessage;
+        }
+        if (templateId == 202L) {
+            newOrderRejectMessage.wrap(buffer, offset, end);
+            return newOrderRejectMessage;
+        }
+        if (templateId == 212L) {
+            amendOrderRejectMessage.wrap(buffer, offset, end);
+            return amendOrderRejectMessage;
+        }
+        if (templateId == 222L) {
+            cancelOrderRejectMessage.wrap(buffer, offset, end);
+            return cancelOrderRejectMessage;
+        }
+        if (templateId == 232L) {
+            massQuoteRejectMessage.wrap(buffer, offset, end);
+            return massQuoteRejectMessage;
+        }
+        if (templateId == 240L) {
+            massCancelResponseMessage.wrap(buffer, offset, end);
+            return massCancelResponseMessage;
+        }
+        if (templateId == 242L) {
+            massCancelRejectMessage.wrap(buffer, offset, end);
+            return massCancelRejectMessage;
+        }
+        if (templateId == 280L) {
+            getMassQuoteMmpStatusResponseMessage.wrap(buffer, offset, end);
+            return getMassQuoteMmpStatusResponseMessage;
+        }
+        if (templateId == 281L) {
+            getMassQuoteMmpStatusRejectMessage.wrap(buffer, offset, end);
+            return getMassQuoteMmpStatusRejectMessage;
+        }
+        if (templateId == 282L) {
+            getOrdersMmpStatusResponseMessage.wrap(buffer, offset, end);
+            return getOrdersMmpStatusResponseMessage;
+        }
+        if (templateId == 283L) {
+            getOrdersMmpStatusRejectMessage.wrap(buffer, offset, end);
+            return getOrdersMmpStatusRejectMessage;
+        }
+        if (templateId == 300L) {
+            orderFilledMessage.wrap(buffer, offset, end);
+            return orderFilledMessage;
+        }
+        if (templateId == 316L) {
+            orderFillsContinuedMessage.wrap(buffer, offset, end);
+            return orderFillsContinuedMessage;
+        }
+        if (templateId == 318L) {
+            massQuoteFillsContinuedMessage.wrap(buffer, offset, end);
+            return massQuoteFillsContinuedMessage;
+        }
+        if (templateId == 320L) {
+            massQuoteMmpTriggeredMessage.wrap(buffer, offset, end);
+            return massQuoteMmpTriggeredMessage;
+        }
+        if (templateId == 322L) {
+            ordersMmpTriggeredMessage.wrap(buffer, offset, end);
+            return ordersMmpTriggeredMessage;
+        }
+        if (templateId == 324L) {
+            massQuoteMmpUnfrozenMessage.wrap(buffer, offset, end);
+            return massQuoteMmpUnfrozenMessage;
+        }
+        if (templateId == 326L) {
+            ordersMmpUnfrozenMessage.wrap(buffer, offset, end);
+            return ordersMmpUnfrozenMessage;
+        }
+        if (templateId == 330L) {
+            positionMovedMessage.wrap(buffer, offset, end);
+            return positionMovedMessage;
+        }
+        return null;
+    }
+}

@@ -92,6 +92,18 @@ public final class ShortQuoteMessage extends Flyweight implements Message {
     }
 
     /**
+     * Left justified, space-filled. Short form security symbol used in Short Quote messages
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolShortRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
      * Bid price (Short form). Implied 2 decimal places
      *
      * @return the raw integer, the value times ten to the power of BID_PRICE_SHORT_DECIMALS

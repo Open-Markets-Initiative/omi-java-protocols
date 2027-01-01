@@ -1,5 +1,6 @@
 package omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.dispatch;
 
+import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.messages.application.QuotationMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.messages.application.StockTradingActionMessage;
@@ -22,6 +23,8 @@ public final class PayloadDecoder {
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoShortSalePriceTestRestrictedIndicatorMessage regShoShortSalePriceTestRestrictedIndicatorMessage = new RegShoShortSalePriceTestRestrictedIndicatorMessage();
+
+    private final QuotationMessage quotationMessage = new QuotationMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -53,6 +56,9 @@ public final class PayloadDecoder {
             case 'Y':
                 regShoShortSalePriceTestRestrictedIndicatorMessage.wrap(buffer, offset, end);
                 return regShoShortSalePriceTestRestrictedIndicatorMessage;
+            case 'Q':
+                quotationMessage.wrap(buffer, offset, end);
+                return quotationMessage;
             default:
                 return null;
         }

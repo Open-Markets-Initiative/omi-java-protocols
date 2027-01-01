@@ -25,17 +25,17 @@ public enum MmtMarketMechanism {
     /**
      * Off_Book_including_Voice_or_Messaging_Trading
      */
-    OFF_BOOKINCLUDING_VOICEOR_MESSAGING_TRADING((short) 4),
+    OFF_BOOK_INCLUDING_VOICE_OR_MESSAGING_TRADING((short) 4),
 
     /**
      * Periodic_Auction_equal_Uncrossing
      */
-    PERIODIC_AUCTIONEQUAL_UNCROSSING((short) 5),
+    PERIODIC_AUCTION_EQUAL_UNCROSSING((short) 5),
 
     /**
      * Request_for_Quotes
      */
-    REQUESTFOR_QUOTES((short) 6),
+    REQUEST_FOR_QUOTES((short) 6),
 
     /**
      * mMTMarketMechanism

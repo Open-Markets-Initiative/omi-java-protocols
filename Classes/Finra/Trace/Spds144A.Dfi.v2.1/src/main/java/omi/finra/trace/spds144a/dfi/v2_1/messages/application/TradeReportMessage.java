@@ -31,7 +31,7 @@ public final class TradeReportMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 142;
+    public static final int BYTE_LENGTH = 147;
 
     /**
      * This message's declared name.
@@ -164,15 +164,15 @@ public final class TradeReportMessage implements Message {
         }
 
         int cursor = offset;
-        if (!messageHeader.parseFrom(data, cursor, end - 120)) {
+        if (!messageHeader.parseFrom(data, cursor, end - 125)) {
             return false;
         }
         cursor += messageHeader.byteLength();
-        if (!label.parseFrom(data, cursor, end - 80)) {
+        if (!label.parseFrom(data, cursor, end - 85)) {
             return false;
         }
         cursor += label.byteLength();
-        if (!originalDisseminationDate.parseFrom(data, cursor, end - 72)) {
+        if (!originalDisseminationDate.parseFrom(data, cursor, end - 77)) {
             return false;
         }
         cursor += originalDisseminationDate.byteLength();

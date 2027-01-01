@@ -15,7 +15,7 @@ public enum TrdType {
     /**
      * Exchange for Swap
      */
-    EXCHANGEFOR_SWAP(12),
+    EXCHANGE_FOR_SWAP(12),
 
     /**
      * Vola Trade
@@ -35,7 +35,7 @@ public enum TrdType {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(1004),
+    TRADE_AT_MARKET(1004),
 
     /**
      * Eurex/Xetra Enlight triggered trade
@@ -45,7 +45,7 @@ public enum TrdType {
     /**
      * QTPIP BLOCK TRADE
      */
-    BLOCKQTPIP(1007),
+    BLOCK_QTPIP(1007),
 
     /**
      * Basket of Equity Total Return Futures
@@ -60,7 +60,7 @@ public enum TrdType {
     /**
      * Delta Neutral Trade at Market
      */
-    DELTA_NEUTRAL_TRADEAT_MARKET(1017),
+    DELTA_NEUTRAL_TRADE_AT_MARKET(1017),
 
     /**
      * No Value

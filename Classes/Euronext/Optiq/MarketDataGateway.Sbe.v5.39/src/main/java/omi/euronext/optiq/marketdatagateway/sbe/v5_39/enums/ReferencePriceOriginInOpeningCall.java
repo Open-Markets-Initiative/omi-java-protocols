@@ -32,7 +32,7 @@ public enum ReferencePriceOriginInOpeningCall {
     /**
      * Mid_BBO_or_Fair_Value
      */
-    MID_BB_OOR_FAIR_VALUE((short) 5, "Mid_BBO_or_Fair_Value"),
+    MID_BBO_OR_FAIR_VALUE((short) 5, "Mid_BBO_or_Fair_Value"),
 
     /**
      * Fair_Value
@@ -88,7 +88,7 @@ public enum ReferencePriceOriginInOpeningCall {
             case 2 -> Optional.of(EXTERNAL);
             case 3 -> Optional.of(EXTERNAL_BBO);
             case 4 -> Optional.of(OPENING_CALL_PRICE);
-            case 5 -> Optional.of(MID_BB_OOR_FAIR_VALUE);
+            case 5 -> Optional.of(MID_BBO_OR_FAIR_VALUE);
             case 6 -> Optional.of(FAIR_VALUE);
             case 7 -> Optional.of(FUTURE_MARKET_PRICE);
             case 255 -> Optional.of(NO_VALUE);

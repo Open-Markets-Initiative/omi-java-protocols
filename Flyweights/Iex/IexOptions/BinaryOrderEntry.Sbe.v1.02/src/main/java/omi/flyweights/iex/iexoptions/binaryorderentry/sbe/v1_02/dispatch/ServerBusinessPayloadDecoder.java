@@ -1,6 +1,7 @@
 package omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.dispatch;
 
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.ApplicationLayerRejectMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.BulkQuoteAckMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.ExecutionReportMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.InstrumentRefDataMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.MarketMakerSymbolAppointmentMessage;
@@ -9,6 +10,9 @@ import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.applica
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.NewIocQuoteAckMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.OrderAckMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.OrderCancelAckMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.PurgeAckMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.QuoteCanceledMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.QuoteRestatedMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.RiskControlAcknowledgmentMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.RiskControlAlertMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.SessionConfigurationAcknowledgementMessage;
@@ -34,7 +38,15 @@ public final class ServerBusinessPayloadDecoder {
 
     private final MassCancelAckMessage massCancelAckMessage = new MassCancelAckMessage();
 
+    private final BulkQuoteAckMessage bulkQuoteAckMessage = new BulkQuoteAckMessage();
+
     private final NewIocQuoteAckMessage newIocQuoteAckMessage = new NewIocQuoteAckMessage();
+
+    private final QuoteRestatedMessage quoteRestatedMessage = new QuoteRestatedMessage();
+
+    private final QuoteCanceledMessage quoteCanceledMessage = new QuoteCanceledMessage();
+
+    private final PurgeAckMessage purgeAckMessage = new PurgeAckMessage();
 
     private final ExecutionReportMessage executionReportMessage = new ExecutionReportMessage();
 
@@ -89,9 +101,25 @@ public final class ServerBusinessPayloadDecoder {
             massCancelAckMessage.wrap(buffer, offset, end);
             return massCancelAckMessage;
         }
+        if (templateId == 105L) {
+            bulkQuoteAckMessage.wrap(buffer, offset, end);
+            return bulkQuoteAckMessage;
+        }
         if (templateId == 106L) {
             newIocQuoteAckMessage.wrap(buffer, offset, end);
             return newIocQuoteAckMessage;
+        }
+        if (templateId == 107L) {
+            quoteRestatedMessage.wrap(buffer, offset, end);
+            return quoteRestatedMessage;
+        }
+        if (templateId == 108L) {
+            quoteCanceledMessage.wrap(buffer, offset, end);
+            return quoteCanceledMessage;
+        }
+        if (templateId == 109L) {
+            purgeAckMessage.wrap(buffer, offset, end);
+            return purgeAckMessage;
         }
         if (templateId == 110L) {
             executionReportMessage.wrap(buffer, offset, end);

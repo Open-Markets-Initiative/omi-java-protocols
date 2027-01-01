@@ -4,20 +4,20 @@ import java.util.Optional;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.AddOrderIncrementalMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.InstrumentDirectoryExtendedMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.InstrumentStatusMessage;
-import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.LoginRequestMessage;
-import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.LoginResponseMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.MifidIiOrderBookUpdateMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.MifidIiTradeCrossMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.MifidIiTradeMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.OrderBookClearMessage;
-import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.RecoveryRequestMessage;
-import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.RecoveryResponseMessage;
-import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.SystemEventMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.TopOfBookMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.TradeCrossMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.messages.application.TradeMessage;
+import omi.lseg.turquoise.recovery.gtp.v26_3.messages.session.LoginRequestMessage;
+import omi.lseg.turquoise.recovery.gtp.v26_3.messages.session.LoginResponseMessage;
+import omi.lseg.turquoise.recovery.gtp.v26_3.messages.session.RecoveryRequestMessage;
+import omi.lseg.turquoise.recovery.gtp.v26_3.messages.session.RecoveryResponseMessage;
+import omi.lseg.turquoise.recovery.gtp.v26_3.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.turquoise.recovery.gtp.v26_3.types.Message;
 
 /**

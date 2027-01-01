@@ -4,7 +4,6 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.AskQuoteCondition;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.BidQuoteCondition;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfBestAsk;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.MarketIdOfBestBid;
-import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.RetailPricingIndicator;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Codec;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Flyweight;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -121,7 +120,7 @@ public final class BqtMessage extends Flyweight implements Message {
     }
 
     /**
-     * The Ask price
+     * The Ask price. Use the Price scale from the symbol mapping index.
      *
      * @return the value
      */
@@ -139,7 +138,7 @@ public final class BqtMessage extends Flyweight implements Message {
     }
 
     /**
-     * The Bid price
+     * The Bid price. Use the Price scale from the symbol mapping index.
      *
      * @return the value
      */
@@ -195,19 +194,37 @@ public final class BqtMessage extends Flyweight implements Message {
     /**
      * Retail Pricing Indicator
      *
-     * @return the value, or null when the protocol declares none for {@link #retailPricingIndicatorRaw()}
+     * @return the whole container; prefer the named bit accessors
      */
-    public RetailPricingIndicator retailPricingIndicator() {
-        return RetailPricingIndicator.get(retailPricingIndicatorRaw());
+    public byte retailPricingIndicator() {
+        return buffer.getByte(offset + RETAIL_PRICING_INDICATOR_OFFSET);
     }
 
     /**
-     * Retail Pricing Indicator
+     * Retail Interest on the Bid side
      *
-     * @return the value as it was sent
+     * @return bit 0 of {@link #retailPricingIndicator()}
      */
-    public short retailPricingIndicatorRaw() {
-        return (short) (buffer.getByte(offset + RETAIL_PRICING_INDICATOR_OFFSET) & 0xFF);
+    public boolean retailPricingIndicatorRetailInterestOnTheBidSide() {
+        return (retailPricingIndicator() & 1L) != 0L;
+    }
+
+    /**
+     * Retail Interest on the Ask side
+     *
+     * @return bit 1 of {@link #retailPricingIndicator()}
+     */
+    public boolean retailPricingIndicatorRetailInterestOnTheAskSide() {
+        return ((retailPricingIndicator() >>> 1) & 1L) != 0L;
+    }
+
+    /**
+     * Reserved
+     *
+     * @return bits 2 through 7 of {@link #retailPricingIndicator()}
+     */
+    public int retailPricingIndicatorReserved() {
+        return (int) ((retailPricingIndicator() >>> 2) & 0x3FL);
     }
 
     /**
@@ -269,13 +286,7 @@ public final class BqtMessage extends Flyweight implements Message {
         else {
             builder.append(", bidQuoteCondition=").append(bidQuoteCondition.name());
         }
-        RetailPricingIndicator retailPricingIndicator = retailPricingIndicator();
-        if (retailPricingIndicator == null) {
-            builder.append(", retailPricingIndicator=").append(retailPricingIndicatorRaw());
-        }
-        else {
-            builder.append(", retailPricingIndicator=").append(retailPricingIndicator.name());
-        }
+        builder.append(", retailPricingIndicator=").append(retailPricingIndicator());
         MarketIdOfBestAsk marketIdOfBestAsk = marketIdOfBestAsk();
         if (marketIdOfBestAsk == null) {
             builder.append(", marketIdOfBestAsk=").append(marketIdOfBestAskRaw());

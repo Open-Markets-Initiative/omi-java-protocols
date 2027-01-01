@@ -198,7 +198,7 @@ public final class RequestForQuoteAck extends Flyweight implements Message {
     /**
      * Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long requestTime() {
         return Codec.getLongLE(buffer, offset + REQUEST_TIME_OFFSET);
@@ -231,6 +231,18 @@ public final class RequestForQuoteAck extends Flyweight implements Message {
      */
     public TextView location() {
         return locationView.wrap(buffer, offset + LOCATION_OFFSET);
+    }
+
+    /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LOCATION_OFFSET);
     }
 
     /**
@@ -332,7 +344,7 @@ public final class RequestForQuoteAck extends Flyweight implements Message {
         builder.append(", senderId=").append(senderId());
         builder.append(", exchangeQuoteReqId=").append(exchangeQuoteReqId());
         builder.append(", partyDetailsListReqId=").append(Long.toUnsignedString(partyDetailsListReqId()));
-        builder.append(", requestTime=").append(Long.toUnsignedString(requestTime()));
+        builder.append(", requestTime=").append(requestTime());
         builder.append(", sendingTimeEpoch=").append(sendingTimeEpoch());
         builder.append(", quoteReqId=").append(Long.toUnsignedString(quoteReqId()));
         builder.append(", location=").append(location());

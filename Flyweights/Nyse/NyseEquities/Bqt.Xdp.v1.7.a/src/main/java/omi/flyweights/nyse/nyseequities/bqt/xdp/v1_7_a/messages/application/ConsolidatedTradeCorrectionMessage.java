@@ -5,6 +5,7 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition1;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition2;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition3;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition4;
+import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeThroughExempt;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Codec;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Flyweight;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -29,7 +30,7 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     /**
      * The fixed length of the message in bytes.
      */
-    public static final int BYTE_LENGTH = 38;
+    public static final int BYTE_LENGTH = 39;
 
     /**
      * Where {@link #sourceTime()} starts, from the message's start.
@@ -92,9 +93,14 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     public static final int TRADE_CONDITION_4_OFFSET = 35;
 
     /**
+     * Where {@link #tradeThroughExempt()} starts, from the message's start.
+     */
+    public static final int TRADE_THROUGH_EXEMPT_OFFSET = 36;
+
+    /**
      * Where {@link #marketId()} starts, from the message's start.
      */
-    public static final int MARKET_ID_OFFSET = 36;
+    public static final int MARKET_ID_OFFSET = 37;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -158,7 +164,7 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     }
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      *
      * @return the value
      */
@@ -167,7 +173,7 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     }
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      *
      * @return the value
      */
@@ -257,6 +263,24 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
     }
 
     /**
+     * Trade Through Exempt
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeThroughExemptRaw()}
+     */
+    public TradeThroughExempt tradeThroughExempt() {
+        return TradeThroughExempt.get(tradeThroughExemptRaw());
+    }
+
+    /**
+     * Trade Through Exempt
+     *
+     * @return the value as it was sent
+     */
+    public char tradeThroughExemptRaw() {
+        return (char) (buffer.getByte(offset + TRADE_THROUGH_EXEMPT_OFFSET) & 0xFF);
+    }
+
+    /**
      * ID of the Originating Market
      *
      * @return the value, or null when the protocol declares none for {@link #marketIdRaw()}
@@ -312,6 +336,13 @@ public final class ConsolidatedTradeCorrectionMessage extends Flyweight implemen
         }
         else {
             builder.append(", tradeCondition4=").append(tradeCondition4.name());
+        }
+        TradeThroughExempt tradeThroughExempt = tradeThroughExempt();
+        if (tradeThroughExempt == null) {
+            builder.append(", tradeThroughExempt=").append(tradeThroughExemptRaw());
+        }
+        else {
+            builder.append(", tradeThroughExempt=").append(tradeThroughExempt.name());
         }
         MarketId marketId = marketId();
         if (marketId == null) {

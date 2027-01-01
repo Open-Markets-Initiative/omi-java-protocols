@@ -10,14 +10,14 @@ import java.util.Optional;
 public enum MarketState {
 
     /**
-     * Pre-opening
+     * Pre-Opening
      */
-    PRE_OPENING('P', "Pre-opening"),
+    PRE_OPENING('P', "Pre-Opening"),
 
     /**
-     * Core session
+     * Opened
      */
-    CORE_SESSION('O', "Core session"),
+    OPENED('O', "Opened"),
 
     /**
      * Closed
@@ -65,7 +65,7 @@ public enum MarketState {
     public static Optional<MarketState> fromWire(char wire) {
         return switch (wire) {
             case 'P' -> Optional.of(PRE_OPENING);
-            case 'O' -> Optional.of(CORE_SESSION);
+            case 'O' -> Optional.of(OPENED);
             case 'X' -> Optional.of(CLOSED);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();

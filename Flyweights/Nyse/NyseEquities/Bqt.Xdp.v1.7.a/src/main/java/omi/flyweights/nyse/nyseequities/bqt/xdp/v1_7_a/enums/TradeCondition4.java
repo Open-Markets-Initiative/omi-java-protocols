@@ -38,9 +38,9 @@ public enum TradeCondition4 {
     ODD_LOT_TRADE('I'),
 
     /**
-     * Rule 127 (NYSE only) or Rule 155 (NYSE American Only)
+     * Rule 127 (NYSE only) or Rule 155 (NYSE MKT Only)
      */
-    RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_AMERICAN_ONLY('K'),
+    RULE_127_NYSE_ONLY_OR_RULE_155_NYSE_MKT_ONLY('K'),
 
     /**
      * Official Closing Price

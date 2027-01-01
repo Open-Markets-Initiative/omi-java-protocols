@@ -25,7 +25,7 @@ public enum OrdType {
     /**
      * Stop Limit
      */
-    STOP_LIMITT('4'),
+    STOP_LIMIT('4'),
 
     /**
      * Market With Leftover As Limit

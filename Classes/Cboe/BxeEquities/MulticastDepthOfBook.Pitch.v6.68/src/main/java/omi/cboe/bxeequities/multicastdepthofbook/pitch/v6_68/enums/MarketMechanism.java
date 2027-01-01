@@ -40,9 +40,9 @@ public enum MarketMechanism {
     REQUEST_FOR_QUOTES('6', "Request For Quotes"),
 
     /**
-     * Any Other Including Hybrid
+     * Any Other Including Hybrid Original Esma Definition
      */
-    ANY_OTHER_INCLUDING_HYBRID('7', "Any Other Including Hybrid"),
+    ANY_OTHER_INCLUDING_HYBRID_ORIGINAL_ESMA_DEFINITION('7', "Any Other Including Hybrid Original Esma Definition"),
 
     /**
      * Hybrid System Revised Esma Definition
@@ -95,7 +95,7 @@ public enum MarketMechanism {
             case '4' -> Optional.of(OFF_BOOK);
             case '5' -> Optional.of(PERIODIC_AUCTION);
             case '6' -> Optional.of(REQUEST_FOR_QUOTES);
-            case '7' -> Optional.of(ANY_OTHER_INCLUDING_HYBRID);
+            case '7' -> Optional.of(ANY_OTHER_INCLUDING_HYBRID_ORIGINAL_ESMA_DEFINITION);
             case '8' -> Optional.of(HYBRID_SYSTEM_REVISED_ESMA_DEFINITION);
             case '9' -> Optional.of(ANY_OTHER_EXCLUDING_HYBRID_REVISED_ESMA_DEFINITION);
             default -> Optional.empty();

@@ -171,6 +171,18 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * sendingTime
      *
      * @return nanoseconds since the Unix epoch
@@ -182,7 +194,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * oEGINFromMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMember() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_MEMBER_OFFSET);
@@ -191,7 +203,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * oEGOUTTimeToME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutTimeToMe() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TIME_TO_ME_OFFSET);
@@ -200,7 +212,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * bookIn
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookInOptional() {
         return Codec.getLongLE(buffer, offset + BOOK_IN_OPTIONAL_OFFSET);
@@ -209,7 +221,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * bookOUTTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookOutTimeOptional() {
         return Codec.getLongLE(buffer, offset + BOOK_OUT_TIME_OPTIONAL_OFFSET);
@@ -218,7 +230,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * oEGINFromME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMeOptional() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_ME_OPTIONAL_OFFSET);
@@ -227,7 +239,7 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMemberOptional() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
@@ -383,12 +395,12 @@ public final class WaveForLiquidityNotificationMessage extends Flyweight impleme
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", firmId=").append(firmId());
         builder.append(", sendingTime=").append(sendingTime());
-        builder.append(", oegInFromMember=").append(Long.toUnsignedString(oegInFromMember()));
-        builder.append(", oegOutTimeToMe=").append(Long.toUnsignedString(oegOutTimeToMe()));
-        builder.append(", bookInOptional=").append(Long.toUnsignedString(bookInOptional()));
-        builder.append(", bookOutTimeOptional=").append(Long.toUnsignedString(bookOutTimeOptional()));
-        builder.append(", oegInFromMeOptional=").append(Long.toUnsignedString(oegInFromMeOptional()));
-        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", oegInFromMember=").append(oegInFromMember());
+        builder.append(", oegOutTimeToMe=").append(oegOutTimeToMe());
+        builder.append(", bookInOptional=").append(bookInOptional());
+        builder.append(", bookOutTimeOptional=").append(bookOutTimeOptional());
+        builder.append(", oegInFromMeOptional=").append(oegInFromMeOptional());
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
         builder.append(", ioiIdOptional=").append(ioiIdOptional());
         builder.append(", exchangeIoiIdOptional=").append(exchangeIoiIdOptional());
         IoiType ioiType = ioiType();

@@ -266,6 +266,18 @@ public final class AddOrderParticipantIdMessage extends Flyweight implements Mes
         return participantIdView.wrap(buffer, offset + PARTICIPANT_ID_OFFSET);
     }
 
+    /**
+     * Participant identifier associated with the entered order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + PARTICIPANT_ID_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

@@ -8,7 +8,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.PrintOptions;
 
 /**
- * Unused. Defaulted to 0x00.
+ * The current Session State.
  */
 public final class SessionStateField extends Field {
 

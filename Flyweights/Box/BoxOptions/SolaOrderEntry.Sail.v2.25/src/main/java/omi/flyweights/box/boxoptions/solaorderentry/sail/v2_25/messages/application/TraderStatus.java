@@ -2,6 +2,7 @@ package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.applica
 
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.RiskTeamLockOut;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.TraderLockOut;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -69,7 +70,19 @@ public final class TraderStatus extends Flyweight implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderIdRaw() {
+        return Codec.getLongBE(buffer, offset + TRADER_ID_OFFSET);
+    }
+
+    /**
+     * L: Locked U: Unlocked
      *
      * @return the value, or null when the protocol declares none for {@link #traderLockOutRaw()}
      */
@@ -78,7 +91,7 @@ public final class TraderStatus extends Flyweight implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      *
      * @return the value as it was sent
      */
@@ -87,7 +100,7 @@ public final class TraderStatus extends Flyweight implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      *
      * @return the value, or null when the protocol declares none for {@link #riskTeamLockOutRaw()}
      */
@@ -96,7 +109,7 @@ public final class TraderStatus extends Flyweight implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      *
      * @return the value as it was sent
      */

@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.MarketIdField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.PriceField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.QuoteConditionField;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.RpiIndicatorField;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.RetailPricingIndicatorField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SideField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolIndexField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolSeqNumberField;
@@ -66,9 +66,9 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
     private final QuoteConditionField quoteCondition = new QuoteConditionField();
 
     /**
-     * Retail Pricing Indicator value
+     * Retail Pricing Indicator
      */
-    private final RpiIndicatorField rpiIndicator = new RpiIndicatorField();
+    private final RetailPricingIndicatorField retailPricingIndicator = new RetailPricingIndicatorField();
 
     /**
      * ID of the Originating Market
@@ -78,7 +78,7 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(symbolIndex, symbolSeqNumber, side, price, volume, quoteCondition, rpiIndicator, marketId);
+    private final List<Field> fields = List.of(symbolIndex, symbolSeqNumber, side, price, volume, quoteCondition, retailPricingIndicator, marketId);
 
     private byte[] buffer;
 
@@ -139,12 +139,12 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
     }
 
     /**
-     * Retail Pricing Indicator value
+     * Retail Pricing Indicator
      *
-     * @return the RpiIndicator field
+     * @return the RetailPricingIndicator field
      */
-    public RpiIndicatorField rpiIndicator() {
-        return rpiIndicator;
+    public RetailPricingIndicatorField retailPricingIndicator() {
+        return retailPricingIndicator;
     }
 
     /**
@@ -227,10 +227,10 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
             return false;
         }
         cursor += QuoteConditionField.BYTE_LENGTH;
-        if (!rpiIndicator.parse(data, cursor)) {
+        if (!retailPricingIndicator.parse(data, cursor)) {
             return false;
         }
-        cursor += RpiIndicatorField.BYTE_LENGTH;
+        cursor += RetailPricingIndicatorField.BYTE_LENGTH;
         return marketId.parse(data, cursor);
     }
 
@@ -244,7 +244,7 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
         cursor = price.encode(data, cursor);
         cursor = volume.encode(data, cursor);
         cursor = quoteCondition.encode(data, cursor);
-        cursor = rpiIndicator.encode(data, cursor);
+        cursor = retailPricingIndicator.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
         return cursor;
     }
@@ -332,7 +332,7 @@ public final class ConsolidatedSingleSidedQuoteMessage implements Message {
             case "Price" -> Optional.of(price);
             case "Volume" -> Optional.of(volume);
             case "QuoteCondition" -> Optional.of(quoteCondition);
-            case "RpiIndicator" -> Optional.of(rpiIndicator);
+            case "RetailPricingIndicator" -> Optional.of(retailPricingIndicator);
             case "MarketId" -> Optional.of(marketId);
             default -> Optional.empty();
         };

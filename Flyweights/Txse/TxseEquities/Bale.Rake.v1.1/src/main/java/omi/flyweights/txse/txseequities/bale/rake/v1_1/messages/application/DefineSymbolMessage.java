@@ -117,6 +117,18 @@ public final class DefineSymbolMessage extends Flyweight implements Message {
     }
 
     /**
+     * Security identifier root represented in CMS format.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Security identifier suffix represented in CMS format.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -125,6 +137,18 @@ public final class DefineSymbolMessage extends Flyweight implements Message {
      */
     public TextView suffix() {
         return suffixView.wrap(buffer, offset + SUFFIX_OFFSET);
+    }
+
+    /**
+     * Security identifier suffix represented in CMS format.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long suffixRaw() {
+        return Codec.getLongBE(buffer, offset + SUFFIX_OFFSET);
     }
 
     /**

@@ -107,6 +107,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Security identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Reason for the trading status change
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -115,6 +127,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Reason for the trading status change
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

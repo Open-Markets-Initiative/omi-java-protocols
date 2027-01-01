@@ -174,6 +174,18 @@ public final class AddOrderMpidAttributionMessage extends Flyweight implements M
         return attributionView.wrap(buffer, offset + ATTRIBUTION_OFFSET);
     }
 
+    /**
+     * Market participant identifier of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTION_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

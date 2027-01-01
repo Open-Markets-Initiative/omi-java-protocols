@@ -8,7 +8,7 @@ import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Auction Type
+ * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
  */
 public final class AuctionTypeField extends Field {
 

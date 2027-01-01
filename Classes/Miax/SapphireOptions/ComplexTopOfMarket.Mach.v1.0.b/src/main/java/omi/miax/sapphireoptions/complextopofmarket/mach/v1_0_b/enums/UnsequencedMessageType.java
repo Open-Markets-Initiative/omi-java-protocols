@@ -3,26 +3,21 @@ package omi.miax.sapphireoptions.complextopofmarket.mach.v1_0_b.enums;
 import java.util.Optional;
 
 /**
- * Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+ * Request or response type of the refresh message the unsequenced data packet carries
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum UnsequencedMessageType {
 
     /**
-     * Sent by the firm over the cToM Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.
-     */
-    REFRESH_REQUEST_MESSAGE('R', "Sent by the firm over the cToM Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type."),
-
-    /**
-     * Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Sapphire PDF assigns Response Type "R" (uppercase) to this message, colliding with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for case-distinct discrimination.
-     */
-    REFRESH_RESPONSE_MESSAGE('r', "Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Sapphire PDF assigns Response Type \"R\" (uppercase) to this message, colliding with the Request Type \"R\" byte; lowercase \"r\" is used here to match the Pearl convention for case-distinct discrimination."),
-
-    /**
      * Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.
      */
-    END_OF_REFRESH_NOTIFICATION_MESSAGE('E', "Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.");
+    END_OF_REFRESH_NOTIFICATION_MESSAGE('E', "Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete."),
+
+    /**
+     * Refresh request from the firm or refresh response from the exchange
+     */
+    REFRESH('R', "Refresh request from the firm or refresh response from the exchange");
 
     private final char wire;
 
@@ -59,9 +54,8 @@ public enum UnsequencedMessageType {
      */
     public static Optional<UnsequencedMessageType> fromWire(char wire) {
         return switch (wire) {
-            case 'R' -> Optional.of(REFRESH_REQUEST_MESSAGE);
-            case 'r' -> Optional.of(REFRESH_RESPONSE_MESSAGE);
             case 'E' -> Optional.of(END_OF_REFRESH_NOTIFICATION_MESSAGE);
+            case 'R' -> Optional.of(REFRESH);
             default -> Optional.empty();
         };
     }

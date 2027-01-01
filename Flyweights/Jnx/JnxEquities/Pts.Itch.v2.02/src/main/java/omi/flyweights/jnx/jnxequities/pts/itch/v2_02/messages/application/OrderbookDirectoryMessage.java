@@ -125,6 +125,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
     }
 
     /**
+     * Securities Identification Code Committee (SICC) code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long orderbookIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ORDERBOOK_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * International Securities Identification Number (ISIN).
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -144,6 +156,18 @@ public final class OrderbookDirectoryMessage extends Flyweight implements Messag
      */
     public TextView group() {
         return groupView.wrap(buffer, offset + GROUP_OFFSET);
+    }
+
+    /**
+     * Order book group identifier. Blank if system-wide event.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

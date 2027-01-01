@@ -40,9 +40,9 @@ public enum TradingSessionSubId {
     CONTINUOUS_TRADING((short) 3, "Continuous Trading"),
 
     /**
-     * Post Trading 10 = Out of Main Session Trading
+     * Post Trading
      */
-    POST_TRADING((short) 5, "Post Trading 10 = Out of Main Session Trading"),
+    POST_TRADING((short) 5, "Post Trading"),
 
     /**
      * Out of Main Session Trading

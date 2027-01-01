@@ -26,8 +26,8 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_69.fields.TradeQualifierField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.fields.TradeTimeField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.fields.TradeTypeField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.fields.TransparencyIndicatorField;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.DCTradeMessageMatchedDeclarationsGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.DCTradeMessageMatchedOrdersGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.MatchedDeclarationsGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.MatchedOrdersGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.PrintOptions;
@@ -152,12 +152,12 @@ public final class DcTradeMessage implements Message {
     /**
      * MatchedOrders Block
      */
-    private final DCTradeMessageMatchedOrdersGroups dCTradeMessageMatchedOrdersGroups = new DCTradeMessageMatchedOrdersGroups();
+    private final MatchedOrdersGroups matchedOrdersGroups = new MatchedOrdersGroups();
 
     /**
      * MatchedDeclarations Block
      */
-    private final DCTradeMessageMatchedDeclarationsGroups dCTradeMessageMatchedDeclarationsGroups = new DCTradeMessageMatchedDeclarationsGroups();
+    private final MatchedDeclarationsGroups matchedDeclarationsGroups = new MatchedDeclarationsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -351,19 +351,19 @@ public final class DcTradeMessage implements Message {
     /**
      * MatchedOrders Block
      *
-     * @return the DCTradeMessageMatchedOrdersGroups record
+     * @return the MatchedOrdersGroups record
      */
-    public DCTradeMessageMatchedOrdersGroups dCTradeMessageMatchedOrdersGroups() {
-        return dCTradeMessageMatchedOrdersGroups;
+    public MatchedOrdersGroups matchedOrdersGroups() {
+        return matchedOrdersGroups;
     }
 
     /**
      * MatchedDeclarations Block
      *
-     * @return the DCTradeMessageMatchedDeclarationsGroups record
+     * @return the MatchedDeclarationsGroups record
      */
-    public DCTradeMessageMatchedDeclarationsGroups dCTradeMessageMatchedDeclarationsGroups() {
-        return dCTradeMessageMatchedDeclarationsGroups;
+    public MatchedDeclarationsGroups matchedDeclarationsGroups() {
+        return matchedDeclarationsGroups;
     }
 
     @Override
@@ -373,7 +373,7 @@ public final class DcTradeMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + dCTradeMessageMatchedOrdersGroups.byteLength() - DCTradeMessageMatchedOrdersGroups.MINIMUM_BYTE_LENGTH + dCTradeMessageMatchedDeclarationsGroups.byteLength() - DCTradeMessageMatchedDeclarationsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + matchedOrdersGroups.byteLength() - MatchedOrdersGroups.MINIMUM_BYTE_LENGTH + matchedDeclarationsGroups.byteLength() - MatchedDeclarationsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -493,17 +493,17 @@ public final class DcTradeMessage implements Message {
             return false;
         }
         cursor += TradeTypeField.BYTE_LENGTH;
-        if (!dCTradeMessageMatchedOrdersGroups.parseFrom(data, cursor, end - 2)) {
+        if (!matchedOrdersGroups.parseFrom(data, cursor, end - 2)) {
             return false;
         }
-        cursor += dCTradeMessageMatchedOrdersGroups.byteLength();
+        cursor += matchedOrdersGroups.byteLength();
         if (end - cursor < 2) {
             return false;
         }
-        if (!dCTradeMessageMatchedDeclarationsGroups.parseFrom(data, cursor, end)) {
+        if (!matchedDeclarationsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += dCTradeMessageMatchedDeclarationsGroups.byteLength();
+        cursor += matchedDeclarationsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -532,8 +532,8 @@ public final class DcTradeMessage implements Message {
         cursor = symbolIndex.encode(data, cursor);
         cursor = emm.encode(data, cursor);
         cursor = tradeType.encode(data, cursor);
-        cursor = dCTradeMessageMatchedOrdersGroups.encode(data, cursor);
-        cursor = dCTradeMessageMatchedDeclarationsGroups.encode(data, cursor);
+        cursor = matchedOrdersGroups.encode(data, cursor);
+        cursor = matchedDeclarationsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -549,8 +549,8 @@ public final class DcTradeMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        dCTradeMessageMatchedOrdersGroups.clear();
-        dCTradeMessageMatchedDeclarationsGroups.clear();
+        matchedOrdersGroups.clear();
+        matchedDeclarationsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -570,10 +570,10 @@ public final class DcTradeMessage implements Message {
                 return false;
             }
         }
-        if (!dCTradeMessageMatchedOrdersGroups.isRecognized()) {
+        if (!matchedOrdersGroups.isRecognized()) {
             return false;
         }
-        return dCTradeMessageMatchedDeclarationsGroups.isRecognized();
+        return matchedDeclarationsGroups.isRecognized();
     }
 
     @Override
@@ -586,10 +586,10 @@ public final class DcTradeMessage implements Message {
                 return false;
             }
         }
-        if (!dCTradeMessageMatchedOrdersGroups.isValid()) {
+        if (!matchedOrdersGroups.isValid()) {
             return false;
         }
-        if (!dCTradeMessageMatchedDeclarationsGroups.isValid()) {
+        if (!matchedDeclarationsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -675,11 +675,11 @@ public final class DcTradeMessage implements Message {
         if (!tradeType.isDecoded()) {
             return Optional.of(tradeType);
         }
-        if (!dCTradeMessageMatchedOrdersGroups.isDecoded()) {
-            return dCTradeMessageMatchedOrdersGroups.failedAt();
+        if (!matchedOrdersGroups.isDecoded()) {
+            return matchedOrdersGroups.failedAt();
         }
-        if (!dCTradeMessageMatchedDeclarationsGroups.isDecoded()) {
-            return dCTradeMessageMatchedDeclarationsGroups.failedAt();
+        if (!matchedDeclarationsGroups.isDecoded()) {
+            return matchedDeclarationsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -727,8 +727,8 @@ public final class DcTradeMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(dCTradeMessageMatchedOrdersGroups.diffFields(message.dCTradeMessageMatchedOrdersGroups));
-        changed.addAll(dCTradeMessageMatchedDeclarationsGroups.diffFields(message.dCTradeMessageMatchedDeclarationsGroups));
+        changed.addAll(matchedOrdersGroups.diffFields(message.matchedOrdersGroups));
+        changed.addAll(matchedDeclarationsGroups.diffFields(message.matchedDeclarationsGroups));
         return changed;
     }
 
@@ -763,9 +763,9 @@ public final class DcTradeMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            dCTradeMessageMatchedOrdersGroups.toFormattedString(builder, options);
+            matchedOrdersGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCTradeMessageMatchedDeclarationsGroups.toFormattedString(builder, options);
+            matchedDeclarationsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -777,8 +777,8 @@ public final class DcTradeMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        dCTradeMessageMatchedOrdersGroups.toFormattedString(builder, nested);
-        dCTradeMessageMatchedDeclarationsGroups.toFormattedString(builder, nested);
+        matchedOrdersGroups.toFormattedString(builder, nested);
+        matchedDeclarationsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -794,11 +794,11 @@ public final class DcTradeMessage implements Message {
         if (!(other instanceof DcTradeMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && dCTradeMessageMatchedOrdersGroups.equals(message.dCTradeMessageMatchedOrdersGroups) && dCTradeMessageMatchedDeclarationsGroups.equals(message.dCTradeMessageMatchedDeclarationsGroups);
+        return fields.equals(message.fields) && matchedOrdersGroups.equals(message.matchedOrdersGroups) && matchedDeclarationsGroups.equals(message.matchedDeclarationsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, dCTradeMessageMatchedOrdersGroups, dCTradeMessageMatchedDeclarationsGroups);
+        return Objects.hash(fields, matchedOrdersGroups, matchedDeclarationsGroups);
     }
 }

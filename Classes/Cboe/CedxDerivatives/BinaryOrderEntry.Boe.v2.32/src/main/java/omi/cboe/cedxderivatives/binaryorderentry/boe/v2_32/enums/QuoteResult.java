@@ -35,14 +35,14 @@ public enum QuoteResult {
     NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY('D', "New Quote, but may remove liquidity"),
 
     /**
-     * Modified, but may remove liquidity Cancellation:
+     * Modified, but may remove liquidity
      */
-    MODIFIED_BUT_MAY_REMOVE_LIQUIDITY('d', "Modified, but may remove liquidity Cancellation:"),
+    MODIFIED_BUT_MAY_REMOVE_LIQUIDITY('d', "Modified, but may remove liquidity"),
 
     /**
-     * User cancelled (zero size/price requested) Rejection:
+     * User cancelled (zero size/price requested)
      */
-    USER_CANCELLED('U', "User cancelled (zero size/price requested) Rejection:"),
+    USER_CANCELLED('U', "User cancelled (zero size/price requested)"),
 
     /**
      * Admin
@@ -57,7 +57,7 @@ public enum QuoteResult {
     /**
      * Risk management firm or Custom Group ID level
      */
-    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID('f', "Risk management firm or Custom Group ID level"),
+    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL('f', "Risk management firm or Custom Group ID level"),
 
     /**
      * Rejected, symbol not found
@@ -128,7 +128,7 @@ public enum QuoteResult {
             case 'U' -> Optional.of(USER_CANCELLED);
             case 'a' -> Optional.of(ADMIN);
             case 'P' -> Optional.of(REJECTED_CANNOT_POST);
-            case 'f' -> Optional.of(RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID);
+            case 'f' -> Optional.of(RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL);
             case 'S' -> Optional.of(REJECTED_SYMBOL_NOT_FOUND);
             case 'p' -> Optional.of(REJECTED_INVALID_PRICE);
             case 'r' -> Optional.of(INVALID_REMOVE);

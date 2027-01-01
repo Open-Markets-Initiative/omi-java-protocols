@@ -10,7 +10,7 @@ import omi.memx.memxoptions.memo.sbe.v1_10_a.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_10_a.types.PrintOptions;
 
 /**
- * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+ * Price of this (last) fill.
  *
  * <p>Fixed-point decimal: a raw 8-byte big-endian unsigned integer scaled by 10^-8.</p>
  */

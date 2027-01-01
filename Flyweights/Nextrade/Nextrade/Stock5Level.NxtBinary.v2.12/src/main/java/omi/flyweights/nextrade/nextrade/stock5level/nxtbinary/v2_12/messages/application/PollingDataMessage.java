@@ -67,6 +67,18 @@ public final class PollingDataMessage extends Flyweight implements Message {
     }
 
     /**
+     * Current Time (1-minute interval).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currentTime1MinuteIntervalRaw() {
+        return (Codec.getIntBE(buffer, offset + CURRENT_TIME_1_MINUTE_INTERVAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
      *
      * @return the value

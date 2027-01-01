@@ -20,9 +20,14 @@ public enum PriceFormationDiscoveryProcess {
     NON_PRICE_FORMING_TRADE_FORMERLY_KNOWN_AS_TECHNICAL_TRADE('T', "Non Price Forming Trade Formerly Known As Technical Trade"),
 
     /**
-     * Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending
+     * Trade Not Contributing To Price Discovery Process Formerly Technical Trade
      */
-    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE_N_PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('J', "Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending");
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE('J', "Trade Not Contributing To Price Discovery Process Formerly Technical Trade"),
+
+    /**
+     * Price Is Currently Not Available But Pending
+     */
+    PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('N', "Price Is Currently Not Available But Pending");
 
     private final char wire;
 
@@ -61,7 +66,8 @@ public enum PriceFormationDiscoveryProcess {
         return switch (wire) {
             case 'P' -> Optional.of(STANDARD_TRADE_FOR_THE_SPECIFIED_MARKET_MECHANISM_OR_TRADING_MODE);
             case 'T' -> Optional.of(NON_PRICE_FORMING_TRADE_FORMERLY_KNOWN_AS_TECHNICAL_TRADE);
-            case 'J' -> Optional.of(TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE_N_PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING);
+            case 'J' -> Optional.of(TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE);
+            case 'N' -> Optional.of(PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING);
             default -> Optional.empty();
         };
     }

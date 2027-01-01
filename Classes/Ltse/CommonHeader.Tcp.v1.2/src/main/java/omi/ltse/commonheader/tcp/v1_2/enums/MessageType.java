@@ -10,6 +10,11 @@ import java.util.Optional;
 public enum MessageType {
 
     /**
+     * Memx Tcp Heartbeat
+     */
+    HEARTBEAT((short) 0, "Memx Tcp Heartbeat"),
+
+    /**
      * Memx Tcp Login Request
      */
     LOGIN_REQUEST((short) 100, "Memx Tcp Login Request"),
@@ -124,6 +129,7 @@ public enum MessageType {
      */
     public static Optional<MessageType> fromWire(short wire) {
         return switch (wire) {
+            case 0 -> Optional.of(HEARTBEAT);
             case 100 -> Optional.of(LOGIN_REQUEST);
             case 101 -> Optional.of(REPLAY_REQUEST);
             case 102 -> Optional.of(REPLAY_ALL_REQUEST);

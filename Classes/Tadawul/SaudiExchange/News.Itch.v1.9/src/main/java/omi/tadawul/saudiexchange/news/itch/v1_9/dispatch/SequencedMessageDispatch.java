@@ -1,6 +1,7 @@
 package omi.tadawul.saudiexchange.news.itch.v1_9.dispatch;
 
 import java.util.Optional;
+import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.NewsMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.OrderbookDirectoryMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.OrderbookTradingActionMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.PriceTickSizeMessage;
@@ -11,8 +12,6 @@ import omi.tadawul.saudiexchange.news.itch.v1_9.types.Message;
 
 /**
  * Selects the message a Sequenced Message branch holds by its Sequenced Message Type.
- *
- * <p>Messages it may select that this library does not decode: NewsMessage.</p>
  */
 public final class SequencedMessageDispatch {
 
@@ -42,6 +41,8 @@ public final class SequencedMessageDispatch {
             message = new OrderbookDirectoryMessage();
         } else if (sequencedMessageType == 'H') {
             message = new OrderbookTradingActionMessage();
+        } else if (sequencedMessageType == 'N') {
+            message = new NewsMessage();
         } else {
             return Optional.empty();
         }

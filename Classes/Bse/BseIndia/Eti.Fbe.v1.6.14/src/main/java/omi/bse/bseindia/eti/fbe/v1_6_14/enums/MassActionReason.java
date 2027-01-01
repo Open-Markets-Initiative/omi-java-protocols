@@ -87,7 +87,7 @@ public enum MassActionReason {
     /**
      * Product Temporarily Not Tradable
      */
-    PRODUCTTEMPORARILYNOTTRADABLE((short) 111, "Product Temporarily Not Tradable"),
+    PRODUCT_TEMPORARILY_NOT_TRADABLE((short) 111, "Product Temporarily Not Tradable"),
 
     /**
      * Product State Closing
@@ -102,12 +102,12 @@ public enum MassActionReason {
     /**
      * RRM : Regulatory
      */
-    COOLINGOFF((short) 116, "RRM : Regulatory"),
+    COOLING_OFF((short) 116, "RRM : Regulatory"),
 
     /**
      * RRM : MWPL
      */
-    MWPLRRM((short) 117, "RRM : MWPL"),
+    MWPL_RRM((short) 117, "RRM : MWPL"),
 
     /**
      * No Value
@@ -164,11 +164,11 @@ public enum MassActionReason {
             case 107 -> Optional.of(INSTRUMENT_SUSPENDED);
             case 109 -> Optional.of(COMPLEX_INSTRUMENT_DELETION);
             case 110 -> Optional.of(VOLATILITY_INTERRUPTION);
-            case 111 -> Optional.of(PRODUCTTEMPORARILYNOTTRADABLE);
+            case 111 -> Optional.of(PRODUCT_TEMPORARILY_NOT_TRADABLE);
             case 114 -> Optional.of(PRODUCT_STATE_CLOSING);
             case 115 -> Optional.of(PRODUCT_STATE_EOD);
-            case 116 -> Optional.of(COOLINGOFF);
-            case 117 -> Optional.of(MWPLRRM);
+            case 116 -> Optional.of(COOLING_OFF);
+            case 117 -> Optional.of(MWPL_RRM);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

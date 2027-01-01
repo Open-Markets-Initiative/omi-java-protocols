@@ -2,6 +2,7 @@ package omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.messages.applic
 
 import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.enums.Action;
 import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.enums.Scope;
+import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.types.Codec;
 import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.types.Flyweight;
 import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.types.Message;
 import omi.flyweights.miax.pearlequities.expressorders.meo.v2_5.types.TextView;
@@ -82,6 +83,18 @@ public final class MassCancelRequest extends Flyweight implements Message {
      */
     public TextView mpid() {
         return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Four character NSCC MPID of the Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

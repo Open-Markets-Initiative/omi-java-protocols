@@ -125,6 +125,18 @@ public final class MmiNotificationRequestMessage extends Flyweight implements Me
     }
 
     /**
+     * The accepted firm for the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmValueRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_VALUE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Name of responsible trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -133,6 +145,18 @@ public final class MmiNotificationRequestMessage extends Flyweight implements Me
      */
     public TextView user() {
         return userView.wrap(buffer, offset + USER_OFFSET);
+    }
+
+    /**
+     * Name of responsible trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USER_OFFSET);
     }
 
     @Override

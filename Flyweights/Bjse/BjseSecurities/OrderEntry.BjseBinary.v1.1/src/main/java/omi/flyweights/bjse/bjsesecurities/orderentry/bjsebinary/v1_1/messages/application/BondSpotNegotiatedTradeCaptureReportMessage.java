@@ -277,6 +277,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Application identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + APPL_ID_OFFSET);
+    }
+
+    /**
      * Submitting trading unit
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -285,6 +297,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView submittingPbuid() {
         return submittingPbuidView.wrap(buffer, offset + SUBMITTING_PBUID_OFFSET);
+    }
+
+    /**
+     * Submitting trading unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long submittingPbuidRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SUBMITTING_PBUID_OFFSET);
     }
 
     /**
@@ -299,6 +323,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Security code, 6 digits behind 2 leading spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Security code source, 3 digits behind a leading space
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -307,6 +343,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView securityIdSource() {
         return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Security code source, 3 digits behind a leading space
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdSourceRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_ID_SOURCE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -336,6 +384,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Clearing firm code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getShortBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -518,6 +578,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Own trading unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long pbuidRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PBUID_OFFSET);
+    }
+
+    /**
      * Securities account
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -540,6 +612,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Branch identification code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long branchIdRaw() {
+        return (Codec.getShortBE(buffer, offset + BRANCH_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Counterparty trading unit
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -548,6 +632,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView counterpartyPbuid() {
         return counterpartyPbuidView.wrap(buffer, offset + COUNTERPARTY_PBUID_OFFSET);
+    }
+
+    /**
+     * Counterparty trading unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long counterpartyPbuidRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COUNTERPARTY_PBUID_OFFSET);
     }
 
     /**
@@ -573,6 +669,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Counterparty branch identification code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long counterpartyBranchIdRaw() {
+        return (Codec.getShortBE(buffer, offset + COUNTERPARTY_BRANCH_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Own dealer code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -581,6 +689,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView memberId() {
         return memberIdView.wrap(buffer, offset + MEMBER_ID_OFFSET);
+    }
+
+    /**
+     * Own dealer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long memberIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + MEMBER_ID_OFFSET);
     }
 
     /**
@@ -595,6 +715,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Own trader code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderCodeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + TRADER_CODE_OFFSET);
+    }
+
+    /**
      * Counterparty dealer code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -606,6 +738,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
     }
 
     /**
+     * Counterparty dealer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long counterpartyMemberIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COUNTERPARTY_MEMBER_ID_OFFSET);
+    }
+
+    /**
      * Counterparty trader code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -614,6 +758,18 @@ public final class BondSpotNegotiatedTradeCaptureReportMessage extends Flyweight
      */
     public TextView counterpartyTraderCode() {
         return counterpartyTraderCodeView.wrap(buffer, offset + COUNTERPARTY_TRADER_CODE_OFFSET);
+    }
+
+    /**
+     * Counterparty trader code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long counterpartyTraderCodeRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + COUNTERPARTY_TRADER_CODE_OFFSET);
     }
 
     /**

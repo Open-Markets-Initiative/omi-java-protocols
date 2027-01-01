@@ -143,6 +143,18 @@ public final class LoginMessage extends Flyweight implements Message {
     }
 
     /**
+     * Market Identifier Code of the connected market.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Protocol version, should be 1.1
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

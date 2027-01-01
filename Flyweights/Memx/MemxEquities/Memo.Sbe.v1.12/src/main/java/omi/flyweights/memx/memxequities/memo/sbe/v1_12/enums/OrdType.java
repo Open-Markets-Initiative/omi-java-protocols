@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_12.enums;
 
 /**
- * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+ * Type of the order.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

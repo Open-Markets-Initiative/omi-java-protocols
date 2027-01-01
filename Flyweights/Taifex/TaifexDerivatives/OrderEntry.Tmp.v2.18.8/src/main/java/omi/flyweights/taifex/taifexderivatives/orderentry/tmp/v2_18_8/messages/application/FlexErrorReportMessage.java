@@ -237,6 +237,18 @@ public final class FlexErrorReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * Order No, whose five characters may all be alphanumeric.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long orderNoRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ORDER_NO_OFFSET);
+    }
+
+    /**
      * Order serial No, a number of at most seven digits.
      *
      * @return the value
@@ -254,6 +266,18 @@ public final class FlexErrorReportMessage extends Flyweight implements Message {
      */
     public TextView userDefine() {
         return userDefineView.wrap(buffer, offset + USER_DEFINE_OFFSET);
+    }
+
+    /**
+     * FCM defined variable, which the trading system updates in the order status when it adds, cancels or changes an order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userDefineRaw() {
+        return Codec.getLongBE(buffer, offset + USER_DEFINE_OFFSET);
     }
 
     /**

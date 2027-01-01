@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.ExchangeCodeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TextField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.IPReportMessageNoUsersGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.IpReportUsersGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -43,7 +43,7 @@ public final class IpReportMessage implements Message {
     /**
      * noUsers Block
      */
-    private final IPReportMessageNoUsersGroups iPReportMessageNoUsersGroups = new IPReportMessageNoUsersGroups();
+    private final IpReportUsersGroups ipReportUsersGroups = new IpReportUsersGroups();
 
     /**
      * This message's fields, in wire order.
@@ -75,10 +75,10 @@ public final class IpReportMessage implements Message {
     /**
      * noUsers Block
      *
-     * @return the IPReportMessageNoUsersGroups record
+     * @return the IpReportUsersGroups record
      */
-    public IPReportMessageNoUsersGroups iPReportMessageNoUsersGroups() {
-        return iPReportMessageNoUsersGroups;
+    public IpReportUsersGroups ipReportUsersGroups() {
+        return ipReportUsersGroups;
     }
 
     @Override
@@ -88,7 +88,7 @@ public final class IpReportMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + iPReportMessageNoUsersGroups.byteLength() - IPReportMessageNoUsersGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + ipReportUsersGroups.byteLength() - IpReportUsersGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -136,10 +136,10 @@ public final class IpReportMessage implements Message {
             return false;
         }
         cursor += TextField.BYTE_LENGTH;
-        if (!iPReportMessageNoUsersGroups.parseFrom(data, cursor, end)) {
+        if (!ipReportUsersGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += iPReportMessageNoUsersGroups.byteLength();
+        cursor += ipReportUsersGroups.byteLength();
 
         return cursor <= end;
     }
@@ -150,7 +150,7 @@ public final class IpReportMessage implements Message {
         int cursor = offset;
         cursor = exchangeCode.encode(data, cursor);
         cursor = text.encode(data, cursor);
-        cursor = iPReportMessageNoUsersGroups.encode(data, cursor);
+        cursor = ipReportUsersGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -166,7 +166,7 @@ public final class IpReportMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        iPReportMessageNoUsersGroups.clear();
+        ipReportUsersGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -186,7 +186,7 @@ public final class IpReportMessage implements Message {
                 return false;
             }
         }
-        return iPReportMessageNoUsersGroups.isRecognized();
+        return ipReportUsersGroups.isRecognized();
     }
 
     @Override
@@ -199,7 +199,7 @@ public final class IpReportMessage implements Message {
                 return false;
             }
         }
-        if (!iPReportMessageNoUsersGroups.isValid()) {
+        if (!ipReportUsersGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -231,8 +231,8 @@ public final class IpReportMessage implements Message {
         if (!text.isDecoded()) {
             return Optional.of(text);
         }
-        if (!iPReportMessageNoUsersGroups.isDecoded()) {
-            return iPReportMessageNoUsersGroups.failedAt();
+        if (!ipReportUsersGroups.isDecoded()) {
+            return ipReportUsersGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -262,7 +262,7 @@ public final class IpReportMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(iPReportMessageNoUsersGroups.diffFields(message.iPReportMessageNoUsersGroups));
+        changed.addAll(ipReportUsersGroups.diffFields(message.ipReportUsersGroups));
         return changed;
     }
 
@@ -297,7 +297,7 @@ public final class IpReportMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            iPReportMessageNoUsersGroups.toFormattedString(builder, options);
+            ipReportUsersGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -309,7 +309,7 @@ public final class IpReportMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        iPReportMessageNoUsersGroups.toFormattedString(builder, nested);
+        ipReportUsersGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -325,11 +325,11 @@ public final class IpReportMessage implements Message {
         if (!(other instanceof IpReportMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && iPReportMessageNoUsersGroups.equals(message.iPReportMessageNoUsersGroups);
+        return fields.equals(message.fields) && ipReportUsersGroups.equals(message.ipReportUsersGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, iPReportMessageNoUsersGroups);
+        return Objects.hash(fields, ipReportUsersGroups);
     }
 }

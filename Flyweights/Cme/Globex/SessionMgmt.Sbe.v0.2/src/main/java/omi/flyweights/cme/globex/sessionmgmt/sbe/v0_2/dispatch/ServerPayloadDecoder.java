@@ -2,6 +2,7 @@ package omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.dispatch;
 
 import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.messages.application.NegotiationReject;
 import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.messages.application.NegotiationResponse;
+import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.messages.application.RequestAck;
 import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.messages.application.RequestReject;
 import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.messages.application.Terminate;
 import omi.flyweights.cme.globex.sessionmgmt.sbe.v0_2.types.Message;
@@ -20,6 +21,8 @@ public final class ServerPayloadDecoder {
     private final NegotiationResponse negotiationResponse = new NegotiationResponse();
 
     private final Terminate terminate = new Terminate();
+
+    private final RequestAck requestAck = new RequestAck();
 
     private final RequestReject requestReject = new RequestReject();
 
@@ -51,6 +54,10 @@ public final class ServerPayloadDecoder {
         if (templateId == 203L) {
             terminate.wrap(buffer, offset, end);
             return terminate;
+        }
+        if (templateId == 206L) {
+            requestAck.wrap(buffer, offset, end);
+            return requestAck;
         }
         if (templateId == 207L) {
             requestReject.wrap(buffer, offset, end);

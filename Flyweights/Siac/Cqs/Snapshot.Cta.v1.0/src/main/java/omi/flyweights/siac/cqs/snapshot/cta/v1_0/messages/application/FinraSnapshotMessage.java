@@ -221,6 +221,18 @@ public final class FinraSnapshotMessage extends Flyweight implements Message {
     }
 
     /**
+     * Contains the FINRA ADF provided FINRA Best Bid Market Maker identifier of the Market Maker that had the FINRA Best Bid (FBBO).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long finraBestBidMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FINRA_BEST_BID_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Contains the FINRA ADF provided FINRA Best Offer Quote Condition associated with the Best FINRA Offer Price that had the FINRA Best Offer
      *
      * @return the value, or null when the protocol declares none for {@link #finraBestOfferQuoteConditionRaw()}
@@ -265,6 +277,18 @@ public final class FinraSnapshotMessage extends Flyweight implements Message {
      */
     public TextView finraBestOfferMarketMakerId() {
         return finraBestOfferMarketMakerIdView.wrap(buffer, offset + FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET);
+    }
+
+    /**
+     * Contains the FINRA ADF provided FINRA Best Offer Market Maker identifier of the Market Maker that had the FINRA Best Offer
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long finraBestOfferMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -59,6 +59,11 @@ public final class ReplacedMessage extends Flyweight implements Message {
     public static final int PRICE_OFFSET = 25;
 
     /**
+     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
+     */
+    public static final int PRICE_DECIMALS = 2;
+
+    /**
      * Where {@link #orderReferenceNumber()} starts, from the message's start.
      */
     public static final int ORDER_REFERENCE_NUMBER_OFFSET = 29;
@@ -146,7 +151,7 @@ public final class ReplacedMessage extends Flyweight implements Message {
     /**
      * The price of this order. 2147483647 represents a `market` order
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
      */
     public long price() {
         return Codec.getIntBE(buffer, offset + PRICE_OFFSET) & 0xFFFFFFFFL;

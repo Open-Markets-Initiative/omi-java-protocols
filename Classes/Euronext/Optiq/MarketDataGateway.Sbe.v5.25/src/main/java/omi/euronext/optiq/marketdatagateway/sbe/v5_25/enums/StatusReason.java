@@ -32,27 +32,27 @@ public enum StatusReason {
     /**
      * KnockIn_by_Issuer
      */
-    KNOCK_INBY_ISSUER((short) 11, "KnockIn_by_Issuer"),
+    KNOCK_IN_BY_ISSUER((short) 11, "KnockIn_by_Issuer"),
 
     /**
      * KnockOut_by_Exchange
      */
-    KNOCK_OUTBY_EXCHANGE((short) 12, "KnockOut_by_Exchange"),
+    KNOCK_OUT_BY_EXCHANGE((short) 12, "KnockOut_by_Exchange"),
 
     /**
      * KnockOut_by_Issuer
      */
-    KNOCK_OUTBY_ISSUER((short) 13, "KnockOut_by_Issuer"),
+    KNOCK_OUT_BY_ISSUER((short) 13, "KnockOut_by_Issuer"),
 
     /**
      * Action_by_Market_Operations
      */
-    ACTIONBY_MARKET_OPERATIONS((short) 15, "Action_by_Market_Operations"),
+    ACTION_BY_MARKET_OPERATIONS((short) 15, "Action_by_Market_Operations"),
 
     /**
      * Waiting_for_Tradable_State
      */
-    WAITINGFOR_TRADABLE_STATE((short) 16, "Waiting_for_Tradable_State"),
+    WAITING_FOR_TRADABLE_STATE((short) 16, "Waiting_for_Tradable_State"),
 
     /**
      * New_Listing
@@ -62,12 +62,12 @@ public enum StatusReason {
     /**
      * Due_to_Underlying
      */
-    DUETO_UNDERLYING((short) 21, "Due_to_Underlying"),
+    DUE_TO_UNDERLYING((short) 21, "Due_to_Underlying"),
 
     /**
      * Outside_of_LP_quotes
      */
-    OUTSIDEOF_L_PQUOTES((short) 22, "Outside_of_LP_quotes"),
+    OUTSIDE_OF_LP_QUOTES((short) 22, "Outside_of_LP_quotes"),
 
     /**
      * Technical
@@ -77,7 +77,7 @@ public enum StatusReason {
     /**
      * Due_to_Leg
      */
-    DUETO_LEG((short) 24, "Due_to_Leg"),
+    DUE_TO_LEG((short) 24, "Due_to_Leg"),
 
     /**
      * statusReason
@@ -123,16 +123,16 @@ public enum StatusReason {
             case 4 -> Optional.of(COLLARS_BREACH);
             case 7 -> Optional.of(AUTOMATIC_REOPENING);
             case 8 -> Optional.of(NO_LIQUIDITY_PROVIDER);
-            case 11 -> Optional.of(KNOCK_INBY_ISSUER);
-            case 12 -> Optional.of(KNOCK_OUTBY_EXCHANGE);
-            case 13 -> Optional.of(KNOCK_OUTBY_ISSUER);
-            case 15 -> Optional.of(ACTIONBY_MARKET_OPERATIONS);
-            case 16 -> Optional.of(WAITINGFOR_TRADABLE_STATE);
+            case 11 -> Optional.of(KNOCK_IN_BY_ISSUER);
+            case 12 -> Optional.of(KNOCK_OUT_BY_EXCHANGE);
+            case 13 -> Optional.of(KNOCK_OUT_BY_ISSUER);
+            case 15 -> Optional.of(ACTION_BY_MARKET_OPERATIONS);
+            case 16 -> Optional.of(WAITING_FOR_TRADABLE_STATE);
             case 20 -> Optional.of(NEW_LISTING);
-            case 21 -> Optional.of(DUETO_UNDERLYING);
-            case 22 -> Optional.of(OUTSIDEOF_L_PQUOTES);
+            case 21 -> Optional.of(DUE_TO_UNDERLYING);
+            case 22 -> Optional.of(OUTSIDE_OF_LP_QUOTES);
             case 23 -> Optional.of(TECHNICAL);
-            case 24 -> Optional.of(DUETO_LEG);
+            case 24 -> Optional.of(DUE_TO_LEG);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

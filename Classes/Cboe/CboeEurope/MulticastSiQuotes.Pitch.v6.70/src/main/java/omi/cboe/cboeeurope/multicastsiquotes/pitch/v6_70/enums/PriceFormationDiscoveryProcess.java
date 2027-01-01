@@ -15,24 +15,24 @@ public enum PriceFormationDiscoveryProcess {
     STANDARD_TRADE_FOR_THE_SPECIFIED_MARKET_MECHANISM_OR_TRADING_MODE('P', "Standard Trade For The Specified Market Mechanism Or Trading Mode"),
 
     /**
-     * Non Price Forming Trade
+     * Npft Non Price Forming Trade Formerly Known As Technical Trade
      */
-    NON_PRICE_FORMING_TRADE('T', "Non Price Forming Trade"),
+    NON_PRICE_FORMING_TRADE('T', "Npft Non Price Forming Trade Formerly Known As Technical Trade"),
 
     /**
-     * Trade Not Contributing To Price Discovery Process
+     * Tncp Trade Not Contributing To Price Discovery Process Formerly Technical Trade
      */
-    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS('J', "Trade Not Contributing To Price Discovery Process"),
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS('J', "Tncp Trade Not Contributing To Price Discovery Process Formerly Technical Trade"),
 
     /**
-     * Price Is Currently Not Available But Pending
+     * Pndg Price Is Currently Not Available But Pending
      */
-    PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('N', "Price Is Currently Not Available But Pending"),
+    PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('N', "Pndg Price Is Currently Not Available But Pending"),
 
     /**
      * Noap Price Is Not Applicable
      */
-    NOAP_PRICE_IS_NOT_APPLICABLE('Z', "Noap Price Is Not Applicable");
+    PRICE_IS_NOT_APPLICABLE('Z', "Noap Price Is Not Applicable");
 
     private final char wire;
 
@@ -73,7 +73,7 @@ public enum PriceFormationDiscoveryProcess {
             case 'T' -> Optional.of(NON_PRICE_FORMING_TRADE);
             case 'J' -> Optional.of(TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS);
             case 'N' -> Optional.of(PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING);
-            case 'Z' -> Optional.of(NOAP_PRICE_IS_NOT_APPLICABLE);
+            case 'Z' -> Optional.of(PRICE_IS_NOT_APPLICABLE);
             default -> Optional.empty();
         };
     }

@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.dispatch;
 
 import omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.messages.application.ComplexStrategyDirectoryMessage;
+import omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.messages.application.SnapshotMessage;
 import omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.messages.application.StrategyBestAskUpdateMessage;
 import omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.messages.application.StrategyBestBidAndAskUpdateMessage;
 import omi.flyweights.nasdaq.iseoptions.spreadtopofmarket.glimpse.v2_02.messages.application.StrategyBestBidUpdateMessage;
@@ -28,6 +29,8 @@ public final class SequencedMessageDecoder {
     private final StrategyBestBidUpdateMessage strategyBestBidUpdateMessage = new StrategyBestBidUpdateMessage();
 
     private final StrategyBestAskUpdateMessage strategyBestAskUpdateMessage = new StrategyBestAskUpdateMessage();
+
+    private final SnapshotMessage snapshotMessage = new SnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -65,6 +68,9 @@ public final class SequencedMessageDecoder {
             case 'd':
                 strategyBestAskUpdateMessage.wrap(buffer, offset, end);
                 return strategyBestAskUpdateMessage;
+            case 'M':
+                snapshotMessage.wrap(buffer, offset, end);
+                return snapshotMessage;
             default:
                 return null;
         }

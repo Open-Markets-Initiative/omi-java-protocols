@@ -7,7 +7,9 @@ import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.DeleteOrderSing
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.EnterBestQuoteRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.GatewayRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.Heartbeat;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.InquireEnrichmentRuleIdListRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.InquireSessionListRequest;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.InquireUserRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.LogonRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.LogoutRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.MassQuoteRequest;
@@ -16,6 +18,7 @@ import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.ModifyOrderSing
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.NewOrderSingleRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.NewOrderSingleShortRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.QuoteActivationRequest;
+import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.RetransmitMeMessageRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.RetransmitRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.RfqRequest;
 import omi.flyweights.eurex.t7.xti.fbe.v6_0.messages.application.SubscribeRequest;
@@ -47,7 +50,11 @@ public final class ClientPayloadDecoder {
 
     private final Heartbeat heartbeat = new Heartbeat();
 
+    private final InquireEnrichmentRuleIdListRequest inquireEnrichmentRuleIdListRequest = new InquireEnrichmentRuleIdListRequest();
+
     private final InquireSessionListRequest inquireSessionListRequest = new InquireSessionListRequest();
+
+    private final InquireUserRequest inquireUserRequest = new InquireUserRequest();
 
     private final LogonRequest logonRequest = new LogonRequest();
 
@@ -66,6 +73,8 @@ public final class ClientPayloadDecoder {
     private final QuoteActivationRequest quoteActivationRequest = new QuoteActivationRequest();
 
     private final RfqRequest rfqRequest = new RfqRequest();
+
+    private final RetransmitMeMessageRequest retransmitMeMessageRequest = new RetransmitMeMessageRequest();
 
     private final RetransmitRequest retransmitRequest = new RetransmitRequest();
 
@@ -122,9 +131,17 @@ public final class ClientPayloadDecoder {
             heartbeat.wrap(buffer, offset, end);
             return heartbeat;
         }
+        if (templateId == 10040L) {
+            inquireEnrichmentRuleIdListRequest.wrap(buffer, offset, end);
+            return inquireEnrichmentRuleIdListRequest;
+        }
         if (templateId == 10035L) {
             inquireSessionListRequest.wrap(buffer, offset, end);
             return inquireSessionListRequest;
+        }
+        if (templateId == 10038L) {
+            inquireUserRequest.wrap(buffer, offset, end);
+            return inquireUserRequest;
         }
         if (templateId == 10000L) {
             logonRequest.wrap(buffer, offset, end);
@@ -161,6 +178,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10401L) {
             rfqRequest.wrap(buffer, offset, end);
             return rfqRequest;
+        }
+        if (templateId == 10026L) {
+            retransmitMeMessageRequest.wrap(buffer, offset, end);
+            return retransmitMeMessageRequest;
         }
         if (templateId == 10008L) {
             retransmitRequest.wrap(buffer, offset, end);

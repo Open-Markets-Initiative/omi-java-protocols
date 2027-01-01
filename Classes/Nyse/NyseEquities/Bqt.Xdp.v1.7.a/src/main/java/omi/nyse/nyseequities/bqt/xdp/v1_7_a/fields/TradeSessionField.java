@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
- * A trading session value
+ * A Trading Session can be a combination of the three-bit values
  *
  * <p>A 1-byte packed bitfield; each accessor masks its own bit range out of the container.</p>
  */

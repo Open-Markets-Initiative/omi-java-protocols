@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.PrintOptions;
 
 /**
- * The unique Trade ID assigned by the source system
+ * The ID of trade being cancelled.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

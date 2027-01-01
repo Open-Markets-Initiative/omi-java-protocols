@@ -179,9 +179,21 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * sendingTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long sendingTimeOptional() {
         return Codec.getLongLE(buffer, offset + SENDING_TIME_OPTIONAL_OFFSET);
@@ -190,7 +202,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * oEGINFromMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMember() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_MEMBER_OFFSET);
@@ -199,7 +211,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * oEGOUTTimeToME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutTimeToMe() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TIME_TO_ME_OFFSET);
@@ -208,7 +220,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * bookIn
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookIn() {
         return Codec.getLongLE(buffer, offset + BOOK_IN_OFFSET);
@@ -217,7 +229,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * bookOUTTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookOutTime() {
         return Codec.getLongLE(buffer, offset + BOOK_OUT_TIME_OFFSET);
@@ -226,7 +238,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * oEGINFromME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMe() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_ME_OFFSET);
@@ -235,7 +247,7 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMember() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OFFSET);
@@ -298,6 +310,18 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     }
 
     /**
+     * instrumentGroupCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * side
      *
      * @return the value, or null when the protocol declares none for {@link #sideOptionalRaw()}
@@ -354,6 +378,18 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
     }
 
     /**
+     * maturity
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityRaw() {
+        return Codec.getLongBE(buffer, offset + MATURITY_OFFSET);
+    }
+
+    /**
      * accountType
      *
      * @return the value, or null when the protocol declares none for {@link #accountTypeOptionalRaw()}
@@ -394,13 +430,13 @@ public final class MassCancelAckMessage extends Flyweight implements Message {
         builder.append(NAME).append('{');
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", firmId=").append(firmId());
-        builder.append(", sendingTimeOptional=").append(Long.toUnsignedString(sendingTimeOptional()));
-        builder.append(", oegInFromMember=").append(Long.toUnsignedString(oegInFromMember()));
-        builder.append(", oegOutTimeToMe=").append(Long.toUnsignedString(oegOutTimeToMe()));
-        builder.append(", bookIn=").append(Long.toUnsignedString(bookIn()));
-        builder.append(", bookOutTime=").append(Long.toUnsignedString(bookOutTime()));
-        builder.append(", oegInFromMe=").append(Long.toUnsignedString(oegInFromMe()));
-        builder.append(", oegOutToMember=").append(Long.toUnsignedString(oegOutToMember()));
+        builder.append(", sendingTimeOptional=").append(sendingTimeOptional());
+        builder.append(", oegInFromMember=").append(oegInFromMember());
+        builder.append(", oegOutTimeToMe=").append(oegOutTimeToMe());
+        builder.append(", bookIn=").append(bookIn());
+        builder.append(", bookOutTime=").append(bookOutTime());
+        builder.append(", oegInFromMe=").append(oegInFromMe());
+        builder.append(", oegOutToMember=").append(oegOutToMember());
         builder.append(", clientOrderId=").append(clientOrderId());
         builder.append(", totalAffectedOrders=").append(totalAffectedOrders());
         builder.append(", symbolIndexOptional=").append(symbolIndexOptional());

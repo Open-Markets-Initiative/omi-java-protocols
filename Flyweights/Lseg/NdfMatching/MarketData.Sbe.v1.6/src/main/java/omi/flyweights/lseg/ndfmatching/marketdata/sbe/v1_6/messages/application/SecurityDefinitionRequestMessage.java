@@ -2,6 +2,7 @@ package omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application
 
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.enums.SecurityRequestType;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.enums.SubscriptionRequestTypeSubscriptionRequestTypeEnumSecDef;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.types.Codec;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.types.Flyweight;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.types.Message;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.types.TextView;
@@ -70,6 +71,18 @@ public final class SecurityDefinitionRequestMessage extends Flyweight implements
      */
     public TextView securityReqId() {
         return securityReqIdView.wrap(buffer, offset + SECURITY_REQ_ID_OFFSET);
+    }
+
+    /**
+     * SecurityReqID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityReqIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_REQ_ID_OFFSET);
     }
 
     /**

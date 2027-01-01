@@ -714,6 +714,18 @@ public final class NewCrossBtfMessage extends Flyweight implements Message {
     }
 
     /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mtfCommonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + MTF_COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
      * Price of the BTF.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS

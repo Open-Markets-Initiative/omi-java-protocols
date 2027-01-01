@@ -271,6 +271,18 @@ public final class OrderMassActionRequestMessage extends Flyweight implements Me
     }
 
     /**
+     * asset
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long assetRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ASSET_OFFSET);
+    }
+
+    /**
      * securityID
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods

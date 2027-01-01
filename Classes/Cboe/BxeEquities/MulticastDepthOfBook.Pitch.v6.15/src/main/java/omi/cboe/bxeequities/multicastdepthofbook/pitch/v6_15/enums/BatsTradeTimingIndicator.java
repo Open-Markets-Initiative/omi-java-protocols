@@ -25,9 +25,9 @@ public enum BatsTradeTimingIndicator {
     THE_TRADE_WAS_REPORTED_TO_BATS_LATE_AND_OUT_OF_THE_MAIN_SESSION('3', "The Trade Was Reported To Bats Late And Out Of The Main Session"),
 
     /**
-     * Otherwise Note This Flag Is Not Defined By Mmt
+     * Otherwise
      */
-    OTHERWISE_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT('-', "Otherwise Note This Flag Is Not Defined By Mmt");
+    OTHERWISE('-', "Otherwise");
 
     private final char wire;
 
@@ -67,7 +67,7 @@ public enum BatsTradeTimingIndicator {
             case '1' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_BATS_LATE);
             case '2' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_BATS_OUT_OF_THE_MAIN_SESSION);
             case '3' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_BATS_LATE_AND_OUT_OF_THE_MAIN_SESSION);
-            case '-' -> Optional.of(OTHERWISE_NOTE_THIS_FLAG_IS_NOT_DEFINED_BY_MMT);
+            case '-' -> Optional.of(OTHERWISE);
             default -> Optional.empty();
         };
     }

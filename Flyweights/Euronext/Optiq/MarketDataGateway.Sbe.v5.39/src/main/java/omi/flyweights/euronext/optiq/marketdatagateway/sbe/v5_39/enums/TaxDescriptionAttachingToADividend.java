@@ -10,7 +10,7 @@ public enum TaxDescriptionAttachingToADividend {
     /**
      * Deduced_at_Source
      */
-    DEDUCEDAT_SOURCE('D'),
+    DEDUCED_AT_SOURCE('D'),
 
     /**
      * taxDescriptionAttachingToADividend

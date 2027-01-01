@@ -10,37 +10,37 @@ public enum ClearingInstruction {
     /**
      * Process_normally__formerly_Systematic_posting_
      */
-    PROCESSNORMALLYFORMERLY_SYSTEMATICPOSTING(0),
+    PROCESS_NORMALLY_FORMERLY_SYSTEMATIC_POSTING(0),
 
     /**
      * Manual_mode
      */
-    MANUALMODE(8),
+    MANUAL_MODE(8),
 
     /**
      * Automatic_posting_mode
      */
-    AUTOMATICPOSTINGMODE(9),
+    AUTOMATIC_POSTING_MODE(9),
 
     /**
      * Automatic_give_up_mode
      */
-    AUTOMATICGIVEUPMODE(10),
+    AUTOMATIC_GIVE_UP_MODE(10),
 
     /**
      * Automatic_and_account_authorization
      */
-    AUTOMATICANDACCOUNTAUTHORIZATION(4008),
+    AUTOMATIC_AND_ACCOUNT_AUTHORIZATION(4008),
 
     /**
      * Manual_and_account_authorization
      */
-    MANUALANDACCOUNTAUTHORIZATION(4009),
+    MANUAL_AND_ACCOUNT_AUTHORIZATION(4009),
 
     /**
      * Give_up_to_single_firm
      */
-    GIVEUPTOSINGLEFIRM(4010);
+    GIVE_UP_TO_SINGLE_FIRM(4010);
 
     private static final ClearingInstruction[] VALUES = values();
 

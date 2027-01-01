@@ -17,7 +17,7 @@ public enum TradingCapacity {
     /**
      * Issuer/Liquidity Provider
      */
-    BROKERDEALER((short) 3, "Issuer/Liquidity Provider"),
+    BROKER_DEALER((short) 3, "Issuer/Liquidity Provider"),
 
     /**
      * Principal (Proprietary)
@@ -85,7 +85,7 @@ public enum TradingCapacity {
     public static Optional<TradingCapacity> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(CUSTOMER);
-            case 3 -> Optional.of(BROKERDEALER);
+            case 3 -> Optional.of(BROKER_DEALER);
             case 5 -> Optional.of(PRINCIPAL);
             case 6 -> Optional.of(MARKET_MAKER);
             case 9 -> Optional.of(RISKLESS_PRINCIPAL);

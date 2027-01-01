@@ -2,6 +2,7 @@ package omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.messages.ap
 
 import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.groups.ParamGroupEntry;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.groups.ParamGroupList;
+import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.types.Codec;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.types.Flyweight;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.types.Message;
 import omi.flyweights.cboe.c1options.binaryorderentry.boe.v2_11_115.types.TextView;
@@ -100,6 +101,18 @@ public final class LoginRequestMessage extends Flyweight implements Message {
     }
 
     /**
+     * Session Sub ID supplied by Cboe.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SESSION_SUB_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Username supplied by Cboe.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -108,6 +121,18 @@ public final class LoginRequestMessage extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * Username supplied by Cboe.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return (Codec.getIntBE(buffer, offset + USERNAME_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

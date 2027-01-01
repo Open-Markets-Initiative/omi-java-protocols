@@ -7,12 +7,15 @@ import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.applicat
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.ClearingMemberInitiateOperationMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.ConfirmConnectionMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.ConnectionConfirmedMessage;
+import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.FinalSequentialNumberNotificationForGroupMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.FlexClearingMemberInitiateOperationConfirmedMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.FlexClearingMemberInitiateOperationMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.LogonNoticeMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.LogoutConfirmedMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.LogoutMessage;
+import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.OrderStatusReportLongFormatMessage;
+import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.OrderStatusReportMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.RequestLogonMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.WakeUpCallConfirmedMessage;
 import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.messages.application.WakeUpCallMessage;
@@ -21,7 +24,7 @@ import omi.taifex.taifexderivatives.clearingmember.tmp.v2_18_7.types.Message;
 /**
  * Selects the message a Payload branch holds by its Message Type.
  *
- * <p>Messages it may select that this library does not decode: OrderStatusReportMessage, OrderStatusReportLongFormatMessage, ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage, FlexOrderStatusReportMessage.</p>
+ * <p>Messages it may select that this library does not decode: FlexOrderStatusReportMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -61,6 +64,12 @@ public final class PayloadDispatch {
             message = new ConfirmConnectionMessage();
         } else if (messageType == 105L) {
             message = new ConnectionConfirmedMessage();
+        } else if (messageType == 102L) {
+            message = new OrderStatusReportMessage();
+        } else if (messageType == 132L) {
+            message = new OrderStatusReportLongFormatMessage();
+        } else if (messageType == 106L) {
+            message = new ExecutionReportIncludingHeadOfficeAndBranchOfficesMessage();
         } else if (messageType == 115L) {
             message = new ClearingMemberInitiateOperationMessage();
         } else if (messageType == 116L) {

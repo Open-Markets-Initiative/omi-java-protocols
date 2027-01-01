@@ -42,7 +42,7 @@ public enum PriceType {
     /**
      * NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility
      */
-    NA_VFORTHEINSTRUMENTSELIGIBLETOTHE_NAV_TRADING_FACILITY((short) 10, "NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility"),
+    NAV_FOR_THE_INSTRUMENTS_ELIGIBLE_TO_THE_NAV_TRADING_FACILITY((short) 10, "NAV_for_the_instruments_eligible_to_the_NAV_Trading_Facility"),
 
     /**
      * Adjusted_Closing_Price
@@ -62,22 +62,22 @@ public enum PriceType {
     /**
      * Min_Price_Out_of_Session_Trades
      */
-    MIN_PRICE_OUTOF_SESSION_TRADES((short) 19, "Min_Price_Out_of_Session_Trades"),
+    MIN_PRICE_OUT_OF_SESSION_TRADES((short) 19, "Min_Price_Out_of_Session_Trades"),
 
     /**
      * Max_Price_Out_of_Session_Trades
      */
-    MAX_PRICE_OUTOF_SESSION_TRADES((short) 20, "Max_Price_Out_of_Session_Trades"),
+    MAX_PRICE_OUT_OF_SESSION_TRADES((short) 20, "Max_Price_Out_of_Session_Trades"),
 
     /**
      * Min_Price_Out_of_Session_Block_Trades
      */
-    MIN_PRICE_OUTOF_SESSION_BLOCK_TRADES((short) 21, "Min_Price_Out_of_Session_Block_Trades"),
+    MIN_PRICE_OUT_OF_SESSION_BLOCK_TRADES((short) 21, "Min_Price_Out_of_Session_Block_Trades"),
 
     /**
      * Max_Price_Out_of_Session_Block_Trades
      */
-    MAX_PRICE_OUTOF_SESSION_BLOCK_TRADES((short) 22, "Max_Price_Out_of_Session_Block_Trades"),
+    MAX_PRICE_OUT_OF_SESSION_BLOCK_TRADES((short) 22, "Max_Price_Out_of_Session_Block_Trades"),
 
     /**
      * Valuation_Price
@@ -165,14 +165,14 @@ public enum PriceType {
             case 7 -> Optional.of(PROVISIONAL_INTRADAY);
             case 8 -> Optional.of(OFFICIAL_INTRADAY);
             case 9 -> Optional.of(OFFICIAL_YDSP);
-            case 10 -> Optional.of(NA_VFORTHEINSTRUMENTSELIGIBLETOTHE_NAV_TRADING_FACILITY);
+            case 10 -> Optional.of(NAV_FOR_THE_INSTRUMENTS_ELIGIBLE_TO_THE_NAV_TRADING_FACILITY);
             case 12 -> Optional.of(ADJUSTED_CLOSING_PRICE);
             case 13 -> Optional.of(SUBSCRIPTION_PRICE);
             case 14 -> Optional.of(INDICATIVE_MATCHING_PRICE);
-            case 19 -> Optional.of(MIN_PRICE_OUTOF_SESSION_TRADES);
-            case 20 -> Optional.of(MAX_PRICE_OUTOF_SESSION_TRADES);
-            case 21 -> Optional.of(MIN_PRICE_OUTOF_SESSION_BLOCK_TRADES);
-            case 22 -> Optional.of(MAX_PRICE_OUTOF_SESSION_BLOCK_TRADES);
+            case 19 -> Optional.of(MIN_PRICE_OUT_OF_SESSION_TRADES);
+            case 20 -> Optional.of(MAX_PRICE_OUT_OF_SESSION_TRADES);
+            case 21 -> Optional.of(MIN_PRICE_OUT_OF_SESSION_BLOCK_TRADES);
+            case 22 -> Optional.of(MAX_PRICE_OUT_OF_SESSION_BLOCK_TRADES);
             case 23 -> Optional.of(VALUATION_PRICE);
             case 24 -> Optional.of(FUND_SUBSCRIPTION);
             case 25 -> Optional.of(FUND_REDEMPTION);

@@ -7,7 +7,7 @@ import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Cumulative Sell contracts at the Reference Price and below
+ * Cumulative Sell contracts at the Reference Price and below.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

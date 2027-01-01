@@ -7,16 +7,16 @@ import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.AddOrderMboMe
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.AddOrderShortMboMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.InstrumentStatusMessage;
-import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.LoginRequestMessage;
-import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.LoginResponseMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.OrderBookClearMessage;
-import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.ReplayRequestMessage;
-import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.ReplayResponseMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.StatisticsMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.StatisticsUpdateMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.SystemEventMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.application.TradeMessage;
+import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.session.LoginRequestMessage;
+import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.session.LoginResponseMessage;
+import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.session.ReplayRequestMessage;
+import omi.lseg.lse.level2mboreplay.gtp.v27_3.messages.session.ReplayResponseMessage;
 import omi.lseg.lse.level2mboreplay.gtp.v27_3.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

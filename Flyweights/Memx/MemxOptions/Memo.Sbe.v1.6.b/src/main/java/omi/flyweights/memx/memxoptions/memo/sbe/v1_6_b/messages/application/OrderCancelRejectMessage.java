@@ -106,7 +106,7 @@ public final class OrderCancelRejectMessage extends Flyweight implements Message
     }
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      *
      * @return the value, or null when the protocol declares none for {@link #cxlRejResponseToRaw()}
      */
@@ -115,7 +115,7 @@ public final class OrderCancelRejectMessage extends Flyweight implements Message
     }
 
     /**
-     * Identifies the request that this cancel reject is responding to.
+     * Type of request that this cancel reject is responding to.
      *
      * @return the value as it was sent
      */
@@ -150,6 +150,18 @@ public final class OrderCancelRejectMessage extends Flyweight implements Message
      */
     public TextView optionsSecurityIdOptional() {
         return optionsSecurityIdOptionalView.wrap(buffer, offset + OPTIONS_SECURITY_ID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long optionsSecurityIdOptionalRaw() {
+        return Codec.getLongBE(buffer, offset + OPTIONS_SECURITY_ID_OPTIONAL_OFFSET);
     }
 
     /**

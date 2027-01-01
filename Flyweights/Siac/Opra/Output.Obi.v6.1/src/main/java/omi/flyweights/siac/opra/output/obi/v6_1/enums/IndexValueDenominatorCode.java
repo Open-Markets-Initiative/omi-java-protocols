@@ -1,7 +1,7 @@
 package omi.flyweights.siac.opra.output.obi.v6_1.enums;
 
 /**
- * Contains the index value using last sale values of index components.
+ * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

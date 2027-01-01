@@ -277,6 +277,18 @@ public final class SiQuoteMessage extends Flyweight implements Message {
     }
 
     /**
+     * Currency Code as per ISO 4217. For additional currencies supported refer to the Additional Field Values section of this document.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
      * Identification of the regulatory regime under which the transaction was published. The value sent by the source venue is passed on.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -285,6 +297,18 @@ public final class SiQuoteMessage extends Flyweight implements Message {
      */
     public TextView venueOfPublication() {
         return venueOfPublicationView.wrap(buffer, offset + VENUE_OF_PUBLICATION_OFFSET);
+    }
+
+    /**
+     * Identification of the regulatory regime under which the transaction was published. The value sent by the source venue is passed on.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueOfPublicationRaw() {
+        return (Codec.getIntBE(buffer, offset + VENUE_OF_PUBLICATION_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

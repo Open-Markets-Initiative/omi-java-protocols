@@ -136,6 +136,18 @@ public final class IndicesComponentsMessage extends Flyweight implements Message
     }
 
     /**
+     * See Indices Components Catalog on the Connections and Appendix document
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long componentRaw() {
+        return (Codec.getShortBE(buffer, offset + COMPONENT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * See Industry Classification on the Connections and Appendix document
      *
      * @return the value
@@ -174,6 +186,18 @@ public final class IndicesComponentsMessage extends Flyweight implements Message
     }
 
     /**
+     * Issuer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ISSUER_OFFSET);
+    }
+
+    /**
      * Series code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -182,6 +206,18 @@ public final class IndicesComponentsMessage extends Flyweight implements Message
      */
     public TextView series() {
         return seriesView.wrap(buffer, offset + SERIES_OFFSET);
+    }
+
+    /**
+     * Series code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long seriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SERIES_OFFSET);
     }
 
     /**

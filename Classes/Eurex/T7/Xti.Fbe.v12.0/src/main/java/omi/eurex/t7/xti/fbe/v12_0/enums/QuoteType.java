@@ -37,7 +37,7 @@ public enum QuoteType {
     /**
      * PWT within Special Auction
      */
-    PW_TWITHIN_SPECIAL_AUCTION((short) 104, "PWT within Special Auction"),
+    PWT_WITHIN_SPECIAL_AUCTION((short) 104, "PWT within Special Auction"),
 
     /**
      * No Value
@@ -84,7 +84,7 @@ public enum QuoteType {
             case 101 -> Optional.of(TRADEABLE_MATCHING);
             case 102 -> Optional.of(TRADEABLE_PWT);
             case 103 -> Optional.of(SPECIAL_AUCTION);
-            case 104 -> Optional.of(PW_TWITHIN_SPECIAL_AUCTION);
+            case 104 -> Optional.of(PWT_WITHIN_SPECIAL_AUCTION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

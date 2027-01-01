@@ -165,6 +165,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
     }
 
     /**
+     * Orderbook group identifier Blank if system wide event
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Price of the order
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -182,6 +194,18 @@ public final class OrderAddedWithAttributesMessage extends Flyweight implements 
      */
     public TextView attribution() {
         return attributionView.wrap(buffer, offset + ATTRIBUTION_OFFSET);
+    }
+
+    /**
+     * Reserved Always blank
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

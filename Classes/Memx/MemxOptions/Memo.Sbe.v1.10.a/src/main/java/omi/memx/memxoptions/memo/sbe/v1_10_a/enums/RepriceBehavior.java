@@ -3,7 +3,7 @@ package omi.memx.memxoptions.memo.sbe.v1_10_a.enums;
 import java.util.Optional;
 
 /**
- * Defines the reprice behavior when market is locked or crossed.
+ * Reprice behavior when market is locked or crossed.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

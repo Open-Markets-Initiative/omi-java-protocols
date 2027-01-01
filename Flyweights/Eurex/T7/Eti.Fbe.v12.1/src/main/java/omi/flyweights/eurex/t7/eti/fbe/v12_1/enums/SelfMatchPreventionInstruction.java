@@ -10,12 +10,12 @@ public enum SelfMatchPreventionInstruction {
     /**
      * Reject cross on business unit level
      */
-    CROSSREJECTED_BU((short) 100),
+    CROSS_REJECTED_BU((short) 100),
 
     /**
      * Reject cross on market level
      */
-    CROSSREJECTED_MARKET((short) 101),
+    CROSS_REJECTED_MARKET((short) 101),
 
     /**
      * No Value

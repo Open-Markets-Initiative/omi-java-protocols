@@ -213,6 +213,18 @@ public final class SeriesInformationBasicMessage extends Flyweight implements Me
     }
 
     /**
+     * A trading currency is set, fixed at JPY
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * The decimal value for a trading instrument is set
      *
      * @return the value

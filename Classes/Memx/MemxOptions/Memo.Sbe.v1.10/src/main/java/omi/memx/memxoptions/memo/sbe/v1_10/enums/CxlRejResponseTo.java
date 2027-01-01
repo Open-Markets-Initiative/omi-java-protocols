@@ -3,7 +3,7 @@ package omi.memx.memxoptions.memo.sbe.v1_10.enums;
 import java.util.Optional;
 
 /**
- * Identifies the request that this cancel reject is responding to.
+ * Type of request that this cancel reject is responding to.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

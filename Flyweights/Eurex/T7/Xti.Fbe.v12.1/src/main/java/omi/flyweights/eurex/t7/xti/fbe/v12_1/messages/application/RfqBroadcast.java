@@ -1,0 +1,370 @@
+package omi.flyweights.eurex.t7.xti.fbe.v12_1.messages.application;
+
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.enums.ApplId;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.enums.ApplResendFlag;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.enums.LastFragment;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.enums.Side;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.types.Codec;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.types.Flyweight;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.types.Message;
+import omi.flyweights.eurex.t7.xti.fbe.v12_1.types.TextView;
+import org.agrona.DirectBuffer;
+import org.agrona.concurrent.UnsafeBuffer;
+
+/**
+ * Represents the RfqBroadcast message from the Xti protocol.
+ *
+ * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
+ * valid only while those bytes are unchanged.</p>
+ */
+public final class RfqBroadcast extends Flyweight implements Message {
+
+    /**
+     * The message's name in the specification.
+     */
+    public static final String NAME = "Rfq Broadcast";
+
+    /**
+     * The fixed length of the message in bytes.
+     */
+    public static final int BYTE_LENGTH = 98;
+
+    /**
+     * Where {@link #trdRegTsTimeOut()} starts, from the message's start.
+     */
+    public static final int TRD_REG_TS_TIME_OUT_OFFSET = 2;
+
+    /**
+     * Where {@link #notificationIn()} starts, from the message's start.
+     */
+    public static final int NOTIFICATION_IN_OFFSET = 10;
+
+    /**
+     * Where {@link #sendingTime()} starts, from the message's start.
+     */
+    public static final int SENDING_TIME_OFFSET = 18;
+
+    /**
+     * Where {@link #applSubId()} starts, from the message's start.
+     */
+    public static final int APPL_SUB_ID_OFFSET = 26;
+
+    /**
+     * Where {@link #partitionId()} starts, from the message's start.
+     */
+    public static final int PARTITION_ID_OFFSET = 30;
+
+    /**
+     * Where {@link #applMsgId()} starts, from the message's start.
+     */
+    public static final int APPL_MSG_ID_OFFSET = 32;
+
+    /**
+     * Where {@link #applId()} starts, from the message's start.
+     */
+    public static final int APPL_ID_OFFSET = 48;
+
+    /**
+     * Where {@link #applResendFlag()} starts, from the message's start.
+     */
+    public static final int APPL_RESEND_FLAG_OFFSET = 49;
+
+    /**
+     * Where {@link #lastFragment()} starts, from the message's start.
+     */
+    public static final int LAST_FRAGMENT_OFFSET = 50;
+
+    /**
+     * Where {@link #securityId()} starts, from the message's start.
+     */
+    public static final int SECURITY_ID_OFFSET = 58;
+
+    /**
+     * Where {@link #execId()} starts, from the message's start.
+     */
+    public static final int EXEC_ID_OFFSET = 66;
+
+    /**
+     * Where {@link #orderQty()} starts, from the message's start.
+     */
+    public static final int ORDER_QTY_OFFSET = 74;
+
+    /**
+     * The decimal places of {@link #orderQty()}: its raw integer is the value times ten to this power.
+     */
+    public static final int ORDER_QTY_DECIMALS = 4;
+
+    /**
+     * Where {@link #marketSegmentId()} starts, from the message's start.
+     */
+    public static final int MARKET_SEGMENT_ID_OFFSET = 82;
+
+    /**
+     * Where {@link #side()} starts, from the message's start.
+     */
+    public static final int SIDE_OFFSET = 86;
+
+    /**
+     * Where {@link #partyExecutingFirm()} starts, from the message's start.
+     */
+    public static final int PARTY_EXECUTING_FIRM_OFFSET = 87;
+
+    private final UnsafeBuffer applMsgIdView = new UnsafeBuffer(new byte[0]);
+
+    private final TextView partyExecutingFirmView = new TextView(5, (byte) ' ', false, true);
+
+    /**
+     * Creates a flyweight wrapping nothing; a decoder wraps it.
+     */
+    public RfqBroadcast() {
+    }
+
+    @Override
+    public String name() {
+        return NAME;
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Trd Reg Ts Time Out
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long trdRegTsTimeOut() {
+        return Codec.getLongLE(buffer, offset + TRD_REG_TS_TIME_OUT_OFFSET);
+    }
+
+    /**
+     * Notification In
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long notificationIn() {
+        return Codec.getLongLE(buffer, offset + NOTIFICATION_IN_OFFSET);
+    }
+
+    /**
+     * Sending Time
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long sendingTime() {
+        return Codec.getLongLE(buffer, offset + SENDING_TIME_OFFSET);
+    }
+
+    /**
+     * Appl Sub Id
+     *
+     * @return the value
+     */
+    public long applSubId() {
+        return Codec.getIntLE(buffer, offset + APPL_SUB_ID_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * Partition Id
+     *
+     * @return the value
+     */
+    public int partitionId() {
+        return Codec.getShortLE(buffer, offset + PARTITION_ID_OFFSET) & 0xFFFF;
+    }
+
+    /**
+     * Appl Msg Id
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the bytes
+     */
+    public DirectBuffer applMsgId() {
+        applMsgIdView.wrap(buffer, offset + APPL_MSG_ID_OFFSET, 16);
+        return applMsgIdView;
+    }
+
+    /**
+     * Appl Id
+     *
+     * @return the value, or null when the protocol declares none for {@link #applIdRaw()}
+     */
+    public ApplId applId() {
+        return ApplId.get(applIdRaw());
+    }
+
+    /**
+     * Appl Id
+     *
+     * @return the value as it was sent
+     */
+    public short applIdRaw() {
+        return (short) (buffer.getByte(offset + APPL_ID_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Appl Resend Flag
+     *
+     * @return the value, or null when the protocol declares none for {@link #applResendFlagRaw()}
+     */
+    public ApplResendFlag applResendFlag() {
+        return ApplResendFlag.get(applResendFlagRaw());
+    }
+
+    /**
+     * Appl Resend Flag
+     *
+     * @return the value as it was sent
+     */
+    public short applResendFlagRaw() {
+        return (short) (buffer.getByte(offset + APPL_RESEND_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Last Fragment
+     *
+     * @return the value, or null when the protocol declares none for {@link #lastFragmentRaw()}
+     */
+    public LastFragment lastFragment() {
+        return LastFragment.get(lastFragmentRaw());
+    }
+
+    /**
+     * Last Fragment
+     *
+     * @return the value as it was sent
+     */
+    public short lastFragmentRaw() {
+        return (short) (buffer.getByte(offset + LAST_FRAGMENT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Security Id
+     *
+     * @return the value
+     */
+    public long securityId() {
+        return Codec.getLongLE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
+     * Exec Id
+     *
+     * @return nanoseconds since the Unix epoch
+     */
+    public long execId() {
+        return Codec.getLongLE(buffer, offset + EXEC_ID_OFFSET);
+    }
+
+    /**
+     * Order Qty
+     *
+     * @return the raw integer, the value times ten to the power of ORDER_QTY_DECIMALS
+     */
+    public long orderQty() {
+        return Codec.getLongLE(buffer, offset + ORDER_QTY_OFFSET);
+    }
+
+    /**
+     * Market Segment Id
+     *
+     * @return the value
+     */
+    public int marketSegmentId() {
+        return Codec.getIntLE(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Side
+     *
+     * @return the value, or null when the protocol declares none for {@link #sideRaw()}
+     */
+    public Side side() {
+        return Side.get(sideRaw());
+    }
+
+    /**
+     * Side
+     *
+     * @return the value as it was sent
+     */
+    public short sideRaw() {
+        return (short) (buffer.getByte(offset + SIDE_OFFSET) & 0xFF);
+    }
+
+    /**
+     * Party Executing Firm
+     *
+     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
+     *
+     * @return the text, its padding left out
+     */
+    public TextView partyExecutingFirm() {
+        return partyExecutingFirmView.wrap(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    @Override
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append(NAME).append('{');
+        builder.append("trdRegTsTimeOut=").append(trdRegTsTimeOut());
+        builder.append(", notificationIn=").append(notificationIn());
+        builder.append(", sendingTime=").append(sendingTime());
+        builder.append(", applSubId=").append(applSubId());
+        builder.append(", partitionId=").append(partitionId());
+        builder.append(", applMsgId=");
+        Codec.appendHex(builder, buffer, offset + APPL_MSG_ID_OFFSET, 16);
+        ApplId applId = applId();
+        if (applId == null) {
+            builder.append(", applId=").append(applIdRaw());
+        }
+        else {
+            builder.append(", applId=").append(applId.name());
+        }
+        ApplResendFlag applResendFlag = applResendFlag();
+        if (applResendFlag == null) {
+            builder.append(", applResendFlag=").append(applResendFlagRaw());
+        }
+        else {
+            builder.append(", applResendFlag=").append(applResendFlag.name());
+        }
+        LastFragment lastFragment = lastFragment();
+        if (lastFragment == null) {
+            builder.append(", lastFragment=").append(lastFragmentRaw());
+        }
+        else {
+            builder.append(", lastFragment=").append(lastFragment.name());
+        }
+        builder.append(", securityId=").append(securityId());
+        builder.append(", execId=").append(execId());
+        builder.append(", orderQty=").append(orderQty());
+        builder.append(", marketSegmentId=").append(marketSegmentId());
+        Side side = side();
+        if (side == null) {
+            builder.append(", side=").append(sideRaw());
+        }
+        else {
+            builder.append(", side=").append(side.name());
+        }
+        builder.append(", partyExecutingFirm=").append(partyExecutingFirm());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

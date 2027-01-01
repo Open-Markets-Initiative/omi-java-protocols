@@ -81,14 +81,14 @@ public final class RoundTrip {
         check(OrderModified::new);
         check(OrderRejected::new);
         check(PurgeAcknowledgement::new);
-        check(PurgeOrders::new);
+        checkGrouped(PurgeOrders::new, RoundTrip::wire6, true, true, true, 1, 0);
         check(PurgeRejected::new);
         check(QuoteCancelled::new);
         check(QuoteExecution::new);
         check(QuoteRestated::new);
-        checkGrouped(QuoteUpdate::new, RoundTrip::wire6, true, true, true, 1, 0);
-        checkGrouped(QuoteUpdateAcknowledgement::new, RoundTrip::wire7, true, true, true, 1, 0);
-        checkGrouped(QuoteUpdateOption::new, RoundTrip::wire8, true, true, true, 1, 0);
+        checkGrouped(QuoteUpdate::new, RoundTrip::wire7, true, true, true, 1, 0);
+        checkGrouped(QuoteUpdateAcknowledgement::new, RoundTrip::wire8, true, true, true, 1, 0);
+        checkGrouped(QuoteUpdateOption::new, RoundTrip::wire9, true, true, true, 1, 0);
         check(QuoteUpdateRejected::new);
         check(ResetRisk::new);
         check(ResetRiskAcknowledgement::new);
@@ -330,6 +330,27 @@ public final class RoundTrip {
 
     private static byte[] wire6(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 20);
+        random(wire, random, 4);
+        random(wire, random, 6);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 10);
+        random(wire, random, 1);
+        random(wire, random, 18);
+        count(wire, count, 1, false);
+        for (int entry0 = 0; entry0 < entries; entry0++) {
+            random(wire, random, 2);
+        }
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire7(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 16);
         random(wire, random, 4);
         random(wire, random, 4);
@@ -352,7 +373,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire7(Random random, int entries, long count) {
+    private static byte[] wire8(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 16);
@@ -366,7 +387,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire8(Random random, int entries, long count) {
+    private static byte[] wire9(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 16);
         random(wire, random, 4);

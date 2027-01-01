@@ -213,6 +213,18 @@ public final class DerivativeDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Denotes the option root symbol (security symbol)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Last two digits of the year of the option expiration
      *
      * @return the value
@@ -399,6 +411,18 @@ public final class DerivativeDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Trading Currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * MIC
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -407,6 +431,18 @@ public final class DerivativeDirectoryMessage extends Flyweight implements Messa
      */
     public TextView mic() {
         return micView.wrap(buffer, offset + MIC_OFFSET);
+    }
+
+    /**
+     * MIC
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

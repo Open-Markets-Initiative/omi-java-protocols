@@ -143,7 +143,7 @@ public final class NextSharesTradeReportMessage extends Flyweight implements Mes
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -173,6 +173,18 @@ public final class NextSharesTradeReportMessage extends Flyweight implements Mes
      */
     public TextView nextSharesSymbol() {
         return nextSharesSymbolView.wrap(buffer, offset + NEXT_SHARES_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Denotes the symbol of the NextShares for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long nextSharesSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + NEXT_SHARES_SYMBOL_OFFSET);
     }
 
     /**

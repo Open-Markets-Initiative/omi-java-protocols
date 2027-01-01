@@ -23,11 +23,11 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.RfeAnswerField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.StpidField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.SymbolIndexField;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.fields.TradingCapacityField;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCQuoteMessageBidQuoterepGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCQuoteMessageClearingDatasetGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCQuoteMessageModifiableShortCodesGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCQuoteMessageNonModifiableShortCodesGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.DCQuoteMessageOfferQuoterepGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.BidQuoteRepGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.ClearingDatasetGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.ModifiableShortCodesGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.NonModifiableShortCodesGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_65.structs.OfferQuoteRepGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_65.types.PrintOptions;
@@ -137,27 +137,27 @@ public final class DcQuoteMessage implements Message {
     /**
      * BidQuoterep Block
      */
-    private final DCQuoteMessageBidQuoterepGroups dCQuoteMessageBidQuoterepGroups = new DCQuoteMessageBidQuoterepGroups();
+    private final BidQuoteRepGroups bidQuoteRepGroups = new BidQuoteRepGroups();
 
     /**
      * OfferQuoterep Block
      */
-    private final DCQuoteMessageOfferQuoterepGroups dCQuoteMessageOfferQuoterepGroups = new DCQuoteMessageOfferQuoterepGroups();
+    private final OfferQuoteRepGroups offerQuoteRepGroups = new OfferQuoteRepGroups();
 
     /**
      * ClearingDataset Block
      */
-    private final DCQuoteMessageClearingDatasetGroups dCQuoteMessageClearingDatasetGroups = new DCQuoteMessageClearingDatasetGroups();
+    private final ClearingDatasetGroups clearingDatasetGroups = new ClearingDatasetGroups();
 
     /**
      * NonModifiableShortCodes Block
      */
-    private final DCQuoteMessageNonModifiableShortCodesGroups dCQuoteMessageNonModifiableShortCodesGroups = new DCQuoteMessageNonModifiableShortCodesGroups();
+    private final NonModifiableShortCodesGroups nonModifiableShortCodesGroups = new NonModifiableShortCodesGroups();
 
     /**
      * ModifiableShortCodes Block
      */
-    private final DCQuoteMessageModifiableShortCodesGroups dCQuoteMessageModifiableShortCodesGroups = new DCQuoteMessageModifiableShortCodesGroups();
+    private final ModifiableShortCodesGroups modifiableShortCodesGroups = new ModifiableShortCodesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -324,46 +324,46 @@ public final class DcQuoteMessage implements Message {
     /**
      * BidQuoterep Block
      *
-     * @return the DCQuoteMessageBidQuoterepGroups record
+     * @return the BidQuoteRepGroups record
      */
-    public DCQuoteMessageBidQuoterepGroups dCQuoteMessageBidQuoterepGroups() {
-        return dCQuoteMessageBidQuoterepGroups;
+    public BidQuoteRepGroups bidQuoteRepGroups() {
+        return bidQuoteRepGroups;
     }
 
     /**
      * OfferQuoterep Block
      *
-     * @return the DCQuoteMessageOfferQuoterepGroups record
+     * @return the OfferQuoteRepGroups record
      */
-    public DCQuoteMessageOfferQuoterepGroups dCQuoteMessageOfferQuoterepGroups() {
-        return dCQuoteMessageOfferQuoterepGroups;
+    public OfferQuoteRepGroups offerQuoteRepGroups() {
+        return offerQuoteRepGroups;
     }
 
     /**
      * ClearingDataset Block
      *
-     * @return the DCQuoteMessageClearingDatasetGroups record
+     * @return the ClearingDatasetGroups record
      */
-    public DCQuoteMessageClearingDatasetGroups dCQuoteMessageClearingDatasetGroups() {
-        return dCQuoteMessageClearingDatasetGroups;
+    public ClearingDatasetGroups clearingDatasetGroups() {
+        return clearingDatasetGroups;
     }
 
     /**
      * NonModifiableShortCodes Block
      *
-     * @return the DCQuoteMessageNonModifiableShortCodesGroups record
+     * @return the NonModifiableShortCodesGroups record
      */
-    public DCQuoteMessageNonModifiableShortCodesGroups dCQuoteMessageNonModifiableShortCodesGroups() {
-        return dCQuoteMessageNonModifiableShortCodesGroups;
+    public NonModifiableShortCodesGroups nonModifiableShortCodesGroups() {
+        return nonModifiableShortCodesGroups;
     }
 
     /**
      * ModifiableShortCodes Block
      *
-     * @return the DCQuoteMessageModifiableShortCodesGroups record
+     * @return the ModifiableShortCodesGroups record
      */
-    public DCQuoteMessageModifiableShortCodesGroups dCQuoteMessageModifiableShortCodesGroups() {
-        return dCQuoteMessageModifiableShortCodesGroups;
+    public ModifiableShortCodesGroups modifiableShortCodesGroups() {
+        return modifiableShortCodesGroups;
     }
 
     @Override
@@ -373,7 +373,7 @@ public final class DcQuoteMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + dCQuoteMessageBidQuoterepGroups.byteLength() - DCQuoteMessageBidQuoterepGroups.MINIMUM_BYTE_LENGTH + dCQuoteMessageOfferQuoterepGroups.byteLength() - DCQuoteMessageOfferQuoterepGroups.MINIMUM_BYTE_LENGTH + dCQuoteMessageClearingDatasetGroups.byteLength() - DCQuoteMessageClearingDatasetGroups.MINIMUM_BYTE_LENGTH + dCQuoteMessageNonModifiableShortCodesGroups.byteLength() - DCQuoteMessageNonModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + dCQuoteMessageModifiableShortCodesGroups.byteLength() - DCQuoteMessageModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + bidQuoteRepGroups.byteLength() - BidQuoteRepGroups.MINIMUM_BYTE_LENGTH + offerQuoteRepGroups.byteLength() - OfferQuoteRepGroups.MINIMUM_BYTE_LENGTH + clearingDatasetGroups.byteLength() - ClearingDatasetGroups.MINIMUM_BYTE_LENGTH + nonModifiableShortCodesGroups.byteLength() - NonModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + modifiableShortCodesGroups.byteLength() - ModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -481,38 +481,38 @@ public final class DcQuoteMessage implements Message {
             return false;
         }
         cursor += StpidField.BYTE_LENGTH;
-        if (!dCQuoteMessageBidQuoterepGroups.parseFrom(data, cursor, end - 8)) {
+        if (!bidQuoteRepGroups.parseFrom(data, cursor, end - 8)) {
             return false;
         }
-        cursor += dCQuoteMessageBidQuoterepGroups.byteLength();
+        cursor += bidQuoteRepGroups.byteLength();
         if (end - cursor < 8) {
             return false;
         }
-        if (!dCQuoteMessageOfferQuoterepGroups.parseFrom(data, cursor, end - 6)) {
+        if (!offerQuoteRepGroups.parseFrom(data, cursor, end - 6)) {
             return false;
         }
-        cursor += dCQuoteMessageOfferQuoterepGroups.byteLength();
+        cursor += offerQuoteRepGroups.byteLength();
         if (end - cursor < 6) {
             return false;
         }
-        if (!dCQuoteMessageClearingDatasetGroups.parseFrom(data, cursor, end - 4)) {
+        if (!clearingDatasetGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += dCQuoteMessageClearingDatasetGroups.byteLength();
+        cursor += clearingDatasetGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!dCQuoteMessageNonModifiableShortCodesGroups.parseFrom(data, cursor, end - 2)) {
+        if (!nonModifiableShortCodesGroups.parseFrom(data, cursor, end - 2)) {
             return false;
         }
-        cursor += dCQuoteMessageNonModifiableShortCodesGroups.byteLength();
+        cursor += nonModifiableShortCodesGroups.byteLength();
         if (end - cursor < 2) {
             return false;
         }
-        if (!dCQuoteMessageModifiableShortCodesGroups.parseFrom(data, cursor, end)) {
+        if (!modifiableShortCodesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += dCQuoteMessageModifiableShortCodesGroups.byteLength();
+        cursor += modifiableShortCodesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -538,11 +538,11 @@ public final class DcQuoteMessage implements Message {
         cursor = firmId.encode(data, cursor);
         cursor = executionInstructionOptional.encode(data, cursor);
         cursor = stpid.encode(data, cursor);
-        cursor = dCQuoteMessageBidQuoterepGroups.encode(data, cursor);
-        cursor = dCQuoteMessageOfferQuoterepGroups.encode(data, cursor);
-        cursor = dCQuoteMessageClearingDatasetGroups.encode(data, cursor);
-        cursor = dCQuoteMessageNonModifiableShortCodesGroups.encode(data, cursor);
-        cursor = dCQuoteMessageModifiableShortCodesGroups.encode(data, cursor);
+        cursor = bidQuoteRepGroups.encode(data, cursor);
+        cursor = offerQuoteRepGroups.encode(data, cursor);
+        cursor = clearingDatasetGroups.encode(data, cursor);
+        cursor = nonModifiableShortCodesGroups.encode(data, cursor);
+        cursor = modifiableShortCodesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -558,11 +558,11 @@ public final class DcQuoteMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        dCQuoteMessageBidQuoterepGroups.clear();
-        dCQuoteMessageOfferQuoterepGroups.clear();
-        dCQuoteMessageClearingDatasetGroups.clear();
-        dCQuoteMessageNonModifiableShortCodesGroups.clear();
-        dCQuoteMessageModifiableShortCodesGroups.clear();
+        bidQuoteRepGroups.clear();
+        offerQuoteRepGroups.clear();
+        clearingDatasetGroups.clear();
+        nonModifiableShortCodesGroups.clear();
+        modifiableShortCodesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -582,19 +582,19 @@ public final class DcQuoteMessage implements Message {
                 return false;
             }
         }
-        if (!dCQuoteMessageBidQuoterepGroups.isRecognized()) {
+        if (!bidQuoteRepGroups.isRecognized()) {
             return false;
         }
-        if (!dCQuoteMessageOfferQuoterepGroups.isRecognized()) {
+        if (!offerQuoteRepGroups.isRecognized()) {
             return false;
         }
-        if (!dCQuoteMessageClearingDatasetGroups.isRecognized()) {
+        if (!clearingDatasetGroups.isRecognized()) {
             return false;
         }
-        if (!dCQuoteMessageNonModifiableShortCodesGroups.isRecognized()) {
+        if (!nonModifiableShortCodesGroups.isRecognized()) {
             return false;
         }
-        return dCQuoteMessageModifiableShortCodesGroups.isRecognized();
+        return modifiableShortCodesGroups.isRecognized();
     }
 
     @Override
@@ -607,19 +607,19 @@ public final class DcQuoteMessage implements Message {
                 return false;
             }
         }
-        if (!dCQuoteMessageBidQuoterepGroups.isValid()) {
+        if (!bidQuoteRepGroups.isValid()) {
             return false;
         }
-        if (!dCQuoteMessageOfferQuoterepGroups.isValid()) {
+        if (!offerQuoteRepGroups.isValid()) {
             return false;
         }
-        if (!dCQuoteMessageClearingDatasetGroups.isValid()) {
+        if (!clearingDatasetGroups.isValid()) {
             return false;
         }
-        if (!dCQuoteMessageNonModifiableShortCodesGroups.isValid()) {
+        if (!nonModifiableShortCodesGroups.isValid()) {
             return false;
         }
-        if (!dCQuoteMessageModifiableShortCodesGroups.isValid()) {
+        if (!modifiableShortCodesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -696,20 +696,20 @@ public final class DcQuoteMessage implements Message {
         if (!stpid.isDecoded()) {
             return Optional.of(stpid);
         }
-        if (!dCQuoteMessageBidQuoterepGroups.isDecoded()) {
-            return dCQuoteMessageBidQuoterepGroups.failedAt();
+        if (!bidQuoteRepGroups.isDecoded()) {
+            return bidQuoteRepGroups.failedAt();
         }
-        if (!dCQuoteMessageOfferQuoterepGroups.isDecoded()) {
-            return dCQuoteMessageOfferQuoterepGroups.failedAt();
+        if (!offerQuoteRepGroups.isDecoded()) {
+            return offerQuoteRepGroups.failedAt();
         }
-        if (!dCQuoteMessageClearingDatasetGroups.isDecoded()) {
-            return dCQuoteMessageClearingDatasetGroups.failedAt();
+        if (!clearingDatasetGroups.isDecoded()) {
+            return clearingDatasetGroups.failedAt();
         }
-        if (!dCQuoteMessageNonModifiableShortCodesGroups.isDecoded()) {
-            return dCQuoteMessageNonModifiableShortCodesGroups.failedAt();
+        if (!nonModifiableShortCodesGroups.isDecoded()) {
+            return nonModifiableShortCodesGroups.failedAt();
         }
-        if (!dCQuoteMessageModifiableShortCodesGroups.isDecoded()) {
-            return dCQuoteMessageModifiableShortCodesGroups.failedAt();
+        if (!modifiableShortCodesGroups.isDecoded()) {
+            return modifiableShortCodesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -754,11 +754,11 @@ public final class DcQuoteMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(dCQuoteMessageBidQuoterepGroups.diffFields(message.dCQuoteMessageBidQuoterepGroups));
-        changed.addAll(dCQuoteMessageOfferQuoterepGroups.diffFields(message.dCQuoteMessageOfferQuoterepGroups));
-        changed.addAll(dCQuoteMessageClearingDatasetGroups.diffFields(message.dCQuoteMessageClearingDatasetGroups));
-        changed.addAll(dCQuoteMessageNonModifiableShortCodesGroups.diffFields(message.dCQuoteMessageNonModifiableShortCodesGroups));
-        changed.addAll(dCQuoteMessageModifiableShortCodesGroups.diffFields(message.dCQuoteMessageModifiableShortCodesGroups));
+        changed.addAll(bidQuoteRepGroups.diffFields(message.bidQuoteRepGroups));
+        changed.addAll(offerQuoteRepGroups.diffFields(message.offerQuoteRepGroups));
+        changed.addAll(clearingDatasetGroups.diffFields(message.clearingDatasetGroups));
+        changed.addAll(nonModifiableShortCodesGroups.diffFields(message.nonModifiableShortCodesGroups));
+        changed.addAll(modifiableShortCodesGroups.diffFields(message.modifiableShortCodesGroups));
         return changed;
     }
 
@@ -793,15 +793,15 @@ public final class DcQuoteMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            dCQuoteMessageBidQuoterepGroups.toFormattedString(builder, options);
+            bidQuoteRepGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCQuoteMessageOfferQuoterepGroups.toFormattedString(builder, options);
+            offerQuoteRepGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCQuoteMessageClearingDatasetGroups.toFormattedString(builder, options);
+            clearingDatasetGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCQuoteMessageNonModifiableShortCodesGroups.toFormattedString(builder, options);
+            nonModifiableShortCodesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            dCQuoteMessageModifiableShortCodesGroups.toFormattedString(builder, options);
+            modifiableShortCodesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -813,11 +813,11 @@ public final class DcQuoteMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        dCQuoteMessageBidQuoterepGroups.toFormattedString(builder, nested);
-        dCQuoteMessageOfferQuoterepGroups.toFormattedString(builder, nested);
-        dCQuoteMessageClearingDatasetGroups.toFormattedString(builder, nested);
-        dCQuoteMessageNonModifiableShortCodesGroups.toFormattedString(builder, nested);
-        dCQuoteMessageModifiableShortCodesGroups.toFormattedString(builder, nested);
+        bidQuoteRepGroups.toFormattedString(builder, nested);
+        offerQuoteRepGroups.toFormattedString(builder, nested);
+        clearingDatasetGroups.toFormattedString(builder, nested);
+        nonModifiableShortCodesGroups.toFormattedString(builder, nested);
+        modifiableShortCodesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -833,11 +833,11 @@ public final class DcQuoteMessage implements Message {
         if (!(other instanceof DcQuoteMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && dCQuoteMessageBidQuoterepGroups.equals(message.dCQuoteMessageBidQuoterepGroups) && dCQuoteMessageOfferQuoterepGroups.equals(message.dCQuoteMessageOfferQuoterepGroups) && dCQuoteMessageClearingDatasetGroups.equals(message.dCQuoteMessageClearingDatasetGroups) && dCQuoteMessageNonModifiableShortCodesGroups.equals(message.dCQuoteMessageNonModifiableShortCodesGroups) && dCQuoteMessageModifiableShortCodesGroups.equals(message.dCQuoteMessageModifiableShortCodesGroups);
+        return fields.equals(message.fields) && bidQuoteRepGroups.equals(message.bidQuoteRepGroups) && offerQuoteRepGroups.equals(message.offerQuoteRepGroups) && clearingDatasetGroups.equals(message.clearingDatasetGroups) && nonModifiableShortCodesGroups.equals(message.nonModifiableShortCodesGroups) && modifiableShortCodesGroups.equals(message.modifiableShortCodesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, dCQuoteMessageBidQuoterepGroups, dCQuoteMessageOfferQuoterepGroups, dCQuoteMessageClearingDatasetGroups, dCQuoteMessageNonModifiableShortCodesGroups, dCQuoteMessageModifiableShortCodesGroups);
+        return Objects.hash(fields, bidQuoteRepGroups, offerQuoteRepGroups, clearingDatasetGroups, nonModifiableShortCodesGroups, modifiableShortCodesGroups);
     }
 }

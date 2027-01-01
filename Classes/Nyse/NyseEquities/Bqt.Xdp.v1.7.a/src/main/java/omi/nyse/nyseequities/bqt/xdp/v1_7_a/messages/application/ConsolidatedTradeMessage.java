@@ -6,17 +6,23 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.AskPriceField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.AskVolumeField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.BidPriceField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.BidVolumeField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.LiquidityFlagField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.PriceField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeNsField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolIndexField;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumberField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition1Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition2Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition3Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeCondition4Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeIdField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeThroughExemptField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.VolumeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -32,7 +38,7 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 34;
+    public static final int BYTE_LENGTH = 52;
 
     /**
      * This message's declared name.
@@ -57,7 +63,7 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      */
-    private final SymbolSeqNumField symbolSeqNum = new SymbolSeqNumField();
+    private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
      * The unique Trade ID assigned by the source system
@@ -65,7 +71,7 @@ public final class ConsolidatedTradeMessage implements Message {
     private final TradeIdField tradeId = new TradeIdField();
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      */
     private final PriceField price = new PriceField();
 
@@ -95,6 +101,36 @@ public final class ConsolidatedTradeMessage implements Message {
     private final TradeCondition4Field tradeCondition4 = new TradeCondition4Field();
 
     /**
+     * Trade Through Exempt
+     */
+    private final TradeThroughExemptField tradeThroughExempt = new TradeThroughExemptField();
+
+    /**
+     * This field indicates which side added liquidity to the trade. Bit Shift values: 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or ' ' denotes information not available from source system.
+     */
+    private final LiquidityFlagField liquidityFlag = new LiquidityFlagField();
+
+    /**
+     * The Ask price. Use the Price scale from the symbol mapping index.
+     */
+    private final AskPriceField askPrice = new AskPriceField();
+
+    /**
+     * The Ask size
+     */
+    private final AskVolumeField askVolume = new AskVolumeField();
+
+    /**
+     * The Bid price. Use the Price scale from the symbol mapping index.
+     */
+    private final BidPriceField bidPrice = new BidPriceField();
+
+    /**
+     * The Bid size
+     */
+    private final BidVolumeField bidVolume = new BidVolumeField();
+
+    /**
      * ID of the Originating Market
      */
     private final MarketIdField marketId = new MarketIdField();
@@ -102,7 +138,7 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNum, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, marketId);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, tradeThroughExempt, liquidityFlag, askPrice, askVolume, bidPrice, bidVolume, marketId);
 
     private byte[] buffer;
 
@@ -138,10 +174,10 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      *
-     * @return the SymbolSeqNum field
+     * @return the SymbolSeqNumber field
      */
-    public SymbolSeqNumField symbolSeqNum() {
-        return symbolSeqNum;
+    public SymbolSeqNumberField symbolSeqNumber() {
+        return symbolSeqNumber;
     }
 
     /**
@@ -154,7 +190,7 @@ public final class ConsolidatedTradeMessage implements Message {
     }
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      *
      * @return the Price field
      */
@@ -205,6 +241,60 @@ public final class ConsolidatedTradeMessage implements Message {
      */
     public TradeCondition4Field tradeCondition4() {
         return tradeCondition4;
+    }
+
+    /**
+     * Trade Through Exempt
+     *
+     * @return the TradeThroughExempt field
+     */
+    public TradeThroughExemptField tradeThroughExempt() {
+        return tradeThroughExempt;
+    }
+
+    /**
+     * This field indicates which side added liquidity to the trade. Bit Shift values: 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or ' ' denotes information not available from source system.
+     *
+     * @return the LiquidityFlag field
+     */
+    public LiquidityFlagField liquidityFlag() {
+        return liquidityFlag;
+    }
+
+    /**
+     * The Ask price. Use the Price scale from the symbol mapping index.
+     *
+     * @return the AskPrice field
+     */
+    public AskPriceField askPrice() {
+        return askPrice;
+    }
+
+    /**
+     * The Ask size
+     *
+     * @return the AskVolume field
+     */
+    public AskVolumeField askVolume() {
+        return askVolume;
+    }
+
+    /**
+     * The Bid price. Use the Price scale from the symbol mapping index.
+     *
+     * @return the BidPrice field
+     */
+    public BidPriceField bidPrice() {
+        return bidPrice;
+    }
+
+    /**
+     * The Bid size
+     *
+     * @return the BidVolume field
+     */
+    public BidVolumeField bidVolume() {
+        return bidVolume;
     }
 
     /**
@@ -275,10 +365,10 @@ public final class ConsolidatedTradeMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!symbolSeqNum.parse(data, cursor)) {
+        if (!symbolSeqNumber.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolSeqNumField.BYTE_LENGTH;
+        cursor += SymbolSeqNumberField.BYTE_LENGTH;
         if (!tradeId.parse(data, cursor)) {
             return false;
         }
@@ -307,6 +397,30 @@ public final class ConsolidatedTradeMessage implements Message {
             return false;
         }
         cursor += TradeCondition4Field.BYTE_LENGTH;
+        if (!tradeThroughExempt.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TradeThroughExemptField.BYTE_LENGTH;
+        if (!liquidityFlag.parse(data, cursor)) {
+            return false;
+        }
+        cursor += LiquidityFlagField.BYTE_LENGTH;
+        if (!askPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AskPriceField.BYTE_LENGTH;
+        if (!askVolume.parse(data, cursor)) {
+            return false;
+        }
+        cursor += AskVolumeField.BYTE_LENGTH;
+        if (!bidPrice.parse(data, cursor)) {
+            return false;
+        }
+        cursor += BidPriceField.BYTE_LENGTH;
+        if (!bidVolume.parse(data, cursor)) {
+            return false;
+        }
+        cursor += BidVolumeField.BYTE_LENGTH;
         return marketId.parse(data, cursor);
     }
 
@@ -317,7 +431,7 @@ public final class ConsolidatedTradeMessage implements Message {
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = symbolSeqNum.encode(data, cursor);
+        cursor = symbolSeqNumber.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = volume.encode(data, cursor);
@@ -325,6 +439,12 @@ public final class ConsolidatedTradeMessage implements Message {
         cursor = tradeCondition2.encode(data, cursor);
         cursor = tradeCondition3.encode(data, cursor);
         cursor = tradeCondition4.encode(data, cursor);
+        cursor = tradeThroughExempt.encode(data, cursor);
+        cursor = liquidityFlag.encode(data, cursor);
+        cursor = askPrice.encode(data, cursor);
+        cursor = askVolume.encode(data, cursor);
+        cursor = bidPrice.encode(data, cursor);
+        cursor = bidVolume.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
         return cursor;
     }
@@ -409,7 +529,7 @@ public final class ConsolidatedTradeMessage implements Message {
             case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SymbolIndex" -> Optional.of(symbolIndex);
-            case "SymbolSeqNum" -> Optional.of(symbolSeqNum);
+            case "SymbolSeqNumber" -> Optional.of(symbolSeqNumber);
             case "TradeId" -> Optional.of(tradeId);
             case "Price" -> Optional.of(price);
             case "Volume" -> Optional.of(volume);
@@ -417,6 +537,12 @@ public final class ConsolidatedTradeMessage implements Message {
             case "TradeCondition2" -> Optional.of(tradeCondition2);
             case "TradeCondition3" -> Optional.of(tradeCondition3);
             case "TradeCondition4" -> Optional.of(tradeCondition4);
+            case "TradeThroughExempt" -> Optional.of(tradeThroughExempt);
+            case "LiquidityFlag" -> Optional.of(liquidityFlag);
+            case "AskPrice" -> Optional.of(askPrice);
+            case "AskVolume" -> Optional.of(askVolume);
+            case "BidPrice" -> Optional.of(bidPrice);
+            case "BidVolume" -> Optional.of(bidVolume);
             case "MarketId" -> Optional.of(marketId);
             default -> Optional.empty();
         };

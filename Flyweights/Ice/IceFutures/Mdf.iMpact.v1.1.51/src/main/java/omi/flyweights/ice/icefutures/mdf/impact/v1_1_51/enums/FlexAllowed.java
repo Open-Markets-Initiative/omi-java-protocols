@@ -8,12 +8,12 @@ package omi.flyweights.ice.icefutures.mdf.impact.v1_1_51.enums;
 public enum FlexAllowed {
 
     /**
-     * Final
+     * Flexible strikes can be created for the option market
      */
     YES('Y'),
 
     /**
-     * Not Final
+     * Flexible strikes cannot be created for the option market
      */
     NO('N');
 

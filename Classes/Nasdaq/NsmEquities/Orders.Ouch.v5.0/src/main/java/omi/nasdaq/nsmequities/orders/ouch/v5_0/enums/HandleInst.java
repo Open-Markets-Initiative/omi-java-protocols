@@ -10,6 +10,11 @@ import java.util.Optional;
 public enum HandleInst {
 
     /**
+     * no handling instructions
+     */
+    NO_HANDLING_INSTRUCTIONS(' ', "no handling instructions"),
+
+    /**
      * imbalance only (CrossType O and C)
      */
     IMBALANCE_ONLY('I', "imbalance only (CrossType O and C)"),
@@ -74,6 +79,7 @@ public enum HandleInst {
      */
     public static Optional<HandleInst> fromWire(char wire) {
         return switch (wire) {
+            case ' ' -> Optional.of(NO_HANDLING_INSTRUCTIONS);
             case 'I' -> Optional.of(IMBALANCE_ONLY);
             case 'O' -> Optional.of(RETAIL_ORDER_TYPE_1);
             case 'T' -> Optional.of(RETAIL_ORDER_TYPE_2);

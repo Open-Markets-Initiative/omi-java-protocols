@@ -8,7 +8,7 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.types.Message;
  * Represents the EndOfDayMarketSummaryMessage message from the Mdf protocol.
  *
  * <p>
- * The message is streamed to client when market is closed and settlement price is available for the current trading day.
+ * The message is streamed to client when market is closed and settlement price is available for the current trading day. This message is supported for both options and non-options markets.
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -32,9 +32,9 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     public static final int MARKET_ID_OFFSET = 0;
 
     /**
-     * Where {@link #volume()} starts, from the message's start.
+     * Where {@link #endOfDayVolume()} starts, from the message's start.
      */
-    public static final int VOLUME_OFFSET = 4;
+    public static final int END_OF_DAY_VOLUME_OFFSET = 4;
 
     /**
      * Where {@link #blockVolume()} starts, from the message's start.
@@ -67,14 +67,14 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     public static final int LOW_OFFSET = 36;
 
     /**
-     * Where {@link #vwap()} starts, from the message's start.
+     * Where {@link #endOfDayVwap()} starts, from the message's start.
      */
-    public static final int VWAP_OFFSET = 44;
+    public static final int END_OF_DAY_VWAP_OFFSET = 44;
 
     /**
-     * Where {@link #settlementPriceWithDealPricePrecision()} starts, from the message's start.
+     * Where {@link #endOfDaySettlementPriceWithDealPricePrecision()} starts, from the message's start.
      */
-    public static final int SETTLEMENT_PRICE_WITH_DEAL_PRICE_PRECISION_OFFSET = 52;
+    public static final int END_OF_DAY_SETTLEMENT_PRICE_WITH_DEAL_PRICE_PRECISION_OFFSET = 52;
 
     /**
      * Where {@link #openInterest()} starts, from the message's start.
@@ -117,12 +117,12 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     }
 
     /**
-     * Electronic trade volume only, excluding block and other volumes.
+     * End Of Day Volume
      *
      * @return the value
      */
-    public int volume() {
-        return Codec.getIntBE(buffer, offset + VOLUME_OFFSET);
+    public int endOfDayVolume() {
+        return Codec.getIntBE(buffer, offset + END_OF_DAY_VOLUME_OFFSET);
     }
 
     /**
@@ -180,21 +180,21 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     }
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * DealPriceDenominator for the market should be applied to get the real price.
      *
      * @return the value
      */
-    public long vwap() {
-        return Codec.getLongBE(buffer, offset + VWAP_OFFSET);
+    public long endOfDayVwap() {
+        return Codec.getLongBE(buffer, offset + END_OF_DAY_VWAP_OFFSET);
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get this price.
+     * DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets.
      *
      * @return the value
      */
-    public long settlementPriceWithDealPricePrecision() {
-        return Codec.getLongBE(buffer, offset + SETTLEMENT_PRICE_WITH_DEAL_PRICE_PRECISION_OFFSET);
+    public long endOfDaySettlementPriceWithDealPricePrecision() {
+        return Codec.getLongBE(buffer, offset + END_OF_DAY_SETTLEMENT_PRICE_WITH_DEAL_PRICE_PRECISION_OFFSET);
     }
 
     /**
@@ -207,7 +207,7 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     }
 
     /**
-     * Date time the trade was investigated
+     * Date time this message was sent
      *
      * @return the value
      */
@@ -228,15 +228,15 @@ public final class EndOfDayMarketSummaryMessage extends Flyweight implements Mes
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("marketId=").append(marketId());
-        builder.append(", volume=").append(volume());
+        builder.append(", endOfDayVolume=").append(endOfDayVolume());
         builder.append(", blockVolume=").append(blockVolume());
         builder.append(", efsVolume=").append(efsVolume());
         builder.append(", efpVolume=").append(efpVolume());
         builder.append(", openingPrice=").append(openingPrice());
         builder.append(", high=").append(high());
         builder.append(", low=").append(low());
-        builder.append(", vwap=").append(vwap());
-        builder.append(", settlementPriceWithDealPricePrecision=").append(settlementPriceWithDealPricePrecision());
+        builder.append(", endOfDayVwap=").append(endOfDayVwap());
+        builder.append(", endOfDaySettlementPriceWithDealPricePrecision=").append(endOfDaySettlementPriceWithDealPricePrecision());
         builder.append(", openInterest=").append(openInterest());
         builder.append(", messageDateTime=").append(messageDateTime());
         builder.append(", settlementPrice=").append(settlementPrice());

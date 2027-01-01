@@ -1,6 +1,6 @@
 package omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.messages.application;
 
-import omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.enums.AuctionNotificationType;
+import omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.enums.AuctionType;
 import omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.enums.CustomerIndicator;
 import omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.types.Codec;
 import omi.flyweights.cboe.c1options.multicastdepthofbook.pitch.v2_41_29.types.Flyweight;
@@ -45,9 +45,9 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     public static final int AUCTION_ID_OFFSET = 10;
 
     /**
-     * Where {@link #auctionNotificationType()} starts, from the message's start.
+     * Where {@link #auctionType()} starts, from the message's start.
      */
-    public static final int AUCTION_NOTIFICATION_TYPE_OFFSET = 18;
+    public static final int AUCTION_TYPE_OFFSET = 18;
 
     /**
      * Where {@link #side()} starts, from the message's start.
@@ -132,6 +132,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Day specific identifier assigned to this auction.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -141,21 +153,21 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
-     * @return the value, or null when the protocol declares none for {@link #auctionNotificationTypeRaw()}
+     * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
      */
-    public AuctionNotificationType auctionNotificationType() {
-        return AuctionNotificationType.get(auctionNotificationTypeRaw());
+    public AuctionType auctionType() {
+        return AuctionType.get(auctionTypeRaw());
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
      * @return the value as it was sent
      */
-    public char auctionNotificationTypeRaw() {
-        return (char) (buffer.getByte(offset + AUCTION_NOTIFICATION_TYPE_OFFSET) & 0xFF);
+    public char auctionTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_TYPE_OFFSET) & 0xFF);
     }
 
     /**
@@ -215,6 +227,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Optionally specified. If specified the Executing Broker of firm attributed to this quote.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long participantIdRaw() {
+        return (Codec.getIntBE(buffer, offset + PARTICIPANT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Nanosecond offset from last timestamp
      *
      * @return the value
@@ -234,18 +258,30 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
         return clientIdView.wrap(buffer, offset + CLIENT_ID_OFFSET);
     }
 
+    /**
+     * Optional user specified value attributed to this quote. Space filled otherwise.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clientIdRaw() {
+        return (Codec.getIntBE(buffer, offset + CLIENT_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("timeOffset=").append(timeOffset());
         builder.append(", symbol=").append(symbol());
         builder.append(", auctionId=").append(Long.toUnsignedString(auctionId()));
-        AuctionNotificationType auctionNotificationType = auctionNotificationType();
-        if (auctionNotificationType == null) {
-            builder.append(", auctionNotificationType=").append(auctionNotificationTypeRaw());
+        AuctionType auctionType = auctionType();
+        if (auctionType == null) {
+            builder.append(", auctionType=").append(auctionTypeRaw());
         }
         else {
-            builder.append(", auctionNotificationType=").append(auctionNotificationType.name());
+            builder.append(", auctionType=").append(auctionType.name());
         }
         builder.append(", side=").append(side());
         builder.append(", price=").append(Long.toUnsignedString(price()));

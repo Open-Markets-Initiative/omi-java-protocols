@@ -77,7 +77,7 @@ public final class MassCancelDoneMessage extends Flyweight implements Message {
     }
 
     /**
-     * The number or orders cancelled.
+     * The number or orders cancelled. This includes in-flight routed orders which may or may not be cancelled successfully at the remote exchange.
      *
      * @return the value
      */

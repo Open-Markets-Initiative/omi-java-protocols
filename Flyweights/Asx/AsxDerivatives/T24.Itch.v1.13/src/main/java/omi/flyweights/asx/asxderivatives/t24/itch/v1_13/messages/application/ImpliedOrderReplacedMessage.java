@@ -68,11 +68,6 @@ public final class ImpliedOrderReplacedMessage extends Flyweight implements Mess
     public static final int PRICE_OFFSET = 27;
 
     /**
-     * The decimal places of {@link #price()}: its raw integer is the value times ten to this power.
-     */
-    public static final int PRICE_DECIMALS = 2;
-
-    /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
      */
     public ImpliedOrderReplacedMessage() {
@@ -163,7 +158,7 @@ public final class ImpliedOrderReplacedMessage extends Flyweight implements Mess
     /**
      * Price of the order.
      *
-     * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
+     * @return the value
      */
     public int price() {
         return Codec.getIntBE(buffer, offset + PRICE_OFFSET);

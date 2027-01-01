@@ -14,6 +14,7 @@ import omi.nasdaq.utp.input.utp.v4_0_c.fields.TimestampField;
 import omi.nasdaq.utp.input.utp.v4_0_c.types.Field;
 import omi.nasdaq.utp.input.utp.v4_0_c.types.Message;
 import omi.nasdaq.utp.input.utp.v4_0_c.types.PrintOptions;
+import omi.nasdaq.utp.input.utp.v4_0_c.types.SizedField;
 
 /**
  * Represents the GeneralAdministrativeMessage message from the Input protocol.
@@ -28,9 +29,9 @@ public final class GeneralAdministrativeMessage implements Message {
     public static final char MESSAGE_TYPE = 'A';
 
     /**
-     * This message's fixed width on the wire.
+     * This message's width on the wire with every counted repeating group empty.
      */
-    public static final int BYTE_LENGTH = 28;
+    public static final int MINIMUM_BYTE_LENGTH = 28;
 
     /**
      * This message's declared name.
@@ -63,9 +64,14 @@ public final class GeneralAdministrativeMessage implements Message {
     private final TextLenField textLen = new TextLenField();
 
     /**
+     * Text body (length contained in textLen, max 300)
+     */
+    private final SizedField text = new SizedField("Text", true);
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(orig, timestampField, feedSequence, partToken, textLen);
+    private final List<Field> fields = List.of(orig, timestampField, feedSequence, partToken, textLen, text);
 
     private byte[] buffer;
 
@@ -116,6 +122,15 @@ public final class GeneralAdministrativeMessage implements Message {
         return textLen;
     }
 
+    /**
+     * Text body (length contained in textLen, max 300)
+     *
+     * @return the Text field
+     */
+    public SizedField text() {
+        return text;
+    }
+
     @Override
     public Optional<Character> type() {
         return Optional.of(MESSAGE_TYPE);
@@ -123,17 +138,17 @@ public final class GeneralAdministrativeMessage implements Message {
 
     @Override
     public int byteLength() {
-        return BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + text.byteLength();
     }
 
     /**
-     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message.
+     * Returns this message's declared padding runs, as consecutive offset and length pairs relative to the start of the message, for the entries it holds now.
      *
      * <p>Padding carries no value: decode advances over it, and encode writes back what decode received, or zero for a message assembled from values. Use this to check a received message's padding where the specification constrains it, or to render a byte map of the layout.</p>
      *
      * @return the padding runs, empty when the layout has none
      */
-    public static int[] padding() {
+    public int[] padding() {
         return new int[0];
     }
 
@@ -152,13 +167,13 @@ public final class GeneralAdministrativeMessage implements Message {
         clear();
         this.decoded = read(data, offset, end);
 
-        int stop = Math.max(0, Math.min(data.length, offset + BYTE_LENGTH));
+        int stop = Math.max(0, Math.min(data.length, offset + byteLength()));
         this.buffer = Arrays.copyOfRange(data, Math.min(Math.max(offset, 0), stop), stop);
         return decoded;
     }
 
     private boolean read(byte[] data, int offset, int end) {
-        if (offset < 0 || end > data.length || end - offset < BYTE_LENGTH) {
+        if (offset < 0 || end > data.length || end - offset < MINIMUM_BYTE_LENGTH) {
             return false;
         }
 
@@ -179,24 +194,38 @@ public final class GeneralAdministrativeMessage implements Message {
             return false;
         }
         cursor += PartTokenField.BYTE_LENGTH;
-        return textLen.parse(data, cursor);
+        if (!textLen.parse(data, cursor)) {
+            return false;
+        }
+        cursor += TextLenField.BYTE_LENGTH;
+        if (!text.parse(data, cursor, textLen.value(), end)) {
+            return false;
+        }
+        cursor += text.byteLength();
+
+        return cursor <= end;
     }
 
     @Override
     public int encode(byte[] data, int offset) {
-        Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
+        Objects.checkFromIndexSize(offset, byteLength(), data.length);
+        if (text.byteLength() > 65535) {
+            throw new IllegalStateException("text holds " + text.byteLength() + " bytes, more than its length field can state");
+        }
+        textLen.value((text.byteLength()));
         int cursor = offset;
         cursor = orig.encode(data, cursor);
         cursor = timestampField.encode(data, cursor);
         cursor = feedSequence.encode(data, cursor);
         cursor = partToken.encode(data, cursor);
         cursor = textLen.encode(data, cursor);
+        cursor = text.encode(data, cursor);
         return cursor;
     }
 
     @Override
     public byte[] toBytes() {
-        byte[] data = new byte[BYTE_LENGTH];
+        byte[] data = new byte[byteLength()];
         encode(data, 0);
         return data;
     }
@@ -218,7 +247,7 @@ public final class GeneralAdministrativeMessage implements Message {
     @Override
     public boolean isRecognized() {
         for (Field field : fields) {
-            if (!field.isRecognized()) {
+            if (field != textLen && !field.isRecognized()) {
                 return false;
             }
         }
@@ -228,7 +257,7 @@ public final class GeneralAdministrativeMessage implements Message {
     @Override
     public boolean isValid() {
         for (Field field : fields) {
-            if (!field.isValid()) {
+            if (field != textLen && !field.isValid()) {
                 return false;
             }
         }
@@ -276,6 +305,7 @@ public final class GeneralAdministrativeMessage implements Message {
             case "FeedSequence" -> Optional.of(feedSequence);
             case "PartToken" -> Optional.of(partToken);
             case "TextLen" -> Optional.of(textLen);
+            case "Text" -> Optional.of(text);
             default -> Optional.empty();
         };
     }

@@ -22,37 +22,37 @@ public enum TimeInForceOptional {
     /**
      * Valid_for_Uncrossing
      */
-    VALIDFOR_UNCROSSING((short) 2, "Valid_for_Uncrossing"),
+    VALID_FOR_UNCROSSING((short) 2, "Valid_for_Uncrossing"),
 
     /**
      * Immediate_or_Cancel
      */
-    IMMEDIATEOR_CANCEL((short) 3, "Immediate_or_Cancel"),
+    IMMEDIATE_OR_CANCEL((short) 3, "Immediate_or_Cancel"),
 
     /**
      * Fill_or_Kill
      */
-    FILLOR_KILL((short) 4, "Fill_or_Kill"),
+    FILL_OR_KILL((short) 4, "Fill_or_Kill"),
 
     /**
      * Good_till_Time
      */
-    GOODTILL_TIME((short) 5, "Good_till_Time"),
+    GOOD_TILL_TIME((short) 5, "Good_till_Time"),
 
     /**
      * Good_till_Date
      */
-    GOODTILL_DATE((short) 6, "Good_till_Date"),
+    GOOD_TILL_DATE((short) 6, "Good_till_Date"),
 
     /**
      * Valid_for_Closing_Uncrossing
      */
-    VALIDFOR_CLOSING_UNCROSSING((short) 7, "Valid_for_Closing_Uncrossing"),
+    VALID_FOR_CLOSING_UNCROSSING((short) 7, "Valid_for_Closing_Uncrossing"),
 
     /**
      * Valid_for_Session
      */
-    VALIDFOR_SESSION((short) 8, "Valid_for_Session"),
+    VALID_FOR_SESSION((short) 8, "Valid_for_Session"),
 
     /**
      * Good_Till_Month__GTM_
@@ -101,13 +101,13 @@ public enum TimeInForceOptional {
         return switch (wire) {
             case 0 -> Optional.of(DAY);
             case 1 -> Optional.of(GOOD_TILL_CANCEL);
-            case 2 -> Optional.of(VALIDFOR_UNCROSSING);
-            case 3 -> Optional.of(IMMEDIATEOR_CANCEL);
-            case 4 -> Optional.of(FILLOR_KILL);
-            case 5 -> Optional.of(GOODTILL_TIME);
-            case 6 -> Optional.of(GOODTILL_DATE);
-            case 7 -> Optional.of(VALIDFOR_CLOSING_UNCROSSING);
-            case 8 -> Optional.of(VALIDFOR_SESSION);
+            case 2 -> Optional.of(VALID_FOR_UNCROSSING);
+            case 3 -> Optional.of(IMMEDIATE_OR_CANCEL);
+            case 4 -> Optional.of(FILL_OR_KILL);
+            case 5 -> Optional.of(GOOD_TILL_TIME);
+            case 6 -> Optional.of(GOOD_TILL_DATE);
+            case 7 -> Optional.of(VALID_FOR_CLOSING_UNCROSSING);
+            case 8 -> Optional.of(VALID_FOR_SESSION);
             case 10 -> Optional.of(GOOD_TILL_MONTH_GTM);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

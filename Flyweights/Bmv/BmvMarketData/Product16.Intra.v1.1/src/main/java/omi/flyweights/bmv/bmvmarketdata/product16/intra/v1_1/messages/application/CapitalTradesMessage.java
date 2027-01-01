@@ -237,6 +237,18 @@ public final class CapitalTradesMessage extends Flyweight implements Message {
     }
 
     /**
+     * Buyers’ brokerage house short key
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long buyRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + BUY_OFFSET);
+    }
+
+    /**
      * Seller’s brokerage house short key
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -245,6 +257,18 @@ public final class CapitalTradesMessage extends Flyweight implements Message {
      */
     public TextView sell() {
         return sellView.wrap(buffer, offset + SELL_OFFSET);
+    }
+
+    /**
+     * Seller’s brokerage house short key
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SELL_OFFSET);
     }
 
     /**

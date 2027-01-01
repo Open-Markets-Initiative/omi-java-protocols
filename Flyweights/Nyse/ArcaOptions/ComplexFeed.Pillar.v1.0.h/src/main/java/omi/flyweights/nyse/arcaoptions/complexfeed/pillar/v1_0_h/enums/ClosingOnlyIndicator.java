@@ -1,7 +1,7 @@
 package omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums;
 
 /**
- * Closing Only Indicator.
+ * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

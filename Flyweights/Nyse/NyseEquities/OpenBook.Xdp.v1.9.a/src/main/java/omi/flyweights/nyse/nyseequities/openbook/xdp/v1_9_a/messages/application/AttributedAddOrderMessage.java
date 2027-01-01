@@ -217,6 +217,18 @@ public final class AttributedAddOrderMessage extends Flyweight implements Messag
         return firmIdView.wrap(buffer, offset + FIRM_ID_OFFSET);
     }
 
+    /**
+     * This field provides market participant's firm ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

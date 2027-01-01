@@ -242,6 +242,18 @@ public final class OrderExecutionAuEquitiesV extends Flyweight implements Messag
     }
 
     /**
+     * Supported MIC code values
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long lastMktRaw() {
+        return (Codec.getIntBE(buffer, offset + LAST_MKT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Price of this fill
      *
      * @return the raw integer, the value times ten to the power of LAST_PX_DECIMALS
@@ -286,6 +298,18 @@ public final class OrderExecutionAuEquitiesV extends Flyweight implements Messag
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Instrument symbol (upper case alphanumeric)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**
@@ -425,6 +449,18 @@ public final class OrderExecutionAuEquitiesV extends Flyweight implements Messag
      */
     public TextView feeCode() {
         return feeCodeView.wrap(buffer, offset + FEE_CODE_OFFSET);
+    }
+
+    /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
     }
 
     @Override

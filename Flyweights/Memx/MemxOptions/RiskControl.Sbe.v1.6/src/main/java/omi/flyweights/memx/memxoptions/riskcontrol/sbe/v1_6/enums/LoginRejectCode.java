@@ -13,12 +13,12 @@ public enum LoginRejectCode {
     MALFORMED_TOKEN('T'),
 
     /**
-     * Token type unsupported by this server
+     * Token type unsupported (by this server)
      */
     TOKEN_TYPE_UNSUPPORTED('U'),
 
     /**
-     * Token type invalid on any server
+     * Token Type invalid (on any server)
      */
     TOKEN_TYPE_INVALID('V'),
 

@@ -18,6 +18,7 @@ import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.MultiLeg
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.NewOrderComplexRequest;
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.NewOrderSingleRequest;
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.NewOrderSingleShortRequest;
+import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.RetransmitMeMessageRequest;
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.RetransmitRequest;
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.SessionPasswordChangeRequest;
 import omi.flyweights.bse.bseindia.eti.fbe.v1_6_14.messages.application.SessionRegistrationRequest;
@@ -72,6 +73,8 @@ public final class ClientPayloadDecoder {
     private final NewOrderSingleRequest newOrderSingleRequest = new NewOrderSingleRequest();
 
     private final NewOrderSingleShortRequest newOrderSingleShortRequest = new NewOrderSingleShortRequest();
+
+    private final RetransmitMeMessageRequest retransmitMeMessageRequest = new RetransmitMeMessageRequest();
 
     private final RetransmitRequest retransmitRequest = new RetransmitRequest();
 
@@ -177,6 +180,10 @@ public final class ClientPayloadDecoder {
         if (templateId == 10125L) {
             newOrderSingleShortRequest.wrap(buffer, offset, end);
             return newOrderSingleShortRequest;
+        }
+        if (templateId == 10026L) {
+            retransmitMeMessageRequest.wrap(buffer, offset, end);
+            return retransmitMeMessageRequest;
         }
         if (templateId == 10008L) {
             retransmitRequest.wrap(buffer, offset, end);

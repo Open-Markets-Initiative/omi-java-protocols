@@ -85,7 +85,7 @@ public final class SummaryFlagsField extends Field {
      *
      * @return bit 4 of the container
      */
-    public boolean offerCloseValid() {
+    public boolean openCloseValid() {
         return ((value >>> 4) & 1L) != 0L;
     }
 

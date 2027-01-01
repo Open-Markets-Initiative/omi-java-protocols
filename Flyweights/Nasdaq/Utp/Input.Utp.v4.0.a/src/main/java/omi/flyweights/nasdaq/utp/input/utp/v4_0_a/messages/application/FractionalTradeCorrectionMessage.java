@@ -179,6 +179,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
     }
 
     /**
+     * Originating Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIG_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Participant-provided timestamp, nanoseconds since Epoch
      *
      * @return nanoseconds since the Unix epoch
@@ -264,6 +276,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
     }
 
     /**
+     * Original Sale Condition
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origTrcondRaw() {
+        return (Codec.getIntBE(buffer, offset + ORIG_TRCOND_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Original Seller Sales Day
      *
      * @return the value
@@ -326,6 +350,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
      */
     public TextView newTrcond() {
         return newTrcondView.wrap(buffer, offset + NEW_TRCOND_OFFSET);
+    }
+
+    /**
+     * Sale Condition (new)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long newTrcondRaw() {
+        return (Codec.getIntBE(buffer, offset + NEW_TRCOND_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

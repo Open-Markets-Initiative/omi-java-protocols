@@ -30,7 +30,7 @@ public final class TimeMessage implements Message {
     public static final String NAME = "Time Message";
 
     /**
-     * Number of whole seconds from midnight Eastern Time
+     * Number of whole seconds from midnight Eastern Time (example: 16:00:00).
      */
     private final TimeField time = new TimeField();
 
@@ -49,7 +49,7 @@ public final class TimeMessage implements Message {
     private boolean decoded;
 
     /**
-     * Number of whole seconds from midnight Eastern Time
+     * Number of whole seconds from midnight Eastern Time (example: 16:00:00).
      *
      * @return the Time field
      */

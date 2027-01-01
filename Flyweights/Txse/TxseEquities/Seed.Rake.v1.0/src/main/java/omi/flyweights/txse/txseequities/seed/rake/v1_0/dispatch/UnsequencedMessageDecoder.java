@@ -1,6 +1,11 @@
 package omi.flyweights.txse.txseequities.seed.rake.v1_0.dispatch;
 
 import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.CancelOrderMessage;
+import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.LimitOrderMessage;
+import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.MarketOrderMessage;
+import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.MassCancelMessage;
+import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.ModifyOrderMessage;
+import omi.flyweights.txse.txseequities.seed.rake.v1_0.messages.application.ReplaceOrderMessage;
 import omi.flyweights.txse.txseequities.seed.rake.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -12,7 +17,17 @@ import org.agrona.DirectBuffer;
  */
 public final class UnsequencedMessageDecoder {
 
+    private final LimitOrderMessage limitOrderMessage = new LimitOrderMessage();
+
+    private final MarketOrderMessage marketOrderMessage = new MarketOrderMessage();
+
     private final CancelOrderMessage cancelOrderMessage = new CancelOrderMessage();
+
+    private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
+
+    private final ReplaceOrderMessage replaceOrderMessage = new ReplaceOrderMessage();
+
+    private final MassCancelMessage massCancelMessage = new MassCancelMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -31,9 +46,29 @@ public final class UnsequencedMessageDecoder {
      * @throws omi.flyweights.txse.txseequities.seed.rake.v1_0.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 76L) {
+            limitOrderMessage.wrap(buffer, offset, end);
+            return limitOrderMessage;
+        }
+        if (messageType == 65L) {
+            marketOrderMessage.wrap(buffer, offset, end);
+            return marketOrderMessage;
+        }
         if (messageType == 67L) {
             cancelOrderMessage.wrap(buffer, offset, end);
             return cancelOrderMessage;
+        }
+        if (messageType == 77L) {
+            modifyOrderMessage.wrap(buffer, offset, end);
+            return modifyOrderMessage;
+        }
+        if (messageType == 82L) {
+            replaceOrderMessage.wrap(buffer, offset, end);
+            return replaceOrderMessage;
+        }
+        if (messageType == 86L) {
+            massCancelMessage.wrap(buffer, offset, end);
+            return massCancelMessage;
         }
         return null;
     }

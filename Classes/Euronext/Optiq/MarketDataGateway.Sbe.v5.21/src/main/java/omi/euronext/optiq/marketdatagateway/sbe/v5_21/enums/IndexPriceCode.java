@@ -17,17 +17,17 @@ public enum IndexPriceCode {
     /**
      * Index_and_Session_High
      */
-    INDEXAND_SESSION_HIGH((short) 1, "Index_and_Session_High"),
+    INDEX_AND_SESSION_HIGH((short) 1, "Index_and_Session_High"),
 
     /**
      * Index_and_Session_Low
      */
-    INDEXAND_SESSION_LOW((short) 2, "Index_and_Session_Low"),
+    INDEX_AND_SESSION_LOW((short) 2, "Index_and_Session_Low"),
 
     /**
      * Index_and_Session_High_and_Low__typically_first_price_
      */
-    INDEXAND_SESSION_HIGHAND_LOWTYPICALLYFIRSTPRICE((short) 3, "Index_and_Session_High_and_Low__typically_first_price_"),
+    INDEX_AND_SESSION_HIGH_AND_LOW_TYPICALLY_FIRST_PRICE((short) 3, "Index_and_Session_High_and_Low__typically_first_price_"),
 
     /**
      * Only_Session_High
@@ -80,9 +80,9 @@ public enum IndexPriceCode {
     public static Optional<IndexPriceCode> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(ONLY_INDEX);
-            case 1 -> Optional.of(INDEXAND_SESSION_HIGH);
-            case 2 -> Optional.of(INDEXAND_SESSION_LOW);
-            case 3 -> Optional.of(INDEXAND_SESSION_HIGHAND_LOWTYPICALLYFIRSTPRICE);
+            case 1 -> Optional.of(INDEX_AND_SESSION_HIGH);
+            case 2 -> Optional.of(INDEX_AND_SESSION_LOW);
+            case 3 -> Optional.of(INDEX_AND_SESSION_HIGH_AND_LOW_TYPICALLY_FIRST_PRICE);
             case 4 -> Optional.of(ONLY_SESSION_HIGH);
             case 5 -> Optional.of(ONLY_SESSION_LOW);
             case 6 -> Optional.of(PREVIOUS_DAY_CLOSE);

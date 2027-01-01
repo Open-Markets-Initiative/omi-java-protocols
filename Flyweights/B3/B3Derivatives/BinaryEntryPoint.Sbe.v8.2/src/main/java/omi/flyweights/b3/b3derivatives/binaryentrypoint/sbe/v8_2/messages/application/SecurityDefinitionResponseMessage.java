@@ -210,6 +210,18 @@ public final class SecurityDefinitionResponseMessage extends Flyweight implement
     }
 
     /**
+     * securityStrategyType
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityStrategyTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SECURITY_STRATEGY_TYPE_OFFSET);
+    }
+
+    /**
      * symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -249,6 +261,18 @@ public final class SecurityDefinitionResponseMessage extends Flyweight implement
      */
     public TextView enteringTrader() {
         return enteringTraderView.wrap(buffer, offset + ENTERING_TRADER_OFFSET);
+    }
+
+    /**
+     * enteringTrader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long enteringTraderRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ENTERING_TRADER_OFFSET);
     }
 
     @Override

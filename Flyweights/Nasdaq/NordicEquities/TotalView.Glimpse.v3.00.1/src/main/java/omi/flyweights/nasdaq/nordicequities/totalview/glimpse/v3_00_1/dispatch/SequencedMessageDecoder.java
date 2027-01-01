@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.dispatch;
 
 import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.AddOrderMessage;
 import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.AddOrderMpidAttributionMessage;
+import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.EndOfSnapshotMessage;
 import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.OrderBookDirectoryMessage;
 import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.OrderBookTradingActionMessage;
 import omi.flyweights.nasdaq.nordicequities.totalview.glimpse.v3_00_1.messages.application.SystemEventMessage;
@@ -25,6 +26,8 @@ public final class SequencedMessageDecoder {
     private final AddOrderMessage addOrderMessage = new AddOrderMessage();
 
     private final AddOrderMpidAttributionMessage addOrderMpidAttributionMessage = new AddOrderMpidAttributionMessage();
+
+    private final EndOfSnapshotMessage endOfSnapshotMessage = new EndOfSnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -59,6 +62,9 @@ public final class SequencedMessageDecoder {
             case 'F':
                 addOrderMpidAttributionMessage.wrap(buffer, offset, end);
                 return addOrderMpidAttributionMessage;
+            case 'G':
+                endOfSnapshotMessage.wrap(buffer, offset, end);
+                return endOfSnapshotMessage;
             default:
                 return null;
         }

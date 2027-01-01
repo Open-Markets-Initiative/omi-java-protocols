@@ -7,10 +7,15 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.B
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondKtbIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondKtbIndexTermStructureMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondPrimeIndexMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex1HolidayMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex1Message;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex2Message;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.GlobalIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxEstimatedIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxIndexMessage;
-import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.PollingDataMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxUsTreasuryBond10YIndexConstituentMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxUsTreasuryBond10YIndexMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.session.PollingDataMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to
@@ -27,9 +32,14 @@ public final class RoundTrip {
         check(BondKtbIndexMessage::new);
         check(BondKtbIndexTermStructureMessage::new);
         check(BondPrimeIndexMessage::new);
+        check(ForeignPartnershipIndex1HolidayMessage::new);
+        check(ForeignPartnershipIndex1Message::new);
+        check(ForeignPartnershipIndex2Message::new);
         check(GlobalIndexMessage::new);
         check(KrxEstimatedIndexMessage::new);
         check(KrxIndexMessage::new);
+        check(KrxUsTreasuryBond10YIndexConstituentMessage::new);
+        check(KrxUsTreasuryBond10YIndexMessage::new);
         check(PollingDataMessage::new);
 
         if (failures > 0) {

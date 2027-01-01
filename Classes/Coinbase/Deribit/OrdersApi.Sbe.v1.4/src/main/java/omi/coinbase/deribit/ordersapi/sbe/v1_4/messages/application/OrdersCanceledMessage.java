@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.fields.ExecIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.fields.FlagsMultiPartEventFlagsField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.fields.TimestampField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_4.structs.OrdersCanceledMessageOrdersGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_4.structs.OrdersCanceledGroups;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.types.Message;
 import omi.coinbase.deribit.ordersapi.sbe.v1_4.types.PrintOptions;
@@ -49,7 +49,7 @@ public final class OrdersCanceledMessage implements Message {
     /**
      * orders Block
      */
-    private final OrdersCanceledMessageOrdersGroups ordersCanceledMessageOrdersGroups = new OrdersCanceledMessageOrdersGroups();
+    private final OrdersCanceledGroups ordersCanceledGroups = new OrdersCanceledGroups();
 
     /**
      * This message's fields, in wire order.
@@ -90,10 +90,10 @@ public final class OrdersCanceledMessage implements Message {
     /**
      * orders Block
      *
-     * @return the OrdersCanceledMessageOrdersGroups record
+     * @return the OrdersCanceledGroups record
      */
-    public OrdersCanceledMessageOrdersGroups ordersCanceledMessageOrdersGroups() {
-        return ordersCanceledMessageOrdersGroups;
+    public OrdersCanceledGroups ordersCanceledGroups() {
+        return ordersCanceledGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class OrdersCanceledMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + ordersCanceledMessageOrdersGroups.byteLength() - OrdersCanceledMessageOrdersGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + ordersCanceledGroups.byteLength() - OrdersCanceledGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -155,10 +155,10 @@ public final class OrdersCanceledMessage implements Message {
             return false;
         }
         cursor += FlagsMultiPartEventFlagsField.BYTE_LENGTH;
-        if (!ordersCanceledMessageOrdersGroups.parseFrom(data, cursor, end)) {
+        if (!ordersCanceledGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += ordersCanceledMessageOrdersGroups.byteLength();
+        cursor += ordersCanceledGroups.byteLength();
 
         return cursor <= end;
     }
@@ -170,7 +170,7 @@ public final class OrdersCanceledMessage implements Message {
         cursor = timestampField.encode(data, cursor);
         cursor = execId.encode(data, cursor);
         cursor = flagsMultiPartEventFlags.encode(data, cursor);
-        cursor = ordersCanceledMessageOrdersGroups.encode(data, cursor);
+        cursor = ordersCanceledGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -186,7 +186,7 @@ public final class OrdersCanceledMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        ordersCanceledMessageOrdersGroups.clear();
+        ordersCanceledGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -206,7 +206,7 @@ public final class OrdersCanceledMessage implements Message {
                 return false;
             }
         }
-        return ordersCanceledMessageOrdersGroups.isRecognized();
+        return ordersCanceledGroups.isRecognized();
     }
 
     @Override
@@ -219,7 +219,7 @@ public final class OrdersCanceledMessage implements Message {
                 return false;
             }
         }
-        if (!ordersCanceledMessageOrdersGroups.isValid()) {
+        if (!ordersCanceledGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -254,8 +254,8 @@ public final class OrdersCanceledMessage implements Message {
         if (!flagsMultiPartEventFlags.isDecoded()) {
             return Optional.of(flagsMultiPartEventFlags);
         }
-        if (!ordersCanceledMessageOrdersGroups.isDecoded()) {
-            return ordersCanceledMessageOrdersGroups.failedAt();
+        if (!ordersCanceledGroups.isDecoded()) {
+            return ordersCanceledGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -286,7 +286,7 @@ public final class OrdersCanceledMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(ordersCanceledMessageOrdersGroups.diffFields(message.ordersCanceledMessageOrdersGroups));
+        changed.addAll(ordersCanceledGroups.diffFields(message.ordersCanceledGroups));
         return changed;
     }
 
@@ -321,7 +321,7 @@ public final class OrdersCanceledMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            ordersCanceledMessageOrdersGroups.toFormattedString(builder, options);
+            ordersCanceledGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -333,7 +333,7 @@ public final class OrdersCanceledMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        ordersCanceledMessageOrdersGroups.toFormattedString(builder, nested);
+        ordersCanceledGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -349,11 +349,11 @@ public final class OrdersCanceledMessage implements Message {
         if (!(other instanceof OrdersCanceledMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && ordersCanceledMessageOrdersGroups.equals(message.ordersCanceledMessageOrdersGroups);
+        return fields.equals(message.fields) && ordersCanceledGroups.equals(message.ordersCanceledGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, ordersCanceledMessageOrdersGroups);
+        return Objects.hash(fields, ordersCanceledGroups);
     }
 }

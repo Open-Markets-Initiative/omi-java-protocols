@@ -10,7 +10,7 @@ public enum RelatedProductComplex {
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2),
+    STANDARD_OPTION_STRATEGY((short) 2),
 
     /**
      * Futures Spread

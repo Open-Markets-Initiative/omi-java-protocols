@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum SecurityStatus {
 
     /**
-     * Opening Delay (NYSE tape A only)
+     * Opening Delay (NYSE/MKT only)
      */
-    OPENING_DELAY('3', "Opening Delay (NYSE tape A only)"),
+    OPENING_DELAY('3', "Opening Delay (NYSE/MKT only)"),
 
     /**
      * Trading Halt
@@ -25,9 +25,9 @@ public enum SecurityStatus {
     RESUME('5', "Resume"),
 
     /**
-     * No open/no resume (NYSE tape A only)
+     * No open/no resume (NYSE/MKT only)
      */
-    NO_OPENNO_RESUME('6', "No open/no resume (NYSE tape A only)"),
+    NO_OPENNO_RESUME('6', "No open/no resume (NYSE/MKT only)"),
 
     /**
      * Short Sale Restriction Activated (Day 1)
@@ -50,9 +50,9 @@ public enum SecurityStatus {
     PRE_OPENING('P', "Pre-opening"),
 
     /**
-     * Core session
+     * Opened
      */
-    CORE_SESSION('O', "Core session"),
+    OPENED('O', "Opened"),
 
     /**
      * Closed
@@ -60,9 +60,9 @@ public enum SecurityStatus {
     CLOSED('X', "Closed"),
 
     /**
-     * Time
+     * T - Time
      */
-    TIME('T', "Time"),
+    T_TIME('T', "T - Time"),
 
     /**
      * Price Indication
@@ -122,9 +122,9 @@ public enum SecurityStatus {
             case 'C' -> Optional.of(SHORT_SALE_RESTRICTION_CONTINUED_DAY_2);
             case 'D' -> Optional.of(SHORT_SALE_RESTRICTION_DEACTIVATED);
             case 'P' -> Optional.of(PRE_OPENING);
-            case 'O' -> Optional.of(CORE_SESSION);
+            case 'O' -> Optional.of(OPENED);
             case 'X' -> Optional.of(CLOSED);
-            case 'T' -> Optional.of(TIME);
+            case 'T' -> Optional.of(T_TIME);
             case 'I' -> Optional.of(PRICE_INDICATION);
             case 'G' -> Optional.of(PRE_OPENING_PRICE_INDICATION);
             case 'R' -> Optional.of(RULE_15_INDICATION);

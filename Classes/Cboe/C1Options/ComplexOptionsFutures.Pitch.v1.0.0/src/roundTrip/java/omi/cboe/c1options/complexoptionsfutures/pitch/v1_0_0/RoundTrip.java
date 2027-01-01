@@ -23,6 +23,7 @@ import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.applicatio
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.ReduceSizeShortMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.SymbolMappingMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeMessage;
+import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeReferenceMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeFuturesOptionsMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeLongMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeShortMessage;
@@ -61,6 +62,7 @@ public final class RoundTrip {
         check(ReduceSizeShortMessage::new);
         check(SymbolMappingMessage::new);
         check(TimeMessage::new);
+        check(TimeReferenceMessage::new);
         check(TradeFuturesOptionsMessage::new);
         check(TradeLongMessage::new);
         check(TradeShortMessage::new);

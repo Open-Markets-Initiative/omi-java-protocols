@@ -5,7 +5,6 @@ import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.Offi
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.OperationalHaltStatusMessage;
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.QuoteUpdateMessage;
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityDirectoryMessage;
-import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.SecurityEventMessage;
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.ShortSalePriceTestStatusMessage;
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.SystemEventMessage;
 import omi.flyweights.iex.iexequities.tops.iextp.v1_64.messages.application.TradeBreakMessage;
@@ -31,8 +30,6 @@ public final class MessageDataDecoder {
     private final OperationalHaltStatusMessage operationalHaltStatusMessage = new OperationalHaltStatusMessage();
 
     private final ShortSalePriceTestStatusMessage shortSalePriceTestStatusMessage = new ShortSalePriceTestStatusMessage();
-
-    private final SecurityEventMessage securityEventMessage = new SecurityEventMessage();
 
     private final QuoteUpdateMessage quoteUpdateMessage = new QuoteUpdateMessage();
 
@@ -77,9 +74,6 @@ public final class MessageDataDecoder {
             case 'P':
                 shortSalePriceTestStatusMessage.wrap(buffer, offset, end);
                 return shortSalePriceTestStatusMessage;
-            case 'E':
-                securityEventMessage.wrap(buffer, offset, end);
-                return securityEventMessage;
             case 'Q':
                 quoteUpdateMessage.wrap(buffer, offset, end);
                 return quoteUpdateMessage;

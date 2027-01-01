@@ -3,9 +3,6 @@ package omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.dispatch;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.BusinessRejectMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.CrossBtfCancelRequestMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.ExecutionReportMessage;
-import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogonMessage;
-import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogonReplyMessage;
-import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.LogoutMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.NewCrossBtfMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.NewOrderMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderCancelRejectMessage;
@@ -13,7 +10,10 @@ import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.a
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderCancelRequestMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.OrderMassCancelRequestMessage;
-import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.application.RejectMessage;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogonMessage;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogonReplyMessage;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.LogoutMessage;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.session.RejectMessage;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Message;
 import org.agrona.DirectBuffer;
 

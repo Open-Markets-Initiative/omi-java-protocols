@@ -1,0 +1,53 @@
+# Miami International Holdings Top of Market Mach v2.5
+
+Generated Java Flyweights parser for Miax Top of Market Mach v2.5.
+
+Messages are flyweights read where their bytes lie: decoding copies nothing and allocates nothing.
+
+A protocol of [MIAX Options](..).
+
+## Usage
+
+Gradle project `:flyweights-miax-miaxoptions-topofmarket-mach-v2-5` builds package `omi.flyweights.miax.miaxoptions.topofmarket.mach.v2_5`. Each message is a flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there, so decoding copies nothing and allocates nothing. A flyweight is valid only while those bytes are unchanged.
+
+## Messages
+
+Each flyweight carries its wire length as `BYTE_LENGTH` and the offset of each field as `<FIELD>_OFFSET`. A message whose length varies carries its least length as `MINIMUM_BYTE_LENGTH`, marked `+` below: one holding repeating groups reads their entries through lists of entry flyweights in `groups`, each group found where the one before it ends when the message is wrapped, an optional field says whether it is on the wire through `has<Field>()`, a field after one finds where it starts rather than carrying a constant, and a payload of the rest of the frame, or as wide as an earlier field states, is read through a view.
+
+| Message | Package | Type | Bytes |
+| --- | --- | --- | ---: |
+| `EndOfRefreshNotificationMessage` | `messages.application` | `'E'` | 1 |
+| `GoodbyePacket` | `messages.session` | `'G'` | 1+ |
+| `LastSaleMessage` | `messages.application` | `'T'` | 27 |
+| `LoginRequest` | `messages.session` | `'L'` | 35 |
+| `LoginResponse` | `messages.session` | `'R'` | 10 |
+| `LogoutRequest` | `messages.session` | `'X'` | 1+ |
+| `RefreshRequestMessage` | `messages.application` |  | 1 |
+| `RetransmissionRequest` | `messages.session` | `'A'` | 16 |
+| `SimpleDoubleSidedTopOfMarketBestBidOrOfferCompactMessage` | `messages.application` | `'d'` | 22 |
+| `SimpleDoubleSidedTopOfMarketBestBidOrOfferWideMessage` | `messages.application` | `'D'` | 34 |
+| `SimpleSeriesUpdateMessage` | `messages.application` | `'P'` | 72 |
+| `SimpleTopOfMarketBestBidOrOfferCompactBidMessage` | `messages.application` | `'B'` | 15 |
+| `SimpleTopOfMarketBestBidOrOfferCompactOfferMessage` | `messages.application` | `'O'` | 15 |
+| `SimpleTopOfMarketBestBidOrOfferWideBidMessage` | `messages.application` | `'b'` | 21 |
+| `SimpleTopOfMarketBestBidOrOfferWideOfferMessage` | `messages.application` | `'o'` | 21 |
+| `SystemStateMessage` | `messages.application` | `'S'` | 17 |
+| `SystemTimeMessage` | `messages.application` | `'1'` | 4 |
+| `TestPacket` | `messages.session` | `'T'` | 0+ |
+| `TradeCancelMessage` | `messages.application` | `'X'` | 22 |
+| `UnderlyingTradingStatusNotificationMessage` | `messages.application` | `'H'` | 25 |
+
+## Not Yet Read
+
+These messages have no flyweight yet; a decoder steps over them:
+
+- Refresh Response Message: its layout is not one the Classes target can lay out either
+
+## Build
+
+Requires JDK 17 and Gradle, which fetches Agrona from Maven Central. Run from the repository root, since every protocol is a subproject of one build:
+
+```
+gradle :flyweights-miax-miaxoptions-topofmarket-mach-v2-5:build
+```
+

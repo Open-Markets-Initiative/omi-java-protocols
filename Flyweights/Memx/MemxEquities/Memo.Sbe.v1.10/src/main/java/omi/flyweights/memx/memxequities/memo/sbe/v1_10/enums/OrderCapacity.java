@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxequities.memo.sbe.v1_10.enums;
 
 /**
- * Designates the capacity of the firm placing the order.
+ * Capacity of the firm placing the order.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

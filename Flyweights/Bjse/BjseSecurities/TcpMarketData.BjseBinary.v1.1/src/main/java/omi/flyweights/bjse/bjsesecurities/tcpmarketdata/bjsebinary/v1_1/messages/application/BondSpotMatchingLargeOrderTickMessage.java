@@ -153,6 +153,18 @@ public final class BondSpotMatchingLargeOrderTickMessage extends Flyweight imple
     }
 
     /**
+     * Market data category
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mdStreamIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + MD_STREAM_ID_OFFSET);
+    }
+
+    /**
      * Security code, six digits behind two leading spaces
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -164,6 +176,18 @@ public final class BondSpotMatchingLargeOrderTickMessage extends Flyweight imple
     }
 
     /**
+     * Security code, six digits behind two leading spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Security code source, behind one leading space
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -172,6 +196,18 @@ public final class BondSpotMatchingLargeOrderTickMessage extends Flyweight imple
      */
     public TextView securityIdSource() {
         return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Security code source, behind one leading space
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdSourceRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_ID_SOURCE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

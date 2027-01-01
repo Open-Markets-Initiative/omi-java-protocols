@@ -10,7 +10,7 @@ public enum TransactionCostCode {
     /**
      * No additional cost
      */
-    NOADDITIONALCOST((short) 0),
+    NO_ADDITIONAL_COST((short) 0),
 
     /**
      * FC (Franco Courtage)

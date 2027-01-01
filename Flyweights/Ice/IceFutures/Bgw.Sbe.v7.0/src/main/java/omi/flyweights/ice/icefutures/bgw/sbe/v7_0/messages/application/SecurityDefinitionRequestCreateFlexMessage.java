@@ -54,7 +54,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage extends Flyweight 
     public static final int MATURITY_DATE_OFFSET = 10;
 
     /**
-     * Where {@link #productIDOptional()} starts, from the message's start.
+     * Where {@link #productIdOptional()} starts, from the message's start.
      */
     public static final int PRODUCT_ID_OPTIONAL_OFFSET = 12;
 
@@ -157,7 +157,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage extends Flyweight 
      *
      * @return the value
      */
-    public int productIDOptional() {
+    public int productIdOptional() {
         return Codec.getIntLE(buffer, offset + PRODUCT_ID_OPTIONAL_OFFSET);
     }
 
@@ -199,7 +199,7 @@ public final class SecurityDefinitionRequestCreateFlexMessage extends Flyweight 
             builder.append(", securityType=").append(securityType.name());
         }
         builder.append(", maturityDate=").append(maturityDate());
-        builder.append(", productIDOptional=").append(productIDOptional());
+        builder.append(", productIdOptional=").append(productIdOptional());
         builder.append(", symbolOptional=").append(symbolOptional());
         builder.append(", strikePrice=").append(strikePrice());
         return builder.append('}');

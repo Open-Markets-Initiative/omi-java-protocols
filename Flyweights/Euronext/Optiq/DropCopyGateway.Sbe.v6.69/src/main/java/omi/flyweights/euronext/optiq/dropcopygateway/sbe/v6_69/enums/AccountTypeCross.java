@@ -65,7 +65,7 @@ public enum AccountTypeCross {
     /**
      * Undertaking_for_Collective_Investment
      */
-    UNDERTAKINGFOR_COLLECTIVE_INVESTMENT((short) 13),
+    UNDERTAKING_FOR_COLLECTIVE_INVESTMENT((short) 13),
 
     /**
      * Omega_Client

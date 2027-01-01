@@ -33,6 +33,8 @@ import omi.memx.memxoptions.memo.sbe.v1_3.messages.application.PendingMassCancel
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.application.ShortOneSidedBulkQuoteMessage;
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.application.ShortTwoSidedBulkQuoteMessage;
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.application.UserNotificationMessage;
+import omi.memx.memxoptions.memo.sbe.v1_3.messages.session.EndOfSessionMessage;
+import omi.memx.memxoptions.memo.sbe.v1_3.messages.session.HeartbeatMessage;
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.session.LoginAcceptedMessage;
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.session.LoginRejectedMessage;
 import omi.memx.memxoptions.memo.sbe.v1_3.messages.session.LoginRequestMessage;
@@ -73,16 +75,16 @@ public final class RoundTrip {
         checkGrouped(ExecutionReportTradeMessage::new, RoundTrip::wire2, true, true, true, 1, 0);
         check(LoginAcceptedMessage::new);
         check(LoginRejectedMessage::new);
-        check(LoginRequestMessage::new);
-        checkGrouped(LongOneSidedBulkQuoteMessage::new, RoundTrip::wire3, true, true, true, 1, 0);
-        checkGrouped(LongTwoSidedBulkQuoteMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
+        checkGrouped(LoginRequestMessage::new, RoundTrip::wire3, true, false, false, 1, 0);
+        checkGrouped(LongOneSidedBulkQuoteMessage::new, RoundTrip::wire4, true, true, true, 1, 0);
+        checkGrouped(LongTwoSidedBulkQuoteMessage::new, RoundTrip::wire5, true, true, true, 1, 0);
         check(MassCancelClearLockoutDoneMessage::new);
         check(MassCancelClearLockoutRejectMessage::new);
         check(MassCancelClearLockoutRequestMessage::new);
         check(MassCancelDoneMessage::new);
         check(MassCancelRejectMessage::new);
         check(MassCancelRequestMessage::new);
-        checkGrouped(NewOrderSingleMessage::new, RoundTrip::wire5, true, true, true, 1, 0);
+        checkGrouped(NewOrderSingleMessage::new, RoundTrip::wire6, true, true, true, 1, 0);
         check(OrderCancelRejectMessage::new);
         check(OrderCancelReplaceRequestMessage::new);
         check(OrderCancelRequestMessage::new);
@@ -92,14 +94,16 @@ public final class RoundTrip {
         check(ReplayCompleteMessage::new);
         check(ReplayRejectedMessage::new);
         check(ReplayRequestMessage::new);
-        checkGrouped(ShortOneSidedBulkQuoteMessage::new, RoundTrip::wire6, true, true, true, 1, 0);
-        checkGrouped(ShortTwoSidedBulkQuoteMessage::new, RoundTrip::wire7, true, true, true, 1, 0);
+        checkGrouped(ShortOneSidedBulkQuoteMessage::new, RoundTrip::wire7, true, true, true, 1, 0);
+        checkGrouped(ShortTwoSidedBulkQuoteMessage::new, RoundTrip::wire8, true, true, true, 1, 0);
         check(StartOfSessionMessage::new);
         check(StreamBeginMessage::new);
         check(StreamCompleteMessage::new);
         check(StreamRejectedMessage::new);
         check(StreamRequestMessage::new);
         check(UserNotificationMessage::new);
+        check(HeartbeatMessage::new);
+        check(EndOfSessionMessage::new);
 
         if (failures > 0) {
             System.out.println(failures + " FAILED");
@@ -285,6 +289,13 @@ public final class RoundTrip {
 
     private static byte[] wire3(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, entries);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire4(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
         random(wire, random, 1);
@@ -307,7 +318,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire4(Random random, int entries, long count) {
+    private static byte[] wire5(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
@@ -331,7 +342,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire5(Random random, int entries, long count) {
+    private static byte[] wire6(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
@@ -358,7 +369,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire6(Random random, int entries, long count) {
+    private static byte[] wire7(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);
@@ -382,7 +393,7 @@ public final class RoundTrip {
         return wire.toByteArray();
     }
 
-    private static byte[] wire7(Random random, int entries, long count) {
+    private static byte[] wire8(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 8);
         random(wire, random, 20);

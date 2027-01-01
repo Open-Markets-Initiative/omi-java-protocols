@@ -127,7 +127,7 @@ public final class AddOrderMessage extends Flyweight implements Message {
      * @return the value
      */
     public long quantity() {
-        return Codec.getUnsignedBE(buffer, offset + QUANTITY_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + QUANTITY_OFFSET);
     }
 
     /**

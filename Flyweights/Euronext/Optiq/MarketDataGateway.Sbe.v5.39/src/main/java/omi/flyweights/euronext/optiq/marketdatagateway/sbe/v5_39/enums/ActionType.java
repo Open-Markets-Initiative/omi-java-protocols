@@ -40,12 +40,12 @@ public enum ActionType {
     /**
      * RFQ_Answer_creation
      */
-    RFQ_ANSWERCREATION((short) 7),
+    RFQ_ANSWER_CREATION((short) 7),
 
     /**
      * RFQ_Answer_deletion_
      */
-    RFQ_ANSWERDELETION((short) 8);
+    RFQ_ANSWER_DELETION((short) 8);
 
     private static final ActionType[] BY_WIRE = new ActionType[256];
 

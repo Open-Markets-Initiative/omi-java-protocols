@@ -3,14 +3,14 @@ package omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.dispatch;
 import java.util.Optional;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.InstrumentStatusMessage;
-import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.LoginResponseMessage;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.OrderBookClearMessage;
-import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.RecoveryRequestMessage;
-import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.RecoveryResponseMessage;
-import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.SystemEventMessage;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.application.SystematicInternaliserQuotesMessage;
+import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.RecoveryRequestMessage;
+import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.RecoveryResponseMessage;
+import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.level2incrementalrecovery.gtp.v24_4.types.Message;
 
 /**

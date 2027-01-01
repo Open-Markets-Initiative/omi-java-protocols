@@ -55,6 +55,11 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
     public static final int WORKING_PRICE_OFFSET = 36;
 
     /**
+     * The decimal places of {@link #workingPrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int WORKING_PRICE_DECIMALS = 4;
+
+    /**
      * Where {@link #symbolShort()} starts, from the message's start.
      */
     public static final int SYMBOL_SHORT_OFFSET = 44;
@@ -130,7 +135,7 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
     /**
      * New working price
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of WORKING_PRICE_DECIMALS
      */
     public long workingPrice() {
         return Codec.getLongLE(buffer, offset + WORKING_PRICE_OFFSET);
@@ -145,6 +150,18 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
      */
     public TextView symbolShort() {
         return symbolShortView.wrap(buffer, offset + SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * CFE native identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SHORT_OFFSET);
     }
 
     /**
@@ -190,7 +207,7 @@ public final class QuoteRestatedMessage extends Flyweight implements Message {
         builder.append(", quoteUpdateId=").append(quoteUpdateId());
         builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
         builder.append(", leavesQty=").append(leavesQty());
-        builder.append(", workingPrice=").append(Long.toUnsignedString(workingPrice()));
+        builder.append(", workingPrice=").append(workingPrice());
         builder.append(", symbolShort=").append(symbolShort());
         Side side = side();
         if (side == null) {

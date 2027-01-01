@@ -3,6 +3,7 @@ package omi.flyweights.lme.lmeselect.warehousestocksnapshot.lmesource.v4_18.grou
 import omi.flyweights.lme.lmeselect.warehousestocksnapshot.lmesource.v4_18.types.Codec;
 import omi.flyweights.lme.lmeselect.warehousestocksnapshot.lmesource.v4_18.types.Flyweight;
 import omi.flyweights.lme.lmeselect.warehousestocksnapshot.lmesource.v4_18.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Stock Records.
@@ -66,6 +67,28 @@ public final class StockRecordsEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Product code. This identifies the commodity.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -74,6 +97,18 @@ public final class StockRecordsEntry extends Flyweight {
      */
     public TextView productCode() {
         return productCodeView.wrap(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
+     * Product code. This identifies the commodity.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -88,6 +123,18 @@ public final class StockRecordsEntry extends Flyweight {
     }
 
     /**
+     * Location where the commodity exists, as a four character code. Space if ReportLevel is Summary or Grade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Grade of the commodity. Space if ReportLevel is Summary or Location.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -99,6 +146,18 @@ public final class StockRecordsEntry extends Flyweight {
     }
 
     /**
+     * Grade of the commodity. Space if ReportLevel is Summary or Location.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long gradeCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + GRADE_CODE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Stock status.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -107,6 +166,18 @@ public final class StockRecordsEntry extends Flyweight {
      */
     public TextView stockStatus() {
         return stockStatusView.wrap(buffer, offset + STOCK_STATUS_OFFSET);
+    }
+
+    /**
+     * Stock status.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockStatusRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + STOCK_STATUS_OFFSET);
     }
 
     /**

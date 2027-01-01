@@ -1,5 +1,6 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -75,6 +76,18 @@ public final class ImprovementOrderCancellation extends Flyweight implements Mes
     }
 
     /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Instrument identification within a Group
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -86,6 +99,18 @@ public final class ImprovementOrderCancellation extends Flyweight implements Mes
     }
 
     /**
+     * Instrument identification within a Group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Identifies an order. Associated with Group ID and Instrument ID; it is the Order Key identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -94,6 +119,18 @@ public final class ImprovementOrderCancellation extends Flyweight implements Mes
      */
     public TextView cancelledOrderId() {
         return cancelledOrderIdView.wrap(buffer, offset + CANCELLED_ORDER_ID_OFFSET);
+    }
+
+    /**
+     * Identifies an order. Associated with Group ID and Instrument ID; it is the Order Key identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cancelledOrderIdRaw() {
+        return Codec.getLongBE(buffer, offset + CANCELLED_ORDER_ID_OFFSET);
     }
 
     @Override

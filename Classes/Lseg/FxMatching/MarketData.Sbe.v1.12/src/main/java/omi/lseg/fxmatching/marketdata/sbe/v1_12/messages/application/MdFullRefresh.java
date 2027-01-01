@@ -12,7 +12,7 @@ import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SecurityIdField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SecurityTypeField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.SequenceNumberField;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.fields.TransactTimeField;
-import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.MDFullRefreshNoMDEntriesGroups;
+import omi.lseg.fxmatching.marketdata.sbe.v1_12.structs.FullRefreshGroups;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Field;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.Message;
 import omi.lseg.fxmatching.marketdata.sbe.v1_12.types.PrintOptions;
@@ -67,7 +67,7 @@ public final class MdFullRefresh implements Message {
     /**
      * NoMDEntries Block
      */
-    private final MDFullRefreshNoMDEntriesGroups mDFullRefreshNoMDEntriesGroups = new MDFullRefreshNoMDEntriesGroups();
+    private final FullRefreshGroups fullRefreshGroups = new FullRefreshGroups();
 
     /**
      * This message's fields, in wire order.
@@ -135,10 +135,10 @@ public final class MdFullRefresh implements Message {
     /**
      * NoMDEntries Block
      *
-     * @return the MDFullRefreshNoMDEntriesGroups record
+     * @return the FullRefreshGroups record
      */
-    public MDFullRefreshNoMDEntriesGroups mDFullRefreshNoMDEntriesGroups() {
-        return mDFullRefreshNoMDEntriesGroups;
+    public FullRefreshGroups fullRefreshGroups() {
+        return fullRefreshGroups;
     }
 
     @Override
@@ -148,7 +148,7 @@ public final class MdFullRefresh implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + mDFullRefreshNoMDEntriesGroups.byteLength() - MDFullRefreshNoMDEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + fullRefreshGroups.byteLength() - FullRefreshGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -212,10 +212,10 @@ public final class MdFullRefresh implements Message {
             return false;
         }
         cursor += GlobalSeqNumField.BYTE_LENGTH;
-        if (!mDFullRefreshNoMDEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!fullRefreshGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += mDFullRefreshNoMDEntriesGroups.byteLength();
+        cursor += fullRefreshGroups.byteLength();
 
         return cursor <= end;
     }
@@ -230,7 +230,7 @@ public final class MdFullRefresh implements Message {
         cursor = transactTime.encode(data, cursor);
         cursor = securityType.encode(data, cursor);
         cursor = globalSeqNum.encode(data, cursor);
-        cursor = mDFullRefreshNoMDEntriesGroups.encode(data, cursor);
+        cursor = fullRefreshGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -246,7 +246,7 @@ public final class MdFullRefresh implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        mDFullRefreshNoMDEntriesGroups.clear();
+        fullRefreshGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -266,7 +266,7 @@ public final class MdFullRefresh implements Message {
                 return false;
             }
         }
-        return mDFullRefreshNoMDEntriesGroups.isRecognized();
+        return fullRefreshGroups.isRecognized();
     }
 
     @Override
@@ -279,7 +279,7 @@ public final class MdFullRefresh implements Message {
                 return false;
             }
         }
-        if (!mDFullRefreshNoMDEntriesGroups.isValid()) {
+        if (!fullRefreshGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -323,8 +323,8 @@ public final class MdFullRefresh implements Message {
         if (!globalSeqNum.isDecoded()) {
             return Optional.of(globalSeqNum);
         }
-        if (!mDFullRefreshNoMDEntriesGroups.isDecoded()) {
-            return mDFullRefreshNoMDEntriesGroups.failedAt();
+        if (!fullRefreshGroups.isDecoded()) {
+            return fullRefreshGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -358,7 +358,7 @@ public final class MdFullRefresh implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(mDFullRefreshNoMDEntriesGroups.diffFields(message.mDFullRefreshNoMDEntriesGroups));
+        changed.addAll(fullRefreshGroups.diffFields(message.fullRefreshGroups));
         return changed;
     }
 
@@ -393,7 +393,7 @@ public final class MdFullRefresh implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            mDFullRefreshNoMDEntriesGroups.toFormattedString(builder, options);
+            fullRefreshGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -405,7 +405,7 @@ public final class MdFullRefresh implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        mDFullRefreshNoMDEntriesGroups.toFormattedString(builder, nested);
+        fullRefreshGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -421,11 +421,11 @@ public final class MdFullRefresh implements Message {
         if (!(other instanceof MdFullRefresh message)) {
             return false;
         }
-        return fields.equals(message.fields) && mDFullRefreshNoMDEntriesGroups.equals(message.mDFullRefreshNoMDEntriesGroups);
+        return fields.equals(message.fields) && fullRefreshGroups.equals(message.fullRefreshGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, mDFullRefreshNoMDEntriesGroups);
+        return Objects.hash(fields, fullRefreshGroups);
     }
 }

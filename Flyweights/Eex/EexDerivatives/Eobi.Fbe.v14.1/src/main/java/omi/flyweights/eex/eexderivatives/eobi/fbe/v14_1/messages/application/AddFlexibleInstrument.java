@@ -92,7 +92,7 @@ public final class AddFlexibleInstrument extends Flyweight implements Message {
      */
     public static final int SECURITY_REFERENCE_DATA_SUPPLEMENT_OFFSET = 80;
 
-    private final TextView securityDescView = new TextView(40, (byte) ' ', false, true);
+    private final TextView securityDescView = new TextView(40, (byte) '\u0000', false, true);
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

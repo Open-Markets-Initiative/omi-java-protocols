@@ -226,8 +226,8 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
      *
      * @return the value
      */
-    public long prevClosePrice() {
-        return Codec.getIntLE(buffer, offset + PREV_CLOSE_PRICE_OFFSET) & 0xFFFFFFFFL;
+    public int prevClosePrice() {
+        return Codec.getIntLE(buffer, offset + PREV_CLOSE_PRICE_OFFSET);
     }
 
     /**

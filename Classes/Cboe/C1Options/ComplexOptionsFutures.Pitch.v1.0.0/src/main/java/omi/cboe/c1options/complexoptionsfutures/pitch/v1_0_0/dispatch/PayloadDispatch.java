@@ -20,6 +20,7 @@ import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.applicatio
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.ReduceSizeShortMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.SymbolMappingMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeMessage;
+import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TimeReferenceMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeFuturesOptionsMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeLongMessage;
 import omi.cboe.c1options.complexoptionsfutures.pitch.v1_0_0.messages.application.TradeShortMessage;
@@ -48,7 +49,9 @@ public final class PayloadDispatch {
      */
     public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
         Message message;
-        if (messageType == 32L) {
+        if (messageType == 177L) {
+            message = new TimeReferenceMessage();
+        } else if (messageType == 32L) {
             message = new TimeMessage();
         } else if (messageType == 151L) {
             message = new UnitClearMessage();

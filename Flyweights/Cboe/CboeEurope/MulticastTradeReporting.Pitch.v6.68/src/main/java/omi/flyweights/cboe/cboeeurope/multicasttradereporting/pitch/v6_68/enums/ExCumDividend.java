@@ -8,9 +8,9 @@ package omi.flyweights.cboe.cboeeurope.multicasttradereporting.pitch.v6_68.enums
 public enum ExCumDividend {
 
     /**
-     * Ex Cum Special Dividend If Optionally Set By Reporting Party
+     * Special Dividend If Optionally Set By Reporting Party
      */
-    EX_CUM_SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY('E'),
+    SPECIAL_DIVIDEND_IF_OPTIONALLY_SET_BY_REPORTING_PARTY('E'),
 
     /**
      * Not Specified

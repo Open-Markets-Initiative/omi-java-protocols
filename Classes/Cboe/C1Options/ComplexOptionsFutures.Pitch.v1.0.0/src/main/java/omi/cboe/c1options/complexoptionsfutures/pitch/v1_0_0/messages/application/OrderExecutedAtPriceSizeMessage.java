@@ -35,7 +35,7 @@ public final class OrderExecutedAtPriceSizeMessage implements Message {
     public static final String NAME = "Order Executed At Price Size Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -79,7 +79,7 @@ public final class OrderExecutedAtPriceSizeMessage implements Message {
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

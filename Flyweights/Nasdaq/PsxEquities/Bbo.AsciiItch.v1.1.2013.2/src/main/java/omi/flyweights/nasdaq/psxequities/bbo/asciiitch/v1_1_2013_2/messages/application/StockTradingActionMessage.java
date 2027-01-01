@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.messages.app
 
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.enums.CurrentTradingState;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.enums.SecurityClass;
+import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.types.Codec;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.types.Flyweight;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.types.Message;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v1_1_2013_2.types.TextView;
@@ -80,6 +81,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Indicates the primary listing market for the issue.
      *
      * @return the value, or null when the protocol declares none for {@link #securityClassRaw()}
@@ -124,6 +137,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Reflects the Market Ops or MarketWatch code for the trading state change.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

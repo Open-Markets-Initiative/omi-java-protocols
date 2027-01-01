@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.dispatch;
 
 import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.AddOrderMessage;
 import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.AddOrderMpidAttributionMessage;
+import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.EndOfSnapshotMessage;
 import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.RegShoRestrictionMessage;
 import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.ntxequities.totalview.glimpse.v4_1.messages.application.StockTradingActionMessage;
@@ -31,6 +32,8 @@ public final class SequencedMessageDecoder {
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoRestrictionMessage regShoRestrictionMessage = new RegShoRestrictionMessage();
+
+    private final EndOfSnapshotMessage endOfSnapshotMessage = new EndOfSnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -71,6 +74,9 @@ public final class SequencedMessageDecoder {
             case 'Y':
                 regShoRestrictionMessage.wrap(buffer, offset, end);
                 return regShoRestrictionMessage;
+            case 'G':
+                endOfSnapshotMessage.wrap(buffer, offset, end);
+                return endOfSnapshotMessage;
             default:
                 return null;
         }

@@ -250,6 +250,18 @@ public final class TradeUnknownSymbolMessage extends Flyweight implements Messag
     }
 
     /**
+     * The venue on which the trade executed, when applicable
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long executionVenueRaw() {
+        return (Codec.getIntBE(buffer, offset + EXECUTION_VENUE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Traded currency.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -258,6 +270,18 @@ public final class TradeUnknownSymbolMessage extends Flyweight implements Messag
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * Traded currency.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

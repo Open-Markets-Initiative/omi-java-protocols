@@ -5,9 +5,9 @@ import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.ExchangeC
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.LateCloseEligible;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.MarketId;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.PriceResolution;
-import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.PriceScaleCode;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.RoundLot;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.SecurityType;
+import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.enums.SymbolPriceScaleCode;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.types.Codec;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.types.Flyweight;
 import omi.flyweights.nyse.arcaoptions.complexfeed.pillar.v1_0_h.types.Message;
@@ -61,9 +61,9 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
     public static final int EXCHANGE_CODE_OFFSET = 19;
 
     /**
-     * Where {@link #priceScaleCode()} starts, from the message's start.
+     * Where {@link #symbolPriceScaleCode()} starts, from the message's start.
      */
-    public static final int PRICE_SCALE_CODE_OFFSET = 20;
+    public static final int SYMBOL_PRICE_SCALE_CODE_OFFSET = 20;
 
     /**
      * Where {@link #securityType()} starts, from the message's start.
@@ -99,6 +99,11 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
      * Where {@link #mpv()} starts, from the message's start.
      */
     public static final int MPV_OFFSET = 34;
+
+    /**
+     * The decimal places of {@link #mpv()}: its raw integer is the value times ten to this power.
+     */
+    public static final int MPV_DECIMALS = 4;
 
     /**
      * Where {@link #unitOfTrade()} starts, from the message's start.
@@ -201,10 +206,10 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
     /**
      * Specifies placement of the decimal point in price fields for this security.
      *
-     * @return the value, or null when the protocol declares none for {@link #priceScaleCodeRaw()}
+     * @return the value, or null when the protocol declares none for {@link #symbolPriceScaleCodeRaw()}
      */
-    public PriceScaleCode priceScaleCode() {
-        return PriceScaleCode.get(priceScaleCodeRaw());
+    public SymbolPriceScaleCode symbolPriceScaleCode() {
+        return SymbolPriceScaleCode.get(symbolPriceScaleCodeRaw());
     }
 
     /**
@@ -212,8 +217,8 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
      *
      * @return the value as it was sent
      */
-    public short priceScaleCodeRaw() {
-        return (short) (buffer.getByte(offset + PRICE_SCALE_CODE_OFFSET) & 0xFF);
+    public short symbolPriceScaleCodeRaw() {
+        return (short) (buffer.getByte(offset + SYMBOL_PRICE_SCALE_CODE_OFFSET) & 0xFF);
     }
 
     /**
@@ -248,8 +253,8 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
      *
      * @return the value
      */
-    public long prevClosePrice() {
-        return Codec.getIntLE(buffer, offset + PREV_CLOSE_PRICE_OFFSET) & 0xFFFFFFFFL;
+    public int prevClosePrice() {
+        return Codec.getIntLE(buffer, offset + PREV_CLOSE_PRICE_OFFSET);
     }
 
     /**
@@ -300,7 +305,7 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
     /**
      * The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of MPV_DECIMALS
      */
     public int mpv() {
         return Codec.getShortLE(buffer, offset + MPV_OFFSET) & 0xFFFF;
@@ -371,12 +376,12 @@ public final class SymbolIndexMappingMessage extends Flyweight implements Messag
         else {
             builder.append(", exchangeCode=").append(exchangeCode.name());
         }
-        PriceScaleCode priceScaleCode = priceScaleCode();
-        if (priceScaleCode == null) {
-            builder.append(", priceScaleCode=").append(priceScaleCodeRaw());
+        SymbolPriceScaleCode symbolPriceScaleCode = symbolPriceScaleCode();
+        if (symbolPriceScaleCode == null) {
+            builder.append(", symbolPriceScaleCode=").append(symbolPriceScaleCodeRaw());
         }
         else {
-            builder.append(", priceScaleCode=").append(priceScaleCode.name());
+            builder.append(", symbolPriceScaleCode=").append(symbolPriceScaleCode.name());
         }
         SecurityType securityType = securityType();
         if (securityType == null) {

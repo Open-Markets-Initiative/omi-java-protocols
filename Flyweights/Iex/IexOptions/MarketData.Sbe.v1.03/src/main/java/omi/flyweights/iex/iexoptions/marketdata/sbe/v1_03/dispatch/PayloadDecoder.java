@@ -19,6 +19,7 @@ import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.R
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.RetransmissionResponseMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.SessionShutdownMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.SnapshotHeaderMessage;
+import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.SymbolMappingMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.TopsTradeBreakMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.TradeCorrectionMessage;
 import omi.flyweights.iex.iexoptions.marketdata.sbe.v1_03.messages.application.TradeMessage;
@@ -36,6 +37,8 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final UnderlyingRefDataMessage underlyingRefDataMessage = new UnderlyingRefDataMessage();
+
+    private final SymbolMappingMessage symbolMappingMessage = new SymbolMappingMessage();
 
     private final InstrumentClearMessage instrumentClearMessage = new InstrumentClearMessage();
 
@@ -103,6 +106,10 @@ public final class PayloadDecoder {
         if (templateId == 1L) {
             underlyingRefDataMessage.wrap(buffer, offset, end);
             return underlyingRefDataMessage;
+        }
+        if (templateId == 2L) {
+            symbolMappingMessage.wrap(buffer, offset, end);
+            return symbolMappingMessage;
         }
         if (templateId == 3L) {
             instrumentClearMessage.wrap(buffer, offset, end);

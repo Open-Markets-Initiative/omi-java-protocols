@@ -111,6 +111,18 @@ public final class StockStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * The State Of The Stock
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockStateRaw() {
+        return (Codec.getShortBE(buffer, offset + STOCK_STATE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The Time At Which The Event Being Reported Occurred In The Trading Engine
      *
      * @return nanoseconds since the Unix epoch

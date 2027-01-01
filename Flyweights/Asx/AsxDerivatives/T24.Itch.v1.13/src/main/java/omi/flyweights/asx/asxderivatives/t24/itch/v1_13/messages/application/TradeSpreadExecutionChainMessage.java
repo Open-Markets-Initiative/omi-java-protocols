@@ -99,11 +99,6 @@ public final class TradeSpreadExecutionChainMessage extends Flyweight implements
     public static final int TRADE_PRICE_OFFSET = 49;
 
     /**
-     * The decimal places of {@link #tradePrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int TRADE_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #tradedContractNumber()} starts, from the message's start.
      */
     public static final int TRADED_CONTRACT_NUMBER_OFFSET = 53;
@@ -112,11 +107,6 @@ public final class TradeSpreadExecutionChainMessage extends Flyweight implements
      * Where {@link #spreadTradePrice()} starts, from the message's start.
      */
     public static final int SPREAD_TRADE_PRICE_OFFSET = 57;
-
-    /**
-     * The decimal places of {@link #spreadTradePrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int SPREAD_TRADE_PRICE_DECIMALS = 2;
 
     /**
      * Where {@link #printable()} starts, from the message's start.
@@ -268,7 +258,7 @@ public final class TradeSpreadExecutionChainMessage extends Flyweight implements
     /**
      * Price of Trade.
      *
-     * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS
+     * @return the value
      */
     public int tradePrice() {
         return Codec.getIntBE(buffer, offset + TRADE_PRICE_OFFSET);
@@ -286,7 +276,7 @@ public final class TradeSpreadExecutionChainMessage extends Flyweight implements
     /**
      * If a spread-to-spread trade, this will be set to the spread price.
      *
-     * @return the raw integer, the value times ten to the power of SPREAD_TRADE_PRICE_DECIMALS
+     * @return the value
      */
     public int spreadTradePrice() {
         return Codec.getIntBE(buffer, offset + SPREAD_TRADE_PRICE_OFFSET);

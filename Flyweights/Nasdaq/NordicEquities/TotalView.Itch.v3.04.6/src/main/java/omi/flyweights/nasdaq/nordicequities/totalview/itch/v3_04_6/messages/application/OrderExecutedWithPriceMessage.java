@@ -182,6 +182,18 @@ public final class OrderExecutedWithPriceMessage extends Flyweight implements Me
     }
 
     /**
+     * The Mpid of the order, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidOwnerRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OWNER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The Mpid of the counterparty, if public
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -190,6 +202,18 @@ public final class OrderExecutedWithPriceMessage extends Flyweight implements Me
      */
     public TextView mpidCounterparty() {
         return mpidCounterpartyView.wrap(buffer, offset + MPID_COUNTERPARTY_OFFSET);
+    }
+
+    /**
+     * The Mpid of the counterparty, if public
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidCounterpartyRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_COUNTERPARTY_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

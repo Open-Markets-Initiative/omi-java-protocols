@@ -10,7 +10,7 @@ public enum StopPxIndicator {
     /**
      * Do not overwrite
      */
-    DONOTOVERWRITE((short) 0),
+    DO_NOT_OVERWRITE((short) 0),
 
     /**
      * Overwrite

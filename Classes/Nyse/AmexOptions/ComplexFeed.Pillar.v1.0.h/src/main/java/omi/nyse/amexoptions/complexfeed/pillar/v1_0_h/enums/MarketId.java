@@ -42,7 +42,12 @@ public enum MarketId {
     /**
      * NYSE Texas Equities
      */
-    NYSE_TEXAS_EQUITIES(11, "NYSE Texas Equities");
+    NYSE_TEXAS_EQUITIES(11, "NYSE Texas Equities"),
+
+    /**
+     * NYSE Options Select
+     */
+    NYSE_OPTIONS_SELECT(200, "NYSE Options Select");
 
     private final int wire;
 
@@ -86,6 +91,7 @@ public enum MarketId {
             case 9 -> Optional.of(NYSE_AMERICAN_EQUITIES);
             case 10 -> Optional.of(NYSE_NATIONAL_EQUITIES);
             case 11 -> Optional.of(NYSE_TEXAS_EQUITIES);
+            case 200 -> Optional.of(NYSE_OPTIONS_SELECT);
             default -> Optional.empty();
         };
     }

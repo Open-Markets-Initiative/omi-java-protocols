@@ -10,17 +10,17 @@ public enum CrossMatchInstruction {
     /**
      * Cancel incoming order
      */
-    CANCELAGGRESSIVE((short) 1),
+    CANCEL_AGGRESSIVE((short) 1),
 
     /**
      * Cancel resting order
      */
-    CANCELPASSIVE((short) 2),
+    CANCEL_PASSIVE((short) 2),
 
     /**
      * Reduce/Cancel both incoming and resting order
      */
-    CANCELAGGRESSIVEANDPASSIVE((short) 3),
+    CANCEL_AGGRESSIVE_AND_PASSIVE((short) 3),
 
     /**
      * No Value

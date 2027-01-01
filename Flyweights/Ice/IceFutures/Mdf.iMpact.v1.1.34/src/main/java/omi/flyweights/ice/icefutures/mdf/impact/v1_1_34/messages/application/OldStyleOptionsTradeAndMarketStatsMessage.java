@@ -1,8 +1,8 @@
 package omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.messages.application;
 
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.enums.EventCode;
-import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.enums.OffMarketTradeIndicator;
-import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.enums.OptionType;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.enums.OldStyleOffMarketTradeType;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.enums.OldStyleOptionType;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.types.Codec;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.types.Flyweight;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.types.Message;
@@ -11,7 +11,7 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.types.Message;
  * Represents the OldStyleOptionsTradeAndMarketStatsMessage message from the Mdf protocol.
  *
  * <p>
- * Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.
+ * Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub).
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is
@@ -30,19 +30,19 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     public static final int BYTE_LENGTH = 83;
 
     /**
-     * Where {@link #underlyingMarketId()} starts, from the message's start.
+     * Where {@link #oldStyleUnderlyingMarketId()} starts, from the message's start.
      */
-    public static final int UNDERLYING_MARKET_ID_OFFSET = 0;
+    public static final int OLD_STYLE_UNDERLYING_MARKET_ID_OFFSET = 0;
 
     /**
-     * Where {@link #tradeId()} starts, from the message's start.
+     * Where {@link #oldStyleTradeId()} starts, from the message's start.
      */
-    public static final int TRADE_ID_OFFSET = 4;
+    public static final int OLD_STYLE_TRADE_ID_OFFSET = 4;
 
     /**
-     * Where {@link #price()} starts, from the message's start.
+     * Where {@link #oldStylePrice()} starts, from the message's start.
      */
-    public static final int PRICE_OFFSET = 12;
+    public static final int OLD_STYLE_PRICE_OFFSET = 12;
 
     /**
      * Where {@link #quantity()} starts, from the message's start.
@@ -50,9 +50,9 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     public static final int QUANTITY_OFFSET = 20;
 
     /**
-     * Where {@link #offMarketTradeIndicator()} starts, from the message's start.
+     * Where {@link #oldStyleOffMarketTradeType()} starts, from the message's start.
      */
-    public static final int OFF_MARKET_TRADE_INDICATOR_OFFSET = 24;
+    public static final int OLD_STYLE_OFF_MARKET_TRADE_TYPE_OFFSET = 24;
 
     /**
      * Where {@link #transactDateTime()} starts, from the message's start.
@@ -60,14 +60,14 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     public static final int TRANSACT_DATE_TIME_OFFSET = 25;
 
     /**
-     * Where {@link #optionType()} starts, from the message's start.
+     * Where {@link #oldStyleOptionType()} starts, from the message's start.
      */
-    public static final int OPTION_TYPE_OFFSET = 33;
+    public static final int OLD_STYLE_OPTION_TYPE_OFFSET = 33;
 
     /**
-     * Where {@link #strikePrice()} starts, from the message's start.
+     * Where {@link #oldStyleStrikePrice()} starts, from the message's start.
      */
-    public static final int STRIKE_PRICE_OFFSET = 34;
+    public static final int OLD_STYLE_STRIKE_PRICE_OFFSET = 34;
 
     /**
      * Where {@link #eventCode()} starts, from the message's start.
@@ -80,34 +80,34 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     public static final int TOTAL_VOLUME_OFFSET = 43;
 
     /**
-     * Where {@link #blockVolume()} starts, from the message's start.
+     * Where {@link #oldStyleBlockVolume()} starts, from the message's start.
      */
-    public static final int BLOCK_VOLUME_OFFSET = 47;
+    public static final int OLD_STYLE_BLOCK_VOLUME_OFFSET = 47;
 
     /**
-     * Where {@link #efsVolume()} starts, from the message's start.
+     * Where {@link #oldStyleEfsVolume()} starts, from the message's start.
      */
-    public static final int EFS_VOLUME_OFFSET = 51;
+    public static final int OLD_STYLE_EFS_VOLUME_OFFSET = 51;
 
     /**
-     * Where {@link #efpVolume()} starts, from the message's start.
+     * Where {@link #oldStyleEfpVolume()} starts, from the message's start.
      */
-    public static final int EFP_VOLUME_OFFSET = 55;
+    public static final int OLD_STYLE_EFP_VOLUME_OFFSET = 55;
 
     /**
-     * Where {@link #high()} starts, from the message's start.
+     * Where {@link #oldStyleHigh()} starts, from the message's start.
      */
-    public static final int HIGH_OFFSET = 59;
+    public static final int OLD_STYLE_HIGH_OFFSET = 59;
 
     /**
-     * Where {@link #low()} starts, from the message's start.
+     * Where {@link #oldStyleLow()} starts, from the message's start.
      */
-    public static final int LOW_OFFSET = 67;
+    public static final int OLD_STYLE_LOW_OFFSET = 67;
 
     /**
-     * Where {@link #vwap()} starts, from the message's start.
+     * Where {@link #oldStyleVwap()} starts, from the message's start.
      */
-    public static final int VWAP_OFFSET = 75;
+    public static final int OLD_STYLE_VWAP_OFFSET = 75;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -126,30 +126,30 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     }
 
     /**
-     * Unique identifier of the underlying market
+     * The underlying market ID of this options market
      *
      * @return the value
      */
-    public int underlyingMarketId() {
-        return Codec.getIntBE(buffer, offset + UNDERLYING_MARKET_ID_OFFSET);
+    public int oldStyleUnderlyingMarketId() {
+        return Codec.getIntBE(buffer, offset + OLD_STYLE_UNDERLYING_MARKET_ID_OFFSET);
     }
 
     /**
-     * Unique identifier of the trade message, unique per market.
+     * Old Style Trade Id
      *
      * @return the value
      */
-    public long tradeId() {
-        return Codec.getLongBE(buffer, offset + TRADE_ID_OFFSET);
+    public long oldStyleTradeId() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_TRADE_ID_OFFSET);
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price.
      *
      * @return the value
      */
-    public long price() {
-        return Codec.getLongBE(buffer, offset + PRICE_OFFSET);
+    public long oldStylePrice() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_PRICE_OFFSET);
     }
 
     /**
@@ -162,21 +162,21 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     }
 
     /**
-     * Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field.
+     * Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions.
      *
-     * @return the value, or null when the protocol declares none for {@link #offMarketTradeIndicatorRaw()}
+     * @return the value, or null when the protocol declares none for {@link #oldStyleOffMarketTradeTypeRaw()}
      */
-    public OffMarketTradeIndicator offMarketTradeIndicator() {
-        return OffMarketTradeIndicator.get(offMarketTradeIndicatorRaw());
+    public OldStyleOffMarketTradeType oldStyleOffMarketTradeType() {
+        return OldStyleOffMarketTradeType.get(oldStyleOffMarketTradeTypeRaw());
     }
 
     /**
-     * Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field.
+     * Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions.
      *
      * @return the value as it was sent
      */
-    public char offMarketTradeIndicatorRaw() {
-        return (char) (buffer.getByte(offset + OFF_MARKET_TRADE_INDICATOR_OFFSET) & 0xFF);
+    public char oldStyleOffMarketTradeTypeRaw() {
+        return (char) (buffer.getByte(offset + OLD_STYLE_OFF_MARKET_TRADE_TYPE_OFFSET) & 0xFF);
     }
 
     /**
@@ -189,34 +189,34 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     }
 
     /**
-     * “C” – Call, “P” – Put
+     * ‘1’ – Call, ‘2’ – Put
      *
-     * @return the value, or null when the protocol declares none for {@link #optionTypeRaw()}
+     * @return the value, or null when the protocol declares none for {@link #oldStyleOptionTypeRaw()}
      */
-    public OptionType optionType() {
-        return OptionType.get(optionTypeRaw());
+    public OldStyleOptionType oldStyleOptionType() {
+        return OldStyleOptionType.get(oldStyleOptionTypeRaw());
     }
 
     /**
-     * “C” – Call, “P” – Put
+     * ‘1’ – Call, ‘2’ – Put
      *
      * @return the value as it was sent
      */
-    public char optionTypeRaw() {
-        return (char) (buffer.getByte(offset + OPTION_TYPE_OFFSET) & 0xFF);
+    public char oldStyleOptionTypeRaw() {
+        return (char) (buffer.getByte(offset + OLD_STYLE_OPTION_TYPE_OFFSET) & 0xFF);
     }
 
     /**
-     * Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice. This is often different from the premium price decimals.
+     * NumDecimalsStrikePrice from the underlying market should be applied to get the real strike price
      *
      * @return the value
      */
-    public long strikePrice() {
-        return Codec.getLongBE(buffer, offset + STRIKE_PRICE_OFFSET);
+    public long oldStyleStrikePrice() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_STRIKE_PRICE_OFFSET);
     }
 
     /**
-     * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+     * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
      *
      * @return the value, or null when the protocol declares none for {@link #eventCodeRaw()}
      */
@@ -225,7 +225,7 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     }
 
     /**
-     * Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+     * ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
      *
      * @return the value as it was sent
      */
@@ -243,82 +243,82 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
     }
 
     /**
-     * Block Volume
+     * N/A if set to -1
      *
      * @return the value
      */
-    public int blockVolume() {
-        return Codec.getIntBE(buffer, offset + BLOCK_VOLUME_OFFSET);
+    public int oldStyleBlockVolume() {
+        return Codec.getIntBE(buffer, offset + OLD_STYLE_BLOCK_VOLUME_OFFSET);
     }
 
     /**
-     * Efs Volume
+     * N/A if set to -1
      *
      * @return the value
      */
-    public int efsVolume() {
-        return Codec.getIntBE(buffer, offset + EFS_VOLUME_OFFSET);
+    public int oldStyleEfsVolume() {
+        return Codec.getIntBE(buffer, offset + OLD_STYLE_EFS_VOLUME_OFFSET);
     }
 
     /**
-     * Efp Volume
+     * N/A if set to -1
      *
      * @return the value
      */
-    public int efpVolume() {
-        return Codec.getIntBE(buffer, offset + EFP_VOLUME_OFFSET);
+    public int oldStyleEfpVolume() {
+        return Codec.getIntBE(buffer, offset + OLD_STYLE_EFP_VOLUME_OFFSET);
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
      * @return the value
      */
-    public long high() {
-        return Codec.getLongBE(buffer, offset + HIGH_OFFSET);
+    public long oldStyleHigh() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_HIGH_OFFSET);
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
      * @return the value
      */
-    public long low() {
-        return Codec.getLongBE(buffer, offset + LOW_OFFSET);
+    public long oldStyleLow() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_LOW_OFFSET);
     }
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1
      *
      * @return the value
      */
-    public long vwap() {
-        return Codec.getLongBE(buffer, offset + VWAP_OFFSET);
+    public long oldStyleVwap() {
+        return Codec.getLongBE(buffer, offset + OLD_STYLE_VWAP_OFFSET);
     }
 
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
-        builder.append("underlyingMarketId=").append(underlyingMarketId());
-        builder.append(", tradeId=").append(tradeId());
-        builder.append(", price=").append(price());
+        builder.append("oldStyleUnderlyingMarketId=").append(oldStyleUnderlyingMarketId());
+        builder.append(", oldStyleTradeId=").append(oldStyleTradeId());
+        builder.append(", oldStylePrice=").append(oldStylePrice());
         builder.append(", quantity=").append(quantity());
-        OffMarketTradeIndicator offMarketTradeIndicator = offMarketTradeIndicator();
-        if (offMarketTradeIndicator == null) {
-            builder.append(", offMarketTradeIndicator=").append(offMarketTradeIndicatorRaw());
+        OldStyleOffMarketTradeType oldStyleOffMarketTradeType = oldStyleOffMarketTradeType();
+        if (oldStyleOffMarketTradeType == null) {
+            builder.append(", oldStyleOffMarketTradeType=").append(oldStyleOffMarketTradeTypeRaw());
         }
         else {
-            builder.append(", offMarketTradeIndicator=").append(offMarketTradeIndicator.name());
+            builder.append(", oldStyleOffMarketTradeType=").append(oldStyleOffMarketTradeType.name());
         }
         builder.append(", transactDateTime=").append(transactDateTime());
-        OptionType optionType = optionType();
-        if (optionType == null) {
-            builder.append(", optionType=").append(optionTypeRaw());
+        OldStyleOptionType oldStyleOptionType = oldStyleOptionType();
+        if (oldStyleOptionType == null) {
+            builder.append(", oldStyleOptionType=").append(oldStyleOptionTypeRaw());
         }
         else {
-            builder.append(", optionType=").append(optionType.name());
+            builder.append(", oldStyleOptionType=").append(oldStyleOptionType.name());
         }
-        builder.append(", strikePrice=").append(strikePrice());
+        builder.append(", oldStyleStrikePrice=").append(oldStyleStrikePrice());
         EventCode eventCode = eventCode();
         if (eventCode == null) {
             builder.append(", eventCode=").append(eventCodeRaw());
@@ -327,12 +327,12 @@ public final class OldStyleOptionsTradeAndMarketStatsMessage extends Flyweight i
             builder.append(", eventCode=").append(eventCode.name());
         }
         builder.append(", totalVolume=").append(totalVolume());
-        builder.append(", blockVolume=").append(blockVolume());
-        builder.append(", efsVolume=").append(efsVolume());
-        builder.append(", efpVolume=").append(efpVolume());
-        builder.append(", high=").append(high());
-        builder.append(", low=").append(low());
-        builder.append(", vwap=").append(vwap());
+        builder.append(", oldStyleBlockVolume=").append(oldStyleBlockVolume());
+        builder.append(", oldStyleEfsVolume=").append(oldStyleEfsVolume());
+        builder.append(", oldStyleEfpVolume=").append(oldStyleEfpVolume());
+        builder.append(", oldStyleHigh=").append(oldStyleHigh());
+        builder.append(", oldStyleLow=").append(oldStyleLow());
+        builder.append(", oldStyleVwap=").append(oldStyleVwap());
         return builder.append('}');
     }
 

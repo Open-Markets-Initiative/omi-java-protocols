@@ -4,6 +4,7 @@ import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.L
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.ReplayAllRequestMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.ReplayRequestMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.StreamRequestMessage;
+import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.messages.session.UnsequencedMessage;
 import omi.flyweights.memx.memxequities.commonheader.tcp.v1_2.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -22,6 +23,8 @@ public final class ClientDataDecoder {
     private final ReplayAllRequestMessage replayAllRequestMessage = new ReplayAllRequestMessage();
 
     private final StreamRequestMessage streamRequestMessage = new StreamRequestMessage();
+
+    private final UnsequencedMessage unsequencedMessage = new UnsequencedMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -55,6 +58,10 @@ public final class ClientDataDecoder {
         if (messageType == 103L) {
             streamRequestMessage.wrap(buffer, offset, end);
             return streamRequestMessage;
+        }
+        if (messageType == 104L) {
+            unsequencedMessage.wrap(buffer, offset, end);
+            return unsequencedMessage;
         }
         return null;
     }

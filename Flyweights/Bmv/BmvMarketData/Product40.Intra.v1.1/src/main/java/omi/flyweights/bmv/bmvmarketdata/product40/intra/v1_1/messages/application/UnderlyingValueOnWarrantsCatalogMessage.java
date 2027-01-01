@@ -122,6 +122,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
     }
 
     /**
+     * Issuer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ISSUER_OFFSET);
+    }
+
+    /**
      * Series code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -130,6 +142,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
      */
     public TextView series() {
         return seriesView.wrap(buffer, offset + SERIES_OFFSET);
+    }
+
+    /**
+     * Series code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long seriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SERIES_OFFSET);
     }
 
     /**
@@ -144,6 +168,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
     }
 
     /**
+     * Value type code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long valueTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + VALUE_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Underlying value issuer code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -152,6 +188,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
      */
     public TextView underlyingIssuer() {
         return underlyingIssuerView.wrap(buffer, offset + UNDERLYING_ISSUER_OFFSET);
+    }
+
+    /**
+     * Underlying value issuer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingIssuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + UNDERLYING_ISSUER_OFFSET);
     }
 
     /**
@@ -166,6 +214,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
     }
 
     /**
+     * Underlying value series code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingSeriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLYING_SERIES_OFFSET);
+    }
+
+    /**
      * Underlying value type code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -174,6 +234,18 @@ public final class UnderlyingValueOnWarrantsCatalogMessage extends Flyweight imp
      */
     public TextView underlyingValueType() {
         return underlyingValueTypeView.wrap(buffer, offset + UNDERLYING_VALUE_TYPE_OFFSET);
+    }
+
+    /**
+     * Underlying value type code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingValueTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + UNDERLYING_VALUE_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**

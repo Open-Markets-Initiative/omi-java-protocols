@@ -1,6 +1,7 @@
 package omi.memx.memxoptions.memo.sbe.v1_9.dispatch;
 
 import java.util.Optional;
+import omi.memx.memxoptions.memo.sbe.v1_9.messages.session.HeartbeatMessage;
 import omi.memx.memxoptions.memo.sbe.v1_9.messages.session.LoginRequestMessage;
 import omi.memx.memxoptions.memo.sbe.v1_9.messages.session.ReplayAllRequestMessage;
 import omi.memx.memxoptions.memo.sbe.v1_9.messages.session.ReplayRequestMessage;
@@ -28,7 +29,9 @@ public final class ClientDataDispatch {
      */
     public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
         Message message;
-        if (messageType == 100L) {
+        if (messageType == 0L) {
+            message = new HeartbeatMessage();
+        } else if (messageType == 100L) {
             message = new LoginRequestMessage();
         } else if (messageType == 101L) {
             message = new ReplayRequestMessage();

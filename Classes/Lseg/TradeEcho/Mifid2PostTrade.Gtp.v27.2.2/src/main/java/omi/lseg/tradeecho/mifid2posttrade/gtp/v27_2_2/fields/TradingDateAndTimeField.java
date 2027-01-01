@@ -12,7 +12,7 @@ import omi.lseg.tradeecho.mifid2posttrade.gtp.v27_2_2.types.PrintOptions;
 /**
  * Date and time when the transaction was executed or agreed upon. If a trade is cancelled or amended, this field will contain the trading date and time of the original trade. Blank for aggregated publications: DATF, FWAF, IDAF, COAF, AGFW.
  *
- * <p>A date and time spelled in 27 ASCII characters as YYYY-MM-DDThh:mm:ss.ddddddZ. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 27 ASCII characters as YYYY-MM-DDTHH:MM:SS.uuuuuuZ. The bytes re-encode as they arrived.</p>
  */
 public final class TradingDateAndTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class TradingDateAndTimeField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYY-MM-DDThh:mm:ss.ddddddZ";
+    public static final String TOKEN = "YYYY-MM-DDTHH:MM:SS.uuuuuuZ";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

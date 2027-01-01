@@ -12,7 +12,7 @@ public enum SeriesMappingMessageType {
     /**
      * Series Mapping Message
      */
-    SERIES_MAPPING(' ', "Series Mapping Message");
+    SERIES_MAPPING('A', "Series Mapping Message");
 
     private final char wire;
 
@@ -48,6 +48,6 @@ public enum SeriesMappingMessageType {
      * @return the matching value, or empty when the protocol declares no value for it
      */
     public static Optional<SeriesMappingMessageType> fromWire(char wire) {
-        return wire == ' ' ? Optional.of(SERIES_MAPPING) : Optional.empty();
+        return wire == 'A' ? Optional.of(SERIES_MAPPING) : Optional.empty();
     }
 }

@@ -20,17 +20,17 @@ public enum RfqPublishIndicator {
     /**
      * Market Data(public) and Designated Sponsor(private)
      */
-    MARKET_DATAAND_DESIGNATED_SPONSOR((short) 3),
+    MARKET_DATA_AND_DESIGNATED_SPONSOR((short) 3),
 
     /**
      * Market Maker(private) and Designated Sponsor(private)
      */
-    MARKET_MAKERAND_DESIGNATED_SPONSOR((short) 4),
+    MARKET_MAKER_AND_DESIGNATED_SPONSOR((short) 4),
 
     /**
      * Market Data(public) and Market Maker(private) and Designated Sponsor(private)
      */
-    MARKET_DATAAND_MARKET_MAKERAND_DESIGNATED_SPONSOR((short) 5),
+    MARKET_DATA_AND_MARKET_MAKER_AND_DESIGNATED_SPONSOR((short) 5),
 
     /**
      * No Value

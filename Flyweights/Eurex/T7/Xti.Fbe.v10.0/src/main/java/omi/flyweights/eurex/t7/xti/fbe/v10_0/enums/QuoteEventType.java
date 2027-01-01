@@ -10,17 +10,17 @@ public enum QuoteEventType {
     /**
      * Modified side
      */
-    MODIFIEDQUOTESIDE((short) 2),
+    MODIFIED_QUOTE_SIDE((short) 2),
 
     /**
-     * Removedquoteside
+     * Removed Quote Side
      */
-    REMOVEDQUOTESIDE((short) 3),
+    REMOVED_QUOTE_SIDE((short) 3),
 
     /**
-     * Partiallyfilled
+     * Partially Filled
      */
-    PARTIALLYFILLED((short) 4),
+    PARTIALLY_FILLED((short) 4),
 
     /**
      * Filled

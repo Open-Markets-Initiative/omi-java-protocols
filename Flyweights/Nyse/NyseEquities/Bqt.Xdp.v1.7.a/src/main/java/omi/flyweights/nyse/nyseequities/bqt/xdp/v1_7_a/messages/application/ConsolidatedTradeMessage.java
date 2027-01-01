@@ -5,6 +5,7 @@ import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition1;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition2;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition3;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeCondition4;
+import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.enums.TradeThroughExempt;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Codec;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Flyweight;
 import omi.flyweights.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -29,7 +30,7 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     /**
      * The fixed length of the message in bytes.
      */
-    public static final int BYTE_LENGTH = 34;
+    public static final int BYTE_LENGTH = 52;
 
     /**
      * Where {@link #sourceTime()} starts, from the message's start.
@@ -47,9 +48,9 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     public static final int SYMBOL_INDEX_OFFSET = 8;
 
     /**
-     * Where {@link #symbolSeqNum()} starts, from the message's start.
+     * Where {@link #symbolSeqNumber()} starts, from the message's start.
      */
-    public static final int SYMBOL_SEQ_NUM_OFFSET = 12;
+    public static final int SYMBOL_SEQ_NUMBER_OFFSET = 12;
 
     /**
      * Where {@link #tradeId()} starts, from the message's start.
@@ -87,9 +88,39 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     public static final int TRADE_CONDITION_4_OFFSET = 31;
 
     /**
+     * Where {@link #tradeThroughExempt()} starts, from the message's start.
+     */
+    public static final int TRADE_THROUGH_EXEMPT_OFFSET = 32;
+
+    /**
+     * Where {@link #liquidityFlag()} starts, from the message's start.
+     */
+    public static final int LIQUIDITY_FLAG_OFFSET = 33;
+
+    /**
+     * Where {@link #askPrice()} starts, from the message's start.
+     */
+    public static final int ASK_PRICE_OFFSET = 34;
+
+    /**
+     * Where {@link #askVolume()} starts, from the message's start.
+     */
+    public static final int ASK_VOLUME_OFFSET = 38;
+
+    /**
+     * Where {@link #bidPrice()} starts, from the message's start.
+     */
+    public static final int BID_PRICE_OFFSET = 42;
+
+    /**
+     * Where {@link #bidVolume()} starts, from the message's start.
+     */
+    public static final int BID_VOLUME_OFFSET = 46;
+
+    /**
      * Where {@link #marketId()} starts, from the message's start.
      */
-    public static final int MARKET_ID_OFFSET = 32;
+    public static final int MARKET_ID_OFFSET = 50;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.
@@ -139,8 +170,8 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
      *
      * @return the value
      */
-    public long symbolSeqNum() {
-        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    public long symbolSeqNumber() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUMBER_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
@@ -153,7 +184,7 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     }
 
     /**
-     * The price
+     * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
      *
      * @return the value
      */
@@ -243,6 +274,69 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     }
 
     /**
+     * Trade Through Exempt
+     *
+     * @return the value, or null when the protocol declares none for {@link #tradeThroughExemptRaw()}
+     */
+    public TradeThroughExempt tradeThroughExempt() {
+        return TradeThroughExempt.get(tradeThroughExemptRaw());
+    }
+
+    /**
+     * Trade Through Exempt
+     *
+     * @return the value as it was sent
+     */
+    public char tradeThroughExemptRaw() {
+        return (char) (buffer.getByte(offset + TRADE_THROUGH_EXEMPT_OFFSET) & 0xFF);
+    }
+
+    /**
+     * This field indicates which side added liquidity to the trade. Bit Shift values: 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or ' ' denotes information not available from source system.
+     *
+     * @return the value
+     */
+    public short liquidityFlag() {
+        return (short) (buffer.getByte(offset + LIQUIDITY_FLAG_OFFSET) & 0xFF);
+    }
+
+    /**
+     * The Ask price. Use the Price scale from the symbol mapping index.
+     *
+     * @return the value
+     */
+    public long askPrice() {
+        return Codec.getIntLE(buffer, offset + ASK_PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Ask size
+     *
+     * @return the value
+     */
+    public long askVolume() {
+        return Codec.getIntLE(buffer, offset + ASK_VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Bid price. Use the Price scale from the symbol mapping index.
+     *
+     * @return the value
+     */
+    public long bidPrice() {
+        return Codec.getIntLE(buffer, offset + BID_PRICE_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
+     * The Bid size
+     *
+     * @return the value
+     */
+    public long bidVolume() {
+        return Codec.getIntLE(buffer, offset + BID_VOLUME_OFFSET) & 0xFFFFFFFFL;
+    }
+
+    /**
      * ID of the Originating Market
      *
      * @return the value, or null when the protocol declares none for {@link #marketIdRaw()}
@@ -266,7 +360,7 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
         builder.append("sourceTime=").append(sourceTime());
         builder.append(", sourceTimeNs=").append(sourceTimeNs());
         builder.append(", symbolIndex=").append(symbolIndex());
-        builder.append(", symbolSeqNum=").append(symbolSeqNum());
+        builder.append(", symbolSeqNumber=").append(symbolSeqNumber());
         builder.append(", tradeId=").append(tradeId());
         builder.append(", price=").append(price());
         builder.append(", volume=").append(volume());
@@ -298,6 +392,18 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
         else {
             builder.append(", tradeCondition4=").append(tradeCondition4.name());
         }
+        TradeThroughExempt tradeThroughExempt = tradeThroughExempt();
+        if (tradeThroughExempt == null) {
+            builder.append(", tradeThroughExempt=").append(tradeThroughExemptRaw());
+        }
+        else {
+            builder.append(", tradeThroughExempt=").append(tradeThroughExempt.name());
+        }
+        builder.append(", liquidityFlag=").append(liquidityFlag());
+        builder.append(", askPrice=").append(askPrice());
+        builder.append(", askVolume=").append(askVolume());
+        builder.append(", bidPrice=").append(bidPrice());
+        builder.append(", bidVolume=").append(bidVolume());
         MarketId marketId = marketId();
         if (marketId == null) {
             builder.append(", marketId=").append(marketIdRaw());

@@ -237,6 +237,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
     }
 
     /**
+     * Underlying Asset Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingAssetRaw() {
+        return (Codec.getIntBE(buffer, offset + UNDERLYING_ASSET_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Product Group Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -245,6 +257,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
      */
     public TextView productGroupCode() {
         return productGroupCodeView.wrap(buffer, offset + PRODUCT_GROUP_CODE_OFFSET);
+    }
+
+    /**
+     * Product Group Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productGroupCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRODUCT_GROUP_CODE_OFFSET);
     }
 
     /**
@@ -274,6 +298,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
      */
     public TextView exchange() {
         return exchangeView.wrap(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
+     * Exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return (Codec.getIntBE(buffer, offset + EXCHANGE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -402,6 +438,18 @@ public final class ComplexInstrumentDefinitionMessage extends Flyweight implemen
      */
     public TextView unitOfMeasure() {
         return unitOfMeasureView.wrap(buffer, offset + UNIT_OF_MEASURE_OFFSET);
+    }
+
+    /**
+     * Individual unit of the Deliverable of the Underlying Asset associated with the Futures Contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long unitOfMeasureRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + UNIT_OF_MEASURE_OFFSET);
     }
 
     /**

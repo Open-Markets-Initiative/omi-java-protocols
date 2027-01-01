@@ -10,7 +10,7 @@ public enum LpRole {
     /**
      * Liquidity_Provider_or_Market_Maker
      */
-    LIQUIDITY_PROVIDEROR_MARKET_MAKER((short) 1),
+    LIQUIDITY_PROVIDER_OR_MARKET_MAKER((short) 1),
 
     /**
      * Retail_Liquidity_Provider

@@ -82,6 +82,18 @@ public final class RetailPriceImprovementMessage extends Flyweight implements Me
     }
 
     /**
+     * Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
      * B = Buy Side RPI, S = Sell Side RPI, A = Buy &amp; Sell RPI, N = No RPI.
      *
      * @return the value, or null when the protocol declares none for {@link #retailPriceImprovementRaw()}

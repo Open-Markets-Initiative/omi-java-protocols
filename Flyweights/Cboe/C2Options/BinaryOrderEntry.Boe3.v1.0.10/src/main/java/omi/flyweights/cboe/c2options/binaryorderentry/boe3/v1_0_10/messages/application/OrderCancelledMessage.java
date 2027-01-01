@@ -155,6 +155,18 @@ public final class OrderCancelledMessage extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Used to optionally convey the routing firm of the order
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -166,6 +178,18 @@ public final class OrderCancelledMessage extends Flyweight implements Message {
     }
 
     /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Entire Cboe format symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -174,6 +198,18 @@ public final class OrderCancelledMessage extends Flyweight implements Message {
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Entire Cboe format symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**

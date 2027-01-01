@@ -10,17 +10,17 @@ public enum TaxCode {
     /**
      * Not_eligible_to_PEA___The_stock_has_never_been_a_Monory_stock
      */
-    NOTELIGIBLETO_PEA_THESTOCKHASNEVERBEENA_MONORYSTOCK((short) 0),
+    NOT_ELIGIBLE_TO_PEA_THE_STOCK_HAS_NEVER_BEEN_A_MONORY_STOCK((short) 0),
 
     /**
      * Eligible_to_PEA
      */
-    ELIGIBLETO_PEA((short) 3),
+    ELIGIBLE_TO_PEA((short) 3),
 
     /**
      * Not_provided
      */
-    NOTPROVIDED((short) 9),
+    NOT_PROVIDED((short) 9),
 
     /**
      * taxCode

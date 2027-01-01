@@ -217,6 +217,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
     }
 
     /**
+     * Application identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + APPL_ID_OFFSET);
+    }
+
+    /**
      * Submitting trading unit
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -225,6 +237,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
      */
     public TextView submittingPbuid() {
         return submittingPbuidView.wrap(buffer, offset + SUBMITTING_PBUID_OFFSET);
+    }
+
+    /**
+     * Submitting trading unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long submittingPbuidRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SUBMITTING_PBUID_OFFSET);
     }
 
     /**
@@ -239,6 +263,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
     }
 
     /**
+     * Security code, 6 digits behind 2 leading spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Security code source, 3 digits behind a leading space
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -247,6 +283,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
      */
     public TextView securityIdSource() {
         return securityIdSourceView.wrap(buffer, offset + SECURITY_ID_SOURCE_OFFSET);
+    }
+
+    /**
+     * Security code source, 3 digits behind a leading space
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdSourceRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_ID_SOURCE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -276,6 +324,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * Clearing firm code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getShortBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -332,6 +392,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
     }
 
     /**
+     * Branch identification code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long branchIdRaw() {
+        return (Codec.getShortBE(buffer, offset + BRANCH_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Order restrictions, up to four codes at once, blank when none: 1 = programmatic trading, E = algorithmic trading
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -340,6 +412,18 @@ public final class BondSpotMatchingNewOrderMessage extends Flyweight implements 
      */
     public TextView orderRestrictions() {
         return orderRestrictionsView.wrap(buffer, offset + ORDER_RESTRICTIONS_OFFSET);
+    }
+
+    /**
+     * Order restrictions, up to four codes at once, blank when none: 1 = programmatic trading, E = algorithmic trading
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long orderRestrictionsRaw() {
+        return (Codec.getIntBE(buffer, offset + ORDER_RESTRICTIONS_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

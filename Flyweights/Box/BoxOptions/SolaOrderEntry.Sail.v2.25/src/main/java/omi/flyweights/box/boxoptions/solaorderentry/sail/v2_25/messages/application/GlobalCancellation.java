@@ -1,6 +1,7 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.TypeOfCancellation;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -70,6 +71,18 @@ public final class GlobalCancellation extends Flyweight implements Message {
     }
 
     /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Type of cancellation A: All L: Locked O: OrdersOnly Q: QuotesOnly
      *
      * @return the value, or null when the protocol declares none for {@link #typeOfCancellationRaw()}
@@ -96,6 +109,18 @@ public final class GlobalCancellation extends Flyweight implements Message {
      */
     public TextView mmCatUserTime() {
         return mmCatUserTimeView.wrap(buffer, offset + MM_CAT_USER_TIME_OFFSET);
+    }
+
+    /**
+     * Time at which Market Maker sent their Bulk Quote message to BOX, represented in number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left blank if not used. BOX will not do any validation of the value provided. The Base62 character set is: “0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz” Any other character is evaluated as 0.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmCatUserTimeRaw() {
+        return Codec.getLongBE(buffer, offset + MM_CAT_USER_TIME_OFFSET);
     }
 
     @Override

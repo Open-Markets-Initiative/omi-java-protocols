@@ -97,6 +97,18 @@ public final class ManualCpBreachTriggerPendingMessage extends Flyweight impleme
     }
 
     /**
+     * Underlier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlierOptionalRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLIER_OPTIONAL_OFFSET);
+    }
+
+    /**
      * EFID
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -105,6 +117,18 @@ public final class ManualCpBreachTriggerPendingMessage extends Flyweight impleme
      */
     public TextView efidOptional() {
         return efidOptionalView.wrap(buffer, offset + EFID_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * EFID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long efidOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + EFID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

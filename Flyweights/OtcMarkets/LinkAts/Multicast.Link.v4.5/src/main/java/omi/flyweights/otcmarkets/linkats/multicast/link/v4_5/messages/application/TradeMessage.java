@@ -194,6 +194,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Deprecated field. Spaces will be sent in message.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long deprecatedRaw() {
+        return Codec.getLongBE(buffer, offset + DEPRECATED_OFFSET);
+    }
+
+    /**
      * Trade price. Six decimal places assumed.
      *
      * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS

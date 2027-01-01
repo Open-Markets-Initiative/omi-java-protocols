@@ -6,6 +6,7 @@ import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.applicat
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexMemberDirectoryMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexValueMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndicativePriceQuantityMessage;
+import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.NewsMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderDeleteMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedWithPriceMessage;
@@ -22,8 +23,6 @@ import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.types.Message;
 
 /**
  * Selects the message a Sequenced Message branch holds by its Sequenced Message Type.
- *
- * <p>Messages it may select that this library does not decode: NewsMessage.</p>
  */
 public final class SequencedMessageDispatch {
 
@@ -75,6 +74,8 @@ public final class SequencedMessageDispatch {
             message = new IndexValueMessage();
         } else if (sequencedMessageType == 'Q') {
             message = new BestBidOfferMessage();
+        } else if (sequencedMessageType == 'N') {
+            message = new NewsMessage();
         } else {
             return Optional.empty();
         }

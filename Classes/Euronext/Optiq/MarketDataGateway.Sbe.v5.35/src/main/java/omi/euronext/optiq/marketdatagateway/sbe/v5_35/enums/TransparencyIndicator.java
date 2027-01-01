@@ -17,12 +17,12 @@ public enum TransparencyIndicator {
     /**
      * Dark_Trade_and_Immediate_Publication
      */
-    DARK_TRADEAND_IMMEDIATE_PUBLICATION((short) 1, "Dark_Trade_and_Immediate_Publication"),
+    DARK_TRADE_AND_IMMEDIATE_PUBLICATION((short) 1, "Dark_Trade_and_Immediate_Publication"),
 
     /**
      * Dark_Trade_and_Deferred_Publication
      */
-    DARK_TRADEAND_DEFERRED_PUBLICATION((short) 2, "Dark_Trade_and_Deferred_Publication"),
+    DARK_TRADE_AND_DEFERRED_PUBLICATION((short) 2, "Dark_Trade_and_Deferred_Publication"),
 
     /**
      * transparencyIndicator
@@ -65,8 +65,8 @@ public enum TransparencyIndicator {
     public static Optional<TransparencyIndicator> fromWire(short wire) {
         return switch (wire) {
             case 0 -> Optional.of(LIT_REGULAR_TRADE);
-            case 1 -> Optional.of(DARK_TRADEAND_IMMEDIATE_PUBLICATION);
-            case 2 -> Optional.of(DARK_TRADEAND_DEFERRED_PUBLICATION);
+            case 1 -> Optional.of(DARK_TRADE_AND_IMMEDIATE_PUBLICATION);
+            case 2 -> Optional.of(DARK_TRADE_AND_DEFERRED_PUBLICATION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

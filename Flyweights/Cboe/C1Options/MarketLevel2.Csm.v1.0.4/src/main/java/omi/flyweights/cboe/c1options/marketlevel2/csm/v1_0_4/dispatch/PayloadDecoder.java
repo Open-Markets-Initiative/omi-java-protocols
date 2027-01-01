@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.c1options.marketlevel2.csm.v1_0_4.dispatch;
 
+import omi.flyweights.cboe.c1options.marketlevel2.csm.v1_0_4.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.cboe.c1options.marketlevel2.csm.v1_0_4.messages.application.SecurityStatusMessage;
 import omi.flyweights.cboe.c1options.marketlevel2.csm.v1_0_4.types.Message;
 import org.agrona.DirectBuffer;
@@ -11,6 +12,8 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class PayloadDecoder {
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
@@ -31,6 +34,10 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.cboe.c1options.marketlevel2.csm.v1_0_4.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 13L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
         if (templateId == 19L) {
             securityStatusMessage.wrap(buffer, offset, end);
             return securityStatusMessage;

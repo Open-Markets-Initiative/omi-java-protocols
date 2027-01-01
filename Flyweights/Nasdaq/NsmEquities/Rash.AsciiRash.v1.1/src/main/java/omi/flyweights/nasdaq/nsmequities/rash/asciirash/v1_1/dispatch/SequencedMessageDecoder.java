@@ -1,7 +1,14 @@
 package omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.AcceptedOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.AcceptedOrderMessageWithCrossFunctionality;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.BrokenTradeMessage;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.CanceledOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.ExecutedOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.ExecutedWithReferencePriceMessage;
 import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.RejectedOrderMessage;
 import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.messages.application.TradeCorrectionMessage;
 import omi.flyweights.nasdaq.nsmequities.rash.asciirash.v1_1.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -15,7 +22,21 @@ public final class SequencedMessageDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final AcceptedOrderMessage acceptedOrderMessage = new AcceptedOrderMessage();
+
+    private final AcceptedOrderMessageWithCrossFunctionality acceptedOrderMessageWithCrossFunctionality = new AcceptedOrderMessageWithCrossFunctionality();
+
+    private final CanceledOrderMessage canceledOrderMessage = new CanceledOrderMessage();
+
     private final RejectedOrderMessage rejectedOrderMessage = new RejectedOrderMessage();
+
+    private final ExecutedOrderMessage executedOrderMessage = new ExecutedOrderMessage();
+
+    private final BrokenTradeMessage brokenTradeMessage = new BrokenTradeMessage();
+
+    private final ExecutedWithReferencePriceMessage executedWithReferencePriceMessage = new ExecutedWithReferencePriceMessage();
+
+    private final TradeCorrectionMessage tradeCorrectionMessage = new TradeCorrectionMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -38,9 +59,30 @@ public final class SequencedMessageDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'A':
+                acceptedOrderMessage.wrap(buffer, offset, end);
+                return acceptedOrderMessage;
+            case 'R':
+                acceptedOrderMessageWithCrossFunctionality.wrap(buffer, offset, end);
+                return acceptedOrderMessageWithCrossFunctionality;
+            case 'C':
+                canceledOrderMessage.wrap(buffer, offset, end);
+                return canceledOrderMessage;
             case 'J':
                 rejectedOrderMessage.wrap(buffer, offset, end);
                 return rejectedOrderMessage;
+            case 'E':
+                executedOrderMessage.wrap(buffer, offset, end);
+                return executedOrderMessage;
+            case 'B':
+                brokenTradeMessage.wrap(buffer, offset, end);
+                return brokenTradeMessage;
+            case 'G':
+                executedWithReferencePriceMessage.wrap(buffer, offset, end);
+                return executedWithReferencePriceMessage;
+            case 'F':
+                tradeCorrectionMessage.wrap(buffer, offset, end);
+                return tradeCorrectionMessage;
             default:
                 return null;
         }

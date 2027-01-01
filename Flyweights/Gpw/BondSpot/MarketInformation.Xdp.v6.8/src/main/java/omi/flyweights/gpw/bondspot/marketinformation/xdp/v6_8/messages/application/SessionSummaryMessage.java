@@ -1261,6 +1261,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Defines the sector of the economy that the company belongs to
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sectorRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SECTOR_OFFSET);
+    }
+
+    /**
      * Defines the market the instrument belongs to
      *
      * @return the value, or null when the protocol declares none for {@link #marketRaw()}
@@ -1407,6 +1419,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Informs in which segment the instrument is traded
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return (Codec.getShortBE(buffer, offset + SEGMENT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The field informs if the company was qualified to Lower Liquidity Space
      *
      * @return the character
@@ -1427,6 +1451,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * This field informs that the instruments are traded the first time after determining the right to dividend
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long dividendRaw() {
+        return (Codec.getShortBE(buffer, offset + DIVIDEND_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * This field informs that the securities are traded the first time after determining the subscription right
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1435,6 +1471,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
      */
     public TextView subscriptionRight() {
         return subscriptionRightView.wrap(buffer, offset + SUBSCRIPTION_RIGHT_OFFSET);
+    }
+
+    /**
+     * This field informs that the securities are traded the first time after determining the subscription right
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long subscriptionRightRaw() {
+        return (Codec.getShortBE(buffer, offset + SUBSCRIPTION_RIGHT_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -1449,6 +1497,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * This field informs that the securities are traded the first time after the change of the nominal value of shares
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long splitRaw() {
+        return (Codec.getShortBE(buffer, offset + SPLIT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * This field informs that the shares are traded the first time after determining the interim dividend rights
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1457,6 +1517,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
      */
     public TextView interimDividendRight() {
         return interimDividendRightView.wrap(buffer, offset + INTERIM_DIVIDEND_RIGHT_OFFSET);
+    }
+
+    /**
+     * This field informs that the shares are traded the first time after determining the interim dividend rights
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long interimDividendRightRaw() {
+        return (Codec.getShortBE(buffer, offset + INTERIM_DIVIDEND_RIGHT_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -1471,6 +1543,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * The field informing about the system of listing the instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quotationSystemRaw() {
+        return (Codec.getShortBE(buffer, offset + QUOTATION_SYSTEM_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The field informs if the company entered to Liquidity Support Programme
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1479,6 +1563,18 @@ public final class SessionSummaryMessage extends Flyweight implements Message {
      */
     public TextView liquiditySupportPge() {
         return liquiditySupportPgeView.wrap(buffer, offset + LIQUIDITY_SUPPORT_PGE_OFFSET);
+    }
+
+    /**
+     * The field informs if the company entered to Liquidity Support Programme
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long liquiditySupportPgeRaw() {
+        return (Codec.getShortBE(buffer, offset + LIQUIDITY_SUPPORT_PGE_OFFSET) & 0xFFFFL);
     }
 
     @Override

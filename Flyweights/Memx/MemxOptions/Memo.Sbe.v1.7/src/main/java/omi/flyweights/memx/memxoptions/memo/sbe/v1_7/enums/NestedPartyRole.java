@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_7.enums;
 
 /**
- * Identifies the type or role of the NestedPartyID (524) specified. 3.3.9 Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 15 This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+ * Type or role of the NestedPartyID (524) specified.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

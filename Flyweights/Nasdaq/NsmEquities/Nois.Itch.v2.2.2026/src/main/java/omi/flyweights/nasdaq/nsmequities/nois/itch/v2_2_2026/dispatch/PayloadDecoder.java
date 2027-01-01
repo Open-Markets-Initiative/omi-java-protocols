@@ -1,5 +1,7 @@
 package omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.messages.application.NoisMessage;
+import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.messages.application.StockDirectory;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.messages.application.StockTradingAction;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.nsmequities.nois.itch.v2_2_2026.types.Message;
@@ -15,7 +17,11 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final StockDirectory stockDirectory = new StockDirectory();
+
     private final StockTradingAction stockTradingAction = new StockTradingAction();
+
+    private final NoisMessage noisMessage = new NoisMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -38,9 +44,15 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'R':
+                stockDirectory.wrap(buffer, offset, end);
+                return stockDirectory;
             case 'H':
                 stockTradingAction.wrap(buffer, offset, end);
                 return stockTradingAction;
+            case 'I':
+                noisMessage.wrap(buffer, offset, end);
+                return noisMessage;
             default:
                 return null;
         }

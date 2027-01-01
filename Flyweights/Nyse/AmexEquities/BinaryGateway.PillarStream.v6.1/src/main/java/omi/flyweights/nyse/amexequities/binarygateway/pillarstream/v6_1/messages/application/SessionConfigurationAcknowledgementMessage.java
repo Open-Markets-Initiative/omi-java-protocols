@@ -198,6 +198,18 @@ public final class SessionConfigurationAcknowledgementMessage extends Flyweight 
     }
 
     /**
+     * Market Identifier Code of the connected market.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * CancelOnDisconnect enum
      *
      * @return the value, or null when the protocol declares none for {@link #cancelOnDisconnectRaw()}

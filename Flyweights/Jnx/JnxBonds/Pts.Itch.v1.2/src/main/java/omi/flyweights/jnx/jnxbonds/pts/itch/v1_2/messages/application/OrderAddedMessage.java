@@ -152,6 +152,18 @@ public final class OrderAddedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Orderbook group identifier.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getIntBE(buffer, offset + GROUP_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Yield of the order.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS

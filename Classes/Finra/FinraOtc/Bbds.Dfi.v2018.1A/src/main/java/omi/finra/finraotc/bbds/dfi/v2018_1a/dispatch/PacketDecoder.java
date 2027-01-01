@@ -94,7 +94,7 @@ public final class PacketDecoder {
                 return new Decoded(messages, undecoded, false, trailing, padding);
             }
 
-            int frameEnd = limit - MESSAGE_TRAILER_LENGTH;
+            int frameEnd = limit;
 
             char messageCategory = (char) (data[position + 0] & 0xFF);
             Optional<Message> selected;

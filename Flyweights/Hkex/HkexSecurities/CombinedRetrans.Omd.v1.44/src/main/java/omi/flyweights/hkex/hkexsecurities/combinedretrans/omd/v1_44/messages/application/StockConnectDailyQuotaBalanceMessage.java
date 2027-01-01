@@ -79,6 +79,18 @@ public final class StockConnectDailyQuotaBalanceMessage extends Flyweight implem
     }
 
     /**
+     * Markets connected under Stock Connect Program.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockConnectMarketRaw() {
+        return (Codec.getShortBE(buffer, offset + STOCK_CONNECT_MARKET_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Trading Direction.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -87,6 +99,18 @@ public final class StockConnectDailyQuotaBalanceMessage extends Flyweight implem
      */
     public TextView tradingDirection() {
         return tradingDirectionView.wrap(buffer, offset + TRADING_DIRECTION_OFFSET);
+    }
+
+    /**
+     * Trading Direction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingDirectionRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_DIRECTION_OFFSET) & 0xFFFFL);
     }
 
     /**

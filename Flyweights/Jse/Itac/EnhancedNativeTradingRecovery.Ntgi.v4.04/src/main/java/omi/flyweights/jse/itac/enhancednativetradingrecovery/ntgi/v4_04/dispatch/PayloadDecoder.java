@@ -7,6 +7,7 @@ import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.LogoutMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.MissedMessageRequestAckMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.MissedMessageRequestMessage;
+import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.NewsMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.OrderCancelRejectMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.jse.itac.enhancednativetradingrecovery.ntgi.v4_04.messages.application.RejectMessage;
@@ -47,6 +48,8 @@ public final class PayloadDecoder {
     private final OrderMassCancelReportMessage orderMassCancelReportMessage = new OrderMassCancelReportMessage();
 
     private final SecurityDefinitionResponseMessage securityDefinitionResponseMessage = new SecurityDefinitionResponseMessage();
+
+    private final NewsMessage newsMessage = new NewsMessage();
 
     private final BusinessRejectMessage businessRejectMessage = new BusinessRejectMessage();
 
@@ -104,6 +107,9 @@ public final class PayloadDecoder {
             case 'R':
                 securityDefinitionResponseMessage.wrap(buffer, offset, end);
                 return securityDefinitionResponseMessage;
+            case 'Z':
+                newsMessage.wrap(buffer, offset, end);
+                return newsMessage;
             case 'j':
                 businessRejectMessage.wrap(buffer, offset, end);
                 return businessRejectMessage;

@@ -145,7 +145,7 @@ public final class ExecutionReportTradeCorrectionMessage extends Flyweight imple
     }
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
      */
@@ -210,6 +210,18 @@ public final class ExecutionReportTradeCorrectionMessage extends Flyweight imple
     }
 
     /**
+     * The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityIdRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_ID_OFFSET);
+    }
+
+    /**
      * Side of the quote.
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}
@@ -237,7 +249,7 @@ public final class ExecutionReportTradeCorrectionMessage extends Flyweight imple
     }
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      *
      * @return the raw integer, the value times ten to the power of LAST_PX_DECIMALS
      */

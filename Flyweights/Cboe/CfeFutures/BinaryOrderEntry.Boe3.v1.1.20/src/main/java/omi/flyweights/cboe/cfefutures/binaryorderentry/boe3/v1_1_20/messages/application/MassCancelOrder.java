@@ -6,6 +6,8 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.GtcOrd
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.InstrumentTypeFilter;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.LockoutInstruction;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.ManualOrderIndicator;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.enums.SecurityType;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Codec;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.Message;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_20.types.TextView;
@@ -73,9 +75,14 @@ public final class MassCancelOrder extends Flyweight implements Message {
     public static final int GTC_ORDER_FILTER_OFFSET = 34;
 
     /**
+     * Where {@link #securityType()} starts, from the message's start.
+     */
+    public static final int SECURITY_TYPE_OFFSET = 35;
+
+    /**
      * Where {@link #instructionDetails()} starts, from the message's start.
      */
-    public static final int INSTRUCTION_DETAILS_OFFSET = 35;
+    public static final int INSTRUCTION_DETAILS_OFFSET = 36;
 
     /**
      * Where {@link #manualOrderIndicator()} starts, from the message's start.
@@ -93,7 +100,7 @@ public final class MassCancelOrder extends Flyweight implements Message {
 
     private final TextView productNameView = new TextView(6, (byte) '\u0000', false, true);
 
-    private final TextView instructionDetailsView = new TextView(11, (byte) '\u0000', false, true);
+    private final TextView instructionDetailsView = new TextView(10, (byte) '\u0000', false, true);
 
     private final TextView oeoIdView = new TextView(18, (byte) '\u0000', false, true);
 
@@ -136,6 +143,18 @@ public final class MassCancelOrder extends Flyweight implements Message {
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Used to specify product class (e
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -144,6 +163,18 @@ public final class MassCancelOrder extends Flyweight implements Message {
      */
     public TextView productName() {
         return productNameView.wrap(buffer, offset + PRODUCT_NAME_OFFSET);
+    }
+
+    /**
+     * Used to specify product class (e
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productNameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRODUCT_NAME_OFFSET);
     }
 
     /**
@@ -237,6 +268,24 @@ public final class MassCancelOrder extends Flyweight implements Message {
     }
 
     /**
+     * 6th character: Security Type
+     *
+     * @return the value, or null when the protocol declares none for {@link #securityTypeRaw()}
+     */
+    public SecurityType securityType() {
+        return SecurityType.get(securityTypeRaw());
+    }
+
+    /**
+     * 6th character: Security Type
+     *
+     * @return the value as it was sent
+     */
+    public char securityTypeRaw() {
+        return (char) (buffer.getByte(offset + SECURITY_TYPE_OFFSET) & 0xFF);
+    }
+
+    /**
      * Gtc Order Filter
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -316,6 +365,13 @@ public final class MassCancelOrder extends Flyweight implements Message {
         }
         else {
             builder.append(", gtcOrderFilter=").append(gtcOrderFilter.name());
+        }
+        SecurityType securityType = securityType();
+        if (securityType == null) {
+            builder.append(", securityType=").append(securityTypeRaw());
+        }
+        else {
+            builder.append(", securityType=").append(securityType.name());
         }
         builder.append(", instructionDetails=").append(instructionDetails());
         ManualOrderIndicator manualOrderIndicator = manualOrderIndicator();

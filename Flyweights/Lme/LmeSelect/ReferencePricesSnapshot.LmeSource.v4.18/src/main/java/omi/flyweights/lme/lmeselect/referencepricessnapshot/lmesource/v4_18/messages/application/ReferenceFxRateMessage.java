@@ -120,6 +120,18 @@ public final class ReferenceFxRateMessage extends Flyweight implements Message {
     }
 
     /**
+     * FX rate type. The specification names this field Type; it is qualified here because the Open Interest and Warrant Band messages give a Type of their own carrying different sets of values.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fxRateTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + FX_RATE_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The business date on which the price was established, as YYYYMMDD.
      *
      * @return the value
@@ -151,12 +163,36 @@ public final class ReferenceFxRateMessage extends Flyweight implements Message {
     /**
      * The currency code according to ISO 4217.
      *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseCurrencyCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BASE_CURRENCY_CODE_OFFSET);
+    }
+
+    /**
+     * The currency code according to ISO 4217.
+     *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
      *
      * @return the text, its padding left out
      */
     public TextView targetCurrencyCode() {
         return targetCurrencyCodeView.wrap(buffer, offset + TARGET_CURRENCY_CODE_OFFSET);
+    }
+
+    /**
+     * The currency code according to ISO 4217.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long targetCurrencyCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TARGET_CURRENCY_CODE_OFFSET);
     }
 
     /**

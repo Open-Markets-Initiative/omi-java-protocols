@@ -195,7 +195,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Tick size not set
      */
-    TICK_SIZE_NOTSET(0x98L),
+    TICK_SIZE_NOT_SET(0x98L),
 
     /**
      * Client type not allowed
@@ -215,7 +215,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Deactivated vide SEBI cir dtd 29-07-22
      */
-    DEACTIVATEDVIDE_SEB_ICIRDTD_290722(0x9CL),
+    DEACTIVATED_VIDE_SEBI_CIR_DTD_290722(0x9CL),
 
     /**
      * Bid price not in LPP range

@@ -220,6 +220,18 @@ public final class OrderMassActionRequest extends Flyweight implements Message {
     }
 
     /**
+     * Specifies the Product Group for which working orders should be cancelled. Conditionally required if MassActionScope="Product Group" (Tag1374=10). Will be ignored if present for any other criteria specified in MassActionScope besides Product Group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECURITY_GROUP_OFFSET);
+    }
+
+    /**
      * Text describing sender's location (i.e. geopraphic location and/or desk)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -228,6 +240,18 @@ public final class OrderMassActionRequest extends Flyweight implements Message {
      */
     public TextView location() {
         return locationView.wrap(buffer, offset + LOCATION_OFFSET);
+    }
+
+    /**
+     * Text describing sender's location (i.e. geopraphic location and/or desk)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locationRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LOCATION_OFFSET);
     }
 
     /**
@@ -365,6 +389,18 @@ public final class OrderMassActionRequest extends Flyweight implements Message {
      */
     public TextView origOrderUser() {
         return origOrderUserView.wrap(buffer, offset + ORIG_ORDER_USER_OFFSET);
+    }
+
+    /**
+     * Represents the original sender comp for whom orders or quotes are to be cancelled
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origOrderUserRaw() {
+        return Codec.getLongBE(buffer, offset + ORIG_ORDER_USER_OFFSET);
     }
 
     @Override

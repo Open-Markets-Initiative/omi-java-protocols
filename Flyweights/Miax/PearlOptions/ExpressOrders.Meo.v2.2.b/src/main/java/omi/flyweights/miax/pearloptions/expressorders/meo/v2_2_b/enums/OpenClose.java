@@ -1,0 +1,59 @@
+package omi.flyweights.miax.pearloptions.expressorders.meo.v2_2_b.enums;
+
+/**
+ * Open or close
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum OpenClose {
+
+    /**
+     * Open
+     */
+    OPEN('O'),
+
+    /**
+     * Close
+     */
+    CLOSE('C'),
+
+    /**
+     * For MMs Origin 4 or 5
+     */
+    NA('N');
+
+    private static final OpenClose[] BY_WIRE = new OpenClose[256];
+
+    static {
+        for (OpenClose value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    OpenClose(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static OpenClose get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

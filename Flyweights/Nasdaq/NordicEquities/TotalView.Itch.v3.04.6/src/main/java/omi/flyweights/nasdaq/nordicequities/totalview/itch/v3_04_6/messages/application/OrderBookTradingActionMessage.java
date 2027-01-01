@@ -151,6 +151,18 @@ public final class OrderBookTradingActionMessage extends Flyweight implements Me
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
     }
 
+    /**
+     * Halt reason code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

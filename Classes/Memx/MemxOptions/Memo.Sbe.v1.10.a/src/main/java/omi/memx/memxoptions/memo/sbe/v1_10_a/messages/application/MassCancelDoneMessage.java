@@ -42,7 +42,7 @@ public final class MassCancelDoneMessage implements Message {
     private final ClordidField clordid = new ClordidField();
 
     /**
-     * The number or orders cancelled.
+     * The number or orders cancelled. This includes in-flight routed orders which may or may not be cancelled successfully at the remote exchange.
      */
     private final TotalAffectedOrdersField totalAffectedOrders = new TotalAffectedOrdersField();
 
@@ -75,7 +75,7 @@ public final class MassCancelDoneMessage implements Message {
     }
 
     /**
-     * The number or orders cancelled.
+     * The number or orders cancelled. This includes in-flight routed orders which may or may not be cancelled successfully at the remote exchange.
      *
      * @return the TotalAffectedOrders field
      */

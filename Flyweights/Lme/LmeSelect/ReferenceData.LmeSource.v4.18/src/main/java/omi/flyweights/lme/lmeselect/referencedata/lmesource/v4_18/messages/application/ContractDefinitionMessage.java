@@ -156,6 +156,18 @@ public final class ContractDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * A unique code to identify the contract.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -207,6 +219,18 @@ public final class ContractDefinitionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Product code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Underlying Type.
      *
      * @return the value, or null when the protocol declares none for {@link #underlyingTypeRaw()}
@@ -244,6 +268,18 @@ public final class ContractDefinitionMessage extends Flyweight implements Messag
      */
     public TextView tradingCurrency() {
         return tradingCurrencyView.wrap(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
+     * The currency code according to ISO 4217.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
     }
 
     /**

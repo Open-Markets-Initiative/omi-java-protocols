@@ -139,9 +139,21 @@ public final class RfqMatchingStatusMessage extends Flyweight implements Message
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * bookIn
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookIn() {
         return Codec.getLongLE(buffer, offset + BOOK_IN_OFFSET);
@@ -150,7 +162,7 @@ public final class RfqMatchingStatusMessage extends Flyweight implements Message
     /**
      * bookOUTTime
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long bookOutTimeOptional() {
         return Codec.getLongLE(buffer, offset + BOOK_OUT_TIME_OPTIONAL_OFFSET);
@@ -159,7 +171,7 @@ public final class RfqMatchingStatusMessage extends Flyweight implements Message
     /**
      * oEGINFromME
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegInFromMeOptional() {
         return Codec.getLongLE(buffer, offset + OEG_IN_FROM_ME_OPTIONAL_OFFSET);
@@ -168,7 +180,7 @@ public final class RfqMatchingStatusMessage extends Flyweight implements Message
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMemberOptional() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
@@ -278,10 +290,10 @@ public final class RfqMatchingStatusMessage extends Flyweight implements Message
         builder.append(NAME).append('{');
         builder.append("msgSeqNum=").append(msgSeqNum());
         builder.append(", firmId=").append(firmId());
-        builder.append(", bookIn=").append(Long.toUnsignedString(bookIn()));
-        builder.append(", bookOutTimeOptional=").append(Long.toUnsignedString(bookOutTimeOptional()));
-        builder.append(", oegInFromMeOptional=").append(Long.toUnsignedString(oegInFromMeOptional()));
-        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", bookIn=").append(bookIn());
+        builder.append(", bookOutTimeOptional=").append(bookOutTimeOptional());
+        builder.append(", oegInFromMeOptional=").append(oegInFromMeOptional());
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
         builder.append(", quoteReqId=").append(Long.toUnsignedString(quoteReqId()));
         builder.append(", potentialMatchingPx=").append(potentialMatchingPx());
         builder.append(", potentialMatchingQty=").append(Long.toUnsignedString(potentialMatchingQty()));

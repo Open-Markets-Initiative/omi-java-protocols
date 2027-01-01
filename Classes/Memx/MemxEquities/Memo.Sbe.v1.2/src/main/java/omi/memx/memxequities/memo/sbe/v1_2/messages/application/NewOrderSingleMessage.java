@@ -90,7 +90,7 @@ public final class NewOrderSingleMessage implements Message {
     private final OrderQtyField orderQty = new OrderQtyField();
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      */
     private final OrdTypeField ordType = new OrdTypeField();
 
@@ -100,17 +100,17 @@ public final class NewOrderSingleMessage implements Message {
     private final PriceField price = new PriceField();
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      */
     private final TimeInForceField timeInForce = new TimeInForceField();
 
     /**
-     * Designates the capacity of the firm placing the order.
+     * Capacity of the firm placing the order.
      */
     private final OrderCapacityField orderCapacity = new OrderCapacityField();
 
     /**
-     * Capacity of the customer placing the order.
+     * Capacity of the customer placing the order. Must always be '1'.
      */
     private final CustOrderCapacityField custOrderCapacity = new CustOrderCapacityField();
 
@@ -125,7 +125,7 @@ public final class NewOrderSingleMessage implements Message {
     private final PegOffsetValueField pegOffsetValue = new PegOffsetValueField();
 
     /**
-     * Defines the type of peg.
+     * Type of peg.
      */
     private final PegPriceTypeField pegPriceType = new PegPriceTypeField();
 
@@ -145,17 +145,17 @@ public final class NewOrderSingleMessage implements Message {
     private final DisplayQtyField displayQty = new DisplayQtyField();
 
     /**
-     * Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.
+     * Replenishment size behavior for a reserve order. This should be null for a fully displayed order.
      */
     private final DisplayMethodField displayMethod = new DisplayMethodField();
 
     /**
-     * Defines the replenishment timing behavior for a reserve order.
+     * Replenishment timing behavior for a reserve order.
      */
     private final ReserveReplenishTimingField reserveReplenishTiming = new ReserveReplenishTimingField();
 
     /**
-     * Defines the minimum increment to be used when calculating a random refresh of DisplayQty.
+     * Minimum increment to be used when calculating a random refresh of DisplayQty.
      */
     private final DisplayMinIncrField displayMinIncr = new DisplayMinIncrField();
 
@@ -165,12 +165,12 @@ public final class NewOrderSingleMessage implements Message {
     private final LocateReqdField locateReqd = new LocateReqdField();
 
     /**
-     * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      */
     private final RepriceFrequencyField repriceFrequency = new RepriceFrequencyField();
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      */
     private final RepriceBehaviorField repriceBehavior = new RepriceBehaviorField();
 
@@ -185,7 +185,7 @@ public final class NewOrderSingleMessage implements Message {
     private final StpGroupIdField stpGroupId = new StpGroupIdField();
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
      */
     private final SelfTradePreventionField selfTradePrevention = new SelfTradePreventionField();
 
@@ -258,7 +258,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the OrdType field
      */
@@ -276,7 +276,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the time during which an order is eligible for execution.
+     * Time during which an order is eligible for execution.
      *
      * @return the TimeInForce field
      */
@@ -285,7 +285,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Designates the capacity of the firm placing the order.
+     * Capacity of the firm placing the order.
      *
      * @return the OrderCapacity field
      */
@@ -294,7 +294,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Capacity of the customer placing the order.
+     * Capacity of the customer placing the order. Must always be '1'.
      *
      * @return the CustOrderCapacity field
      */
@@ -321,7 +321,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the type of peg.
+     * Type of peg.
      *
      * @return the PegPriceType field
      */
@@ -357,7 +357,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.
+     * Replenishment size behavior for a reserve order. This should be null for a fully displayed order.
      *
      * @return the DisplayMethod field
      */
@@ -366,7 +366,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the replenishment timing behavior for a reserve order.
+     * Replenishment timing behavior for a reserve order.
      *
      * @return the ReserveReplenishTiming field
      */
@@ -375,7 +375,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the minimum increment to be used when calculating a random refresh of DisplayQty.
+     * Minimum increment to be used when calculating a random refresh of DisplayQty.
      *
      * @return the DisplayMinIncr field
      */
@@ -393,7 +393,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+     * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
      *
      * @return the RepriceFrequency field
      */
@@ -402,7 +402,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the reprice behavior when market is locked or crossed.
+     * Reprice behavior when market is locked or crossed.
      *
      * @return the RepriceBehavior field
      */
@@ -429,7 +429,7 @@ public final class NewOrderSingleMessage implements Message {
     }
 
     /**
-     * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
+     * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.
      *
      * @return the SelfTradePrevention field
      */

@@ -4,7 +4,6 @@ import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.a
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.application.ModifyOrderUsEquitiesV;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.application.NewOrderShortUsEquitiesV;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.application.NewOrderUsEquitiesV;
-import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.application.ResetRiskUsEquitiesV;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.messages.session.LoginRequestMessage;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe3.v1_0_18.types.Message;
 import org.agrona.DirectBuffer;
@@ -26,8 +25,6 @@ public final class FirmMessageDecoder {
     private final CancelOrderUsEquitiesV cancelOrderUsEquitiesV = new CancelOrderUsEquitiesV();
 
     private final ModifyOrderUsEquitiesV modifyOrderUsEquitiesV = new ModifyOrderUsEquitiesV();
-
-    private final ResetRiskUsEquitiesV resetRiskUsEquitiesV = new ResetRiskUsEquitiesV();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -65,10 +62,6 @@ public final class FirmMessageDecoder {
         if (firmMessageType == 4002L) {
             modifyOrderUsEquitiesV.wrap(buffer, offset, end);
             return modifyOrderUsEquitiesV;
-        }
-        if (firmMessageType == 4004L) {
-            resetRiskUsEquitiesV.wrap(buffer, offset, end);
-            return resetRiskUsEquitiesV;
         }
         return null;
     }

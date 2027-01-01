@@ -102,6 +102,18 @@ public final class SecurityListCancellationReportMessage extends Flyweight imple
     }
 
     /**
+     * Operating MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Segment MIC Code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -110,6 +122,18 @@ public final class SecurityListCancellationReportMessage extends Flyweight imple
      */
     public TextView marketSegmentId() {
         return marketSegmentIdView.wrap(buffer, offset + MARKET_SEGMENT_ID_OFFSET);
+    }
+
+    /**
+     * Segment MIC Code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketSegmentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_SEGMENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

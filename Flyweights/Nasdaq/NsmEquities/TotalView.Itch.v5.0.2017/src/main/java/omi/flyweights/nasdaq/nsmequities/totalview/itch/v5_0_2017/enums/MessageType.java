@@ -8,7 +8,7 @@ package omi.flyweights.nasdaq.nsmequities.totalview.itch.v5_0_2017.enums;
 public enum MessageType {
 
     /**
-     * Reflects the number of seconds past midnight that the Timestamp message was generated.
+     * The system event message type is used to signal a market or data feed handler event.
      */
     SYSTEM_EVENT_MESSAGE('S'),
 

@@ -25,7 +25,7 @@ public enum OrderCategory {
     /**
      * RFQ_LP_Answer
      */
-    RFQLP_ANSWER((short) 4),
+    RFQ_LP_ANSWER((short) 4),
 
     /**
      * orderCategory

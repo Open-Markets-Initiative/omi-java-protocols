@@ -39,7 +39,7 @@ public final class ComplexOptionsFuturesInstrumentDefinitionMessage implements M
     public static final String NAME = "Complex Options Futures Instrument Definition Message";
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      */
     private final TimeOffsetField timeOffset = new TimeOffsetField();
 
@@ -88,7 +88,7 @@ public final class ComplexOptionsFuturesInstrumentDefinitionMessage implements M
     private boolean decoded;
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the TimeOffset field
      */

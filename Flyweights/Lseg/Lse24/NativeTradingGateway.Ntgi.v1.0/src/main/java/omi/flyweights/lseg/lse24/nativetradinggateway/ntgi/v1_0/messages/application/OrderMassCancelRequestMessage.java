@@ -138,6 +138,18 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
     }
 
     /**
+     * The segment for which the orders will be cancelled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return (Codec.getIntBE(buffer, offset + SEGMENT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Whether cancellation should apply to orders or quotes.
      *
      * @return the value, or null when the protocol declares none for {@link #orderMassCancelRequestOrderSubTypeRaw()}

@@ -1,13 +1,14 @@
 package omi.nasdaq.iseoptions.spreadtradefeed.itch.v2_1.fields;
 
 import java.util.Objects;
-import omi.nasdaq.iseoptions.spreadtradefeed.itch.v2_1.types.ByteOps;
 import omi.nasdaq.iseoptions.spreadtradefeed.itch.v2_1.types.Field;
 import omi.nasdaq.iseoptions.spreadtradefeed.itch.v2_1.types.FieldKind;
 import omi.nasdaq.iseoptions.spreadtradefeed.itch.v2_1.types.PrintOptions;
 
 /**
  * The Trade Condition is the same as defined in the OPRA specification (OPRA terminology is either "Last Sale" or "Transaction"). Always refer to the www.opraplan.com website to ensure the possible Trade Conditions sent out by this feed, which are consistent with the Trade Conditions defined by OPRA.
+ *
+ * <p>A single ASCII character stored as one byte.</p>
  */
 public final class TradeConditionField extends Field {
 
@@ -21,14 +22,14 @@ public final class TradeConditionField extends Field {
      */
     public static final String NAME = "TradeCondition";
 
-    private short value;
+    private char value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public short value() {
+    public char value() {
         return value;
     }
 
@@ -37,7 +38,7 @@ public final class TradeConditionField extends Field {
      *
      * @param value the value to encode
      */
-    public void value(short value) {
+    public void value(char value) {
         this.value = value;
         markSet(true);
     }
@@ -49,7 +50,7 @@ public final class TradeConditionField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.CHAR;
     }
 
     @Override
@@ -63,7 +64,7 @@ public final class TradeConditionField extends Field {
             return false;
         }
 
-        this.value = (short) ByteOps.unsigned(data, offset, BYTE_LENGTH, false);
+        this.value = (char) (data[offset] & 0xFF);
         markDecoded(data, offset);
         return true;
     }
@@ -71,14 +72,14 @@ public final class TradeConditionField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.put(data, offset, BYTE_LENGTH, value, false);
+        data[offset] = (byte) value;
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = (short) 0;
+        this.value = '\0';
     }
 
     @Override
@@ -89,7 +90,7 @@ public final class TradeConditionField extends Field {
             return;
         }
 
-        builder.append(value);
+        builder.append('\'').append(value).append('\'');
     }
 
     @Override

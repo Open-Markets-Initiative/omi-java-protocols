@@ -2,6 +2,7 @@ package omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.dispatch;
 
 import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.AddOrderMessage;
 import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.AddOrderMpidAttributionMessage;
+import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.EndOfSnapshotMessage;
 import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.OperationalHaltMessage;
 import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.RegShoRestrictionMessage;
 import omi.flyweights.nasdaq.psxequities.totalview.glimpse.v5_0_2022.messages.application.StockDirectoryMessage;
@@ -29,6 +30,8 @@ public final class SequencedMessageDecoder {
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoRestrictionMessage regShoRestrictionMessage = new RegShoRestrictionMessage();
+
+    private final EndOfSnapshotMessage endOfSnapshotMessage = new EndOfSnapshotMessage();
 
     private final OperationalHaltMessage operationalHaltMessage = new OperationalHaltMessage();
 
@@ -68,6 +71,9 @@ public final class SequencedMessageDecoder {
             case 'Y':
                 regShoRestrictionMessage.wrap(buffer, offset, end);
                 return regShoRestrictionMessage;
+            case 'G':
+                endOfSnapshotMessage.wrap(buffer, offset, end);
+                return endOfSnapshotMessage;
             case 'h':
                 operationalHaltMessage.wrap(buffer, offset, end);
                 return operationalHaltMessage;

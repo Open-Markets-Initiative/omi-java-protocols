@@ -695,6 +695,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Option leg: Option Security Symbol. Stock leg: Filled with spaces = N/A (Not Applicable)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Option leg: Expiration date of the option in YYYYMMDD format. Stock leg: 0 (zero)
      *
      * @return the value
@@ -1021,6 +1033,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * For Trades due to Orders: MPID of the EEM/OFP (SenderSubID field in FIX order or FirmMPID for MIAX PRIME/cPRIME Order; Note that this will be different than Clearing MPID for MM FIX orders). For Trades due to Quotes, eQuotes: MM MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long executingMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + EXECUTING_MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero.
      *
      * @return the value
@@ -1178,6 +1202,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * For Trades due to Orders: specifies the MPID that is being Billed. This defaults to the same as the Executing MPID unless an alternative MPID is specified on order entry. For Trades due to Quotes, eQuotes: MM MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long billingMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + BILLING_MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Client specified ID in FIX complex order for the leg corresponding to the option in this trade.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1186,6 +1222,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView legReferenceId() {
         return legReferenceIdView.wrap(buffer, offset + LEG_REFERENCE_ID_OFFSET);
+    }
+
+    /**
+     * Client specified ID in FIX complex order for the leg corresponding to the option in this trade.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long legReferenceIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + LEG_REFERENCE_ID_OFFSET);
     }
 
     /**
@@ -1233,6 +1281,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView clearingMpid() {
         return clearingMpidView.wrap(buffer, offset + CLEARING_MPID_OFFSET);
+    }
+
+    /**
+     * Option leg: Clearing MPID of the member. Stock leg: Underlying MPID or the DTC Account number
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1301,6 +1361,18 @@ public final class TradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Sub or multi account ID specified in FIX order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long multiAccountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MULTI_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Account ID that is supplied in the FIX order
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1331,6 +1403,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView allocationId() {
         return allocationIdView.wrap(buffer, offset + ALLOCATION_ID_OFFSET);
+    }
+
+    /**
+     * Individual Allocation ID (Tag 467) for each MIAX PRIME/cPRIME Order participant supplied in the FIX New Order Cross. If not applicable, filled with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long allocationIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ALLOCATION_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1369,6 +1453,18 @@ public final class TradeMessage extends Flyweight implements Message {
      */
     public TextView mpid() {
         return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Contra side: Option leg: MPID of the member. Stock leg: Underlying MPID or the DTC Account number
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -154,6 +154,18 @@ public final class MassCancelMessage extends Flyweight implements Message {
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * sendingTime
      *
      * @return nanoseconds since the Unix epoch
@@ -228,6 +240,18 @@ public final class MassCancelMessage extends Flyweight implements Message {
     }
 
     /**
+     * instrumentGroupCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * side
      *
      * @return the value, or null when the protocol declares none for {@link #sideOptionalRaw()}
@@ -281,6 +305,18 @@ public final class MassCancelMessage extends Flyweight implements Message {
      */
     public TextView maturity() {
         return maturityView.wrap(buffer, offset + MATURITY_OFFSET);
+    }
+
+    /**
+     * maturity
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long maturityRaw() {
+        return Codec.getLongBE(buffer, offset + MATURITY_OFFSET);
     }
 
     /**

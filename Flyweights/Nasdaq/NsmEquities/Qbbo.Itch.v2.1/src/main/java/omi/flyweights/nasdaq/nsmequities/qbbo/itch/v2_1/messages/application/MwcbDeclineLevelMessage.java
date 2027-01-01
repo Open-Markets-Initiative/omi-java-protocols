@@ -97,7 +97,7 @@ public final class MwcbDeclineLevelMessage extends Flyweight implements Message 
      * @return the value
      */
     public long timeStamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIME_STAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIME_STAMP_OFFSET);
     }
 
     /**

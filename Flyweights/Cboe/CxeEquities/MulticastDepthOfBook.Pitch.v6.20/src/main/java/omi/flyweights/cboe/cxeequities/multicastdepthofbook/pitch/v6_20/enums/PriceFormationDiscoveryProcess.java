@@ -18,9 +18,14 @@ public enum PriceFormationDiscoveryProcess {
     NON_PRICE_FORMING_TRADE_FORMERLY_KNOWN_AS_TECHNICAL_TRADE('T'),
 
     /**
-     * Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending
+     * Trade Not Contributing To Price Discovery Process Formerly Technical Trade
      */
-    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE_N_PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('J');
+    TRADE_NOT_CONTRIBUTING_TO_PRICE_DISCOVERY_PROCESS_FORMERLY_TECHNICAL_TRADE('J'),
+
+    /**
+     * Price Is Currently Not Available But Pending
+     */
+    PRICE_IS_CURRENTLY_NOT_AVAILABLE_BUT_PENDING('N');
 
     private static final PriceFormationDiscoveryProcess[] BY_WIRE = new PriceFormationDiscoveryProcess[256];
 

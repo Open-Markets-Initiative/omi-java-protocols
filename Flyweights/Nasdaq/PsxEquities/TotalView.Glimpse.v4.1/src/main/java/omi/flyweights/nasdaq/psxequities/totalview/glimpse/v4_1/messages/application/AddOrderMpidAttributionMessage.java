@@ -145,6 +145,18 @@ public final class AddOrderMpidAttributionMessage extends Flyweight implements M
     }
 
     /**
+     * The security symbol for which the order is being added.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * The display price of the new order. Refer to Data Types for field processing notes.
      *
      * @return the raw integer, the value times ten to the power of PRICE_DECIMALS
@@ -162,6 +174,18 @@ public final class AddOrderMpidAttributionMessage extends Flyweight implements M
      */
     public TextView attribution() {
         return attributionView.wrap(buffer, offset + ATTRIBUTION_OFFSET);
+    }
+
+    /**
+     * PSX market participant identifier associated with the entered order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTION_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

@@ -88,6 +88,18 @@ public final class CboeOneLoginMessage extends Flyweight implements Message {
     }
 
     /**
+     * SessionSubId supplied by Cboe.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sessionSubIdRaw() {
+        return (Codec.getIntBE(buffer, offset + SESSION_SUB_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Username supplied by Cboe
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -99,6 +111,18 @@ public final class CboeOneLoginMessage extends Flyweight implements Message {
     }
 
     /**
+     * Username supplied by Cboe
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return (Codec.getIntBE(buffer, offset + USERNAME_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * (space filled)
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -107,6 +131,18 @@ public final class CboeOneLoginMessage extends Flyweight implements Message {
      */
     public TextView filler() {
         return fillerView.wrap(buffer, offset + FILLER_OFFSET);
+    }
+
+    /**
+     * (space filled)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerRaw() {
+        return (Codec.getShortBE(buffer, offset + FILLER_OFFSET) & 0xFFFFL);
     }
 
     /**

@@ -5,14 +5,14 @@ import java.util.Random;
 import java.util.function.Supplier;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.InstrumentStatusMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.LoginRequestMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.LoginResponseMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.MifidIiTradeReportMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.RecoveryRequestMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.RecoveryResponseMessage;
-import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.application.SystemEventMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.LoginRequestMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.LoginResponseMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.RecoveryRequestMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.RecoveryResponseMessage;
+import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.tradeecho.mifid2posttraderecovery.gtp.v28_2_1.types.Message;
 
 // Decodes deterministic bytes into every message at a non-zero offset and requires each to

@@ -10,7 +10,7 @@ public enum ApplIdStatus {
     /**
      * Error converting response or broadcast
      */
-    OUTBOUNDCONVERSIONERROR(0x69L),
+    OUTBOUND_CONVERSION_ERROR(0x69L),
 
     /**
      * No Value

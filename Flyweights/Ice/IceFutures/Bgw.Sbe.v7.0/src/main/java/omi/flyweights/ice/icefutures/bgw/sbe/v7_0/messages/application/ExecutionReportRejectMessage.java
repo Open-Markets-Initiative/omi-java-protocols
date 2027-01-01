@@ -83,7 +83,7 @@ public final class ExecutionReportRejectMessage extends Flyweight implements Mes
     public static final int ORIGINAL_CREATION_TIMESTAMP_OFFSET = 62;
 
     /**
-     * Where {@link #origClOrdIDOptional()} starts, from the message's start.
+     * Where {@link #origClOrdIdOptional()} starts, from the message's start.
      */
     public static final int ORIG_CL_ORD_ID_OPTIONAL_OFFSET = 70;
 
@@ -254,7 +254,7 @@ public final class ExecutionReportRejectMessage extends Flyweight implements Mes
      *
      * @return the value
      */
-    public long origClOrdIDOptional() {
+    public long origClOrdIdOptional() {
         return Codec.getLongLE(buffer, offset + ORIG_CL_ORD_ID_OPTIONAL_OFFSET);
     }
 
@@ -368,7 +368,7 @@ public final class ExecutionReportRejectMessage extends Flyweight implements Mes
         }
         builder.append(", originalSystemId=").append(originalSystemId());
         builder.append(", originalCreationTimestamp=").append(Long.toUnsignedString(originalCreationTimestamp()));
-        builder.append(", origClOrdIDOptional=").append(origClOrdIDOptional());
+        builder.append(", origClOrdIdOptional=").append(origClOrdIdOptional());
         OrderStatus orderStatus = orderStatus();
         if (orderStatus == null) {
             builder.append(", orderStatus=").append(orderStatusRaw());

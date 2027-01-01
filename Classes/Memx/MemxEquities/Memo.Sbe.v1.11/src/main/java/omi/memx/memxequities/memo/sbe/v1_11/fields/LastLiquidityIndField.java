@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_11.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_11.types.PrintOptions;
 
 /**
- * Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.
+ * Whether the referenced order removed liquidity from or added liquidity to the MEMX book.
  */
 public final class LastLiquidityIndField extends Field {
 

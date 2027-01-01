@@ -204,6 +204,18 @@ public final class XetraEnLightEnterQuoteRequest extends Flyweight implements Me
     }
 
     /**
+     * Network Msg Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long networkMsgIdRaw() {
+        return Codec.getLongBE(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
      * Msg Seq Num
      *
      * @return the value
@@ -422,6 +434,18 @@ public final class XetraEnLightEnterQuoteRequest extends Flyweight implements Me
     }
 
     /**
+     * Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -430,6 +454,18 @@ public final class XetraEnLightEnterQuoteRequest extends Flyweight implements Me
      */
     public TextView partyExecutingTrader() {
         return partyExecutingTraderView.wrap(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**

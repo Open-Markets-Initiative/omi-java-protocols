@@ -12,7 +12,7 @@ public enum ValueCheckTypeValue {
     /**
      * Do not check
      */
-    DONOTCHECK((short) 0, "Do not check"),
+    DO_NOT_CHECK((short) 0, "Do not check"),
 
     /**
      * Check
@@ -59,7 +59,7 @@ public enum ValueCheckTypeValue {
      */
     public static Optional<ValueCheckTypeValue> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(DONOTCHECK);
+            case 0 -> Optional.of(DO_NOT_CHECK);
             case 1 -> Optional.of(CHECK);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

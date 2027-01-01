@@ -130,6 +130,18 @@ public final class ComplexFlexInstrumentDefinitionMessage extends Flyweight impl
     }
 
     /**
+     * Complex Instrument ID right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -141,6 +153,18 @@ public final class ComplexFlexInstrumentDefinitionMessage extends Flyweight impl
     }
 
     /**
+     * Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingRaw() {
+        return Codec.getLongBE(buffer, offset + UNDERLYING_OFFSET);
+    }
+
+    /**
      * 4 character field. Character 1: Complex Option Type. Characters 2-4: Reserved.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -149,6 +173,18 @@ public final class ComplexFlexInstrumentDefinitionMessage extends Flyweight impl
      */
     public TextView complexInstrumentType() {
         return complexInstrumentTypeView.wrap(buffer, offset + COMPLEX_INSTRUMENT_TYPE_OFFSET);
+    }
+
+    /**
+     * 4 character field. Character 1: Complex Option Type. Characters 2-4: Reserved.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + COMPLEX_INSTRUMENT_TYPE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

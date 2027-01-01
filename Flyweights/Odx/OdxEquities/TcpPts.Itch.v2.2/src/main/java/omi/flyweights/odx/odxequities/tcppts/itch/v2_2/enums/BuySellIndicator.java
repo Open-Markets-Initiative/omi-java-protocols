@@ -15,7 +15,12 @@ public enum BuySellIndicator {
     /**
      * Sell
      */
-    SELL('S');
+    SELL('S'),
+
+    /**
+     * Ignore if reference price message
+     */
+    REFERENCE_PRICE(' ');
 
     private static final BuySellIndicator[] BY_WIRE = new BuySellIndicator[256];
 

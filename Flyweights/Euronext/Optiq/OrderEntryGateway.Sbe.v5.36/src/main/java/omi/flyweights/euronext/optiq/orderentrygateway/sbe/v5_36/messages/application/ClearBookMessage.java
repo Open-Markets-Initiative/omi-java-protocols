@@ -75,7 +75,7 @@ public final class ClearBookMessage extends Flyweight implements Message {
     /**
      * oEGOUTToMember
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return nanoseconds since the Unix epoch
      */
     public long oegOutToMemberOptional() {
         return Codec.getLongLE(buffer, offset + OEG_OUT_TO_MEMBER_OPTIONAL_OFFSET);
@@ -112,7 +112,7 @@ public final class ClearBookMessage extends Flyweight implements Message {
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("msgSeqNum=").append(msgSeqNum());
-        builder.append(", oegOutToMemberOptional=").append(Long.toUnsignedString(oegOutToMemberOptional()));
+        builder.append(", oegOutToMemberOptional=").append(oegOutToMemberOptional());
         builder.append(", symbolIndex=").append(symbolIndex());
         Emm emm = emm();
         if (emm == null) {

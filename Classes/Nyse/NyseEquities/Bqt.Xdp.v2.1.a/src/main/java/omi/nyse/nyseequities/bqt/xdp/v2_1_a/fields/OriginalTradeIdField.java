@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.types.PrintOptions;
 
 /**
- * The ID of the Trade being corrected
+ * The ID of the Trade being corrected.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum AggressorSide {
 
     /**
-     * None
+     * No Aggressor
      */
-    NONE(' ', "None"),
+    NO_AGGRESSOR(' ', "No Aggressor"),
 
     /**
      * Buy
@@ -59,7 +59,7 @@ public enum AggressorSide {
      */
     public static Optional<AggressorSide> fromWire(char wire) {
         return switch (wire) {
-            case ' ' -> Optional.of(NONE);
+            case ' ' -> Optional.of(NO_AGGRESSOR);
             case '1' -> Optional.of(BUY);
             case '2' -> Optional.of(SELL);
             default -> Optional.empty();

@@ -30,7 +30,7 @@ public enum MatchSubType {
     /**
      * Trade-at-Close
      */
-    TRADEATCLOSE((short) 5),
+    TRADE_AT_CLOSE((short) 5),
 
     /**
      * Retail Auction

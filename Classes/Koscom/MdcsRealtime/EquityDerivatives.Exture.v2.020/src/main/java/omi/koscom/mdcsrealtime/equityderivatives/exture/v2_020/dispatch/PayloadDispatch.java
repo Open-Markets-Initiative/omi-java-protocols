@@ -68,13 +68,7 @@ public final class PayloadDispatch {
             message = new EquityDerivativesUnderlyingSnapshotKospiMessage();
         } else if ("B201Q".equals(trCode)) {
             message = new EquityDerivativesUnderlyingSnapshotKosdaqMessage();
-        } else if ("B202S".equals(trCode)) {
-            message = new EquityDerivativesUnderlyingSnapshotKospiMmLpIncludedMessage();
         } else if ("B203S".equals(trCode)) {
-            message = new EquityDerivativesUnderlyingSnapshotKospiMmLpIncludedMessage();
-        } else if ("B204S".equals(trCode)) {
-            message = new EquityDerivativesUnderlyingSnapshotKospiMmLpIncludedMessage();
-        } else if ("B205S".equals(trCode)) {
             message = new EquityDerivativesUnderlyingSnapshotKospiMmLpIncludedMessage();
         } else if ("A001S".equals(trCode)) {
             message = new SecuritiesEquitiesBatchDataMessage();

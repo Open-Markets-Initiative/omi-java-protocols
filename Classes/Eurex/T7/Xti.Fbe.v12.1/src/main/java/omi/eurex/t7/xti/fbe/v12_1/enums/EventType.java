@@ -72,7 +72,7 @@ public enum EventType {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 114, "End of Restatement"),
+    END_OF_RESTATEMENT((short) 114, "End of Restatement"),
 
     /**
      * No Value
@@ -126,7 +126,7 @@ public enum EventType {
             case 111 -> Optional.of(FREEZE);
             case 112 -> Optional.of(CANCEL_FREEZE);
             case 113 -> Optional.of(PRE_CALL);
-            case 114 -> Optional.of(ENDOF_RESTATEMENT);
+            case 114 -> Optional.of(END_OF_RESTATEMENT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

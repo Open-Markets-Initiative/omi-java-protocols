@@ -269,6 +269,18 @@ public final class CombinationTradeExecutedMessage extends Flyweight implements 
     }
 
     /**
+     * Buying participant identifier of the owner of the aggressive order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long buyerParticipantIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BUYER_PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
      * Identifier of the Seller’s Order Book.
      *
      * @return the value
@@ -322,6 +334,18 @@ public final class CombinationTradeExecutedMessage extends Flyweight implements 
      */
     public TextView sellerParticipantId() {
         return sellerParticipantIdView.wrap(buffer, offset + SELLER_PARTICIPANT_ID_OFFSET);
+    }
+
+    /**
+     * Selling participant identifier of the owner of the aggressive order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long sellerParticipantIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SELLER_PARTICIPANT_ID_OFFSET);
     }
 
     @Override

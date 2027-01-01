@@ -22,7 +22,7 @@ public enum ChangeType {
     /**
      * Status_Change_and_Scheduled_Event_Notification
      */
-    STATUS_CHANGEAND_SCHEDULED_EVENT_NOTIFICATION((short) 2, "Status_Change_and_Scheduled_Event_Notification");
+    STATUS_CHANGE_AND_SCHEDULED_EVENT_NOTIFICATION((short) 2, "Status_Change_and_Scheduled_Event_Notification");
 
     private final short wire;
 
@@ -61,7 +61,7 @@ public enum ChangeType {
         return switch (wire) {
             case 0 -> Optional.of(STATUS_CHANGES);
             case 1 -> Optional.of(SCHEDULED_EVENT_NOTIFICATION);
-            case 2 -> Optional.of(STATUS_CHANGEAND_SCHEDULED_EVENT_NOTIFICATION);
+            case 2 -> Optional.of(STATUS_CHANGE_AND_SCHEDULED_EVENT_NOTIFICATION);
             default -> Optional.empty();
         };
     }

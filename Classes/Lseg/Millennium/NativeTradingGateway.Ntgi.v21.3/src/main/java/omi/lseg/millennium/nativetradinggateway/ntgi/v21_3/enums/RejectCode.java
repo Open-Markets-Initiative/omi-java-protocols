@@ -22,7 +22,12 @@ public enum RejectCode {
     /**
      * USER_ALREADY_LOGGED_IN
      */
-    USER_ALREADY_LOGGED_IN(2, "USER_ALREADY_LOGGED_IN");
+    USER_ALREADY_LOGGED_IN(2, "USER_ALREADY_LOGGED_IN"),
+
+    /**
+     * Internal Error. Concurrent login limit reached
+     */
+    CONCURRENT_LOGIN_LIMIT_REACHED(9903, "Internal Error. Concurrent login limit reached");
 
     private final int wire;
 
@@ -62,6 +67,7 @@ public enum RejectCode {
             case 0 -> Optional.of(ACCEPTED);
             case 1 -> Optional.of(INVALID_USER_OR_CREDENTIALS);
             case 2 -> Optional.of(USER_ALREADY_LOGGED_IN);
+            case 9903 -> Optional.of(CONCURRENT_LOGIN_LIMIT_REACHED);
             default -> Optional.empty();
         };
     }

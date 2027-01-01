@@ -106,7 +106,19 @@ public final class UnderlyingValueBidAndOfferMessage extends Flyweight implement
     }
 
     /**
-     * Contains the index value using last sale values of index components.
+     * Identifies the unique symbol assigned to the underlying security.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
+     * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
      *
      * @return the value, or null when the protocol declares none for {@link #indexValueDenominatorCodeRaw()}
      */
@@ -115,7 +127,7 @@ public final class UnderlyingValueBidAndOfferMessage extends Flyweight implement
     }
 
     /**
-     * Contains the index value using last sale values of index components.
+     * The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.
      *
      * @return the value as it was sent
      */

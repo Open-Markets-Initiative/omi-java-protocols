@@ -14,7 +14,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.CustomGroupIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.MarketParticipantIdField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.SendTimeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.TimeInForceField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.structs.NewBulkQuoteMessageQuoteUpdatesGroups;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.structs.QuoteUpdatesGroups;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Field;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Message;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.PrintOptions;
@@ -79,7 +79,7 @@ public final class NewBulkQuoteMessage implements Message {
     /**
      * quoteUpdates Block
      */
-    private final NewBulkQuoteMessageQuoteUpdatesGroups newBulkQuoteMessageQuoteUpdatesGroups = new NewBulkQuoteMessageQuoteUpdatesGroups();
+    private final QuoteUpdatesGroups quoteUpdatesGroups = new QuoteUpdatesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -165,10 +165,10 @@ public final class NewBulkQuoteMessage implements Message {
     /**
      * quoteUpdates Block
      *
-     * @return the NewBulkQuoteMessageQuoteUpdatesGroups record
+     * @return the QuoteUpdatesGroups record
      */
-    public NewBulkQuoteMessageQuoteUpdatesGroups newBulkQuoteMessageQuoteUpdatesGroups() {
-        return newBulkQuoteMessageQuoteUpdatesGroups;
+    public QuoteUpdatesGroups quoteUpdatesGroups() {
+        return quoteUpdatesGroups;
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class NewBulkQuoteMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + newBulkQuoteMessageQuoteUpdatesGroups.byteLength() - NewBulkQuoteMessageQuoteUpdatesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + quoteUpdatesGroups.byteLength() - QuoteUpdatesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class NewBulkQuoteMessage implements Message {
             return false;
         }
         cursor += TimeInForceField.BYTE_LENGTH;
-        if (!newBulkQuoteMessageQuoteUpdatesGroups.parseFrom(data, cursor, end)) {
+        if (!quoteUpdatesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += newBulkQuoteMessageQuoteUpdatesGroups.byteLength();
+        cursor += quoteUpdatesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -270,7 +270,7 @@ public final class NewBulkQuoteMessage implements Message {
         cursor = sendTime.encode(data, cursor);
         cursor = aiq.encode(data, cursor);
         cursor = timeInForce.encode(data, cursor);
-        cursor = newBulkQuoteMessageQuoteUpdatesGroups.encode(data, cursor);
+        cursor = quoteUpdatesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -286,7 +286,7 @@ public final class NewBulkQuoteMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        newBulkQuoteMessageQuoteUpdatesGroups.clear();
+        quoteUpdatesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -306,7 +306,7 @@ public final class NewBulkQuoteMessage implements Message {
                 return false;
             }
         }
-        return newBulkQuoteMessageQuoteUpdatesGroups.isRecognized();
+        return quoteUpdatesGroups.isRecognized();
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class NewBulkQuoteMessage implements Message {
                 return false;
             }
         }
-        if (!newBulkQuoteMessageQuoteUpdatesGroups.isValid()) {
+        if (!quoteUpdatesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -369,8 +369,8 @@ public final class NewBulkQuoteMessage implements Message {
         if (!timeInForce.isDecoded()) {
             return Optional.of(timeInForce);
         }
-        if (!newBulkQuoteMessageQuoteUpdatesGroups.isDecoded()) {
-            return newBulkQuoteMessageQuoteUpdatesGroups.failedAt();
+        if (!quoteUpdatesGroups.isDecoded()) {
+            return quoteUpdatesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -406,7 +406,7 @@ public final class NewBulkQuoteMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(newBulkQuoteMessageQuoteUpdatesGroups.diffFields(message.newBulkQuoteMessageQuoteUpdatesGroups));
+        changed.addAll(quoteUpdatesGroups.diffFields(message.quoteUpdatesGroups));
         return changed;
     }
 
@@ -441,7 +441,7 @@ public final class NewBulkQuoteMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            newBulkQuoteMessageQuoteUpdatesGroups.toFormattedString(builder, options);
+            quoteUpdatesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -453,7 +453,7 @@ public final class NewBulkQuoteMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        newBulkQuoteMessageQuoteUpdatesGroups.toFormattedString(builder, nested);
+        quoteUpdatesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -469,11 +469,11 @@ public final class NewBulkQuoteMessage implements Message {
         if (!(other instanceof NewBulkQuoteMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && newBulkQuoteMessageQuoteUpdatesGroups.equals(message.newBulkQuoteMessageQuoteUpdatesGroups);
+        return fields.equals(message.fields) && quoteUpdatesGroups.equals(message.quoteUpdatesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, newBulkQuoteMessageQuoteUpdatesGroups);
+        return Objects.hash(fields, quoteUpdatesGroups);
     }
 }

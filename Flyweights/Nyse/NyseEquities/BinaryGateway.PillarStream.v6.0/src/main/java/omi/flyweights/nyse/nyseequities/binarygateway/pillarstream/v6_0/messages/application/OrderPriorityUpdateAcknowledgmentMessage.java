@@ -141,6 +141,18 @@ public final class OrderPriorityUpdateAcknowledgmentMessage extends Flyweight im
     }
 
     /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Unique order identifier assigned by the Exchange.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -206,6 +218,18 @@ public final class OrderPriorityUpdateAcknowledgmentMessage extends Flyweight im
     }
 
     /**
+     * Indicator describing the order’s potential to establish or join a displayed market.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long preLiquidityIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + PRE_LIQUIDITY_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Acknowledgement type indicating the result or status of the order action.
      *
      * @return the value, or null when the protocol declares none for {@link #ackTypeRaw()}
@@ -232,6 +256,18 @@ public final class OrderPriorityUpdateAcknowledgmentMessage extends Flyweight im
      */
     public TextView userData() {
         return userDataView.wrap(buffer, offset + USER_DATA_OFFSET);
+    }
+
+    /**
+     * Customer defined up to 8 characters; only printable ASCII characters allowed, excluding comma, semicolon, pipe delimiter, “at” symbol, greater than/less than, ampersand (&amp;) and single/double quotation mark..
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userDataRaw() {
+        return Codec.getLongBE(buffer, offset + USER_DATA_OFFSET);
     }
 
     @Override

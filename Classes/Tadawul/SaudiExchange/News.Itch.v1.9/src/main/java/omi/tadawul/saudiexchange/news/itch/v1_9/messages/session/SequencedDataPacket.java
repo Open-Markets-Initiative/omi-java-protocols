@@ -9,6 +9,7 @@ import java.util.Optional;
 import omi.tadawul.saudiexchange.news.itch.v1_9.dispatch.SequencedMessageDispatch;
 import omi.tadawul.saudiexchange.news.itch.v1_9.enums.SequencedMessageType;
 import omi.tadawul.saudiexchange.news.itch.v1_9.fields.SequencedMessageTypeField;
+import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.NewsMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.OrderbookDirectoryMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.OrderbookTradingActionMessage;
 import omi.tadawul.saudiexchange.news.itch.v1_9.messages.application.PriceTickSizeMessage;
@@ -179,6 +180,8 @@ public final class SequencedDataPacket implements Message {
             sequencedMessageType.value(SequencedMessageType.ORDERBOOK_DIRECTORY_MESSAGE);
         } else if (sequencedMessage instanceof OrderbookTradingActionMessage) {
             sequencedMessageType.value(SequencedMessageType.ORDERBOOK_TRADING_ACTION_MESSAGE);
+        } else if (sequencedMessage instanceof NewsMessage) {
+            sequencedMessageType.value(SequencedMessageType.NEWS_MESSAGE);
         }
         int cursor = offset;
         cursor = sequencedMessageType.encode(data, cursor);

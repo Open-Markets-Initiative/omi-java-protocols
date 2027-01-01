@@ -414,6 +414,18 @@ public final class ConsolidatedSnapshotMessage extends Flyweight implements Mess
     }
 
     /**
+     * Contains the FINRA ADF provided FINRA Best Bid Market Maker identifier of the Market Maker that had the FINRA Best Bid (FBBO)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long finraBestBidMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FINRA_BEST_BID_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Identifies the Participant that submitted the Best Round Lot Offer on a consolidated basis
      *
      * @return the character
@@ -458,6 +470,18 @@ public final class ConsolidatedSnapshotMessage extends Flyweight implements Mess
      */
     public TextView finraBestOfferMarketMakerId() {
         return finraBestOfferMarketMakerIdView.wrap(buffer, offset + FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET);
+    }
+
+    /**
+     * Contains the FINRA ADF provided FINRA Best Offer Market Maker identifier of the Market Maker that had the FINRA Best Offer (FBBO)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long finraBestOfferMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -589,6 +613,18 @@ public final class ConsolidatedSnapshotMessage extends Flyweight implements Mess
     }
 
     /**
+     * Contains the identifier of the FINRA ADF Market Maker that had the FINRA Best Odd Lot Bid
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long oddLotFinraBestBidMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ODD_LOT_FINRA_BEST_BID_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Identifies the Participant that submitted the Best Odd Lot Offer on a consolidated basis
      *
      * @return the character
@@ -624,6 +660,18 @@ public final class ConsolidatedSnapshotMessage extends Flyweight implements Mess
      */
     public TextView oddLotFinraBestOfferMarketMakerId() {
         return oddLotFinraBestOfferMarketMakerIdView.wrap(buffer, offset + ODD_LOT_FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET);
+    }
+
+    /**
+     * Contains the identifier of the FINRA ADF Market Maker that had the FINRA Best Odd Lot Offer
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long oddLotFinraBestOfferMarketMakerIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ODD_LOT_FINRA_BEST_OFFER_MARKET_MAKER_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

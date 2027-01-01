@@ -107,7 +107,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL(0x80L, "Book-or-Cancel quote type"),
+    BOOK_OR_CANCEL(0x80L, "Book-or-Cancel quote type"),
 
     /**
      * Instrument state does not allow processing
@@ -122,22 +122,22 @@ public enum QuoteEntryRejectReason {
     /**
      * Trading indication running for trader
      */
-    TRADINGINDICATIONRUNNINGFORTRADER(0x8FL, "Trading indication running for trader"),
+    TRADING_INDICATION_RUNNING_FOR_TRADER(0x8FL, "Trading indication running for trader"),
 
     /**
      * On-Book trading disabled for instrument type
      */
-    ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
+    ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE(0x90L, "On-Book trading disabled for instrument type"),
 
     /**
      * Liquidity provider protection bid side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED(0x93L, "Liquidity provider protection bid side cancelled"),
 
     /**
      * Liquidity provider protection ask side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
+    LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED(0x94L, "Liquidity provider protection ask side cancelled"),
 
     /**
      * Quote entry outside quoting period not allowed
@@ -157,12 +157,12 @@ public enum QuoteEntryRejectReason {
     /**
      * Too many orders and quotes in order book
      */
-    TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK(0xA3L, "Too many orders and quotes in order book"),
+    TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK(0xA3L, "Too many orders and quotes in order book"),
 
     /**
      * Contract cannot be traded due to insufficient eligibility
      */
-    CONTRACTCANNOTBETRADEDDUETOINSUFFICIENTELIGIBILITY(0xA6L, "Contract cannot be traded due to insufficient eligibility"),
+    CONTRACT_CANNOT_BE_TRADED_DUE_TO_INSUFFICIENT_ELIGIBILITY(0xA6L, "Contract cannot be traded due to insufficient eligibility"),
 
     /**
      * the VF underlying price timed out, rejection of quote
@@ -266,7 +266,7 @@ public enum QuoteEntryRejectReason {
             return Optional.of(INVALID_QUOTE_SPREAD);
         }
         if (wire == 128L) {
-            return Optional.of(BOOKOR_CANCEL);
+            return Optional.of(BOOK_OR_CANCEL);
         }
         if (wire == 131L) {
             return Optional.of(CANT_PROC_IN_CURR_INSTR_STATE);
@@ -275,16 +275,16 @@ public enum QuoteEntryRejectReason {
             return Optional.of(INVALID_QUOTE_TYPE);
         }
         if (wire == 143L) {
-            return Optional.of(TRADINGINDICATIONRUNNINGFORTRADER);
+            return Optional.of(TRADING_INDICATION_RUNNING_FOR_TRADER);
         }
         if (wire == 144L) {
-            return Optional.of(ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE);
+            return Optional.of(ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE);
         }
         if (wire == 147L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED);
         }
         if (wire == 148L) {
-            return Optional.of(LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED);
+            return Optional.of(LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED);
         }
         if (wire == 155L) {
             return Optional.of(OUTSIDE_QUOTING_PERIOD);
@@ -296,10 +296,10 @@ public enum QuoteEntryRejectReason {
             return Optional.of(QUANTITY_LIMIT_EXCEEDS_TSL);
         }
         if (wire == 163L) {
-            return Optional.of(TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK);
+            return Optional.of(TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK);
         }
         if (wire == 166L) {
-            return Optional.of(CONTRACTCANNOTBETRADEDDUETOINSUFFICIENTELIGIBILITY);
+            return Optional.of(CONTRACT_CANNOT_BE_TRADED_DUE_TO_INSUFFICIENT_ELIGIBILITY);
         }
         if (wire == 167L) {
             return Optional.of(UNDERLYING_PRICE_TIMEOUT);

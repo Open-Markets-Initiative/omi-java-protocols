@@ -51,7 +51,7 @@ import omi.euronext.optiq.streampro.sbe.v6_67.fields.UnderlyingMicField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.UnderlyingSubtypeField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.UnderlyingSymbolIndexField;
 import omi.euronext.optiq.streampro.sbe.v6_67.fields.UnderlyingTypeField;
-import omi.euronext.optiq.streampro.sbe.v6_67.structs.ContractStandingDataMessageContractEmMPropertiesGroups;
+import omi.euronext.optiq.streampro.sbe.v6_67.structs.ContractEmmPropertiesGroups;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_67.types.PrintOptions;
@@ -301,7 +301,7 @@ public final class ContractStandingDataMessage implements Message {
     /**
      * ContractEMMProperties Block
      */
-    private final ContractStandingDataMessageContractEmMPropertiesGroups contractStandingDataMessageContractEmMPropertiesGroups = new ContractStandingDataMessageContractEmMPropertiesGroups();
+    private final ContractEmmPropertiesGroups contractEmmPropertiesGroups = new ContractEmmPropertiesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -720,10 +720,10 @@ public final class ContractStandingDataMessage implements Message {
     /**
      * ContractEMMProperties Block
      *
-     * @return the ContractStandingDataMessageContractEmMPropertiesGroups record
+     * @return the ContractEmmPropertiesGroups record
      */
-    public ContractStandingDataMessageContractEmMPropertiesGroups contractStandingDataMessageContractEmMPropertiesGroups() {
-        return contractStandingDataMessageContractEmMPropertiesGroups;
+    public ContractEmmPropertiesGroups contractEmmPropertiesGroups() {
+        return contractEmmPropertiesGroups;
     }
 
     @Override
@@ -733,7 +733,7 @@ public final class ContractStandingDataMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + contractStandingDataMessageContractEmMPropertiesGroups.byteLength() - ContractStandingDataMessageContractEmMPropertiesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + contractEmmPropertiesGroups.byteLength() - ContractEmmPropertiesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -953,10 +953,10 @@ public final class ContractStandingDataMessage implements Message {
             return false;
         }
         cursor += LotMultiplierField.BYTE_LENGTH;
-        if (!contractStandingDataMessageContractEmMPropertiesGroups.parseFrom(data, cursor, end)) {
+        if (!contractEmmPropertiesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += contractStandingDataMessageContractEmMPropertiesGroups.byteLength();
+        cursor += contractEmmPropertiesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -1010,7 +1010,7 @@ public final class ContractStandingDataMessage implements Message {
         cursor = mifidiiLiquidFlag.encode(data, cursor);
         cursor = pricingAlgorithm.encode(data, cursor);
         cursor = lotMultiplier.encode(data, cursor);
-        cursor = contractStandingDataMessageContractEmMPropertiesGroups.encode(data, cursor);
+        cursor = contractEmmPropertiesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -1026,7 +1026,7 @@ public final class ContractStandingDataMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        contractStandingDataMessageContractEmMPropertiesGroups.clear();
+        contractEmmPropertiesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1046,7 +1046,7 @@ public final class ContractStandingDataMessage implements Message {
                 return false;
             }
         }
-        return contractStandingDataMessageContractEmMPropertiesGroups.isRecognized();
+        return contractEmmPropertiesGroups.isRecognized();
     }
 
     @Override
@@ -1059,7 +1059,7 @@ public final class ContractStandingDataMessage implements Message {
                 return false;
             }
         }
-        if (!contractStandingDataMessageContractEmMPropertiesGroups.isValid()) {
+        if (!contractEmmPropertiesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1220,8 +1220,8 @@ public final class ContractStandingDataMessage implements Message {
         if (!lotMultiplier.isDecoded()) {
             return Optional.of(lotMultiplier);
         }
-        if (!contractStandingDataMessageContractEmMPropertiesGroups.isDecoded()) {
-            return contractStandingDataMessageContractEmMPropertiesGroups.failedAt();
+        if (!contractEmmPropertiesGroups.isDecoded()) {
+            return contractEmmPropertiesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -1294,7 +1294,7 @@ public final class ContractStandingDataMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(contractStandingDataMessageContractEmMPropertiesGroups.diffFields(message.contractStandingDataMessageContractEmMPropertiesGroups));
+        changed.addAll(contractEmmPropertiesGroups.diffFields(message.contractEmmPropertiesGroups));
         return changed;
     }
 
@@ -1329,7 +1329,7 @@ public final class ContractStandingDataMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            contractStandingDataMessageContractEmMPropertiesGroups.toFormattedString(builder, options);
+            contractEmmPropertiesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1341,7 +1341,7 @@ public final class ContractStandingDataMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        contractStandingDataMessageContractEmMPropertiesGroups.toFormattedString(builder, nested);
+        contractEmmPropertiesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1357,11 +1357,11 @@ public final class ContractStandingDataMessage implements Message {
         if (!(other instanceof ContractStandingDataMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && contractStandingDataMessageContractEmMPropertiesGroups.equals(message.contractStandingDataMessageContractEmMPropertiesGroups);
+        return fields.equals(message.fields) && contractEmmPropertiesGroups.equals(message.contractEmmPropertiesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, contractStandingDataMessageContractEmMPropertiesGroups);
+        return Objects.hash(fields, contractEmmPropertiesGroups);
     }
 }

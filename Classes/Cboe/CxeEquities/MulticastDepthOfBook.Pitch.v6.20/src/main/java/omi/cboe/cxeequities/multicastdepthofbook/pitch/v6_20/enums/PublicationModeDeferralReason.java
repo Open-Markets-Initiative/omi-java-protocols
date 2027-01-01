@@ -25,9 +25,19 @@ public enum PublicationModeDeferralReason {
     DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT('3', "Deferral Trade For Illiquid Instrument"),
 
     /**
-     * Deferral Trade For Size Specific 5 Deferral Trade For Illiquid Instrument And Size Specific 6 Deferral Trade For Illiquid Instrument And Large In Scale
+     * Deferral Trade For Size Specific
      */
-    DEFERRAL_TRADE_FOR_SIZE_SPECIFIC_5_DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC_6_DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE('4', "Deferral Trade For Size Specific 5 Deferral Trade For Illiquid Instrument And Size Specific 6 Deferral Trade For Illiquid Instrument And Large In Scale"),
+    DEFERRAL_TRADE_FOR_SIZE_SPECIFIC('4', "Deferral Trade For Size Specific"),
+
+    /**
+     * Deferral Trade For Illiquid Instrument And Size Specific
+     */
+    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC('5', "Deferral Trade For Illiquid Instrument And Size Specific"),
+
+    /**
+     * Deferral Trade For Illiquid Instrument And Large In Scale
+     */
+    DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE('6', "Deferral Trade For Illiquid Instrument And Large In Scale"),
 
     /**
      * Not Specified Immediate Publication
@@ -72,7 +82,9 @@ public enum PublicationModeDeferralReason {
             case '1' -> Optional.of(TRADE_REPORT_REPORTED_LATE_WITHOUT_PERMITTED_DEFERRAL);
             case '2' -> Optional.of(DEFERRAL_TRADE_FOR_LARGE_IN_SCALE);
             case '3' -> Optional.of(DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT);
-            case '4' -> Optional.of(DEFERRAL_TRADE_FOR_SIZE_SPECIFIC_5_DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC_6_DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE);
+            case '4' -> Optional.of(DEFERRAL_TRADE_FOR_SIZE_SPECIFIC);
+            case '5' -> Optional.of(DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_SIZE_SPECIFIC);
+            case '6' -> Optional.of(DEFERRAL_TRADE_FOR_ILLIQUID_INSTRUMENT_AND_LARGE_IN_SCALE);
             case '-' -> Optional.of(NOT_SPECIFIED_IMMEDIATE_PUBLICATION);
             default -> Optional.empty();
         };

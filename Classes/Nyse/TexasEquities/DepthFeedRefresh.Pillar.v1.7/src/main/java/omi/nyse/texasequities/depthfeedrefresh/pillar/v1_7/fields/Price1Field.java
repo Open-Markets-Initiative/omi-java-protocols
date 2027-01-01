@@ -8,8 +8,6 @@ import omi.nyse.texasequities.depthfeedrefresh.pillar.v1_7.types.PrintOptions;
 
 /**
  * Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price.
- *
- * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */
 public final class Price1Field extends Field {
 
@@ -28,14 +26,14 @@ public final class Price1Field extends Field {
      */
     public static final boolean LITTLE_ENDIAN = true;
 
-    private long value;
+    private int value;
 
     /**
      * Returns the decoded value.
      *
      * @return the decoded value, zero when the field has not decoded
      */
-    public long value() {
+    public int value() {
         return value;
     }
 
@@ -44,7 +42,7 @@ public final class Price1Field extends Field {
      *
      * @param value the value to encode
      */
-    public void value(long value) {
+    public void value(int value) {
         this.value = value;
         markSet(true);
     }
@@ -56,7 +54,7 @@ public final class Price1Field extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.UNSIGNED_INTEGER;
+        return FieldKind.SIGNED_INTEGER;
     }
 
     @Override
@@ -70,7 +68,7 @@ public final class Price1Field extends Field {
             return false;
         }
 
-        this.value = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = (int) ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
         markDecoded(data, offset);
         return true;
     }
@@ -85,7 +83,7 @@ public final class Price1Field extends Field {
     @Override
     public void reset() {
         super.reset();
-        this.value = 0L;
+        this.value = 0;
     }
 
     @Override

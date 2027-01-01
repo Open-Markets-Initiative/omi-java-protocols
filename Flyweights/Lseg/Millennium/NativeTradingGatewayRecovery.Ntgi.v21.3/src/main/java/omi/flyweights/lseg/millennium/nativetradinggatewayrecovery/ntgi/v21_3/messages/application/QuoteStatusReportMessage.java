@@ -2,6 +2,7 @@ package omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.m
 
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.enums.OrderBook;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.enums.QuoteStatus;
+import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.enums.RejectCode;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.types.Codec;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.types.Flyweight;
 import omi.flyweights.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21_3.types.Message;
@@ -183,9 +184,18 @@ public final class QuoteStatusReportMessage extends Flyweight implements Message
     /**
      * Code specifying the reason for the reject.
      *
-     * @return the value
+     * @return the value, or null when the protocol declares none for {@link #rejectCodeRaw()}
      */
-    public int rejectCode() {
+    public RejectCode rejectCode() {
+        return RejectCode.get(rejectCodeRaw());
+    }
+
+    /**
+     * Code specifying the reason for the reject.
+     *
+     * @return the value as it was sent
+     */
+    public int rejectCodeRaw() {
         return Codec.getIntLE(buffer, offset + REJECT_CODE_OFFSET);
     }
 
@@ -283,7 +293,13 @@ public final class QuoteStatusReportMessage extends Flyweight implements Message
         else {
             builder.append(", quoteStatus=").append(quoteStatus.name());
         }
-        builder.append(", rejectCode=").append(rejectCode());
+        RejectCode rejectCode = rejectCode();
+        if (rejectCode == null) {
+            builder.append(", rejectCode=").append(rejectCodeRaw());
+        }
+        else {
+            builder.append(", rejectCode=").append(rejectCode.name());
+        }
         OrderBook orderBook = orderBook();
         if (orderBook == null) {
             builder.append(", orderBook=").append(orderBookRaw());

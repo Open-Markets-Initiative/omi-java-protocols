@@ -165,6 +165,18 @@ public final class FractionalTradeCorrectionMessage extends Flyweight implements
     }
 
     /**
+     * Corrected Sale Condition. Four positional Category levels per Sale Condition table
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long correctedSaleConditionRaw() {
+        return (Codec.getIntBE(buffer, offset + CORRECTED_SALE_CONDITION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Corrected monetary value of an individual share. Implied 6 decimal places
      *
      * @return the raw integer, the value times ten to the power of CORRECTED_TRADE_PRICE_DECIMALS

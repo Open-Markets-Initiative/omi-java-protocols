@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.messages.application;
 
+import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.enums.AuctionType;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Codec;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Flyweight;
 import omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.types.Message;
@@ -38,9 +39,9 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
     public static final int SYMBOL_EXTENDED_OFFSET = 4;
 
     /**
-     * Where {@link #auctionSummaryType()} starts, from the message's start.
+     * Where {@link #auctionType()} starts, from the message's start.
      */
-    public static final int AUCTION_SUMMARY_TYPE_OFFSET = 12;
+    public static final int AUCTION_TYPE_OFFSET = 12;
 
     /**
      * Where {@link #price()} starts, from the message's start.
@@ -96,12 +97,33 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
-     * Auction Opening Type
+     * Symbol
      *
-     * @return the character
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
      */
-    public char auctionSummaryType() {
-        return (char) (buffer.getByte(offset + AUCTION_SUMMARY_TYPE_OFFSET) & 0xFF);
+    public long symbolExtendedRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_EXTENDED_OFFSET);
+    }
+
+    /**
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
+     *
+     * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
+     */
+    public AuctionType auctionType() {
+        return AuctionType.get(auctionTypeRaw());
+    }
+
+    /**
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
+     *
+     * @return the value as it was sent
+     */
+    public char auctionTypeRaw() {
+        return (char) (buffer.getByte(offset + AUCTION_TYPE_OFFSET) & 0xFF);
     }
 
     /**
@@ -127,7 +149,13 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
         builder.append(NAME).append('{');
         builder.append("timeOffset=").append(timeOffset());
         builder.append(", symbolExtended=").append(symbolExtended());
-        builder.append(", auctionSummaryType=").append(auctionSummaryType());
+        AuctionType auctionType = auctionType();
+        if (auctionType == null) {
+            builder.append(", auctionType=").append(auctionTypeRaw());
+        }
+        else {
+            builder.append(", auctionType=").append(auctionType.name());
+        }
         builder.append(", price=").append(Long.toUnsignedString(price()));
         builder.append(", sharesContracts=").append(sharesContracts());
         return builder.append('}');

@@ -86,6 +86,18 @@ public final class OrderCancelRequestMessage extends Flyweight implements Messag
     }
 
     /**
+     * marketParticipantId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketParticipantIdOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + MARKET_PARTICIPANT_ID_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * clOrdId
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods

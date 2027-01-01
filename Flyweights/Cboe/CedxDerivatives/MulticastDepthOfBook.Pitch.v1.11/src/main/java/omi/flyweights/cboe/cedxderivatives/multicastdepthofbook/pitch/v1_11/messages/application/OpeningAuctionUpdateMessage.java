@@ -148,6 +148,18 @@ public final class OpeningAuctionUpdateMessage extends Flyweight implements Mess
     }
 
     /**
+     * Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
      * O = Regular Opening
      *
      * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}

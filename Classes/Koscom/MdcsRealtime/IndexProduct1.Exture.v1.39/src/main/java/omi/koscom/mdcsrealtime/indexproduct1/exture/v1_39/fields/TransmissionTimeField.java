@@ -12,7 +12,7 @@ import omi.koscom.mdcsrealtime.indexproduct1.exture.v1_39.types.PrintOptions;
 /**
  * Transmission time in HHMMSSMM format (8 ASCII digits).
  *
- * <p>A time of day spelled in 8 ASCII characters as HHMMSSMM. The bytes re-encode as they arrived.</p>
+ * <p>A time of day spelled in 8 ASCII characters as HHMMSScc. The bytes re-encode as they arrived.</p>
  */
 public final class TransmissionTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class TransmissionTimeField extends Field {
     /**
      * The format the time of day is spelled in.
      */
-    public static final String TOKEN = "HHMMSSMM";
+    public static final String TOKEN = "HHMMSScc";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

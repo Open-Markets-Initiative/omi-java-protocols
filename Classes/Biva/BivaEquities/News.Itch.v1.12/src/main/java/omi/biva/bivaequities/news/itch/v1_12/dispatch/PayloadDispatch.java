@@ -1,6 +1,7 @@
 package omi.biva.bivaequities.news.itch.v1_12.dispatch;
 
 import java.util.Optional;
+import omi.biva.bivaequities.news.itch.v1_12.messages.application.NewsMessage;
 import omi.biva.bivaequities.news.itch.v1_12.messages.application.OrderbookDirectoryMessage;
 import omi.biva.bivaequities.news.itch.v1_12.messages.application.OrderbookTradingActionMessage;
 import omi.biva.bivaequities.news.itch.v1_12.messages.application.ParticipantDirectoryMessage;
@@ -12,8 +13,6 @@ import omi.biva.bivaequities.news.itch.v1_12.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Message Type.
- *
- * <p>Messages it may select that this library does not decode: NewsMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -45,6 +44,8 @@ public final class PayloadDispatch {
             message = new ParticipantDirectoryMessage();
         } else if (messageType == 'H') {
             message = new OrderbookTradingActionMessage();
+        } else if (messageType == 'N') {
+            message = new NewsMessage();
         } else {
             return Optional.empty();
         }

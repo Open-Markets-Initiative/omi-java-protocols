@@ -53,7 +53,7 @@ public final class AuctionCancelMessage extends Flyweight implements Message {
     }
 
     /**
-     * Nanosecond offset from last unit timestamp
+     * Nanosecond offset from last unit timestamp.
      *
      * @return the value
      */

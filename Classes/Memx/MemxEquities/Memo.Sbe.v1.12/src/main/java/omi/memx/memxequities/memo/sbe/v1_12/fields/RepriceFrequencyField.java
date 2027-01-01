@@ -8,7 +8,7 @@ import omi.memx.memxequities.memo.sbe.v1_12.types.FieldKind;
 import omi.memx.memxequities.memo.sbe.v1_12.types.PrintOptions;
 
 /**
- * Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.
+ * Frequency of a reprice. If this tag is not sent then the order will not be repriced.
  */
 public final class RepriceFrequencyField extends Field {
 

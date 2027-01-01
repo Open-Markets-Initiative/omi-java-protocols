@@ -103,6 +103,18 @@ public final class ClosingPriceTradingQuoteMessage extends Flyweight implements 
     }
 
     /**
+     * The Board ID refers to each Board in which an issue is traded under different trading schedules and rules. Individual issue can be traded on more than two Boards under each Board's schedule and with d.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long boardIdRaw() {
+        return (Codec.getShortBE(buffer, offset + BOARD_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * ISIN Code.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

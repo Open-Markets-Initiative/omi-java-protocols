@@ -10,12 +10,12 @@ public enum MassActionType {
     /**
      * Suspend quotes
      */
-    SUSPENDQUOTES((short) 1),
+    SUSPEND_QUOTES((short) 1),
 
     /**
      * Release quotes from suspension
      */
-    RELEASEQUOTES((short) 2),
+    RELEASE_QUOTES((short) 2),
 
     /**
      * No Value

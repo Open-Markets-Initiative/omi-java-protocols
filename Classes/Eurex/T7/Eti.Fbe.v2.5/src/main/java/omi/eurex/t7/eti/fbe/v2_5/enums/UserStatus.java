@@ -12,12 +12,12 @@ public enum UserStatus {
     /**
      * Admission to trading suspended
      */
-    USERSTOPPED((short) 10, "Admission to trading suspended"),
+    USER_STOPPED((short) 10, "Admission to trading suspended"),
 
     /**
      * Suspension revoked
      */
-    USERRELEASED((short) 11, "Suspension revoked"),
+    USER_RELEASED((short) 11, "Suspension revoked"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum UserStatus {
      */
     public static Optional<UserStatus> fromWire(short wire) {
         return switch (wire) {
-            case 10 -> Optional.of(USERSTOPPED);
-            case 11 -> Optional.of(USERRELEASED);
+            case 10 -> Optional.of(USER_STOPPED);
+            case 11 -> Optional.of(USER_RELEASED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

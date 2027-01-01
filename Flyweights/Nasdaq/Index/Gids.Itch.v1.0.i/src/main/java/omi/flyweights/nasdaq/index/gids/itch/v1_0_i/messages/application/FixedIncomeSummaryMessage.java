@@ -213,6 +213,18 @@ public final class FixedIncomeSummaryMessage extends Flyweight implements Messag
     }
 
     /**
+     * The Index brand name for the Instrument ID. Refer to Appendix A for allowable values.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brandRaw() {
+        return (Codec.getShortBE(buffer, offset + BRAND_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * The Index series identifier for the Instrument ID. Refer to Appendix A for allowable values.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -221,6 +233,18 @@ public final class FixedIncomeSummaryMessage extends Flyweight implements Messag
      */
     public TextView series() {
         return seriesView.wrap(buffer, offset + SERIES_OFFSET);
+    }
+
+    /**
+     * The Index series identifier for the Instrument ID. Refer to Appendix A for allowable values.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long seriesRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SERIES_OFFSET);
     }
 
     /**
@@ -243,6 +267,18 @@ public final class FixedIncomeSummaryMessage extends Flyweight implements Messag
      */
     public TextView summaryType() {
         return summaryTypeView.wrap(buffer, offset + SUMMARY_TYPE_OFFSET);
+    }
+
+    /**
+     * Summary type
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long summaryTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + SUMMARY_TYPE_OFFSET);
     }
 
     /**
@@ -335,6 +371,18 @@ public final class FixedIncomeSummaryMessage extends Flyweight implements Messag
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * The ISO 4217 Currency Code for the Instrument ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     @Override

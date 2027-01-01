@@ -23,6 +23,7 @@ import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.applicati
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.QuoteCancellationRequestMessage;
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.QuoteModificationRequestMessage;
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.QuoteStatusMessage;
+import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.RejectMessage;
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.SecurityListCancellationReportMessage;
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.SecurityListMessage;
 import omi.flyweights.bme.bmeequities.orderentry.bmegate.v1_6.messages.application.SecurityListUpdateReportMessage;
@@ -57,6 +58,8 @@ public final class PayloadDecoder {
     private final NetworkStatusMessage networkStatusMessage = new NetworkStatusMessage();
 
     private final LogonMessage logonMessage = new LogonMessage();
+
+    private final RejectMessage rejectMessage = new RejectMessage();
 
     private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
 
@@ -158,6 +161,10 @@ public final class PayloadDecoder {
         if (messageType == 65L) {
             logonMessage.wrap(buffer, offset, end);
             return logonMessage;
+        }
+        if (messageType == 13L) {
+            rejectMessage.wrap(buffer, offset, end);
+            return rejectMessage;
         }
         if (messageType == 104L) {
             tradingSessionStatusMessage.wrap(buffer, offset, end);

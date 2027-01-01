@@ -15,7 +15,7 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExchangeIdField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryDayField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.ExpiryYearField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.NetChangeSignField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.PriceIndicatorMarkerField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.RootSymbolField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_11.fields.TimestampField;
@@ -102,7 +102,7 @@ public final class FutureOptionsTradeMessage implements Message {
     /**
      * Outstanding number of contracts in the series as of previous day Refer to Indicator Code
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Unique Trade Number for this instrument
@@ -228,7 +228,7 @@ public final class FutureOptionsTradeMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -371,7 +371,7 @@ public final class FutureOptionsTradeMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         cursor += 2; // padding
         return tradeNumber.parse(data, cursor);
     }

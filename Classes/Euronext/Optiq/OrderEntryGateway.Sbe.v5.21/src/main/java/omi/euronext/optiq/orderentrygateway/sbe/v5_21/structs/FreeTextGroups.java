@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import omi.euronext.optiq.orderentrygateway.sbe.v5_21.groups.NewOrderMessageFreeTextSectionGroupEntry;
-import omi.euronext.optiq.orderentrygateway.sbe.v5_21.groups.NewOrderMessageFreeTextSectionGroupList;
+import omi.euronext.optiq.orderentrygateway.sbe.v5_21.groups.FreeTextGroupEntry;
+import omi.euronext.optiq.orderentrygateway.sbe.v5_21.groups.FreeTextGroupList;
 import omi.euronext.optiq.orderentrygateway.sbe.v5_21.structs.GroupSizeEncoding;
 import omi.euronext.optiq.orderentrygateway.sbe.v5_21.types.Field;
 import omi.euronext.optiq.orderentrygateway.sbe.v5_21.types.GroupEntry;
@@ -33,7 +33,7 @@ public final class FreeTextGroups implements GroupEntry {
     /**
      * FreeTextSection
      */
-    private final NewOrderMessageFreeTextSectionGroupList newOrderMessageFreeTextSectionGroup = new NewOrderMessageFreeTextSectionGroupList();
+    private final FreeTextGroupList freeTextGroup = new FreeTextGroupList();
 
     /**
      * groupSizeEncoding
@@ -54,10 +54,10 @@ public final class FreeTextGroups implements GroupEntry {
      *
      * <p>Encode writes this list's size to the NumInGroup field.</p>
      *
-     * @return the NewOrderMessageFreeTextSectionGroup entries
+     * @return the FreeTextGroup entries
      */
-    public NewOrderMessageFreeTextSectionGroupList newOrderMessageFreeTextSectionGroup() {
-        return newOrderMessageFreeTextSectionGroup;
+    public FreeTextGroupList freeTextGroup() {
+        return freeTextGroup;
     }
 
     /**
@@ -71,7 +71,7 @@ public final class FreeTextGroups implements GroupEntry {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + newOrderMessageFreeTextSectionGroup.byteLength();
+        return MINIMUM_BYTE_LENGTH + freeTextGroup.byteLength();
     }
 
     /**
@@ -110,10 +110,10 @@ public final class FreeTextGroups implements GroupEntry {
             return false;
         }
         cursor += groupSizeEncoding.byteLength();
-        if (!newOrderMessageFreeTextSectionGroup.parse(data, cursor, end, groupSizeEncoding.numInGroup().value(), groupSizeEncoding.blockLengthShort().value())) {
+        if (!freeTextGroup.parse(data, cursor, end, groupSizeEncoding.numInGroup().value(), groupSizeEncoding.blockLengthShort().value())) {
             return false;
         }
-        cursor += newOrderMessageFreeTextSectionGroup.byteLength();
+        cursor += freeTextGroup.byteLength();
 
         return cursor <= end;
     }
@@ -121,14 +121,14 @@ public final class FreeTextGroups implements GroupEntry {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
-        if (newOrderMessageFreeTextSectionGroup.size() > 255) {
-            throw new IllegalStateException("newOrderMessageFreeTextSectionGroup holds " + newOrderMessageFreeTextSectionGroup.size() + " entries, more than its count field can state");
+        if (freeTextGroup.size() > 255) {
+            throw new IllegalStateException("freeTextGroup holds " + freeTextGroup.size() + " entries, more than its count field can state");
         }
-        groupSizeEncoding.numInGroup().value((short) newOrderMessageFreeTextSectionGroup.size());
-        groupSizeEncoding.blockLengthShort().value((short) newOrderMessageFreeTextSectionGroup.block());
+        groupSizeEncoding.numInGroup().value((short) freeTextGroup.size());
+        groupSizeEncoding.blockLengthShort().value((short) freeTextGroup.block());
         int cursor = offset;
         cursor = groupSizeEncoding.encode(data, cursor);
-        cursor = newOrderMessageFreeTextSectionGroup.encode(data, cursor);
+        cursor = freeTextGroup.encode(data, cursor);
         return cursor;
     }
 
@@ -145,7 +145,7 @@ public final class FreeTextGroups implements GroupEntry {
             field.reset();
         }
         groupSizeEncoding.clear();
-        newOrderMessageFreeTextSectionGroup.clear();
+        freeTextGroup.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -165,7 +165,7 @@ public final class FreeTextGroups implements GroupEntry {
                 return false;
             }
         }
-        return newOrderMessageFreeTextSectionGroup.isRecognized();
+        return freeTextGroup.isRecognized();
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class FreeTextGroups implements GroupEntry {
                 return false;
             }
         }
-        if (!newOrderMessageFreeTextSectionGroup.isValid()) {
+        if (!freeTextGroup.isValid()) {
             return false;
         }
         return isRecognized();
@@ -207,8 +207,8 @@ public final class FreeTextGroups implements GroupEntry {
         if (!groupSizeEncoding.isDecoded()) {
             return groupSizeEncoding.failedAt();
         }
-        if (!newOrderMessageFreeTextSectionGroup.isDecoded()) {
-            return Optional.of(newOrderMessageFreeTextSectionGroup.failedEntry().flatMap(NewOrderMessageFreeTextSectionGroupEntry::failedAt).orElse(groupSizeEncoding.numInGroup()));
+        if (!freeTextGroup.isDecoded()) {
+            return Optional.of(freeTextGroup.failedEntry().flatMap(FreeTextGroupEntry::failedAt).orElse(groupSizeEncoding.numInGroup()));
         }
         return Optional.empty();
     }
@@ -234,7 +234,7 @@ public final class FreeTextGroups implements GroupEntry {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(newOrderMessageFreeTextSectionGroup.diffFields(message.newOrderMessageFreeTextSectionGroup));
+        changed.addAll(freeTextGroup.diffFields(message.freeTextGroup));
         return changed;
     }
 
@@ -269,7 +269,7 @@ public final class FreeTextGroups implements GroupEntry {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            newOrderMessageFreeTextSectionGroup.toFormattedString(builder, options);
+            freeTextGroup.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -281,7 +281,7 @@ public final class FreeTextGroups implements GroupEntry {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        newOrderMessageFreeTextSectionGroup.toFormattedString(builder, nested);
+        freeTextGroup.toFormattedString(builder, nested);
     }
 
     @Override
@@ -297,11 +297,11 @@ public final class FreeTextGroups implements GroupEntry {
         if (!(other instanceof FreeTextGroups message)) {
             return false;
         }
-        return fields.equals(message.fields) && newOrderMessageFreeTextSectionGroup.equals(message.newOrderMessageFreeTextSectionGroup);
+        return fields.equals(message.fields) && freeTextGroup.equals(message.freeTextGroup);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, newOrderMessageFreeTextSectionGroup);
+        return Objects.hash(fields, freeTextGroup);
     }
 }

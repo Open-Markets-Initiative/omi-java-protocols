@@ -3,15 +3,15 @@ package omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.dispatch;
 import java.util.Optional;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.InstrumentDirectoryMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.InstrumentStatusMessage;
-import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.LoginResponseMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.OrderBookClearMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.OrderDeleteMessage;
-import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.ReplayRequestMessage;
-import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.ReplayResponseMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.SystemEventMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.application.SystematicInternaliserQuotesMessage;
+import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.session.ReplayRequestMessage;
+import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.messages.session.ReplayResponseMessage;
 import omi.lseg.tradeecho.level2incrementalreplay.gtp.v24_4.types.Message;
 
 /**

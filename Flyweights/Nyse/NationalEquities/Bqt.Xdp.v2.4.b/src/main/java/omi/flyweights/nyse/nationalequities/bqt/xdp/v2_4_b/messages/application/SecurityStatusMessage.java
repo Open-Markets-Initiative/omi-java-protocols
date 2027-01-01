@@ -218,8 +218,8 @@ public final class SecurityStatusMessage extends Flyweight implements Message {
      *
      * @return the value
      */
-    public long price1() {
-        return Codec.getIntLE(buffer, offset + PRICE_1_OFFSET) & 0xFFFFFFFFL;
+    public int price1() {
+        return Codec.getIntLE(buffer, offset + PRICE_1_OFFSET);
     }
 
     /**
@@ -227,8 +227,8 @@ public final class SecurityStatusMessage extends Flyweight implements Message {
      *
      * @return the value
      */
-    public long price2() {
-        return Codec.getIntLE(buffer, offset + PRICE_2_OFFSET) & 0xFFFFFFFFL;
+    public int price2() {
+        return Codec.getIntLE(buffer, offset + PRICE_2_OFFSET);
     }
 
     /**

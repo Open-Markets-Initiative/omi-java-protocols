@@ -2,6 +2,7 @@ package omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.messages.applicat
 
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.enums.ExchangeId;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.enums.GroupStatus;
+import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.types.Codec;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.types.Flyweight;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.types.Message;
 import omi.flyweights.tmx.mx.solatcpretransmission.hsvf.v1_11.types.TextView;
@@ -88,6 +89,18 @@ public final class GroupStatusStrategiesMessage extends Flyweight implements Mes
      */
     public TextView groupInstrument() {
         return groupInstrumentView.wrap(buffer, offset + GROUP_INSTRUMENT_OFFSET);
+    }
+
+    /**
+     * group of the instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupInstrumentRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_INSTRUMENT_OFFSET) & 0xFFFFL);
     }
 
     /**

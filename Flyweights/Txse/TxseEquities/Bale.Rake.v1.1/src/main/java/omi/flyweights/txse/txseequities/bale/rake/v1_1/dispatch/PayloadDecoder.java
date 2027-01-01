@@ -4,8 +4,10 @@ import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.Auct
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.AuctionPreambleMessage;
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.AuctionPrintMessage;
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.DefineSymbolMessage;
+import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.SymbolStatusMessage;
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.TopOfBookMessage;
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.TradeMessage;
+import omi.flyweights.txse.txseequities.bale.rake.v1_1.messages.application.TradingSessionStatusMessage;
 import omi.flyweights.txse.txseequities.bale.rake.v1_1.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -17,7 +19,11 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
+
     private final DefineSymbolMessage defineSymbolMessage = new DefineSymbolMessage();
+
+    private final SymbolStatusMessage symbolStatusMessage = new SymbolStatusMessage();
 
     private final TradeMessage tradeMessage = new TradeMessage();
 
@@ -46,9 +52,17 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.txse.txseequities.bale.rake.v1_1.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long messageType, DirectBuffer buffer, int offset, int end) {
+        if (messageType == 105L) {
+            tradingSessionStatusMessage.wrap(buffer, offset, end);
+            return tradingSessionStatusMessage;
+        }
         if (messageType == 115L) {
             defineSymbolMessage.wrap(buffer, offset, end);
             return defineSymbolMessage;
+        }
+        if (messageType == 121L) {
+            symbolStatusMessage.wrap(buffer, offset, end);
+            return symbolStatusMessage;
         }
         if (messageType == 120L) {
             tradeMessage.wrap(buffer, offset, end);

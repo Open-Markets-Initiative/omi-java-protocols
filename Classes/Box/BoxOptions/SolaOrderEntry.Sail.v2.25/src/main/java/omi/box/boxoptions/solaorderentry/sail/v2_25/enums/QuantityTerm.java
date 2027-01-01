@@ -20,9 +20,9 @@ public enum QuantityTerm {
     INDICATES_THAT_THE_AUCTION_TYPE_AS_MIP('J', "Indicates That The Auction Type As Mip"),
 
     /**
-     * None The Above Value Indicates That The Init O Is Willing To Surrender A Portion Of The Total Number Of Contracts
+     * None
      */
-    NONE_THE_ABOVE_VALUE_INDICATES_THAT_THE_INIT_O_IS_WILLING_TO_SURRENDER_A_PORTION_OF_THE_TOTAL_NUMBER_OF_CONTRACTS(' ', "None The Above Value Indicates That The Init O Is Willing To Surrender A Portion Of The Total Number Of Contracts");
+    NONE(' ', "None");
 
     private final char wire;
 
@@ -61,7 +61,7 @@ public enum QuantityTerm {
         return switch (wire) {
             case 'B' -> Optional.of(SURRENDER_QUANTITY_FOR_SOLICITATION_FACILITATION_AND_FLOOR_TRADE);
             case 'J' -> Optional.of(INDICATES_THAT_THE_AUCTION_TYPE_AS_MIP);
-            case ' ' -> Optional.of(NONE_THE_ABOVE_VALUE_INDICATES_THAT_THE_INIT_O_IS_WILLING_TO_SURRENDER_A_PORTION_OF_THE_TOTAL_NUMBER_OF_CONTRACTS);
+            case ' ' -> Optional.of(NONE);
             default -> Optional.empty();
         };
     }

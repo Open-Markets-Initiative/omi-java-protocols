@@ -160,6 +160,18 @@ public final class DerivativeDirectoryMessage extends Flyweight implements Messa
     }
 
     /**
+     * Denotes the option root symbol (security symbol)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolRaw() {
+        return Codec.getLongBE(buffer, offset + SECURITY_SYMBOL_OFFSET);
+    }
+
+    /**
      * Last two digits of the year of the option expiration
      *
      * @return the value

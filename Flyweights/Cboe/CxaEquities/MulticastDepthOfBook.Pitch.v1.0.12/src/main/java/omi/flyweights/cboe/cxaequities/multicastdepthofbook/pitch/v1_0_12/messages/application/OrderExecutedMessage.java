@@ -137,6 +137,18 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraPidRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_PID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Reserved (undefined).
      *
      * @return the value

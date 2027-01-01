@@ -7,7 +7,7 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.FieldKind;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.PrintOptions;
 
 /**
- * ISO 4217 currency code of the index value.
+ * Currency Code.
  *
  * <p>A 3-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
  */

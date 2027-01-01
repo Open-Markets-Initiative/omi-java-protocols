@@ -22,7 +22,7 @@ public enum InstrAttribType {
     /**
      * Offset to the variable coupon rate
      */
-    OFFSETTOTHEVARIABLECOUPONRATE((short) 101, "Offset to the variable coupon rate"),
+    OFFSET_TO_THE_VARIABLE_COUPON_RATE((short) 101, "Offset to the variable coupon rate"),
 
     /**
      * Swap Customer 1
@@ -81,7 +81,7 @@ public enum InstrAttribType {
         return switch (wire) {
             case 5 -> Optional.of(VARIABLE_RATE);
             case 100 -> Optional.of(COUPON_RATE);
-            case 101 -> Optional.of(OFFSETTOTHEVARIABLECOUPONRATE);
+            case 101 -> Optional.of(OFFSET_TO_THE_VARIABLE_COUPON_RATE);
             case 102 -> Optional.of(SWAP_CUSTOMER_1);
             case 103 -> Optional.of(SWAP_CUSTOMER_2);
             case 104 -> Optional.of(CASH_BASKET_REFERENCE);

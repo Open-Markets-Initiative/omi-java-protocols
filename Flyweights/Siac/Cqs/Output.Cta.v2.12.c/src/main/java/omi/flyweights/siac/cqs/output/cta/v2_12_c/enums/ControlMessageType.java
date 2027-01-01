@@ -1,0 +1,79 @@
+package omi.flyweights.siac.cqs.output.cta.v2_12_c.enums;
+
+/**
+ * Identifies the type of Control message
+ *
+ * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
+ */
+public enum ControlMessageType {
+
+    /**
+     * Start Of Day
+     */
+    START_OF_DAY('A'),
+
+    /**
+     * Finra Close
+     */
+    FINRA_CLOSE('C'),
+
+    /**
+     * Reset Block Sequence Number
+     */
+    RESET_BLOCK_SEQUENCE_NUMBER('L'),
+
+    /**
+     * Finra Open
+     */
+    FINRA_OPEN('O'),
+
+    /**
+     * Disaster Recovery Data Center Activation
+     */
+    DISASTER_RECOVERY_DATA_CENTER_ACTIVATION('P'),
+
+    /**
+     * Line Integrity
+     */
+    LINE_INTEGRITY('T'),
+
+    /**
+     * End Of Day
+     */
+    END_OF_DAY('Z');
+
+    private static final ControlMessageType[] BY_WIRE = new ControlMessageType[256];
+
+    static {
+        for (ControlMessageType value : values()) {
+            if (BY_WIRE[value.wire & 0xFF] == null) {
+                BY_WIRE[value.wire & 0xFF] = value;
+            }
+        }
+    }
+
+    private final char wire;
+
+    ControlMessageType(char wire) {
+        this.wire = wire;
+    }
+
+    /**
+     * Gets the value as it is sent.
+     *
+     * @return the wire value
+     */
+    public char wire() {
+        return wire;
+    }
+
+    /**
+     * Looks a value up from its wire form, allocating nothing.
+     *
+     * @param wire the wire value
+     * @return the value, or null when the protocol declares none for it
+     */
+    public static ControlMessageType get(char wire) {
+        return wire < BY_WIRE.length ? BY_WIRE[wire] : null;
+    }
+}

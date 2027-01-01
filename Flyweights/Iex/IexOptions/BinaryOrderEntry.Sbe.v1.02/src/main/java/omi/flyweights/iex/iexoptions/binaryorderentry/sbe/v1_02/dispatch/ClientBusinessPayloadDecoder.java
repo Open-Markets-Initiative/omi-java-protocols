@@ -1,9 +1,11 @@
 package omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.dispatch;
 
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.MassCancelRequestMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.NewBulkQuoteMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.NewOrderSingleMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.OrderCancelReplaceRequestMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.OrderCancelRequestMessage;
+import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.PurgeRequestMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.RiskActionRequestMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.messages.application.RiskLimitUpdateRequestMessage;
 import omi.flyweights.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Message;
@@ -23,7 +25,11 @@ public final class ClientBusinessPayloadDecoder {
 
     private final OrderCancelRequestMessage orderCancelRequestMessage = new OrderCancelRequestMessage();
 
+    private final NewBulkQuoteMessage newBulkQuoteMessage = new NewBulkQuoteMessage();
+
     private final MassCancelRequestMessage massCancelRequestMessage = new MassCancelRequestMessage();
+
+    private final PurgeRequestMessage purgeRequestMessage = new PurgeRequestMessage();
 
     private final RiskLimitUpdateRequestMessage riskLimitUpdateRequestMessage = new RiskLimitUpdateRequestMessage();
 
@@ -58,9 +64,17 @@ public final class ClientBusinessPayloadDecoder {
             orderCancelRequestMessage.wrap(buffer, offset, end);
             return orderCancelRequestMessage;
         }
+        if (templateId == 4L) {
+            newBulkQuoteMessage.wrap(buffer, offset, end);
+            return newBulkQuoteMessage;
+        }
         if (templateId == 5L) {
             massCancelRequestMessage.wrap(buffer, offset, end);
             return massCancelRequestMessage;
+        }
+        if (templateId == 6L) {
+            purgeRequestMessage.wrap(buffer, offset, end);
+            return purgeRequestMessage;
         }
         if (templateId == 51L) {
             riskLimitUpdateRequestMessage.wrap(buffer, offset, end);

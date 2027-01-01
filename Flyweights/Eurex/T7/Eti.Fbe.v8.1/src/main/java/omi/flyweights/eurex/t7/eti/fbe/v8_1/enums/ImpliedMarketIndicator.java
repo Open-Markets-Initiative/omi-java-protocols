@@ -10,12 +10,12 @@ public enum ImpliedMarketIndicator {
     /**
      * Not implied
      */
-    NOTIMPLIED((short) 0),
+    NOT_IMPLIED((short) 0),
 
     /**
      * Both Implied-in and Implied-out
      */
-    IMPLIEDINOUT((short) 3),
+    IMPLIED_IN_OUT((short) 3),
 
     /**
      * No Value

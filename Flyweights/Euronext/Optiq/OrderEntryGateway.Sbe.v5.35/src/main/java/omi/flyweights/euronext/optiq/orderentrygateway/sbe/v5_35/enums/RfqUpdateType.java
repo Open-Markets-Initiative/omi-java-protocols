@@ -15,7 +15,7 @@ public enum RfqUpdateType {
     /**
      * Cancelled_by_the_RFQ_issuer
      */
-    CANCELLEDBYTHE_RF_QISSUER((short) 2),
+    CANCELLED_BY_THE_RFQ_ISSUER((short) 2),
 
     /**
      * Expired
@@ -25,7 +25,7 @@ public enum RfqUpdateType {
     /**
      * Partially_or_Fully_Matched
      */
-    PARTIALLYOR_FULLY_MATCHED((short) 4);
+    PARTIALLY_OR_FULLY_MATCHED((short) 4);
 
     private static final RfqUpdateType[] BY_WIRE = new RfqUpdateType[256];
 

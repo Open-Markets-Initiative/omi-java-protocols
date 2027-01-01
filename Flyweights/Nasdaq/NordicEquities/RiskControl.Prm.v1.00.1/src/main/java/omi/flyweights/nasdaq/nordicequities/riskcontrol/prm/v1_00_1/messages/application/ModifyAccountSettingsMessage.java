@@ -111,6 +111,18 @@ public final class ModifyAccountSettingsMessage extends Flyweight implements Mes
     }
 
     /**
+     * PRM Account in which the settings apply
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long prmAccountRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRM_ACCOUNT_OFFSET);
+    }
+
+    /**
      * Maximum allowed number of consecutive identical orders, previous value kept if -1
      *
      * @return the value

@@ -15,7 +15,7 @@ public enum TrdType {
     /**
      * Exchange for Swap
      */
-    EXCHANGEFOR_SWAP(12),
+    EXCHANGE_FOR_SWAP(12),
 
     /**
      * Vola Trade
@@ -35,7 +35,7 @@ public enum TrdType {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(1004),
+    TRADE_AT_MARKET(1004),
 
     /**
      * No Value

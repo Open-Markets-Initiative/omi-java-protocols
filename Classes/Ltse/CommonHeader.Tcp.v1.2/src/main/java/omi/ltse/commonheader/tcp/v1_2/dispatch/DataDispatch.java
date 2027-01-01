@@ -1,6 +1,8 @@
 package omi.ltse.commonheader.tcp.v1_2.dispatch;
 
 import java.util.Optional;
+import omi.ltse.commonheader.tcp.v1_2.messages.session.EndOfSessionMessage;
+import omi.ltse.commonheader.tcp.v1_2.messages.session.HeartbeatMessage;
 import omi.ltse.commonheader.tcp.v1_2.messages.session.LoginAcceptedMessage;
 import omi.ltse.commonheader.tcp.v1_2.messages.session.LoginRejectedMessage;
 import omi.ltse.commonheader.tcp.v1_2.messages.session.LoginRequestMessage;
@@ -37,7 +39,9 @@ public final class DataDispatch {
      */
     public static Optional<Message> decode(long messageType, byte[] data, int offset, int end) {
         Message message;
-        if (messageType == 100L) {
+        if (messageType == 0L) {
+            message = new HeartbeatMessage();
+        } else if (messageType == 100L) {
             message = new LoginRequestMessage();
         } else if (messageType == 101L) {
             message = new ReplayRequestMessage();
@@ -51,6 +55,8 @@ public final class DataDispatch {
             message = new LoginRejectedMessage();
         } else if (messageType == 3L) {
             message = new StartOfSessionMessage();
+        } else if (messageType == 4L) {
+            message = new EndOfSessionMessage();
         } else if (messageType == 5L) {
             message = new ReplayBeginMessage();
         } else if (messageType == 6L) {

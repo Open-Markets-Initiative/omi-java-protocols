@@ -16,6 +16,7 @@ import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.applicati
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.OptionsSeriesRfqMessage;
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.OptionsStatusMessage;
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.OptionsTradeCancelMessage;
+import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.OutrightSeriesIndexMappingMessage;
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.RefreshRequestMessage;
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.RequestResponseMessage;
 import omi.flyweights.nyse.arcaoptions.deepfeed.pillar.v1_2_l.messages.application.RetransmissionRequestMessage;
@@ -45,6 +46,8 @@ public final class PayloadDecoder {
     private final SymbolClearMessage symbolClearMessage = new SymbolClearMessage();
 
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
+
+    private final OutrightSeriesIndexMappingMessage outrightSeriesIndexMappingMessage = new OutrightSeriesIndexMappingMessage();
 
     private final OptionsStatusMessage optionsStatusMessage = new OptionsStatusMessage();
 
@@ -122,6 +125,10 @@ public final class PayloadDecoder {
         if (messageType == 34L) {
             securityStatusMessage.wrap(buffer, offset, end);
             return securityStatusMessage;
+        }
+        if (messageType == 50L) {
+            outrightSeriesIndexMappingMessage.wrap(buffer, offset, end);
+            return outrightSeriesIndexMappingMessage;
         }
         if (messageType == 51L) {
             optionsStatusMessage.wrap(buffer, offset, end);

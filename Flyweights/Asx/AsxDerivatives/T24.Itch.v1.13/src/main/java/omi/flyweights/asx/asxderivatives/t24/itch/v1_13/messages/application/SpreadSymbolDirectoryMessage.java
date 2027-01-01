@@ -1,6 +1,7 @@
 package omi.flyweights.asx.asxderivatives.t24.itch.v1_13.messages.application;
 
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.ContractType;
+import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.enums.PriceDecimalPosition;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Codec;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Flyweight;
 import omi.flyweights.asx.asxderivatives.t24.itch.v1_13.types.Message;
@@ -145,6 +146,18 @@ public final class SpreadSymbolDirectoryMessage extends Flyweight implements Mes
     }
 
     /**
+     * Denotes the exchange identifier of the contract
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long exchangeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + EXCHANGE_OFFSET);
+    }
+
+    /**
      * Indicates the type of contract.
      *
      * @return the value, or null when the protocol declares none for {@link #contractTypeRaw()}
@@ -201,9 +214,18 @@ public final class SpreadSymbolDirectoryMessage extends Flyweight implements Mes
     /**
      * Position of the decimal point in the price
      *
-     * @return the value
+     * @return the value, or null when the protocol declares none for {@link #priceDecimalPositionRaw()}
      */
-    public short priceDecimalPosition() {
+    public PriceDecimalPosition priceDecimalPosition() {
+        return PriceDecimalPosition.get(priceDecimalPositionRaw());
+    }
+
+    /**
+     * Position of the decimal point in the price
+     *
+     * @return the value as it was sent
+     */
+    public short priceDecimalPositionRaw() {
         return (short) (buffer.getByte(offset + PRICE_DECIMAL_POSITION_OFFSET) & 0xFF);
     }
 
@@ -243,7 +265,13 @@ public final class SpreadSymbolDirectoryMessage extends Flyweight implements Mes
         builder.append(", secondLegContractNumber=").append(secondLegContractNumber());
         builder.append(", primaryRatio=").append(primaryRatio());
         builder.append(", secondaryRatio=").append(secondaryRatio());
-        builder.append(", priceDecimalPosition=").append(priceDecimalPosition());
+        PriceDecimalPosition priceDecimalPosition = priceDecimalPosition();
+        if (priceDecimalPosition == null) {
+            builder.append(", priceDecimalPosition=").append(priceDecimalPositionRaw());
+        }
+        else {
+            builder.append(", priceDecimalPosition=").append(priceDecimalPosition.name());
+        }
         builder.append(", priceFractionalDenominator=").append(priceFractionalDenominator());
         builder.append(", priceMinimumTick=").append(priceMinimumTick());
         return builder.append('}');

@@ -8,19 +8,19 @@ package omi.flyweights.eurex.t7.xti.fbe.v6_1.enums;
 public enum QuoteEventReason {
 
     /**
-     * Pendingcancellationexecuted
+     * Pending Cancellation Executed
      */
-    PENDINGCANCELLATIONEXECUTED((short) 14),
+    PENDING_CANCELLATION_EXECUTED((short) 14),
 
     /**
-     * Invalidprice
+     * Invalid Price
      */
-    INVALIDPRICE((short) 15),
+    INVALID_PRICE((short) 15),
 
     /**
      * Quote subject to crossing and match prevented
      */
-    CROSSREJECTED((short) 16),
+    CROSS_REJECTED((short) 16),
 
     /**
      * No Value

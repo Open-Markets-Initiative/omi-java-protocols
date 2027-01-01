@@ -192,6 +192,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * 3 digit integer FirmId. "001" means anonymous.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" = Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default settlement.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -200,6 +212,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
      */
     public TextView settlementTerm() {
         return settlementTermView.wrap(buffer, offset + SETTLEMENT_TERM_OFFSET);
+    }
+
+    /**
+     * Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" = Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default settlement.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlementTermRaw() {
+        return Codec.getLongBE(buffer, offset + SETTLEMENT_TERM_OFFSET);
     }
 
     /**

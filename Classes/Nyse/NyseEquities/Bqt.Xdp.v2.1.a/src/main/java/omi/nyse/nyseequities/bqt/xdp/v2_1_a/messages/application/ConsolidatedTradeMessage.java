@@ -11,7 +11,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.PriceField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeNsField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolIndexField;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolSeqNumField;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolSeqNumberField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.TradeCondition1Field;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.TradeCondition2Field;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.TradeCondition3Field;
@@ -57,7 +57,7 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      */
-    private final SymbolSeqNumField symbolSeqNum = new SymbolSeqNumField();
+    private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
      * The unique Trade ID assigned by the source system
@@ -102,7 +102,7 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNum, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, marketId);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, tradeId, price, volume, tradeCondition1, tradeCondition2, tradeCondition3, tradeCondition4, marketId);
 
     private byte[] buffer;
 
@@ -138,10 +138,10 @@ public final class ConsolidatedTradeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      *
-     * @return the SymbolSeqNum field
+     * @return the SymbolSeqNumber field
      */
-    public SymbolSeqNumField symbolSeqNum() {
-        return symbolSeqNum;
+    public SymbolSeqNumberField symbolSeqNumber() {
+        return symbolSeqNumber;
     }
 
     /**
@@ -275,10 +275,10 @@ public final class ConsolidatedTradeMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!symbolSeqNum.parse(data, cursor)) {
+        if (!symbolSeqNumber.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolSeqNumField.BYTE_LENGTH;
+        cursor += SymbolSeqNumberField.BYTE_LENGTH;
         if (!tradeId.parse(data, cursor)) {
             return false;
         }
@@ -317,7 +317,7 @@ public final class ConsolidatedTradeMessage implements Message {
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = symbolSeqNum.encode(data, cursor);
+        cursor = symbolSeqNumber.encode(data, cursor);
         cursor = tradeId.encode(data, cursor);
         cursor = price.encode(data, cursor);
         cursor = volume.encode(data, cursor);
@@ -409,7 +409,7 @@ public final class ConsolidatedTradeMessage implements Message {
             case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SymbolIndex" -> Optional.of(symbolIndex);
-            case "SymbolSeqNum" -> Optional.of(symbolSeqNum);
+            case "SymbolSeqNumber" -> Optional.of(symbolSeqNumber);
             case "TradeId" -> Optional.of(tradeId);
             case "Price" -> Optional.of(price);
             case "Volume" -> Optional.of(volume);

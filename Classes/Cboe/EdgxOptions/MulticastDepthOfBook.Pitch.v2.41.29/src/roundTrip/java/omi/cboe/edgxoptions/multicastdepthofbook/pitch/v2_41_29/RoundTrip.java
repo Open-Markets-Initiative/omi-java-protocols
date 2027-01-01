@@ -10,11 +10,11 @@ import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.applica
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionNotificationMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionSummaryMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionTradeMessage;
-import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.AuctionUpdateMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.DeleteOrderMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.EndOfSession;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderLongMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ModifyOrderShortMessage;
+import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OptionsAuctionUpdateMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedAtPriceSizeMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.OrderExecutedMessage;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.messages.application.ReduceSizeLongMessage;
@@ -49,11 +49,11 @@ public final class RoundTrip {
         check(AuctionNotificationMessage::new);
         check(AuctionSummaryMessage::new);
         check(AuctionTradeMessage::new);
-        check(AuctionUpdateMessage::new);
         check(DeleteOrderMessage::new);
         check(EndOfSession::new);
         check(ModifyOrderLongMessage::new);
         check(ModifyOrderShortMessage::new);
+        check(OptionsAuctionUpdateMessage::new);
         check(OrderExecutedAtPriceSizeMessage::new);
         check(OrderExecutedMessage::new);
         check(ReduceSizeLongMessage::new);

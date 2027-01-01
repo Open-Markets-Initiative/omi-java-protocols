@@ -1,7 +1,17 @@
 package omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.dispatch;
 
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.CancelOrderMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.CancelRejectedMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.LogoutMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.MassCancelAcknowledgmentMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.ModifyOrderMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.NewOrderMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.OrderAcknowledgmentMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.OrderCancelledMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.OrderExecutionMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.OrderModifiedMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.OrderRejectedMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.PurgeRejectedMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.QuoteCancelledMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.QuoteExecutionMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.QuoteRestatedMessage;
@@ -11,7 +21,11 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.appl
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.ResetRiskAcknowledgmentMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.ResetRiskMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.TasQuoteRestatementMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.TasRestatementNewOrderMessageMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.TradeCancelOrCorrectMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.UserModifyRejectedMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.VarianceQuoteRestatementMessage;
+import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.messages.application.VarianceRestatementNewOrderMessageMessage;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe.v1_3_12.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -25,23 +39,51 @@ public final class MessageDecoder {
 
     private final LogoutMessage logoutMessage = new LogoutMessage();
 
+    private final NewOrderMessage newOrderMessage = new NewOrderMessage();
+
+    private final CancelOrderMessage cancelOrderMessage = new CancelOrderMessage();
+
+    private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
+
     private final QuoteUpdateMessage quoteUpdateMessage = new QuoteUpdateMessage();
 
     private final ResetRiskMessage resetRiskMessage = new ResetRiskMessage();
 
+    private final OrderAcknowledgmentMessage orderAcknowledgmentMessage = new OrderAcknowledgmentMessage();
+
     private final QuoteUpdateAcknowledgmentMessage quoteUpdateAcknowledgmentMessage = new QuoteUpdateAcknowledgmentMessage();
+
+    private final OrderRejectedMessage orderRejectedMessage = new OrderRejectedMessage();
 
     private final QuoteUpdateRejectedMessage quoteUpdateRejectedMessage = new QuoteUpdateRejectedMessage();
 
+    private final OrderModifiedMessage orderModifiedMessage = new OrderModifiedMessage();
+
     private final QuoteRestatedMessage quoteRestatedMessage = new QuoteRestatedMessage();
+
+    private final UserModifyRejectedMessage userModifyRejectedMessage = new UserModifyRejectedMessage();
+
+    private final OrderCancelledMessage orderCancelledMessage = new OrderCancelledMessage();
 
     private final QuoteCancelledMessage quoteCancelledMessage = new QuoteCancelledMessage();
 
+    private final CancelRejectedMessage cancelRejectedMessage = new CancelRejectedMessage();
+
+    private final OrderExecutionMessage orderExecutionMessage = new OrderExecutionMessage();
+
     private final QuoteExecutionMessage quoteExecutionMessage = new QuoteExecutionMessage();
+
+    private final TradeCancelOrCorrectMessage tradeCancelOrCorrectMessage = new TradeCancelOrCorrectMessage();
+
+    private final PurgeRejectedMessage purgeRejectedMessage = new PurgeRejectedMessage();
 
     private final ResetRiskAcknowledgmentMessage resetRiskAcknowledgmentMessage = new ResetRiskAcknowledgmentMessage();
 
     private final MassCancelAcknowledgmentMessage massCancelAcknowledgmentMessage = new MassCancelAcknowledgmentMessage();
+
+    private final TasRestatementNewOrderMessageMessage tasRestatementNewOrderMessageMessage = new TasRestatementNewOrderMessageMessage();
+
+    private final VarianceRestatementNewOrderMessageMessage varianceRestatementNewOrderMessageMessage = new VarianceRestatementNewOrderMessageMessage();
 
     private final TasQuoteRestatementMessage tasQuoteRestatementMessage = new TasQuoteRestatementMessage();
 
@@ -68,6 +110,18 @@ public final class MessageDecoder {
             logoutMessage.wrap(buffer, offset, end);
             return logoutMessage;
         }
+        if (messageType == 56L) {
+            newOrderMessage.wrap(buffer, offset, end);
+            return newOrderMessage;
+        }
+        if (messageType == 57L) {
+            cancelOrderMessage.wrap(buffer, offset, end);
+            return cancelOrderMessage;
+        }
+        if (messageType == 58L) {
+            modifyOrderMessage.wrap(buffer, offset, end);
+            return modifyOrderMessage;
+        }
         if (messageType == 112L) {
             quoteUpdateMessage.wrap(buffer, offset, end);
             return quoteUpdateMessage;
@@ -76,25 +130,61 @@ public final class MessageDecoder {
             resetRiskMessage.wrap(buffer, offset, end);
             return resetRiskMessage;
         }
+        if (messageType == 37L) {
+            orderAcknowledgmentMessage.wrap(buffer, offset, end);
+            return orderAcknowledgmentMessage;
+        }
         if (messageType == 113L) {
             quoteUpdateAcknowledgmentMessage.wrap(buffer, offset, end);
             return quoteUpdateAcknowledgmentMessage;
+        }
+        if (messageType == 38L) {
+            orderRejectedMessage.wrap(buffer, offset, end);
+            return orderRejectedMessage;
         }
         if (messageType == 120L) {
             quoteUpdateRejectedMessage.wrap(buffer, offset, end);
             return quoteUpdateRejectedMessage;
         }
+        if (messageType == 39L) {
+            orderModifiedMessage.wrap(buffer, offset, end);
+            return orderModifiedMessage;
+        }
         if (messageType == 114L) {
             quoteRestatedMessage.wrap(buffer, offset, end);
             return quoteRestatedMessage;
+        }
+        if (messageType == 41L) {
+            userModifyRejectedMessage.wrap(buffer, offset, end);
+            return userModifyRejectedMessage;
+        }
+        if (messageType == 42L) {
+            orderCancelledMessage.wrap(buffer, offset, end);
+            return orderCancelledMessage;
         }
         if (messageType == 115L) {
             quoteCancelledMessage.wrap(buffer, offset, end);
             return quoteCancelledMessage;
         }
+        if (messageType == 43L) {
+            cancelRejectedMessage.wrap(buffer, offset, end);
+            return cancelRejectedMessage;
+        }
+        if (messageType == 44L) {
+            orderExecutionMessage.wrap(buffer, offset, end);
+            return orderExecutionMessage;
+        }
         if (messageType == 116L) {
             quoteExecutionMessage.wrap(buffer, offset, end);
             return quoteExecutionMessage;
+        }
+        if (messageType == 45L) {
+            tradeCancelOrCorrectMessage.wrap(buffer, offset, end);
+            return tradeCancelOrCorrectMessage;
+        }
+        if (messageType == 72L) {
+            purgeRejectedMessage.wrap(buffer, offset, end);
+            return purgeRejectedMessage;
         }
         if (messageType == 87L) {
             resetRiskAcknowledgmentMessage.wrap(buffer, offset, end);
@@ -103,6 +193,14 @@ public final class MessageDecoder {
         if (messageType == 54L) {
             massCancelAcknowledgmentMessage.wrap(buffer, offset, end);
             return massCancelAcknowledgmentMessage;
+        }
+        if (messageType == 73L) {
+            tasRestatementNewOrderMessageMessage.wrap(buffer, offset, end);
+            return tasRestatementNewOrderMessageMessage;
+        }
+        if (messageType == 74L) {
+            varianceRestatementNewOrderMessageMessage.wrap(buffer, offset, end);
+            return varianceRestatementNewOrderMessageMessage;
         }
         if (messageType == 117L) {
             tasQuoteRestatementMessage.wrap(buffer, offset, end);

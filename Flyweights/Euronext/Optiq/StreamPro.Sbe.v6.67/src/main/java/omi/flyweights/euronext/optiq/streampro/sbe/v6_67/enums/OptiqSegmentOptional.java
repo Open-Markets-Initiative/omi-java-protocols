@@ -25,12 +25,12 @@ public enum OptiqSegmentOptional {
     /**
      * Warrants_and_Certificates
      */
-    WARRANTSAND_CERTIFICATES((short) 4),
+    WARRANTS_AND_CERTIFICATES((short) 4),
 
     /**
      * Bourse_de_Luxembourg
      */
-    BOURSEDE_LUXEMBOURG((short) 5),
+    BOURSE_DE_LUXEMBOURG((short) 5),
 
     /**
      * Options
@@ -55,7 +55,7 @@ public enum OptiqSegmentOptional {
     /**
      * Trade_Reporting_and_Publication
      */
-    TRADE_REPORTINGAND_PUBLICATION((short) 10),
+    TRADE_REPORTING_AND_PUBLICATION((short) 10),
 
     /**
      * Block

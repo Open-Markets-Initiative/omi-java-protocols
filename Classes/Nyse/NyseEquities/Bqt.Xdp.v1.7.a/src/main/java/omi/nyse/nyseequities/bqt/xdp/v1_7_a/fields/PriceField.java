@@ -7,7 +7,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
- * The price
+ * The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

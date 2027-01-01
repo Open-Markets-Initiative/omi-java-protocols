@@ -20,7 +20,7 @@ public enum CounterpartyReasonType {
     /**
      * Primary_Market_Model_and_not_broadcast_to_the_Clearing_House
      */
-    PRIMARY_MARKET_MODELANDNOTBROADCASTTOTHE_CLEARING_HOUSE((short) 3),
+    PRIMARY_MARKET_MODEL_AND_NOT_BROADCAST_TO_THE_CLEARING_HOUSE((short) 3),
 
     /**
      * Public_Auctions_Market_VPU
@@ -30,7 +30,7 @@ public enum CounterpartyReasonType {
     /**
      * Non_clearable_instrument
      */
-    NONCLEARABLEINSTRUMENT((short) 5),
+    NON_CLEARABLE_INSTRUMENT((short) 5),
 
     /**
      * Firm_ID_Publication_RFQ

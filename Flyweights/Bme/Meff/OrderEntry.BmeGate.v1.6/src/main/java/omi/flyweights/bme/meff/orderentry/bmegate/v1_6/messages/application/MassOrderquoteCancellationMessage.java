@@ -106,6 +106,18 @@ public final class MassOrderquoteCancellationMessage extends Flyweight implement
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ACCOUNT_OFFSET);
+    }
+
+    /**
      * Underlying code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -114,6 +126,18 @@ public final class MassOrderquoteCancellationMessage extends Flyweight implement
      */
     public TextView securityGroup() {
         return securityGroupView.wrap(buffer, offset + SECURITY_GROUP_OFFSET);
+    }
+
+    /**
+     * Underlying code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securityGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SECURITY_GROUP_OFFSET) & 0xFFFFL);
     }
 
     /**

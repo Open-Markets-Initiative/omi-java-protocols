@@ -1,6 +1,7 @@
 package omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.dispatch;
 
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.messages.application.SecurityGroupStatusMessage;
+import omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.messages.application.SecurityMassStatusMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.messages.application.SecurityStatusMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.messages.application.SequenceResetMessage;
 import omi.flyweights.moex.spectra.futinfoincremental.simba.v9_9_0.messages.application.TradingSessionStatusMessage;
@@ -20,6 +21,8 @@ public final class PayloadDecoder {
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
 
     private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
+
+    private final SecurityMassStatusMessage securityMassStatusMessage = new SecurityMassStatusMessage();
 
     private final SecurityGroupStatusMessage securityGroupStatusMessage = new SecurityGroupStatusMessage();
 
@@ -51,6 +54,10 @@ public final class PayloadDecoder {
         if (templateId == 26L) {
             tradingSessionStatusMessage.wrap(buffer, offset, end);
             return tradingSessionStatusMessage;
+        }
+        if (templateId == 19L) {
+            securityMassStatusMessage.wrap(buffer, offset, end);
+            return securityMassStatusMessage;
         }
         if (templateId == 22L) {
             securityGroupStatusMessage.wrap(buffer, offset, end);

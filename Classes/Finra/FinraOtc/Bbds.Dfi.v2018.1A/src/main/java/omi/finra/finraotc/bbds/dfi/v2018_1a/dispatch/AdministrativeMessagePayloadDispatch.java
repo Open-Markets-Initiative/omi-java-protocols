@@ -1,13 +1,12 @@
 package omi.finra.finraotc.bbds.dfi.v2018_1a.dispatch;
 
 import java.util.Optional;
+import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.GeneralAdministrativeMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.TradingActionMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.types.Message;
 
 /**
  * Selects the message a Administrative Message Payload branch holds by its Administrative Message Type.
- *
- * <p>Messages it may select that this library does not decode: GeneralAdministrativeMessage.</p>
  */
 public final class AdministrativeMessagePayloadDispatch {
 
@@ -25,7 +24,9 @@ public final class AdministrativeMessagePayloadDispatch {
      */
     public static Optional<Message> decode(char administrativeMessageType, byte[] data, int offset, int end) {
         Message message;
-        if (administrativeMessageType == 'H') {
+        if (administrativeMessageType == 'A') {
+            message = new GeneralAdministrativeMessage();
+        } else if (administrativeMessageType == 'H') {
             message = new TradingActionMessage();
         } else {
             return Optional.empty();

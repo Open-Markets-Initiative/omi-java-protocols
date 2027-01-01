@@ -27,7 +27,7 @@ public enum OrdType {
     /**
      * Stop Limit
      */
-    STOP_LIMITT('4', "Stop Limit"),
+    STOP_LIMIT('4', "Stop Limit"),
 
     /**
      * Market With Leftover As Limit
@@ -72,7 +72,7 @@ public enum OrdType {
             case '1' -> Optional.of(MARKETWITH_PROTECTION);
             case '2' -> Optional.of(LIMIT);
             case '3' -> Optional.of(STOPWITH_PROTECTION);
-            case '4' -> Optional.of(STOP_LIMITT);
+            case '4' -> Optional.of(STOP_LIMIT);
             case 'K' -> Optional.of(MARKET_WITH_LEFTOVER_AS_LIMIT);
             default -> Optional.empty();
         };

@@ -15,7 +15,7 @@ public enum RecipientType {
     /**
      * RFQ_recipient__LP_
      */
-    RF_QRECIPIENT_LP((short) 2);
+    RFQ_RECIPIENT_LP((short) 2);
 
     private static final RecipientType[] BY_WIRE = new RecipientType[256];
 

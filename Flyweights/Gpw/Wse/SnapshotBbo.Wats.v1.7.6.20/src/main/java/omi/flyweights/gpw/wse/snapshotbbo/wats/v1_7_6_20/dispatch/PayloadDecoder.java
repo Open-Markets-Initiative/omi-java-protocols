@@ -21,6 +21,7 @@ import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.Ne
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.OrderCollars;
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.PositionReport;
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.PriceUpdate;
+import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.ProductSummary;
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.RealTimeIndex;
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.TestEvent;
 import omi.flyweights.gpw.wse.snapshotbbo.wats.v1_7_6_20.messages.application.TickTableEntry;
@@ -79,6 +80,8 @@ public final class PayloadDecoder {
     private final TradeCollars tradeCollars = new TradeCollars();
 
     private final InstrumentSummary instrumentSummary = new InstrumentSummary();
+
+    private final ProductSummary productSummary = new ProductSummary();
 
     private final PriceUpdate priceUpdate = new PriceUpdate();
 
@@ -194,6 +197,10 @@ public final class PayloadDecoder {
         if (messageType == 671L) {
             instrumentSummary.wrap(buffer, offset, end);
             return instrumentSummary;
+        }
+        if (messageType == 672L) {
+            productSummary.wrap(buffer, offset, end);
+            return productSummary;
         }
         if (messageType == 271L) {
             priceUpdate.wrap(buffer, offset, end);

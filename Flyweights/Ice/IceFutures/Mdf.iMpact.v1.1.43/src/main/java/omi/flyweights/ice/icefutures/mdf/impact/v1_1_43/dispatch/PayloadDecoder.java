@@ -9,19 +9,27 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.Del
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.DeletePriceLevelMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.EndOfDayMarketSummaryMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.FixingIndicativePriceMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.FixingLockdownMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.FixingTransitionMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.FragmentWrapperMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.IndexPricesMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.IntervalPriceLimitNotificationMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.InvestigatedTradeMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketEventMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketSnapshotMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketSnapshotOrderMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketSnapshotPriceLevelMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketStateChangeMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MarketStatisticsMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.MessageBundleMarker;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.NewExpiryMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.NewFuturesStrategyDefinitionMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.NewOptionsMarketDefinitionMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.NewOptionsStrategyDefinitionMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.OldStyleOptionsTradeAndMarketStatsMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.OpenInterestMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.OpenPriceMessage;
+import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.OptionOpenInterestMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.OptionSettlementPriceMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.PreOpenPriceIndicatorMessage;
 import omi.flyweights.ice.icefutures.mdf.impact.v1_1_43.messages.application.RfqMessage;
@@ -41,6 +49,8 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final MarketSnapshotMessage marketSnapshotMessage = new MarketSnapshotMessage();
+
     private final TradeMessage tradeMessage = new TradeMessage();
 
     private final SpotMarketTradeMessage spotMarketTradeMessage = new SpotMarketTradeMessage();
@@ -55,11 +65,15 @@ public final class PayloadDecoder {
 
     private final SystemTextMessage systemTextMessage = new SystemTextMessage();
 
+    private final OpenInterestMessage openInterestMessage = new OpenInterestMessage();
+
     private final OpenPriceMessage openPriceMessage = new OpenPriceMessage();
 
     private final ClosePriceMessage closePriceMessage = new ClosePriceMessage();
 
     private final SettlementPriceMessage settlementPriceMessage = new SettlementPriceMessage();
+
+    private final IndexPricesMessage indexPricesMessage = new IndexPricesMessage();
 
     private final EndOfDayMarketSummaryMessage endOfDayMarketSummaryMessage = new EndOfDayMarketSummaryMessage();
 
@@ -71,7 +85,11 @@ public final class PayloadDecoder {
 
     private final IntervalPriceLimitNotificationMessage intervalPriceLimitNotificationMessage = new IntervalPriceLimitNotificationMessage();
 
+    private final NewFuturesStrategyDefinitionMessage newFuturesStrategyDefinitionMessage = new NewFuturesStrategyDefinitionMessage();
+
     private final NewExpiryMessage newExpiryMessage = new NewExpiryMessage();
+
+    private final FragmentWrapperMessage fragmentWrapperMessage = new FragmentWrapperMessage();
 
     private final MarketSnapshotOrderMessage marketSnapshotOrderMessage = new MarketSnapshotOrderMessage();
 
@@ -83,6 +101,8 @@ public final class PayloadDecoder {
 
     private final FixingTransitionMessage fixingTransitionMessage = new FixingTransitionMessage();
 
+    private final FixingLockdownMessage fixingLockdownMessage = new FixingLockdownMessage();
+
     private final FixingIndicativePriceMessage fixingIndicativePriceMessage = new FixingIndicativePriceMessage();
 
     private final MarketSnapshotPriceLevelMessage marketSnapshotPriceLevelMessage = new MarketSnapshotPriceLevelMessage();
@@ -93,9 +113,13 @@ public final class PayloadDecoder {
 
     private final DeletePriceLevelMessage deletePriceLevelMessage = new DeletePriceLevelMessage();
 
+    private final NewOptionsStrategyDefinitionMessage newOptionsStrategyDefinitionMessage = new NewOptionsStrategyDefinitionMessage();
+
     private final NewOptionsMarketDefinitionMessage newOptionsMarketDefinitionMessage = new NewOptionsMarketDefinitionMessage();
 
     private final RfqMessage rfqMessage = new RfqMessage();
+
+    private final OptionOpenInterestMessage optionOpenInterestMessage = new OptionOpenInterestMessage();
 
     private final OptionSettlementPriceMessage optionSettlementPriceMessage = new OptionSettlementPriceMessage();
 
@@ -119,6 +143,9 @@ public final class PayloadDecoder {
      */
     public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
         switch (messageType) {
+            case 'C':
+                marketSnapshotMessage.wrap(buffer, offset, end);
+                return marketSnapshotMessage;
             case 'G':
                 tradeMessage.wrap(buffer, offset, end);
                 return tradeMessage;
@@ -140,6 +167,9 @@ public final class PayloadDecoder {
             case 'L':
                 systemTextMessage.wrap(buffer, offset, end);
                 return systemTextMessage;
+            case 'M':
+                openInterestMessage.wrap(buffer, offset, end);
+                return openInterestMessage;
             case 'N':
                 openPriceMessage.wrap(buffer, offset, end);
                 return openPriceMessage;
@@ -149,6 +179,9 @@ public final class PayloadDecoder {
             case 'O':
                 settlementPriceMessage.wrap(buffer, offset, end);
                 return settlementPriceMessage;
+            case 'z':
+                indexPricesMessage.wrap(buffer, offset, end);
+                return indexPricesMessage;
             case 'u':
                 endOfDayMarketSummaryMessage.wrap(buffer, offset, end);
                 return endOfDayMarketSummaryMessage;
@@ -164,9 +197,15 @@ public final class PayloadDecoder {
             case 'V':
                 intervalPriceLimitNotificationMessage.wrap(buffer, offset, end);
                 return intervalPriceLimitNotificationMessage;
+            case '9':
+                newFuturesStrategyDefinitionMessage.wrap(buffer, offset, end);
+                return newFuturesStrategyDefinitionMessage;
             case 'R':
                 newExpiryMessage.wrap(buffer, offset, end);
                 return newExpiryMessage;
+            case 'Z':
+                fragmentWrapperMessage.wrap(buffer, offset, end);
+                return fragmentWrapperMessage;
             case 'D':
                 marketSnapshotOrderMessage.wrap(buffer, offset, end);
                 return marketSnapshotOrderMessage;
@@ -182,6 +221,9 @@ public final class PayloadDecoder {
             case '3':
                 fixingTransitionMessage.wrap(buffer, offset, end);
                 return fixingTransitionMessage;
+            case '4':
+                fixingLockdownMessage.wrap(buffer, offset, end);
+                return fixingLockdownMessage;
             case '0':
                 fixingIndicativePriceMessage.wrap(buffer, offset, end);
                 return fixingIndicativePriceMessage;
@@ -197,12 +239,18 @@ public final class PayloadDecoder {
             case 'r':
                 deletePriceLevelMessage.wrap(buffer, offset, end);
                 return deletePriceLevelMessage;
+            case 'U':
+                newOptionsStrategyDefinitionMessage.wrap(buffer, offset, end);
+                return newOptionsStrategyDefinitionMessage;
             case 'l':
                 newOptionsMarketDefinitionMessage.wrap(buffer, offset, end);
                 return newOptionsMarketDefinitionMessage;
             case 'k':
                 rfqMessage.wrap(buffer, offset, end);
                 return rfqMessage;
+            case 'v':
+                optionOpenInterestMessage.wrap(buffer, offset, end);
+                return optionOpenInterestMessage;
             case 'w':
                 optionSettlementPriceMessage.wrap(buffer, offset, end);
                 return optionSettlementPriceMessage;

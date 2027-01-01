@@ -3,7 +3,7 @@ package omi.cboe.bxeequities.multicastdepthofbook.pitch.v6_24.enums;
 import java.util.Optional;
 
 /**
- * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+ * ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
@@ -25,9 +25,9 @@ public enum CboeTradeTimingIndicator {
     THE_TRADE_WAS_REPORTED_TO_CBOE_LATE_AND_OUT_OF_THE_MAIN_SESSION('3', "The Trade Was Reported To Cboe Late And Out Of The Main Session"),
 
     /**
-     * Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility
+     * Otherwise
      */
-    OTHERWISE_NOTE_2_AND_3_ARE_NOT_VALID_VALUES_ON_THE_TRADE_REPORTING_FACILITY('-', "Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility");
+    OTHERWISE('-', "Otherwise");
 
     private final char wire;
 
@@ -67,7 +67,7 @@ public enum CboeTradeTimingIndicator {
             case '1' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_CBOE_LATE);
             case '2' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_CBOE_OUT_OF_THE_MAIN_SESSION);
             case '3' -> Optional.of(THE_TRADE_WAS_REPORTED_TO_CBOE_LATE_AND_OUT_OF_THE_MAIN_SESSION);
-            case '-' -> Optional.of(OTHERWISE_NOTE_2_AND_3_ARE_NOT_VALID_VALUES_ON_THE_TRADE_REPORTING_FACILITY);
+            case '-' -> Optional.of(OTHERWISE);
             default -> Optional.empty();
         };
     }

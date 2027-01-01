@@ -10,7 +10,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.MarketIdField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SourceTimeNsField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolIndexField;
-import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumField;
+import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.SymbolSeqNumberField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.fields.TradeSessionField;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Field;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.Message;
@@ -19,7 +19,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 /**
  * Represents the ConsolidatedTradingSessionChangeMessage message from the Bqt protocol.
  *
- * <p>This message is sent on both the BBO feed and the Trades feed from the Arca market only.</p>
+ * <p>This message is sent on both the BBO feed and the Trades feed.</p>
  */
 public final class ConsolidatedTradingSessionChangeMessage implements Message {
 
@@ -51,10 +51,10 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      */
-    private final SymbolSeqNumField symbolSeqNum = new SymbolSeqNumField();
+    private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
-     * A trading session value
+     * A Trading Session can be a combination of the three-bit values
      */
     private final TradeSessionField tradeSession = new TradeSessionField();
 
@@ -66,7 +66,7 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNum, tradeSession, marketId);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, symbolSeqNumber, tradeSession, marketId);
 
     private byte[] buffer;
 
@@ -102,14 +102,14 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
     /**
      * The unique ID of this message in the sequence of messages published for this specific symbol.
      *
-     * @return the SymbolSeqNum field
+     * @return the SymbolSeqNumber field
      */
-    public SymbolSeqNumField symbolSeqNum() {
-        return symbolSeqNum;
+    public SymbolSeqNumberField symbolSeqNumber() {
+        return symbolSeqNumber;
     }
 
     /**
-     * A trading session value
+     * A Trading Session can be a combination of the three-bit values
      *
      * @return the TradeSession field
      */
@@ -185,10 +185,10 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!symbolSeqNum.parse(data, cursor)) {
+        if (!symbolSeqNumber.parse(data, cursor)) {
             return false;
         }
-        cursor += SymbolSeqNumField.BYTE_LENGTH;
+        cursor += SymbolSeqNumberField.BYTE_LENGTH;
         if (!tradeSession.parse(data, cursor)) {
             return false;
         }
@@ -203,7 +203,7 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = symbolSeqNum.encode(data, cursor);
+        cursor = symbolSeqNumber.encode(data, cursor);
         cursor = tradeSession.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
         return cursor;
@@ -289,7 +289,7 @@ public final class ConsolidatedTradingSessionChangeMessage implements Message {
             case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SymbolIndex" -> Optional.of(symbolIndex);
-            case "SymbolSeqNum" -> Optional.of(symbolSeqNum);
+            case "SymbolSeqNumber" -> Optional.of(symbolSeqNumber);
             case "TradeSession" -> Optional.of(tradeSession);
             case "MarketId" -> Optional.of(marketId);
             default -> Optional.empty();

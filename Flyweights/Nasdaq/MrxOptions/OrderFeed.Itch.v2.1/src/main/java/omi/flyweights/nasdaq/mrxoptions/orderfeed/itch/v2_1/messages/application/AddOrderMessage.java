@@ -371,6 +371,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Attributable Order may provide Firm ID to disseminate with order; Spaces when not set
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ownerIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OWNER_ID_OFFSET);
+    }
+
+    /**
      * Attributable Order may provide Give-up to disseminate with order; Spaces when not set
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -382,6 +394,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Attributable Order may provide Give-up to disseminate with order; Spaces when not set
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long giveupRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + GIVEUP_OFFSET);
+    }
+
+    /**
      * Attributable Order may provide CMTA to disseminate with order; Spaces when not set
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -390,6 +414,18 @@ public final class AddOrderMessage extends Flyweight implements Message {
      */
     public TextView cmta() {
         return cmtaView.wrap(buffer, offset + CMTA_OFFSET);
+    }
+
+    /**
+     * Attributable Order may provide CMTA to disseminate with order; Spaces when not set
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cmtaRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CMTA_OFFSET);
     }
 
     @Override

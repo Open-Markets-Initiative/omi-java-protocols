@@ -1,6 +1,16 @@
 package omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.dispatch;
 
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.AddOrderMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.BrokenTradeMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.LongFormAddOrderMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.LongFormOrderCancelMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.LongFormOrderExecutionMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.LongFormTradeMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.OrderCancelMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.OrderExecutionMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.StockStatusMessage;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.SystemEventMessage;
+import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.messages.application.TradeMessage;
 import omi.flyweights.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1_1_3_5.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -12,7 +22,27 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final LongFormAddOrderMessage longFormAddOrderMessage = new LongFormAddOrderMessage();
+
+    private final OrderExecutionMessage orderExecutionMessage = new OrderExecutionMessage();
+
+    private final LongFormOrderExecutionMessage longFormOrderExecutionMessage = new LongFormOrderExecutionMessage();
+
+    private final OrderCancelMessage orderCancelMessage = new OrderCancelMessage();
+
+    private final LongFormOrderCancelMessage longFormOrderCancelMessage = new LongFormOrderCancelMessage();
+
+    private final TradeMessage tradeMessage = new TradeMessage();
+
+    private final LongFormTradeMessage longFormTradeMessage = new LongFormTradeMessage();
+
+    private final BrokenTradeMessage brokenTradeMessage = new BrokenTradeMessage();
+
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final StockStatusMessage stockStatusMessage = new StockStatusMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -32,9 +62,39 @@ public final class PayloadDecoder {
      */
     public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
         switch (messageType) {
+            case 'A':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'a':
+                longFormAddOrderMessage.wrap(buffer, offset, end);
+                return longFormAddOrderMessage;
+            case 'E':
+                orderExecutionMessage.wrap(buffer, offset, end);
+                return orderExecutionMessage;
+            case 'e':
+                longFormOrderExecutionMessage.wrap(buffer, offset, end);
+                return longFormOrderExecutionMessage;
+            case 'X':
+                orderCancelMessage.wrap(buffer, offset, end);
+                return orderCancelMessage;
+            case 'x':
+                longFormOrderCancelMessage.wrap(buffer, offset, end);
+                return longFormOrderCancelMessage;
+            case 'P':
+                tradeMessage.wrap(buffer, offset, end);
+                return tradeMessage;
+            case 'p':
+                longFormTradeMessage.wrap(buffer, offset, end);
+                return longFormTradeMessage;
+            case 'B':
+                brokenTradeMessage.wrap(buffer, offset, end);
+                return brokenTradeMessage;
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'H':
+                stockStatusMessage.wrap(buffer, offset, end);
+                return stockStatusMessage;
             default:
                 return null;
         }

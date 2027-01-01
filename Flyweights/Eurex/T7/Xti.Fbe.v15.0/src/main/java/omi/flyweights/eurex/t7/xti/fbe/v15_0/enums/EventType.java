@@ -70,7 +70,7 @@ public enum EventType {
     /**
      * End of Restatement
      */
-    ENDOF_RESTATEMENT((short) 114),
+    END_OF_RESTATEMENT((short) 114),
 
     /**
      * Instrument state Suspend
@@ -85,17 +85,17 @@ public enum EventType {
     /**
      * Knocked-out
      */
-    KNOCKEDOUT((short) 118),
+    KNOCKED_OUT((short) 118),
 
     /**
      * Knocked-out revoked
      */
-    KNOCKEDOUTREVOKED((short) 119),
+    KNOCKED_OUT_REVOKED((short) 119),
 
     /**
      * Knocked-out and suspended
      */
-    KNOCKEDOUTANDSUSPENDED((short) 120),
+    KNOCKED_OUT_AND_SUSPENDED((short) 120),
 
     /**
      * No Value

@@ -406,6 +406,18 @@ public final class SingleInstrumentDefinitionSnapshotV2Message extends Flyweight
     }
 
     /**
+     * Instrument product
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productRaw() {
+        return Codec.getLongBE(buffer, offset + PRODUCT_OFFSET);
+    }
+
+    /**
      * Instrument text description
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -482,6 +494,18 @@ public final class SingleInstrumentDefinitionSnapshotV2Message extends Flyweight
     }
 
     /**
+     * ISO 10962 instrument 6-character classification code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiCodeRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_CODE_OFFSET);
+    }
+
+    /**
      * ISO 4217 instrument currency code. For instance "USD"
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -490,6 +514,18 @@ public final class SingleInstrumentDefinitionSnapshotV2Message extends Flyweight
      */
     public TextView currency() {
         return currencyView.wrap(buffer, offset + CURRENCY_OFFSET);
+    }
+
+    /**
+     * ISO 4217 instrument currency code. For instance "USD"
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_OFFSET);
     }
 
     /**

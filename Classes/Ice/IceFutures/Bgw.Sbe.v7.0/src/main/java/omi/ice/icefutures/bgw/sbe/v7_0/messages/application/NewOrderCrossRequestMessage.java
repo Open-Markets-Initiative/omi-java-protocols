@@ -23,8 +23,8 @@ import omi.ice.icefutures.bgw.sbe.v7_0.fields.TimeInForceField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TradeTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactDetailsField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.TransactTimeField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.NewOrderCrossRequestMessageNoLegsGroups;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.NewOrderCrossRequestMessageNoSidesGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.CrossLegsGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.CrossSidesGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -134,12 +134,12 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * noSides Block
      */
-    private final NewOrderCrossRequestMessageNoSidesGroups newOrderCrossRequestMessageNoSidesGroups = new NewOrderCrossRequestMessageNoSidesGroups();
+    private final CrossSidesGroups crossSidesGroups = new CrossSidesGroups();
 
     /**
      * noLegs Block
      */
-    private final NewOrderCrossRequestMessageNoLegsGroups newOrderCrossRequestMessageNoLegsGroups = new NewOrderCrossRequestMessageNoLegsGroups();
+    private final CrossLegsGroups crossLegsGroups = new CrossLegsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -306,19 +306,19 @@ public final class NewOrderCrossRequestMessage implements Message {
     /**
      * noSides Block
      *
-     * @return the NewOrderCrossRequestMessageNoSidesGroups record
+     * @return the CrossSidesGroups record
      */
-    public NewOrderCrossRequestMessageNoSidesGroups newOrderCrossRequestMessageNoSidesGroups() {
-        return newOrderCrossRequestMessageNoSidesGroups;
+    public CrossSidesGroups crossSidesGroups() {
+        return crossSidesGroups;
     }
 
     /**
      * noLegs Block
      *
-     * @return the NewOrderCrossRequestMessageNoLegsGroups record
+     * @return the CrossLegsGroups record
      */
-    public NewOrderCrossRequestMessageNoLegsGroups newOrderCrossRequestMessageNoLegsGroups() {
-        return newOrderCrossRequestMessageNoLegsGroups;
+    public CrossLegsGroups crossLegsGroups() {
+        return crossLegsGroups;
     }
 
     @Override
@@ -328,7 +328,7 @@ public final class NewOrderCrossRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + newOrderCrossRequestMessageNoSidesGroups.byteLength() - NewOrderCrossRequestMessageNoSidesGroups.MINIMUM_BYTE_LENGTH + newOrderCrossRequestMessageNoLegsGroups.byteLength() - NewOrderCrossRequestMessageNoLegsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + crossSidesGroups.byteLength() - CrossSidesGroups.MINIMUM_BYTE_LENGTH + crossLegsGroups.byteLength() - CrossLegsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -436,17 +436,17 @@ public final class NewOrderCrossRequestMessage implements Message {
             return false;
         }
         cursor += TransactTimeField.BYTE_LENGTH;
-        if (!newOrderCrossRequestMessageNoSidesGroups.parseFrom(data, cursor, end - 4)) {
+        if (!crossSidesGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += newOrderCrossRequestMessageNoSidesGroups.byteLength();
+        cursor += crossSidesGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!newOrderCrossRequestMessageNoLegsGroups.parseFrom(data, cursor, end)) {
+        if (!crossLegsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += newOrderCrossRequestMessageNoLegsGroups.byteLength();
+        cursor += crossLegsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -472,8 +472,8 @@ public final class NewOrderCrossRequestMessage implements Message {
         cursor = timeInForce.encode(data, cursor);
         cursor = transactDetails.encode(data, cursor);
         cursor = transactTime.encode(data, cursor);
-        cursor = newOrderCrossRequestMessageNoSidesGroups.encode(data, cursor);
-        cursor = newOrderCrossRequestMessageNoLegsGroups.encode(data, cursor);
+        cursor = crossSidesGroups.encode(data, cursor);
+        cursor = crossLegsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -489,8 +489,8 @@ public final class NewOrderCrossRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        newOrderCrossRequestMessageNoSidesGroups.clear();
-        newOrderCrossRequestMessageNoLegsGroups.clear();
+        crossSidesGroups.clear();
+        crossLegsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -510,10 +510,10 @@ public final class NewOrderCrossRequestMessage implements Message {
                 return false;
             }
         }
-        if (!newOrderCrossRequestMessageNoSidesGroups.isRecognized()) {
+        if (!crossSidesGroups.isRecognized()) {
             return false;
         }
-        return newOrderCrossRequestMessageNoLegsGroups.isRecognized();
+        return crossLegsGroups.isRecognized();
     }
 
     @Override
@@ -526,10 +526,10 @@ public final class NewOrderCrossRequestMessage implements Message {
                 return false;
             }
         }
-        if (!newOrderCrossRequestMessageNoSidesGroups.isValid()) {
+        if (!crossSidesGroups.isValid()) {
             return false;
         }
-        if (!newOrderCrossRequestMessageNoLegsGroups.isValid()) {
+        if (!crossLegsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -606,11 +606,11 @@ public final class NewOrderCrossRequestMessage implements Message {
         if (!transactTime.isDecoded()) {
             return Optional.of(transactTime);
         }
-        if (!newOrderCrossRequestMessageNoSidesGroups.isDecoded()) {
-            return newOrderCrossRequestMessageNoSidesGroups.failedAt();
+        if (!crossSidesGroups.isDecoded()) {
+            return crossSidesGroups.failedAt();
         }
-        if (!newOrderCrossRequestMessageNoLegsGroups.isDecoded()) {
-            return newOrderCrossRequestMessageNoLegsGroups.failedAt();
+        if (!crossLegsGroups.isDecoded()) {
+            return crossLegsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -655,8 +655,8 @@ public final class NewOrderCrossRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(newOrderCrossRequestMessageNoSidesGroups.diffFields(message.newOrderCrossRequestMessageNoSidesGroups));
-        changed.addAll(newOrderCrossRequestMessageNoLegsGroups.diffFields(message.newOrderCrossRequestMessageNoLegsGroups));
+        changed.addAll(crossSidesGroups.diffFields(message.crossSidesGroups));
+        changed.addAll(crossLegsGroups.diffFields(message.crossLegsGroups));
         return changed;
     }
 
@@ -691,9 +691,9 @@ public final class NewOrderCrossRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            newOrderCrossRequestMessageNoSidesGroups.toFormattedString(builder, options);
+            crossSidesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            newOrderCrossRequestMessageNoLegsGroups.toFormattedString(builder, options);
+            crossLegsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -705,8 +705,8 @@ public final class NewOrderCrossRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        newOrderCrossRequestMessageNoSidesGroups.toFormattedString(builder, nested);
-        newOrderCrossRequestMessageNoLegsGroups.toFormattedString(builder, nested);
+        crossSidesGroups.toFormattedString(builder, nested);
+        crossLegsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -722,11 +722,11 @@ public final class NewOrderCrossRequestMessage implements Message {
         if (!(other instanceof NewOrderCrossRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && newOrderCrossRequestMessageNoSidesGroups.equals(message.newOrderCrossRequestMessageNoSidesGroups) && newOrderCrossRequestMessageNoLegsGroups.equals(message.newOrderCrossRequestMessageNoLegsGroups);
+        return fields.equals(message.fields) && crossSidesGroups.equals(message.crossSidesGroups) && crossLegsGroups.equals(message.crossLegsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, newOrderCrossRequestMessageNoSidesGroups, newOrderCrossRequestMessageNoLegsGroups);
+        return Objects.hash(fields, crossSidesGroups, crossLegsGroups);
     }
 }

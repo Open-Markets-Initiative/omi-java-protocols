@@ -15,44 +15,19 @@ public enum MarketId {
     NYSE_GROUP_BQT(0, "NYSE Group (BQT)"),
 
     /**
-     * NYSE Cash
+     * NYSE
      */
-    NYSE_CASH(1, "NYSE Cash"),
+    NYSE(1, "NYSE"),
 
     /**
-     * NYSE Arca Cash
+     * NYSE Arca
      */
-    NYSE_ARCA_CASH(3, "NYSE Arca Cash"),
+    NYSE_ARCA(3, "NYSE Arca"),
 
     /**
-     * NYSE Arca Options
+     * NYSE MKT
      */
-    NYSE_ARCA_OPTIONS(4, "NYSE Arca Options"),
-
-    /**
-     * NYSE Bonds
-     */
-    NYSE_BONDS(5, "NYSE Bonds"),
-
-    /**
-     * Global OTC
-     */
-    GLOBAL_OTC(6, "Global OTC"),
-
-    /**
-     * NYSE Amex Options
-     */
-    NYSE_AMEX_OPTIONS(8, "NYSE Amex Options"),
-
-    /**
-     * NYSE American Equities
-     */
-    NYSE_AMERICAN_EQUITIES(9, "NYSE American Equities"),
-
-    /**
-     * NYSE National Equities
-     */
-    NYSE_NATIONAL_EQUITIES(10, "NYSE National Equities");
+    NYSE_MKT(9, "NYSE MKT");
 
     private final int wire;
 
@@ -90,14 +65,9 @@ public enum MarketId {
     public static Optional<MarketId> fromWire(int wire) {
         return switch (wire) {
             case 0 -> Optional.of(NYSE_GROUP_BQT);
-            case 1 -> Optional.of(NYSE_CASH);
-            case 3 -> Optional.of(NYSE_ARCA_CASH);
-            case 4 -> Optional.of(NYSE_ARCA_OPTIONS);
-            case 5 -> Optional.of(NYSE_BONDS);
-            case 6 -> Optional.of(GLOBAL_OTC);
-            case 8 -> Optional.of(NYSE_AMEX_OPTIONS);
-            case 9 -> Optional.of(NYSE_AMERICAN_EQUITIES);
-            case 10 -> Optional.of(NYSE_NATIONAL_EQUITIES);
+            case 1 -> Optional.of(NYSE);
+            case 3 -> Optional.of(NYSE_ARCA);
+            case 9 -> Optional.of(NYSE_MKT);
             default -> Optional.empty();
         };
     }

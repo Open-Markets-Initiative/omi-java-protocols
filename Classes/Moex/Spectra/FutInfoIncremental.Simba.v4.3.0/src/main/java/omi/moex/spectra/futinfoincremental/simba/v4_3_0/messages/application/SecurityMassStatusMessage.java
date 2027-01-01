@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import omi.moex.spectra.futinfoincremental.simba.v4_3_0.structs.SecurityMassStatusMessageNoRelatedSymGroups;
+import omi.moex.spectra.futinfoincremental.simba.v4_3_0.structs.RelatedSymGroups;
 import omi.moex.spectra.futinfoincremental.simba.v4_3_0.types.Field;
 import omi.moex.spectra.futinfoincremental.simba.v4_3_0.types.Message;
 import omi.moex.spectra.futinfoincremental.simba.v4_3_0.types.PrintOptions;
@@ -31,7 +31,7 @@ public final class SecurityMassStatusMessage implements Message {
     /**
      * NoRelatedSym Block
      */
-    private final SecurityMassStatusMessageNoRelatedSymGroups securityMassStatusMessageNoRelatedSymGroups = new SecurityMassStatusMessageNoRelatedSymGroups();
+    private final RelatedSymGroups relatedSymGroups = new RelatedSymGroups();
 
     /**
      * This message's fields, in wire order.
@@ -45,10 +45,10 @@ public final class SecurityMassStatusMessage implements Message {
     /**
      * NoRelatedSym Block
      *
-     * @return the SecurityMassStatusMessageNoRelatedSymGroups record
+     * @return the RelatedSymGroups record
      */
-    public SecurityMassStatusMessageNoRelatedSymGroups securityMassStatusMessageNoRelatedSymGroups() {
-        return securityMassStatusMessageNoRelatedSymGroups;
+    public RelatedSymGroups relatedSymGroups() {
+        return relatedSymGroups;
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class SecurityMassStatusMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + securityMassStatusMessageNoRelatedSymGroups.byteLength() - SecurityMassStatusMessageNoRelatedSymGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + relatedSymGroups.byteLength() - RelatedSymGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -98,10 +98,10 @@ public final class SecurityMassStatusMessage implements Message {
         }
 
         int cursor = offset;
-        if (!securityMassStatusMessageNoRelatedSymGroups.parseFrom(data, cursor, end)) {
+        if (!relatedSymGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += securityMassStatusMessageNoRelatedSymGroups.byteLength();
+        cursor += relatedSymGroups.byteLength();
 
         return cursor <= end;
     }
@@ -110,7 +110,7 @@ public final class SecurityMassStatusMessage implements Message {
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, byteLength(), data.length);
         int cursor = offset;
-        cursor = securityMassStatusMessageNoRelatedSymGroups.encode(data, cursor);
+        cursor = relatedSymGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -126,7 +126,7 @@ public final class SecurityMassStatusMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        securityMassStatusMessageNoRelatedSymGroups.clear();
+        relatedSymGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -146,7 +146,7 @@ public final class SecurityMassStatusMessage implements Message {
                 return false;
             }
         }
-        return securityMassStatusMessageNoRelatedSymGroups.isRecognized();
+        return relatedSymGroups.isRecognized();
     }
 
     @Override
@@ -159,7 +159,7 @@ public final class SecurityMassStatusMessage implements Message {
                 return false;
             }
         }
-        if (!securityMassStatusMessageNoRelatedSymGroups.isValid()) {
+        if (!relatedSymGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -185,8 +185,8 @@ public final class SecurityMassStatusMessage implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        if (!securityMassStatusMessageNoRelatedSymGroups.isDecoded()) {
-            return securityMassStatusMessageNoRelatedSymGroups.failedAt();
+        if (!relatedSymGroups.isDecoded()) {
+            return relatedSymGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -212,7 +212,7 @@ public final class SecurityMassStatusMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(securityMassStatusMessageNoRelatedSymGroups.diffFields(message.securityMassStatusMessageNoRelatedSymGroups));
+        changed.addAll(relatedSymGroups.diffFields(message.relatedSymGroups));
         return changed;
     }
 
@@ -247,7 +247,7 @@ public final class SecurityMassStatusMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            securityMassStatusMessageNoRelatedSymGroups.toFormattedString(builder, options);
+            relatedSymGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -259,7 +259,7 @@ public final class SecurityMassStatusMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        securityMassStatusMessageNoRelatedSymGroups.toFormattedString(builder, nested);
+        relatedSymGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -275,11 +275,11 @@ public final class SecurityMassStatusMessage implements Message {
         if (!(other instanceof SecurityMassStatusMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && securityMassStatusMessageNoRelatedSymGroups.equals(message.securityMassStatusMessageNoRelatedSymGroups);
+        return fields.equals(message.fields) && relatedSymGroups.equals(message.relatedSymGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, securityMassStatusMessageNoRelatedSymGroups);
+        return Objects.hash(fields, relatedSymGroups);
     }
 }

@@ -36,7 +36,7 @@ public final class BestOfferAppendage implements GroupEntry {
     private final BestOfferParticipantIdField bestOfferParticipantId = new BestOfferParticipantIdField();
 
     /**
-     * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+     * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
      */
     private final BestOfferDenominatorCodeField bestOfferDenominatorCode = new BestOfferDenominatorCodeField();
 
@@ -69,7 +69,7 @@ public final class BestOfferAppendage implements GroupEntry {
     }
 
     /**
-     * The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
+     * The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.
      *
      * @return the BestOfferDenominatorCode field
      */

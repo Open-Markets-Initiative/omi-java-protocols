@@ -30,27 +30,27 @@ public enum StatusReason {
     /**
      * KnockIn_by_Issuer
      */
-    KNOCK_INBY_ISSUER((short) 11),
+    KNOCK_IN_BY_ISSUER((short) 11),
 
     /**
      * KnockOut_by_Exchange
      */
-    KNOCK_OUTBY_EXCHANGE((short) 12),
+    KNOCK_OUT_BY_EXCHANGE((short) 12),
 
     /**
      * KnockOut_by_Issuer
      */
-    KNOCK_OUTBY_ISSUER((short) 13),
+    KNOCK_OUT_BY_ISSUER((short) 13),
 
     /**
      * Action_by_Market_Operations
      */
-    ACTIONBY_MARKET_OPERATIONS((short) 15),
+    ACTION_BY_MARKET_OPERATIONS((short) 15),
 
     /**
      * Waiting_for_Tradable_State
      */
-    WAITINGFOR_TRADABLE_STATE((short) 16),
+    WAITING_FOR_TRADABLE_STATE((short) 16),
 
     /**
      * New_Listing
@@ -60,12 +60,12 @@ public enum StatusReason {
     /**
      * Due_to_Underlying
      */
-    DUETO_UNDERLYING((short) 21),
+    DUE_TO_UNDERLYING((short) 21),
 
     /**
      * Outside_of_LP_quotes
      */
-    OUTSIDEOF_L_PQUOTES((short) 22),
+    OUTSIDE_OF_LP_QUOTES((short) 22),
 
     /**
      * Technical
@@ -75,12 +75,12 @@ public enum StatusReason {
     /**
      * Due_to_Leg
      */
-    DUETO_LEG((short) 24),
+    DUE_TO_LEG((short) 24),
 
     /**
      * Due_to_Main_Market
      */
-    DUETO_MAIN_MARKET((short) 25),
+    DUE_TO_MAIN_MARKET((short) 25),
 
     /**
      * statusReason

@@ -82,9 +82,9 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
     public static final int MARKET_ID_OF_OPEN_PRICE_OFFSET = 32;
 
     /**
-     * Where {@link #numberOfClosePrices()} starts, from the message's start.
+     * Where {@link #numClosePrices()} starts, from the message's start.
      */
-    public static final int NUMBER_OF_CLOSE_PRICES_OFFSET = 34;
+    public static final int NUM_CLOSE_PRICES_OFFSET = 34;
 
     /**
      * Where {@link #closePrice()} starts, from the message's start.
@@ -105,13 +105,13 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
     }
 
     /**
-     * Gets the message's length: its fixed members and as many Close Price entries as {@link #numberOfClosePrices()} counts.
+     * Gets the message's length: its fixed members and as many Close Price entries as {@link #numClosePrices()} counts.
      *
      * @return its length in bytes, or {@link Integer#MAX_VALUE} when the count reaches past what an array holds
      */
     @Override
     public int byteLength() {
-        long length = CLOSE_PRICE_OFFSET + (long) numberOfClosePrices() * ClosePriceEntry.BYTE_LENGTH;
+        long length = CLOSE_PRICE_OFFSET + (long) numClosePrices() * ClosePriceEntry.BYTE_LENGTH;
         return length > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) length;
     }
 
@@ -242,8 +242,8 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
      *
      * @return the value
      */
-    public short numberOfClosePrices() {
-        return (short) (buffer.getByte(offset + NUMBER_OF_CLOSE_PRICES_OFFSET) & 0xFF);
+    public short numClosePrices() {
+        return (short) (buffer.getByte(offset + NUM_CLOSE_PRICES_OFFSET) & 0xFF);
     }
 
     /**
@@ -251,10 +251,10 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
      *
      * <p>The list is rewrapped at every call and is valid as long as this flyweight.</p>
      *
-     * @return the entries, as many as {@link #numberOfClosePrices()} counts
+     * @return the entries, as many as {@link #numClosePrices()} counts
      */
     public ClosePriceList closePrice() {
-        return closePriceList.wrap(buffer, offset + CLOSE_PRICE_OFFSET, (int) numberOfClosePrices());
+        return closePriceList.wrap(buffer, offset + CLOSE_PRICE_OFFSET, (int) numClosePrices());
     }
 
     @Override
@@ -288,7 +288,7 @@ public final class ConsolidatedStockSummaryMessage extends Flyweight implements 
         else {
             builder.append(", marketIdOfOpenPrice=").append(marketIdOfOpenPrice.name());
         }
-        builder.append(", numberOfClosePrices=").append(numberOfClosePrices());
+        builder.append(", numClosePrices=").append(numClosePrices());
         builder.append(", closePrice=[");
         ClosePriceList entries = closePrice();
         for (int index = 0; index < entries.count(); index++) {

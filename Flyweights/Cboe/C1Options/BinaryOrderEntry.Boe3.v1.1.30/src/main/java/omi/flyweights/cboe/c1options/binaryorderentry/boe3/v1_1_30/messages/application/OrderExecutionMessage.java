@@ -334,6 +334,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Internally matched simple executions will identify the OCC clearing number of the contra on the execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Side
      *
      * @return the value, or null when the protocol declares none for {@link #sideRaw()}
@@ -363,6 +375,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Entire Cboe format symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * Only present on local book trades, not present on routed trades
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -374,6 +398,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Only present on local book trades, not present on routed trades
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraTraderRaw() {
+        return (Codec.getIntBE(buffer, offset + CONTRA_TRADER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * EFID that will clear the trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -382,6 +418,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
      */
     public TextView clearingFirm() {
         return clearingFirmView.wrap(buffer, offset + CLEARING_FIRM_OFFSET);
+    }
+
+    /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -405,6 +453,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Indicates fee associated with an execution
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * MarketingFeeCode
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -416,6 +476,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
     }
 
     /**
+     * MarketingFeeCode
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long marketingFeeCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + MARKETING_FEE_CODE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Used to optionally convey the routing firm of the order
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -424,6 +496,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
      */
     public TextView routingFirmId() {
         return routingFirmIdView.wrap(buffer, offset + ROUTING_FIRM_ID_OFFSET);
+    }
+
+    /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -543,6 +627,18 @@ public final class OrderExecutionMessage extends Flyweight implements Message {
      */
     public TextView floorTraderAcronym() {
         return floorTraderAcronymView.wrap(buffer, offset + FLOOR_TRADER_ACRONYM_OFFSET);
+    }
+
+    /**
+     * Floor Acronym of member submitting trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long floorTraderAcronymRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + FLOOR_TRADER_ACRONYM_OFFSET);
     }
 
     /**

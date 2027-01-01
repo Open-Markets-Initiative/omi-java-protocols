@@ -214,7 +214,7 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
      * @return the value
      */
     public int reserved() {
-        return (int) Codec.getUnsignedBE(buffer, offset + RESERVED_OFFSET, 3);
+        return (int) Codec.getUnsigned3BE(buffer, offset + RESERVED_OFFSET);
     }
 
     @Override

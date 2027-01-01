@@ -231,10 +231,6 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
 
     private final TextView priceCurrencyView = new TextView(3, (byte) ' ', false, true);
 
-    private final TextView tradingDateTimeView = new TextView(27, (byte) ' ', false, true);
-
-    private final TextView publicationDateTimeView = new TextView(27, (byte) ' ', false, true);
-
     private final TextView instrumentIdCodeTypeView = new TextView(4, (byte) ' ', false, true);
 
     private final TextView instrumentIdCodeView = new TextView(12, (byte) ' ', false, true);
@@ -316,6 +312,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Identification of the venue where the transaction was executed
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueOfExecutionRaw() {
+        return (Codec.getIntBE(buffer, offset + VENUE_OF_EXECUTION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * This field specifies the sequence number assigned by the source system to this message
      *
      * @return the value
@@ -336,6 +344,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Indication as to whether the price is expressed in monetary value, in percentage or in yield
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceNotationRaw() {
+        return (Codec.getIntBE(buffer, offset + PRICE_NOTATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Code to identify whether the transaction will be cleared
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -344,6 +364,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView transactionToBeCleared() {
         return transactionToBeClearedView.wrap(buffer, offset + TRANSACTION_TO_BE_CLEARED_OFFSET);
+    }
+
+    /**
+     * Code to identify whether the transaction will be cleared
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long transactionToBeClearedRaw() {
+        return (Codec.getIntBE(buffer, offset + TRANSACTION_TO_BE_CLEARED_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -418,6 +450,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView priceCurrency() {
         return priceCurrencyView.wrap(buffer, offset + PRICE_CURRENCY_OFFSET);
+    }
+
+    /**
+     * Currency in which the price is expressed as defined by ISO 4217 (applicable if the price is expressed as monetary value)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long priceCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PRICE_CURRENCY_OFFSET);
     }
 
     /**
@@ -531,23 +575,19 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     /**
      * Date and time when the transaction was executed
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since 1970-01-01T00:00, the date and time read as though at UTC, or {@link Codec#NOT_SPELLED} when the characters are not a valid date and time or one outside the years 1677 to 2262 a long of nanoseconds reaches
      */
-    public TextView tradingDateTime() {
-        return tradingDateTimeView.wrap(buffer, offset + TRADING_DATE_TIME_OFFSET);
+    public long tradingDateTime() {
+        return Codec.getClock(buffer, offset + TRADING_DATE_TIME_OFFSET, 27, "yyyy-oo-ddThh:ii:ss.ffffffZ");
     }
 
     /**
      * Date and time when the transaction was published by a trading venue
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return nanoseconds since 1970-01-01T00:00, the date and time read as though at UTC, or {@link Codec#NOT_SPELLED} when the characters are not a valid date and time or one outside the years 1677 to 2262 a long of nanoseconds reaches
      */
-    public TextView publicationDateTime() {
-        return publicationDateTimeView.wrap(buffer, offset + PUBLICATION_DATE_TIME_OFFSET);
+    public long publicationDateTime() {
+        return Codec.getClock(buffer, offset + PUBLICATION_DATE_TIME_OFFSET, 27, "yyyy-oo-ddThh:ii:ss.ffffffZ");
     }
 
     /**
@@ -559,6 +599,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView instrumentIdCodeType() {
         return instrumentIdCodeTypeView.wrap(buffer, offset + INSTRUMENT_ID_CODE_TYPE_OFFSET);
+    }
+
+    /**
+     * Code type used to identify the financial instrument Always equal to 'ISIN'
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentIdCodeTypeRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_ID_CODE_TYPE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -617,6 +669,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Currency in which the notional is denominated as defined by ISO 4217
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long notionalCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + NOTIONAL_CURRENCY_OFFSET);
+    }
+
+    /**
      * Alphanumerical code assigned by trading venue used in any subsequent reference to the specific trade
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -657,6 +721,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Defines the algorithmic indicator following MMT level 3.9
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtAlgorithmicIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_ALGORITHMIC_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Defines the modification indicator following MMT level 3.4
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -665,6 +741,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView mmtModificationIndicator() {
         return mmtModificationIndicatorView.wrap(buffer, offset + MMT_MODIFICATION_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Defines the modification indicator following MMT level 3.4
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtModificationIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_MODIFICATION_INDICATOR_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -679,6 +767,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Defines the negotiation indicator or pre-trade transparency waiver following MMT level 3.2
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtNegotiationIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_NEGOTIATION_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Defines the special dividend indicator following MMT level 3.6
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -687,6 +787,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView mmtSpecialDividendIndicator() {
         return mmtSpecialDividendIndicatorView.wrap(buffer, offset + MMT_SPECIAL_DIVIDEND_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Defines the special dividend indicator following MMT level 3.6
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtSpecialDividendIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_SPECIAL_DIVIDEND_INDICATOR_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -701,6 +813,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
     }
 
     /**
+     * Defines the contribution to price or the price discovery process following MMT level 3.8
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtContributionToPriceRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_CONTRIBUTION_TO_PRICE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Defines the benchmark indicator or the reference price indicator following MMT level 3.5
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -709,6 +833,18 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
      */
     public TextView mmtBenchmarkIndicator() {
         return mmtBenchmarkIndicatorView.wrap(buffer, offset + MMT_BENCHMARK_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Defines the benchmark indicator or the reference price indicator following MMT level 3.5
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtBenchmarkIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_BENCHMARK_INDICATOR_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override
@@ -771,8 +907,10 @@ public final class TradeFullInformationMessage extends Flyweight implements Mess
         }
         builder.append(", variationScaleCode=").append(variationScaleCode());
         builder.append(", priceScaleCode=").append(priceScaleCode());
-        builder.append(", tradingDateTime=").append(tradingDateTime());
-        builder.append(", publicationDateTime=").append(publicationDateTime());
+        builder.append(", tradingDateTime=");
+        Codec.appendText(builder, buffer, offset + TRADING_DATE_TIME_OFFSET, 27);
+        builder.append(", publicationDateTime=");
+        Codec.appendText(builder, buffer, offset + PUBLICATION_DATE_TIME_OFFSET, 27);
         builder.append(", instrumentIdCodeType=").append(instrumentIdCodeType());
         builder.append(", instrumentIdCode=").append(instrumentIdCode());
         builder.append(", tradedPrice=").append(tradedPrice());

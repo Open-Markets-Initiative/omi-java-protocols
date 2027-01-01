@@ -173,6 +173,18 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
     }
 
     /**
+     * Three digit number Broker Number or 001 for anonymous
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long brokerRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BROKER_OFFSET);
+    }
+
+    /**
      * Three digit number Broker Number of the contra order or 001 for anonymous
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -181,6 +193,18 @@ public final class OrderExecutedMessage extends Flyweight implements Message {
      */
     public TextView contraBroker() {
         return contraBrokerView.wrap(buffer, offset + CONTRA_BROKER_OFFSET);
+    }
+
+    /**
+     * Three digit number Broker Number of the contra order or 001 for anonymous
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long contraBrokerRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CONTRA_BROKER_OFFSET);
     }
 
     @Override

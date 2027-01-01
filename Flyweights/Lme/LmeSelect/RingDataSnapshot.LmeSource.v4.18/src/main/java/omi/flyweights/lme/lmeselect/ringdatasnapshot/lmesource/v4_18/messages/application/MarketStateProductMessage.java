@@ -87,6 +87,18 @@ public final class MarketStateProductMessage extends Flyweight implements Messag
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Time of event. The specification spells this field TimeofEvent, where every other message spells it TimeOfEvent; the name is carried as the specification gives it.
      *
      * @return nanoseconds since the Unix epoch
@@ -104,6 +116,18 @@ public final class MarketStateProductMessage extends Flyweight implements Messag
      */
     public TextView productCode() {
         return productCodeView.wrap(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
+     * Product code.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return (Codec.getShortBE(buffer, offset + PRODUCT_CODE_OFFSET) & 0xFFFFL);
     }
 
     /**
@@ -133,6 +157,18 @@ public final class MarketStateProductMessage extends Flyweight implements Messag
      */
     public TextView ringSession() {
         return ringSessionView.wrap(buffer, offset + RING_SESSION_OFFSET);
+    }
+
+    /**
+     * This identifies the ring trading session.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ringSessionRaw() {
+        return (Codec.getShortBE(buffer, offset + RING_SESSION_OFFSET) & 0xFFFFL);
     }
 
     @Override

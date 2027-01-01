@@ -47,14 +47,14 @@ public final class MarketSettlementMessage extends Flyweight implements Message 
     public static final int SETTLEMENT_PRICE_OFFSET = 10;
 
     /**
-     * The decimal places of {@link #settlementPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int SETTLEMENT_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #volatility()} starts, from the message's start.
      */
     public static final int VOLATILITY_OFFSET = 14;
+
+    /**
+     * The decimal places of {@link #volatility()}: its raw integer is the value times ten to this power.
+     */
+    public static final int VOLATILITY_DECIMALS = 3;
 
     /**
      * Where {@link #settlementType()} starts, from the message's start.
@@ -107,7 +107,7 @@ public final class MarketSettlementMessage extends Flyweight implements Message 
     /**
      * Settlement Price as indicated by Settlement Type.
      *
-     * @return the raw integer, the value times ten to the power of SETTLEMENT_PRICE_DECIMALS
+     * @return the value
      */
     public int settlementPrice() {
         return Codec.getIntBE(buffer, offset + SETTLEMENT_PRICE_OFFSET);
@@ -116,7 +116,7 @@ public final class MarketSettlementMessage extends Flyweight implements Message 
     /**
      * Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.
      *
-     * @return the value
+     * @return the raw integer, the value times ten to the power of VOLATILITY_DECIMALS
      */
     public long volatility() {
         return Codec.getIntBE(buffer, offset + VOLATILITY_OFFSET) & 0xFFFFFFFFL;

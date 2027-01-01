@@ -57,7 +57,7 @@ public final class ExecutionReportTradeCorrectionMessage implements Message {
     private final ClordidField clordid = new ClordidField();
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      */
     private final TrdMatchIdField trdMatchId = new TrdMatchIdField();
 
@@ -97,7 +97,7 @@ public final class ExecutionReportTradeCorrectionMessage implements Message {
     private final LastQtyField lastQty = new LastQtyField();
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      */
     private final LastPxField lastPx = new LastPxField();
 
@@ -144,7 +144,7 @@ public final class ExecutionReportTradeCorrectionMessage implements Message {
     }
 
     /**
-     * Identifier assigned to the Trade by the matching system.
+     * Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
      *
      * @return the TrdMatchId field
      */
@@ -216,7 +216,7 @@ public final class ExecutionReportTradeCorrectionMessage implements Message {
     }
 
     /**
-     * Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+     * Price of this (last) fill.
      *
      * @return the LastPx field
      */

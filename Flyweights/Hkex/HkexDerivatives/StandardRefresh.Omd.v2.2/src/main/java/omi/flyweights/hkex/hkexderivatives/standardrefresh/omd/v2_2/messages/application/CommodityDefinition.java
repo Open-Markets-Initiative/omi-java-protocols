@@ -137,6 +137,18 @@ public final class CommodityDefinition extends Flyweight implements Message {
     }
 
     /**
+     * Commodity ID of the underlying
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commodityIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMMODITY_ID_OFFSET);
+    }
+
+    /**
      * Underlying Code of the Commodity
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -186,6 +198,18 @@ public final class CommodityDefinition extends Flyweight implements Message {
     }
 
     /**
+     * Defines the trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long baseCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + BASE_CURRENCY_OFFSET);
+    }
+
+    /**
      * Underlying Issuer
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -194,6 +218,18 @@ public final class CommodityDefinition extends Flyweight implements Message {
      */
     public TextView underlyingIssuer() {
         return underlyingIssuerView.wrap(buffer, offset + UNDERLYING_ISSUER_OFFSET);
+    }
+
+    /**
+     * Underlying Issuer
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingIssuerRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLYING_ISSUER_OFFSET);
     }
 
     /**

@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_5_b.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_5_b.types.PrintOptions;
 
 /**
- * Defines the reprice behavior when market is locked or crossed.
+ * Reprice behavior when market is locked or crossed.
  */
 public final class RepriceBehaviorField extends Field {
 

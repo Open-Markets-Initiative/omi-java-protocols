@@ -10,7 +10,7 @@ public enum DeleteReason {
     /**
      * Deletion via the TES Delete Request
      */
-    NOSPECIALREASON((short) 100),
+    NO_SPECIAL_REASON((short) 100),
 
     /**
      * Automatic deletion due to TES Activity State Change

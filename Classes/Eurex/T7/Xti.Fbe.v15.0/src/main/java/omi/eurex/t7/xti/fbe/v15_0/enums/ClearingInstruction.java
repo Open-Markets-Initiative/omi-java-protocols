@@ -12,12 +12,12 @@ public enum ClearingInstruction {
     /**
      * Bilateral netting only
      */
-    BILATERALNETTINGONLY((short) 2, "Bilateral netting only"),
+    BILATERAL_NETTING_ONLY((short) 2, "Bilateral netting only"),
 
     /**
      * Self clearing
      */
-    SELFCLEARING((short) 13, "Self clearing"),
+    SELF_CLEARING((short) 13, "Self clearing"),
 
     /**
      * Broker Internalized Auction Volume Discovery
@@ -64,8 +64,8 @@ public enum ClearingInstruction {
      */
     public static Optional<ClearingInstruction> fromWire(short wire) {
         return switch (wire) {
-            case 2 -> Optional.of(BILATERALNETTINGONLY);
-            case 13 -> Optional.of(SELFCLEARING);
+            case 2 -> Optional.of(BILATERAL_NETTING_ONLY);
+            case 13 -> Optional.of(SELF_CLEARING);
             case 100 -> Optional.of(AVD_BROKER_INTERNALIZATION);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

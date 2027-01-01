@@ -47,9 +47,9 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
     public static final int SYMBOL_INDEX_OFFSET = 8;
 
     /**
-     * Where {@link #symbolSeqNum()} starts, from the message's start.
+     * Where {@link #symbolSeqNumber()} starts, from the message's start.
      */
-    public static final int SYMBOL_SEQ_NUM_OFFSET = 12;
+    public static final int SYMBOL_SEQ_NUMBER_OFFSET = 12;
 
     /**
      * Where {@link #tradeId()} starts, from the message's start.
@@ -139,8 +139,8 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
      *
      * @return the value
      */
-    public long symbolSeqNum() {
-        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUM_OFFSET) & 0xFFFFFFFFL;
+    public long symbolSeqNumber() {
+        return Codec.getIntLE(buffer, offset + SYMBOL_SEQ_NUMBER_OFFSET) & 0xFFFFFFFFL;
     }
 
     /**
@@ -266,7 +266,7 @@ public final class ConsolidatedTradeMessage extends Flyweight implements Message
         builder.append("sourceTime=").append(sourceTime());
         builder.append(", sourceTimeNs=").append(sourceTimeNs());
         builder.append(", symbolIndex=").append(symbolIndex());
-        builder.append(", symbolSeqNum=").append(symbolSeqNum());
+        builder.append(", symbolSeqNumber=").append(symbolSeqNumber());
         builder.append(", tradeId=").append(tradeId());
         builder.append(", price=").append(price());
         builder.append(", volume=").append(volume());

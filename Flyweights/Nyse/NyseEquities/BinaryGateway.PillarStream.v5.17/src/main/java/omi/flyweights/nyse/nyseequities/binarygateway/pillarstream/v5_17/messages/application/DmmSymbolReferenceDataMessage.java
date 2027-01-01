@@ -199,6 +199,18 @@ public final class DmmSymbolReferenceDataMessage extends Flyweight implements Me
     }
 
     /**
+     * Book Name
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long bookRaw() {
+        return Codec.getLongBE(buffer, offset + BOOK_OFFSET);
+    }
+
+    /**
      * Firm Identifier – MPID.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -207,6 +219,18 @@ public final class DmmSymbolReferenceDataMessage extends Flyweight implements Me
      */
     public TextView mpid() {
         return mpidView.wrap(buffer, offset + MPID_OFFSET);
+    }
+
+    /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -221,6 +245,18 @@ public final class DmmSymbolReferenceDataMessage extends Flyweight implements Me
     }
 
     /**
+     * DMM Unit Identification Number
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long dmmUnitNumRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + DMM_UNIT_NUM_OFFSET);
+    }
+
+    /**
      * NYSE Trading Floor Location
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -229,6 +265,18 @@ public final class DmmSymbolReferenceDataMessage extends Flyweight implements Me
      */
     public TextView post() {
         return postView.wrap(buffer, offset + POST_OFFSET);
+    }
+
+    /**
+     * NYSE Trading Floor Location
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long postRaw() {
+        return (Codec.getShortBE(buffer, offset + POST_OFFSET) & 0xFFFFL);
     }
 
     /**

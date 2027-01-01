@@ -316,6 +316,18 @@ public final class EnhancedSymbolDirectoryMessage extends Flyweight implements M
     }
 
     /**
+     * Issue Subtype
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSubtypeRaw() {
+        return (Codec.getShortBE(buffer, offset + ISSUE_SUBTYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Market Tier
      *
      * @return the value, or null when the protocol declares none for {@link #marketTierRaw()}
@@ -477,6 +489,18 @@ public final class EnhancedSymbolDirectoryMessage extends Flyweight implements M
      */
     public TextView reasonForHalt() {
         return reasonForHaltView.wrap(buffer, offset + REASON_FOR_HALT_OFFSET);
+    }
+
+    /**
+     * Reason for Halt
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonForHaltRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + REASON_FOR_HALT_OFFSET);
     }
 
     /**

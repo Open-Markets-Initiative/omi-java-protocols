@@ -8,10 +8,10 @@ import java.util.Objects;
 import java.util.Optional;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.ClearingFirmField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.RiskGroupIdField;
-import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.RiskResetField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.RiskStatusIdField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.SymbolField;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.fields.TargetMatchingUnitField;
+import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.structs.RiskReset;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.Field;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.Message;
 import omi.cboe.edgxequities.binaryorderentry.boe3.v1_0_18.types.PrintOptions;
@@ -39,11 +39,6 @@ public final class ResetRiskUsEquitiesV implements Message {
     private final RiskStatusIdField riskStatusId = new RiskStatusIdField();
 
     /**
-     * For use by customers to release MPID, symbol or RiskGroupID level lockout conditions resulting from self-imposed lockouts issued via Purge Orders messages
-     */
-    private final RiskResetField riskReset = new RiskResetField();
-
-    /**
      * MPID that will clear the trade
      */
     private final ClearingFirmField clearingFirm = new ClearingFirmField();
@@ -64,9 +59,14 @@ public final class ResetRiskUsEquitiesV implements Message {
     private final RiskGroupIdField riskGroupId = new RiskGroupIdField();
 
     /**
+     * Risk Reset
+     */
+    private final RiskReset riskReset = new RiskReset();
+
+    /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(riskStatusId, riskReset, clearingFirm, symbol, targetMatchingUnit, riskGroupId);
+    private final List<Field> fields = List.of(riskStatusId, clearingFirm, symbol, targetMatchingUnit, riskGroupId);
 
     private byte[] buffer;
 
@@ -79,15 +79,6 @@ public final class ResetRiskUsEquitiesV implements Message {
      */
     public RiskStatusIdField riskStatusId() {
         return riskStatusId;
-    }
-
-    /**
-     * For use by customers to release MPID, symbol or RiskGroupID level lockout conditions resulting from self-imposed lockouts issued via Purge Orders messages
-     *
-     * @return the RiskReset field
-     */
-    public RiskResetField riskReset() {
-        return riskReset;
     }
 
     /**
@@ -124,6 +115,15 @@ public final class ResetRiskUsEquitiesV implements Message {
      */
     public RiskGroupIdField riskGroupId() {
         return riskGroupId;
+    }
+
+    /**
+     * Risk Reset
+     *
+     * @return the RiskReset record
+     */
+    public RiskReset riskReset() {
+        return riskReset;
     }
 
     @Override
@@ -177,10 +177,10 @@ public final class ResetRiskUsEquitiesV implements Message {
             return false;
         }
         cursor += RiskStatusIdField.BYTE_LENGTH;
-        if (!riskReset.parse(data, cursor)) {
+        if (!riskReset.parseFrom(data, cursor, end - 15)) {
             return false;
         }
-        cursor += RiskResetField.BYTE_LENGTH;
+        cursor += riskReset.byteLength();
         if (!clearingFirm.parse(data, cursor)) {
             return false;
         }
@@ -221,6 +221,7 @@ public final class ResetRiskUsEquitiesV implements Message {
         for (Field field : fields) {
             field.reset();
         }
+        riskReset.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -232,20 +233,29 @@ public final class ResetRiskUsEquitiesV implements Message {
 
     @Override
     public boolean isRecognized() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isRecognized()) {
                 return false;
             }
         }
-        return true;
+        return riskReset.isRecognized();
     }
 
     @Override
     public boolean isValid() {
+        if (buffer != null && !decoded) {
+            return false;
+        }
         for (Field field : fields) {
             if (!field.isValid()) {
                 return false;
             }
+        }
+        if (!riskReset.isValid()) {
+            return false;
         }
         return isRecognized();
     }
@@ -270,10 +280,23 @@ public final class ResetRiskUsEquitiesV implements Message {
         if (buffer == null || decoded) {
             return Optional.empty();
         }
-        for (Field field : fields) {
-            if (!field.isDecoded()) {
-                return Optional.of(field);
-            }
+        if (!riskStatusId.isDecoded()) {
+            return Optional.of(riskStatusId);
+        }
+        if (!riskReset.isDecoded()) {
+            return riskReset.failedAt();
+        }
+        if (!clearingFirm.isDecoded()) {
+            return Optional.of(clearingFirm);
+        }
+        if (!symbol.isDecoded()) {
+            return Optional.of(symbol);
+        }
+        if (!targetMatchingUnit.isDecoded()) {
+            return Optional.of(targetMatchingUnit);
+        }
+        if (!riskGroupId.isDecoded()) {
+            return Optional.of(riskGroupId);
         }
         return Optional.empty();
     }
@@ -287,7 +310,6 @@ public final class ResetRiskUsEquitiesV implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "RiskStatusId" -> Optional.of(riskStatusId);
-            case "RiskReset" -> Optional.of(riskReset);
             case "ClearingFirm" -> Optional.of(clearingFirm);
             case "Symbol" -> Optional.of(symbol);
             case "TargetMatchingUnit" -> Optional.of(targetMatchingUnit);
@@ -307,6 +329,7 @@ public final class ResetRiskUsEquitiesV implements Message {
                 changed.add(fields.get(index));
             }
         }
+        changed.addAll(riskReset.diffFields(message.riskReset));
         return changed;
     }
 
@@ -320,7 +343,7 @@ public final class ResetRiskUsEquitiesV implements Message {
     /**
      * Appends this message's formatted representation.
      *
-     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line.</p>
+     * <p>The identifier form renders the message name alone, which is what a debugger label or a log line tracking message flow needs. The compact form adds every field on the same line, and the default form indents one field per line. Repeating groups follow the fields.</p>
      *
      * @param builder the destination
      * @param options the display options
@@ -340,6 +363,8 @@ public final class ResetRiskUsEquitiesV implements Message {
                 }
                 fields.get(index).toFormattedString(builder, options);
             }
+            builder.append(", ");
+            riskReset.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -351,6 +376,7 @@ public final class ResetRiskUsEquitiesV implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
+        riskReset.toFormattedString(builder, nested);
     }
 
     @Override
@@ -366,11 +392,11 @@ public final class ResetRiskUsEquitiesV implements Message {
         if (!(other instanceof ResetRiskUsEquitiesV message)) {
             return false;
         }
-        return fields.equals(message.fields);
+        return fields.equals(message.fields) && riskReset.equals(message.riskReset);
     }
 
     @Override
     public int hashCode() {
-        return fields.hashCode();
+        return Objects.hash(fields, riskReset);
     }
 }

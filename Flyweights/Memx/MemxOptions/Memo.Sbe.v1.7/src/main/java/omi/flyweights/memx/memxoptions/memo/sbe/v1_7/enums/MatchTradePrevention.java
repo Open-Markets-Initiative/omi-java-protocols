@@ -1,7 +1,7 @@
 package omi.flyweights.memx.memxoptions.memo.sbe.v1_7.enums;
 
 /**
- * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+ * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
  *
  * <p>Backed by short. Values correspond to the wire integer encoding.</p>
  */

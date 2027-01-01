@@ -1,6 +1,7 @@
 package omi.cboe.c1options.complex.pitch.v2_1_37.fields;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Objects;
 import omi.cboe.c1options.complex.pitch.v2_1_37.types.ByteOps;
@@ -11,7 +12,7 @@ import omi.cboe.c1options.complex.pitch.v2_1_37.types.PrintOptions;
 /**
  * Not used for complex series. Will contain zero value.
  *
- * <p>Fixed-point decimal: a raw 8-byte little-endian signed integer scaled by 10^-4.</p>
+ * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
  */
 public final class ReferencePriceField extends Field {
 
@@ -93,8 +94,8 @@ public final class ReferencePriceField extends Field {
             return false;
         }
 
-        this.rawValue = ByteOps.signed(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
-        this.value = BigDecimal.valueOf(rawValue, SCALE);
+        this.rawValue = ByteOps.unsigned(data, offset, BYTE_LENGTH, LITTLE_ENDIAN);
+        this.value = new BigDecimal(new BigInteger(Long.toUnsignedString(rawValue)), SCALE);
         markDecoded(data, offset);
         return true;
     }

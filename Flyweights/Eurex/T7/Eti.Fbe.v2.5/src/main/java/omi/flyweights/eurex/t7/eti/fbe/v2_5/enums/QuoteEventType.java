@@ -8,14 +8,14 @@ package omi.flyweights.eurex.t7.eti.fbe.v2_5.enums;
 public enum QuoteEventType {
 
     /**
-     * Removedquoteside
+     * Removed Quote Side
      */
-    REMOVEDQUOTESIDE((short) 3),
+    REMOVED_QUOTE_SIDE((short) 3),
 
     /**
-     * Partiallyfilled
+     * Partially Filled
      */
-    PARTIALLYFILLED((short) 4),
+    PARTIALLY_FILLED((short) 4),
 
     /**
      * Filled

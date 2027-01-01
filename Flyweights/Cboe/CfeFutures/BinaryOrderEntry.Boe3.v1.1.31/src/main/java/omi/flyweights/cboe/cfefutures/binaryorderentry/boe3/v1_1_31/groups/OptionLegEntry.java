@@ -4,6 +4,7 @@ import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.enums.LegSid
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.Codec;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.binaryorderentry.boe3.v1_1_31.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Option Leg.
@@ -47,6 +48,28 @@ public final class OptionLegEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * The symbol id for the Simple Options on Futures instrument
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -55,6 +78,18 @@ public final class OptionLegEntry extends Flyweight {
      */
     public TextView legSymbol() {
         return legSymbolView.wrap(buffer, offset + LEG_SYMBOL_OFFSET);
+    }
+
+    /**
+     * The symbol id for the Simple Options on Futures instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long legSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + LEG_SYMBOL_OFFSET);
     }
 
     /**

@@ -15,7 +15,7 @@ public enum SwapClearer {
     /**
      * Non-Eurex Clearing
      */
-    NONECAG((short) 1),
+    NON_ECAG((short) 1),
 
     /**
      * No Value

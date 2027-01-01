@@ -12,12 +12,12 @@ public enum OrderOrigination {
     /**
      * Order received from a direct access customer
      */
-    DIRECTACCESSCUSTOMER((short) 5, "Order received from a direct access customer"),
+    DIRECT_ACCESS_CUSTOMER((short) 5, "Order received from a direct access customer"),
 
     /**
      * Order received from a sponsored access customer
      */
-    SPONSOREDACCESSCUSTOMER((short) 105, "Order received from a sponsored access customer"),
+    SPONSORED_ACCESS_CUSTOMER((short) 105, "Order received from a sponsored access customer"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum OrderOrigination {
      */
     public static Optional<OrderOrigination> fromWire(short wire) {
         return switch (wire) {
-            case 5 -> Optional.of(DIRECTACCESSCUSTOMER);
-            case 105 -> Optional.of(SPONSOREDACCESSCUSTOMER);
+            case 5 -> Optional.of(DIRECT_ACCESS_CUSTOMER);
+            case 105 -> Optional.of(SPONSORED_ACCESS_CUSTOMER);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

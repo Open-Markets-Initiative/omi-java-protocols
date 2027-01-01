@@ -1,5 +1,6 @@
 package omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.messages.application;
 
+import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.enums.SideIndicator;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Codec;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Flyweight;
 import omi.flyweights.cboe.cfefutures.multicastdepthofbook.spin.v1_2_13.types.Message;
@@ -101,9 +102,18 @@ public final class AddOrderLongMessage extends Flyweight implements Message {
     /**
      * Side Indicator Values
      *
-     * @return the character
+     * @return the value, or null when the protocol declares none for {@link #sideIndicatorRaw()}
      */
-    public char sideIndicator() {
+    public SideIndicator sideIndicator() {
+        return SideIndicator.get(sideIndicatorRaw());
+    }
+
+    /**
+     * Side Indicator Values
+     *
+     * @return the value as it was sent
+     */
+    public char sideIndicatorRaw() {
         return (char) (buffer.getByte(offset + SIDE_INDICATOR_OFFSET) & 0xFF);
     }
 
@@ -128,6 +138,18 @@ public final class AddOrderLongMessage extends Flyweight implements Message {
     }
 
     /**
+     * Six character, base 62 symbol.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * The limit order price.
      *
      * @return the raw integer, the value times ten to the power of PRICE_LONG_DECIMALS
@@ -141,7 +163,13 @@ public final class AddOrderLongMessage extends Flyweight implements Message {
         builder.append(NAME).append('{');
         builder.append("timeOffset=").append(timeOffset());
         builder.append(", orderId=").append(Long.toUnsignedString(orderId()));
-        builder.append(", sideIndicator=").append(sideIndicator());
+        SideIndicator sideIndicator = sideIndicator();
+        if (sideIndicator == null) {
+            builder.append(", sideIndicator=").append(sideIndicatorRaw());
+        }
+        else {
+            builder.append(", sideIndicator=").append(sideIndicator.name());
+        }
         builder.append(", quantityLong=").append(quantityLong());
         builder.append(", symbol=").append(symbol());
         builder.append(", priceLong=").append(priceLong());

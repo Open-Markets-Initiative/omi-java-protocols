@@ -35,7 +35,7 @@ public enum SecurityCondition {
     /**
      * Dealings_temporarily_suspended
      */
-    DEALINGSTEMPORARILYSUSPENDED('S'),
+    DEALINGS_TEMPORARILY_SUSPENDED('S'),
 
     /**
      * Not_Listed

@@ -55,7 +55,7 @@ public enum ExecRestatementReason {
     /**
      * Order has been changed to IOC
      */
-    CHANGEDTO_IOC(114),
+    CHANGED_TO_IOC(114),
 
     /**
      * Instrument State Change

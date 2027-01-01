@@ -8,7 +8,7 @@ import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.FieldKind;
 import omi.nyse.amexoptions.complexfeed.pillar.v1_0_h.types.PrintOptions;
 
 /**
- * Closing Only Indicator.
+ * Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
  */
 public final class ClosingOnlyIndicatorField extends Field {
 

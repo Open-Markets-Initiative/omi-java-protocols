@@ -15,12 +15,12 @@ public enum OrderSweepReason {
     /**
      * Instrument_not_eligible_for_Dark
      */
-    INSTRUMENTNOTELIGIBLEFOR_DARK((short) 2),
+    INSTRUMENT_NOT_ELIGIBLE_FOR_DARK((short) 2),
 
     /**
      * No_full_execution_on_DOB
      */
-    NOFULLEXECUTIONON_DOB((short) 3),
+    NO_FULL_EXECUTION_ON_DOB((short) 3),
 
     /**
      * orderSweepReason

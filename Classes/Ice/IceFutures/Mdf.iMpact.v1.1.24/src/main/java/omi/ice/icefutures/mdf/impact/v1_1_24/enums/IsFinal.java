@@ -15,9 +15,9 @@ public enum IsFinal {
     YES('Y', "Final"),
 
     /**
-     * Final
+     * Not Final
      */
-    NO('N', "Final");
+    NO('N', "Not Final");
 
     private final char wire;
 

@@ -173,8 +173,8 @@ public final class ImbalanceMessage extends Flyweight implements Message {
      *
      * @return the value
      */
-    public long totalImbalanceQty() {
-        return Codec.getIntLE(buffer, offset + TOTAL_IMBALANCE_QTY_OFFSET) & 0xFFFFFFFFL;
+    public int totalImbalanceQty() {
+        return Codec.getIntLE(buffer, offset + TOTAL_IMBALANCE_QTY_OFFSET);
     }
 
     /**
@@ -182,8 +182,8 @@ public final class ImbalanceMessage extends Flyweight implements Message {
      *
      * @return the value
      */
-    public long marketImbalanceQty() {
-        return Codec.getIntLE(buffer, offset + MARKET_IMBALANCE_QTY_OFFSET) & 0xFFFFFFFFL;
+    public int marketImbalanceQty() {
+        return Codec.getIntLE(buffer, offset + MARKET_IMBALANCE_QTY_OFFSET);
     }
 
     /**

@@ -22,7 +22,12 @@ public enum ImbalanceSide {
     /**
      * No Imbalance
      */
-    NO_IMBALANCE(' ', "No Imbalance");
+    NO_IMBALANCE(' ', "No Imbalance"),
+
+    /**
+     * NULL (0x00), NYSE Arca does not populate the field
+     */
+    NO_VALUE('0', "NULL (0x00), NYSE Arca does not populate the field");
 
     private final char wire;
 
@@ -62,6 +67,7 @@ public enum ImbalanceSide {
             case 'B' -> Optional.of(BUY);
             case 'S' -> Optional.of(SELL);
             case ' ' -> Optional.of(NO_IMBALANCE);
+            case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };
     }

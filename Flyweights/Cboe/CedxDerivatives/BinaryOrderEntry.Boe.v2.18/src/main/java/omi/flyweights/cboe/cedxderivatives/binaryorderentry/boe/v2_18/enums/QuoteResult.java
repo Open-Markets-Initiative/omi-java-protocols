@@ -33,12 +33,12 @@ public enum QuoteResult {
     NEW_QUOTE_BUT_MAY_REMOVE_LIQUIDITY('D'),
 
     /**
-     * Modified, but may remove liquidity Cancellation:
+     * Modified, but may remove liquidity
      */
     MODIFIED_BUT_MAY_REMOVE_LIQUIDITY('d'),
 
     /**
-     * User cancelled (zero size/price requested) Rejection:
+     * User cancelled (zero size/price requested)
      */
     USER_CANCELLED('U'),
 
@@ -55,7 +55,7 @@ public enum QuoteResult {
     /**
      * Risk management firm or Custom Group ID level
      */
-    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID('f'),
+    RISK_MANAGEMENT_FIRM_OR_CUSTOM_GROUP_ID_LEVEL('f'),
 
     /**
      * Rejected, symbol not found

@@ -8,7 +8,7 @@ import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.FieldKind;
 import omi.nyse.nyseequities.bqt.xdp.v1_7_a.types.PrintOptions;
 
 /**
- * This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.
+ * This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.
  */
 public final class SsrTriggeringExchangeIdField extends Field {
 

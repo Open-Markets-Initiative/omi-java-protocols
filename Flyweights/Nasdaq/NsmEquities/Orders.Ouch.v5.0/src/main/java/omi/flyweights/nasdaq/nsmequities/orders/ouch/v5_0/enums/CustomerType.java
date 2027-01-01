@@ -8,6 +8,11 @@ package omi.flyweights.nasdaq.nsmequities.orders.ouch.v5_0.enums;
 public enum CustomerType {
 
     /**
+     * use port default
+     */
+    USE_PORT_DEFAULT(' '),
+
+    /**
      * Retail Designated Order
      */
     RETAIL_DESIGNATED_ORDER('R'),

@@ -107,6 +107,18 @@ public final class TopTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Total number of contracts on the inside book (customer and non-customer). A zero value denotes there is no Bid/Ask.
      *
      * @return the value

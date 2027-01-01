@@ -223,6 +223,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * mMTModificationIndicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtModificationIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_MODIFICATION_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * price
      *
      * @return the value
@@ -270,6 +282,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * mMTAgencyCrossTradeIndicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtAgencyCrossTradeIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_AGENCY_CROSS_TRADE_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mMTBenchmarkIndicator
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -281,6 +305,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * mMTBenchmarkIndicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtBenchmarkIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_BENCHMARK_INDICATOR_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * mMTSpecialDividendIndicator
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -289,6 +325,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
      */
     public TextView mmtSpecialDividendIndicator() {
         return mmtSpecialDividendIndicatorView.wrap(buffer, offset + MMT_SPECIAL_DIVIDEND_INDICATOR_OFFSET);
+    }
+
+    /**
+     * mMTSpecialDividendIndicator
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mmtSpecialDividendIndicatorRaw() {
+        return (Codec.getIntBE(buffer, offset + MMT_SPECIAL_DIVIDEND_INDICATOR_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -321,6 +369,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
     }
 
     /**
+     * mifidPriceNotation
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mifidPriceNotationRaw() {
+        return (Codec.getIntBE(buffer, offset + MIFID_PRICE_NOTATION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * quantityNotation
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -329,6 +389,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
      */
     public TextView quantityNotation() {
         return quantityNotationView.wrap(buffer, offset + QUANTITY_NOTATION_OFFSET);
+    }
+
+    /**
+     * quantityNotation
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long quantityNotationRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + QUANTITY_NOTATION_OFFSET);
     }
 
     /**
@@ -349,6 +421,18 @@ public final class BfTradeMessage extends Flyweight implements Message {
      */
     public TextView tradingCurrencyOptional() {
         return tradingCurrencyOptionalView.wrap(buffer, offset + TRADING_CURRENCY_OPTIONAL_OFFSET);
+    }
+
+    /**
+     * tradingCurrency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyOptionalRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OPTIONAL_OFFSET);
     }
 
     @Override

@@ -155,6 +155,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
     }
 
     /**
+     * Identifies trac name
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tracNameRaw() {
+        return Codec.getLongBE(buffer, offset + TRAC_NAME_OFFSET);
+    }
+
+    /**
      * Underlying value issuer code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -166,6 +178,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
     }
 
     /**
+     * Underlying value issuer code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingIssuerRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + UNDERLYING_ISSUER_OFFSET);
+    }
+
+    /**
      * Underlying value series code
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -174,6 +198,18 @@ public final class CatalogSentForInstrumentsBelongingToCapitalTracsMessage exten
      */
     public TextView underlyingSeries() {
         return underlyingSeriesView.wrap(buffer, offset + UNDERLYING_SERIES_OFFSET);
+    }
+
+    /**
+     * Underlying value series code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingSeriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + UNDERLYING_SERIES_OFFSET);
     }
 
     /**

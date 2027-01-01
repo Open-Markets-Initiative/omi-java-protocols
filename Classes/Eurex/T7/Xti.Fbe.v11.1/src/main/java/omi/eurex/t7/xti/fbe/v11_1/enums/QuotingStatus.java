@@ -32,7 +32,7 @@ public enum QuotingStatus {
     /**
      * Pre-funding amount not sufficient.
      */
-    PRE_FUNDINGNOTSUFFICIENT((short) 5, "Pre-funding amount not sufficient."),
+    PRE_FUNDING_NOT_SUFFICIENT((short) 5, "Pre-funding amount not sufficient."),
 
     /**
      * No Value
@@ -78,7 +78,7 @@ public enum QuotingStatus {
             case 2 -> Optional.of(OPEN_IDLE);
             case 3 -> Optional.of(CLOSED_INACTIVE);
             case 4 -> Optional.of(OPEN_NOT_RESPONDED);
-            case 5 -> Optional.of(PRE_FUNDINGNOTSUFFICIENT);
+            case 5 -> Optional.of(PRE_FUNDING_NOT_SUFFICIENT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

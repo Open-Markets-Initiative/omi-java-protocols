@@ -20,22 +20,22 @@ public enum LogOutReasonCode {
     /**
      * Too_many_unknown_messages
      */
-    TOOMANYUNKNOWNMESSAGES((short) 2),
+    TOO_MANY_UNKNOWN_MESSAGES((short) 2),
 
     /**
      * Excessive_Number_of_Messages
      */
-    EXCESSIVE_NUMBEROF_MESSAGES((short) 3),
+    EXCESSIVE_NUMBER_OF_MESSAGES((short) 3),
 
     /**
      * Excessive_Amount_of_Data_in_Bytes
      */
-    EXCESSIVE_AMOUNTOF_DATAIN_BYTES((short) 4),
+    EXCESSIVE_AMOUNT_OF_DATA_IN_BYTES((short) 4),
 
     /**
      * Excessive_Number_of_Messages_Amount_of_Data_in_Bytes
      */
-    EXCESSIVE_NUMBEROF_MESSAGES_AMOUNTOF_DATAIN_BYTES((short) 5),
+    EXCESSIVE_NUMBER_OF_MESSAGES_AMOUNT_OF_DATA_IN_BYTES((short) 5),
 
     /**
      * Logout_By_Market_Operations

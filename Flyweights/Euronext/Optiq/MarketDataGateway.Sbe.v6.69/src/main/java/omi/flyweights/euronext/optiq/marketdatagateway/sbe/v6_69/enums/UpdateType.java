@@ -55,22 +55,22 @@ public enum UpdateType {
     /**
      * Request_for_Quote
      */
-    REQUESTFOR_QUOTE((short) 10),
+    REQUEST_FOR_QUOTE((short) 10),
 
     /**
      * Request_for_Quote_Bid
      */
-    REQUESTFOR_QUOTE_BID((short) 11),
+    REQUEST_FOR_QUOTE_BID((short) 11),
 
     /**
      * Request_for_Size
      */
-    REQUESTFOR_SIZE((short) 12),
+    REQUEST_FOR_SIZE((short) 12),
 
     /**
      * Request_for_Quote_Offer
      */
-    REQUESTFOR_QUOTE_OFFER((short) 13),
+    REQUEST_FOR_QUOTE_OFFER((short) 13),
 
     /**
      * High_Dynamic_Collar
@@ -115,17 +115,17 @@ public enum UpdateType {
     /**
      * Request_for_Cross_RFC_Queued
      */
-    REQUESTFOR_CROSS_RFC_QUEUED((short) 25),
+    REQUEST_FOR_CROSS_RFC_QUEUED((short) 25),
 
     /**
      * Request_for_Cross_RFC
      */
-    REQUESTFOR_CROSS_RFC((short) 26),
+    REQUEST_FOR_CROSS_RFC((short) 26),
 
     /**
      * Large_in_Scale_LiS_Trade
      */
-    LARGEIN_SCALE_LI_S_TRADE((short) 27),
+    LARGE_IN_SCALE_LIS_TRADE((short) 27),
 
     /**
      * Basis_Trade
@@ -135,7 +135,7 @@ public enum UpdateType {
     /**
      * Large_in_Scale_LiS_Package_Trade
      */
-    LARGEIN_SCALE_LI_S_PACKAGE_TRADE((short) 29),
+    LARGE_IN_SCALE_LIS_PACKAGE_TRADE((short) 29),
 
     /**
      * Guaranteed_Cross_Trade
@@ -155,7 +155,7 @@ public enum UpdateType {
     /**
      * Exchange_for_Swap_Trade
      */
-    EXCHANGEFOR_SWAP_TRADE((short) 34),
+    EXCHANGE_FOR_SWAP_TRADE((short) 34),
 
     /**
      * Dark_Trade
@@ -165,7 +165,7 @@ public enum UpdateType {
     /**
      * Exchange_for_Physical_Trade_Cash_Leg
      */
-    EXCHANGEFOR_PHYSICAL_TRADE_CASH_LEG((short) 36),
+    EXCHANGE_FOR_PHYSICAL_TRADE_CASH_LEG((short) 36),
 
     /**
      * Strategy_Leg_Conventional_Trade
@@ -175,7 +175,7 @@ public enum UpdateType {
     /**
      * Strategy_Leg_Large_in_Scale_LiS_Trade
      */
-    STRATEGY_LEG_LARGEIN_SCALE_LI_S_TRADE((short) 38),
+    STRATEGY_LEG_LARGE_IN_SCALE_LIS_TRADE((short) 38),
 
     /**
      * Strategy_Leg_Basis_Trade
@@ -225,7 +225,7 @@ public enum UpdateType {
     /**
      * Out_of_Market_Trade
      */
-    OUTOF_MARKET_TRADE((short) 51),
+    OUT_OF_MARKET_TRADE((short) 51),
 
     /**
      * Delta_Neutral_Trade_Underlying_Cash_Leg
@@ -250,12 +250,12 @@ public enum UpdateType {
     /**
      * Request_for_Cross_Trade
      */
-    REQUESTFOR_CROSS_TRADE((short) 56),
+    REQUEST_FOR_CROSS_TRADE((short) 56),
 
     /**
      * Request_for_Cross_Strategy_Leg_Trade
      */
-    REQUESTFOR_CROSS_STRATEGY_LEG_TRADE((short) 57),
+    REQUEST_FOR_CROSS_STRATEGY_LEG_TRADE((short) 57),
 
     /**
      * New_Bid_With_Liquidity_Provider
@@ -295,12 +295,12 @@ public enum UpdateType {
     /**
      * Request_for_Size_Bid
      */
-    REQUESTFOR_SIZE_BID((short) 66),
+    REQUEST_FOR_SIZE_BID((short) 66),
 
     /**
      * Request_for_Size_Offer
      */
-    REQUESTFOR_SIZE_OFFER((short) 67),
+    REQUEST_FOR_SIZE_OFFER((short) 67),
 
     /**
      * Low_LP_Collar
@@ -315,32 +315,32 @@ public enum UpdateType {
     /**
      * ETF_MTF_NAV_Trade_price_in_bp
      */
-    ETFMTFNAV_TRADEPRICEINBP((short) 72),
+    ETF_MTF_NAV_TRADE_PRICE_IN_BP((short) 72),
 
     /**
      * ETF_MTF_NAV_Dark_Trade_price_in_bp
      */
-    ETFMTFNAV_DARK_TRADEPRICEINBP((short) 73),
+    ETF_MTF_NAV_DARK_TRADE_PRICE_IN_BP((short) 73),
 
     /**
      * New_Bid_on_Wholesale_RFC
      */
-    NEW_BIDON_WHOLESALE_RFC((short) 74),
+    NEW_BID_ON_WHOLESALE_RFC((short) 74),
 
     /**
      * New_Offer_on_Wholesale_RFC
      */
-    NEW_OFFERON_WHOLESALE_RFC((short) 75),
+    NEW_OFFER_ON_WHOLESALE_RFC((short) 75),
 
     /**
      * Updated_Bid_on_Wholesale_RFC
      */
-    UPDATED_BIDON_WHOLESALE_RFC((short) 76),
+    UPDATED_BID_ON_WHOLESALE_RFC((short) 76),
 
     /**
      * Updated_Offer_on_Wholesale_RFC
      */
-    UPDATED_OFFERON_WHOLESALE_RFC((short) 77),
+    UPDATED_OFFER_ON_WHOLESALE_RFC((short) 77),
 
     /**
      * Clear_Wholesale_RFC
@@ -350,32 +350,32 @@ public enum UpdateType {
     /**
      * Guaranteed_Cross_Negotiated_deal_NLIQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_NLIQ((short) 79),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_NLIQ((short) 79),
 
     /**
      * Guaranteed_Cross_Negotiated_deal_OILQ
      */
-    GUARANTEED_CROSS_NEGOTIATEDDEAL_OILQ((short) 80),
+    GUARANTEED_CROSS_NEGOTIATED_DEAL_OILQ((short) 80),
 
     /**
      * Large_in_Scale_Trade
      */
-    LARGEIN_SCALE_TRADE((short) 81),
+    LARGE_IN_SCALE_TRADE((short) 81),
 
     /**
      * Large_in_Scale_Trade_in_basis_points
      */
-    LARGEIN_SCALE_TRADEINBASISPOINTS((short) 82),
+    LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 82),
 
     /**
      * Large_in_Scale_Package_Trade_in_basis_points
      */
-    LARGEIN_SCALE_PACKAGE_TRADEINBASISPOINTS((short) 83),
+    LARGE_IN_SCALE_PACKAGE_TRADE_IN_BASIS_POINTS((short) 83),
 
     /**
      * Strategy_Leg_Large_in_Scale_Trade_in_basis_points
      */
-    STRATEGY_LEG_LARGEIN_SCALE_TRADEINBASISPOINTS((short) 84),
+    STRATEGY_LEG_LARGE_IN_SCALE_TRADE_IN_BASIS_POINTS((short) 84),
 
     /**
      * New_Bid_RFQ_Answer
@@ -450,7 +450,7 @@ public enum UpdateType {
     /**
      * Conventional_Trade___Provisional_price
      */
-    CONVENTIONAL_TRADE_PROVISIONALPRICE((short) 100),
+    CONVENTIONAL_TRADE_PROVISIONAL_PRICE((short) 100),
 
     /**
      * High_Order_Price_Control_Collar
@@ -490,7 +490,7 @@ public enum UpdateType {
     /**
      * Strategy_Leg_Conventional_Trade___Provisional_price
      */
-    STRATEGY_LEG_CONVENTIONAL_TRADE_PROVISIONALPRICE((short) 108),
+    STRATEGY_LEG_CONVENTIONAL_TRADE_PROVISIONAL_PRICE((short) 108),
 
     /**
      * Block_Standard_Trade
@@ -510,7 +510,7 @@ public enum UpdateType {
     /**
      * Large_in_Scale_Package_Trade
      */
-    LARGEIN_SCALE_PACKAGE_TRADE((short) 112),
+    LARGE_IN_SCALE_PACKAGE_TRADE((short) 112),
 
     /**
      * Clear_Book

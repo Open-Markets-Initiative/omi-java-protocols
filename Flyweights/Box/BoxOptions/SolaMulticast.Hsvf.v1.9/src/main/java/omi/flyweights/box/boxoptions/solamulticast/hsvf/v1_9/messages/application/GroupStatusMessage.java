@@ -1,6 +1,7 @@
 package omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.messages.application;
 
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.enums.GroupStatus;
+import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.types.Codec;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.types.Flyweight;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.types.Message;
 import omi.flyweights.box.boxoptions.solamulticast.hsvf.v1_9.types.TextView;
@@ -78,6 +79,18 @@ public final class GroupStatusMessage extends Flyweight implements Message {
      */
     public TextView rootSymbol() {
         return rootSymbolView.wrap(buffer, offset + ROOT_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Root of the instrument group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_SYMBOL_OFFSET);
     }
 
     /**

@@ -4,19 +4,19 @@ import java.util.Optional;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.AddOrderIncrementalMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.InstrumentDirectoryEquitiesMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.InstrumentStatusMessage;
-import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.LoginResponseMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.MiFidIiTradeCrossMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.MifidIiTradeMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.OrderBookClearMessage;
-import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.RecoveryRequestMessage;
-import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.RecoveryResponseMessage;
-import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.StatisticsSnapshotMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.SystemEventMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.TopOfBookMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.TradeCrossMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.messages.application.TradeMessage;
+import omi.lseg.turquoise.recovery.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.lseg.turquoise.recovery.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.lseg.turquoise.recovery.gtp.v24_4.messages.session.RecoveryRequestMessage;
+import omi.lseg.turquoise.recovery.gtp.v24_4.messages.session.RecoveryResponseMessage;
+import omi.lseg.turquoise.recovery.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
 import omi.lseg.turquoise.recovery.gtp.v24_4.types.Message;
 
 /**

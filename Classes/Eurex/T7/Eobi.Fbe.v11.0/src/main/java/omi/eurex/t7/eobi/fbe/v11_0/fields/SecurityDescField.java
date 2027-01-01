@@ -9,7 +9,7 @@ import omi.eurex.t7.eobi.fbe.v11_0.types.PrintOptions;
 /**
  * Security Desc
  *
- * <p>A 40-byte ASCII field padded with spaces. Trailing padding is stripped on decode.</p>
+ * <p>A 40-byte ASCII field padded with null characters. Trailing padding is stripped on decode.</p>
  */
 public final class SecurityDescField extends Field {
 
@@ -24,9 +24,9 @@ public final class SecurityDescField extends Field {
     public static final String NAME = "SecurityDesc";
 
     /**
-     * The byte this field is right-padded with (spaces).
+     * The byte this field is right-padded with (null characters).
      */
-    public static final byte PADDING = (byte) ' ';
+    public static final byte PADDING = 0;
 
     private String value = "";
 

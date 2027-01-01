@@ -1,5 +1,10 @@
 package omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.AddOrderMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.AddOrderMpidAttributionMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.EndOfSnapshotMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.MillisecondsMessage;
+import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.SecondsMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.nsmequities.totalview.glimpse.v3_1_f.types.Message;
 import org.agrona.DirectBuffer;
@@ -12,7 +17,17 @@ import org.agrona.DirectBuffer;
  */
 public final class SequencedMessageDecoder {
 
+    private final SecondsMessage secondsMessage = new SecondsMessage();
+
+    private final MillisecondsMessage millisecondsMessage = new MillisecondsMessage();
+
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
+
+    private final AddOrderMessage addOrderMessage = new AddOrderMessage();
+
+    private final AddOrderMpidAttributionMessage addOrderMpidAttributionMessage = new AddOrderMpidAttributionMessage();
+
+    private final EndOfSnapshotMessage endOfSnapshotMessage = new EndOfSnapshotMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -32,9 +47,24 @@ public final class SequencedMessageDecoder {
      */
     public Message decode(char messageType, DirectBuffer buffer, int offset, int end) {
         switch (messageType) {
+            case 'T':
+                secondsMessage.wrap(buffer, offset, end);
+                return secondsMessage;
+            case 'M':
+                millisecondsMessage.wrap(buffer, offset, end);
+                return millisecondsMessage;
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'A':
+                addOrderMessage.wrap(buffer, offset, end);
+                return addOrderMessage;
+            case 'F':
+                addOrderMpidAttributionMessage.wrap(buffer, offset, end);
+                return addOrderMpidAttributionMessage;
+            case 'G':
+                endOfSnapshotMessage.wrap(buffer, offset, end);
+                return endOfSnapshotMessage;
             default:
                 return null;
         }

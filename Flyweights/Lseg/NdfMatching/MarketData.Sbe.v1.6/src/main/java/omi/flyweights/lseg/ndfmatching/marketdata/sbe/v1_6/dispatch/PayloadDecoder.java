@@ -1,12 +1,18 @@
 package omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.dispatch;
 
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.ContextMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.EndOfConflationMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.EstablishMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.FinishedSendingMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.HeartbeatMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.MarketDataRequestMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.MarketDataRequestRejectionMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.NegotiateMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.SecurityDefinitionRequestMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.SecurityStatusMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.SessionRejectMessage;
+import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.TerminateMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.messages.application.TopicMessage;
 import omi.flyweights.lseg.ndfmatching.marketdata.sbe.v1_6.types.Message;
 import org.agrona.DirectBuffer;
@@ -23,6 +29,10 @@ public final class PayloadDecoder {
 
     private final EstablishMessage establishMessage = new EstablishMessage();
 
+    private final SessionRejectMessage sessionRejectMessage = new SessionRejectMessage();
+
+    private final TerminateMessage terminateMessage = new TerminateMessage();
+
     private final HeartbeatMessage heartbeatMessage = new HeartbeatMessage();
 
     private final TopicMessage topicMessage = new TopicMessage();
@@ -33,7 +43,15 @@ public final class PayloadDecoder {
 
     private final SecurityDefinitionRequestMessage securityDefinitionRequestMessage = new SecurityDefinitionRequestMessage();
 
+    private final MarketDataRequestMessage marketDataRequestMessage = new MarketDataRequestMessage();
+
+    private final MarketDataRequestRejectionMessage marketDataRequestRejectionMessage = new MarketDataRequestRejectionMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
+
     private final SecurityStatusMessage securityStatusMessage = new SecurityStatusMessage();
+
+    private final EndOfConflationMessage endOfConflationMessage = new EndOfConflationMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -60,6 +78,14 @@ public final class PayloadDecoder {
             establishMessage.wrap(buffer, offset, end);
             return establishMessage;
         }
+        if (templateId == 502L) {
+            sessionRejectMessage.wrap(buffer, offset, end);
+            return sessionRejectMessage;
+        }
+        if (templateId == 503L) {
+            terminateMessage.wrap(buffer, offset, end);
+            return terminateMessage;
+        }
         if (templateId == 504L) {
             heartbeatMessage.wrap(buffer, offset, end);
             return heartbeatMessage;
@@ -80,9 +106,25 @@ public final class PayloadDecoder {
             securityDefinitionRequestMessage.wrap(buffer, offset, end);
             return securityDefinitionRequestMessage;
         }
+        if (templateId == 3L) {
+            marketDataRequestMessage.wrap(buffer, offset, end);
+            return marketDataRequestMessage;
+        }
+        if (templateId == 6L) {
+            marketDataRequestRejectionMessage.wrap(buffer, offset, end);
+            return marketDataRequestRejectionMessage;
+        }
+        if (templateId == 7L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
+        }
         if (templateId == 10L) {
             securityStatusMessage.wrap(buffer, offset, end);
             return securityStatusMessage;
+        }
+        if (templateId == 11L) {
+            endOfConflationMessage.wrap(buffer, offset, end);
+            return endOfConflationMessage;
         }
         return null;
     }

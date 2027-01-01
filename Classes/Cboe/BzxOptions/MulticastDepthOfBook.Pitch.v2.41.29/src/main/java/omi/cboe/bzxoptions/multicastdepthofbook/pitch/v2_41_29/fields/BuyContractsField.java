@@ -7,7 +7,7 @@ import omi.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.bzxoptions.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Cumulative Buy contracts at the Reference Price and above
+ * Cumulative Buy contracts at the Reference Price and above.
  *
  * <p>An unsigned 32-bit little-endian integer, widened to long.</p>
  */

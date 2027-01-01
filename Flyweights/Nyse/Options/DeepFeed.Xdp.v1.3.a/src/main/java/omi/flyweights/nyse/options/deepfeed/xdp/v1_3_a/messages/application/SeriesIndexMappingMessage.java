@@ -99,8 +99,6 @@ public final class SeriesIndexMappingMessage extends Flyweight implements Messag
      */
     public static final int GROUP_ID_OFFSET = 52;
 
-    private final TextView maturityDateView = new TextView(6, (byte) '\u0000', false, true);
-
     private final TextView strikePriceView = new TextView(10, (byte) '\u0000', false, true);
 
     private final TextView underlyingSymbolView = new TextView(11, (byte) '\u0000', false, true);
@@ -198,12 +196,10 @@ public final class SeriesIndexMappingMessage extends Flyweight implements Messag
     /**
      * YY MM DD
      *
-     * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
-     *
-     * @return the text, its padding left out
+     * @return days since 1970-01-01, as {@code LocalDate.ofEpochDay} reads them, or {@link Codec#NOT_SPELLED} when the characters are not a valid date
      */
-    public TextView maturityDate() {
-        return maturityDateView.wrap(buffer, offset + MATURITY_DATE_OFFSET);
+    public long maturityDate() {
+        return Codec.getClock(buffer, offset + MATURITY_DATE_OFFSET, 6, "eeoodd");
     }
 
     /**
@@ -267,6 +263,18 @@ public final class SeriesIndexMappingMessage extends Flyweight implements Messag
     }
 
     /**
+     * OCC root of option symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long optionSymbolRootRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + OPTION_SYMBOL_ROOT_OFFSET);
+    }
+
+    /**
      * Used by Market Makers. Predefined group of series within a given underlying symbol.
      *
      * @return the value
@@ -291,7 +299,8 @@ public final class SeriesIndexMappingMessage extends Flyweight implements Messag
         builder.append(", streamId=").append(streamId());
         builder.append(", underlyingIndex=").append(underlyingIndex());
         builder.append(", contractMultiplier=").append(contractMultiplier());
-        builder.append(", maturityDate=").append(maturityDate());
+        builder.append(", maturityDate=");
+        Codec.appendText(builder, buffer, offset + MATURITY_DATE_OFFSET, 6);
         PutOrCall putOrCall = putOrCall();
         if (putOrCall == null) {
             builder.append(", putOrCall=").append(putOrCallRaw());

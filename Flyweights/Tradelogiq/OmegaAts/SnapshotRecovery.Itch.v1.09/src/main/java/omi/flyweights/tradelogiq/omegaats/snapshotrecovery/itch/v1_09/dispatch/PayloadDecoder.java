@@ -1,6 +1,7 @@
 package omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.dispatch;
 
 import omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.messages.application.AddOrderMessage;
+import omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.messages.application.ExtendedStockDirectoryMessage;
 import omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.messages.application.StockDirectoryMessage;
 import omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.messages.application.StockTradingActionMessage;
 import omi.flyweights.tradelogiq.omegaats.snapshotrecovery.itch.v1_09.messages.application.SystemEventMessage;
@@ -18,6 +19,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final StockDirectoryMessage stockDirectoryMessage = new StockDirectoryMessage();
+
+    private final ExtendedStockDirectoryMessage extendedStockDirectoryMessage = new ExtendedStockDirectoryMessage();
 
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
@@ -47,6 +50,9 @@ public final class PayloadDecoder {
             case 'R':
                 stockDirectoryMessage.wrap(buffer, offset, end);
                 return stockDirectoryMessage;
+            case 'r':
+                extendedStockDirectoryMessage.wrap(buffer, offset, end);
+                return extendedStockDirectoryMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;

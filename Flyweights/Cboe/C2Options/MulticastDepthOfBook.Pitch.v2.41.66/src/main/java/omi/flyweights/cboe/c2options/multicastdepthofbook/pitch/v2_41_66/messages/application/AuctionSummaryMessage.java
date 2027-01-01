@@ -97,7 +97,19 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
-     * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
+     * Stock Symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_SYMBOL_OFFSET);
+    }
+
+    /**
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      *
      * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
      */
@@ -106,7 +118,7 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
-     * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
+     * O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic Auction (BYX Only).
      *
      * @return the value as it was sent
      */

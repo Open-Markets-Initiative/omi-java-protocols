@@ -20,7 +20,7 @@ public enum EfficientMmtBenchmarkIndicator {
     /**
      * No_Benchmark_or_Reference_Price_Trade
      */
-    NO_BENCHMARKOR_REFERENCE_PRICE_TRADE('-'),
+    NO_BENCHMARK_OR_REFERENCE_PRICE_TRADE('-'),
 
     /**
      * efficientMMTBenchmarkIndicator

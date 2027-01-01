@@ -9,7 +9,7 @@ import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSec
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSingleSidedQuoteMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedStockSummaryMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedSymbolClearMessage;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCancelMessage;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCancelBustMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeCorrectionMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradeMessage;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.messages.application.ConsolidatedTradingSessionChangeMessage;
@@ -40,7 +40,7 @@ public final class RoundTrip {
         check(ConsolidatedSingleSidedQuoteMessage::new);
         checkGrouped(ConsolidatedStockSummaryMessage::new, RoundTrip::wire0, true, true, true, 1, 0);
         check(ConsolidatedSymbolClearMessage::new);
-        check(ConsolidatedTradeCancelMessage::new);
+        check(ConsolidatedTradeCancelBustMessage::new);
         check(ConsolidatedTradeCorrectionMessage::new);
         check(ConsolidatedTradeMessage::new);
         check(ConsolidatedTradingSessionChangeMessage::new);

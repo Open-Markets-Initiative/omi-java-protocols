@@ -10,6 +10,11 @@ import java.util.Optional;
 public enum TradeNow {
 
     /**
+     * use port default
+     */
+    USE_PORT_DEFAULT(' ', "use port default"),
+
+    /**
      * yes
      */
     YES('Y', "yes"),
@@ -54,6 +59,7 @@ public enum TradeNow {
      */
     public static Optional<TradeNow> fromWire(char wire) {
         return switch (wire) {
+            case ' ' -> Optional.of(USE_PORT_DEFAULT);
             case 'Y' -> Optional.of(YES);
             case 'N' -> Optional.of(NO);
             default -> Optional.empty();

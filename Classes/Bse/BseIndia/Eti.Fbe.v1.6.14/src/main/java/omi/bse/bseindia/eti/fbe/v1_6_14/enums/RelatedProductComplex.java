@@ -12,7 +12,7 @@ public enum RelatedProductComplex {
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2, "Standard Option Strategy"),
+    STANDARD_OPTION_STRATEGY((short) 2, "Standard Option Strategy"),
 
     /**
      * Futures Spread
@@ -59,7 +59,7 @@ public enum RelatedProductComplex {
      */
     public static Optional<RelatedProductComplex> fromWire(short wire) {
         return switch (wire) {
-            case 2 -> Optional.of(STANDARDOPTIONSTRATEGY);
+            case 2 -> Optional.of(STANDARD_OPTION_STRATEGY);
             case 5 -> Optional.of(FUTURES_SPREAD);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

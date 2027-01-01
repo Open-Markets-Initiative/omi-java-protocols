@@ -6,25 +6,27 @@ import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.Aucti
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.AuctionTradeMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.ExtendedStatisticsMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.IndicativeQuoteInfoMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.LoginRequestMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.LoginResponseMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.NewsMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OffBookTradeMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OrderBookClearMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OrderDeletedMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OrderExecutedMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OrderExecutedWithPriceSizeMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.OrderModifiedMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.ReplayRequestMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.ReplayResponseMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotCompleteMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotRequestMessage;
-import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.SnapshotResponseMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.RecoveryTradeMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.StatisticsMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.SymbolStatusMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.SystemEventMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.TimeMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.TopOfBookMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.application.TradeMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.LoginRequestMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.LoginResponseMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.ReplayRequestMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.ReplayResponseMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotCompleteMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotRequestMessage;
+import omi.flyweights.jse.itac.marketdata.mitch.v4_07.messages.session.SnapshotResponseMessage;
 import omi.flyweights.jse.itac.marketdata.mitch.v4_07.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -73,6 +75,10 @@ public final class PayloadDecoder {
     private final TradeMessage tradeMessage = new TradeMessage();
 
     private final AuctionTradeMessage auctionTradeMessage = new AuctionTradeMessage();
+
+    private final OffBookTradeMessage offBookTradeMessage = new OffBookTradeMessage();
+
+    private final RecoveryTradeMessage recoveryTradeMessage = new RecoveryTradeMessage();
 
     private final AuctionInfoMessage auctionInfoMessage = new AuctionInfoMessage();
 
@@ -178,6 +184,14 @@ public final class PayloadDecoder {
         if (messageType == 81L) {
             auctionTradeMessage.wrap(buffer, offset, end);
             return auctionTradeMessage;
+        }
+        if (messageType == 120L) {
+            offBookTradeMessage.wrap(buffer, offset, end);
+            return offBookTradeMessage;
+        }
+        if (messageType == 118L) {
+            recoveryTradeMessage.wrap(buffer, offset, end);
+            return recoveryTradeMessage;
         }
         if (messageType == 73L) {
             auctionInfoMessage.wrap(buffer, offset, end);

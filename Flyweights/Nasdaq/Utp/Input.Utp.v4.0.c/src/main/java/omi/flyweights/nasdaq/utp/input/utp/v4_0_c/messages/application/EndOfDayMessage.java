@@ -67,6 +67,18 @@ public final class EndOfDayMessage extends Flyweight implements Message {
     }
 
     /**
+     * Originating Participant
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long origRaw() {
+        return (Codec.getShortBE(buffer, offset + ORIG_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * SIP Timestamp
      *
      * @return nanoseconds since the Unix epoch

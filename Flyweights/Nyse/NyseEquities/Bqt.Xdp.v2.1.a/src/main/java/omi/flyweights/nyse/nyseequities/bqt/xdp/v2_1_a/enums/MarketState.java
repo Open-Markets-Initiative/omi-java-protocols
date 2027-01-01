@@ -8,24 +8,24 @@ package omi.flyweights.nyse.nyseequities.bqt.xdp.v2_1_a.enums;
 public enum MarketState {
 
     /**
-     * Pre-opening
+     * Pre-Opening
      */
     PRE_OPENING('P'),
 
     /**
-     * Early session
+     * Early
      */
-    EARLY_SESSION('E'),
+    EARLY('E'),
 
     /**
-     * Core session
+     * Opened
      */
-    CORE_SESSION('O'),
+    OPENED('O'),
 
     /**
-     * Late session (Non-NYSE only)
+     * Late
      */
-    LATE_SESSION('L'),
+    LATE('L'),
 
     /**
      * Closed

@@ -11,8 +11,8 @@ import omi.binance.binancespot.fixapi.sbe.v1_1.fields.FirstBookUpdateIdField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.LastBookUpdateIdField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.PriceExponentField;
 import omi.binance.binancespot.fixapi.sbe.v1_1.fields.QtyExponentField;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.MarketDataIncrementalDepthMessageMDEntriesAsksGroups;
-import omi.binance.binancespot.fixapi.sbe.v1_1.structs.MarketDataIncrementalDepthMessageMDEntriesBidsGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.DepthMdEntriesAsksGroups;
+import omi.binance.binancespot.fixapi.sbe.v1_1.structs.DepthMdEntriesBidsGroups;
 import omi.binance.binancespot.fixapi.sbe.v1_1.structs.Symbol;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Field;
 import omi.binance.binancespot.fixapi.sbe.v1_1.types.Message;
@@ -58,12 +58,12 @@ public final class MarketDataIncrementalDepthMessage implements Message {
     /**
      * MDEntriesBids Block
      */
-    private final MarketDataIncrementalDepthMessageMDEntriesBidsGroups marketDataIncrementalDepthMessageMDEntriesBidsGroups = new MarketDataIncrementalDepthMessageMDEntriesBidsGroups();
+    private final DepthMdEntriesBidsGroups depthMdEntriesBidsGroups = new DepthMdEntriesBidsGroups();
 
     /**
      * MDEntriesAsks Block
      */
-    private final MarketDataIncrementalDepthMessageMDEntriesAsksGroups marketDataIncrementalDepthMessageMDEntriesAsksGroups = new MarketDataIncrementalDepthMessageMDEntriesAsksGroups();
+    private final DepthMdEntriesAsksGroups depthMdEntriesAsksGroups = new DepthMdEntriesAsksGroups();
 
     /**
      * Symbol data struct
@@ -118,19 +118,19 @@ public final class MarketDataIncrementalDepthMessage implements Message {
     /**
      * MDEntriesBids Block
      *
-     * @return the MarketDataIncrementalDepthMessageMDEntriesBidsGroups record
+     * @return the DepthMdEntriesBidsGroups record
      */
-    public MarketDataIncrementalDepthMessageMDEntriesBidsGroups marketDataIncrementalDepthMessageMDEntriesBidsGroups() {
-        return marketDataIncrementalDepthMessageMDEntriesBidsGroups;
+    public DepthMdEntriesBidsGroups depthMdEntriesBidsGroups() {
+        return depthMdEntriesBidsGroups;
     }
 
     /**
      * MDEntriesAsks Block
      *
-     * @return the MarketDataIncrementalDepthMessageMDEntriesAsksGroups record
+     * @return the DepthMdEntriesAsksGroups record
      */
-    public MarketDataIncrementalDepthMessageMDEntriesAsksGroups marketDataIncrementalDepthMessageMDEntriesAsksGroups() {
-        return marketDataIncrementalDepthMessageMDEntriesAsksGroups;
+    public DepthMdEntriesAsksGroups depthMdEntriesAsksGroups() {
+        return depthMdEntriesAsksGroups;
     }
 
     /**
@@ -149,7 +149,7 @@ public final class MarketDataIncrementalDepthMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + marketDataIncrementalDepthMessageMDEntriesBidsGroups.byteLength() - MarketDataIncrementalDepthMessageMDEntriesBidsGroups.MINIMUM_BYTE_LENGTH + marketDataIncrementalDepthMessageMDEntriesAsksGroups.byteLength() - MarketDataIncrementalDepthMessageMDEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + depthMdEntriesBidsGroups.byteLength() - DepthMdEntriesBidsGroups.MINIMUM_BYTE_LENGTH + depthMdEntriesAsksGroups.byteLength() - DepthMdEntriesAsksGroups.MINIMUM_BYTE_LENGTH + symbol.byteLength() - Symbol.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -205,17 +205,17 @@ public final class MarketDataIncrementalDepthMessage implements Message {
             return false;
         }
         cursor += QtyExponentField.BYTE_LENGTH;
-        if (!marketDataIncrementalDepthMessageMDEntriesBidsGroups.parseFrom(data, cursor, end - 4)) {
+        if (!depthMdEntriesBidsGroups.parseFrom(data, cursor, end - 4)) {
             return false;
         }
-        cursor += marketDataIncrementalDepthMessageMDEntriesBidsGroups.byteLength();
+        cursor += depthMdEntriesBidsGroups.byteLength();
         if (end - cursor < 4) {
             return false;
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
+        if (!depthMdEntriesAsksGroups.parseFrom(data, cursor, end - 1)) {
             return false;
         }
-        cursor += marketDataIncrementalDepthMessageMDEntriesAsksGroups.byteLength();
+        cursor += depthMdEntriesAsksGroups.byteLength();
         if (end - cursor < 1) {
             return false;
         }
@@ -235,8 +235,8 @@ public final class MarketDataIncrementalDepthMessage implements Message {
         cursor = lastBookUpdateId.encode(data, cursor);
         cursor = priceExponent.encode(data, cursor);
         cursor = qtyExponent.encode(data, cursor);
-        cursor = marketDataIncrementalDepthMessageMDEntriesBidsGroups.encode(data, cursor);
-        cursor = marketDataIncrementalDepthMessageMDEntriesAsksGroups.encode(data, cursor);
+        cursor = depthMdEntriesBidsGroups.encode(data, cursor);
+        cursor = depthMdEntriesAsksGroups.encode(data, cursor);
         cursor = symbol.encode(data, cursor);
         return cursor;
     }
@@ -253,8 +253,8 @@ public final class MarketDataIncrementalDepthMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        marketDataIncrementalDepthMessageMDEntriesBidsGroups.clear();
-        marketDataIncrementalDepthMessageMDEntriesAsksGroups.clear();
+        depthMdEntriesBidsGroups.clear();
+        depthMdEntriesAsksGroups.clear();
         symbol.clear();
         this.buffer = null;
         this.decoded = false;
@@ -275,10 +275,10 @@ public final class MarketDataIncrementalDepthMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesBidsGroups.isRecognized()) {
+        if (!depthMdEntriesBidsGroups.isRecognized()) {
             return false;
         }
-        return marketDataIncrementalDepthMessageMDEntriesAsksGroups.isRecognized();
+        return depthMdEntriesAsksGroups.isRecognized();
     }
 
     @Override
@@ -291,10 +291,10 @@ public final class MarketDataIncrementalDepthMessage implements Message {
                 return false;
             }
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesBidsGroups.isValid()) {
+        if (!depthMdEntriesBidsGroups.isValid()) {
             return false;
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesAsksGroups.isValid()) {
+        if (!depthMdEntriesAsksGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -332,11 +332,11 @@ public final class MarketDataIncrementalDepthMessage implements Message {
         if (!qtyExponent.isDecoded()) {
             return Optional.of(qtyExponent);
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesBidsGroups.isDecoded()) {
-            return marketDataIncrementalDepthMessageMDEntriesBidsGroups.failedAt();
+        if (!depthMdEntriesBidsGroups.isDecoded()) {
+            return depthMdEntriesBidsGroups.failedAt();
         }
-        if (!marketDataIncrementalDepthMessageMDEntriesAsksGroups.isDecoded()) {
-            return marketDataIncrementalDepthMessageMDEntriesAsksGroups.failedAt();
+        if (!depthMdEntriesAsksGroups.isDecoded()) {
+            return depthMdEntriesAsksGroups.failedAt();
         }
         if (!symbol.isDecoded()) {
             return symbol.failedAt();
@@ -371,8 +371,8 @@ public final class MarketDataIncrementalDepthMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(marketDataIncrementalDepthMessageMDEntriesBidsGroups.diffFields(message.marketDataIncrementalDepthMessageMDEntriesBidsGroups));
-        changed.addAll(marketDataIncrementalDepthMessageMDEntriesAsksGroups.diffFields(message.marketDataIncrementalDepthMessageMDEntriesAsksGroups));
+        changed.addAll(depthMdEntriesBidsGroups.diffFields(message.depthMdEntriesBidsGroups));
+        changed.addAll(depthMdEntriesAsksGroups.diffFields(message.depthMdEntriesAsksGroups));
         return changed;
     }
 
@@ -407,9 +407,9 @@ public final class MarketDataIncrementalDepthMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            marketDataIncrementalDepthMessageMDEntriesBidsGroups.toFormattedString(builder, options);
+            depthMdEntriesBidsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            marketDataIncrementalDepthMessageMDEntriesAsksGroups.toFormattedString(builder, options);
+            depthMdEntriesAsksGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -421,8 +421,8 @@ public final class MarketDataIncrementalDepthMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        marketDataIncrementalDepthMessageMDEntriesBidsGroups.toFormattedString(builder, nested);
-        marketDataIncrementalDepthMessageMDEntriesAsksGroups.toFormattedString(builder, nested);
+        depthMdEntriesBidsGroups.toFormattedString(builder, nested);
+        depthMdEntriesAsksGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -438,11 +438,11 @@ public final class MarketDataIncrementalDepthMessage implements Message {
         if (!(other instanceof MarketDataIncrementalDepthMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && marketDataIncrementalDepthMessageMDEntriesBidsGroups.equals(message.marketDataIncrementalDepthMessageMDEntriesBidsGroups) && marketDataIncrementalDepthMessageMDEntriesAsksGroups.equals(message.marketDataIncrementalDepthMessageMDEntriesAsksGroups);
+        return fields.equals(message.fields) && depthMdEntriesBidsGroups.equals(message.depthMdEntriesBidsGroups) && depthMdEntriesAsksGroups.equals(message.depthMdEntriesAsksGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, marketDataIncrementalDepthMessageMDEntriesBidsGroups, marketDataIncrementalDepthMessageMDEntriesAsksGroups);
+        return Objects.hash(fields, depthMdEntriesBidsGroups, depthMdEntriesAsksGroups);
     }
 }

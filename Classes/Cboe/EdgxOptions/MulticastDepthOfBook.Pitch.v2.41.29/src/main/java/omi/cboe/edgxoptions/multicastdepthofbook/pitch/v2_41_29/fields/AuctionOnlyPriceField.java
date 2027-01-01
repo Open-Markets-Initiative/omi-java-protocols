@@ -10,7 +10,7 @@ import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.FieldKind;
 import omi.cboe.edgxoptions.multicastdepthofbook.pitch.v2_41_29.types.PrintOptions;
 
 /**
- * Uncollared VMIM price computed on the queuing book only
+ * Uncollared VMIM price computed on the queuing book only.
  *
  * <p>Fixed-point decimal: a raw 8-byte little-endian unsigned integer scaled by 10^-4.</p>
  */

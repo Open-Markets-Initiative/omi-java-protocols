@@ -12,7 +12,7 @@ public enum RiskLimitRequestingPartyRole {
     /**
      * requested by Clearing firm
      */
-    CLEARINGFIRM((short) 4, "requested by Clearing firm"),
+    CLEARING_FIRM((short) 4, "requested by Clearing firm"),
 
     /**
      * requested by Exchange
@@ -22,7 +22,7 @@ public enum RiskLimitRequestingPartyRole {
     /**
      * requested by Executing firm
      */
-    EXECUTINGUNIT((short) 59, "requested by Executing firm"),
+    EXECUTING_UNIT((short) 59, "requested by Executing firm"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum RiskLimitRequestingPartyRole {
      */
     public static Optional<RiskLimitRequestingPartyRole> fromWire(short wire) {
         return switch (wire) {
-            case 4 -> Optional.of(CLEARINGFIRM);
+            case 4 -> Optional.of(CLEARING_FIRM);
             case 22 -> Optional.of(EXCHANGE);
-            case 59 -> Optional.of(EXECUTINGUNIT);
+            case 59 -> Optional.of(EXECUTING_UNIT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

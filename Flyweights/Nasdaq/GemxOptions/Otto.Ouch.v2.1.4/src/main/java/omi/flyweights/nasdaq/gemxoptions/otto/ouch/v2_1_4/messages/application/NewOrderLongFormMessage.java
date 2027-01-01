@@ -240,6 +240,18 @@ public final class NewOrderLongFormMessage extends Flyweight implements Message 
     }
 
     /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Instrument ID, as specified by Option Directory notifications
      *
      * @return the value
@@ -280,6 +292,18 @@ public final class NewOrderLongFormMessage extends Flyweight implements Message 
     }
 
     /**
+     * Sub-account/MM Identifier at the registered exchange
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * OCC # to use for clearing (give up)
      *
      * @return the value
@@ -308,6 +332,18 @@ public final class NewOrderLongFormMessage extends Flyweight implements Message 
      */
     public TextView preferredParty() {
         return preferredPartyView.wrap(buffer, offset + PREFERRED_PARTY_OFFSET);
+    }
+
+    /**
+     * IFI of the preferred Market Maker. Blank if none.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long preferredPartyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + PREFERRED_PARTY_OFFSET);
     }
 
     /**
@@ -616,6 +652,18 @@ public final class NewOrderLongFormMessage extends Flyweight implements Message 
      */
     public TextView stockLegMpid() {
         return stockLegMpidView.wrap(buffer, offset + STOCK_LEG_MPID_OFFSET);
+    }
+
+    /**
+     * Give-up for the stock leg
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockLegMpidRaw() {
+        return (Codec.getIntBE(buffer, offset + STOCK_LEG_MPID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

@@ -100,6 +100,18 @@ public final class ModifyTradeResponseMessage extends Flyweight implements Messa
     }
 
     /**
+     * Firm ID (e.g. ABCD, 123A)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Client's identifier of the request. It is echoed back with either Mass Cancel Response or Reject
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

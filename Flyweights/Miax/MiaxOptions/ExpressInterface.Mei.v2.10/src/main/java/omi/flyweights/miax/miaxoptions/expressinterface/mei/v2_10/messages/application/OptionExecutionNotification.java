@@ -139,6 +139,18 @@ public final class OptionExecutionNotification extends Flyweight implements Mess
     }
 
     /**
+     * MIAX assigned ID of the Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * MIAX Product ID mapped to a given option. It is assigned per trading session and is valid for that session.
      *
      * @return the value

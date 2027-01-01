@@ -2,6 +2,7 @@ package omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.dispatch;
 
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.AddOrderMessage;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.DeleteOrderMessage;
+import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.ImbalanceMessage;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.LoginAcceptedMessage;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.LoginRejectedMessage;
 import omi.flyweights.nyse.nysebonds.depthofbook.abp.v4_01_b.messages.application.ModifyOrderMessage;
@@ -29,6 +30,8 @@ public final class PayloadDecoder {
     private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
+
+    private final ImbalanceMessage imbalanceMessage = new ImbalanceMessage();
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
@@ -68,6 +71,9 @@ public final class PayloadDecoder {
             case 'K':
                 deleteOrderMessage.wrap(buffer, offset, end);
                 return deleteOrderMessage;
+            case 'W':
+                imbalanceMessage.wrap(buffer, offset, end);
+                return imbalanceMessage;
             case 'Y':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;

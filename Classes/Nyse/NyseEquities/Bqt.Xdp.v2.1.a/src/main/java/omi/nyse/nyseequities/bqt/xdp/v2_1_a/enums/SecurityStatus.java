@@ -10,9 +10,9 @@ import java.util.Optional;
 public enum SecurityStatus {
 
     /**
-     * Opening Delay (NYSE tape A only)
+     * Opening Delay (NYSE only)
      */
-    OPENING_DELAY('3', "Opening Delay (NYSE tape A only)"),
+    OPENING_DELAY('3', "Opening Delay (NYSE only)"),
 
     /**
      * Trading Halt
@@ -25,9 +25,9 @@ public enum SecurityStatus {
     RESUME('5', "Resume"),
 
     /**
-     * No open/no resume (NYSE tape A only)
+     * No open/no resume (NYSE only)
      */
-    NO_OPENNO_RESUME('6', "No open/no resume (NYSE tape A only)"),
+    NO_OPENNO_RESUME('6', "No open/no resume (NYSE only)"),
 
     /**
      * Short Sale Restriction Activated (Day 1)
@@ -50,19 +50,19 @@ public enum SecurityStatus {
     PRE_OPENING('P', "Pre-opening"),
 
     /**
-     * Early session
+     * Early
      */
-    EARLY_SESSION('E', "Early session"),
+    EARLY('E', "Early"),
 
     /**
-     * Core session
+     * Opened
      */
-    CORE_SESSION('O', "Core session"),
+    OPENED('O', "Opened"),
 
     /**
-     * Late session (Non-NYSE only)
+     * Late
      */
-    LATE_SESSION_NON_NYSE_ONLY('L', "Late session (Non-NYSE only)"),
+    LATE('L', "Late"),
 
     /**
      * Closed
@@ -70,9 +70,9 @@ public enum SecurityStatus {
     CLOSED('X', "Closed"),
 
     /**
-     * Time
+     * T - Time
      */
-    TIME('T', "Time"),
+    T_TIME('T', "T - Time"),
 
     /**
      * Price Indication
@@ -85,9 +85,9 @@ public enum SecurityStatus {
     PRE_OPENING_PRICE_INDICATION('G', "Pre-Opening Price Indication"),
 
     /**
-     * Rule 15 Indication
+     * Rule 15 Indication.
      */
-    RULE_15_INDICATION('R', "Rule 15 Indication");
+    RULE_15_INDICATION('R', "Rule 15 Indication.");
 
     private final char wire;
 
@@ -132,11 +132,11 @@ public enum SecurityStatus {
             case 'C' -> Optional.of(SHORT_SALE_RESTRICTION_CONTINUED_DAY_2);
             case 'D' -> Optional.of(SHORT_SALE_RESTRICTION_DEACTIVATED);
             case 'P' -> Optional.of(PRE_OPENING);
-            case 'E' -> Optional.of(EARLY_SESSION);
-            case 'O' -> Optional.of(CORE_SESSION);
-            case 'L' -> Optional.of(LATE_SESSION_NON_NYSE_ONLY);
+            case 'E' -> Optional.of(EARLY);
+            case 'O' -> Optional.of(OPENED);
+            case 'L' -> Optional.of(LATE);
             case 'X' -> Optional.of(CLOSED);
-            case 'T' -> Optional.of(TIME);
+            case 'T' -> Optional.of(T_TIME);
             case 'I' -> Optional.of(PRICE_INDICATION);
             case 'G' -> Optional.of(PRE_OPENING_PRICE_INDICATION);
             case 'R' -> Optional.of(RULE_15_INDICATION);

@@ -1,7 +1,6 @@
 package omi.flyweights.miax.emeraldoptions.orderfeed.mach.v1_1.dispatch;
 
 import omi.flyweights.miax.emeraldoptions.orderfeed.mach.v1_1.messages.application.EndOfRefreshNotificationMessage;
-import omi.flyweights.miax.emeraldoptions.orderfeed.mach.v1_1.messages.application.RefreshRequestMessage;
 import omi.flyweights.miax.emeraldoptions.orderfeed.mach.v1_1.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -12,8 +11,6 @@ import org.agrona.DirectBuffer;
  * valid until this decoder decodes the next message of its type. A decoder is not safe to share between threads.</p>
  */
 public final class UnsequencedMessageDecoder {
-
-    private final RefreshRequestMessage refreshRequestMessage = new RefreshRequestMessage();
 
     private final EndOfRefreshNotificationMessage endOfRefreshNotificationMessage = new EndOfRefreshNotificationMessage();
 
@@ -35,9 +32,6 @@ public final class UnsequencedMessageDecoder {
      */
     public Message decode(char unsequencedMessageType, DirectBuffer buffer, int offset, int end) {
         switch (unsequencedMessageType) {
-            case 'R':
-                refreshRequestMessage.wrap(buffer, offset, end);
-                return refreshRequestMessage;
             case 'E':
                 endOfRefreshNotificationMessage.wrap(buffer, offset, end);
                 return endOfRefreshNotificationMessage;

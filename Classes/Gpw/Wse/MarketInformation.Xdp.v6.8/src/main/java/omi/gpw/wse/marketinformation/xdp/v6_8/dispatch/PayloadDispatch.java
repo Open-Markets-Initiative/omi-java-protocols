@@ -4,6 +4,7 @@ import java.util.Optional;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.ClassStateChangeMessage;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.CollarsMessage;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.EndReferentialMessage;
+import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.GenericWseMessage;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.IndicativeMatchingPriceMessage;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.InstrumentStateChangeMessage;
 import omi.gpw.wse.marketinformation.xdp.v6_8.messages.application.MailMessage;
@@ -17,8 +18,6 @@ import omi.gpw.wse.marketinformation.xdp.v6_8.types.Message;
 
 /**
  * Selects the message a Payload branch holds by its Message Type.
- *
- * <p>Messages it may select that this library does not decode: GenericWseMessage.</p>
  */
 public final class PayloadDispatch {
 
@@ -58,6 +57,8 @@ public final class PayloadDispatch {
             message = new IndicativeMatchingPriceMessage();
         } else if (messageType == 560L) {
             message = new ShortSaleChangeMessage();
+        } else if (messageType == 592L) {
+            message = new GenericWseMessage();
         } else if (messageType == 595L) {
             message = new OpenPositionMessage();
         } else {

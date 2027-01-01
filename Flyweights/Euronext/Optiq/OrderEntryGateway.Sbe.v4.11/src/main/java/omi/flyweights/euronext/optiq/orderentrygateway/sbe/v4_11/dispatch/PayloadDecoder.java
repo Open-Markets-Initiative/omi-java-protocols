@@ -1,33 +1,48 @@
 package omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.dispatch;
 
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.AckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.AskForQuoteMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.CollarBreachConfirmationMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.CrossOrderMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.DeclarationCancelAndRefusalMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.FillMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.FundPriceInputAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.FundPriceInputMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.InstrumentSynchronizationListMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.KillMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.LiquidityProviderCommandMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.LogonAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.LogonMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.LogonRejectMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.LogoutMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.MassCancelAckMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.MmProtectionAckMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.MmProtectionRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.MmSignInAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.MmSignInMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.NewWholesaleOrderMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.OpenOrderRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.OwnershipRequestAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.OwnershipRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.PriceInputMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.QuoteAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.QuoteRequestMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.QuotesMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RejectMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RequestForExecutionMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RequestForImpliedExecutionMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RfqAuditMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RfqMatchingStatusMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RfqNotificationMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.RfqlpMatchingStatusMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.SecurityDefinitionAckMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.SecurityDefinitionRequestMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.SynchronizationTimeMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.TechnicalRejectMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.TradeBustNotificationMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.WaveForLiquidityMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.WaveForLiquidityNotificationMessage;
+import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.messages.application.WholesaleOrderAckMessage;
 import omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -39,7 +54,21 @@ import org.agrona.DirectBuffer;
  */
 public final class PayloadDecoder {
 
+    private final AckMessage ackMessage = new AckMessage();
+
+    private final FillMessage fillMessage = new FillMessage();
+
+    private final KillMessage killMessage = new KillMessage();
+
+    private final RejectMessage rejectMessage = new RejectMessage();
+
+    private final QuotesMessage quotesMessage = new QuotesMessage();
+
+    private final QuoteAckMessage quoteAckMessage = new QuoteAckMessage();
+
     private final QuoteRequestMessage quoteRequestMessage = new QuoteRequestMessage();
+
+    private final MassCancelAckMessage massCancelAckMessage = new MassCancelAckMessage();
 
     private final OpenOrderRequestMessage openOrderRequestMessage = new OpenOrderRequestMessage();
 
@@ -69,11 +98,27 @@ public final class PayloadDecoder {
 
     private final MmSignInAckMessage mmSignInAckMessage = new MmSignInAckMessage();
 
+    private final InstrumentSynchronizationListMessage instrumentSynchronizationListMessage = new InstrumentSynchronizationListMessage();
+
     private final SynchronizationTimeMessage synchronizationTimeMessage = new SynchronizationTimeMessage();
+
+    private final SecurityDefinitionRequestMessage securityDefinitionRequestMessage = new SecurityDefinitionRequestMessage();
 
     private final SecurityDefinitionAckMessage securityDefinitionAckMessage = new SecurityDefinitionAckMessage();
 
+    private final MmProtectionRequestMessage mmProtectionRequestMessage = new MmProtectionRequestMessage();
+
+    private final MmProtectionAckMessage mmProtectionAckMessage = new MmProtectionAckMessage();
+
+    private final NewWholesaleOrderMessage newWholesaleOrderMessage = new NewWholesaleOrderMessage();
+
+    private final WholesaleOrderAckMessage wholesaleOrderAckMessage = new WholesaleOrderAckMessage();
+
     private final RequestForImpliedExecutionMessage requestForImpliedExecutionMessage = new RequestForImpliedExecutionMessage();
+
+    private final CrossOrderMessage crossOrderMessage = new CrossOrderMessage();
+
+    private final RfqAuditMessage rfqAuditMessage = new RfqAuditMessage();
 
     private final WaveForLiquidityMessage waveForLiquidityMessage = new WaveForLiquidityMessage();
 
@@ -112,9 +157,37 @@ public final class PayloadDecoder {
      * @throws omi.flyweights.euronext.optiq.orderentrygateway.sbe.v4_11.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 3L) {
+            ackMessage.wrap(buffer, offset, end);
+            return ackMessage;
+        }
+        if (templateId == 4L) {
+            fillMessage.wrap(buffer, offset, end);
+            return fillMessage;
+        }
+        if (templateId == 5L) {
+            killMessage.wrap(buffer, offset, end);
+            return killMessage;
+        }
+        if (templateId == 7L) {
+            rejectMessage.wrap(buffer, offset, end);
+            return rejectMessage;
+        }
+        if (templateId == 8L) {
+            quotesMessage.wrap(buffer, offset, end);
+            return quotesMessage;
+        }
+        if (templateId == 9L) {
+            quoteAckMessage.wrap(buffer, offset, end);
+            return quoteAckMessage;
+        }
         if (templateId == 10L) {
             quoteRequestMessage.wrap(buffer, offset, end);
             return quoteRequestMessage;
+        }
+        if (templateId == 14L) {
+            massCancelAckMessage.wrap(buffer, offset, end);
+            return massCancelAckMessage;
         }
         if (templateId == 15L) {
             openOrderRequestMessage.wrap(buffer, offset, end);
@@ -172,17 +245,49 @@ public final class PayloadDecoder {
             mmSignInAckMessage.wrap(buffer, offset, end);
             return mmSignInAckMessage;
         }
+        if (templateId == 50L) {
+            instrumentSynchronizationListMessage.wrap(buffer, offset, end);
+            return instrumentSynchronizationListMessage;
+        }
         if (templateId == 51L) {
             synchronizationTimeMessage.wrap(buffer, offset, end);
             return synchronizationTimeMessage;
+        }
+        if (templateId == 60L) {
+            securityDefinitionRequestMessage.wrap(buffer, offset, end);
+            return securityDefinitionRequestMessage;
         }
         if (templateId == 61L) {
             securityDefinitionAckMessage.wrap(buffer, offset, end);
             return securityDefinitionAckMessage;
         }
+        if (templateId == 62L) {
+            mmProtectionRequestMessage.wrap(buffer, offset, end);
+            return mmProtectionRequestMessage;
+        }
+        if (templateId == 63L) {
+            mmProtectionAckMessage.wrap(buffer, offset, end);
+            return mmProtectionAckMessage;
+        }
+        if (templateId == 64L) {
+            newWholesaleOrderMessage.wrap(buffer, offset, end);
+            return newWholesaleOrderMessage;
+        }
+        if (templateId == 65L) {
+            wholesaleOrderAckMessage.wrap(buffer, offset, end);
+            return wholesaleOrderAckMessage;
+        }
         if (templateId == 66L) {
             requestForImpliedExecutionMessage.wrap(buffer, offset, end);
             return requestForImpliedExecutionMessage;
+        }
+        if (templateId == 67L) {
+            crossOrderMessage.wrap(buffer, offset, end);
+            return crossOrderMessage;
+        }
+        if (templateId == 72L) {
+            rfqAuditMessage.wrap(buffer, offset, end);
+            return rfqAuditMessage;
         }
         if (templateId == 73L) {
             waveForLiquidityMessage.wrap(buffer, offset, end);

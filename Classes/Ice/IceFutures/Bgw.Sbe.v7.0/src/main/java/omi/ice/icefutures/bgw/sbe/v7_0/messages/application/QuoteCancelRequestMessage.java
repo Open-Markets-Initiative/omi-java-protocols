@@ -9,7 +9,7 @@ import java.util.Optional;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.OriginatorUserIdField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteCancelTypeField;
 import omi.ice.icefutures.bgw.sbe.v7_0.fields.QuoteIdField;
-import omi.ice.icefutures.bgw.sbe.v7_0.structs.QuoteCancelRequestMessageNoQuoteEntriesGroups;
+import omi.ice.icefutures.bgw.sbe.v7_0.structs.QuoteEntriesGroups;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Field;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.Message;
 import omi.ice.icefutures.bgw.sbe.v7_0.types.PrintOptions;
@@ -49,7 +49,7 @@ public final class QuoteCancelRequestMessage implements Message {
     /**
      * noQuoteEntries Block
      */
-    private final QuoteCancelRequestMessageNoQuoteEntriesGroups quoteCancelRequestMessageNoQuoteEntriesGroups = new QuoteCancelRequestMessageNoQuoteEntriesGroups();
+    private final QuoteEntriesGroups quoteEntriesGroups = new QuoteEntriesGroups();
 
     /**
      * This message's fields, in wire order.
@@ -90,10 +90,10 @@ public final class QuoteCancelRequestMessage implements Message {
     /**
      * noQuoteEntries Block
      *
-     * @return the QuoteCancelRequestMessageNoQuoteEntriesGroups record
+     * @return the QuoteEntriesGroups record
      */
-    public QuoteCancelRequestMessageNoQuoteEntriesGroups quoteCancelRequestMessageNoQuoteEntriesGroups() {
-        return quoteCancelRequestMessageNoQuoteEntriesGroups;
+    public QuoteEntriesGroups quoteEntriesGroups() {
+        return quoteEntriesGroups;
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class QuoteCancelRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + quoteCancelRequestMessageNoQuoteEntriesGroups.byteLength() - QuoteCancelRequestMessageNoQuoteEntriesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + quoteEntriesGroups.byteLength() - QuoteEntriesGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -155,10 +155,10 @@ public final class QuoteCancelRequestMessage implements Message {
             return false;
         }
         cursor += OriginatorUserIdField.BYTE_LENGTH;
-        if (!quoteCancelRequestMessageNoQuoteEntriesGroups.parseFrom(data, cursor, end)) {
+        if (!quoteEntriesGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += quoteCancelRequestMessageNoQuoteEntriesGroups.byteLength();
+        cursor += quoteEntriesGroups.byteLength();
 
         return cursor <= end;
     }
@@ -170,7 +170,7 @@ public final class QuoteCancelRequestMessage implements Message {
         cursor = quoteId.encode(data, cursor);
         cursor = quoteCancelType.encode(data, cursor);
         cursor = originatorUserId.encode(data, cursor);
-        cursor = quoteCancelRequestMessageNoQuoteEntriesGroups.encode(data, cursor);
+        cursor = quoteEntriesGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -186,7 +186,7 @@ public final class QuoteCancelRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        quoteCancelRequestMessageNoQuoteEntriesGroups.clear();
+        quoteEntriesGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -206,7 +206,7 @@ public final class QuoteCancelRequestMessage implements Message {
                 return false;
             }
         }
-        return quoteCancelRequestMessageNoQuoteEntriesGroups.isRecognized();
+        return quoteEntriesGroups.isRecognized();
     }
 
     @Override
@@ -219,7 +219,7 @@ public final class QuoteCancelRequestMessage implements Message {
                 return false;
             }
         }
-        if (!quoteCancelRequestMessageNoQuoteEntriesGroups.isValid()) {
+        if (!quoteEntriesGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -254,8 +254,8 @@ public final class QuoteCancelRequestMessage implements Message {
         if (!originatorUserId.isDecoded()) {
             return Optional.of(originatorUserId);
         }
-        if (!quoteCancelRequestMessageNoQuoteEntriesGroups.isDecoded()) {
-            return quoteCancelRequestMessageNoQuoteEntriesGroups.failedAt();
+        if (!quoteEntriesGroups.isDecoded()) {
+            return quoteEntriesGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -286,7 +286,7 @@ public final class QuoteCancelRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(quoteCancelRequestMessageNoQuoteEntriesGroups.diffFields(message.quoteCancelRequestMessageNoQuoteEntriesGroups));
+        changed.addAll(quoteEntriesGroups.diffFields(message.quoteEntriesGroups));
         return changed;
     }
 
@@ -321,7 +321,7 @@ public final class QuoteCancelRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            quoteCancelRequestMessageNoQuoteEntriesGroups.toFormattedString(builder, options);
+            quoteEntriesGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -333,7 +333,7 @@ public final class QuoteCancelRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        quoteCancelRequestMessageNoQuoteEntriesGroups.toFormattedString(builder, nested);
+        quoteEntriesGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -349,11 +349,11 @@ public final class QuoteCancelRequestMessage implements Message {
         if (!(other instanceof QuoteCancelRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && quoteCancelRequestMessageNoQuoteEntriesGroups.equals(message.quoteCancelRequestMessageNoQuoteEntriesGroups);
+        return fields.equals(message.fields) && quoteEntriesGroups.equals(message.quoteEntriesGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, quoteCancelRequestMessageNoQuoteEntriesGroups);
+        return Objects.hash(fields, quoteEntriesGroups);
     }
 }

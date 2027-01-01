@@ -94,6 +94,18 @@ public final class ForeignSharesAvailableMessage extends Flyweight implements Me
     }
 
     /**
+     * The product code for the orderbook.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productCodeRaw() {
+        return Codec.getLongBE(buffer, offset + PRODUCT_CODE_OFFSET);
+    }
+
+    /**
      * Identifier of the foreign ownership rule for which this message applies.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -102,6 +114,18 @@ public final class ForeignSharesAvailableMessage extends Flyweight implements Me
      */
     public TextView ownershipRuleId() {
         return ownershipRuleIdView.wrap(buffer, offset + OWNERSHIP_RULE_ID_OFFSET);
+    }
+
+    /**
+     * Identifier of the foreign ownership rule for which this message applies.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long ownershipRuleIdRaw() {
+        return (Codec.getShortBE(buffer, offset + OWNERSHIP_RULE_ID_OFFSET) & 0xFFFFL);
     }
 
     /**

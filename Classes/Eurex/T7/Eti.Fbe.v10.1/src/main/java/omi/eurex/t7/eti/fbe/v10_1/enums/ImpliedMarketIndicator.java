@@ -12,12 +12,12 @@ public enum ImpliedMarketIndicator {
     /**
      * Not implied
      */
-    NOTIMPLIED((short) 0, "Not implied"),
+    NOT_IMPLIED((short) 0, "Not implied"),
 
     /**
      * Both Implied-in and Implied-out
      */
-    IMPLIEDINOUT((short) 3, "Both Implied-in and Implied-out"),
+    IMPLIED_IN_OUT((short) 3, "Both Implied-in and Implied-out"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum ImpliedMarketIndicator {
      */
     public static Optional<ImpliedMarketIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOTIMPLIED);
-            case 3 -> Optional.of(IMPLIEDINOUT);
+            case 0 -> Optional.of(NOT_IMPLIED);
+            case 3 -> Optional.of(IMPLIED_IN_OUT);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

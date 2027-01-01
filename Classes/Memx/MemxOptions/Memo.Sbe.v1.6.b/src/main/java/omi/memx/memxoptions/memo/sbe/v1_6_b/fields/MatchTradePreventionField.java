@@ -8,7 +8,7 @@ import omi.memx.memxoptions.memo.sbe.v1_6_b.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_6_b.types.PrintOptions;
 
 /**
- * Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
+ * Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.
  */
 public final class MatchTradePreventionField extends Field {
 

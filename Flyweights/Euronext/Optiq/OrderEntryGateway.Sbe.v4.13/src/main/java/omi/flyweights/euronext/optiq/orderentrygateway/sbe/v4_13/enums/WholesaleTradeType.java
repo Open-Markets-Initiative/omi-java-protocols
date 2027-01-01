@@ -10,7 +10,7 @@ public enum WholesaleTradeType {
     /**
      * Large_in_Scale_Trade_Formerly_Block_Trade
      */
-    LARGEIN_SCALE_TRADE_FORMERLY_BLOCK_TRADE((short) 0),
+    LARGE_IN_SCALE_TRADE_FORMERLY_BLOCK_TRADE((short) 0),
 
     /**
      * Against_Actual

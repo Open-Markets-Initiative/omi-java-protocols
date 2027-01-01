@@ -34,6 +34,11 @@ public final class AdministrativeMessage implements Message {
     public static final boolean RUNS_TO_END = true;
 
     /**
+     * How many of the bytes it is given this message leaves after itself, which its frame holds next.
+     */
+    public static final int LEAVES_AT_END = 2;
+
+    /**
      * This message's declared name.
      */
     public static final String NAME = "Administrative Message";
@@ -108,7 +113,7 @@ public final class AdministrativeMessage implements Message {
         }
 
         int cursor = offset;
-        if (!freeText.parse(data, cursor, (long) (end) - cursor, end)) {
+        if (!freeText.parse(data, cursor, (long) (end) - cursor - 2, end)) {
             return false;
         }
         cursor += freeText.byteLength();

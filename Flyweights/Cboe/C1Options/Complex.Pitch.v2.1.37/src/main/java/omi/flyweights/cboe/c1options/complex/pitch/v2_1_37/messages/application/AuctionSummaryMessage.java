@@ -97,6 +97,18 @@ public final class AuctionSummaryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Complex Instrument Id right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long complexInstrumentIdRaw() {
+        return Codec.getLongBE(buffer, offset + COMPLEX_INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
      * Auction Opening Type
      *
      * @return the value, or null when the protocol declares none for {@link #auctionOpeningTypeRaw()}

@@ -1,7 +1,20 @@
 package omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.dispatch;
 
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.CancelOrderMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.CancelRejectedMessage;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.LogoutMessage;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.MassCancelAcknowledgmentMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.ModifyOrderMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.NewOrderMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderAcknowledgmentMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderCancelledMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderExecutionMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderModifiedMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderRejectedMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.OrderRestatedMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.PurgeRejectedMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.TradeCancelOrCorrectMessage;
+import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.messages.application.UserModifyRejectedMessage;
 import omi.flyweights.cboe.edgaequities.binaryorderentry.boe.v2_4_55.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -15,7 +28,33 @@ public final class MessageDecoder {
 
     private final LogoutMessage logoutMessage = new LogoutMessage();
 
+    private final NewOrderMessage newOrderMessage = new NewOrderMessage();
+
+    private final CancelOrderMessage cancelOrderMessage = new CancelOrderMessage();
+
+    private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
+
+    private final OrderAcknowledgmentMessage orderAcknowledgmentMessage = new OrderAcknowledgmentMessage();
+
+    private final OrderRejectedMessage orderRejectedMessage = new OrderRejectedMessage();
+
+    private final OrderModifiedMessage orderModifiedMessage = new OrderModifiedMessage();
+
+    private final OrderRestatedMessage orderRestatedMessage = new OrderRestatedMessage();
+
+    private final UserModifyRejectedMessage userModifyRejectedMessage = new UserModifyRejectedMessage();
+
+    private final OrderCancelledMessage orderCancelledMessage = new OrderCancelledMessage();
+
+    private final CancelRejectedMessage cancelRejectedMessage = new CancelRejectedMessage();
+
+    private final OrderExecutionMessage orderExecutionMessage = new OrderExecutionMessage();
+
+    private final TradeCancelOrCorrectMessage tradeCancelOrCorrectMessage = new TradeCancelOrCorrectMessage();
+
     private final MassCancelAcknowledgmentMessage massCancelAcknowledgmentMessage = new MassCancelAcknowledgmentMessage();
+
+    private final PurgeRejectedMessage purgeRejectedMessage = new PurgeRejectedMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -38,9 +77,61 @@ public final class MessageDecoder {
             logoutMessage.wrap(buffer, offset, end);
             return logoutMessage;
         }
+        if (messageType == 56L) {
+            newOrderMessage.wrap(buffer, offset, end);
+            return newOrderMessage;
+        }
+        if (messageType == 57L) {
+            cancelOrderMessage.wrap(buffer, offset, end);
+            return cancelOrderMessage;
+        }
+        if (messageType == 58L) {
+            modifyOrderMessage.wrap(buffer, offset, end);
+            return modifyOrderMessage;
+        }
+        if (messageType == 37L) {
+            orderAcknowledgmentMessage.wrap(buffer, offset, end);
+            return orderAcknowledgmentMessage;
+        }
+        if (messageType == 38L) {
+            orderRejectedMessage.wrap(buffer, offset, end);
+            return orderRejectedMessage;
+        }
+        if (messageType == 39L) {
+            orderModifiedMessage.wrap(buffer, offset, end);
+            return orderModifiedMessage;
+        }
+        if (messageType == 40L) {
+            orderRestatedMessage.wrap(buffer, offset, end);
+            return orderRestatedMessage;
+        }
+        if (messageType == 41L) {
+            userModifyRejectedMessage.wrap(buffer, offset, end);
+            return userModifyRejectedMessage;
+        }
+        if (messageType == 42L) {
+            orderCancelledMessage.wrap(buffer, offset, end);
+            return orderCancelledMessage;
+        }
+        if (messageType == 43L) {
+            cancelRejectedMessage.wrap(buffer, offset, end);
+            return cancelRejectedMessage;
+        }
+        if (messageType == 44L) {
+            orderExecutionMessage.wrap(buffer, offset, end);
+            return orderExecutionMessage;
+        }
+        if (messageType == 45L) {
+            tradeCancelOrCorrectMessage.wrap(buffer, offset, end);
+            return tradeCancelOrCorrectMessage;
+        }
         if (messageType == 54L) {
             massCancelAcknowledgmentMessage.wrap(buffer, offset, end);
             return massCancelAcknowledgmentMessage;
+        }
+        if (messageType == 72L) {
+            purgeRejectedMessage.wrap(buffer, offset, end);
+            return purgeRejectedMessage;
         }
         return null;
     }

@@ -17,7 +17,7 @@ public enum InstrumentState {
     /**
      * Suspended_due_to_Underlying
      */
-    SUSPENDEDDUETO_UNDERLYING((short) 2, "Suspended_due_to_Underlying"),
+    SUSPENDED_DUE_TO_UNDERLYING((short) 2, "Suspended_due_to_Underlying"),
 
     /**
      * Suspended_KOBI
@@ -37,7 +37,7 @@ public enum InstrumentState {
     /**
      * Suspended_by_MO
      */
-    SUSPENDEDBY_MO((short) 6, "Suspended_by_MO"),
+    SUSPENDED_BY_MO((short) 6, "Suspended_by_MO"),
 
     /**
      * Suspended_Technical
@@ -72,12 +72,12 @@ public enum InstrumentState {
     /**
      * Suspended_Waiting_for_BBO
      */
-    SUSPENDED_WAITINGFOR_BBO((short) 13, "Suspended_Waiting_for_BBO"),
+    SUSPENDED_WAITING_FOR_BBO((short) 13, "Suspended_Waiting_for_BBO"),
 
     /**
      * Suspended_Waiting_for_Tradable_State
      */
-    SUSPENDED_WAITINGFOR_TRADABLE_STATE((short) 14, "Suspended_Waiting_for_Tradable_State"),
+    SUSPENDED_WAITING_FOR_TRADABLE_STATE((short) 14, "Suspended_Waiting_for_Tradable_State"),
 
     /**
      * Random_Uncrossing_Period
@@ -97,17 +97,17 @@ public enum InstrumentState {
     /**
      * Reserved_due_to_Leg
      */
-    RESERVEDDUETO_LEG((short) 18, "Reserved_due_to_Leg"),
+    RESERVED_DUE_TO_LEG((short) 18, "Reserved_due_to_Leg"),
 
     /**
      * Suspended_due_to_Leg
      */
-    SUSPENDEDDUETO_LEG((short) 19, "Suspended_due_to_Leg"),
+    SUSPENDED_DUE_TO_LEG((short) 19, "Suspended_due_to_Leg"),
 
     /**
      * Reserved_Waiting_for_Valid_Assigned_Broker_Price
      */
-    RESERVED_WAITINGFOR_VALID_ASSIGNED_BROKER_PRICE((short) 20, "Reserved_Waiting_for_Valid_Assigned_Broker_Price"),
+    RESERVED_WAITING_FOR_VALID_ASSIGNED_BROKER_PRICE((short) 20, "Reserved_Waiting_for_Valid_Assigned_Broker_Price"),
 
     /**
      * Reserved_Future_Limit_Interruption_Protection
@@ -127,17 +127,17 @@ public enum InstrumentState {
     /**
      * Reserved_Waiting_for_Assigned_Broker
      */
-    RESERVED_WAITINGFOR_ASSIGNED_BROKER((short) 24, "Reserved_Waiting_for_Assigned_Broker"),
+    RESERVED_WAITING_FOR_ASSIGNED_BROKER((short) 24, "Reserved_Waiting_for_Assigned_Broker"),
 
     /**
      * Reserved_Waiting_Number_of_Securities_is_Fulfilled
      */
-    RESERVED_WAITING_NUMBEROF_SECURITIESIS_FULFILLED((short) 25, "Reserved_Waiting_Number_of_Securities_is_Fulfilled"),
+    RESERVED_WAITING_NUMBER_OF_SECURITIES_IS_FULFILLED((short) 25, "Reserved_Waiting_Number_of_Securities_is_Fulfilled"),
 
     /**
      * Suspended_due_to_Failover
      */
-    SUSPENDEDDUETO_FAILOVER((short) 26, "Suspended_due_to_Failover"),
+    SUSPENDED_DUE_TO_FAILOVER((short) 26, "Suspended_due_to_Failover"),
 
     /**
      * instrumentState
@@ -180,31 +180,31 @@ public enum InstrumentState {
     public static Optional<InstrumentState> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(SCHEDULED);
-            case 2 -> Optional.of(SUSPENDEDDUETO_UNDERLYING);
+            case 2 -> Optional.of(SUSPENDED_DUE_TO_UNDERLYING);
             case 3 -> Optional.of(SUSPENDED_KOBI);
             case 4 -> Optional.of(SUSPENDED_KOBE);
             case 5 -> Optional.of(SUSPENDED_NEW_LISTING);
-            case 6 -> Optional.of(SUSPENDEDBY_MO);
+            case 6 -> Optional.of(SUSPENDED_BY_MO);
             case 7 -> Optional.of(SUSPENDED_TECHNICAL);
             case 8 -> Optional.of(RESERVED_DYNAMIC_COLLARS);
             case 9 -> Optional.of(RESERVED_STATIC_COLLARS);
             case 10 -> Optional.of(RESERVED_WAITING_FOR_LP);
             case 11 -> Optional.of(RESERVED_LP_LIMIT);
             case 12 -> Optional.of(INSTRUMENT_DELETION);
-            case 13 -> Optional.of(SUSPENDED_WAITINGFOR_BBO);
-            case 14 -> Optional.of(SUSPENDED_WAITINGFOR_TRADABLE_STATE);
+            case 13 -> Optional.of(SUSPENDED_WAITING_FOR_BBO);
+            case 14 -> Optional.of(SUSPENDED_WAITING_FOR_TRADABLE_STATE);
             case 15 -> Optional.of(RANDOM_UNCROSSING_PERIOD);
             case 16 -> Optional.of(EXPIRED);
             case 17 -> Optional.of(UNCROSSING);
-            case 18 -> Optional.of(RESERVEDDUETO_LEG);
-            case 19 -> Optional.of(SUSPENDEDDUETO_LEG);
-            case 20 -> Optional.of(RESERVED_WAITINGFOR_VALID_ASSIGNED_BROKER_PRICE);
+            case 18 -> Optional.of(RESERVED_DUE_TO_LEG);
+            case 19 -> Optional.of(SUSPENDED_DUE_TO_LEG);
+            case 20 -> Optional.of(RESERVED_WAITING_FOR_VALID_ASSIGNED_BROKER_PRICE);
             case 21 -> Optional.of(RESERVED_FUTURE_LIMIT_INTERRUPTION_PROTECTION);
             case 22 -> Optional.of(SUSPENDED_WAITING_FOR_MARKET_OPERATIONS);
             case 23 -> Optional.of(TRADING_ENDED);
-            case 24 -> Optional.of(RESERVED_WAITINGFOR_ASSIGNED_BROKER);
-            case 25 -> Optional.of(RESERVED_WAITING_NUMBEROF_SECURITIESIS_FULFILLED);
-            case 26 -> Optional.of(SUSPENDEDDUETO_FAILOVER);
+            case 24 -> Optional.of(RESERVED_WAITING_FOR_ASSIGNED_BROKER);
+            case 25 -> Optional.of(RESERVED_WAITING_NUMBER_OF_SECURITIES_IS_FULFILLED);
+            case 26 -> Optional.of(SUSPENDED_DUE_TO_FAILOVER);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

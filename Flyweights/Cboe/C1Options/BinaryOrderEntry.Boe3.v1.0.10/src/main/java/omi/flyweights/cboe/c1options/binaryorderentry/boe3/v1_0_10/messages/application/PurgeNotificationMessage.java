@@ -149,6 +149,18 @@ public final class PurgeNotificationMessage extends Flyweight implements Message
     }
 
     /**
+     * EFID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * The underlying symbol
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -157,6 +169,18 @@ public final class PurgeNotificationMessage extends Flyweight implements Message
      */
     public TextView riskRoot() {
         return riskRootView.wrap(buffer, offset + RISK_ROOT_OFFSET);
+    }
+
+    /**
+     * The underlying symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long riskRootRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + RISK_ROOT_OFFSET);
     }
 
     /**

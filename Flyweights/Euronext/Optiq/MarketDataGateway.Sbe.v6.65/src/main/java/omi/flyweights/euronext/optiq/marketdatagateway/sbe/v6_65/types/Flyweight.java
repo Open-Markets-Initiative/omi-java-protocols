@@ -27,6 +27,12 @@ public abstract class Flyweight {
     protected int offset;
 
     /**
+     * Where the bytes the message was given end in {@link #buffer}: its frame's end, which a member sent while
+     * bytes remain, or one running to the end, is read against.
+     */
+    protected int end;
+
+    /**
      * Creates a flyweight wrapping nothing.
      */
     protected Flyweight() {
@@ -63,11 +69,23 @@ public abstract class Flyweight {
             reset();
             throw tooShort(minimumByteLength(), buffer, offset, end);
         }
-        this.buffer = buffer;
+        // a reader passes the same buffer message after message, and storing even the same reference pays the
+        // GC's write barrier, which comparing first skips
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
         this.offset = offset;
+        this.end = end;
 
-        // the counts are inside the bytes just checked, so the whole length can be read now
-        int length = byteLength();
+        // the counts are inside the bytes just checked, so the whole length can be read now; a count refused
+        // leaves the flyweight wrapping nothing, as any other refusal does
+        int length;
+        try {
+            length = byteLength();
+        } catch (DecodeException refused) {
+            reset();
+            throw refused;
+        }
         if (end - offset < length) {
             reset();
             throw tooShort(length, buffer, offset, end);
@@ -112,5 +130,6 @@ public abstract class Flyweight {
     public void reset() {
         buffer = null;
         offset = 0;
+        end = 0;
     }
 }

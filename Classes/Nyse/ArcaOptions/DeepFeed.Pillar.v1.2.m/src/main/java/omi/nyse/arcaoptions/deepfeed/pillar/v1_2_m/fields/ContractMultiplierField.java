@@ -7,7 +7,7 @@ import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.types.FieldKind;
 import omi.nyse.arcaoptions.deepfeed.pillar.v1_2_m.types.PrintOptions;
 
 /**
- * Number of Underlying shares per option contract
+ * Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
  *
  * <p>An unsigned 16-bit little-endian integer, widened to int.</p>
  */

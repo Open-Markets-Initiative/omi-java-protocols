@@ -512,6 +512,18 @@ public final class NewExpiryMessage extends Flyweight implements Message {
     }
 
     /**
+     * Market Identifier Code for the market.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micCodeRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_CODE_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Denominator for UnitQuantity. This field will be ‘0’ for most of the markets.
      *
      * @return the character

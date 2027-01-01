@@ -15,14 +15,14 @@ public enum TradingStyle {
     REGULAR((short) 1, "Regular"),
 
     /**
-     * Trftac
+     * Trf Tac
      */
-    TRFTAC((short) 2, "Trftac"),
+    TRF_TAC((short) 2, "Trf Tac"),
 
     /**
-     * Trftam
+     * Trf Tam
      */
-    TRFTAM((short) 3, "Trftam"),
+    TRF_TAM((short) 3, "Trf Tam"),
 
     /**
      * Moc
@@ -70,8 +70,8 @@ public enum TradingStyle {
     public static Optional<TradingStyle> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(REGULAR);
-            case 2 -> Optional.of(TRFTAC);
-            case 3 -> Optional.of(TRFTAM);
+            case 2 -> Optional.of(TRF_TAC);
+            case 3 -> Optional.of(TRF_TAM);
             case 4 -> Optional.of(MOC);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

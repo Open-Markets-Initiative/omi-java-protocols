@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.MarketIdField;
-import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.NextSourceSeqNumField;
+import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.NextSourceSeqNumberField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SourceTimeNsField;
 import omi.nyse.nyseequities.bqt.xdp.v2_1_a.fields.SymbolIndexField;
@@ -48,9 +48,9 @@ public final class ConsolidatedSymbolClearMessage implements Message {
     private final SymbolIndexField symbolIndex = new SymbolIndexField();
 
     /**
-     * The sequence number in the next message for this symbol
+     * The source sequence number value that the recipient should expect in the immediately succeeding data packet for the specified symbol.
      */
-    private final NextSourceSeqNumField nextSourceSeqNum = new NextSourceSeqNumField();
+    private final NextSourceSeqNumberField nextSourceSeqNumber = new NextSourceSeqNumberField();
 
     /**
      * ID of the Originating Market
@@ -60,7 +60,7 @@ public final class ConsolidatedSymbolClearMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, nextSourceSeqNum, marketId);
+    private final List<Field> fields = List.of(sourceTime, sourceTimeNs, symbolIndex, nextSourceSeqNumber, marketId);
 
     private byte[] buffer;
 
@@ -94,12 +94,12 @@ public final class ConsolidatedSymbolClearMessage implements Message {
     }
 
     /**
-     * The sequence number in the next message for this symbol
+     * The source sequence number value that the recipient should expect in the immediately succeeding data packet for the specified symbol.
      *
-     * @return the NextSourceSeqNum field
+     * @return the NextSourceSeqNumber field
      */
-    public NextSourceSeqNumField nextSourceSeqNum() {
-        return nextSourceSeqNum;
+    public NextSourceSeqNumberField nextSourceSeqNumber() {
+        return nextSourceSeqNumber;
     }
 
     /**
@@ -170,10 +170,10 @@ public final class ConsolidatedSymbolClearMessage implements Message {
             return false;
         }
         cursor += SymbolIndexField.BYTE_LENGTH;
-        if (!nextSourceSeqNum.parse(data, cursor)) {
+        if (!nextSourceSeqNumber.parse(data, cursor)) {
             return false;
         }
-        cursor += NextSourceSeqNumField.BYTE_LENGTH;
+        cursor += NextSourceSeqNumberField.BYTE_LENGTH;
         return marketId.parse(data, cursor);
     }
 
@@ -184,7 +184,7 @@ public final class ConsolidatedSymbolClearMessage implements Message {
         cursor = sourceTime.encode(data, cursor);
         cursor = sourceTimeNs.encode(data, cursor);
         cursor = symbolIndex.encode(data, cursor);
-        cursor = nextSourceSeqNum.encode(data, cursor);
+        cursor = nextSourceSeqNumber.encode(data, cursor);
         cursor = marketId.encode(data, cursor);
         return cursor;
     }
@@ -269,7 +269,7 @@ public final class ConsolidatedSymbolClearMessage implements Message {
             case "SourceTime" -> Optional.of(sourceTime);
             case "SourceTimeNs" -> Optional.of(sourceTimeNs);
             case "SymbolIndex" -> Optional.of(symbolIndex);
-            case "NextSourceSeqNum" -> Optional.of(nextSourceSeqNum);
+            case "NextSourceSeqNumber" -> Optional.of(nextSourceSeqNumber);
             case "MarketId" -> Optional.of(marketId);
             default -> Optional.empty();
         };

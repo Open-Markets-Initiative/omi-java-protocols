@@ -8,6 +8,7 @@ import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.EndOfDayMessage
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.EndOfRetransmissionRequestsMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.EndOfTradeReportingMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.EndOfTransmissionsMessage;
+import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.GeneralAdministrativeMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.LineIntegrityMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.MarketParticipantQuoteUpdateMessage;
 import omi.finra.finraotc.bbds.dfi.v2018_1a.messages.application.MarketSessionCloseMessage;
@@ -31,8 +32,9 @@ public final class RoundTrip {
         check(EndOfRetransmissionRequestsMessage::new);
         check(EndOfTradeReportingMessage::new);
         check(EndOfTransmissionsMessage::new);
+        checkGrouped(GeneralAdministrativeMessage::new, RoundTrip::wire0, true, true, false, 1, 1, 31);
         check(LineIntegrityMessage::new);
-        checkGrouped(MarketParticipantQuoteUpdateMessage::new, RoundTrip::wire0, true, true, false, 1, 0);
+        checkGrouped(MarketParticipantQuoteUpdateMessage::new, RoundTrip::wire1, true, true, false, 1, 0, -1);
         check(MarketSessionCloseMessage::new);
         check(MarketSessionOpenMessage::new);
         check(SequenceNumberResetMessage::new);
@@ -81,7 +83,7 @@ public final class RoundTrip {
         byte[] build(Random random, int entries, long count);
     }
 
-    private static void checkGrouped(Supplier<Message> create, Wire wire, boolean variable, boolean bounded, boolean counted, int builds, int leaves) {
+    private static void checkGrouped(Supplier<Message> create, Wire wire, boolean variable, boolean bounded, boolean counted, int builds, int leaves, int follows) {
         Message message = create.get();
         String name = message.getClass().getSimpleName();
         Random random = new Random(name.hashCode());
@@ -95,6 +97,9 @@ public final class RoundTrip {
                 byte[] shifted = new byte[offset + bytes.length + leaves + 3];
                 random.nextBytes(shifted);
                 System.arraycopy(bytes, 0, shifted, offset, bytes.length);
+                if (follows >= 0) {
+                    shifted[offset + bytes.length] = (byte) follows;
+                }
 
                 expect(label + " decodes", message.parseFrom(shifted, offset, offset + bytes.length + leaves) && message.isDecoded());
                 expect(label + " has its length", message.byteLength() == bytes.length);
@@ -104,7 +109,11 @@ public final class RoundTrip {
                 expect(label + " keeps its bytes when the buffer is reused", Arrays.equals(message.toBytes(), bytes) && message.raw().map(raw -> Arrays.equals(raw, bytes)).orElse(false));
 
                 Message again = create.get();
-                again.parseFrom(Arrays.copyOf(bytes, bytes.length + leaves), 0);
+                byte[] followed = Arrays.copyOf(bytes, bytes.length + leaves);
+                if (follows >= 0) {
+                    followed[bytes.length] = (byte) follows;
+                }
+                again.parseFrom(followed, 0);
                 expect(label + " equals a second decode", message.equals(again) && message.hashCode() == again.hashCode());
 
                 expect(label + " refuses a short buffer", !bounded || bytes.length == 0 || !message.parseFrom(bytes, 0, bytes.length - 1));
@@ -130,6 +139,20 @@ public final class RoundTrip {
         wire.writeBytes(bytes);
     }
 
+    private static void delimited(ByteArrayOutputStream wire, Random random, int length, byte... delimiters) {
+        boolean[] delimiting = new boolean[256];
+        for (byte delimiter : delimiters) {
+            delimiting[delimiter & 0xFF] = true;
+        }
+        for (int index = 0; index < length; index++) {
+            int value = random.nextInt(256);
+            while (delimiting[value]) {
+                value = (value + 1) & 0xFF;
+            }
+            wire.write(value);
+        }
+    }
+
     private static void count(ByteArrayOutputStream wire, long count, int width, boolean littleEndian) {
         for (int index = 0; index < width; index++) {
             wire.write((int) (count >>> (8 * (littleEndian ? index : width - 1 - index))));
@@ -137,6 +160,23 @@ public final class RoundTrip {
     }
 
     private static byte[] wire0(Random random, int entries, long count) {
+        ByteArrayOutputStream wire = new ByteArrayOutputStream();
+        random(wire, random, 1);
+        random(wire, random, 2);
+        random(wire, random, 8);
+        random(wire, random, 1);
+        random(wire, random, 2);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        random(wire, random, 1);
+        delimited(wire, random, entries, (byte) 31, (byte) 3);
+        return wire.toByteArray();
+    }
+
+    private static byte[] wire1(Random random, int entries, long count) {
         ByteArrayOutputStream wire = new ByteArrayOutputStream();
         random(wire, random, 1);
         random(wire, random, 2);

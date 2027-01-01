@@ -33,7 +33,7 @@ public final class TradeCancelMessage implements Message {
     /**
      * This message's fixed width on the wire.
      */
-    public static final int BYTE_LENGTH = 183;
+    public static final int BYTE_LENGTH = 188;
 
     /**
      * This message's declared name.
@@ -194,15 +194,15 @@ public final class TradeCancelMessage implements Message {
         }
 
         int cursor = offset;
-        if (!messageHeader.parseFrom(data, cursor, end - 161)) {
+        if (!messageHeader.parseFrom(data, cursor, end - 166)) {
             return false;
         }
         cursor += messageHeader.byteLength();
-        if (!label.parseFrom(data, cursor, end - 121)) {
+        if (!label.parseFrom(data, cursor, end - 126)) {
             return false;
         }
         cursor += label.byteLength();
-        if (!originalDisseminationDate.parseFrom(data, cursor, end - 113)) {
+        if (!originalDisseminationDate.parseFrom(data, cursor, end - 118)) {
             return false;
         }
         cursor += originalDisseminationDate.byteLength();

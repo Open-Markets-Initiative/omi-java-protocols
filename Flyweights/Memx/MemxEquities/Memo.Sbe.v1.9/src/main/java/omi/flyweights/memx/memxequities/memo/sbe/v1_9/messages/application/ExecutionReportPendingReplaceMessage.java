@@ -207,6 +207,18 @@ public final class ExecutionReportPendingReplaceMessage extends Flyweight implem
     }
 
     /**
+     * CMS symbol tradable instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -215,6 +227,18 @@ public final class ExecutionReportPendingReplaceMessage extends Flyweight implem
      */
     public TextView symbolSfx() {
         return symbolSfxView.wrap(buffer, offset + SYMBOL_SFX_OFFSET);
+    }
+
+    /**
+     * CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolSfxRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_SFX_OFFSET);
     }
 
     /**
@@ -245,7 +269,7 @@ public final class ExecutionReportPendingReplaceMessage extends Flyweight implem
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the value, or null when the protocol declares none for {@link #ordTypeRaw()}
      */
@@ -254,7 +278,7 @@ public final class ExecutionReportPendingReplaceMessage extends Flyweight implem
     }
 
     /**
-     * Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description
+     * Type of the order.
      *
      * @return the value as it was sent
      */
@@ -334,6 +358,18 @@ public final class ExecutionReportPendingReplaceMessage extends Flyweight implem
      */
     public TextView linkId() {
         return linkIdView.wrap(buffer, offset + LINK_ID_OFFSET);
+    }
+
+    /**
+     * LnkId
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long linkIdRaw() {
+        return (Codec.getIntBE(buffer, offset + LINK_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

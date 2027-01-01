@@ -5,6 +5,7 @@ import omi.flyweights.eurex.t7.edci.fbe.v14_0.enums.OrdStatus;
 import omi.flyweights.eurex.t7.edci.fbe.v14_0.types.Codec;
 import omi.flyweights.eurex.t7.edci.fbe.v14_0.types.Flyweight;
 import omi.flyweights.eurex.t7.edci.fbe.v14_0.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Affected Ord Grp Comp.
@@ -82,6 +83,28 @@ public final class AffectedOrdGrpCompEntry extends Flyweight {
     @Override
     public int byteLength() {
         return BYTE_LENGTH;
+    }
+
+    /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
     }
 
     /**

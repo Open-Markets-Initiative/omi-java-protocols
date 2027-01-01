@@ -12,37 +12,37 @@ public enum ClearingInstruction {
     /**
      * Process_normally__formerly_Systematic_posting_
      */
-    PROCESSNORMALLYFORMERLY_SYSTEMATICPOSTING(0, "Process_normally__formerly_Systematic_posting_"),
+    PROCESS_NORMALLY_FORMERLY_SYSTEMATIC_POSTING(0, "Process_normally__formerly_Systematic_posting_"),
 
     /**
      * Manual_mode
      */
-    MANUALMODE(8, "Manual_mode"),
+    MANUAL_MODE(8, "Manual_mode"),
 
     /**
      * Automatic_posting_mode
      */
-    AUTOMATICPOSTINGMODE(9, "Automatic_posting_mode"),
+    AUTOMATIC_POSTING_MODE(9, "Automatic_posting_mode"),
 
     /**
      * Automatic_give_up_mode
      */
-    AUTOMATICGIVEUPMODE(10, "Automatic_give_up_mode"),
+    AUTOMATIC_GIVE_UP_MODE(10, "Automatic_give_up_mode"),
 
     /**
      * Automatic_and_account_authorization
      */
-    AUTOMATICANDACCOUNTAUTHORIZATION(4008, "Automatic_and_account_authorization"),
+    AUTOMATIC_AND_ACCOUNT_AUTHORIZATION(4008, "Automatic_and_account_authorization"),
 
     /**
      * Manual_and_account_authorization
      */
-    MANUALANDACCOUNTAUTHORIZATION(4009, "Manual_and_account_authorization"),
+    MANUAL_AND_ACCOUNT_AUTHORIZATION(4009, "Manual_and_account_authorization"),
 
     /**
      * Give_up_to_single_firm
      */
-    GIVEUPTOSINGLEFIRM(4010, "Give_up_to_single_firm");
+    GIVE_UP_TO_SINGLE_FIRM(4010, "Give_up_to_single_firm");
 
     private final int wire;
 
@@ -79,13 +79,13 @@ public enum ClearingInstruction {
      */
     public static Optional<ClearingInstruction> fromWire(int wire) {
         return switch (wire) {
-            case 0 -> Optional.of(PROCESSNORMALLYFORMERLY_SYSTEMATICPOSTING);
-            case 8 -> Optional.of(MANUALMODE);
-            case 9 -> Optional.of(AUTOMATICPOSTINGMODE);
-            case 10 -> Optional.of(AUTOMATICGIVEUPMODE);
-            case 4008 -> Optional.of(AUTOMATICANDACCOUNTAUTHORIZATION);
-            case 4009 -> Optional.of(MANUALANDACCOUNTAUTHORIZATION);
-            case 4010 -> Optional.of(GIVEUPTOSINGLEFIRM);
+            case 0 -> Optional.of(PROCESS_NORMALLY_FORMERLY_SYSTEMATIC_POSTING);
+            case 8 -> Optional.of(MANUAL_MODE);
+            case 9 -> Optional.of(AUTOMATIC_POSTING_MODE);
+            case 10 -> Optional.of(AUTOMATIC_GIVE_UP_MODE);
+            case 4008 -> Optional.of(AUTOMATIC_AND_ACCOUNT_AUTHORIZATION);
+            case 4009 -> Optional.of(MANUAL_AND_ACCOUNT_AUTHORIZATION);
+            case 4010 -> Optional.of(GIVE_UP_TO_SINGLE_FIRM);
             default -> Optional.empty();
         };
     }

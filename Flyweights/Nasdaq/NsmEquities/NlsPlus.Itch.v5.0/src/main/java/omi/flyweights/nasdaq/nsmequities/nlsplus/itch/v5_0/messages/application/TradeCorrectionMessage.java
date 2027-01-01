@@ -192,6 +192,18 @@ public final class TradeCorrectionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the Nasdaq-assigned issue symbol of the security for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issueSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + ISSUE_SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the source's internal control number associated with the given trade transaction.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -232,6 +244,18 @@ public final class TradeCorrectionMessage extends Flyweight implements Message {
     }
 
     /**
+     * Defines the sale condition modifiers as reported on the original trade transaction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long originalSaleConditionModifierRaw() {
+        return (Codec.getIntBE(buffer, offset + ORIGINAL_SALE_CONDITION_MODIFIER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Indicates the Nasdaq internal control number associated with the adjusted trade transaction.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -269,6 +293,18 @@ public final class TradeCorrectionMessage extends Flyweight implements Message {
      */
     public TextView correctedSaleConditionModifier() {
         return correctedSaleConditionModifierView.wrap(buffer, offset + CORRECTED_SALE_CONDITION_MODIFIER_OFFSET);
+    }
+
+    /**
+     * Denotes the sale condition modifiers associated with the corrected trade transaction.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long correctedSaleConditionModifierRaw() {
+        return (Codec.getIntBE(buffer, offset + CORRECTED_SALE_CONDITION_MODIFIER_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

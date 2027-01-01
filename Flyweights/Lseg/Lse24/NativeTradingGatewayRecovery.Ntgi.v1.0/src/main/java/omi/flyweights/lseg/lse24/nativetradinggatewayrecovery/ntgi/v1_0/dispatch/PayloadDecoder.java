@@ -1,22 +1,22 @@
 package omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.dispatch;
 
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.ExecutionReportMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogonMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogonReplyMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.LogoutMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageReportMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageRequestAckMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.MissedMessageRequestMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.OrderMassCancelReportMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteAckMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteRequestMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteRequestRejectMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteResponseMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.QuoteStatusReportMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RejectMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RfqExecutionReportMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.RfqQuoteMessage;
-import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.application.SystemStatusMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogonMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogonReplyMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.LogoutMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageReportMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageRequestAckMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.MissedMessageRequestMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.RejectMessage;
+import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.messages.session.SystemStatusMessage;
 import omi.flyweights.lseg.lse24.nativetradinggatewayrecovery.ntgi.v1_0.types.Message;
 import org.agrona.DirectBuffer;
 

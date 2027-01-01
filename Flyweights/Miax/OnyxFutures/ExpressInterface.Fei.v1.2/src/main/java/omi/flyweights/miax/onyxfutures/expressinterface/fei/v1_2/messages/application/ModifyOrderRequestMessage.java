@@ -162,6 +162,18 @@ public final class ModifyOrderRequestMessage extends Flyweight implements Messag
     }
 
     /**
+     * Five character MPID of the Firm whose order is sent
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MP_ID_OFFSET);
+    }
+
+    /**
      * This must contain a 2 to 18 character Operator.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -181,6 +193,18 @@ public final class ModifyOrderRequestMessage extends Flyweight implements Messag
      */
     public TextView operatorLocation() {
         return operatorLocationView.wrap(buffer, offset + OPERATOR_LOCATION_OFFSET);
+    }
+
+    /**
+     * The location associated with Operator ID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long operatorLocationRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + OPERATOR_LOCATION_OFFSET);
     }
 
     /**
@@ -259,6 +283,18 @@ public final class ModifyOrderRequestMessage extends Flyweight implements Messag
      */
     public TextView selfTradeProtectionGroup() {
         return selfTradeProtectionGroupView.wrap(buffer, offset + SELF_TRADE_PROTECTION_GROUP_OFFSET);
+    }
+
+    /**
+     * Customer specified protection group, if empty string, group is not specified
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long selfTradeProtectionGroupRaw() {
+        return (Codec.getShortBE(buffer, offset + SELF_TRADE_PROTECTION_GROUP_OFFSET) & 0xFFFFL);
     }
 
     /**

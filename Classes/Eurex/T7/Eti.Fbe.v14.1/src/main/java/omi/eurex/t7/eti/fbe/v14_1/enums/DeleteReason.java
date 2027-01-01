@@ -12,7 +12,7 @@ public enum DeleteReason {
     /**
      * Deletion via the TES Delete Request
      */
-    NOSPECIALREASON((short) 100, "Deletion via the TES Delete Request"),
+    NO_SPECIAL_REASON((short) 100, "Deletion via the TES Delete Request"),
 
     /**
      * Automatic deletion due to TES Activity State Change
@@ -99,7 +99,7 @@ public enum DeleteReason {
      */
     public static Optional<DeleteReason> fromWire(short wire) {
         return switch (wire) {
-            case 100 -> Optional.of(NOSPECIALREASON);
+            case 100 -> Optional.of(NO_SPECIAL_REASON);
             case 101 -> Optional.of(TAS_CHANGE);
             case 102 -> Optional.of(INTRADAY_EXPIRATION);
             case 103 -> Optional.of(RISK_EVENT);

@@ -115,57 +115,57 @@ public enum QuoteEntryRejectReason {
     /**
      * PWT Quote not allowed in current state
      */
-    PWT_QUOTENOTALLOWEDINCURRENTSTATE(0x87L),
+    PWT_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE(0x87L),
 
     /**
      * Standard Quote not allowed in current state
      */
-    STANDARD_QUOTENOTALLOWEDINCURRENTSTATE(0x88L),
+    STANDARD_QUOTE_NOT_ALLOWED_IN_CURRENT_STATE(0x88L),
 
     /**
      * PWT Quote not allowed with crossed book
      */
-    PWT_QUOTENOTALLOWEDWITHCROSSEDBOOK(0x89L),
+    PWT_QUOTE_NOT_ALLOWED_WITH_CROSSED_BOOK(0x89L),
 
     /**
      * Ask side quote not allowed
      */
-    ASKSIDEQUOTENOTALLOWED(0x8AL),
+    ASK_SIDE_QUOTE_NOT_ALLOWED(0x8AL),
 
     /**
      * Ask side quote with qty not allowed
      */
-    ASKSIDEQUOTEWITHQTYNOTALLOWED(0x8BL),
+    ASK_SIDE_QUOTE_WITH_QTY_NOT_ALLOWED(0x8BL),
 
     /**
      * Invalid change liquidity provision session
      */
-    INVALIDCHANGE_L_PSESSION(0x8CL),
+    INVALID_CHANGE_LP_SESSION(0x8CL),
 
     /**
      * On-Book trading disabled for instrument type
      */
-    ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE(0x90L),
+    ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE(0x90L),
 
     /**
      * LP licence not assigned
      */
-    L_PLICENCENOTASSIGNED(0x91L),
+    LP_LICENCE_NOT_ASSIGNED(0x91L),
 
     /**
      * SP licence not assigned
      */
-    S_PLICENCENOTASSIGNED(0x92L),
+    SP_LICENCE_NOT_ASSIGNED(0x92L),
 
     /**
      * Liquidity provider protection bid side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED(0x93L),
+    LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED(0x93L),
 
     /**
      * Liquidity provider protection ask side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED(0x94L),
+    LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED(0x94L),
 
     /**
      * Quantity exceeds instrument specific limit
@@ -210,12 +210,12 @@ public enum QuoteEntryRejectReason {
     /**
      * Invalid TradingSessionSubID for instrument
      */
-    INVALID_TRADING_SESSION_SUB_I_DFOR_INSTRUMENT(0xA2L),
+    INVALID_TRADING_SESSION_SUB_ID_FOR_INSTRUMENT(0xA2L),
 
     /**
      * Too many orders and quotes in order book
      */
-    TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK(0xA3L),
+    TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK(0xA3L),
 
     /**
      * No Value

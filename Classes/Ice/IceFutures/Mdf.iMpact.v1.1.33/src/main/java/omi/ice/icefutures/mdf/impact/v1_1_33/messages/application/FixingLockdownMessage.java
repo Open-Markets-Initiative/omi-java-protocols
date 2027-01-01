@@ -25,7 +25,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_33.types.PrintOptions;
 /**
  * Represents the FixingLockdownMessage message from the Mdf protocol.
  *
- * <p>This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.</p>
+ * <p>This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.</p>
  */
 public final class FixingLockdownMessage implements Message {
 

@@ -44,7 +44,7 @@ public final class TopOfBookMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #bidPx()}: its raw integer is the value times ten to this power.
      */
-    public static final int BID_PX_DECIMALS = 6;
+    public static final int BID_PX_DECIMALS = 8;
 
     /**
      * Where {@link #offerPx()} starts, from the message's start.
@@ -54,7 +54,7 @@ public final class TopOfBookMessage extends Flyweight implements Message {
     /**
      * The decimal places of {@link #offerPx()}: its raw integer is the value times ten to this power.
      */
-    public static final int OFFER_PX_DECIMALS = 6;
+    public static final int OFFER_PX_DECIMALS = 8;
 
     /**
      * Creates a flyweight wrapping nothing; a decoder wraps it.

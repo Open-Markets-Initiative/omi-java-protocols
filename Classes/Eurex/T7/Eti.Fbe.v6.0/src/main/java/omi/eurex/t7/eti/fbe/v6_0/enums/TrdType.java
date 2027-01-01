@@ -17,7 +17,7 @@ public enum TrdType {
     /**
      * Exchange for Swap
      */
-    EXCHANGEFOR_SWAP(12, "Exchange for Swap"),
+    EXCHANGE_FOR_SWAP(12, "Exchange for Swap"),
 
     /**
      * Exchange Basis Facility
@@ -42,7 +42,7 @@ public enum TrdType {
     /**
      * Trade at Market
      */
-    TRADEAT_MARKET(1004, "Trade at Market"),
+    TRADE_AT_MARKET(1004, "Trade at Market"),
 
     /**
      * No Value
@@ -85,12 +85,12 @@ public enum TrdType {
     public static Optional<TrdType> fromWire(int wire) {
         return switch (wire) {
             case 1 -> Optional.of(BLOCK_TRADE);
-            case 12 -> Optional.of(EXCHANGEFOR_SWAP);
+            case 12 -> Optional.of(EXCHANGE_FOR_SWAP);
             case 55 -> Optional.of(EXCHANGE_BASIS_FACILITY);
             case 1000 -> Optional.of(VOLA_TRADE);
             case 1001 -> Optional.of(EFP_FIN_TRADE);
             case 1002 -> Optional.of(EFP_INDEX_FUTURES_TRADE);
-            case 1004 -> Optional.of(TRADEAT_MARKET);
+            case 1004 -> Optional.of(TRADE_AT_MARKET);
             case 65535 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

@@ -138,6 +138,18 @@ public final class CrossOrderCancelledMessage extends Flyweight implements Messa
     }
 
     /**
+     * Used to optionally convey the routing firm of the order
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long routingFirmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ROUTING_FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Single character code for the cancellation reason
      *
      * @return the character

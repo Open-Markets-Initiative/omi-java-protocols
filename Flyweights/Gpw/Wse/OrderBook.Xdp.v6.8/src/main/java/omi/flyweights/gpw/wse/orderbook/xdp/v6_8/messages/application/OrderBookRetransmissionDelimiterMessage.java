@@ -101,6 +101,18 @@ public final class OrderBookRetransmissionDelimiterMessage extends Flyweight imp
     }
 
     /**
+     * Code identifying the application where the orderbooks are retransmitted
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long applicationIdRaw() {
+        return (Codec.getShortBE(buffer, offset + APPLICATION_ID_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Indicates the number of trading units for which the orderbooks are rebroadcast
      *
      * @return the value

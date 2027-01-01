@@ -9,6 +9,9 @@ import java.util.Optional;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.BlockVolumeField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.EfpVolumeField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.EfsVolumeField;
+import omi.ice.icefutures.mdf.impact.v1_1_51.fields.EndOfDaySettlementPriceWithDealPricePrecisionField;
+import omi.ice.icefutures.mdf.impact.v1_1_51.fields.EndOfDayVolumeField;
+import omi.ice.icefutures.mdf.impact.v1_1_51.fields.EndOfDayVwapField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.HighField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.LowField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.MarketIdField;
@@ -16,9 +19,6 @@ import omi.ice.icefutures.mdf.impact.v1_1_51.fields.MessageDateTimeField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.OpenInterestField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.OpeningPriceField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.fields.SettlementPriceField;
-import omi.ice.icefutures.mdf.impact.v1_1_51.fields.SettlementPriceWithDealPricePrecisionField;
-import omi.ice.icefutures.mdf.impact.v1_1_51.fields.VolumeField;
-import omi.ice.icefutures.mdf.impact.v1_1_51.fields.VwapField;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.Field;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.Message;
 import omi.ice.icefutures.mdf.impact.v1_1_51.types.PrintOptions;
@@ -26,7 +26,7 @@ import omi.ice.icefutures.mdf.impact.v1_1_51.types.PrintOptions;
 /**
  * Represents the EndOfDayMarketSummaryMessage message from the Mdf protocol.
  *
- * <p>The message is streamed to client when market is closed and settlement price is available for the current trading day.</p>
+ * <p>The message is streamed to client when market is closed, and settlement price is available for the current trading day. This message is supported for both options and non-options markets.</p>
  */
 public final class EndOfDayMarketSummaryMessage implements Message {
 
@@ -51,9 +51,9 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     private final MarketIdField marketId = new MarketIdField();
 
     /**
-     * Electronic trade volume only, excluding block and other volumes.
+     * End Of Day Volume
      */
-    private final VolumeField volume = new VolumeField();
+    private final EndOfDayVolumeField endOfDayVolume = new EndOfDayVolumeField();
 
     /**
      * Block Volume
@@ -86,14 +86,14 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     private final LowField low = new LowField();
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * DealPriceDenominator for the market should be applied to get the real price.
      */
-    private final VwapField vwap = new VwapField();
+    private final EndOfDayVwapField endOfDayVwap = new EndOfDayVwapField();
 
     /**
-     * DealPriceDenominator for the market should be applied to get this price.
+     * DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets.
      */
-    private final SettlementPriceWithDealPricePrecisionField settlementPriceWithDealPricePrecision = new SettlementPriceWithDealPricePrecisionField();
+    private final EndOfDaySettlementPriceWithDealPricePrecisionField endOfDaySettlementPriceWithDealPricePrecision = new EndOfDaySettlementPriceWithDealPricePrecisionField();
 
     /**
      * Open Interest
@@ -101,7 +101,7 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     private final OpenInterestField openInterest = new OpenInterestField();
 
     /**
-     * Date time the trade was investigated
+     * Date time this message was sent
      */
     private final MessageDateTimeField messageDateTime = new MessageDateTimeField();
 
@@ -113,7 +113,7 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     /**
      * This message's fields, in wire order.
      */
-    private final List<Field> fields = List.of(marketId, volume, blockVolume, efsVolume, efpVolume, openingPrice, high, low, vwap, settlementPriceWithDealPricePrecision, openInterest, messageDateTime, settlementPrice);
+    private final List<Field> fields = List.of(marketId, endOfDayVolume, blockVolume, efsVolume, efpVolume, openingPrice, high, low, endOfDayVwap, endOfDaySettlementPriceWithDealPricePrecision, openInterest, messageDateTime, settlementPrice);
 
     private byte[] buffer;
 
@@ -129,12 +129,12 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     }
 
     /**
-     * Electronic trade volume only, excluding block and other volumes.
+     * End Of Day Volume
      *
-     * @return the Volume field
+     * @return the EndOfDayVolume field
      */
-    public VolumeField volume() {
-        return volume;
+    public EndOfDayVolumeField endOfDayVolume() {
+        return endOfDayVolume;
     }
 
     /**
@@ -192,21 +192,21 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     }
 
     /**
-     * Weighted Average Price. DealPriceDenominator for the market should be applied to get the real price.
+     * DealPriceDenominator for the market should be applied to get the real price.
      *
-     * @return the Vwap field
+     * @return the EndOfDayVwap field
      */
-    public VwapField vwap() {
-        return vwap;
+    public EndOfDayVwapField endOfDayVwap() {
+        return endOfDayVwap;
     }
 
     /**
-     * DealPriceDenominator for the market should be applied to get this price.
+     * DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets.
      *
-     * @return the SettlementPriceWithDealPricePrecision field
+     * @return the EndOfDaySettlementPriceWithDealPricePrecision field
      */
-    public SettlementPriceWithDealPricePrecisionField settlementPriceWithDealPricePrecision() {
-        return settlementPriceWithDealPricePrecision;
+    public EndOfDaySettlementPriceWithDealPricePrecisionField endOfDaySettlementPriceWithDealPricePrecision() {
+        return endOfDaySettlementPriceWithDealPricePrecision;
     }
 
     /**
@@ -219,7 +219,7 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     }
 
     /**
-     * Date time the trade was investigated
+     * Date time this message was sent
      *
      * @return the MessageDateTime field
      */
@@ -287,10 +287,10 @@ public final class EndOfDayMarketSummaryMessage implements Message {
             return false;
         }
         cursor += MarketIdField.BYTE_LENGTH;
-        if (!volume.parse(data, cursor)) {
+        if (!endOfDayVolume.parse(data, cursor)) {
             return false;
         }
-        cursor += VolumeField.BYTE_LENGTH;
+        cursor += EndOfDayVolumeField.BYTE_LENGTH;
         if (!blockVolume.parse(data, cursor)) {
             return false;
         }
@@ -315,14 +315,14 @@ public final class EndOfDayMarketSummaryMessage implements Message {
             return false;
         }
         cursor += LowField.BYTE_LENGTH;
-        if (!vwap.parse(data, cursor)) {
+        if (!endOfDayVwap.parse(data, cursor)) {
             return false;
         }
-        cursor += VwapField.BYTE_LENGTH;
-        if (!settlementPriceWithDealPricePrecision.parse(data, cursor)) {
+        cursor += EndOfDayVwapField.BYTE_LENGTH;
+        if (!endOfDaySettlementPriceWithDealPricePrecision.parse(data, cursor)) {
             return false;
         }
-        cursor += SettlementPriceWithDealPricePrecisionField.BYTE_LENGTH;
+        cursor += EndOfDaySettlementPriceWithDealPricePrecisionField.BYTE_LENGTH;
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
@@ -339,15 +339,15 @@ public final class EndOfDayMarketSummaryMessage implements Message {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
         int cursor = offset;
         cursor = marketId.encode(data, cursor);
-        cursor = volume.encode(data, cursor);
+        cursor = endOfDayVolume.encode(data, cursor);
         cursor = blockVolume.encode(data, cursor);
         cursor = efsVolume.encode(data, cursor);
         cursor = efpVolume.encode(data, cursor);
         cursor = openingPrice.encode(data, cursor);
         cursor = high.encode(data, cursor);
         cursor = low.encode(data, cursor);
-        cursor = vwap.encode(data, cursor);
-        cursor = settlementPriceWithDealPricePrecision.encode(data, cursor);
+        cursor = endOfDayVwap.encode(data, cursor);
+        cursor = endOfDaySettlementPriceWithDealPricePrecision.encode(data, cursor);
         cursor = openInterest.encode(data, cursor);
         cursor = messageDateTime.encode(data, cursor);
         cursor = settlementPrice.encode(data, cursor);
@@ -432,15 +432,15 @@ public final class EndOfDayMarketSummaryMessage implements Message {
     public Optional<Field> field(String name) {
         return switch (name) {
             case "MarketId" -> Optional.of(marketId);
-            case "Volume" -> Optional.of(volume);
+            case "EndOfDayVolume" -> Optional.of(endOfDayVolume);
             case "BlockVolume" -> Optional.of(blockVolume);
             case "EfsVolume" -> Optional.of(efsVolume);
             case "EfpVolume" -> Optional.of(efpVolume);
             case "OpeningPrice" -> Optional.of(openingPrice);
             case "High" -> Optional.of(high);
             case "Low" -> Optional.of(low);
-            case "Vwap" -> Optional.of(vwap);
-            case "SettlementPriceWithDealPricePrecision" -> Optional.of(settlementPriceWithDealPricePrecision);
+            case "EndOfDayVwap" -> Optional.of(endOfDayVwap);
+            case "EndOfDaySettlementPriceWithDealPricePrecision" -> Optional.of(endOfDaySettlementPriceWithDealPricePrecision);
             case "OpenInterest" -> Optional.of(openInterest);
             case "MessageDateTime" -> Optional.of(messageDateTime);
             case "SettlementPrice" -> Optional.of(settlementPrice);

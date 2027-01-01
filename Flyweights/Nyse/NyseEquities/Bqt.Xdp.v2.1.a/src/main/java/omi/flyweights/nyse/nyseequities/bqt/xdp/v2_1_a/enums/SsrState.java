@@ -1,7 +1,7 @@
 package omi.flyweights.nyse.nyseequities.bqt.xdp.v2_1_a.enums;
 
 /**
- * The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid
+ * The current SSR state, which this msg updates if the Security Status field contains an SSR Code.
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */

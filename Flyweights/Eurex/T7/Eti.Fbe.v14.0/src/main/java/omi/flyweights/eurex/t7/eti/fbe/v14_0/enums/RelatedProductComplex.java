@@ -10,17 +10,17 @@ public enum RelatedProductComplex {
     /**
      * Standard Option Strategy
      */
-    STANDARDOPTIONSTRATEGY((short) 2),
+    STANDARD_OPTION_STRATEGY((short) 2),
 
     /**
      * Non-Standard Option Strategy
      */
-    NONSTANDARDOPTIONSTRATEGY((short) 3),
+    NON_STANDARD_OPTION_STRATEGY((short) 3),
 
     /**
      * Volatility Strategy
      */
-    VOLATILITYSTRATEGY((short) 4),
+    VOLATILITY_STRATEGY((short) 4),
 
     /**
      * Futures Spread
@@ -30,17 +30,17 @@ public enum RelatedProductComplex {
     /**
      * Inter-Product Spread
      */
-    INTERPRODUCTSPREAD((short) 6),
+    INTER_PRODUCT_SPREAD((short) 6),
 
     /**
      * Standard Future Strategy
      */
-    STANDARDFUTURESTRATEGY((short) 7),
+    STANDARD_FUTURE_STRATEGY((short) 7),
 
     /**
      * Pack and Bundle
      */
-    PACKANDBUNDLE((short) 8),
+    PACK_AND_BUNDLE((short) 8),
 
     /**
      * Strip
@@ -50,22 +50,22 @@ public enum RelatedProductComplex {
     /**
      * Commodity Strip
      */
-    COMMODITYSTRIP((short) 11),
+    COMMODITY_STRIP((short) 11),
 
     /**
      * Scaled Simple Instrument
      */
-    SCALEDSIMPLEINSTRUMENT((short) 12),
+    SCALED_SIMPLE_INSTRUMENT((short) 12),
 
     /**
      * Non-Standard Volatility Strategy
      */
-    NONSTANDARDVOLATILITYSTRATEGY((short) 13),
+    NON_STANDARD_VOLATILITY_STRATEGY((short) 13),
 
     /**
      * Total Return Future Strategy
      */
-    TOTALRETURNFUTURESTRATEGY((short) 14),
+    TOTAL_RETURN_FUTURE_STRATEGY((short) 14),
 
     /**
      * No Value

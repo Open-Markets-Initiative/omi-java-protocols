@@ -142,6 +142,18 @@ public final class ComplexNonFlexInstrumentMessage extends Flyweight implements 
     }
 
     /**
+     * Group identification within the Trading Slice
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Exchange code Identifying the instrument
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -150,6 +162,18 @@ public final class ComplexNonFlexInstrumentMessage extends Flyweight implements 
      */
     public TextView instrumentId() {
         return instrumentIdView.wrap(buffer, offset + INSTRUMENT_ID_OFFSET);
+    }
+
+    /**
+     * Exchange code Identifying the instrument
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentIdRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_ID_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -190,6 +214,18 @@ public final class ComplexNonFlexInstrumentMessage extends Flyweight implements 
      */
     public TextView tickIncrementIndicator() {
         return tickIncrementIndicatorView.wrap(buffer, offset + TICK_INCREMENT_INDICATOR_OFFSET);
+    }
+
+    /**
+     * Defined in Tick Table (refer to Section 5.1)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tickIncrementIndicatorRaw() {
+        return (Codec.getShortBE(buffer, offset + TICK_INCREMENT_INDICATOR_OFFSET) & 0xFFFFL);
     }
 
     /**

@@ -27,7 +27,7 @@ public enum ExecType {
     /**
      * Pending Cancel
      */
-    PENDING_CANCELE('6', "Pending Cancel"),
+    PENDING_CANCEL('6', "Pending Cancel"),
 
     /**
      * Suspended
@@ -107,7 +107,7 @@ public enum ExecType {
             case '0' -> Optional.of(NEW);
             case '4' -> Optional.of(CANCELED);
             case '5' -> Optional.of(REPLACED);
-            case '6' -> Optional.of(PENDING_CANCELE);
+            case '6' -> Optional.of(PENDING_CANCEL);
             case '9' -> Optional.of(SUSPENDED);
             case 'D' -> Optional.of(RESTATED);
             case 'L' -> Optional.of(TRIGGERED);

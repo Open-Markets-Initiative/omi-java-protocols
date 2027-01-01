@@ -105,7 +105,7 @@ public enum QuoteEntryRejectReason {
     /**
      * Book-or-Cancel quote type
      */
-    BOOKOR_CANCEL(0x80L),
+    BOOK_OR_CANCEL(0x80L),
 
     /**
      * Instrument state does not allow processing
@@ -120,22 +120,22 @@ public enum QuoteEntryRejectReason {
     /**
      * Trading indication running for trader
      */
-    TRADINGINDICATIONRUNNINGFORTRADER(0x8FL),
+    TRADING_INDICATION_RUNNING_FOR_TRADER(0x8FL),
 
     /**
      * On-Book trading disabled for instrument type
      */
-    ON_BOOK_TRADINGDISABLEDFOR_INSTRUMENT_TYPE(0x90L),
+    ON_BOOK_TRADING_DISABLED_FOR_INSTRUMENT_TYPE(0x90L),
 
     /**
      * Liquidity provider protection bid side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONBIDSIDECANCELLED(0x93L),
+    LIQUIDITY_PROVIDER_PROTECTION_BID_SIDE_CANCELLED(0x93L),
 
     /**
      * Liquidity provider protection ask side cancelled
      */
-    LIQUIDITYPROVIDERPROTECTIONASKSIDECANCELLED(0x94L),
+    LIQUIDITY_PROVIDER_PROTECTION_ASK_SIDE_CANCELLED(0x94L),
 
     /**
      * Quote entry outside quoting period not allowed
@@ -155,12 +155,12 @@ public enum QuoteEntryRejectReason {
     /**
      * Too many orders and quotes in order book
      */
-    TOO_MANY_ORDERSAND_QUOTESIN_ORDER_BOOK(0xA3L),
+    TOO_MANY_ORDERS_AND_QUOTES_IN_ORDER_BOOK(0xA3L),
 
     /**
      * Contract cannot be traded due to insufficient eligibility
      */
-    CONTRACTCANNOTBETRADEDDUETOINSUFFICIENTELIGIBILITY(0xA6L),
+    CONTRACT_CANNOT_BE_TRADED_DUE_TO_INSUFFICIENT_ELIGIBILITY(0xA6L),
 
     /**
      * No Value

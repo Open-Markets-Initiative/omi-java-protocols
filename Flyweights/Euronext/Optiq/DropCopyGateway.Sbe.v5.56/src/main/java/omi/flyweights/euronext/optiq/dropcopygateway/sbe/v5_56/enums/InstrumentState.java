@@ -15,7 +15,7 @@ public enum InstrumentState {
     /**
      * Suspended_due_to_Underlying
      */
-    SUSPENDEDDUETO_UNDERLYING((short) 2),
+    SUSPENDED_DUE_TO_UNDERLYING((short) 2),
 
     /**
      * Suspended_KOBI
@@ -35,7 +35,7 @@ public enum InstrumentState {
     /**
      * Suspended_by_MO
      */
-    SUSPENDEDBY_MO((short) 6),
+    SUSPENDED_BY_MO((short) 6),
 
     /**
      * Suspended_Technical
@@ -70,12 +70,12 @@ public enum InstrumentState {
     /**
      * Suspended_Waiting_for_BBO
      */
-    SUSPENDED_WAITINGFOR_BBO((short) 13),
+    SUSPENDED_WAITING_FOR_BBO((short) 13),
 
     /**
      * Suspended_Waiting_for_Tradable_State
      */
-    SUSPENDED_WAITINGFOR_TRADABLE_STATE((short) 14),
+    SUSPENDED_WAITING_FOR_TRADABLE_STATE((short) 14),
 
     /**
      * Random_Uncrossing_Period
@@ -95,17 +95,17 @@ public enum InstrumentState {
     /**
      * Reserved_due_to_Leg
      */
-    RESERVEDDUETO_LEG((short) 18),
+    RESERVED_DUE_TO_LEG((short) 18),
 
     /**
      * Suspended_due_to_Leg
      */
-    SUSPENDEDDUETO_LEG((short) 19),
+    SUSPENDED_DUE_TO_LEG((short) 19),
 
     /**
      * Reserved_Waiting_for_Valid_Assigned_Broker_Price
      */
-    RESERVED_WAITINGFOR_VALID_ASSIGNED_BROKER_PRICE((short) 20),
+    RESERVED_WAITING_FOR_VALID_ASSIGNED_BROKER_PRICE((short) 20),
 
     /**
      * Reserved_Future_Limit_Interruption_Protection

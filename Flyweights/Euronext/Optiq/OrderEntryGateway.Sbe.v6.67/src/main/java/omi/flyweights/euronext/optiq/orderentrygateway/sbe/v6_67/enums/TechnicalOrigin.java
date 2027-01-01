@@ -10,27 +10,27 @@ public enum TechnicalOrigin {
     /**
      * Index_trading_arbitrage
      */
-    INDEXTRADINGARBITRAGE((short) 1),
+    INDEX_TRADING_ARBITRAGE((short) 1),
 
     /**
      * Portfolio_strategy
      */
-    PORTFOLIOSTRATEGY((short) 2),
+    PORTFOLIO_STRATEGY((short) 2),
 
     /**
      * Unwind_order
      */
-    UNWINDORDER((short) 3),
+    UNWIND_ORDER((short) 3),
 
     /**
      * Other_orders__default
      */
-    OTHERORDERSDEFAULT((short) 4),
+    OTHER_ORDERS_DEFAULT((short) 4),
 
     /**
      * Cross_margining
      */
-    CROSSMARGINING((short) 5),
+    CROSS_MARGINING((short) 5),
 
     /**
      * technicalOrigin

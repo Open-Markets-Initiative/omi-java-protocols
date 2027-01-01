@@ -352,6 +352,18 @@ public final class AuctionNotificationMessage extends Flyweight implements Messa
     }
 
     /**
+     * Spaces when auction not flagged Attributable
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return (Codec.getIntBE(buffer, offset + FIRM_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Account number used for clearing give up. 0 when auction not flagged Attributable
      *
      * @return the value

@@ -10,7 +10,7 @@ public enum QuoteRequestRejectReason {
     /**
      * Exchange (Security) Closed
      */
-    EXCHANGECLOSED((short) 2),
+    EXCHANGE_CLOSED((short) 2),
 
     /**
      * Other
@@ -20,32 +20,32 @@ public enum QuoteRequestRejectReason {
     /**
      * Requested size too small
      */
-    REQUESTEDSIZETOOSMALL((short) 100),
+    REQUESTED_SIZE_TOO_SMALL((short) 100),
 
     /**
      * Requested size too big
      */
-    REQUESTEDSIZETOOBIG((short) 101),
+    REQUESTED_SIZE_TOO_BIG((short) 101),
 
     /**
      * No valid quote from issuer
      */
-    NOVALIDQUOTEFROMISSUER((short) 102),
+    NO_VALID_QUOTE_FROM_ISSUER((short) 102),
 
     /**
      * Sold out
      */
-    SOLDOUT((short) 103),
+    SOLD_OUT((short) 103),
 
     /**
      * Trading restriction
      */
-    TRADINGRESTRICTION((short) 104),
+    TRADING_RESTRICTION((short) 104),
 
     /**
      * RequestForQuote request timed out
      */
-    PENDINGREQUESTTIMEDOUT((short) 105),
+    PENDING_REQUEST_TIMED_OUT((short) 105),
 
     /**
      * No Value

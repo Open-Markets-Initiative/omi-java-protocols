@@ -1,5 +1,10 @@
 package omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.dispatch;
 
+import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.AcceptedOrderMessage;
+import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.AcceptedOrderMessageWithCrossFunctionality;
+import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.BrokenTradeMessage;
+import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.CanceledOrderMessage;
+import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.ExecutedOrderMessage;
 import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.RejectedOrderMessage;
 import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.psxequities.rash.asciirash.v1_0.types.Message;
@@ -15,7 +20,17 @@ public final class SequencedMessageDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final AcceptedOrderMessage acceptedOrderMessage = new AcceptedOrderMessage();
+
+    private final AcceptedOrderMessageWithCrossFunctionality acceptedOrderMessageWithCrossFunctionality = new AcceptedOrderMessageWithCrossFunctionality();
+
+    private final CanceledOrderMessage canceledOrderMessage = new CanceledOrderMessage();
+
     private final RejectedOrderMessage rejectedOrderMessage = new RejectedOrderMessage();
+
+    private final ExecutedOrderMessage executedOrderMessage = new ExecutedOrderMessage();
+
+    private final BrokenTradeMessage brokenTradeMessage = new BrokenTradeMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -38,9 +53,24 @@ public final class SequencedMessageDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'A':
+                acceptedOrderMessage.wrap(buffer, offset, end);
+                return acceptedOrderMessage;
+            case 'R':
+                acceptedOrderMessageWithCrossFunctionality.wrap(buffer, offset, end);
+                return acceptedOrderMessageWithCrossFunctionality;
+            case 'C':
+                canceledOrderMessage.wrap(buffer, offset, end);
+                return canceledOrderMessage;
             case 'J':
                 rejectedOrderMessage.wrap(buffer, offset, end);
                 return rejectedOrderMessage;
+            case 'E':
+                executedOrderMessage.wrap(buffer, offset, end);
+                return executedOrderMessage;
+            case 'B':
+                brokenTradeMessage.wrap(buffer, offset, end);
+                return brokenTradeMessage;
             default:
                 return null;
         }

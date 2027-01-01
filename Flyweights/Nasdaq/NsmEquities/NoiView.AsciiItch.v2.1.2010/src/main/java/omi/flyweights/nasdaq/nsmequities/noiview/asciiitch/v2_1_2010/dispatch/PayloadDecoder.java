@@ -1,6 +1,8 @@
 package omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.dispatch;
 
+import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.messages.application.NoiiMessage;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.messages.application.RegShoRestrictionMessage;
+import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.messages.application.StockTradingActionMessage;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.nsmequities.noiview.asciiitch.v2_1_2010.types.Message;
@@ -16,9 +18,13 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final StockDirectoryMessage stockDirectoryMessage = new StockDirectoryMessage();
+
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoRestrictionMessage regShoRestrictionMessage = new RegShoRestrictionMessage();
+
+    private final NoiiMessage noiiMessage = new NoiiMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -41,12 +47,18 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'R':
+                stockDirectoryMessage.wrap(buffer, offset, end);
+                return stockDirectoryMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;
             case 'Y':
                 regShoRestrictionMessage.wrap(buffer, offset, end);
                 return regShoRestrictionMessage;
+            case 'I':
+                noiiMessage.wrap(buffer, offset, end);
+                return noiiMessage;
             default:
                 return null;
         }

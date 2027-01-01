@@ -4,15 +4,11 @@ import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.applicat
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.AddOrderMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.AuctionInfoMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.AuctionTradeMessage;
-import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.LoginResponseMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderBookClearMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderDeletedMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderExecutedMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderExecutedWithPriceSizeMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.OrderModifiedMessage;
-import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.ReplayRequestMessage;
-import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.ReplayResponseMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.StatisticsMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.SymbolDirectoryMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.SymbolStatusMessage;
@@ -20,6 +16,10 @@ import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.applicat
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.TimeMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.TopOfBookMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.application.TradeMessage;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.session.ReplayRequestMessage;
+import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.messages.session.ReplayResponseMessage;
 import omi.flyweights.lseg.millennium.level2replay.mitch.v11_9.types.Message;
 import org.agrona.DirectBuffer;
 

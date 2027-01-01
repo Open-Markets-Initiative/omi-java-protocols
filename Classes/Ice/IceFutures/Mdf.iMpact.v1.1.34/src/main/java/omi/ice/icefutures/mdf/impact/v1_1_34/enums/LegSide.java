@@ -10,19 +10,14 @@ import java.util.Optional;
 public enum LegSide {
 
     /**
-     * None
+     * Buy
      */
-    NONE(' ', "None"),
+    BUY('1', "Buy"),
 
     /**
-     * Bid
+     * Sell
      */
-    BID('1', "Bid"),
-
-    /**
-     * Offer
-     */
-    OFFER('2', "Offer");
+    SELL('2', "Sell");
 
     private final char wire;
 
@@ -59,9 +54,8 @@ public enum LegSide {
      */
     public static Optional<LegSide> fromWire(char wire) {
         return switch (wire) {
-            case ' ' -> Optional.of(NONE);
-            case '1' -> Optional.of(BID);
-            case '2' -> Optional.of(OFFER);
+            case '1' -> Optional.of(BUY);
+            case '2' -> Optional.of(SELL);
             default -> Optional.empty();
         };
     }

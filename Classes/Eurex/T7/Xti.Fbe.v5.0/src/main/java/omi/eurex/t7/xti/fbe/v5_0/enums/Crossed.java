@@ -12,12 +12,12 @@ public enum Crossed {
     /**
      * No crossing (Order not subject to crossing)
      */
-    NOCROSSING((short) 0, "No crossing (Order not subject to crossing)"),
+    NO_CROSSING((short) 0, "No crossing (Order not subject to crossing)"),
 
     /**
      * Cross rejected (Order subject to crossing and match prevented)
      */
-    CROSSREJECTED((short) 1, "Cross rejected (Order subject to crossing and match prevented)"),
+    CROSS_REJECTED((short) 1, "Cross rejected (Order subject to crossing and match prevented)"),
 
     /**
      * No Value
@@ -59,8 +59,8 @@ public enum Crossed {
      */
     public static Optional<Crossed> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(NOCROSSING);
-            case 1 -> Optional.of(CROSSREJECTED);
+            case 0 -> Optional.of(NO_CROSSING);
+            case 1 -> Optional.of(CROSS_REJECTED);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

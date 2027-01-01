@@ -176,6 +176,18 @@ public final class AddAttributedOrderMessage extends Flyweight implements Messag
     }
 
     /**
+     * Identity of firm that submitted the order.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributionRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ATTRIBUTION_OFFSET);
+    }
+
+    /**
      * Flags of the Add Attributed Order message, which the document labels Flags.
      *
      * @return the whole container; prefer the named bit accessors

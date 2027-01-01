@@ -10,12 +10,12 @@ public enum MultiLegReportingType {
     /**
      * Single Order
      */
-    SINGLESECURITY((short) 1),
+    SINGLE_SECURITY((short) 1),
 
     /**
      * Individual Leg of a Complex Order
      */
-    INDIVIDUALLEGOFAMULTILEGSECURITY((short) 2),
+    INDIVIDUAL_LEG_OF_A_MULTILEG_SECURITY((short) 2),
 
     /**
      * No Value

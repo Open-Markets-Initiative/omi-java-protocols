@@ -8,24 +8,19 @@ package omi.flyweights.miax.emeraldoptions.complextopofmarket.mach.v1_0_a.enums;
 public enum LoginStatus {
 
     /**
-     * Successful
+     * Login successful
      */
-    SUCCESSFUL(' '),
+    LOGIN_SUCCESSFUL(' '),
 
     /**
-     * Invalid trading session requested for the Matching Engine
-     */
-    INVALID_TRADING_SESSION_REQUESTED('S'),
-
-    /**
-     * No active trading session exists for the Matching Engine, Matching Engine unavailable
-     */
-    NO_ACTIVE_TRADING_SESSION_EXISTS('U'),
-
-    /**
-     * Invalid Username/Computer ID combination
+     * Rejected: Invalid Username/Computer ID combination
      */
     REJECTED('X'),
+
+    /**
+     * Requested session is not available
+     */
+    REQUESTED_SESSION_IS_NOT_AVAILABLE('S'),
 
     /**
      * Invalid start sequence number requested
@@ -38,7 +33,7 @@ public enum LoginStatus {
     INCOMPATIBLE_SESSION_PROTOCOL_VERSION('I'),
 
     /**
-     * Incompatible application protocol version
+     * Incompatible Application protocol version
      */
     INCOMPATIBLE_APPLICATION_PROTOCOL_VERSION('A'),
 

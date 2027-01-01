@@ -10,44 +10,24 @@ import java.util.Optional;
 public enum AuctionType {
 
     /**
-     * Opening Auction
-     */
-    OPENING_AUCTION('O', "Opening Auction"),
-
-    /**
-     * Closing Auction
-     */
-    CLOSING_AUCTION('C', "Closing Auction"),
-
-    /**
      * Gth Opening
      */
     GTH_OPENING('G', "Gth Opening"),
 
     /**
-     * Halt Auction
+     * Rth Opening
      */
-    HALT_AUCTION('H', "Halt Auction"),
+    RTH_OPENING('O', "Rth Opening"),
 
     /**
-     * Ipo Auction
+     * Halt Re Opening
      */
-    IPO_AUCTION('I', "Ipo Auction"),
+    HALT_RE_OPENING('H', "Halt Re Opening"),
 
     /**
-     * Cboe Market Close
+     * Volatility Opening
      */
-    CBOE_MARKET_CLOSE('M', "Cboe Market Close"),
-
-    /**
-     * Volitility Auction
-     */
-    VOLITILITY_AUCTION('V', "Volitility Auction"),
-
-    /**
-     * Periodic Auction
-     */
-    PERIODIC_AUCTION('P', "Periodic Auction");
+    VOLATILITY_OPENING('V', "Volatility Opening");
 
     private final char wire;
 
@@ -84,14 +64,10 @@ public enum AuctionType {
      */
     public static Optional<AuctionType> fromWire(char wire) {
         return switch (wire) {
-            case 'O' -> Optional.of(OPENING_AUCTION);
-            case 'C' -> Optional.of(CLOSING_AUCTION);
             case 'G' -> Optional.of(GTH_OPENING);
-            case 'H' -> Optional.of(HALT_AUCTION);
-            case 'I' -> Optional.of(IPO_AUCTION);
-            case 'M' -> Optional.of(CBOE_MARKET_CLOSE);
-            case 'V' -> Optional.of(VOLITILITY_AUCTION);
-            case 'P' -> Optional.of(PERIODIC_AUCTION);
+            case 'O' -> Optional.of(RTH_OPENING);
+            case 'H' -> Optional.of(HALT_RE_OPENING);
+            case 'V' -> Optional.of(VOLATILITY_OPENING);
             default -> Optional.empty();
         };
     }

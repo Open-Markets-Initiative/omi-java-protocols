@@ -8,12 +8,12 @@ package omi.flyweights.cboe.cboeeurope.multicasttradereporting.pitch.v6_70.enums
 public enum BenchmarkReferencePriceIndicator {
 
     /**
-     * Benchmark Trade If Optionally Set By Reporting Party
+     * Benc
      */
-    BENCHMARK_TRADE_IF_OPTIONALLY_SET_BY_REPORTING_PARTY('B'),
+    BENCHMARK_TRADE('B'),
 
     /**
-     * Reference Price Trade
+     * Rfpt
      */
     REFERENCE_PRICE_TRADE('S'),
 
@@ -25,52 +25,52 @@ public enum BenchmarkReferencePriceIndicator {
     /**
      * Cont
      */
-    CONT('C'),
+    CONTINGENT_TRADE('C'),
 
     /**
      * Benc Cont
      */
-    BENC_CONT('M'),
+    BENCHMARK_AND_CONTINGENT_TRADE('M'),
 
     /**
      * Port Cont
      */
-    PORT_CONT('N'),
+    PORTFOLIO_AND_CONTINGENT_TRADE('N'),
 
     /**
      * Benc Port Cont
      */
-    BENC_PORT_CONT('O'),
+    BENCHMARK_PORTFOLIO_AND_CONTINGENT_TRADE('O'),
 
     /**
      * Port
      */
-    PORT('P'),
+    PORTFOLIO_TRADE('P'),
 
     /**
      * Benc Port
      */
-    BENC_PORT('Y'),
+    BENCHMARK_AND_PORTFOLIO_TRADE('Y'),
 
     /**
      * Clse
      */
-    CLSE('1'),
+    MARKET_CLOSING_PRICE_TRADE('1'),
 
     /**
      * Clse Port
      */
-    CLSE_PORT('2'),
+    MARKET_CLOSING_PRICE_AND_PORTFOLIO_TRADE('2'),
 
     /**
      * Clse Cont
      */
-    CLSE_CONT('3'),
+    MARKET_CLOSING_PRICE_AND_CONTINGENT_TRADE('3'),
 
     /**
      * Clse Port Cont
      */
-    CLSE_PORT_CONT('4');
+    MARKET_CLOSING_PRICE_PORTFOLIO_AND_CONTINGENT_TRADE('4');
 
     private static final BenchmarkReferencePriceIndicator[] BY_WIRE = new BenchmarkReferencePriceIndicator[256];
 

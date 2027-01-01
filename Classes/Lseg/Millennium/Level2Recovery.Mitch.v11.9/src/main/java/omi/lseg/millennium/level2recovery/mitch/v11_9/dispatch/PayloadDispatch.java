@@ -3,14 +3,14 @@ package omi.lseg.millennium.level2recovery.mitch.v11_9.dispatch;
 import java.util.Optional;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.AddAttributedOrderMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.AddOrderMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.LoginRequestMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.LoginResponseMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.LogoutRequestMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotCompleteMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotRequestMessage;
-import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SnapshotResponseMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.SymbolStatusMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.application.TimeMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.LoginRequestMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.LoginResponseMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.LogoutRequestMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotCompleteMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotRequestMessage;
+import omi.lseg.millennium.level2recovery.mitch.v11_9.messages.session.SnapshotResponseMessage;
 import omi.lseg.millennium.level2recovery.mitch.v11_9.types.Message;
 
 /**

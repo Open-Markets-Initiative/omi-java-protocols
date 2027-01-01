@@ -17,7 +17,7 @@ public enum Status {
     /**
      * Cancelled in response to a QuoteCancel message
      */
-    CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL('1', "Cancelled in response to a QuoteCancel message");
+    CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL_MESSAGE('1', "Cancelled in response to a QuoteCancel message");
 
     private final char wire;
 
@@ -55,7 +55,7 @@ public enum Status {
     public static Optional<Status> fromWire(char wire) {
         return switch (wire) {
             case '0' -> Optional.of(ACCEPTED_IN_RESPONSE_TO_A_QUOTE_MESSAGE);
-            case '1' -> Optional.of(CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL);
+            case '1' -> Optional.of(CANCELLED_IN_RESPONSE_TO_A_QUOTE_CANCEL_MESSAGE);
             default -> Optional.empty();
         };
     }

@@ -24,7 +24,7 @@ public final class ReplayCompleteMessage extends Flyweight implements Message {
     /**
      * The fixed length of the message in bytes.
      */
-    public static final int BYTE_LENGTH = 8;
+    public static final int BYTE_LENGTH = 4;
 
     /**
      * Where {@link #messageCount()} starts, from the message's start.
@@ -50,16 +50,16 @@ public final class ReplayCompleteMessage extends Flyweight implements Message {
     /**
      * The number of messages which were sent in the replay
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the value
      */
     public long messageCount() {
-        return Codec.getLongBE(buffer, offset + MESSAGE_COUNT_OFFSET);
+        return Codec.getIntBE(buffer, offset + MESSAGE_COUNT_OFFSET) & 0xFFFFFFFFL;
     }
 
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
-        builder.append("messageCount=").append(Long.toUnsignedString(messageCount()));
+        builder.append("messageCount=").append(messageCount());
         return builder.append('}');
     }
 

@@ -9,7 +9,7 @@ import omi.flyweights.ice.icefutures.mdf.impact.v1_1_34.types.Message;
  * Represents the MarketEventMessage message from the Mdf protocol.
  *
  * <p>
- * End of Day Market Summary Message
+ * Market Event Message
  * </p>
  *
  * <p>A flyweight: wrapping it points it at the message's bytes, and each getter reads its field from there. It is

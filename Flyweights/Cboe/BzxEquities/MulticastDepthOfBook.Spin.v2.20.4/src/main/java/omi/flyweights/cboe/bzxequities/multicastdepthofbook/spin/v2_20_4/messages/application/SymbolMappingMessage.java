@@ -1,6 +1,7 @@
 package omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.messages.application;
 
 import omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.enums.SymbolCondition;
+import omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.types.Codec;
 import omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.types.Flyweight;
 import omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.types.Message;
 import omi.flyweights.cboe.bzxequities.multicastdepthofbook.spin.v2_20_4.types.TextView;
@@ -71,6 +72,18 @@ public final class SymbolMappingMessage extends Flyweight implements Message {
      */
     public TextView feedSymbol() {
         return feedSymbolView.wrap(buffer, offset + FEED_SYMBOL_OFFSET);
+    }
+
+    /**
+     * Symbol right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long feedSymbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + FEED_SYMBOL_OFFSET);
     }
 
     /**

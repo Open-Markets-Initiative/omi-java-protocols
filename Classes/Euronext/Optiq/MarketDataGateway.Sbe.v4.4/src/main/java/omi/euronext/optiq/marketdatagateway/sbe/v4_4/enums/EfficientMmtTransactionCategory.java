@@ -32,7 +32,7 @@ public enum EfficientMmtTransactionCategory {
     /**
      * None_apply
      */
-    NONEAPPLY('-', "None_apply"),
+    NONE_APPLY('-', "None_apply"),
 
     /**
      * efficientMMTTransactionCategory
@@ -78,7 +78,7 @@ public enum EfficientMmtTransactionCategory {
             case 'R' -> Optional.of(RPRI);
             case 'Y' -> Optional.of(XFPH);
             case 'Z' -> Optional.of(TPAC);
-            case '-' -> Optional.of(NONEAPPLY);
+            case '-' -> Optional.of(NONE_APPLY);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

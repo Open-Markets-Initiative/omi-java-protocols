@@ -4,13 +4,12 @@ import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.AddOr
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.AnalyticsMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.DeleteOrderMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.InstrumentDirectoryMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.InstrumentStatusMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.MifidIiOrderBookUpdateMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.MifidIiTradeCrossMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.MifidIiTradeMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.ModifyOrderMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.OrderBookClearMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.ReplayRequestMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.ReplayResponseMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.StatisticsMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.StatisticsUpdateMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.SystemEventMessage;
@@ -18,6 +17,11 @@ import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.TopOf
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.TradeCrossMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.TradeMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.application.TradeSummaryMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.session.ReplayRequestMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.messages.session.ReplayResponseMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v26_3.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -43,6 +47,8 @@ public final class PayloadDecoder {
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
 
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
     private final AddOrderIncrementalMessage addOrderIncrementalMessage = new AddOrderIncrementalMessage();
 
     private final ModifyOrderMessage modifyOrderMessage = new ModifyOrderMessage();
@@ -61,9 +67,15 @@ public final class PayloadDecoder {
 
     private final StatisticsUpdateMessage statisticsUpdateMessage = new StatisticsUpdateMessage();
 
+    private final MifidIiTradeMessage mifidIiTradeMessage = new MifidIiTradeMessage();
+
+    private final MifidIiTradeCrossMessage mifidIiTradeCrossMessage = new MifidIiTradeCrossMessage();
+
     private final TradeSummaryMessage tradeSummaryMessage = new TradeSummaryMessage();
 
     private final AnalyticsMessage analyticsMessage = new AnalyticsMessage();
+
+    private final MifidIiOrderBookUpdateMessage mifidIiOrderBookUpdateMessage = new MifidIiOrderBookUpdateMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -110,6 +122,10 @@ public final class PayloadDecoder {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
         }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
         if (messageType == 70L) {
             addOrderIncrementalMessage.wrap(buffer, offset, end);
             return addOrderIncrementalMessage;
@@ -146,6 +162,14 @@ public final class PayloadDecoder {
             statisticsUpdateMessage.wrap(buffer, offset, end);
             return statisticsUpdateMessage;
         }
+        if (messageType == 81L) {
+            mifidIiTradeMessage.wrap(buffer, offset, end);
+            return mifidIiTradeMessage;
+        }
+        if (messageType == 86L) {
+            mifidIiTradeCrossMessage.wrap(buffer, offset, end);
+            return mifidIiTradeCrossMessage;
+        }
         if (messageType == 87L) {
             tradeSummaryMessage.wrap(buffer, offset, end);
             return tradeSummaryMessage;
@@ -153,6 +177,10 @@ public final class PayloadDecoder {
         if (messageType == 97L) {
             analyticsMessage.wrap(buffer, offset, end);
             return analyticsMessage;
+        }
+        if (messageType == 98L) {
+            mifidIiOrderBookUpdateMessage.wrap(buffer, offset, end);
+            return mifidIiOrderBookUpdateMessage;
         }
         return null;
     }

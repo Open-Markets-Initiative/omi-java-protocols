@@ -101,7 +101,7 @@ public final class CrossTradeMessage extends Flyweight implements Message {
      * @return the value
      */
     public long timestamp() {
-        return Codec.getUnsignedBE(buffer, offset + TIMESTAMP_OFFSET, 6);
+        return Codec.getUnsigned6BE(buffer, offset + TIMESTAMP_OFFSET);
     }
 
     /**
@@ -122,6 +122,18 @@ public final class CrossTradeMessage extends Flyweight implements Message {
      */
     public TextView stock() {
         return stockView.wrap(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
+     * Denotes the security symbol for the issue in the NASDAQ execution system.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
     }
 
     /**

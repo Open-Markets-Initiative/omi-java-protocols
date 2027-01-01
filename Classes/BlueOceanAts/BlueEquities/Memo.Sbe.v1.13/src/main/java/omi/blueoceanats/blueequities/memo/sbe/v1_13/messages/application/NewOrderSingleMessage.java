@@ -499,7 +499,7 @@ public final class NewOrderSingleMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(expireTime.value());
     }
 
     @Override

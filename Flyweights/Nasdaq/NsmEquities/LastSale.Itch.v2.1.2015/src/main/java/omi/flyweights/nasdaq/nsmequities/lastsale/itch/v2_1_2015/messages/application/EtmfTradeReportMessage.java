@@ -148,6 +148,18 @@ public final class EtmfTradeReportMessage extends Flyweight implements Message {
     }
 
     /**
+     * Denotes the symbol of the ETMF for which the trade report is being generated.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long etmfSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + ETMF_SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the primary listing market for the issue.
      *
      * @return the value, or null when the protocol declares none for {@link #securityClassRaw()}

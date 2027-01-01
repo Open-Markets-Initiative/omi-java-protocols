@@ -1,5 +1,6 @@
 package omi.flyweights.moex.spectra.futinforeplay.simba.v6_0_0.dispatch;
 
+import omi.flyweights.moex.spectra.futinforeplay.simba.v6_0_0.messages.application.SecurityDefinitionMessage;
 import omi.flyweights.moex.spectra.futinforeplay.simba.v6_0_0.messages.application.SecurityGroupStatusMessage;
 import omi.flyweights.moex.spectra.futinforeplay.simba.v6_0_0.messages.application.SequenceResetMessage;
 import omi.flyweights.moex.spectra.futinforeplay.simba.v6_0_0.messages.application.TradingSessionStatusMessage;
@@ -15,6 +16,8 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SequenceResetMessage sequenceResetMessage = new SequenceResetMessage();
+
+    private final SecurityDefinitionMessage securityDefinitionMessage = new SecurityDefinitionMessage();
 
     private final TradingSessionStatusMessage tradingSessionStatusMessage = new TradingSessionStatusMessage();
 
@@ -40,6 +43,10 @@ public final class PayloadDecoder {
         if (templateId == 2L) {
             sequenceResetMessage.wrap(buffer, offset, end);
             return sequenceResetMessage;
+        }
+        if (templateId == 21L) {
+            securityDefinitionMessage.wrap(buffer, offset, end);
+            return securityDefinitionMessage;
         }
         if (templateId == 23L) {
             tradingSessionStatusMessage.wrap(buffer, offset, end);

@@ -237,6 +237,18 @@ public final class OrderBookDirectory extends Flyweight implements Message {
     }
 
     /**
+     * Trading currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * Number of decimals used in price for this order book. A value of 256 means that the instrument is traded in fractions (each fraction is 1/256)
      *
      * @return the value

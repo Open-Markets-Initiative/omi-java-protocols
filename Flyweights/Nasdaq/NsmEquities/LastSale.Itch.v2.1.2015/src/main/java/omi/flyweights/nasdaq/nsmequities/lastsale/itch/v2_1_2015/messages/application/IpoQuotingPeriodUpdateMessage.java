@@ -83,6 +83,18 @@ public final class IpoQuotingPeriodUpdateMessage extends Flyweight implements Me
     }
 
     /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getLongBE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Denotes the IPO release time, in seconds since midnight, for quotation to the nearest second.
      *
      * @return the value

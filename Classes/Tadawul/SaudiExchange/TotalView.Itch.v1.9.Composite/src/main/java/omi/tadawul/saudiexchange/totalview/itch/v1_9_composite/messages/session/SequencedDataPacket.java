@@ -14,6 +14,7 @@ import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.applicat
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexMemberDirectoryMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndexValueMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.IndicativePriceQuantityMessage;
+import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.NewsMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderDeleteMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedMessage;
 import omi.tadawul.saudiexchange.totalview.itch.v1_9_composite.messages.application.OrderExecutedWithPriceMessage;
@@ -212,6 +213,8 @@ public final class SequencedDataPacket implements Message {
             sequencedMessageType.value(SequencedMessageType.INDEX_VALUE_MESSAGE);
         } else if (sequencedMessage instanceof BestBidOfferMessage) {
             sequencedMessageType.value(SequencedMessageType.BEST_BID_OFFER_MESSAGE);
+        } else if (sequencedMessage instanceof NewsMessage) {
+            sequencedMessageType.value(SequencedMessageType.NEWS_MESSAGE);
         }
         int cursor = offset;
         cursor = sequencedMessageType.encode(data, cursor);

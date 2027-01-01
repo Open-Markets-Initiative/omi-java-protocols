@@ -12,37 +12,37 @@ public enum TypeOfMarketAdmission {
     /**
      * Instruments_traded_on_the_primary_market
      */
-    INSTRUMENTSTRADEDONTHEPRIMARYMARKET('A', "Instruments_traded_on_the_primary_market"),
+    INSTRUMENTS_TRADED_ON_THE_PRIMARY_MARKET('A', "Instruments_traded_on_the_primary_market"),
 
     /**
      * Instruments_traded_on_the_secondary_market
      */
-    INSTRUMENTSTRADEDONTHESECONDARYMARKET('B', "Instruments_traded_on_the_secondary_market"),
+    INSTRUMENTS_TRADED_ON_THE_SECONDARY_MARKET('B', "Instruments_traded_on_the_secondary_market"),
 
     /**
      * Instruments_traded_on_the_New_Market
      */
-    INSTRUMENTSTRADEDONTHE_NEW_MARKET('C', "Instruments_traded_on_the_New_Market"),
+    INSTRUMENTS_TRADED_ON_THE_NEW_MARKET('C', "Instruments_traded_on_the_New_Market"),
 
     /**
      * Non_regulated_market_instruments_traded_on_the_free_market
      */
-    NONREGULATEDMARKETINSTRUMENTSTRADEDONTHEFREEMARKET('D', "Non_regulated_market_instruments_traded_on_the_free_market"),
+    NON_REGULATED_MARKET_INSTRUMENTS_TRADED_ON_THE_FREE_MARKET('D', "Non_regulated_market_instruments_traded_on_the_free_market"),
 
     /**
      * Non_regulated_market_Alternext
      */
-    NONREGULATEDMARKET_ALTERNEXT('E', "Non_regulated_market_Alternext"),
+    NON_REGULATED_MARKET_ALTERNEXT('E', "Non_regulated_market_Alternext"),
 
     /**
      * Non_listed
      */
-    NONLISTED('F', "Non_listed"),
+    NON_LISTED('F', "Non_listed"),
 
     /**
      * Regulated_Market_Non_equities
      */
-    REGULATED_MARKET_NONEQUITIES('G', "Regulated_Market_Non_equities"),
+    REGULATED_MARKET_NON_EQUITIES('G', "Regulated_Market_Non_equities"),
 
     /**
      * Regulated_Market_Equities_Segment_A
@@ -62,17 +62,17 @@ public enum TypeOfMarketAdmission {
     /**
      * Regulated_Market_All_securities_Special_Segment
      */
-    REGULATED_MARKET_ALLSECURITIES_SPECIAL_SEGMENT('K', "Regulated_Market_All_securities_Special_Segment"),
+    REGULATED_MARKET_ALL_SECURITIES_SPECIAL_SEGMENT('K', "Regulated_Market_All_securities_Special_Segment"),
 
     /**
      * Regulated_Market_Equities_Other_instruments
      */
-    REGULATED_MARKET_EQUITIES_OTHERINSTRUMENTS('L', "Regulated_Market_Equities_Other_instruments"),
+    REGULATED_MARKET_EQUITIES_OTHER_INSTRUMENTS('L', "Regulated_Market_Equities_Other_instruments"),
 
     /**
      * OPCVM_SICOMI_non_listed_French_Investment_Funds
      */
-    OPCVMSICOM_INONLISTED_FRENCH_INVESTMENT_FUNDS('S', "OPCVM_SICOMI_non_listed_French_Investment_Funds"),
+    OPCVM_SICOMI_NON_LISTED_FRENCH_INVESTMENT_FUNDS('S', "OPCVM_SICOMI_non_listed_French_Investment_Funds"),
 
     /**
      * Off_Market
@@ -82,7 +82,7 @@ public enum TypeOfMarketAdmission {
     /**
      * Gold_Currencies_and_Indices
      */
-    GOLD_CURRENCIESAND_INDICES('7', "Gold_Currencies_and_Indices"),
+    GOLD_CURRENCIES_AND_INDICES('7', "Gold_Currencies_and_Indices"),
 
     /**
      * Foreign
@@ -129,21 +129,21 @@ public enum TypeOfMarketAdmission {
      */
     public static Optional<TypeOfMarketAdmission> fromWire(char wire) {
         return switch (wire) {
-            case 'A' -> Optional.of(INSTRUMENTSTRADEDONTHEPRIMARYMARKET);
-            case 'B' -> Optional.of(INSTRUMENTSTRADEDONTHESECONDARYMARKET);
-            case 'C' -> Optional.of(INSTRUMENTSTRADEDONTHE_NEW_MARKET);
-            case 'D' -> Optional.of(NONREGULATEDMARKETINSTRUMENTSTRADEDONTHEFREEMARKET);
-            case 'E' -> Optional.of(NONREGULATEDMARKET_ALTERNEXT);
-            case 'F' -> Optional.of(NONLISTED);
-            case 'G' -> Optional.of(REGULATED_MARKET_NONEQUITIES);
+            case 'A' -> Optional.of(INSTRUMENTS_TRADED_ON_THE_PRIMARY_MARKET);
+            case 'B' -> Optional.of(INSTRUMENTS_TRADED_ON_THE_SECONDARY_MARKET);
+            case 'C' -> Optional.of(INSTRUMENTS_TRADED_ON_THE_NEW_MARKET);
+            case 'D' -> Optional.of(NON_REGULATED_MARKET_INSTRUMENTS_TRADED_ON_THE_FREE_MARKET);
+            case 'E' -> Optional.of(NON_REGULATED_MARKET_ALTERNEXT);
+            case 'F' -> Optional.of(NON_LISTED);
+            case 'G' -> Optional.of(REGULATED_MARKET_NON_EQUITIES);
             case 'H' -> Optional.of(REGULATED_MARKET_EQUITIES_SEGMENT_A);
             case 'I' -> Optional.of(REGULATED_MARKET_EQUITIES_SEGMENT_B);
             case 'J' -> Optional.of(REGULATED_MARKET_EQUITIES_SEGMENT_C);
-            case 'K' -> Optional.of(REGULATED_MARKET_ALLSECURITIES_SPECIAL_SEGMENT);
-            case 'L' -> Optional.of(REGULATED_MARKET_EQUITIES_OTHERINSTRUMENTS);
-            case 'S' -> Optional.of(OPCVMSICOM_INONLISTED_FRENCH_INVESTMENT_FUNDS);
+            case 'K' -> Optional.of(REGULATED_MARKET_ALL_SECURITIES_SPECIAL_SEGMENT);
+            case 'L' -> Optional.of(REGULATED_MARKET_EQUITIES_OTHER_INSTRUMENTS);
+            case 'S' -> Optional.of(OPCVM_SICOMI_NON_LISTED_FRENCH_INVESTMENT_FUNDS);
             case '6' -> Optional.of(OFF_MARKET);
-            case '7' -> Optional.of(GOLD_CURRENCIESAND_INDICES);
+            case '7' -> Optional.of(GOLD_CURRENCIES_AND_INDICES);
             case '9' -> Optional.of(FOREIGN);
             case '0' -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -9,7 +9,7 @@ import omi.memx.memxoptions.memo.sbe.v1_6_b.types.FieldKind;
 import omi.memx.memxoptions.memo.sbe.v1_6_b.types.PrintOptions;
 
 /**
- * Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description
+ * Price of the quote. Price per unit of quantity.
  *
  * <p>Fixed-point decimal: a raw 2-byte big-endian unsigned integer scaled by 10^-2.</p>
  */

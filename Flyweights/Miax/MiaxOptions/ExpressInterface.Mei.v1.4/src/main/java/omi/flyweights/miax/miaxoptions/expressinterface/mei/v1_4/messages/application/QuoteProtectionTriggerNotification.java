@@ -89,6 +89,18 @@ public final class QuoteProtectionTriggerNotification extends Flyweight implemen
     }
 
     /**
+     * MIAX assigned ID of the Market Maker
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Stock Symbol for the option.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

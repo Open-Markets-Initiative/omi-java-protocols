@@ -47,29 +47,14 @@ public final class EquilibriumPriceAuctionInfoMessage extends Flyweight implemen
     public static final int EQUILIBRIUM_PRICE_OFFSET = 10;
 
     /**
-     * The decimal places of {@link #equilibriumPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int EQUILIBRIUM_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #bestBidPrice()} starts, from the message's start.
      */
     public static final int BEST_BID_PRICE_OFFSET = 14;
 
     /**
-     * The decimal places of {@link #bestBidPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int BEST_BID_PRICE_DECIMALS = 2;
-
-    /**
      * Where {@link #bestAskPrice()} starts, from the message's start.
      */
     public static final int BEST_ASK_PRICE_OFFSET = 18;
-
-    /**
-     * The decimal places of {@link #bestAskPrice()}: its raw integer is the value times ten to this power.
-     */
-    public static final int BEST_ASK_PRICE_DECIMALS = 2;
 
     /**
      * Where {@link #bestBidQuantity()} starts, from the message's start.
@@ -127,7 +112,7 @@ public final class EquilibriumPriceAuctionInfoMessage extends Flyweight implemen
     /**
      * Price at which matching will occur.
      *
-     * @return the raw integer, the value times ten to the power of EQUILIBRIUM_PRICE_DECIMALS
+     * @return the value
      */
     public int equilibriumPrice() {
         return Codec.getIntBE(buffer, offset + EQUILIBRIUM_PRICE_OFFSET);
@@ -136,7 +121,7 @@ public final class EquilibriumPriceAuctionInfoMessage extends Flyweight implemen
     /**
      * Best Bid Price.
      *
-     * @return the raw integer, the value times ten to the power of BEST_BID_PRICE_DECIMALS
+     * @return the value
      */
     public int bestBidPrice() {
         return Codec.getIntBE(buffer, offset + BEST_BID_PRICE_OFFSET);
@@ -145,7 +130,7 @@ public final class EquilibriumPriceAuctionInfoMessage extends Flyweight implemen
     /**
      * Best Ask Price.
      *
-     * @return the raw integer, the value times ten to the power of BEST_ASK_PRICE_DECIMALS
+     * @return the value
      */
     public int bestAskPrice() {
         return Codec.getIntBE(buffer, offset + BEST_ASK_PRICE_OFFSET);

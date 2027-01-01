@@ -12,7 +12,7 @@ public enum StopPxIndicator {
     /**
      * Do not overwrite
      */
-    DONOTOVERWRITE((short) 0, "Do not overwrite"),
+    DO_NOT_OVERWRITE((short) 0, "Do not overwrite"),
 
     /**
      * Overwrite
@@ -59,7 +59,7 @@ public enum StopPxIndicator {
      */
     public static Optional<StopPxIndicator> fromWire(short wire) {
         return switch (wire) {
-            case 0 -> Optional.of(DONOTOVERWRITE);
+            case 0 -> Optional.of(DO_NOT_OVERWRITE);
             case 1 -> Optional.of(OVERWRITE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

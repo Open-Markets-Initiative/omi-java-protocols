@@ -25,9 +25,9 @@ public enum MarketIdOfBestBid {
     NYSE_ARCA(3, "NYSE Arca"),
 
     /**
-     * NYSE American
+     * NYSE MKT
      */
-    NYSE_AMERICAN(9, "NYSE American");
+    NYSE_MKT(9, "NYSE MKT");
 
     private final int wire;
 
@@ -67,7 +67,7 @@ public enum MarketIdOfBestBid {
             case 0 -> Optional.of(NYSE_GROUP_BQT);
             case 1 -> Optional.of(NYSE);
             case 3 -> Optional.of(NYSE_ARCA);
-            case 9 -> Optional.of(NYSE_AMERICAN);
+            case 9 -> Optional.of(NYSE_MKT);
             default -> Optional.empty();
         };
     }

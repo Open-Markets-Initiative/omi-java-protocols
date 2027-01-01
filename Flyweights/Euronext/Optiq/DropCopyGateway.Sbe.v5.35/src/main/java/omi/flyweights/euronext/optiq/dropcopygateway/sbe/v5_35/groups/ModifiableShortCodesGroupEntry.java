@@ -1,0 +1,102 @@
+package omi.flyweights.euronext.optiq.dropcopygateway.sbe.v5_35.groups;
+
+import omi.flyweights.euronext.optiq.dropcopygateway.sbe.v5_35.types.Codec;
+import omi.flyweights.euronext.optiq.dropcopygateway.sbe.v5_35.types.Flyweight;
+import org.agrona.DirectBuffer;
+
+/**
+ * One entry of Modifiable Short Codes Group.
+ *
+ * <p>
+ * ModifiableShortCodes
+ * </p>
+ *
+ * <p>A flyweight its list rewraps for each entry, so one returned is valid until the list returns another, and only
+ * while the bytes are unchanged.</p>
+ */
+public final class ModifiableShortCodesGroupEntry extends Flyweight {
+
+    /**
+     * The fixed length of one entry in bytes.
+     */
+    public static final int BYTE_LENGTH = 8;
+
+    /**
+     * Where {@link #eventClientIdShortCode()} starts, from the entry's start.
+     */
+    public static final int EVENT_CLIENT_ID_SHORT_CODE_OFFSET = 0;
+
+    /**
+     * Where {@link #eventExecWFirmShortCode()} starts, from the entry's start.
+     */
+    public static final int EVENT_EXEC_W_FIRM_SHORT_CODE_OFFSET = 4;
+
+    /**
+     * Creates an entry wrapping nothing; its list wraps it.
+     */
+    public ModifiableShortCodesGroupEntry() {
+    }
+
+    @Override
+    public int byteLength() {
+        return BYTE_LENGTH;
+    }
+
+    /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
+     * eventClientIDShortCode
+     *
+     * @return the value
+     */
+    public int eventClientIdShortCode() {
+        return Codec.getIntLE(buffer, offset + EVENT_CLIENT_ID_SHORT_CODE_OFFSET);
+    }
+
+    /**
+     * eventExecWFirmShortCode
+     *
+     * @return the value
+     */
+    public int eventExecWFirmShortCode() {
+        return Codec.getIntLE(buffer, offset + EVENT_EXEC_W_FIRM_SHORT_CODE_OFFSET);
+    }
+
+    /**
+     * Appends the entry's fields, allocating nothing beyond what the builder grows by.
+     *
+     * @param builder where the fields are appended
+     * @return the builder
+     */
+    public StringBuilder dump(StringBuilder builder) {
+        builder.append('{');
+        builder.append("eventClientIdShortCode=").append(eventClientIdShortCode());
+        builder.append(", eventExecWFirmShortCode=").append(eventExecWFirmShortCode());
+        return builder.append('}');
+    }
+
+    @Override
+    public String toString() {
+        return dump(new StringBuilder()).toString();
+    }
+}

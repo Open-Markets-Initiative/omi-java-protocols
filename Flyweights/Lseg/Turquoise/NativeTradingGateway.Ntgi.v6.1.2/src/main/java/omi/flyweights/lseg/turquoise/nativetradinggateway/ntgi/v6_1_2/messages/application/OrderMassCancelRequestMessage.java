@@ -2,6 +2,7 @@ package omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.messages.
 
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.enums.MassCancelType;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.enums.TargetBook;
+import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Codec;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Flyweight;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.Message;
 import omi.flyweights.lseg.turquoise.nativetradinggateway.ntgi.v6_1_2.types.TextView;
@@ -116,6 +117,18 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
     }
 
     /**
+     * MTF Common Symbol of the instrument.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long commonSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + COMMON_SYMBOL_OFFSET);
+    }
+
+    /**
      * The segment for which the orders will be cancelled. Required if MassCancelType = 4 or 15.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -124,6 +137,18 @@ public final class OrderMassCancelRequestMessage extends Flyweight implements Me
      */
     public TextView segment() {
         return segmentView.wrap(buffer, offset + SEGMENT_OFFSET);
+    }
+
+    /**
+     * The segment for which the orders will be cancelled. Required if MassCancelType = 4 or 15.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long segmentRaw() {
+        return (Codec.getIntBE(buffer, offset + SEGMENT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

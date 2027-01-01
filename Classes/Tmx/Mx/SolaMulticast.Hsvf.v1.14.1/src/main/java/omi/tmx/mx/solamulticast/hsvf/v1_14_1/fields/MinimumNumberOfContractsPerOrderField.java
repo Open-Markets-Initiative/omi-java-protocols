@@ -1,7 +1,8 @@
 package omi.tmx.mx.solamulticast.hsvf.v1_14_1.fields;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Objects;
-import omi.tmx.mx.solamulticast.hsvf.v1_14_1.types.ByteOps;
 import omi.tmx.mx.solamulticast.hsvf.v1_14_1.types.Field;
 import omi.tmx.mx.solamulticast.hsvf.v1_14_1.types.FieldKind;
 import omi.tmx.mx.solamulticast.hsvf.v1_14_1.types.PrintOptions;
@@ -9,7 +10,7 @@ import omi.tmx.mx.solamulticast.hsvf.v1_14_1.types.PrintOptions;
 /**
  * Minimum authorized number of contract per order
  *
- * <p>A 6-byte ASCII field, right-justified and padded with zeros. Decode keeps every character, as a zero may be part of the text.</p>
+ * <p>A 6-character whole number spelled in right-justified ASCII digits, whose last character, where it is C (10^2), D (10^3), E (10^4), F (10^5), G (10^6), H (10^7), I (10^8), J (10^9), raises the digits before it by that power of ten. The bytes re-encode as they arrived.</p>
  */
 public final class MinimumNumberOfContractsPerOrderField extends Field {
 
@@ -24,29 +25,89 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
     public static final String NAME = "MinimumNumberOfContractsPerOrder";
 
     /**
-     * The byte this field is left-padded with (zeros).
+     * The character the digits are right-justified behind.
      */
-    public static final byte PADDING = (byte) '0';
-
-    private String value = "";
+    public static final byte FILL = (byte) '0';
 
     /**
-     * Returns the decoded value.
-     *
-     * @return the decoded value, empty when the field has not decoded
+     * The codes the last character may be, smallest power first.
      */
-    public String value() {
+    public static final String CODES = "CDEFGHIJ";
+
+    /**
+     * The power of ten each code raises the digits before it by, in the order of CODES.
+     */
+    private static final long[] SCALES = {100L, 1000L, 10000L, 100000L, 1000000L, 10000000L, 100000000L, 1000000000L};
+
+    private Long value;
+
+    /**
+     * The characters on the wire, retained so the field re-encodes exactly as it arrived.
+     */
+    private final byte[] text = " ".repeat(BYTE_LENGTH).getBytes(StandardCharsets.US_ASCII);
+
+    /**
+     * Returns the number the characters spell, raised by the power of ten a code ending them states.
+     *
+     * @return the decoded value, or null when the field has not decoded or its characters are blank, not digits, or end in no code
+     */
+    public Long value() {
         return value;
     }
 
     /**
-     * Sets the value to encode.
+     * Sets the value, spelling its digits right-justified behind the fill, ending in a code where they do not fit.
      *
      * @param value the value to encode, or null to clear the field
+     * @throws IllegalArgumentException when the value is negative, as digits are unsigned
+     * @throws ArithmeticException when no spelling of the value fits the field's width
      */
-    public void value(String value) {
-        this.value = value == null ? "" : value;
+    public void value(Long value) {
+        if (value != null && value < 0) {
+            throw new IllegalArgumentException(NAME + " holds digits only, not " + value);
+        }
+        String spelled = value == null ? "" : spell(value);
+        Arrays.fill(text, value == null ? (byte) ' ' : FILL);
+        byte[] characters = spelled.getBytes(StandardCharsets.US_ASCII);
+        System.arraycopy(characters, 0, text, BYTE_LENGTH - characters.length, characters.length);
+        this.value = value;
         markSet(value != null);
+    }
+
+    /**
+     * Reads the number the characters spell: digits, or digits ending in a code raising them by its power of ten.
+     *
+     * @param text the characters
+     * @return the number, or null when they are blank, not digits, or end in no code
+     */
+    private static Long number(byte[] text) {
+        String written = new String(text, StandardCharsets.US_ASCII).strip();
+        if (written.matches("[0-9]+")) {
+            return Long.valueOf(written);
+        }
+        int code = written.isEmpty() ? -1 : CODES.indexOf(written.charAt(written.length() - 1));
+        String digits = code < 0 ? "" : written.substring(0, written.length() - 1);
+        return digits.matches("[0-9]+") ? Math.multiplyExact(Long.parseLong(digits), SCALES[code]) : null;
+    }
+
+    /**
+     * Spells a number: its digits where they fit, otherwise the digits it holds before the code of the smallest power that divides it exactly.
+     *
+     * @param value the number, not negative
+     * @return the characters, without fill
+     * @throws ArithmeticException when no spelling fits the field's width
+     */
+    private static String spell(long value) {
+        String digits = Long.toString(value);
+        if (digits.length() <= BYTE_LENGTH) {
+            return digits;
+        }
+        for (int code = 0; code < SCALES.length; code++) {
+            if (value % SCALES[code] == 0 && Long.toString(value / SCALES[code]).length() < BYTE_LENGTH) {
+                return Long.toString(value / SCALES[code]) + CODES.charAt(code);
+            }
+        }
+        throw new ArithmeticException(NAME + " cannot spell " + value + " in " + BYTE_LENGTH + " characters");
     }
 
     @Override
@@ -56,7 +117,7 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
 
     @Override
     public FieldKind kind() {
-        return FieldKind.STRING;
+        return FieldKind.UNSIGNED_INTEGER;
     }
 
     @Override
@@ -70,7 +131,8 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
             return false;
         }
 
-        this.value = ByteOps.ascii(data, offset, BYTE_LENGTH);
+        System.arraycopy(data, offset, text, 0, BYTE_LENGTH);
+        this.value = number(text);
         markDecoded(data, offset);
         return true;
     }
@@ -78,14 +140,15 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
     @Override
     public int encode(byte[] data, int offset) {
         Objects.checkFromIndexSize(offset, BYTE_LENGTH, data.length);
-        ByteOps.putAsciiRightJustified(data, offset, BYTE_LENGTH, value, PADDING);
+        System.arraycopy(text, 0, data, offset, BYTE_LENGTH);
         return offset + BYTE_LENGTH;
     }
 
     @Override
     public void reset() {
         super.reset();
-        this.value = "";
+        this.value = null;
+        Arrays.fill(text, (byte) ' ');
     }
 
     @Override
@@ -96,7 +159,7 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
             return;
         }
 
-        builder.append('\'').append(value).append('\'');
+        builder.append(value == null ? "'" + new String(text, StandardCharsets.US_ASCII) + "'" : value.toString());
     }
 
     @Override
@@ -107,11 +170,11 @@ public final class MinimumNumberOfContractsPerOrderField extends Field {
         if (!(other instanceof MinimumNumberOfContractsPerOrderField field)) {
             return false;
         }
-        return hasValue() == field.hasValue() && Objects.equals(value, field.value);
+        return hasValue() == field.hasValue() && Arrays.equals(text, field.text);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(hasValue(), value);
+        return Objects.hash(hasValue(), Arrays.hashCode(text));
     }
 }

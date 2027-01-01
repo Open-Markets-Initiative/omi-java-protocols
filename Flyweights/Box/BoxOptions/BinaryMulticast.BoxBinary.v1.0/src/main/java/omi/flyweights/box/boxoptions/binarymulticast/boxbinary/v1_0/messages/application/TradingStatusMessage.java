@@ -118,6 +118,18 @@ public final class TradingStatusMessage extends Flyweight implements Message {
     }
 
     /**
+     * Group identification within the Trading Slice
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * System-wide unique identifier of an Option Group related to an Underlying
      *
      * @return the value

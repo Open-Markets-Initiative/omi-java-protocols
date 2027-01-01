@@ -5,10 +5,15 @@ import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.B
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondKtbIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondKtbIndexTermStructureMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.BondPrimeIndexMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex1HolidayMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex1Message;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.ForeignPartnershipIndex2Message;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.GlobalIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxEstimatedIndexMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxIndexMessage;
-import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.PollingDataMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxUsTreasuryBond10YIndexConstituentMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.application.KrxUsTreasuryBond10YIndexMessage;
+import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.messages.session.PollingDataMessage;
 import omi.koscom.mdcsrealtime.indexproduct2.exture.v1_39.types.Message;
 
 /**
@@ -46,6 +51,16 @@ public final class PayloadDispatch {
             message = new BondKtbIndexTermStructureMessage();
         } else if ("IG000".equals(trCode)) {
             message = new BondIndexKrxMessage();
+        } else if ("Z5000".equals(trCode)) {
+            message = new ForeignPartnershipIndex1Message();
+        } else if ("Z6000".equals(trCode)) {
+            message = new ForeignPartnershipIndex2Message();
+        } else if ("Z4000".equals(trCode)) {
+            message = new ForeignPartnershipIndex1HolidayMessage();
+        } else if ("IH000".equals(trCode)) {
+            message = new KrxUsTreasuryBond10YIndexMessage();
+        } else if ("II000".equals(trCode)) {
+            message = new KrxUsTreasuryBond10YIndexConstituentMessage();
         } else {
             return Optional.empty();
         }

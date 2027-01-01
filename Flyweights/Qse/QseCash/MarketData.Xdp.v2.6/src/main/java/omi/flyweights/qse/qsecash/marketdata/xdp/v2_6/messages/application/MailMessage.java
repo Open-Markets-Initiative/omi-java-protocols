@@ -193,6 +193,18 @@ public final class MailMessage extends Flyweight implements Message {
     }
 
     /**
+     * Instrument Group / Class Identification
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentGroupCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + INSTRUMENT_GROUP_CODE_OFFSET);
+    }
+
+    /**
      * Urgency of the mail, valid values: ‘O’ - Urgent message
      *
      * @return the value, or null when the protocol declares none for {@link #priorityIndicatorRaw()}
@@ -237,6 +249,18 @@ public final class MailMessage extends Flyweight implements Message {
      */
     public TextView addressType() {
         return addressTypeView.wrap(buffer, offset + ADDRESS_TYPE_OFFSET);
+    }
+
+    /**
+     * Indicates the users to whom the message is addressed
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long addressTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + ADDRESS_TYPE_OFFSET) & 0xFFFFL);
     }
 
     /**

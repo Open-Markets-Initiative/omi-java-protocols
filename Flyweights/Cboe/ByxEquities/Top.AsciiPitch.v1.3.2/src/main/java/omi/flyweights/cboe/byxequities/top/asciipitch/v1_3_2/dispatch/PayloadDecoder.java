@@ -1,7 +1,22 @@
 package omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.dispatch;
 
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ExpandedAskUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ExpandedBidUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ExpandedSpinMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ExpandedTradeMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ExpandedTwoSidedUpdateMessage;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LogonMessage;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LogonRejectedMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LongAskUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LongBidUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LongTradeMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.LongTwoSidedUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.MillisecondsMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.SecondsMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ShortAskUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ShortBidUpdateMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ShortTradeMessage;
+import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.ShortTwoSidedUpdateMessage;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.messages.application.TradingStatusMessage;
 import omi.flyweights.cboe.byxequities.top.asciipitch.v1_3_2.types.Message;
 import org.agrona.DirectBuffer;
@@ -17,6 +32,36 @@ public final class PayloadDecoder {
     private final LogonMessage logonMessage = new LogonMessage();
 
     private final LogonRejectedMessage logonRejectedMessage = new LogonRejectedMessage();
+
+    private final SecondsMessage secondsMessage = new SecondsMessage();
+
+    private final MillisecondsMessage millisecondsMessage = new MillisecondsMessage();
+
+    private final ExpandedSpinMessage expandedSpinMessage = new ExpandedSpinMessage();
+
+    private final ExpandedBidUpdateMessage expandedBidUpdateMessage = new ExpandedBidUpdateMessage();
+
+    private final LongBidUpdateMessage longBidUpdateMessage = new LongBidUpdateMessage();
+
+    private final ShortBidUpdateMessage shortBidUpdateMessage = new ShortBidUpdateMessage();
+
+    private final ExpandedAskUpdateMessage expandedAskUpdateMessage = new ExpandedAskUpdateMessage();
+
+    private final LongAskUpdateMessage longAskUpdateMessage = new LongAskUpdateMessage();
+
+    private final ShortAskUpdateMessage shortAskUpdateMessage = new ShortAskUpdateMessage();
+
+    private final ExpandedTwoSidedUpdateMessage expandedTwoSidedUpdateMessage = new ExpandedTwoSidedUpdateMessage();
+
+    private final LongTwoSidedUpdateMessage longTwoSidedUpdateMessage = new LongTwoSidedUpdateMessage();
+
+    private final ShortTwoSidedUpdateMessage shortTwoSidedUpdateMessage = new ShortTwoSidedUpdateMessage();
+
+    private final ExpandedTradeMessage expandedTradeMessage = new ExpandedTradeMessage();
+
+    private final LongTradeMessage longTradeMessage = new LongTradeMessage();
+
+    private final ShortTradeMessage shortTradeMessage = new ShortTradeMessage();
 
     private final TradingStatusMessage tradingStatusMessage = new TradingStatusMessage();
 
@@ -44,6 +89,51 @@ public final class PayloadDecoder {
             case 'J':
                 logonRejectedMessage.wrap(buffer, offset, end);
                 return logonRejectedMessage;
+            case 'T':
+                secondsMessage.wrap(buffer, offset, end);
+                return secondsMessage;
+            case 'M':
+                millisecondsMessage.wrap(buffer, offset, end);
+                return millisecondsMessage;
+            case 's':
+                expandedSpinMessage.wrap(buffer, offset, end);
+                return expandedSpinMessage;
+            case 'E':
+                expandedBidUpdateMessage.wrap(buffer, offset, end);
+                return expandedBidUpdateMessage;
+            case 'B':
+                longBidUpdateMessage.wrap(buffer, offset, end);
+                return longBidUpdateMessage;
+            case 'b':
+                shortBidUpdateMessage.wrap(buffer, offset, end);
+                return shortBidUpdateMessage;
+            case 'e':
+                expandedAskUpdateMessage.wrap(buffer, offset, end);
+                return expandedAskUpdateMessage;
+            case 'A':
+                longAskUpdateMessage.wrap(buffer, offset, end);
+                return longAskUpdateMessage;
+            case 'a':
+                shortAskUpdateMessage.wrap(buffer, offset, end);
+                return shortAskUpdateMessage;
+            case 'F':
+                expandedTwoSidedUpdateMessage.wrap(buffer, offset, end);
+                return expandedTwoSidedUpdateMessage;
+            case 'U':
+                longTwoSidedUpdateMessage.wrap(buffer, offset, end);
+                return longTwoSidedUpdateMessage;
+            case 'u':
+                shortTwoSidedUpdateMessage.wrap(buffer, offset, end);
+                return shortTwoSidedUpdateMessage;
+            case 'f':
+                expandedTradeMessage.wrap(buffer, offset, end);
+                return expandedTradeMessage;
+            case 'V':
+                longTradeMessage.wrap(buffer, offset, end);
+                return longTradeMessage;
+            case 'v':
+                shortTradeMessage.wrap(buffer, offset, end);
+                return shortTradeMessage;
             case 't':
                 tradingStatusMessage.wrap(buffer, offset, end);
                 return tradingStatusMessage;

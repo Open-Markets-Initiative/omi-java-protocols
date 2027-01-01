@@ -125,9 +125,9 @@ public enum MessageType {
     WIDTH_UPDATE((short) 210, "The Width Update message is used to communicate opening quote width multiplier"),
 
     /**
-     * On the BYX Exchange, Auction Update messages will be sent out at a randomized time between the start of an auction period and the end of the auction period minus 1 millisecond to inform participants that a Periodic Auction is taking place
+     * Options Auction Update messages are used to disseminate price and size information and Composite Market bid and offer prices during Opening and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five seconds during an opening period provided that one of the field values has changed. When no values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening Process specification for more information.
      */
-    AUCTION_UPDATE_MESSAGE((short) 209, "On the BYX Exchange, Auction Update messages will be sent out at a randomized time between the start of an auction period and the end of the auction period minus 1 millisecond to inform participants that a Periodic Auction is taking place"),
+    OPTIONS_AUCTION_UPDATE_MESSAGE((short) 209, "Options Auction Update messages are used to disseminate price and size information and Composite Market bid and offer prices during Opening and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five seconds during an opening period provided that one of the field values has changed. When no values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening Process specification for more information."),
 
     /**
      * Auction Summary messages are used to disseminate the results of an auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents Cboe opening price.
@@ -217,7 +217,7 @@ public enum MessageType {
             case 46 -> Optional.of(SYMBOL_MAPPING_MESSAGE);
             case 49 -> Optional.of(TRADING_STATUS_MESSAGE);
             case 210 -> Optional.of(WIDTH_UPDATE);
-            case 209 -> Optional.of(AUCTION_UPDATE_MESSAGE);
+            case 209 -> Optional.of(OPTIONS_AUCTION_UPDATE_MESSAGE);
             case 150 -> Optional.of(AUCTION_SUMMARY_MESSAGE);
             case 173 -> Optional.of(AUCTION_NOTIFICATION_MESSAGE);
             case 174 -> Optional.of(AUCTION_CANCEL_MESSAGE);

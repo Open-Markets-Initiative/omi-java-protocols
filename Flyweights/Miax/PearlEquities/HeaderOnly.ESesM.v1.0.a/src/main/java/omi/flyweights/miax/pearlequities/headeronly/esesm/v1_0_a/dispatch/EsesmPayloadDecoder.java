@@ -1,9 +1,12 @@
 package omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.dispatch;
 
+import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.GoodbyePacket;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.LoginRequest;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.LoginResponse;
+import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.LogoutRequest;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.RetransmissionRequest;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.SynchronizationComplete;
+import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.TestPacket;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.messages.session.TradingSessionUpdate;
 import omi.flyweights.miax.pearlequities.headeronly.esesm.v1_0_a.types.Message;
 import org.agrona.DirectBuffer;
@@ -24,7 +27,13 @@ public final class EsesmPayloadDecoder {
 
     private final RetransmissionRequest retransmissionRequest = new RetransmissionRequest();
 
+    private final LogoutRequest logoutRequest = new LogoutRequest();
+
+    private final GoodbyePacket goodbyePacket = new GoodbyePacket();
+
     private final TradingSessionUpdate tradingSessionUpdate = new TradingSessionUpdate();
+
+    private final TestPacket testPacket = new TestPacket();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -56,9 +65,18 @@ public final class EsesmPayloadDecoder {
             case 'a':
                 retransmissionRequest.wrap(buffer, offset, end);
                 return retransmissionRequest;
+            case 'X':
+                logoutRequest.wrap(buffer, offset, end);
+                return logoutRequest;
+            case 'G':
+                goodbyePacket.wrap(buffer, offset, end);
+                return goodbyePacket;
             case 'u':
                 tradingSessionUpdate.wrap(buffer, offset, end);
                 return tradingSessionUpdate;
+            case 'T':
+                testPacket.wrap(buffer, offset, end);
+                return testPacket;
             default:
                 return null;
         }

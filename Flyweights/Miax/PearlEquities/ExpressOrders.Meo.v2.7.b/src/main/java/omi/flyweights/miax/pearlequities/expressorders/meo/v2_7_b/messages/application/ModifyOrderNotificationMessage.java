@@ -165,6 +165,18 @@ public final class ModifyOrderNotificationMessage extends Flyweight implements M
     }
 
     /**
+     * Four character NSCC MPID of the Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Firm specified unique order Id
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -330,6 +342,18 @@ public final class ModifyOrderNotificationMessage extends Flyweight implements M
      */
     public TextView locateAccount() {
         return locateAccountView.wrap(buffer, offset + LOCATE_ACCOUNT_OFFSET);
+    }
+
+    /**
+     * Optional information provided by Firm for Sell
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateAccountRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_ACCOUNT_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

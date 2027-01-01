@@ -646,6 +646,18 @@ public final class Instrument extends Flyweight implements Message {
     }
 
     /**
+     * Market structure's Market Identifier Code (MIC) as specified in ISO 10383
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Nominal value of the financial instrument
      *
      * @return the raw integer, the value times ten to the power of NOMINAL_VALUE_DECIMALS
@@ -903,6 +915,18 @@ public final class Instrument extends Flyweight implements Message {
      */
     public TextView cfi() {
         return cfiView.wrap(buffer, offset + CFI_OFFSET);
+    }
+
+    /**
+     * CFI (Classification of Financial Instrument) code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long cfiRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + CFI_OFFSET);
     }
 
     /**

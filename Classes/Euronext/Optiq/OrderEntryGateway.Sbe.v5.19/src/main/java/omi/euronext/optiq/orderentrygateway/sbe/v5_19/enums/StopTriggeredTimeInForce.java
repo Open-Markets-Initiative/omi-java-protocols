@@ -22,7 +22,7 @@ public enum StopTriggeredTimeInForce {
     /**
      * Good_till_Date
      */
-    GOODTILL_DATE((short) 6, "Good_till_Date"),
+    GOOD_TILL_DATE((short) 6, "Good_till_Date"),
 
     /**
      * stopTriggeredTimeInForce
@@ -66,7 +66,7 @@ public enum StopTriggeredTimeInForce {
         return switch (wire) {
             case 0 -> Optional.of(DAY);
             case 1 -> Optional.of(GOOD_TILL_CANCEL);
-            case 6 -> Optional.of(GOODTILL_DATE);
+            case 6 -> Optional.of(GOOD_TILL_DATE);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

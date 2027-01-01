@@ -86,6 +86,18 @@ public final class TheoreticalSettlementPriceNotificationMessage extends Flyweig
     }
 
     /**
+     * Settlement Symbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long settlementSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + SETTLEMENT_SYMBOL_OFFSET);
+    }
+
+    /**
      * Theoretical Settlement Price
      *
      * @return the raw integer, the value times ten to the power of THEORETICAL_SETTLEMENT_PRICE_DECIMALS

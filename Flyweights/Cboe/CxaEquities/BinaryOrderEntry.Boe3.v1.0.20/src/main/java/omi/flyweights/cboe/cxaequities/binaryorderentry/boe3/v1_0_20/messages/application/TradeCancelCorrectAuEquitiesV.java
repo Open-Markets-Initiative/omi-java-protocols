@@ -221,6 +221,18 @@ public final class TradeCancelCorrectAuEquitiesV extends Flyweight implements Me
     }
 
     /**
+     * Instrument symbol (upper case alphanumeric)
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
      * The CHESS clearing participant identifier. Must be a valid 5-digit CHESS PID
      *
      * @return the value

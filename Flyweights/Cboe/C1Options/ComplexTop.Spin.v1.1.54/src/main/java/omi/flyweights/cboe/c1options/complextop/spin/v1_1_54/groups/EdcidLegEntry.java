@@ -3,6 +3,7 @@ package omi.flyweights.cboe.c1options.complextop.spin.v1_1_54.groups;
 import omi.flyweights.cboe.c1options.complextop.spin.v1_1_54.types.Codec;
 import omi.flyweights.cboe.c1options.complextop.spin.v1_1_54.types.Flyweight;
 import omi.flyweights.cboe.c1options.complextop.spin.v1_1_54.types.TextView;
+import org.agrona.DirectBuffer;
 
 /**
  * One entry of Edcid Leg.
@@ -45,6 +46,28 @@ public final class EdcidLegEntry extends Flyweight {
     }
 
     /**
+     * Points the entry at the bytes its list holds, before the list steps it from entry to entry.
+     *
+     * @param buffer the bytes holding the entries
+     */
+    void attach(DirectBuffer buffer) {
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
+    }
+
+    /**
+     * Points the entry at the next one its list walks, in the bytes {@link #attach} gave it, without the checks of
+     * {@link #wrap(DirectBuffer, int, int)}: the list checked that every entry lies inside the bytes when it was wrapped.
+     *
+     * @param offset where the entry starts
+     */
+    void step(int offset) {
+        this.offset = offset;
+        this.end = offset + BYTE_LENGTH;
+    }
+
+    /**
      * Option symbol of leg, right padded with spaces.
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -53,6 +76,18 @@ public final class EdcidLegEntry extends Flyweight {
      */
     public TextView legSymbolShort() {
         return legSymbolShortView.wrap(buffer, offset + LEG_SYMBOL_SHORT_OFFSET);
+    }
+
+    /**
+     * Option symbol of leg, right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long legSymbolShortRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + LEG_SYMBOL_SHORT_OFFSET);
     }
 
     /**

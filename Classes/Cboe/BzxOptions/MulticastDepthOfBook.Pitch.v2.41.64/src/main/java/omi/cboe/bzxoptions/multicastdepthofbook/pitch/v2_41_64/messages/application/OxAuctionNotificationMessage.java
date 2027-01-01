@@ -54,7 +54,7 @@ public final class OxAuctionNotificationMessage implements Message {
     private final AuctionIdField auctionId = new AuctionIdField();
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      */
     private final AuctionTypeField auctionType = new AuctionTypeField();
 
@@ -130,7 +130,7 @@ public final class OxAuctionNotificationMessage implements Message {
     }
 
     /**
-     * Auction Type
+     * B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
      *
      * @return the AuctionType field
      */

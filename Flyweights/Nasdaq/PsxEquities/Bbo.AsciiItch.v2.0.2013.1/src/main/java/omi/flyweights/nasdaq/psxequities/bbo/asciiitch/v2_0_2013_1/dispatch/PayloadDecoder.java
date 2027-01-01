@@ -1,7 +1,10 @@
 package omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.dispatch;
 
+import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.MwcbDeclineLevelMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.MwcbStatusMessage;
+import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.QuotationMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.RegShoShortSalePriceTestRestrictedIndicatorMessage;
+import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.StockDirectoryMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.StockTradingActionMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.messages.application.SystemEventMessage;
 import omi.flyweights.nasdaq.psxequities.bbo.asciiitch.v2_0_2013_1.types.Message;
@@ -17,11 +20,17 @@ public final class PayloadDecoder {
 
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
+    private final StockDirectoryMessage stockDirectoryMessage = new StockDirectoryMessage();
+
     private final StockTradingActionMessage stockTradingActionMessage = new StockTradingActionMessage();
 
     private final RegShoShortSalePriceTestRestrictedIndicatorMessage regShoShortSalePriceTestRestrictedIndicatorMessage = new RegShoShortSalePriceTestRestrictedIndicatorMessage();
 
+    private final MwcbDeclineLevelMessage mwcbDeclineLevelMessage = new MwcbDeclineLevelMessage();
+
     private final MwcbStatusMessage mwcbStatusMessage = new MwcbStatusMessage();
+
+    private final QuotationMessage quotationMessage = new QuotationMessage();
 
     /**
      * Creates a decoder and the flyweights it rewraps.
@@ -44,15 +53,24 @@ public final class PayloadDecoder {
             case 'S':
                 systemEventMessage.wrap(buffer, offset, end);
                 return systemEventMessage;
+            case 'R':
+                stockDirectoryMessage.wrap(buffer, offset, end);
+                return stockDirectoryMessage;
             case 'H':
                 stockTradingActionMessage.wrap(buffer, offset, end);
                 return stockTradingActionMessage;
             case 'Y':
                 regShoShortSalePriceTestRestrictedIndicatorMessage.wrap(buffer, offset, end);
                 return regShoShortSalePriceTestRestrictedIndicatorMessage;
+            case 'V':
+                mwcbDeclineLevelMessage.wrap(buffer, offset, end);
+                return mwcbDeclineLevelMessage;
             case 'W':
                 mwcbStatusMessage.wrap(buffer, offset, end);
                 return mwcbStatusMessage;
+            case 'Q':
+                quotationMessage.wrap(buffer, offset, end);
+                return quotationMessage;
             default:
                 return null;
         }

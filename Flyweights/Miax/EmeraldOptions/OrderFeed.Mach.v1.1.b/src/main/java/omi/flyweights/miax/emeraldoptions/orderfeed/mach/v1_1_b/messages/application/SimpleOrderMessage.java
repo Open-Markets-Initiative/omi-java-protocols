@@ -324,6 +324,18 @@ public final class SimpleOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * Emerald assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long attributedIdRaw() {
+        return (Codec.getIntBE(buffer, offset + ATTRIBUTED_ID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Number of Priority Customer contracts when Origin = “ “ (Derived Order)
      *
      * @return the value

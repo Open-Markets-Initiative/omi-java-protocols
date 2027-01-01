@@ -14,7 +14,7 @@ import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.MarketParticipantIdF
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.ThrottleIndicatorField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.TransactTimeField;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.fields.UnderlyingIdField;
-import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.structs.PurgeAckMessageCustomGroupIdsGroups;
+import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.structs.CustomGroupIdsGroups;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Field;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.Message;
 import omi.iex.iexoptions.binaryorderentry.sbe.v1_02.types.PrintOptions;
@@ -79,7 +79,7 @@ public final class PurgeAckMessage implements Message {
     /**
      * customGroupIds Block
      */
-    private final PurgeAckMessageCustomGroupIdsGroups purgeAckMessageCustomGroupIdsGroups = new PurgeAckMessageCustomGroupIdsGroups();
+    private final CustomGroupIdsGroups customGroupIdsGroups = new CustomGroupIdsGroups();
 
     /**
      * This message's fields, in wire order.
@@ -165,10 +165,10 @@ public final class PurgeAckMessage implements Message {
     /**
      * customGroupIds Block
      *
-     * @return the PurgeAckMessageCustomGroupIdsGroups record
+     * @return the CustomGroupIdsGroups record
      */
-    public PurgeAckMessageCustomGroupIdsGroups purgeAckMessageCustomGroupIdsGroups() {
-        return purgeAckMessageCustomGroupIdsGroups;
+    public CustomGroupIdsGroups customGroupIdsGroups() {
+        return customGroupIdsGroups;
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class PurgeAckMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + purgeAckMessageCustomGroupIdsGroups.byteLength() - PurgeAckMessageCustomGroupIdsGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + customGroupIdsGroups.byteLength() - CustomGroupIdsGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -250,10 +250,10 @@ public final class PurgeAckMessage implements Message {
             return false;
         }
         cursor += ThrottleIndicatorField.BYTE_LENGTH;
-        if (!purgeAckMessageCustomGroupIdsGroups.parseFrom(data, cursor, end)) {
+        if (!customGroupIdsGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += purgeAckMessageCustomGroupIdsGroups.byteLength();
+        cursor += customGroupIdsGroups.byteLength();
 
         return cursor <= end;
     }
@@ -270,7 +270,7 @@ public final class PurgeAckMessage implements Message {
         cursor = bulkAction.encode(data, cursor);
         cursor = cancelCount.encode(data, cursor);
         cursor = throttleIndicator.encode(data, cursor);
-        cursor = purgeAckMessageCustomGroupIdsGroups.encode(data, cursor);
+        cursor = customGroupIdsGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -286,7 +286,7 @@ public final class PurgeAckMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        purgeAckMessageCustomGroupIdsGroups.clear();
+        customGroupIdsGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -306,7 +306,7 @@ public final class PurgeAckMessage implements Message {
                 return false;
             }
         }
-        return purgeAckMessageCustomGroupIdsGroups.isRecognized();
+        return customGroupIdsGroups.isRecognized();
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class PurgeAckMessage implements Message {
                 return false;
             }
         }
-        if (!purgeAckMessageCustomGroupIdsGroups.isValid()) {
+        if (!customGroupIdsGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -369,8 +369,8 @@ public final class PurgeAckMessage implements Message {
         if (!throttleIndicator.isDecoded()) {
             return Optional.of(throttleIndicator);
         }
-        if (!purgeAckMessageCustomGroupIdsGroups.isDecoded()) {
-            return purgeAckMessageCustomGroupIdsGroups.failedAt();
+        if (!customGroupIdsGroups.isDecoded()) {
+            return customGroupIdsGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -406,7 +406,7 @@ public final class PurgeAckMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(purgeAckMessageCustomGroupIdsGroups.diffFields(message.purgeAckMessageCustomGroupIdsGroups));
+        changed.addAll(customGroupIdsGroups.diffFields(message.customGroupIdsGroups));
         return changed;
     }
 
@@ -441,7 +441,7 @@ public final class PurgeAckMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            purgeAckMessageCustomGroupIdsGroups.toFormattedString(builder, options);
+            customGroupIdsGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -453,7 +453,7 @@ public final class PurgeAckMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        purgeAckMessageCustomGroupIdsGroups.toFormattedString(builder, nested);
+        customGroupIdsGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -469,11 +469,11 @@ public final class PurgeAckMessage implements Message {
         if (!(other instanceof PurgeAckMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && purgeAckMessageCustomGroupIdsGroups.equals(message.purgeAckMessageCustomGroupIdsGroups);
+        return fields.equals(message.fields) && customGroupIdsGroups.equals(message.customGroupIdsGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, purgeAckMessageCustomGroupIdsGroups);
+        return Objects.hash(fields, customGroupIdsGroups);
     }
 }

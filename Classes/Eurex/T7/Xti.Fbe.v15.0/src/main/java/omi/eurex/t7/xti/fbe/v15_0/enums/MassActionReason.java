@@ -67,7 +67,7 @@ public enum MassActionReason {
     /**
      * Product temporarily not tradeable
      */
-    PRODUCTTEMPORARILYNOTTRADEABLE((short) 111, "Product temporarily not tradeable"),
+    PRODUCT_TEMPORARILY_NOT_TRADEABLE((short) 111, "Product temporarily not tradeable"),
 
     /**
      * Instrument Stopped
@@ -87,7 +87,7 @@ public enum MassActionReason {
     /**
      * Member has been disabled
      */
-    MEMBERDISABLE((short) 117, "Member has been disabled"),
+    MEMBER_DISABLE((short) 117, "Member has been disabled"),
 
     /**
      * Instrument Knock Out has been reverted
@@ -112,7 +112,7 @@ public enum MassActionReason {
     /**
      * Instrument has been restricted by Provider
      */
-    INSTRUMENT_RESTRICTEDBY_PROVIDER((short) 125, "Instrument has been restricted by Provider"),
+    INSTRUMENT_RESTRICTED_BY_PROVIDER((short) 125, "Instrument has been restricted by Provider"),
 
     /**
      * Risk Monitoring Session Loss
@@ -180,16 +180,16 @@ public enum MassActionReason {
             case 106 -> Optional.of(PRODUCT_STATE_HOLIDAY);
             case 107 -> Optional.of(INSTRUMENT_SUSPENDED);
             case 110 -> Optional.of(VOLATILITY_INTERRUPTION);
-            case 111 -> Optional.of(PRODUCTTEMPORARILYNOTTRADEABLE);
+            case 111 -> Optional.of(PRODUCT_TEMPORARILY_NOT_TRADEABLE);
             case 113 -> Optional.of(INSTRUMENT_STOPPED);
             case 115 -> Optional.of(INSTRUMENT_KNOCK_OUT);
             case 116 -> Optional.of(INSTRUMENT_SOLD_OUT);
-            case 117 -> Optional.of(MEMBERDISABLE);
+            case 117 -> Optional.of(MEMBER_DISABLE);
             case 118 -> Optional.of(INSTRUMENT_KNOCK_OUT_REVERTED);
             case 119 -> Optional.of(AUTOMATIC_QUOTE_DELETION);
             case 120 -> Optional.of(OUTSIDE_QUOTING_PERIOD);
             case 124 -> Optional.of(USER_GROUP_HALT_TRADING);
-            case 125 -> Optional.of(INSTRUMENT_RESTRICTEDBY_PROVIDER);
+            case 125 -> Optional.of(INSTRUMENT_RESTRICTED_BY_PROVIDER);
             case 126 -> Optional.of(RISK_MONITORING_SESSION_LOSS);
             case 127 -> Optional.of(RISK_SERVICE_UNAVAILABLE);
             case 128 -> Optional.of(ORL_LEVEL_3_BREACH);

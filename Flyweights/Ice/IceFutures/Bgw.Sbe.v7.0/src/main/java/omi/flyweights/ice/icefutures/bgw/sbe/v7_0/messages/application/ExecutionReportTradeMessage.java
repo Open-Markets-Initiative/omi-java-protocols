@@ -38,7 +38,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     public static final int ORIGINATOR_USER_ID_OFFSET = 0;
 
     /**
-     * Where {@link #execIDInt()} starts, from the message's start.
+     * Where {@link #execIdInt()} starts, from the message's start.
      */
     public static final int EXEC_ID_INT_OFFSET = 20;
 
@@ -193,7 +193,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
     public static final int DELIVERY_END_DATE_OFFSET = 206;
 
     /**
-     * Where {@link #crossIDOptional()} starts, from the message's start.
+     * Where {@link #crossIdOptional()} starts, from the message's start.
      */
     public static final int CROSS_ID_OPTIONAL_OFFSET = 214;
 
@@ -252,7 +252,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
      *
      * @return the value
      */
-    public long execIDInt() {
+    public long execIdInt() {
         return Codec.getLongLE(buffer, offset + EXEC_ID_INT_OFFSET);
     }
 
@@ -544,7 +544,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
      *
      * @return the value
      */
-    public long crossIDOptional() {
+    public long crossIdOptional() {
         return Codec.getLongLE(buffer, offset + CROSS_ID_OPTIONAL_OFFSET);
     }
 
@@ -595,11 +595,23 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
         return tradeTypeView.wrap(buffer, offset + TRADE_TYPE_OFFSET);
     }
 
+    /**
+     * tradeType
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradeTypeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADE_TYPE_OFFSET);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');
         builder.append("originatorUserId=").append(originatorUserId());
-        builder.append(", execIDInt=").append(execIDInt());
+        builder.append(", execIdInt=").append(execIdInt());
         builder.append(", clOrdId=").append(clOrdId());
         builder.append(", symbol=").append(symbol());
         OrdType ordType = ordType();
@@ -643,7 +655,7 @@ public final class ExecutionReportTradeMessage extends Flyweight implements Mess
         builder.append(", lastParPx=").append(lastParPx());
         builder.append(", deliveryStartDate=").append(deliveryStartDate());
         builder.append(", deliveryEndDate=").append(deliveryEndDate());
-        builder.append(", crossIDOptional=").append(crossIDOptional());
+        builder.append(", crossIdOptional=").append(crossIdOptional());
         CrossTypeOptional crossTypeOptional = crossTypeOptional();
         if (crossTypeOptional == null) {
             builder.append(", crossTypeOptional=").append(crossTypeOptionalRaw());

@@ -15,7 +15,7 @@ public enum TradingCapacity {
     /**
      * Issuer/Liquidity Provider
      */
-    BROKERDEALER((short) 3),
+    BROKER_DEALER((short) 3),
 
     /**
      * Principal (Proprietary)

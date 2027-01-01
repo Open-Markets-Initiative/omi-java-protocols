@@ -176,6 +176,18 @@ public final class OptionsAddOrderMessage extends Flyweight implements Message {
     }
 
     /**
+     * The market participant’s firm ID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * Capacity of the order:
      *
      * @return the value, or null when the protocol declares none for {@link #custIndicatorRaw()}

@@ -103,6 +103,18 @@ public final class MarketStateContractMessage extends Flyweight implements Messa
     }
 
     /**
+     * Trading venue.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingVenueRaw() {
+        return (Codec.getShortBE(buffer, offset + TRADING_VENUE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Time of event.
      *
      * @return nanoseconds since the Unix epoch
@@ -185,6 +197,18 @@ public final class MarketStateContractMessage extends Flyweight implements Messa
      */
     public TextView fillerString() {
         return fillerStringView.wrap(buffer, offset + FILLER_STRING_OFFSET);
+    }
+
+    /**
+     * Filler.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long fillerStringRaw() {
+        return (Codec.getShortBE(buffer, offset + FILLER_STRING_OFFSET) & 0xFFFFL);
     }
 
     @Override

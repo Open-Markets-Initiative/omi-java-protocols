@@ -35,7 +35,7 @@ public enum QuoteType {
     /**
      * PWT within Special Auction
      */
-    PW_TWITHIN_SPECIAL_AUCTION((short) 104),
+    PWT_WITHIN_SPECIAL_AUCTION((short) 104),
 
     /**
      * No Value

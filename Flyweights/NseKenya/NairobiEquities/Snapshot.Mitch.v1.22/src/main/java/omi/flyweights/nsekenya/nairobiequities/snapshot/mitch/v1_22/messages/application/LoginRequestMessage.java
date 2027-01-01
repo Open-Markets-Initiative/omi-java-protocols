@@ -1,5 +1,6 @@
 package omi.flyweights.nsekenya.nairobiequities.snapshot.mitch.v1_22.messages.application;
 
+import omi.flyweights.nsekenya.nairobiequities.snapshot.mitch.v1_22.types.Codec;
 import omi.flyweights.nsekenya.nairobiequities.snapshot.mitch.v1_22.types.Flyweight;
 import omi.flyweights.nsekenya.nairobiequities.snapshot.mitch.v1_22.types.Message;
 import omi.flyweights.nsekenya.nairobiequities.snapshot.mitch.v1_22.types.TextView;
@@ -65,6 +66,18 @@ public final class LoginRequestMessage extends Flyweight implements Message {
      */
     public TextView username() {
         return usernameView.wrap(buffer, offset + USERNAME_OFFSET);
+    }
+
+    /**
+     * CompID assigned to the client.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long usernameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + USERNAME_OFFSET);
     }
 
     /**

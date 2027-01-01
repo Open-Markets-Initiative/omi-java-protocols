@@ -2,6 +2,7 @@ package omi.flyweights.asx.asxsecurities.trade.itch.v3_4.dispatch;
 
 import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.AddOrderNoParticipantIdMessage;
 import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.AddOrderParticipantIdMessage;
+import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.CombinationOrderBookDirectoryMessage;
 import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.EndOfSnapshotMessage;
 import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.EquilibriumPriceUpdateMessage;
 import omi.flyweights.asx.asxsecurities.trade.itch.v3_4.messages.application.OrderBookDirectoryMessage;
@@ -25,6 +26,8 @@ public final class PayloadDecoder {
     private final SecondsMessage secondsMessage = new SecondsMessage();
 
     private final OrderBookDirectoryMessage orderBookDirectoryMessage = new OrderBookDirectoryMessage();
+
+    private final CombinationOrderBookDirectoryMessage combinationOrderBookDirectoryMessage = new CombinationOrderBookDirectoryMessage();
 
     private final TickSizeTableEntryMessage tickSizeTableEntryMessage = new TickSizeTableEntryMessage();
 
@@ -68,6 +71,9 @@ public final class PayloadDecoder {
             case 'R':
                 orderBookDirectoryMessage.wrap(buffer, offset, end);
                 return orderBookDirectoryMessage;
+            case 'M':
+                combinationOrderBookDirectoryMessage.wrap(buffer, offset, end);
+                return combinationOrderBookDirectoryMessage;
             case 'L':
                 tickSizeTableEntryMessage.wrap(buffer, offset, end);
                 return tickSizeTableEntryMessage;

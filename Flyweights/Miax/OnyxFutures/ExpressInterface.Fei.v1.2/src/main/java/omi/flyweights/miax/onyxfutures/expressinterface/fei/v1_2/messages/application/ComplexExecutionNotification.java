@@ -118,6 +118,18 @@ public final class ComplexExecutionNotification extends Flyweight implements Mes
     }
 
     /**
+     * Five character MPID of the Firm whose order is sent
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpIdRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + MP_ID_OFFSET);
+    }
+
+    /**
      * Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
      *
      * @return the value

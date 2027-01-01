@@ -156,6 +156,18 @@ public final class ShortEquityAndIndexQuoteMessage extends Flyweight implements 
     }
 
     /**
+     * Security Symbol restricted to four characters for short quote messages (category 'q'). Left justified, space filled.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long securitySymbolShortRaw() {
+        return (Codec.getIntBE(buffer, offset + SECURITY_SYMBOL_SHORT_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Expiration Month identifying Call or Put.
      *
      * @return the value, or null when the protocol declares none for {@link #expirationMonthRaw()}

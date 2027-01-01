@@ -34,12 +34,12 @@ public final class TraderStatus implements Message {
     private final TraderIdField traderId = new TraderIdField();
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      */
     private final TraderLockOutField traderLockOut = new TraderLockOutField();
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      */
     private final RiskTeamLockOutField riskTeamLockOut = new RiskTeamLockOutField();
 
@@ -62,7 +62,7 @@ public final class TraderStatus implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      *
      * @return the TraderLockOut field
      */
@@ -71,7 +71,7 @@ public final class TraderStatus implements Message {
     }
 
     /**
-     * L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.
+     * L: Locked U: Unlocked
      *
      * @return the RiskTeamLockOut field
      */

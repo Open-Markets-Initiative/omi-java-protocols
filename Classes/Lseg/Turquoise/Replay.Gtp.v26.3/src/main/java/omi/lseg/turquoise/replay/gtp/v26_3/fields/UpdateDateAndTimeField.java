@@ -12,7 +12,7 @@ import omi.lseg.turquoise.replay.gtp.v26_3.types.PrintOptions;
 /**
  * For continuous trading, the date and time when the aggregated bid or offer price or volume was calculated following the receipt of an order for execution, cancellation, or modification into the trading system. For periodic auction, the date and time at which the price would best satisfy the trading algorithm.
  *
- * <p>A date and time spelled in 30 ASCII characters as YYYY-MM-DDThh:mm:ss.dddddddddZ. The bytes re-encode as they arrived.</p>
+ * <p>A date and time spelled in 30 ASCII characters as YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ. The bytes re-encode as they arrived.</p>
  */
 public final class UpdateDateAndTimeField extends Field {
 
@@ -29,7 +29,7 @@ public final class UpdateDateAndTimeField extends Field {
     /**
      * The format the date and time is spelled in.
      */
-    public static final String TOKEN = "YYYY-MM-DDThh:mm:ss.dddddddddZ";
+    public static final String TOKEN = "YYYY-MM-DDTHH:MM:SS.nnnnnnnnnZ";
 
     /**
      * The character written around the spelled value where the field is wider than its format.

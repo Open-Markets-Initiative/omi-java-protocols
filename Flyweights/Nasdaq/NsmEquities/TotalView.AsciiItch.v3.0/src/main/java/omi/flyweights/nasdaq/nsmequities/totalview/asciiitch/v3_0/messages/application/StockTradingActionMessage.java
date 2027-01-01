@@ -1,6 +1,7 @@
 package omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.messages.application;
 
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.enums.TradingState;
+import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Codec;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Flyweight;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.Message;
 import omi.flyweights.nasdaq.nsmequities.totalview.asciiitch.v3_0.types.TextView;
@@ -79,6 +80,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
     }
 
     /**
+     * Stock symbol right padded with spaces.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long stockRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + STOCK_OFFSET);
+    }
+
+    /**
      * Indicates the current trading state for the stock.
      *
      * @return the value, or null when the protocol declares none for {@link #tradingStateRaw()}
@@ -114,6 +127,18 @@ public final class StockTradingActionMessage extends Flyweight implements Messag
      */
     public TextView reason() {
         return reasonView.wrap(buffer, offset + REASON_OFFSET);
+    }
+
+    /**
+     * Trading Action reason. For the list of reason codes, please refer to Appendix C.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long reasonRaw() {
+        return (Codec.getIntBE(buffer, offset + REASON_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

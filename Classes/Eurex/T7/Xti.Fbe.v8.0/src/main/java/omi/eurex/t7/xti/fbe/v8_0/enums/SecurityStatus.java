@@ -12,17 +12,17 @@ public enum SecurityStatus {
     /**
      * Knocked-out
      */
-    KNOCKEDOUT((short) 6, "Knocked-out"),
+    KNOCKED_OUT((short) 6, "Knocked-out"),
 
     /**
      * Knocked-out revoked
      */
-    KNOCKOUTREVOKED((short) 7, "Knocked-out revoked"),
+    KNOCK_OUT_REVOKED((short) 7, "Knocked-out revoked"),
 
     /**
      * Knocked-out and suspended
      */
-    KNOCKEDOUTANDSUSPEND((short) 12, "Knocked-out and suspended"),
+    KNOCKED_OUT_AND_SUSPEND((short) 12, "Knocked-out and suspended"),
 
     /**
      * No Value
@@ -64,9 +64,9 @@ public enum SecurityStatus {
      */
     public static Optional<SecurityStatus> fromWire(short wire) {
         return switch (wire) {
-            case 6 -> Optional.of(KNOCKEDOUT);
-            case 7 -> Optional.of(KNOCKOUTREVOKED);
-            case 12 -> Optional.of(KNOCKEDOUTANDSUSPEND);
+            case 6 -> Optional.of(KNOCKED_OUT);
+            case 7 -> Optional.of(KNOCK_OUT_REVOKED);
+            case 12 -> Optional.of(KNOCKED_OUT_AND_SUSPEND);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

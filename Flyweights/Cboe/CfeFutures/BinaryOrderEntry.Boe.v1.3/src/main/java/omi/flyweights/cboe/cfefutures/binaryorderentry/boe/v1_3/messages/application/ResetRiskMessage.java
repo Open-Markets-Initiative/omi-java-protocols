@@ -99,6 +99,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
     }
 
     /**
+     * Risk Reset
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long riskResetRaw() {
+        return Codec.getLongBE(buffer, offset + RISK_RESET_OFFSET);
+    }
+
+    /**
      * Clearing Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -110,6 +122,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
     }
 
     /**
+     * Clearing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Product Name
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -118,6 +142,18 @@ public final class ResetRiskMessage extends Flyweight implements Message {
      */
     public TextView productName() {
         return productNameView.wrap(buffer, offset + PRODUCT_NAME_OFFSET);
+    }
+
+    /**
+     * Product Name
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long productNameRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + PRODUCT_NAME_OFFSET);
     }
 
     /**

@@ -1,11 +1,21 @@
 package omi.flyweights.cboe.c2options.multicastdepthofbook.pitch.v2_41_29.enums;
 
 /**
- * Auction Type
+ * G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening
  *
  * <p>Each value corresponds to the ASCII character used as the wire discriminator.</p>
  */
 public enum AuctionType {
+
+    /**
+     * Gth Opening
+     */
+    GTH_OPENING('G'),
+
+    /**
+     * Rth Opening
+     */
+    RTH_OPENING('O'),
 
     /**
      * Halt Re Opening
@@ -15,22 +25,7 @@ public enum AuctionType {
     /**
      * Volatility Opening
      */
-    VOLATILITY_OPENING('V'),
-
-    /**
-     * Closing Auction
-     */
-    CLOSING_AUCTION('C'),
-
-    /**
-     * Ipo Auction
-     */
-    IPO_AUCTION('I'),
-
-    /**
-     * Cboe Market Close
-     */
-    CBOE_MARKET_CLOSE('M');
+    VOLATILITY_OPENING('V');
 
     private static final AuctionType[] BY_WIRE = new AuctionType[256];
 

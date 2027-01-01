@@ -314,7 +314,7 @@ public final class RejectMessage implements Message {
 
     @Override
     public Optional<Instant> timestamp() {
-        return Optional.empty();
+        return Optional.ofNullable(sendingTimeOptional.value());
     }
 
     @Override

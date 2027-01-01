@@ -70,15 +70,15 @@ import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderCommercialF
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderExtendedClearingAccountGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderFreeTextSectionGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderModifiableCommercialInvestorFieldGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderModifiableShortCodesGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderNonModifiableCommercialInvestorFieldGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderNonModifiableOptFieldsGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderNonModifiableShortCodesGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderOptionalFieldsDerivativesGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderOptionalFieldsGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderShortCodesDetailsModifiableGroups;
-import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderShortCodesDetailsNonModifiableGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.LongOrderStrategyFieldsGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.ModifiableShortCodesGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.NonModifiableShortCodesGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.ShortCodesDetailsModifiableGroups;
+import omi.euronext.optiq.dropcopygateway.sbe.v6_69.structs.ShortCodesDetailsNonModifiableGroups;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.Field;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.Message;
 import omi.euronext.optiq.dropcopygateway.sbe.v6_69.types.PrintOptions;
@@ -413,12 +413,12 @@ public final class LongOrderMessage implements Message {
     /**
      * NonModifiableShortCodes Block
      */
-    private final LongOrderNonModifiableShortCodesGroups longOrderNonModifiableShortCodesGroups = new LongOrderNonModifiableShortCodesGroups();
+    private final NonModifiableShortCodesGroups nonModifiableShortCodesGroups = new NonModifiableShortCodesGroups();
 
     /**
      * ModifiableShortCodes Block
      */
-    private final LongOrderModifiableShortCodesGroups longOrderModifiableShortCodesGroups = new LongOrderModifiableShortCodesGroups();
+    private final ModifiableShortCodesGroups modifiableShortCodesGroups = new ModifiableShortCodesGroups();
 
     /**
      * CommercialFields Block
@@ -458,12 +458,12 @@ public final class LongOrderMessage implements Message {
     /**
      * ShortCodesDetailsNonModifiable Block
      */
-    private final LongOrderShortCodesDetailsNonModifiableGroups longOrderShortCodesDetailsNonModifiableGroups = new LongOrderShortCodesDetailsNonModifiableGroups();
+    private final ShortCodesDetailsNonModifiableGroups shortCodesDetailsNonModifiableGroups = new ShortCodesDetailsNonModifiableGroups();
 
     /**
      * ShortCodesDetailsModifiable Block
      */
-    private final LongOrderShortCodesDetailsModifiableGroups longOrderShortCodesDetailsModifiableGroups = new LongOrderShortCodesDetailsModifiableGroups();
+    private final ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups = new ShortCodesDetailsModifiableGroups();
 
     /**
      * This message's fields, in wire order.
@@ -1035,19 +1035,19 @@ public final class LongOrderMessage implements Message {
     /**
      * NonModifiableShortCodes Block
      *
-     * @return the LongOrderNonModifiableShortCodesGroups record
+     * @return the NonModifiableShortCodesGroups record
      */
-    public LongOrderNonModifiableShortCodesGroups longOrderNonModifiableShortCodesGroups() {
-        return longOrderNonModifiableShortCodesGroups;
+    public NonModifiableShortCodesGroups nonModifiableShortCodesGroups() {
+        return nonModifiableShortCodesGroups;
     }
 
     /**
      * ModifiableShortCodes Block
      *
-     * @return the LongOrderModifiableShortCodesGroups record
+     * @return the ModifiableShortCodesGroups record
      */
-    public LongOrderModifiableShortCodesGroups longOrderModifiableShortCodesGroups() {
-        return longOrderModifiableShortCodesGroups;
+    public ModifiableShortCodesGroups modifiableShortCodesGroups() {
+        return modifiableShortCodesGroups;
     }
 
     /**
@@ -1116,19 +1116,19 @@ public final class LongOrderMessage implements Message {
     /**
      * ShortCodesDetailsNonModifiable Block
      *
-     * @return the LongOrderShortCodesDetailsNonModifiableGroups record
+     * @return the ShortCodesDetailsNonModifiableGroups record
      */
-    public LongOrderShortCodesDetailsNonModifiableGroups longOrderShortCodesDetailsNonModifiableGroups() {
-        return longOrderShortCodesDetailsNonModifiableGroups;
+    public ShortCodesDetailsNonModifiableGroups shortCodesDetailsNonModifiableGroups() {
+        return shortCodesDetailsNonModifiableGroups;
     }
 
     /**
      * ShortCodesDetailsModifiable Block
      *
-     * @return the LongOrderShortCodesDetailsModifiableGroups record
+     * @return the ShortCodesDetailsModifiableGroups record
      */
-    public LongOrderShortCodesDetailsModifiableGroups longOrderShortCodesDetailsModifiableGroups() {
-        return longOrderShortCodesDetailsModifiableGroups;
+    public ShortCodesDetailsModifiableGroups shortCodesDetailsModifiableGroups() {
+        return shortCodesDetailsModifiableGroups;
     }
 
     @Override
@@ -1138,7 +1138,7 @@ public final class LongOrderMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + longOrderFreeTextSectionGroups.byteLength() - LongOrderFreeTextSectionGroups.MINIMUM_BYTE_LENGTH + longOrderOptionalFieldsGroups.byteLength() - LongOrderOptionalFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderClearingFieldsGroups.byteLength() - LongOrderClearingFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderNonModifiableOptFieldsGroups.byteLength() - LongOrderNonModifiableOptFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderNonModifiableShortCodesGroups.byteLength() - LongOrderNonModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + longOrderModifiableShortCodesGroups.byteLength() - LongOrderModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + longOrderCommercialFieldsGroups.byteLength() - LongOrderCommercialFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderModifiableCommercialInvestorFieldGroups.byteLength() - LongOrderModifiableCommercialInvestorFieldGroups.MINIMUM_BYTE_LENGTH + longOrderNonModifiableCommercialInvestorFieldGroups.byteLength() - LongOrderNonModifiableCommercialInvestorFieldGroups.MINIMUM_BYTE_LENGTH + longOrderExtendedClearingAccountGroups.byteLength() - LongOrderExtendedClearingAccountGroups.MINIMUM_BYTE_LENGTH + longOrderStrategyFieldsGroups.byteLength() - LongOrderStrategyFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderOptionalFieldsDerivativesGroups.byteLength() - LongOrderOptionalFieldsDerivativesGroups.MINIMUM_BYTE_LENGTH + longOrderAdditionalInfosGroups.byteLength() - LongOrderAdditionalInfosGroups.MINIMUM_BYTE_LENGTH + longOrderShortCodesDetailsNonModifiableGroups.byteLength() - LongOrderShortCodesDetailsNonModifiableGroups.MINIMUM_BYTE_LENGTH + longOrderShortCodesDetailsModifiableGroups.byteLength() - LongOrderShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + longOrderFreeTextSectionGroups.byteLength() - LongOrderFreeTextSectionGroups.MINIMUM_BYTE_LENGTH + longOrderOptionalFieldsGroups.byteLength() - LongOrderOptionalFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderClearingFieldsGroups.byteLength() - LongOrderClearingFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderNonModifiableOptFieldsGroups.byteLength() - LongOrderNonModifiableOptFieldsGroups.MINIMUM_BYTE_LENGTH + nonModifiableShortCodesGroups.byteLength() - NonModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + modifiableShortCodesGroups.byteLength() - ModifiableShortCodesGroups.MINIMUM_BYTE_LENGTH + longOrderCommercialFieldsGroups.byteLength() - LongOrderCommercialFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderModifiableCommercialInvestorFieldGroups.byteLength() - LongOrderModifiableCommercialInvestorFieldGroups.MINIMUM_BYTE_LENGTH + longOrderNonModifiableCommercialInvestorFieldGroups.byteLength() - LongOrderNonModifiableCommercialInvestorFieldGroups.MINIMUM_BYTE_LENGTH + longOrderExtendedClearingAccountGroups.byteLength() - LongOrderExtendedClearingAccountGroups.MINIMUM_BYTE_LENGTH + longOrderStrategyFieldsGroups.byteLength() - LongOrderStrategyFieldsGroups.MINIMUM_BYTE_LENGTH + longOrderOptionalFieldsDerivativesGroups.byteLength() - LongOrderOptionalFieldsDerivativesGroups.MINIMUM_BYTE_LENGTH + longOrderAdditionalInfosGroups.byteLength() - LongOrderAdditionalInfosGroups.MINIMUM_BYTE_LENGTH + shortCodesDetailsNonModifiableGroups.byteLength() - ShortCodesDetailsNonModifiableGroups.MINIMUM_BYTE_LENGTH + shortCodesDetailsModifiableGroups.byteLength() - ShortCodesDetailsModifiableGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1438,17 +1438,17 @@ public final class LongOrderMessage implements Message {
         if (end - cursor < 22) {
             return false;
         }
-        if (!longOrderNonModifiableShortCodesGroups.parseFrom(data, cursor, end - 20)) {
+        if (!nonModifiableShortCodesGroups.parseFrom(data, cursor, end - 20)) {
             return false;
         }
-        cursor += longOrderNonModifiableShortCodesGroups.byteLength();
+        cursor += nonModifiableShortCodesGroups.byteLength();
         if (end - cursor < 20) {
             return false;
         }
-        if (!longOrderModifiableShortCodesGroups.parseFrom(data, cursor, end - 18)) {
+        if (!modifiableShortCodesGroups.parseFrom(data, cursor, end - 18)) {
             return false;
         }
-        cursor += longOrderModifiableShortCodesGroups.byteLength();
+        cursor += modifiableShortCodesGroups.byteLength();
         if (end - cursor < 18) {
             return false;
         }
@@ -1501,17 +1501,17 @@ public final class LongOrderMessage implements Message {
         if (end - cursor < 4) {
             return false;
         }
-        if (!longOrderShortCodesDetailsNonModifiableGroups.parseFrom(data, cursor, end - 2)) {
+        if (!shortCodesDetailsNonModifiableGroups.parseFrom(data, cursor, end - 2)) {
             return false;
         }
-        cursor += longOrderShortCodesDetailsNonModifiableGroups.byteLength();
+        cursor += shortCodesDetailsNonModifiableGroups.byteLength();
         if (end - cursor < 2) {
             return false;
         }
-        if (!longOrderShortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
+        if (!shortCodesDetailsModifiableGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += longOrderShortCodesDetailsModifiableGroups.byteLength();
+        cursor += shortCodesDetailsModifiableGroups.byteLength();
 
         return cursor <= end;
     }
@@ -1582,8 +1582,8 @@ public final class LongOrderMessage implements Message {
         cursor = longOrderOptionalFieldsGroups.encode(data, cursor);
         cursor = longOrderClearingFieldsGroups.encode(data, cursor);
         cursor = longOrderNonModifiableOptFieldsGroups.encode(data, cursor);
-        cursor = longOrderNonModifiableShortCodesGroups.encode(data, cursor);
-        cursor = longOrderModifiableShortCodesGroups.encode(data, cursor);
+        cursor = nonModifiableShortCodesGroups.encode(data, cursor);
+        cursor = modifiableShortCodesGroups.encode(data, cursor);
         cursor = longOrderCommercialFieldsGroups.encode(data, cursor);
         cursor = longOrderModifiableCommercialInvestorFieldGroups.encode(data, cursor);
         cursor = longOrderNonModifiableCommercialInvestorFieldGroups.encode(data, cursor);
@@ -1591,8 +1591,8 @@ public final class LongOrderMessage implements Message {
         cursor = longOrderStrategyFieldsGroups.encode(data, cursor);
         cursor = longOrderOptionalFieldsDerivativesGroups.encode(data, cursor);
         cursor = longOrderAdditionalInfosGroups.encode(data, cursor);
-        cursor = longOrderShortCodesDetailsNonModifiableGroups.encode(data, cursor);
-        cursor = longOrderShortCodesDetailsModifiableGroups.encode(data, cursor);
+        cursor = shortCodesDetailsNonModifiableGroups.encode(data, cursor);
+        cursor = shortCodesDetailsModifiableGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -1612,8 +1612,8 @@ public final class LongOrderMessage implements Message {
         longOrderOptionalFieldsGroups.clear();
         longOrderClearingFieldsGroups.clear();
         longOrderNonModifiableOptFieldsGroups.clear();
-        longOrderNonModifiableShortCodesGroups.clear();
-        longOrderModifiableShortCodesGroups.clear();
+        nonModifiableShortCodesGroups.clear();
+        modifiableShortCodesGroups.clear();
         longOrderCommercialFieldsGroups.clear();
         longOrderModifiableCommercialInvestorFieldGroups.clear();
         longOrderNonModifiableCommercialInvestorFieldGroups.clear();
@@ -1621,8 +1621,8 @@ public final class LongOrderMessage implements Message {
         longOrderStrategyFieldsGroups.clear();
         longOrderOptionalFieldsDerivativesGroups.clear();
         longOrderAdditionalInfosGroups.clear();
-        longOrderShortCodesDetailsNonModifiableGroups.clear();
-        longOrderShortCodesDetailsModifiableGroups.clear();
+        shortCodesDetailsNonModifiableGroups.clear();
+        shortCodesDetailsModifiableGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1654,10 +1654,10 @@ public final class LongOrderMessage implements Message {
         if (!longOrderNonModifiableOptFieldsGroups.isRecognized()) {
             return false;
         }
-        if (!longOrderNonModifiableShortCodesGroups.isRecognized()) {
+        if (!nonModifiableShortCodesGroups.isRecognized()) {
             return false;
         }
-        if (!longOrderModifiableShortCodesGroups.isRecognized()) {
+        if (!modifiableShortCodesGroups.isRecognized()) {
             return false;
         }
         if (!longOrderCommercialFieldsGroups.isRecognized()) {
@@ -1681,10 +1681,10 @@ public final class LongOrderMessage implements Message {
         if (!longOrderAdditionalInfosGroups.isRecognized()) {
             return false;
         }
-        if (!longOrderShortCodesDetailsNonModifiableGroups.isRecognized()) {
+        if (!shortCodesDetailsNonModifiableGroups.isRecognized()) {
             return false;
         }
-        return longOrderShortCodesDetailsModifiableGroups.isRecognized();
+        return shortCodesDetailsModifiableGroups.isRecognized();
     }
 
     @Override
@@ -1709,10 +1709,10 @@ public final class LongOrderMessage implements Message {
         if (!longOrderNonModifiableOptFieldsGroups.isValid()) {
             return false;
         }
-        if (!longOrderNonModifiableShortCodesGroups.isValid()) {
+        if (!nonModifiableShortCodesGroups.isValid()) {
             return false;
         }
-        if (!longOrderModifiableShortCodesGroups.isValid()) {
+        if (!modifiableShortCodesGroups.isValid()) {
             return false;
         }
         if (!longOrderCommercialFieldsGroups.isValid()) {
@@ -1736,10 +1736,10 @@ public final class LongOrderMessage implements Message {
         if (!longOrderAdditionalInfosGroups.isValid()) {
             return false;
         }
-        if (!longOrderShortCodesDetailsNonModifiableGroups.isValid()) {
+        if (!shortCodesDetailsNonModifiableGroups.isValid()) {
             return false;
         }
-        if (!longOrderShortCodesDetailsModifiableGroups.isValid()) {
+        if (!shortCodesDetailsModifiableGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1951,11 +1951,11 @@ public final class LongOrderMessage implements Message {
         if (!longOrderNonModifiableOptFieldsGroups.isDecoded()) {
             return longOrderNonModifiableOptFieldsGroups.failedAt();
         }
-        if (!longOrderNonModifiableShortCodesGroups.isDecoded()) {
-            return longOrderNonModifiableShortCodesGroups.failedAt();
+        if (!nonModifiableShortCodesGroups.isDecoded()) {
+            return nonModifiableShortCodesGroups.failedAt();
         }
-        if (!longOrderModifiableShortCodesGroups.isDecoded()) {
-            return longOrderModifiableShortCodesGroups.failedAt();
+        if (!modifiableShortCodesGroups.isDecoded()) {
+            return modifiableShortCodesGroups.failedAt();
         }
         if (!longOrderCommercialFieldsGroups.isDecoded()) {
             return longOrderCommercialFieldsGroups.failedAt();
@@ -1978,11 +1978,11 @@ public final class LongOrderMessage implements Message {
         if (!longOrderAdditionalInfosGroups.isDecoded()) {
             return longOrderAdditionalInfosGroups.failedAt();
         }
-        if (!longOrderShortCodesDetailsNonModifiableGroups.isDecoded()) {
-            return longOrderShortCodesDetailsNonModifiableGroups.failedAt();
+        if (!shortCodesDetailsNonModifiableGroups.isDecoded()) {
+            return shortCodesDetailsNonModifiableGroups.failedAt();
         }
-        if (!longOrderShortCodesDetailsModifiableGroups.isDecoded()) {
-            return longOrderShortCodesDetailsModifiableGroups.failedAt();
+        if (!shortCodesDetailsModifiableGroups.isDecoded()) {
+            return shortCodesDetailsModifiableGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -2072,8 +2072,8 @@ public final class LongOrderMessage implements Message {
         changed.addAll(longOrderOptionalFieldsGroups.diffFields(message.longOrderOptionalFieldsGroups));
         changed.addAll(longOrderClearingFieldsGroups.diffFields(message.longOrderClearingFieldsGroups));
         changed.addAll(longOrderNonModifiableOptFieldsGroups.diffFields(message.longOrderNonModifiableOptFieldsGroups));
-        changed.addAll(longOrderNonModifiableShortCodesGroups.diffFields(message.longOrderNonModifiableShortCodesGroups));
-        changed.addAll(longOrderModifiableShortCodesGroups.diffFields(message.longOrderModifiableShortCodesGroups));
+        changed.addAll(nonModifiableShortCodesGroups.diffFields(message.nonModifiableShortCodesGroups));
+        changed.addAll(modifiableShortCodesGroups.diffFields(message.modifiableShortCodesGroups));
         changed.addAll(longOrderCommercialFieldsGroups.diffFields(message.longOrderCommercialFieldsGroups));
         changed.addAll(longOrderModifiableCommercialInvestorFieldGroups.diffFields(message.longOrderModifiableCommercialInvestorFieldGroups));
         changed.addAll(longOrderNonModifiableCommercialInvestorFieldGroups.diffFields(message.longOrderNonModifiableCommercialInvestorFieldGroups));
@@ -2081,8 +2081,8 @@ public final class LongOrderMessage implements Message {
         changed.addAll(longOrderStrategyFieldsGroups.diffFields(message.longOrderStrategyFieldsGroups));
         changed.addAll(longOrderOptionalFieldsDerivativesGroups.diffFields(message.longOrderOptionalFieldsDerivativesGroups));
         changed.addAll(longOrderAdditionalInfosGroups.diffFields(message.longOrderAdditionalInfosGroups));
-        changed.addAll(longOrderShortCodesDetailsNonModifiableGroups.diffFields(message.longOrderShortCodesDetailsNonModifiableGroups));
-        changed.addAll(longOrderShortCodesDetailsModifiableGroups.diffFields(message.longOrderShortCodesDetailsModifiableGroups));
+        changed.addAll(shortCodesDetailsNonModifiableGroups.diffFields(message.shortCodesDetailsNonModifiableGroups));
+        changed.addAll(shortCodesDetailsModifiableGroups.diffFields(message.shortCodesDetailsModifiableGroups));
         return changed;
     }
 
@@ -2125,9 +2125,9 @@ public final class LongOrderMessage implements Message {
             builder.append(", ");
             longOrderNonModifiableOptFieldsGroups.toFormattedString(builder, options);
             builder.append(", ");
-            longOrderNonModifiableShortCodesGroups.toFormattedString(builder, options);
+            nonModifiableShortCodesGroups.toFormattedString(builder, options);
             builder.append(", ");
-            longOrderModifiableShortCodesGroups.toFormattedString(builder, options);
+            modifiableShortCodesGroups.toFormattedString(builder, options);
             builder.append(", ");
             longOrderCommercialFieldsGroups.toFormattedString(builder, options);
             builder.append(", ");
@@ -2143,9 +2143,9 @@ public final class LongOrderMessage implements Message {
             builder.append(", ");
             longOrderAdditionalInfosGroups.toFormattedString(builder, options);
             builder.append(", ");
-            longOrderShortCodesDetailsNonModifiableGroups.toFormattedString(builder, options);
+            shortCodesDetailsNonModifiableGroups.toFormattedString(builder, options);
             builder.append(", ");
-            longOrderShortCodesDetailsModifiableGroups.toFormattedString(builder, options);
+            shortCodesDetailsModifiableGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -2161,8 +2161,8 @@ public final class LongOrderMessage implements Message {
         longOrderOptionalFieldsGroups.toFormattedString(builder, nested);
         longOrderClearingFieldsGroups.toFormattedString(builder, nested);
         longOrderNonModifiableOptFieldsGroups.toFormattedString(builder, nested);
-        longOrderNonModifiableShortCodesGroups.toFormattedString(builder, nested);
-        longOrderModifiableShortCodesGroups.toFormattedString(builder, nested);
+        nonModifiableShortCodesGroups.toFormattedString(builder, nested);
+        modifiableShortCodesGroups.toFormattedString(builder, nested);
         longOrderCommercialFieldsGroups.toFormattedString(builder, nested);
         longOrderModifiableCommercialInvestorFieldGroups.toFormattedString(builder, nested);
         longOrderNonModifiableCommercialInvestorFieldGroups.toFormattedString(builder, nested);
@@ -2170,8 +2170,8 @@ public final class LongOrderMessage implements Message {
         longOrderStrategyFieldsGroups.toFormattedString(builder, nested);
         longOrderOptionalFieldsDerivativesGroups.toFormattedString(builder, nested);
         longOrderAdditionalInfosGroups.toFormattedString(builder, nested);
-        longOrderShortCodesDetailsNonModifiableGroups.toFormattedString(builder, nested);
-        longOrderShortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
+        shortCodesDetailsNonModifiableGroups.toFormattedString(builder, nested);
+        shortCodesDetailsModifiableGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -2187,11 +2187,11 @@ public final class LongOrderMessage implements Message {
         if (!(other instanceof LongOrderMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && longOrderFreeTextSectionGroups.equals(message.longOrderFreeTextSectionGroups) && longOrderOptionalFieldsGroups.equals(message.longOrderOptionalFieldsGroups) && longOrderClearingFieldsGroups.equals(message.longOrderClearingFieldsGroups) && longOrderNonModifiableOptFieldsGroups.equals(message.longOrderNonModifiableOptFieldsGroups) && longOrderNonModifiableShortCodesGroups.equals(message.longOrderNonModifiableShortCodesGroups) && longOrderModifiableShortCodesGroups.equals(message.longOrderModifiableShortCodesGroups) && longOrderCommercialFieldsGroups.equals(message.longOrderCommercialFieldsGroups) && longOrderModifiableCommercialInvestorFieldGroups.equals(message.longOrderModifiableCommercialInvestorFieldGroups) && longOrderNonModifiableCommercialInvestorFieldGroups.equals(message.longOrderNonModifiableCommercialInvestorFieldGroups) && longOrderExtendedClearingAccountGroups.equals(message.longOrderExtendedClearingAccountGroups) && longOrderStrategyFieldsGroups.equals(message.longOrderStrategyFieldsGroups) && longOrderOptionalFieldsDerivativesGroups.equals(message.longOrderOptionalFieldsDerivativesGroups) && longOrderAdditionalInfosGroups.equals(message.longOrderAdditionalInfosGroups) && longOrderShortCodesDetailsNonModifiableGroups.equals(message.longOrderShortCodesDetailsNonModifiableGroups) && longOrderShortCodesDetailsModifiableGroups.equals(message.longOrderShortCodesDetailsModifiableGroups);
+        return fields.equals(message.fields) && longOrderFreeTextSectionGroups.equals(message.longOrderFreeTextSectionGroups) && longOrderOptionalFieldsGroups.equals(message.longOrderOptionalFieldsGroups) && longOrderClearingFieldsGroups.equals(message.longOrderClearingFieldsGroups) && longOrderNonModifiableOptFieldsGroups.equals(message.longOrderNonModifiableOptFieldsGroups) && nonModifiableShortCodesGroups.equals(message.nonModifiableShortCodesGroups) && modifiableShortCodesGroups.equals(message.modifiableShortCodesGroups) && longOrderCommercialFieldsGroups.equals(message.longOrderCommercialFieldsGroups) && longOrderModifiableCommercialInvestorFieldGroups.equals(message.longOrderModifiableCommercialInvestorFieldGroups) && longOrderNonModifiableCommercialInvestorFieldGroups.equals(message.longOrderNonModifiableCommercialInvestorFieldGroups) && longOrderExtendedClearingAccountGroups.equals(message.longOrderExtendedClearingAccountGroups) && longOrderStrategyFieldsGroups.equals(message.longOrderStrategyFieldsGroups) && longOrderOptionalFieldsDerivativesGroups.equals(message.longOrderOptionalFieldsDerivativesGroups) && longOrderAdditionalInfosGroups.equals(message.longOrderAdditionalInfosGroups) && shortCodesDetailsNonModifiableGroups.equals(message.shortCodesDetailsNonModifiableGroups) && shortCodesDetailsModifiableGroups.equals(message.shortCodesDetailsModifiableGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, longOrderFreeTextSectionGroups, longOrderOptionalFieldsGroups, longOrderClearingFieldsGroups, longOrderNonModifiableOptFieldsGroups, longOrderNonModifiableShortCodesGroups, longOrderModifiableShortCodesGroups, longOrderCommercialFieldsGroups, longOrderModifiableCommercialInvestorFieldGroups, longOrderNonModifiableCommercialInvestorFieldGroups, longOrderExtendedClearingAccountGroups, longOrderStrategyFieldsGroups, longOrderOptionalFieldsDerivativesGroups, longOrderAdditionalInfosGroups, longOrderShortCodesDetailsNonModifiableGroups, longOrderShortCodesDetailsModifiableGroups);
+        return Objects.hash(fields, longOrderFreeTextSectionGroups, longOrderOptionalFieldsGroups, longOrderClearingFieldsGroups, longOrderNonModifiableOptFieldsGroups, nonModifiableShortCodesGroups, modifiableShortCodesGroups, longOrderCommercialFieldsGroups, longOrderModifiableCommercialInvestorFieldGroups, longOrderNonModifiableCommercialInvestorFieldGroups, longOrderExtendedClearingAccountGroups, longOrderStrategyFieldsGroups, longOrderOptionalFieldsDerivativesGroups, longOrderAdditionalInfosGroups, shortCodesDetailsNonModifiableGroups, shortCodesDetailsModifiableGroups);
     }
 }

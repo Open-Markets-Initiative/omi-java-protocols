@@ -10,7 +10,7 @@ public enum RiskLimitRequestingPartyRole {
     /**
      * requested by Clearing firm
      */
-    CLEARINGFIRM((short) 4),
+    CLEARING_FIRM((short) 4),
 
     /**
      * requested by Exchange
@@ -20,7 +20,7 @@ public enum RiskLimitRequestingPartyRole {
     /**
      * requested by Executing firm
      */
-    EXECUTINGUNIT((short) 59),
+    EXECUTING_UNIT((short) 59),
 
     /**
      * No Value

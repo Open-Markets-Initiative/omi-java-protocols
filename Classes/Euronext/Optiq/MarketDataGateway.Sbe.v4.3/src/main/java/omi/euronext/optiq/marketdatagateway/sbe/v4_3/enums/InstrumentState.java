@@ -17,7 +17,7 @@ public enum InstrumentState {
     /**
      * Suspended_due_to_Underlying
      */
-    SUSPENDEDDUETO_UNDERLYING((short) 2, "Suspended_due_to_Underlying"),
+    SUSPENDED_DUE_TO_UNDERLYING((short) 2, "Suspended_due_to_Underlying"),
 
     /**
      * Suspended_KOBI
@@ -37,7 +37,7 @@ public enum InstrumentState {
     /**
      * Suspended_by_MO
      */
-    SUSPENDEDBY_MO((short) 6, "Suspended_by_MO"),
+    SUSPENDED_BY_MO((short) 6, "Suspended_by_MO"),
 
     /**
      * Suspended_Technical
@@ -72,12 +72,12 @@ public enum InstrumentState {
     /**
      * Suspended_Waiting_for_BBO
      */
-    SUSPENDED_WAITINGFOR_BBO((short) 13, "Suspended_Waiting_for_BBO"),
+    SUSPENDED_WAITING_FOR_BBO((short) 13, "Suspended_Waiting_for_BBO"),
 
     /**
      * Suspended_Waiting_for_Tradable_State
      */
-    SUSPENDED_WAITINGFOR_TRADABLE_STATE((short) 14, "Suspended_Waiting_for_Tradable_State"),
+    SUSPENDED_WAITING_FOR_TRADABLE_STATE((short) 14, "Suspended_Waiting_for_Tradable_State"),
 
     /**
      * Random_Uncrossing_Period
@@ -97,12 +97,12 @@ public enum InstrumentState {
     /**
      * Reserved_due_to_Leg
      */
-    RESERVEDDUETO_LEG((short) 18, "Reserved_due_to_Leg"),
+    RESERVED_DUE_TO_LEG((short) 18, "Reserved_due_to_Leg"),
 
     /**
      * Suspended_due_to_Leg
      */
-    SUSPENDEDDUETO_LEG((short) 19, "Suspended_due_to_Leg"),
+    SUSPENDED_DUE_TO_LEG((short) 19, "Suspended_due_to_Leg"),
 
     /**
      * instrumentState
@@ -145,24 +145,24 @@ public enum InstrumentState {
     public static Optional<InstrumentState> fromWire(short wire) {
         return switch (wire) {
             case 1 -> Optional.of(SCHEDULED);
-            case 2 -> Optional.of(SUSPENDEDDUETO_UNDERLYING);
+            case 2 -> Optional.of(SUSPENDED_DUE_TO_UNDERLYING);
             case 3 -> Optional.of(SUSPENDED_KOBI);
             case 4 -> Optional.of(SUSPENDED_KOBE);
             case 5 -> Optional.of(SUSPENDED_NEW_LISTING);
-            case 6 -> Optional.of(SUSPENDEDBY_MO);
+            case 6 -> Optional.of(SUSPENDED_BY_MO);
             case 7 -> Optional.of(SUSPENDED_TECHNICAL);
             case 8 -> Optional.of(RESERVED_DYNAMIC_COLLARS);
             case 9 -> Optional.of(RESERVED_STATIC_COLLARS);
             case 10 -> Optional.of(RESERVED_WAITING_FOR_LP);
             case 11 -> Optional.of(RESERVED_LP_LIMIT);
             case 12 -> Optional.of(INSTRUMENT_DELETION);
-            case 13 -> Optional.of(SUSPENDED_WAITINGFOR_BBO);
-            case 14 -> Optional.of(SUSPENDED_WAITINGFOR_TRADABLE_STATE);
+            case 13 -> Optional.of(SUSPENDED_WAITING_FOR_BBO);
+            case 14 -> Optional.of(SUSPENDED_WAITING_FOR_TRADABLE_STATE);
             case 15 -> Optional.of(RANDOM_UNCROSSING_PERIOD);
             case 16 -> Optional.of(EXPIRED);
             case 17 -> Optional.of(UNCROSSING);
-            case 18 -> Optional.of(RESERVEDDUETO_LEG);
-            case 19 -> Optional.of(SUSPENDEDDUETO_LEG);
+            case 18 -> Optional.of(RESERVED_DUE_TO_LEG);
+            case 19 -> Optional.of(SUSPENDED_DUE_TO_LEG);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

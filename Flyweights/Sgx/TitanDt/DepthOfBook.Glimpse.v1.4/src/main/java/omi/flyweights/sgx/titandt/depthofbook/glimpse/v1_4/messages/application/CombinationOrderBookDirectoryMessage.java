@@ -237,6 +237,18 @@ public final class CombinationOrderBookDirectoryMessage extends Flyweight implem
     }
 
     /**
+     * Trading Currency
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long tradingCurrencyRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + TRADING_CURRENCY_OFFSET);
+    }
+
+    /**
      * Number of decimals used in price for this Order Book
      *
      * @return the value

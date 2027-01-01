@@ -17,7 +17,7 @@ public enum ShortCodeRoleQualifier {
     /**
      * Firm_or_Legal_Entity
      */
-    FIRMOR_LEGAL_ENTITY((short) 23, "Firm_or_Legal_Entity"),
+    FIRM_OR_LEGAL_ENTITY((short) 23, "Firm_or_Legal_Entity"),
 
     /**
      * Natural_Person
@@ -65,7 +65,7 @@ public enum ShortCodeRoleQualifier {
     public static Optional<ShortCodeRoleQualifier> fromWire(short wire) {
         return switch (wire) {
             case 22 -> Optional.of(ALGORITHM);
-            case 23 -> Optional.of(FIRMOR_LEGAL_ENTITY);
+            case 23 -> Optional.of(FIRM_OR_LEGAL_ENTITY);
             case 24 -> Optional.of(NATURAL_PERSON);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();

@@ -1,28 +1,55 @@
 package omi.flyweights.eurex.t7.xti.fbe.v6_1.dispatch;
 
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.BestQuoteExecutionReport;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.BestQuoteResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.BroadcastErrorNotification;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.CrossRequestResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllOrderBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllOrderQuoteEventBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllOrderResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllQuoteBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteAllQuoteResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteOrderBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.DeleteOrderResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ExtendedDeletionReport;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ForcedLogoutNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ForcedUserLogoutNotification;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.GatewayResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.HeartbeatNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.InquireEnrichmentRuleIdListResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.InquireSessionListResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.InquireUserResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.LegalNotificationBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.LogonResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.LogoutResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.MassQuoteResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ModifyOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ModifyOrderResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.NewOrderNrResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.NewOrderResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.NewsBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.OrderExecNotification;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.OrderExecReportBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.OrderExecResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.PartyActionReport;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.PartyEntitlementsUpdateReport;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.QuoteActivationNotification;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.QuoteActivationResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.QuoteExecutionReport;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.Reject;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.RetransmitMeMessageResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.RetransmitResponse;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.RfqBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.RfqResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ServiceAvailabilityBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.SubscribeResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.ThrottleUpdateNotification;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.TmTradingSessionStatusBroadcast;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.TradeBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.TradingSessionStatusBroadcast;
+import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.TrailingStopUpdateNotification;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.UnsubscribeResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.UserLoginResponse;
 import omi.flyweights.eurex.t7.xti.fbe.v6_1.messages.application.UserLogoutResponse;
@@ -37,21 +64,49 @@ import org.agrona.DirectBuffer;
  */
 public final class ServerPayloadDecoder {
 
+    private final BestQuoteExecutionReport bestQuoteExecutionReport = new BestQuoteExecutionReport();
+
     private final BestQuoteResponse bestQuoteResponse = new BestQuoteResponse();
+
+    private final BroadcastErrorNotification broadcastErrorNotification = new BroadcastErrorNotification();
 
     private final CrossRequestResponse crossRequestResponse = new CrossRequestResponse();
 
+    private final DeleteAllOrderBroadcast deleteAllOrderBroadcast = new DeleteAllOrderBroadcast();
+
     private final DeleteAllOrderNrResponse deleteAllOrderNrResponse = new DeleteAllOrderNrResponse();
+
+    private final DeleteAllOrderQuoteEventBroadcast deleteAllOrderQuoteEventBroadcast = new DeleteAllOrderQuoteEventBroadcast();
+
+    private final DeleteAllOrderResponse deleteAllOrderResponse = new DeleteAllOrderResponse();
+
+    private final DeleteAllQuoteBroadcast deleteAllQuoteBroadcast = new DeleteAllQuoteBroadcast();
 
     private final DeleteAllQuoteResponse deleteAllQuoteResponse = new DeleteAllQuoteResponse();
 
+    private final DeleteOrderBroadcast deleteOrderBroadcast = new DeleteOrderBroadcast();
+
     private final DeleteOrderNrResponse deleteOrderNrResponse = new DeleteOrderNrResponse();
+
+    private final DeleteOrderResponse deleteOrderResponse = new DeleteOrderResponse();
+
+    private final ExtendedDeletionReport extendedDeletionReport = new ExtendedDeletionReport();
+
+    private final ForcedLogoutNotification forcedLogoutNotification = new ForcedLogoutNotification();
+
+    private final ForcedUserLogoutNotification forcedUserLogoutNotification = new ForcedUserLogoutNotification();
 
     private final GatewayResponse gatewayResponse = new GatewayResponse();
 
     private final HeartbeatNotification heartbeatNotification = new HeartbeatNotification();
 
+    private final InquireEnrichmentRuleIdListResponse inquireEnrichmentRuleIdListResponse = new InquireEnrichmentRuleIdListResponse();
+
     private final InquireSessionListResponse inquireSessionListResponse = new InquireSessionListResponse();
+
+    private final InquireUserResponse inquireUserResponse = new InquireUserResponse();
+
+    private final LegalNotificationBroadcast legalNotificationBroadcast = new LegalNotificationBroadcast();
 
     private final LogonResponse logonResponse = new LogonResponse();
 
@@ -61,15 +116,37 @@ public final class ServerPayloadDecoder {
 
     private final ModifyOrderNrResponse modifyOrderNrResponse = new ModifyOrderNrResponse();
 
+    private final ModifyOrderResponse modifyOrderResponse = new ModifyOrderResponse();
+
     private final NewOrderNrResponse newOrderNrResponse = new NewOrderNrResponse();
+
+    private final NewOrderResponse newOrderResponse = new NewOrderResponse();
+
+    private final NewsBroadcast newsBroadcast = new NewsBroadcast();
+
+    private final OrderExecNotification orderExecNotification = new OrderExecNotification();
+
+    private final OrderExecReportBroadcast orderExecReportBroadcast = new OrderExecReportBroadcast();
+
+    private final OrderExecResponse orderExecResponse = new OrderExecResponse();
 
     private final PartyActionReport partyActionReport = new PartyActionReport();
 
     private final PartyEntitlementsUpdateReport partyEntitlementsUpdateReport = new PartyEntitlementsUpdateReport();
 
+    private final QuoteActivationNotification quoteActivationNotification = new QuoteActivationNotification();
+
     private final QuoteActivationResponse quoteActivationResponse = new QuoteActivationResponse();
 
+    private final QuoteExecutionReport quoteExecutionReport = new QuoteExecutionReport();
+
+    private final RfqBroadcast rfqBroadcast = new RfqBroadcast();
+
     private final RfqResponse rfqResponse = new RfqResponse();
+
+    private final Reject reject = new Reject();
+
+    private final RetransmitMeMessageResponse retransmitMeMessageResponse = new RetransmitMeMessageResponse();
 
     private final RetransmitResponse retransmitResponse = new RetransmitResponse();
 
@@ -82,6 +159,10 @@ public final class ServerPayloadDecoder {
     private final ThrottleUpdateNotification throttleUpdateNotification = new ThrottleUpdateNotification();
 
     private final TradeBroadcast tradeBroadcast = new TradeBroadcast();
+
+    private final TradingSessionStatusBroadcast tradingSessionStatusBroadcast = new TradingSessionStatusBroadcast();
+
+    private final TrailingStopUpdateNotification trailingStopUpdateNotification = new TrailingStopUpdateNotification();
 
     private final UnsubscribeResponse unsubscribeResponse = new UnsubscribeResponse();
 
@@ -106,25 +187,69 @@ public final class ServerPayloadDecoder {
      * @throws omi.flyweights.eurex.t7.xti.fbe.v6_1.types.DecodeException when the bytes are too few for the message selected
      */
     public Message decode(long templateId, DirectBuffer buffer, int offset, int end) {
+        if (templateId == 10414L) {
+            bestQuoteExecutionReport.wrap(buffer, offset, end);
+            return bestQuoteExecutionReport;
+        }
         if (templateId == 10413L) {
             bestQuoteResponse.wrap(buffer, offset, end);
             return bestQuoteResponse;
+        }
+        if (templateId == 10032L) {
+            broadcastErrorNotification.wrap(buffer, offset, end);
+            return broadcastErrorNotification;
         }
         if (templateId == 10119L) {
             crossRequestResponse.wrap(buffer, offset, end);
             return crossRequestResponse;
         }
+        if (templateId == 10122L) {
+            deleteAllOrderBroadcast.wrap(buffer, offset, end);
+            return deleteAllOrderBroadcast;
+        }
         if (templateId == 10124L) {
             deleteAllOrderNrResponse.wrap(buffer, offset, end);
             return deleteAllOrderNrResponse;
+        }
+        if (templateId == 10308L) {
+            deleteAllOrderQuoteEventBroadcast.wrap(buffer, offset, end);
+            return deleteAllOrderQuoteEventBroadcast;
+        }
+        if (templateId == 10121L) {
+            deleteAllOrderResponse.wrap(buffer, offset, end);
+            return deleteAllOrderResponse;
+        }
+        if (templateId == 10410L) {
+            deleteAllQuoteBroadcast.wrap(buffer, offset, end);
+            return deleteAllQuoteBroadcast;
         }
         if (templateId == 10409L) {
             deleteAllQuoteResponse.wrap(buffer, offset, end);
             return deleteAllQuoteResponse;
         }
+        if (templateId == 10112L) {
+            deleteOrderBroadcast.wrap(buffer, offset, end);
+            return deleteOrderBroadcast;
+        }
         if (templateId == 10111L) {
             deleteOrderNrResponse.wrap(buffer, offset, end);
             return deleteOrderNrResponse;
+        }
+        if (templateId == 10110L) {
+            deleteOrderResponse.wrap(buffer, offset, end);
+            return deleteOrderResponse;
+        }
+        if (templateId == 10128L) {
+            extendedDeletionReport.wrap(buffer, offset, end);
+            return extendedDeletionReport;
+        }
+        if (templateId == 10012L) {
+            forcedLogoutNotification.wrap(buffer, offset, end);
+            return forcedLogoutNotification;
+        }
+        if (templateId == 10043L) {
+            forcedUserLogoutNotification.wrap(buffer, offset, end);
+            return forcedUserLogoutNotification;
         }
         if (templateId == 10021L) {
             gatewayResponse.wrap(buffer, offset, end);
@@ -134,9 +259,21 @@ public final class ServerPayloadDecoder {
             heartbeatNotification.wrap(buffer, offset, end);
             return heartbeatNotification;
         }
+        if (templateId == 10041L) {
+            inquireEnrichmentRuleIdListResponse.wrap(buffer, offset, end);
+            return inquireEnrichmentRuleIdListResponse;
+        }
         if (templateId == 10036L) {
             inquireSessionListResponse.wrap(buffer, offset, end);
             return inquireSessionListResponse;
+        }
+        if (templateId == 10039L) {
+            inquireUserResponse.wrap(buffer, offset, end);
+            return inquireUserResponse;
+        }
+        if (templateId == 10037L) {
+            legalNotificationBroadcast.wrap(buffer, offset, end);
+            return legalNotificationBroadcast;
         }
         if (templateId == 10001L) {
             logonResponse.wrap(buffer, offset, end);
@@ -154,9 +291,33 @@ public final class ServerPayloadDecoder {
             modifyOrderNrResponse.wrap(buffer, offset, end);
             return modifyOrderNrResponse;
         }
+        if (templateId == 10107L) {
+            modifyOrderResponse.wrap(buffer, offset, end);
+            return modifyOrderResponse;
+        }
         if (templateId == 10102L) {
             newOrderNrResponse.wrap(buffer, offset, end);
             return newOrderNrResponse;
+        }
+        if (templateId == 10101L) {
+            newOrderResponse.wrap(buffer, offset, end);
+            return newOrderResponse;
+        }
+        if (templateId == 10031L) {
+            newsBroadcast.wrap(buffer, offset, end);
+            return newsBroadcast;
+        }
+        if (templateId == 10104L) {
+            orderExecNotification.wrap(buffer, offset, end);
+            return orderExecNotification;
+        }
+        if (templateId == 10117L) {
+            orderExecReportBroadcast.wrap(buffer, offset, end);
+            return orderExecReportBroadcast;
+        }
+        if (templateId == 10103L) {
+            orderExecResponse.wrap(buffer, offset, end);
+            return orderExecResponse;
         }
         if (templateId == 10042L) {
             partyActionReport.wrap(buffer, offset, end);
@@ -166,13 +327,33 @@ public final class ServerPayloadDecoder {
             partyEntitlementsUpdateReport.wrap(buffer, offset, end);
             return partyEntitlementsUpdateReport;
         }
+        if (templateId == 10411L) {
+            quoteActivationNotification.wrap(buffer, offset, end);
+            return quoteActivationNotification;
+        }
         if (templateId == 10404L) {
             quoteActivationResponse.wrap(buffer, offset, end);
             return quoteActivationResponse;
         }
+        if (templateId == 10407L) {
+            quoteExecutionReport.wrap(buffer, offset, end);
+            return quoteExecutionReport;
+        }
+        if (templateId == 10415L) {
+            rfqBroadcast.wrap(buffer, offset, end);
+            return rfqBroadcast;
+        }
         if (templateId == 10402L) {
             rfqResponse.wrap(buffer, offset, end);
             return rfqResponse;
+        }
+        if (templateId == 10010L) {
+            reject.wrap(buffer, offset, end);
+            return reject;
+        }
+        if (templateId == 10027L) {
+            retransmitMeMessageResponse.wrap(buffer, offset, end);
+            return retransmitMeMessageResponse;
         }
         if (templateId == 10009L) {
             retransmitResponse.wrap(buffer, offset, end);
@@ -197,6 +378,14 @@ public final class ServerPayloadDecoder {
         if (templateId == 10500L) {
             tradeBroadcast.wrap(buffer, offset, end);
             return tradeBroadcast;
+        }
+        if (templateId == 10307L) {
+            tradingSessionStatusBroadcast.wrap(buffer, offset, end);
+            return tradingSessionStatusBroadcast;
+        }
+        if (templateId == 10127L) {
+            trailingStopUpdateNotification.wrap(buffer, offset, end);
+            return trailingStopUpdateNotification;
         }
         if (templateId == 10007L) {
             unsubscribeResponse.wrap(buffer, offset, end);

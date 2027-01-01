@@ -1,5 +1,6 @@
 package omi.flyweights.moex.spectra.orderslogincremental.simba.v2_2_0.dispatch;
 
+import omi.flyweights.moex.spectra.orderslogincremental.simba.v2_2_0.messages.application.BestPricesMessage;
 import omi.flyweights.moex.spectra.orderslogincremental.simba.v2_2_0.messages.application.EmptyBookMessage;
 import omi.flyweights.moex.spectra.orderslogincremental.simba.v2_2_0.messages.application.OrderExecutionMessage;
 import omi.flyweights.moex.spectra.orderslogincremental.simba.v2_2_0.messages.application.OrderUpdateMessage;
@@ -16,6 +17,8 @@ import org.agrona.DirectBuffer;
 public final class PayloadDecoder {
 
     private final SequenceResetMessage sequenceResetMessage = new SequenceResetMessage();
+
+    private final BestPricesMessage bestPricesMessage = new BestPricesMessage();
 
     private final EmptyBookMessage emptyBookMessage = new EmptyBookMessage();
 
@@ -43,6 +46,10 @@ public final class PayloadDecoder {
         if (templateId == 2L) {
             sequenceResetMessage.wrap(buffer, offset, end);
             return sequenceResetMessage;
+        }
+        if (templateId == 3L) {
+            bestPricesMessage.wrap(buffer, offset, end);
+            return bestPricesMessage;
         }
         if (templateId == 4L) {
             emptyBookMessage.wrap(buffer, offset, end);

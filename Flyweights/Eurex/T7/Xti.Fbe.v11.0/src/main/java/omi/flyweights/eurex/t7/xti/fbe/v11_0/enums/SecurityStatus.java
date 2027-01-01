@@ -10,17 +10,17 @@ public enum SecurityStatus {
     /**
      * Knocked-out
      */
-    KNOCKEDOUT((short) 6),
+    KNOCKED_OUT((short) 6),
 
     /**
      * Knocked-out revoked
      */
-    KNOCKOUTREVOKED((short) 7),
+    KNOCK_OUT_REVOKED((short) 7),
 
     /**
      * Knocked-out and suspended
      */
-    KNOCKEDOUTANDSUSPEND((short) 12),
+    KNOCKED_OUT_AND_SUSPEND((short) 12),
 
     /**
      * No Value

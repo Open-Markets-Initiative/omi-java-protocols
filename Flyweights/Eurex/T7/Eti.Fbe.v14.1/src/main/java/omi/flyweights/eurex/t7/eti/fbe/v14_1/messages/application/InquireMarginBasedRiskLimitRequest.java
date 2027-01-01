@@ -80,6 +80,18 @@ public final class InquireMarginBasedRiskLimitRequest extends Flyweight implemen
     }
 
     /**
+     * Network Msg Id
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long networkMsgIdRaw() {
+        return Codec.getLongBE(buffer, offset + NETWORK_MSG_ID_OFFSET);
+    }
+
+    /**
      * Msg Seq Num
      *
      * @return the value
@@ -115,6 +127,18 @@ public final class InquireMarginBasedRiskLimitRequest extends Flyweight implemen
      */
     public TextView partyDetailExecutingUnit() {
         return partyDetailExecutingUnitView.wrap(buffer, offset + PARTY_DETAIL_EXECUTING_UNIT_OFFSET);
+    }
+
+    /**
+     * Party Detail Executing Unit
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long partyDetailExecutingUnitRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + PARTY_DETAIL_EXECUTING_UNIT_OFFSET);
     }
 
     @Override

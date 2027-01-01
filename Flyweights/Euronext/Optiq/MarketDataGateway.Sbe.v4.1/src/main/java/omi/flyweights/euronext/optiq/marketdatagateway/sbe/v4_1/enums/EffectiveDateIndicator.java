@@ -10,12 +10,12 @@ public enum EffectiveDateIndicator {
     /**
      * Seller_declaration_is_received_on_the_cur_trading_session_day
      */
-    SELLERDECLARATIONISRECEIVEDONTHECURTRADINGSESSIONDAY((short) 0),
+    SELLER_DECLARATION_IS_RECEIVED_ON_THE_CUR_TRADING_SESSION_DAY((short) 0),
 
     /**
      * Seller_declaration_received_before_the_cur_trading_session_day
      */
-    SELLERDECLARATIONRECEIVEDBEFORETHECURTRADINGSESSIONDAY((short) 1),
+    SELLER_DECLARATION_RECEIVED_BEFORE_THE_CUR_TRADING_SESSION_DAY((short) 1),
 
     /**
      * effectiveDateIndicator

@@ -114,6 +114,18 @@ public final class ApplicationLayerRejectMessage extends Flyweight implements Me
     }
 
     /**
+     * Firm Identifier – MPID.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long mpidRaw() {
+        return (Codec.getIntBE(buffer, offset + MPID_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Unique ID of the new Order, Cancel/Replace, Cancel, Modify, or Bulk Cancel request as assigned by the firm.
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -167,6 +179,18 @@ public final class ApplicationLayerRejectMessage extends Flyweight implements Me
      */
     public TextView userData() {
         return userDataView.wrap(buffer, offset + USER_DATA_OFFSET);
+    }
+
+    /**
+     * Customer defined up to 8 characters; only printable ASCII characters allowed, excluding comma, semicolon, pipe delimiter, “at” symbol, greater than/less than, ampersand (&amp;) and single/double quotation mark..
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long userDataRaw() {
+        return Codec.getLongBE(buffer, offset + USER_DATA_OFFSET);
     }
 
     @Override

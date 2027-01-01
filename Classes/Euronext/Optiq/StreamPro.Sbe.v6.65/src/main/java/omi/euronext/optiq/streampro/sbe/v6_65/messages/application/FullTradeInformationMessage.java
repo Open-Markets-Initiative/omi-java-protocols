@@ -68,7 +68,7 @@ import omi.euronext.optiq.streampro.sbe.v6_65.fields.TransactionTypeField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.TransparencyIndicatorField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.VenueField;
 import omi.euronext.optiq.streampro.sbe.v6_65.fields.VenueofPublicationField;
-import omi.euronext.optiq.streampro.sbe.v6_65.structs.FullTradeInformationMessageCommercialFullTradeInfoGroups;
+import omi.euronext.optiq.streampro.sbe.v6_65.structs.CommercialFullTradeInfoGroups;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Field;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.Message;
 import omi.euronext.optiq.streampro.sbe.v6_65.types.PrintOptions;
@@ -403,7 +403,7 @@ public final class FullTradeInformationMessage implements Message {
     /**
      * CommercialFullTradeInfo Block
      */
-    private final FullTradeInformationMessageCommercialFullTradeInfoGroups fullTradeInformationMessageCommercialFullTradeInfoGroups = new FullTradeInformationMessageCommercialFullTradeInfoGroups();
+    private final CommercialFullTradeInfoGroups commercialFullTradeInfoGroups = new CommercialFullTradeInfoGroups();
 
     /**
      * This message's fields, in wire order.
@@ -975,10 +975,10 @@ public final class FullTradeInformationMessage implements Message {
     /**
      * CommercialFullTradeInfo Block
      *
-     * @return the FullTradeInformationMessageCommercialFullTradeInfoGroups record
+     * @return the CommercialFullTradeInfoGroups record
      */
-    public FullTradeInformationMessageCommercialFullTradeInfoGroups fullTradeInformationMessageCommercialFullTradeInfoGroups() {
-        return fullTradeInformationMessageCommercialFullTradeInfoGroups;
+    public CommercialFullTradeInfoGroups commercialFullTradeInfoGroups() {
+        return commercialFullTradeInfoGroups;
     }
 
     @Override
@@ -988,7 +988,7 @@ public final class FullTradeInformationMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + fullTradeInformationMessageCommercialFullTradeInfoGroups.byteLength() - FullTradeInformationMessageCommercialFullTradeInfoGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + commercialFullTradeInfoGroups.byteLength() - CommercialFullTradeInfoGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -1276,10 +1276,10 @@ public final class FullTradeInformationMessage implements Message {
             return false;
         }
         cursor += PostTradeDeferralFlagsField.BYTE_LENGTH;
-        if (!fullTradeInformationMessageCommercialFullTradeInfoGroups.parseFrom(data, cursor, end)) {
+        if (!commercialFullTradeInfoGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += fullTradeInformationMessageCommercialFullTradeInfoGroups.byteLength();
+        cursor += commercialFullTradeInfoGroups.byteLength();
 
         return cursor <= end;
     }
@@ -1350,7 +1350,7 @@ public final class FullTradeInformationMessage implements Message {
         cursor = mmtPublicationModeSizeSpecific.encode(data, cursor);
         cursor = venueofPublication.encode(data, cursor);
         cursor = postTradeDeferralFlags.encode(data, cursor);
-        cursor = fullTradeInformationMessageCommercialFullTradeInfoGroups.encode(data, cursor);
+        cursor = commercialFullTradeInfoGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -1366,7 +1366,7 @@ public final class FullTradeInformationMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        fullTradeInformationMessageCommercialFullTradeInfoGroups.clear();
+        commercialFullTradeInfoGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -1386,7 +1386,7 @@ public final class FullTradeInformationMessage implements Message {
                 return false;
             }
         }
-        return fullTradeInformationMessageCommercialFullTradeInfoGroups.isRecognized();
+        return commercialFullTradeInfoGroups.isRecognized();
     }
 
     @Override
@@ -1399,7 +1399,7 @@ public final class FullTradeInformationMessage implements Message {
                 return false;
             }
         }
-        if (!fullTradeInformationMessageCommercialFullTradeInfoGroups.isValid()) {
+        if (!commercialFullTradeInfoGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -1611,8 +1611,8 @@ public final class FullTradeInformationMessage implements Message {
         if (!postTradeDeferralFlags.isDecoded()) {
             return Optional.of(postTradeDeferralFlags);
         }
-        if (!fullTradeInformationMessageCommercialFullTradeInfoGroups.isDecoded()) {
-            return fullTradeInformationMessageCommercialFullTradeInfoGroups.failedAt();
+        if (!commercialFullTradeInfoGroups.isDecoded()) {
+            return commercialFullTradeInfoGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -1702,7 +1702,7 @@ public final class FullTradeInformationMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(fullTradeInformationMessageCommercialFullTradeInfoGroups.diffFields(message.fullTradeInformationMessageCommercialFullTradeInfoGroups));
+        changed.addAll(commercialFullTradeInfoGroups.diffFields(message.commercialFullTradeInfoGroups));
         return changed;
     }
 
@@ -1737,7 +1737,7 @@ public final class FullTradeInformationMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            fullTradeInformationMessageCommercialFullTradeInfoGroups.toFormattedString(builder, options);
+            commercialFullTradeInfoGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -1749,7 +1749,7 @@ public final class FullTradeInformationMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        fullTradeInformationMessageCommercialFullTradeInfoGroups.toFormattedString(builder, nested);
+        commercialFullTradeInfoGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -1765,11 +1765,11 @@ public final class FullTradeInformationMessage implements Message {
         if (!(other instanceof FullTradeInformationMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && fullTradeInformationMessageCommercialFullTradeInfoGroups.equals(message.fullTradeInformationMessageCommercialFullTradeInfoGroups);
+        return fields.equals(message.fields) && commercialFullTradeInfoGroups.equals(message.commercialFullTradeInfoGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, fullTradeInformationMessageCommercialFullTradeInfoGroups);
+        return Objects.hash(fields, commercialFullTradeInfoGroups);
     }
 }

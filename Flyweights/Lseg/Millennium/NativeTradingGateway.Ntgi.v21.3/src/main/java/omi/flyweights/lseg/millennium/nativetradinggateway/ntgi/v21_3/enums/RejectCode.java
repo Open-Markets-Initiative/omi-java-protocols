@@ -20,7 +20,12 @@ public enum RejectCode {
     /**
      * USER_ALREADY_LOGGED_IN
      */
-    USER_ALREADY_LOGGED_IN(2);
+    USER_ALREADY_LOGGED_IN(2),
+
+    /**
+     * Internal Error. Concurrent login limit reached
+     */
+    CONCURRENT_LOGIN_LIMIT_REACHED(9903);
 
     private static final RejectCode[] VALUES = values();
 

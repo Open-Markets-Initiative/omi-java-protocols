@@ -160,6 +160,18 @@ public final class ModifyOrderUsEquitiesV extends Flyweight implements Message {
     }
 
     /**
+     * MPID that will clear the trade
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long clearingFirmRaw() {
+        return (Codec.getIntBE(buffer, offset + CLEARING_FIRM_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Entire Cboe format
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -168,6 +180,18 @@ public final class ModifyOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView symbol() {
         return symbolView.wrap(buffer, offset + SYMBOL_OFFSET);
+    }
+
+    /**
+     * Entire Cboe format
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_OFFSET);
     }
 
     /**
@@ -269,6 +293,18 @@ public final class ModifyOrderUsEquitiesV extends Flyweight implements Message {
      */
     public TextView locateBroker() {
         return locateBrokerView.wrap(buffer, offset + LOCATE_BROKER_OFFSET);
+    }
+
+    /**
+     * Used for short sale orders to identify the broker that the short seller has identified as the source from which they will borrow the securities they are selling short
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long locateBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + LOCATE_BROKER_OFFSET) & 0xFFFFFFFFL);
     }
 
     @Override

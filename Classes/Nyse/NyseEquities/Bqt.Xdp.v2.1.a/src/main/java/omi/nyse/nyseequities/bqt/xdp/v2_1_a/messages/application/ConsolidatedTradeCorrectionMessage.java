@@ -61,12 +61,12 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     private final SymbolSeqNumberField symbolSeqNumber = new SymbolSeqNumberField();
 
     /**
-     * The ID of the Trade being corrected
+     * The ID of the Trade being corrected.
      */
     private final OriginalTradeIdField originalTradeId = new OriginalTradeIdField();
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      */
     private final TradeIdField tradeId = new TradeIdField();
 
@@ -151,7 +151,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     }
 
     /**
-     * The ID of the Trade being corrected
+     * The ID of the Trade being corrected.
      *
      * @return the OriginalTradeId field
      */
@@ -160,7 +160,7 @@ public final class ConsolidatedTradeCorrectionMessage implements Message {
     }
 
     /**
-     * The unique Trade ID assigned by the source system
+     * The Trade ID identifies a unique Trade execution.
      *
      * @return the TradeId field
      */

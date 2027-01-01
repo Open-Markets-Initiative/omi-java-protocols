@@ -164,6 +164,18 @@ public final class PriorDayTradeCancelErrorMessage extends Flyweight implements 
     }
 
     /**
+     * Sale Condition for Long-form messages. Four positional Category levels per Sale Condition table
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long saleConditionRaw() {
+        return (Codec.getIntBE(buffer, offset + SALE_CONDITION_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Monetary value of an individual share at the time of the trade. Implied 6 decimal places. Optional set to zero
      *
      * @return the raw integer, the value times ten to the power of TRADE_PRICE_DECIMALS

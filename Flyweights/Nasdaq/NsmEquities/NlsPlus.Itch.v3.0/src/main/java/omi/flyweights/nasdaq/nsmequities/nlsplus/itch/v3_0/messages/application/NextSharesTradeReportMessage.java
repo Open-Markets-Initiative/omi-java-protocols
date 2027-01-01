@@ -153,6 +153,18 @@ public final class NextSharesTradeReportMessage extends Flyweight implements Mes
     }
 
     /**
+     * Denotes the NextShares symbol for which the trade report is being generated
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long nextSharesSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + NEXT_SHARES_SYMBOL_OFFSET);
+    }
+
+    /**
      * Indicates the primary listing market for the issue
      *
      * @return the value, or null when the protocol declares none for {@link #securityClassRaw()}

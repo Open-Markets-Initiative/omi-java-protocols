@@ -10,7 +10,7 @@ public enum UnderlyingType {
     /**
      * Basket_with_Commodity
      */
-    BASKETWITH_COMMODITY('A'),
+    BASKET_WITH_COMMODITY('A'),
 
     /**
      * Basket

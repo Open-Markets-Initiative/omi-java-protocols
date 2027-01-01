@@ -12,7 +12,7 @@ public enum ExDestinationType {
     /**
      * Can be traded on a trading venue or SI
      */
-    TRADEONEXCHANGEOR_SI((short) 3, "Can be traded on a trading venue or SI"),
+    TRADE_ON_EXCHANGE_OR_SI((short) 3, "Can be traded on a trading venue or SI"),
 
     /**
      * No Value
@@ -54,7 +54,7 @@ public enum ExDestinationType {
      */
     public static Optional<ExDestinationType> fromWire(short wire) {
         return switch (wire) {
-            case 3 -> Optional.of(TRADEONEXCHANGEOR_SI);
+            case 3 -> Optional.of(TRADE_ON_EXCHANGE_OR_SI);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

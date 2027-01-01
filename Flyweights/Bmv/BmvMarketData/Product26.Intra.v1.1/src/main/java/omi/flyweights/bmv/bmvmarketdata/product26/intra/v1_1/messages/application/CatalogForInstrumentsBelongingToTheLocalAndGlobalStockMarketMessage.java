@@ -166,6 +166,18 @@ public final class CatalogForInstrumentsBelongingToTheLocalAndGlobalStockMarketM
     }
 
     /**
+     * Code of the Type of Value
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long valueOfTypeRaw() {
+        return (Codec.getShortBE(buffer, offset + VALUE_OF_TYPE_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Code of the issuing Company
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -177,6 +189,18 @@ public final class CatalogForInstrumentsBelongingToTheLocalAndGlobalStockMarketM
     }
 
     /**
+     * Code of the issuing Company
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long issuingCompanyRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ISSUING_COMPANY_OFFSET);
+    }
+
+    /**
      * Code of the Series
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -185,6 +209,18 @@ public final class CatalogForInstrumentsBelongingToTheLocalAndGlobalStockMarketM
      */
     public TextView series() {
         return seriesView.wrap(buffer, offset + SERIES_OFFSET);
+    }
+
+    /**
+     * Code of the Series
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long seriesRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + SERIES_OFFSET);
     }
 
     /**

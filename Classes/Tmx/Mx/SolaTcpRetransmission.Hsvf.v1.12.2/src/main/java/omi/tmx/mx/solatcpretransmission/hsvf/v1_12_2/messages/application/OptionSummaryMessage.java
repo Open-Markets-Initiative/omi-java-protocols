@@ -21,11 +21,11 @@ import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.BidSizeField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.ExchangeIdField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.NetChangeSignField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.OpenInterestDateField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.OpenInterestField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.OpenInterestField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.OptionMarkerField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.ReasonField;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.TickField;
-import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.VolumeField;
+import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.fields.VolumeField2;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.structs.LongMessageHeader;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.structs.OptionSymbol;
 import omi.tmx.mx.solatcpretransmission.hsvf.v1_12_2.types.Field;
@@ -74,7 +74,7 @@ public final class OptionSummaryMessage implements Message {
     /**
      * Open Interest
      */
-    private final OpenInterestField openInterest = new OpenInterestField();
+    private final OpenInterestField2 openInterest = new OpenInterestField2();
 
     /**
      * Open Interest Date
@@ -89,7 +89,7 @@ public final class OptionSummaryMessage implements Message {
     /**
      * Volume
      */
-    private final VolumeField volume = new VolumeField();
+    private final VolumeField2 volume = new VolumeField2();
 
     /**
      * Net Change Sign
@@ -202,7 +202,7 @@ public final class OptionSummaryMessage implements Message {
      *
      * @return the OpenInterest field
      */
-    public OpenInterestField openInterest() {
+    public OpenInterestField2 openInterest() {
         return openInterest;
     }
 
@@ -229,7 +229,7 @@ public final class OptionSummaryMessage implements Message {
      *
      * @return the Volume field
      */
-    public VolumeField volume() {
+    public VolumeField2 volume() {
         return volume;
     }
 
@@ -441,7 +441,7 @@ public final class OptionSummaryMessage implements Message {
         if (!openInterest.parse(data, cursor)) {
             return false;
         }
-        cursor += OpenInterestField.BYTE_LENGTH;
+        cursor += OpenInterestField2.BYTE_LENGTH;
         if (!openInterestDate.parse(data, cursor)) {
             return false;
         }
@@ -453,7 +453,7 @@ public final class OptionSummaryMessage implements Message {
         if (!volume.parse(data, cursor)) {
             return false;
         }
-        cursor += VolumeField.BYTE_LENGTH;
+        cursor += VolumeField2.BYTE_LENGTH;
         if (!netChangeSign.parse(data, cursor)) {
             return false;
         }

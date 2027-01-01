@@ -1175,6 +1175,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
     }
 
     /**
+     * Account
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long accountRaw() {
+        return (Codec.getShortBE(buffer, offset + ACCOUNT_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Root Party Id Position Account
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1248,6 +1260,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Executing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_EXECUTING_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Executing Trader
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1256,6 +1280,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
      */
     public TextView rootPartyExecutingTrader() {
         return rootPartyExecutingTraderView.wrap(buffer, offset + ROOT_PARTY_EXECUTING_TRADER_OFFSET);
+    }
+
+    /**
+     * Root Party Executing Trader
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyExecutingTraderRaw() {
+        return Codec.getUnsigned6BE(buffer, offset + ROOT_PARTY_EXECUTING_TRADER_OFFSET);
     }
 
     /**
@@ -1270,6 +1306,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Clearing Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyClearingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_CLEARING_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Clearing Organization
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1278,6 +1326,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
      */
     public TextView rootPartyClearingOrganization() {
         return rootPartyClearingOrganizationView.wrap(buffer, offset + ROOT_PARTY_CLEARING_ORGANIZATION_OFFSET);
+    }
+
+    /**
+     * Root Party Clearing Organization
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyClearingOrganizationRaw() {
+        return (Codec.getIntBE(buffer, offset + ROOT_PARTY_CLEARING_ORGANIZATION_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1303,6 +1363,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Id Take Up Trading Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyIdTakeUpTradingFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + ROOT_PARTY_ID_TAKE_UP_TRADING_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Id Order Origination Firm
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1314,6 +1386,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
     }
 
     /**
+     * Root Party Id Order Origination Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyIdOrderOriginationFirmRaw() {
+        return Codec.getUnsigned7BE(buffer, offset + ROOT_PARTY_ID_ORDER_ORIGINATION_FIRM_OFFSET);
+    }
+
+    /**
      * Root Party Id Execution Venue
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -1322,6 +1406,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
      */
     public TextView rootPartyIdExecutionVenue() {
         return rootPartyIdExecutionVenueView.wrap(buffer, offset + ROOT_PARTY_ID_EXECUTION_VENUE_OFFSET);
+    }
+
+    /**
+     * Root Party Id Execution Venue
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long rootPartyIdExecutionVenueRaw() {
+        return (Codec.getIntBE(buffer, offset + ROOT_PARTY_ID_EXECUTION_VENUE_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**
@@ -1344,6 +1440,18 @@ public final class TesTradeBroadcast extends Flyweight implements Message {
      */
     public TextView basketPartyContraFirm() {
         return basketPartyContraFirmView.wrap(buffer, offset + BASKET_PARTY_CONTRA_FIRM_OFFSET);
+    }
+
+    /**
+     * Basket Party Contra Firm
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long basketPartyContraFirmRaw() {
+        return Codec.getUnsigned5BE(buffer, offset + BASKET_PARTY_CONTRA_FIRM_OFFSET);
     }
 
     /**

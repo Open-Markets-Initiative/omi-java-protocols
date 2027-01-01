@@ -231,6 +231,18 @@ public final class OrderExecutedWithPriceSizeMessage extends Flyweight implement
         return venueOfExecutionView.wrap(buffer, offset + VENUE_OF_EXECUTION_OFFSET);
     }
 
+    /**
+     * Identification of the venue where the trade was executed, derived from the instrument level parameter Security Exchange.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long venueOfExecutionRaw() {
+        return (Codec.getIntBE(buffer, offset + VENUE_OF_EXECUTION_OFFSET) & 0xFFFFFFFFL);
+    }
+
     @Override
     public StringBuilder dump(StringBuilder builder) {
         builder.append(NAME).append('{');

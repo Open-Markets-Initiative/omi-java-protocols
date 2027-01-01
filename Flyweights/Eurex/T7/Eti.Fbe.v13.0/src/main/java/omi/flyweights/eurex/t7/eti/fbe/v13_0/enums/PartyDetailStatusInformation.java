@@ -10,12 +10,12 @@ public enum PartyDetailStatusInformation {
     /**
      * High TRR (TradeToRequestRatio) threshold
      */
-    TRRTHRESHOLDTOOBIG((short) 1),
+    TRR_THRESHOLD_TOO_BIG((short) 1),
 
     /**
      * Anonymous negotiation blocked by responder
      */
-    BLOCKALLANONYMOUS((short) 2),
+    BLOCK_ALL_ANONYMOUS((short) 2),
 
     /**
      * No Value

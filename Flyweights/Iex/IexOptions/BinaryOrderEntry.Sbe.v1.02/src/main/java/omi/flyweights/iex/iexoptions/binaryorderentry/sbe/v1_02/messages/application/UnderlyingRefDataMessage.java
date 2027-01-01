@@ -103,6 +103,18 @@ public final class UnderlyingRefDataMessage extends Flyweight implements Message
     }
 
     /**
+     * underlyingSymbol
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long underlyingSymbolRaw() {
+        return Codec.getLongBE(buffer, offset + UNDERLYING_SYMBOL_OFFSET);
+    }
+
+    /**
      * mic
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -111,6 +123,18 @@ public final class UnderlyingRefDataMessage extends Flyweight implements Message
      */
     public TextView mic() {
         return micView.wrap(buffer, offset + MIC_OFFSET);
+    }
+
+    /**
+     * mic
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long micRaw() {
+        return (Codec.getIntBE(buffer, offset + MIC_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

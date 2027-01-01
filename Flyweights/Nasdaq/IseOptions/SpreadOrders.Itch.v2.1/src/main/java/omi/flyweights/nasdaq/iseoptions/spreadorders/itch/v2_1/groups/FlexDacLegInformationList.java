@@ -37,11 +37,23 @@ public final class FlexDacLegInformationList implements Iterable<FlexDacLegInfor
      * @param offset where the first entry starts
      * @param count how many entries there are
      * @return this list
+     * @throws IndexOutOfBoundsException when the entries do not lie inside the bytes
      */
     public FlexDacLegInformationList wrap(DirectBuffer buffer, int offset, int count) {
-        this.buffer = buffer;
+        return point(buffer, offset, count, FlexDacLegInformationEntry.BYTE_LENGTH);
+    }
+
+    private FlexDacLegInformationList point(DirectBuffer buffer, int offset, int count, int stride) {
+        Objects.requireNonNull(buffer, "buffer");
+        if (offset < 0 || count < 0 || stride < FlexDacLegInformationEntry.BYTE_LENGTH || offset + (long) count * stride > buffer.capacity()) {
+            throw new IndexOutOfBoundsException(count + " entries of " + stride + " bytes at " + offset + " do not lie inside " + buffer.capacity() + " bytes");
+        }
+        if (this.buffer != buffer) {
+            this.buffer = buffer;
+        }
         this.offset = offset;
         this.count = count;
+        entry.attach(buffer);
         this.next = 0;
         return this;
     }
@@ -90,6 +102,7 @@ public final class FlexDacLegInformationList implements Iterable<FlexDacLegInfor
         if (next >= count) {
             throw new NoSuchElementException();
         }
-        return get(next++);
+        entry.step(offset + next++ * FlexDacLegInformationEntry.BYTE_LENGTH);
+        return entry;
     }
 }

@@ -210,6 +210,18 @@ public final class Trade extends Flyweight implements Message {
     }
 
     /**
+     * Broker code
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long execBrokerRaw() {
+        return (Codec.getIntBE(buffer, offset + EXEC_BROKER_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Trade identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>

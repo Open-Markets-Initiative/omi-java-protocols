@@ -3,14 +3,12 @@ package omi.flyweights.lseg.turquoise.replay.gtp.v24_4.dispatch;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.AddOrderIncrementalMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.AnalyticsMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.InstrumentDirectoryMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.LoginRequestMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.InstrumentStatusMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.MiFidIiTradeCrossMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.MifidIiTradeMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderBookClearMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderDeleteMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.OrderModifyMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayAndRecoveryCompleteMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayRequestMessage;
-import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.ReplayResponseMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.StatisticsMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.StatisticsUpdateMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.SystemEventMessage;
@@ -18,6 +16,11 @@ import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.TopOf
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeCrossMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.application.TradeSummaryMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.session.LoginRequestMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.session.LoginResponseMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayAndRecoveryCompleteMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayRequestMessage;
+import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.messages.session.ReplayResponseMessage;
 import omi.flyweights.lseg.turquoise.replay.gtp.v24_4.types.Message;
 import org.agrona.DirectBuffer;
 
@@ -43,6 +46,8 @@ public final class PayloadDecoder {
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
 
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
+
     private final AddOrderIncrementalMessage addOrderIncrementalMessage = new AddOrderIncrementalMessage();
 
     private final OrderModifyMessage orderModifyMessage = new OrderModifyMessage();
@@ -60,6 +65,10 @@ public final class PayloadDecoder {
     private final StatisticsMessage statisticsMessage = new StatisticsMessage();
 
     private final StatisticsUpdateMessage statisticsUpdateMessage = new StatisticsUpdateMessage();
+
+    private final MifidIiTradeMessage mifidIiTradeMessage = new MifidIiTradeMessage();
+
+    private final MiFidIiTradeCrossMessage miFidIiTradeCrossMessage = new MiFidIiTradeCrossMessage();
 
     private final TradeSummaryMessage tradeSummaryMessage = new TradeSummaryMessage();
 
@@ -110,6 +119,10 @@ public final class PayloadDecoder {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
         }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
+        }
         if (messageType == 70L) {
             addOrderIncrementalMessage.wrap(buffer, offset, end);
             return addOrderIncrementalMessage;
@@ -145,6 +158,14 @@ public final class PayloadDecoder {
         if (messageType == 106L) {
             statisticsUpdateMessage.wrap(buffer, offset, end);
             return statisticsUpdateMessage;
+        }
+        if (messageType == 81L) {
+            mifidIiTradeMessage.wrap(buffer, offset, end);
+            return mifidIiTradeMessage;
+        }
+        if (messageType == 86L) {
+            miFidIiTradeCrossMessage.wrap(buffer, offset, end);
+            return miFidIiTradeCrossMessage;
         }
         if (messageType == 87L) {
             tradeSummaryMessage.wrap(buffer, offset, end);

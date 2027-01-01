@@ -49,6 +49,11 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     public static final int REFERENCE_PRICE_OFFSET = 13;
 
     /**
+     * The decimal places of {@link #referencePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int REFERENCE_PRICE_DECIMALS = 4;
+
+    /**
      * Where {@link #buyShares()} starts, from the message's start.
      */
     public static final int BUY_SHARES_OFFSET = 21;
@@ -62,6 +67,11 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
      * Where {@link #indicativePrice()} starts, from the message's start.
      */
     public static final int INDICATIVE_PRICE_OFFSET = 29;
+
+    /**
+     * The decimal places of {@link #indicativePrice()}: its raw integer is the value times ten to this power.
+     */
+    public static final int INDICATIVE_PRICE_DECIMALS = 4;
 
     private final TextView symbolLongView = new TextView(8, (byte) ' ', false, true);
 
@@ -102,6 +112,18 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     }
 
     /**
+     * Symbol right padded with spaces
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long symbolLongRaw() {
+        return Codec.getLongBE(buffer, offset + SYMBOL_LONG_OFFSET);
+    }
+
+    /**
      * O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction
      *
      * @return the value, or null when the protocol declares none for {@link #auctionTypeRaw()}
@@ -122,7 +144,7 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     /**
      * Reference Price
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of REFERENCE_PRICE_DECIMALS
      */
     public long referencePrice() {
         return Codec.getLongLE(buffer, offset + REFERENCE_PRICE_OFFSET);
@@ -149,7 +171,7 @@ public final class AuctionUpdateMessage extends Flyweight implements Message {
     /**
      * Price at which the auction would match if executed at the time of the message
      *
-     * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
+     * @return the raw integer, the value times ten to the power of INDICATIVE_PRICE_DECIMALS
      */
     public long indicativePrice() {
         return Codec.getLongLE(buffer, offset + INDICATIVE_PRICE_OFFSET);

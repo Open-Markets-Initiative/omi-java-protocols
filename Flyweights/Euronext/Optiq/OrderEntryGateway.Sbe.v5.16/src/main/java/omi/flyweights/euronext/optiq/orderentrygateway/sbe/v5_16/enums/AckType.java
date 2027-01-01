@@ -80,7 +80,7 @@ public enum AckType {
     /**
      * Iceberg_Transformed_to_Limit
      */
-    ICEBERG_TRANSFORMEDTO_LIMIT((short) 14),
+    ICEBERG_TRANSFORMED_TO_LIMIT((short) 14),
 
     /**
      * Ownership_Request_Ack
@@ -90,7 +90,7 @@ public enum AckType {
     /**
      * VFU_VFC_Triggered_Ack
      */
-    VFUVFC_TRIGGERED_ACK((short) 16),
+    VFU_VFC_TRIGGERED_ACK((short) 16),
 
     /**
      * Open_Order_Request_Ack

@@ -2,6 +2,7 @@ package omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.dispatch;
 
 import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.DeleteOrderMessage;
 import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.InstrumentDirectoryMessage;
+import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.InstrumentStatusMessage;
 import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.OrderBookClearMessage;
 import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.SiQuoteMessage;
 import omi.flyweights.lseg.tradeecho.level2incremental.gtp.v26_1_2.messages.application.SystemEventMessage;
@@ -19,6 +20,8 @@ public final class PayloadDecoder {
     private final SystemEventMessage systemEventMessage = new SystemEventMessage();
 
     private final InstrumentDirectoryMessage instrumentDirectoryMessage = new InstrumentDirectoryMessage();
+
+    private final InstrumentStatusMessage instrumentStatusMessage = new InstrumentStatusMessage();
 
     private final DeleteOrderMessage deleteOrderMessage = new DeleteOrderMessage();
 
@@ -50,6 +53,10 @@ public final class PayloadDecoder {
         if (messageType == 112L) {
             instrumentDirectoryMessage.wrap(buffer, offset, end);
             return instrumentDirectoryMessage;
+        }
+        if (messageType == 72L) {
+            instrumentStatusMessage.wrap(buffer, offset, end);
+            return instrumentStatusMessage;
         }
         if (messageType == 68L) {
             deleteOrderMessage.wrap(buffer, offset, end);

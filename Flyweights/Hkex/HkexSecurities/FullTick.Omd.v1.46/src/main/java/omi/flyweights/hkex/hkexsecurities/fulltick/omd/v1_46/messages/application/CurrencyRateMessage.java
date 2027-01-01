@@ -77,6 +77,18 @@ public final class CurrencyRateMessage extends Flyweight implements Message {
     }
 
     /**
+     * Base currency code of the market segment.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long currencyCodeRaw() {
+        return Codec.getUnsigned3BE(buffer, offset + CURRENCY_CODE_OFFSET);
+    }
+
+    /**
      * Currency factor conversion. A non-zero value n means all price fields for this security should be interpreted as a value equal to the price multiplied by 10^n.
      *
      * @return the value

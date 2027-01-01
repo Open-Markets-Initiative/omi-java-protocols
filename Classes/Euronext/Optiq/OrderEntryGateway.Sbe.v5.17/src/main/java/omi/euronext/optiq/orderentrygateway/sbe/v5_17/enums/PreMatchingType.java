@@ -12,32 +12,32 @@ public enum PreMatchingType {
     /**
      * Not_prematched
      */
-    NOTPREMATCHED((short) 1, "Not_prematched"),
+    NOT_PREMATCHED((short) 1, "Not_prematched"),
 
     /**
      * Prematched_for_the_next_fixing
      */
-    PREMATCHEDFORTHENEXTFIXING((short) 2, "Prematched_for_the_next_fixing"),
+    PREMATCHED_FOR_THE_NEXT_FIXING((short) 2, "Prematched_for_the_next_fixing"),
 
     /**
      * Prematched_for_the_second_next_fixing
      */
-    PREMATCHEDFORTHESECONDNEXTFIXING((short) 3, "Prematched_for_the_second_next_fixing"),
+    PREMATCHED_FOR_THE_SECOND_NEXT_FIXING((short) 3, "Prematched_for_the_second_next_fixing"),
 
     /**
      * Prematched_for_the_third_next_fixing
      */
-    PREMATCHEDFORTHETHIRDNEXTFIXING((short) 4, "Prematched_for_the_third_next_fixing"),
+    PREMATCHED_FOR_THE_THIRD_NEXT_FIXING((short) 4, "Prematched_for_the_third_next_fixing"),
 
     /**
      * Prematched_for_the_fourth_next_fixing
      */
-    PREMATCHEDFORTHEFOURTHNEXTFIXING((short) 5, "Prematched_for_the_fourth_next_fixing"),
+    PREMATCHED_FOR_THE_FOURTH_NEXT_FIXING((short) 5, "Prematched_for_the_fourth_next_fixing"),
 
     /**
      * Prematched_for_the_fifth_next_fixing
      */
-    PREMATCHEDFORTHEFIFTHNEXTFIXING((short) 6, "Prematched_for_the_fifth_next_fixing"),
+    PREMATCHED_FOR_THE_FIFTH_NEXT_FIXING((short) 6, "Prematched_for_the_fifth_next_fixing"),
 
     /**
      * preMatchingType
@@ -79,12 +79,12 @@ public enum PreMatchingType {
      */
     public static Optional<PreMatchingType> fromWire(short wire) {
         return switch (wire) {
-            case 1 -> Optional.of(NOTPREMATCHED);
-            case 2 -> Optional.of(PREMATCHEDFORTHENEXTFIXING);
-            case 3 -> Optional.of(PREMATCHEDFORTHESECONDNEXTFIXING);
-            case 4 -> Optional.of(PREMATCHEDFORTHETHIRDNEXTFIXING);
-            case 5 -> Optional.of(PREMATCHEDFORTHEFOURTHNEXTFIXING);
-            case 6 -> Optional.of(PREMATCHEDFORTHEFIFTHNEXTFIXING);
+            case 1 -> Optional.of(NOT_PREMATCHED);
+            case 2 -> Optional.of(PREMATCHED_FOR_THE_NEXT_FIXING);
+            case 3 -> Optional.of(PREMATCHED_FOR_THE_SECOND_NEXT_FIXING);
+            case 4 -> Optional.of(PREMATCHED_FOR_THE_THIRD_NEXT_FIXING);
+            case 5 -> Optional.of(PREMATCHED_FOR_THE_FOURTH_NEXT_FIXING);
+            case 6 -> Optional.of(PREMATCHED_FOR_THE_FIFTH_NEXT_FIXING);
             case 255 -> Optional.of(NO_VALUE);
             default -> Optional.empty();
         };

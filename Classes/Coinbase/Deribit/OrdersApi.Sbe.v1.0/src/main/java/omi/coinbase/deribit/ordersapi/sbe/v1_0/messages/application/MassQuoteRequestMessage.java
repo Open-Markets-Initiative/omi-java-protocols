@@ -11,7 +11,7 @@ import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.FlagsMassQuoteFlagsField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.MmpGroupIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.QuoteIdField;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.fields.SelfMatchPreventionIdField;
-import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.MassQuoteRequestMessageQuotesGroups;
+import omi.coinbase.deribit.ordersapi.sbe.v1_0.structs.QuoteRequestGroups;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.Field;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.Message;
 import omi.coinbase.deribit.ordersapi.sbe.v1_0.types.PrintOptions;
@@ -61,7 +61,7 @@ public final class MassQuoteRequestMessage implements Message {
     /**
      * quotes Block
      */
-    private final MassQuoteRequestMessageQuotesGroups massQuoteRequestMessageQuotesGroups = new MassQuoteRequestMessageQuotesGroups();
+    private final QuoteRequestGroups quoteRequestGroups = new QuoteRequestGroups();
 
     /**
      * This message's fields, in wire order.
@@ -120,10 +120,10 @@ public final class MassQuoteRequestMessage implements Message {
     /**
      * quotes Block
      *
-     * @return the MassQuoteRequestMessageQuotesGroups record
+     * @return the QuoteRequestGroups record
      */
-    public MassQuoteRequestMessageQuotesGroups massQuoteRequestMessageQuotesGroups() {
-        return massQuoteRequestMessageQuotesGroups;
+    public QuoteRequestGroups quoteRequestGroups() {
+        return quoteRequestGroups;
     }
 
     @Override
@@ -133,7 +133,7 @@ public final class MassQuoteRequestMessage implements Message {
 
     @Override
     public int byteLength() {
-        return MINIMUM_BYTE_LENGTH + massQuoteRequestMessageQuotesGroups.byteLength() - MassQuoteRequestMessageQuotesGroups.MINIMUM_BYTE_LENGTH;
+        return MINIMUM_BYTE_LENGTH + quoteRequestGroups.byteLength() - QuoteRequestGroups.MINIMUM_BYTE_LENGTH;
     }
 
     /**
@@ -193,10 +193,10 @@ public final class MassQuoteRequestMessage implements Message {
             return false;
         }
         cursor += FlagsMassQuoteFlagsField.BYTE_LENGTH;
-        if (!massQuoteRequestMessageQuotesGroups.parseFrom(data, cursor, end)) {
+        if (!quoteRequestGroups.parseFrom(data, cursor, end)) {
             return false;
         }
-        cursor += massQuoteRequestMessageQuotesGroups.byteLength();
+        cursor += quoteRequestGroups.byteLength();
 
         return cursor <= end;
     }
@@ -210,7 +210,7 @@ public final class MassQuoteRequestMessage implements Message {
         cursor = mmpGroupId.encode(data, cursor);
         cursor = selfMatchPreventionId.encode(data, cursor);
         cursor = flagsMassQuoteFlags.encode(data, cursor);
-        cursor = massQuoteRequestMessageQuotesGroups.encode(data, cursor);
+        cursor = quoteRequestGroups.encode(data, cursor);
         return cursor;
     }
 
@@ -226,7 +226,7 @@ public final class MassQuoteRequestMessage implements Message {
         for (Field field : fields) {
             field.reset();
         }
-        massQuoteRequestMessageQuotesGroups.clear();
+        quoteRequestGroups.clear();
         this.buffer = null;
         this.decoded = false;
     }
@@ -246,7 +246,7 @@ public final class MassQuoteRequestMessage implements Message {
                 return false;
             }
         }
-        return massQuoteRequestMessageQuotesGroups.isRecognized();
+        return quoteRequestGroups.isRecognized();
     }
 
     @Override
@@ -259,7 +259,7 @@ public final class MassQuoteRequestMessage implements Message {
                 return false;
             }
         }
-        if (!massQuoteRequestMessageQuotesGroups.isValid()) {
+        if (!quoteRequestGroups.isValid()) {
             return false;
         }
         return isRecognized();
@@ -300,8 +300,8 @@ public final class MassQuoteRequestMessage implements Message {
         if (!flagsMassQuoteFlags.isDecoded()) {
             return Optional.of(flagsMassQuoteFlags);
         }
-        if (!massQuoteRequestMessageQuotesGroups.isDecoded()) {
-            return massQuoteRequestMessageQuotesGroups.failedAt();
+        if (!quoteRequestGroups.isDecoded()) {
+            return quoteRequestGroups.failedAt();
         }
         return Optional.empty();
     }
@@ -334,7 +334,7 @@ public final class MassQuoteRequestMessage implements Message {
                 changed.add(fields.get(index));
             }
         }
-        changed.addAll(massQuoteRequestMessageQuotesGroups.diffFields(message.massQuoteRequestMessageQuotesGroups));
+        changed.addAll(quoteRequestGroups.diffFields(message.quoteRequestGroups));
         return changed;
     }
 
@@ -369,7 +369,7 @@ public final class MassQuoteRequestMessage implements Message {
                 fields.get(index).toFormattedString(builder, options);
             }
             builder.append(", ");
-            massQuoteRequestMessageQuotesGroups.toFormattedString(builder, options);
+            quoteRequestGroups.toFormattedString(builder, options);
             builder.append(" }");
             return;
         }
@@ -381,7 +381,7 @@ public final class MassQuoteRequestMessage implements Message {
             field.toFormattedString(builder, nested);
             builder.append(System.lineSeparator());
         }
-        massQuoteRequestMessageQuotesGroups.toFormattedString(builder, nested);
+        quoteRequestGroups.toFormattedString(builder, nested);
     }
 
     @Override
@@ -397,11 +397,11 @@ public final class MassQuoteRequestMessage implements Message {
         if (!(other instanceof MassQuoteRequestMessage message)) {
             return false;
         }
-        return fields.equals(message.fields) && massQuoteRequestMessageQuotesGroups.equals(message.massQuoteRequestMessageQuotesGroups);
+        return fields.equals(message.fields) && quoteRequestGroups.equals(message.quoteRequestGroups);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields, massQuoteRequestMessageQuotesGroups);
+        return Objects.hash(fields, quoteRequestGroups);
     }
 }

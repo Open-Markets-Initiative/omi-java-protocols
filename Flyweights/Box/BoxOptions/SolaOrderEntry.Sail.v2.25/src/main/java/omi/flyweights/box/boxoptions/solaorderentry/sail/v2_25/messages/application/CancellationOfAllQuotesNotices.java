@@ -1,6 +1,7 @@
 package omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.messages.application;
 
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.enums.QuoteCancelReason;
+import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Codec;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Flyweight;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.Message;
 import omi.flyweights.box.boxoptions.solaorderentry.sail.v2_25.types.TextView;
@@ -77,6 +78,18 @@ public final class CancellationOfAllQuotesNotices extends Flyweight implements M
     }
 
     /**
+     * Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long groupRaw() {
+        return (Codec.getShortBE(buffer, offset + GROUP_OFFSET) & 0xFFFFL);
+    }
+
+    /**
      * Instrument identification within a Group
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -88,6 +101,18 @@ public final class CancellationOfAllQuotesNotices extends Flyweight implements M
     }
 
     /**
+     * Instrument identification within a Group
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long instrumentOptionalRaw() {
+        return (Codec.getIntBE(buffer, offset + INSTRUMENT_OPTIONAL_OFFSET) & 0xFFFFFFFFL);
+    }
+
+    /**
      * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
      *
      * <p>The view is repointed at every read and is valid as long as this flyweight.</p>
@@ -96,6 +121,18 @@ public final class CancellationOfAllQuotesNotices extends Flyweight implements M
      */
     public TextView traderId() {
         return traderIdView.wrap(buffer, offset + TRADER_ID_OFFSET);
+    }
+
+    /**
+     * Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long traderIdRaw() {
+        return Codec.getLongBE(buffer, offset + TRADER_ID_OFFSET);
     }
 
     /**

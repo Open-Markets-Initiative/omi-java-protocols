@@ -121,6 +121,18 @@ public final class DeclarationEntryAckMessage extends Flyweight implements Messa
     }
 
     /**
+     * firmID
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long firmIdRaw() {
+        return Codec.getLongBE(buffer, offset + FIRM_ID_OFFSET);
+    }
+
+    /**
      * declarationID
      *
      * @return the unsigned value's bits, read through the {@code Long.*Unsigned} methods
@@ -174,6 +186,18 @@ public final class DeclarationEntryAckMessage extends Flyweight implements Messa
      */
     public TextView miCofSecondaryListing() {
         return miCofSecondaryListingView.wrap(buffer, offset + MI_COF_SECONDARY_LISTING_OFFSET);
+    }
+
+    /**
+     * mICofSecondaryListing
+     *
+     * <p>The text's bytes as they were sent, its padding included, the first the most significant: one number per text,
+     * read at once, for a table keyed by it.</p>
+     *
+     * @return the bytes
+     */
+    public long miCofSecondaryListingRaw() {
+        return (Codec.getIntBE(buffer, offset + MI_COF_SECONDARY_LISTING_OFFSET) & 0xFFFFFFFFL);
     }
 
     /**

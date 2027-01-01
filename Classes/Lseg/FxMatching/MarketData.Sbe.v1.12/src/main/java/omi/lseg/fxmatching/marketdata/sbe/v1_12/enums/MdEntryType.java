@@ -27,77 +27,77 @@ public enum MdEntryType {
     /**
      * Opening Price
      */
-    OPENINGPRICE('4', "Opening Price"),
+    OPENING_PRICE('4', "Opening Price"),
 
     /**
      * Settlement Price
      */
-    SETTLEMENTPRICE('6', "Settlement Price"),
+    SETTLEMENT_PRICE('6', "Settlement Price"),
 
     /**
      * Trading Session High Price
      */
-    TRADINGSESSIONHIGHPRICE('7', "Trading Session High Price"),
+    TRADING_SESSION_HIGH_PRICE('7', "Trading Session High Price"),
 
     /**
      * Trading Session Low Price
      */
-    TRADINGSESSIONLOWPRICE('8', "Trading Session Low Price"),
+    TRADING_SESSION_LOW_PRICE('8', "Trading Session Low Price"),
 
     /**
      * Trading Session VWAP
      */
-    TRADINGSESSIONVWAP('9', "Trading Session VWAP"),
+    TRADING_SESSION_VWAP('9', "Trading Session VWAP"),
 
     /**
      * Trade Volume
      */
-    TRADEVOLUME('B', "Trade Volume"),
+    TRADE_VOLUME('B', "Trade Volume"),
 
     /**
      * Open Interest
      */
-    OPENINTEREST('C', "Open Interest"),
+    OPEN_INTEREST('C', "Open Interest"),
 
     /**
      * Implied Bid
      */
-    IMPLIEDBID('E', "Implied Bid"),
+    IMPLIED_BID('E', "Implied Bid"),
 
     /**
      * Implied Offer
      */
-    IMPLIEDOFFER('F', "Implied Offer"),
+    IMPLIED_OFFER('F', "Implied Offer"),
 
     /**
      * Empty Book
      */
-    EMPTYBOOK('J', "Empty Book"),
+    EMPTY_BOOK('J', "Empty Book"),
 
     /**
      * Session High Bid
      */
-    SESSIONHIGHBID('N', "Session High Bid"),
+    SESSION_HIGH_BID('N', "Session High Bid"),
 
     /**
      * Session Low Offer
      */
-    SESSIONLOWOFFER('O', "Session Low Offer"),
+    SESSION_LOW_OFFER('O', "Session Low Offer"),
 
     /**
      * Fixing Price
      */
-    FIXINGPRICE('W', "Fixing Price"),
+    FIXING_PRICE('W', "Fixing Price"),
 
     /**
      * Electronic Volume
      */
-    ELECTRONICVOLUME('e', "Electronic Volume"),
+    ELECTRONIC_VOLUME('e', "Electronic Volume"),
 
     /**
      * Threshold Limits and Price Band Variation
      */
-    THRESHOLDLIMITSANDPRICEBANDVARIATION('g', "Threshold Limits and Price Band Variation");
+    THRESHOLD_LIMITS_AND_PRICE_BAND_VARIATION('g', "Threshold Limits and Price Band Variation");
 
     private final char wire;
 
@@ -137,21 +137,21 @@ public enum MdEntryType {
             case '0' -> Optional.of(BID);
             case '1' -> Optional.of(OFFER);
             case '2' -> Optional.of(TRADE);
-            case '4' -> Optional.of(OPENINGPRICE);
-            case '6' -> Optional.of(SETTLEMENTPRICE);
-            case '7' -> Optional.of(TRADINGSESSIONHIGHPRICE);
-            case '8' -> Optional.of(TRADINGSESSIONLOWPRICE);
-            case '9' -> Optional.of(TRADINGSESSIONVWAP);
-            case 'B' -> Optional.of(TRADEVOLUME);
-            case 'C' -> Optional.of(OPENINTEREST);
-            case 'E' -> Optional.of(IMPLIEDBID);
-            case 'F' -> Optional.of(IMPLIEDOFFER);
-            case 'J' -> Optional.of(EMPTYBOOK);
-            case 'N' -> Optional.of(SESSIONHIGHBID);
-            case 'O' -> Optional.of(SESSIONLOWOFFER);
-            case 'W' -> Optional.of(FIXINGPRICE);
-            case 'e' -> Optional.of(ELECTRONICVOLUME);
-            case 'g' -> Optional.of(THRESHOLDLIMITSANDPRICEBANDVARIATION);
+            case '4' -> Optional.of(OPENING_PRICE);
+            case '6' -> Optional.of(SETTLEMENT_PRICE);
+            case '7' -> Optional.of(TRADING_SESSION_HIGH_PRICE);
+            case '8' -> Optional.of(TRADING_SESSION_LOW_PRICE);
+            case '9' -> Optional.of(TRADING_SESSION_VWAP);
+            case 'B' -> Optional.of(TRADE_VOLUME);
+            case 'C' -> Optional.of(OPEN_INTEREST);
+            case 'E' -> Optional.of(IMPLIED_BID);
+            case 'F' -> Optional.of(IMPLIED_OFFER);
+            case 'J' -> Optional.of(EMPTY_BOOK);
+            case 'N' -> Optional.of(SESSION_HIGH_BID);
+            case 'O' -> Optional.of(SESSION_LOW_OFFER);
+            case 'W' -> Optional.of(FIXING_PRICE);
+            case 'e' -> Optional.of(ELECTRONIC_VOLUME);
+            case 'g' -> Optional.of(THRESHOLD_LIMITS_AND_PRICE_BAND_VARIATION);
             default -> Optional.empty();
         };
     }
